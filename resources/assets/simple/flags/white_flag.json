@@ -1,0 +1,449 @@
+{
+ "name": "White flag",
+ "kind": "object",
+ "colours": {
+  "cloth": "#ffffff",
+  "cloth_shade": "#d6dde7",
+  "pole": "#c98a4b",
+  "line": "#545a64"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0.0,
+    0.0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -4.5,
+       0.0
+      ],
+      [
+       -5.33,
+       -0.17
+      ],
+      [
+       -5.83,
+       -0.67
+      ],
+      [
+       -6.0,
+       -1.5
+      ],
+      [
+       -6.0,
+       -148.5
+      ],
+      [
+       -5.83,
+       -149.33
+      ],
+      [
+       -5.33,
+       -149.83
+      ],
+      [
+       -4.5,
+       -150.0
+      ],
+      [
+       4.5,
+       -150.0
+      ],
+      [
+       5.33,
+       -149.83
+      ],
+      [
+       5.83,
+       -149.33
+      ],
+      [
+       6.0,
+       -148.5
+      ],
+      [
+       6.0,
+       -1.5
+      ],
+      [
+       5.83,
+       -0.67
+      ],
+      [
+       5.33,
+       -0.17
+      ],
+      [
+       4.5,
+       0.0
+      ]
+     ],
+     "fill": "$pole",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       0.5,
+       -2.0
+      ],
+      [
+       0.5,
+       -149.0
+      ],
+      [
+       5.0,
+       -149.0
+      ],
+      [
+       5.0,
+       -2.0
+      ]
+     ],
+     "fill": "$pole.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       8.315,
+       -153.556
+      ],
+      [
+       3.444,
+       -148.685
+      ],
+      [
+       -3.444,
+       -148.685
+      ],
+      [
+       -8.315,
+       -153.556
+      ],
+      [
+       -8.315,
+       -160.444
+      ],
+      [
+       -3.444,
+       -165.315
+      ],
+      [
+       3.444,
+       -165.315
+      ],
+      [
+       8.315,
+       -160.444
+      ]
+     ],
+     "fill": "$pole",
+     "smooth": false
+    }
+   ],
+   "std": "body",
+   "z": 0
+  },
+  {
+   "id": "prop",
+   "joint": [
+    0.0,
+    -115.0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -3.0,
+       -144.0
+      ],
+      [
+       30.68,
+       -150.61
+      ],
+      [
+       31.97,
+       -150.74
+      ],
+      [
+       33.23,
+       -150.59
+      ],
+      [
+       34.46,
+       -150.17
+      ],
+      [
+       61.54,
+       -137.83
+      ],
+      [
+       62.76,
+       -137.44
+      ],
+      [
+       64.0,
+       -137.38
+      ],
+      [
+       65.25,
+       -137.65
+      ],
+      [
+       93.16,
+       -147.23
+      ],
+      [
+       94.74,
+       -147.43
+      ],
+      [
+       95.68,
+       -146.76
+      ],
+      [
+       96.0,
+       -145.2
+      ],
+      [
+       96.0,
+       -93.2
+      ],
+      [
+       95.68,
+       -91.43
+      ],
+      [
+       94.74,
+       -90.1
+      ],
+      [
+       93.16,
+       -89.23
+      ],
+      [
+       65.25,
+       -79.65
+      ],
+      [
+       64.0,
+       -79.38
+      ],
+      [
+       62.76,
+       -79.44
+      ],
+      [
+       61.54,
+       -79.83
+      ],
+      [
+       34.46,
+       -92.17
+      ],
+      [
+       33.23,
+       -92.59
+      ],
+      [
+       31.97,
+       -92.74
+      ],
+      [
+       30.68,
+       -92.61
+      ],
+      [
+       -3.0,
+       -86.0
+      ]
+     ],
+     "fill": "$cloth",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       33.64,
+       -149.0
+      ],
+      [
+       63.36,
+       -136.0
+      ],
+      [
+       63.36,
+       -80.0
+      ],
+      [
+       33.64,
+       -95.0
+      ]
+     ],
+     "fill": "$cloth.shade",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "std": "prop",
+   "z": -1,
+   "swaps": {
+    "limp": {
+     "shapes": [
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -3.0,
+         -145.0
+        ],
+        [
+         25.2,
+         -145.0
+        ],
+        [
+         26.34,
+         -144.78
+        ],
+        [
+         27.1,
+         -144.12
+        ],
+        [
+         27.47,
+         -143.02
+        ],
+        [
+         33.73,
+         -96.78
+        ],
+        [
+         33.8,
+         -95.48
+        ],
+        [
+         33.63,
+         -94.2
+        ],
+        [
+         33.23,
+         -92.95
+        ],
+        [
+         21.17,
+         -63.85
+        ],
+        [
+         20.56,
+         -62.95
+        ],
+        [
+         19.76,
+         -62.72
+        ],
+        [
+         18.76,
+         -63.15
+        ],
+        [
+         -3.0,
+         -78.4
+        ]
+       ],
+       "fill": "$cloth",
+       "smooth": false
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         17.0,
+         -142.0
+        ],
+        [
+         27.2,
+         -142.0
+        ],
+        [
+         32.98,
+         -94.8
+        ],
+        [
+         21.08,
+         -64.46
+        ]
+       ],
+       "fill": "$cloth.shade",
+       "smooth": false,
+       "stroke": "none"
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "simple",
+  "size_cm": {
+   "h": 110,
+   "w": 69
+  },
+  "id": "white_flag",
+  "name": "white flag",
+  "emoji": "1F3F3 FE0F",
+  "group": "flags",
+  "subgroup": "flag",
+  "tags": [
+   "flag",
+   "white flag",
+   "surrender",
+   "truce",
+   "peace",
+   "give up",
+   "waving"
+  ],
+  "kind": "prop",
+  "template": "object_rigid",
+  "drawn": "side",
+  "main": "cloth",
+  "tier": 1,
+  "aliases": [
+   "waving white flag",
+   "flag of truce",
+   "surrender flag"
+  ]
+ },
+ "views": {
+  "side": {}
+ },
+ "states": {
+  "waving": {
+   "prop": {
+    "swap": "plain"
+   }
+  },
+  "limp": {
+   "prop": {
+    "swap": "limp"
+   }
+  }
+ },
+ "description": "Simple white flag on a wooden pole: a straight card pole with a faceted knob, the cloth cut as three straight panels, the middle one in the hard shade tone. States waving / limp (no wind: the cloth hangs down). Sway (default) wavers the cloth about the middle of its hoist and rocks the pole a little; a character holds it by the pole (attach to hand_r).",
+ "units": 2
+}

@@ -1,0 +1,513 @@
+{
+ "name": "House with garden",
+ "kind": "object",
+ "colours": {
+  "walls": "#ffd23f",
+  "roof": "#e8443a",
+  "wood": "#c98a4b",
+  "glass": "#8fc4ff",
+  "frame": "#fff3dc",
+  "dark": "#4a3a30",
+  "leaf": "#5cc46a",
+  "flower": "#ff8fa3",
+  "line": "#8a6510"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0,
+    0
+   ],
+   "shapes": [
+    {
+     "shape": "rect",
+     "x": -108,
+     "y": -8,
+     "w": 228,
+     "h": 8,
+     "r": 1,
+     "fill": "$leaf"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       57,
+       0
+      ],
+      [
+       59,
+       -60
+      ],
+      [
+       69,
+       -60
+      ],
+      [
+       71,
+       0
+      ]
+     ],
+     "fill": "$wood",
+     "smooth": false
+    },
+    {
+     "shape": "path",
+     "d": "M 102.0 -75.5 Q 102.04 -73.49 100.4 -72.3 L 89.1 -64.1 Q 87.51 -62.92 85.5 -62.9 L 66.0 -62.9 Q 64 -62.92 62.0 -62.9 L 42.5 -62.9 Q 40.49 -62.92 38.9 -64.1 L 27.6 -72.3 Q 25.96 -73.49 26.0 -75.5 L 26.0 -92.5 Q 25.96 -94.51 27.3 -96.0 L 39.2 -110.0 Q 40.49 -111.51 42.4 -112.0 L 62.1 -117.5 Q 64 -118 65.9 -117.5 L 85.6 -112.0 Q 87.51 -111.51 88.8 -110.0 L 100.7 -96.0 Q 102.04 -94.51 102.0 -92.5 Z",
+     "fill": "$leaf"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       102.04,
+       -93.43
+      ],
+      [
+       102.04,
+       -73.49
+      ],
+      [
+       87.51,
+       -62.92
+      ],
+      [
+       64.0,
+       -62.92
+      ],
+      [
+       40.49,
+       -62.92
+      ],
+      [
+       34.73,
+       -67.11
+      ]
+     ],
+     "fill": "$leaf.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "path",
+     "d": "M -26.4 -95.4 Q -28 -96.625 -28.0 -98.6 L -28.0 -112.0 Q -28 -114 -26.0 -114.0 L -16.0 -114.0 Q -14 -114 -14.0 -112.0 L -14.0 -87.2 Q -14 -85.25 -15.6 -86.5 Z",
+     "fill": "$roof"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -20,
+       -94.125
+      ],
+      [
+       -20,
+       -111
+      ],
+      [
+       -14,
+       -111
+      ],
+      [
+       -14,
+       -89.25
+      ]
+     ],
+     "fill": "$roof.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "path",
+     "d": "M -94.0 -61.0 Q -94 -64 -91.0 -64.0 L 7.0 -64.0 Q 10 -64 10.0 -61.0 L 10.0 -3.0 Q 10 0 7.0 0.0 L -91.0 0.0 Q -94 0 -94.0 -3.0 Z",
+     "fill": "$walls"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -36.8,
+       0
+      ],
+      [
+       10,
+       -38.44
+      ],
+      [
+       10,
+       0
+      ]
+     ],
+     "fill": "$walls.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "path",
+     "d": "M -104.3 -55.5 Q -106 -58 -103.7 -60.0 L -44.3 -112.0 Q -42 -114 -39.7 -112.0 L 19.7 -60.0 Q 22 -58 20.3 -55.5 L 19.7 -54.5 Q 18 -52 15.0 -52.0 L -99.0 -52.0 Q -102 -52 -103.7 -54.5 Z",
+     "fill": "$roof"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -29.0,
+       -52
+      ],
+      [
+       18,
+       -52
+      ],
+      [
+       22,
+       -58
+      ],
+      [
+       -6.799999999999997,
+       -83.19999999999999
+      ]
+     ],
+     "fill": "$roof.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -33,
+     "y": -49,
+     "w": 26,
+     "h": 26,
+     "r": 2,
+     "fill": "$frame",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -29,
+     "y": -45,
+     "w": 18,
+     "h": 18,
+     "r": 1,
+     "fill": "$glass",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -23,
+     "y": -45,
+     "w": 6,
+     "h": 18,
+     "r": 0,
+     "fill": "$frame",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -29,
+     "y": -39,
+     "w": 18,
+     "h": 6,
+     "r": 0,
+     "fill": "$frame",
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -42,
+       -100
+      ],
+      [
+       -34,
+       -94
+      ],
+      [
+       -34,
+       -84
+      ],
+      [
+       -50,
+       -84
+      ],
+      [
+       -50,
+       -94
+      ]
+     ],
+     "fill": "$frame",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -42,
+       -96
+      ],
+      [
+       -37.5,
+       -92.5
+      ],
+      [
+       -37.5,
+       -87.5
+      ],
+      [
+       -46.5,
+       -87.5
+      ],
+      [
+       -46.5,
+       -92.5
+      ]
+     ],
+     "fill": "$glass",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "path",
+     "d": "M 10.0 0.0 Q 8 0 8.0 -2.0 L 8.0 -16.0 Q 8 -18 9.4 -19.4 L 12.6 -22.6 Q 14 -24 16.0 -24.0 L 104.0 -24.0 Q 106 -24 107.4 -22.6 L 110.6 -19.4 Q 112 -18 112.0 -16.0 L 112.0 -2.0 Q 112 0 110.0 0.0 Z",
+     "fill": "$leaf"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       44.4,
+       0.0
+      ],
+      [
+       112.0,
+       -18.0
+      ],
+      [
+       112,
+       -18
+      ],
+      [
+       112,
+       0
+      ]
+     ],
+     "fill": "$leaf.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       22,
+       -21
+      ],
+      [
+       26,
+       -17
+      ],
+      [
+       22,
+       -13
+      ],
+      [
+       18,
+       -17
+      ]
+     ],
+     "fill": "$flower",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       46,
+       -15
+      ],
+      [
+       50,
+       -11
+      ],
+      [
+       46,
+       -7
+      ],
+      [
+       42,
+       -11
+      ]
+     ],
+     "fill": "$flower",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       70,
+       -22
+      ],
+      [
+       74,
+       -18
+      ],
+      [
+       70,
+       -14
+      ],
+      [
+       66,
+       -18
+      ]
+     ],
+     "fill": "$flower",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       94,
+       -16
+      ],
+      [
+       98,
+       -12
+      ],
+      [
+       94,
+       -8
+      ],
+      [
+       90,
+       -12
+      ]
+     ],
+     "fill": "$flower",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -82,
+     "y": -44,
+     "w": 24,
+     "h": 44,
+     "r": 2,
+     "fill": "$dark",
+     "stroke": "none"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  },
+  {
+   "id": "door",
+   "joint": [
+    -82,
+    -22.0
+   ],
+   "shapes": [
+    {
+     "shape": "rect",
+     "x": -82,
+     "y": -44,
+     "w": 24,
+     "h": 44,
+     "r": 2,
+     "fill": "$wood",
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -73.6,
+       0
+      ],
+      [
+       -58,
+       -22.0
+      ],
+      [
+       -58,
+       0
+      ]
+     ],
+     "fill": "$wood.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -66,
+     "y": -24.0,
+     "w": 4,
+     "h": 4,
+     "r": 0.5,
+     "fill": "$frame",
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "std": "door",
+   "z": 1
+  }
+ ],
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "simple",
+  "id": "house_with_garden",
+  "name": "house with garden",
+  "emoji": "1F3E1",
+  "group": "travel_places",
+  "subgroup": "place-building",
+  "tags": [
+   "house",
+   "home",
+   "garden",
+   "yard",
+   "tree",
+   "hedge",
+   "building",
+   "place"
+  ],
+  "kind": "place",
+  "template": "object_rigid",
+  "size_cm": {
+   "h": 900,
+   "w": 1700
+  },
+  "drawn": "side",
+  "main": "walls",
+  "tier": 1,
+  "aliases": [
+   "home with garden",
+   "house and garden",
+   "cottage with garden"
+  ]
+ },
+ "states": {
+  "closed": {
+   "door": {
+    "scale_x": 1
+   }
+  },
+  "open": {
+   "door": {
+    "scale_x": 0.15
+   }
+  }
+ },
+ "description": "Simple house with garden, front: yellow house with a red gabled roof and chimney, brown door (states closed / open), a leafy tree behind its right corner, a green hedge with pink flowers on a strip of lawn; large scenery (backdrop or far-plane piece); straight-sided blocks, a faceted crown, one hard shade facet per shape.",
+ "units": 2
+}

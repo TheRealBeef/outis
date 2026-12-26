@@ -1,0 +1,997 @@
+{
+ "name": "Book",
+ "kind": "object",
+ "colours": {
+  "cover": "#c94a3f",
+  "pages": "#f8efdc",
+  "gold": "#e2b843",
+  "line": "#521e19"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0.0,
+    0.0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -76.0,
+       0.0
+      ],
+      [
+       104.0,
+       0.0
+      ],
+      [
+       104.0,
+       -26.0
+      ],
+      [
+       76.0,
+       -92.0
+      ],
+      [
+       -104.0,
+       -92.0
+      ],
+      [
+       -104.0,
+       -66.0
+      ]
+     ],
+     "fill": "$pages",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       104.0,
+       0
+      ],
+      [
+       104.0,
+       -5
+      ],
+      [
+       -76.0,
+       -5
+      ],
+      [
+       -104.0,
+       -71.0
+      ],
+      [
+       -104.0,
+       -66.0
+      ],
+      [
+       -76.0,
+       0
+      ]
+     ],
+     "fill": "$cover",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -100.08,
+       -56.76
+      ],
+      [
+       -100.08,
+       -82.76
+      ],
+      [
+       -104.0,
+       -92.0
+      ],
+      [
+       -104.0,
+       -66.0
+      ]
+     ],
+     "fill": "$cover",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -72.4,
+       -14.0
+      ],
+      [
+       100.4,
+       -14.0
+      ],
+      [
+       100.4,
+       -17.0
+      ],
+      [
+       -72.4,
+       -17.0
+      ]
+     ],
+     "fill": "$pages.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -77.12,
+       -16.64
+      ],
+      [
+       -77.12,
+       -19.64
+      ],
+      [
+       -99.52,
+       -72.44
+      ],
+      [
+       -99.52,
+       -69.44
+      ]
+     ],
+     "fill": "$pages.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -98.44,
+       -87.38
+      ],
+      [
+       74.36,
+       -87.38
+      ],
+      [
+       72.4,
+       -92.0
+      ],
+      [
+       -100.4,
+       -92.0
+      ]
+     ],
+     "fill": "$pages.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -60.56,
+       -40.52
+      ],
+      [
+       76.24,
+       -40.52
+      ],
+      [
+       74.9,
+       -43.69
+      ],
+      [
+       -61.9,
+       -43.69
+      ]
+     ],
+     "fill": "$pages.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -63.92,
+       -48.44
+      ],
+      [
+       72.88,
+       -48.44
+      ],
+      [
+       71.54,
+       -51.61
+      ],
+      [
+       -65.26,
+       -51.61
+      ]
+     ],
+     "fill": "$pages.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -67.28,
+       -56.36
+      ],
+      [
+       69.52,
+       -56.36
+      ],
+      [
+       68.18,
+       -59.53
+      ],
+      [
+       -68.62,
+       -59.53
+      ]
+     ],
+     "fill": "$pages.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -70.64,
+       -64.28
+      ],
+      [
+       66.16,
+       -64.28
+      ],
+      [
+       64.82,
+       -67.45
+      ],
+      [
+       -71.98,
+       -67.45
+      ]
+     ],
+     "fill": "$pages.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -74.0,
+       -72.2
+      ],
+      [
+       12.4,
+       -72.2
+      ],
+      [
+       11.06,
+       -75.37
+      ],
+      [
+       -75.34,
+       -75.37
+      ]
+     ],
+     "fill": "$pages.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       46.5,
+       -25
+      ],
+      [
+       53.5,
+       -25
+      ],
+      [
+       53.5,
+       -11
+      ],
+      [
+       50.0,
+       -14.850000000000001
+      ],
+      [
+       46.5,
+       -11
+      ]
+     ],
+     "fill": "$cover",
+     "smooth": false
+    }
+   ],
+   "std": "body",
+   "z": 0
+  },
+  {
+   "id": "spine",
+   "joint": [
+    -14.0,
+    -92
+   ],
+   "shapes": [
+    {
+     "shape": "capsule",
+     "a": [
+      -100.0,
+      -94.5
+     ],
+     "b": [
+      68.0,
+      -94.5
+     ],
+     "r": 4.5,
+     "r2": 4.5,
+     "fill": "$cover"
+    }
+   ],
+   "parent": "body",
+   "z": -2
+  },
+  {
+   "id": "half",
+   "joint": [
+    -14.0,
+    -92
+   ],
+   "shapes": [],
+   "parent": "body",
+   "z": -1,
+   "swaps": {
+    "open": {
+     "shapes": [
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -105.44,
+         -66
+        ],
+        [
+         77.44,
+         -66
+        ],
+        [
+         77.44,
+         -92
+        ],
+        [
+         49.44,
+         -158
+        ],
+        [
+         -133.44,
+         -158
+        ],
+        [
+         -133.44,
+         -132
+        ]
+       ],
+       "fill": "$cover",
+       "smooth": false
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -100.4,
+         -92.0
+        ],
+        [
+         72.4,
+         -92.0
+        ],
+        [
+         45.8,
+         -154.7
+        ],
+        [
+         -127.0,
+         -154.7
+        ]
+       ],
+       "fill": "$pages",
+       "smooth": false
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -104.0,
+         -71.0
+        ],
+        [
+         -104.0,
+         -92.0
+        ],
+        [
+         -130.6,
+         -154.7
+        ],
+        [
+         -130.6,
+         -133.7
+        ]
+       ],
+       "fill": "$pages",
+       "smooth": false
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -100.4,
+         -92.0
+        ],
+        [
+         72.4,
+         -92.0
+        ],
+        [
+         70.44,
+         -96.62
+        ],
+        [
+         -102.36,
+         -96.62
+        ]
+       ],
+       "fill": "$pages.shade",
+       "smooth": false,
+       "stroke": "none"
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -90.8,
+         -111.8
+        ],
+        [
+         46.0,
+         -111.8
+        ],
+        [
+         44.66,
+         -114.97
+        ],
+        [
+         -92.14,
+         -114.97
+        ]
+       ],
+       "fill": "$pages.shade",
+       "smooth": false,
+       "stroke": "none"
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -94.16,
+         -119.72
+        ],
+        [
+         42.64,
+         -119.72
+        ],
+        [
+         41.3,
+         -122.89
+        ],
+        [
+         -95.5,
+         -122.89
+        ]
+       ],
+       "fill": "$pages.shade",
+       "smooth": false,
+       "stroke": "none"
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -97.52,
+         -127.64
+        ],
+        [
+         39.28,
+         -127.64
+        ],
+        [
+         37.94,
+         -130.81
+        ],
+        [
+         -98.86,
+         -130.81
+        ]
+       ],
+       "fill": "$pages.shade",
+       "smooth": false,
+       "stroke": "none"
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -100.88,
+         -135.56
+        ],
+        [
+         35.92,
+         -135.56
+        ],
+        [
+         34.58,
+         -138.73
+        ],
+        [
+         -102.22,
+         -138.73
+        ]
+       ],
+       "fill": "$pages.shade",
+       "smooth": false,
+       "stroke": "none"
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -104.24,
+         -143.48
+        ],
+        [
+         -26.84,
+         -143.48
+        ],
+        [
+         -28.18,
+         -146.65
+        ],
+        [
+         -105.58,
+         -146.65
+        ]
+       ],
+       "fill": "$pages.shade",
+       "smooth": false,
+       "stroke": "none"
+      }
+     ]
+    },
+    "shut": {
+     "shapes": []
+    }
+   }
+  },
+  {
+   "id": "lid",
+   "joint": [
+    -14.0,
+    -92
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -76.88,
+       -23.68
+      ],
+      [
+       106.0,
+       -23.68
+      ],
+      [
+       106.0,
+       -29.68
+      ],
+      [
+       77.44,
+       -97
+      ],
+      [
+       -105.44,
+       -97
+      ],
+      [
+       -105.44,
+       -91
+      ]
+     ],
+     "fill": "$cover",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -76.88,
+       -23.68
+      ],
+      [
+       106.0,
+       -23.68
+      ],
+      [
+       106.0,
+       -27.18
+      ],
+      [
+       -76.88,
+       -27.18
+      ]
+     ],
+     "fill": "$cover.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -30.4,
+       -50.8
+      ],
+      [
+       41.6,
+       -50.8
+      ],
+      [
+       32.08,
+       -73.24
+      ],
+      [
+       -39.92,
+       -73.24
+      ]
+     ],
+     "fill": "$gold",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -22.96,
+       -58.72
+      ],
+      [
+       27.44,
+       -58.72
+      ],
+      [
+       25.76,
+       -62.68
+      ],
+      [
+       -24.64,
+       -62.68
+      ]
+     ],
+     "fill": "$gold.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -89.28,
+       -87.76
+      ],
+      [
+       -76.68,
+       -87.76
+      ],
+      [
+       -78.92,
+       -93.04
+      ],
+      [
+       -91.52,
+       -93.04
+      ]
+     ],
+     "fill": "$gold",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -89.96,
+       -85.12
+      ],
+      [
+       -44.96,
+       -85.12
+      ],
+      [
+       -46.32,
+       -79.84
+      ],
+      [
+       -87.72,
+       -79.84
+      ]
+     ],
+     "fill": "$cover.light",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "std": "lid",
+   "z": 2,
+   "swaps": {
+    "down": {
+     "shapes": [
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -76.88,
+         -160.32
+        ],
+        [
+         106.0,
+         -160.32
+        ],
+        [
+         106.0,
+         -154.32
+        ],
+        [
+         77.44,
+         -87.0
+        ],
+        [
+         -105.44,
+         -87.0
+        ],
+        [
+         -105.44,
+         -93.0
+        ]
+       ],
+       "fill": "$cover",
+       "smooth": false
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -76.88,
+         -160.32
+        ],
+        [
+         106.0,
+         -160.32
+        ],
+        [
+         106.0,
+         -156.82
+        ],
+        [
+         -76.88,
+         -156.82
+        ]
+       ],
+       "fill": "$cover.shade",
+       "smooth": false,
+       "stroke": "none"
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -30.4,
+         -133.2
+        ],
+        [
+         41.6,
+         -133.2
+        ],
+        [
+         32.08,
+         -110.76
+        ],
+        [
+         -39.92,
+         -110.76
+        ]
+       ],
+       "fill": "$gold",
+       "smooth": false
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -22.96,
+         -125.28
+        ],
+        [
+         27.44,
+         -125.28
+        ],
+        [
+         25.76,
+         -121.32
+        ],
+        [
+         -24.64,
+         -121.32
+        ]
+       ],
+       "fill": "$gold.shade",
+       "smooth": false,
+       "stroke": "none"
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -89.28,
+         -96.24
+        ],
+        [
+         -76.68,
+         -96.24
+        ],
+        [
+         -78.92,
+         -90.96
+        ],
+        [
+         -91.52,
+         -90.96
+        ]
+       ],
+       "fill": "$gold",
+       "smooth": false
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -89.96,
+         -98.88
+        ],
+        [
+         -44.96,
+         -98.88
+        ],
+        [
+         -46.32,
+         -104.16
+        ],
+        [
+         -87.72,
+         -104.16
+        ]
+       ],
+       "fill": "$cover.light",
+       "smooth": false,
+       "stroke": "none"
+      }
+     ]
+    },
+    "open": {
+     "shapes": []
+    }
+   }
+  }
+ ],
+ "line": {
+  "colour": "$line",
+  "width": 2
+ },
+ "asset": {
+  "style": "professional",
+  "id": "book",
+  "name": "book",
+  "emoji": "1F4D5",
+  "group": "objects",
+  "subgroup": "book-paper",
+  "tags": [
+   "book",
+   "closed book",
+   "hardback",
+   "reading",
+   "read",
+   "study",
+   "school",
+   "library",
+   "novel"
+  ],
+  "kind": "object",
+  "template": "object_hinged",
+  "size_cm": {
+   "h": 13
+  },
+  "drawn": "three_quarter",
+  "main": "cover",
+  "tier": 1,
+  "aliases": [
+   "closed book",
+   "red book",
+   "hardback",
+   "open book"
+  ]
+ },
+ "views": {
+  "three_quarter": {}
+ },
+ "states": {
+  "closed": {
+   "lid": {
+    "swap": "down",
+    "scale_y": -1.0
+   },
+   "half": {
+    "swap": "shut",
+    "scale_y": -1.0
+   }
+  },
+  "open": {
+   "lid": {
+    "swap": "open",
+    "scale_y": 1
+   },
+   "half": {
+    "swap": "open",
+    "scale_y": 1
+   }
+  }
+ },
+ "variants": {
+  "colour": {
+   "green": {
+    "colours": {
+     "cover": "#4e9a58",
+     "line": "#1f3e23"
+    }
+   },
+   "blue": {
+    "colours": {
+     "cover": "#3a7cc4",
+     "line": "#173250"
+    }
+   },
+   "orange": {
+    "colours": {
+     "cover": "#d9843a",
+     "line": "#583518"
+    }
+   }
+  }
+ },
+ "description": "Professional closed hardback book lying flat, cover up, spine at the back, three-quarter view from the front: a thin real-ratio hardback with page lines, a gloss streak and a gold title label; red cover, cream pages, gold label, bookmark ribbon; states closed and open (the cover swings back over the spine and lies flat: two page spreads); colour variants green, blue, orange.",
+ "units": 2
+}

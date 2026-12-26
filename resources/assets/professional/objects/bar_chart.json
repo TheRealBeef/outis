@@ -1,0 +1,722 @@
+{
+ "name": "Bar chart",
+ "kind": "object",
+ "colours": {
+  "blue": "#3a7cc4",
+  "green": "#4e9a58",
+  "orange": "#d9843a",
+  "red": "#c94a3f",
+  "frame": "#9b9ea3",
+  "line": "#183253"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0,
+    0
+   ],
+   "shapes": [
+    {
+     "shape": "path",
+     "d": "M -100.0 -148.0 Q -100.0 -150.0 -98.0 -150.0 L -95.0 -150.0 Q -93.0 -150.0 -93.0 -148.0 L -93.0 -17.0 Q -93.0 -15.0 -91.0 -15.0 L 110.0 -15.0 Q 112.0 -15.0 112.0 -13.0 L 112.0 -4.0 Q 112.0 -2.0 110.1 -1.5 L 105.9 -0.5 Q 104.0 0.0 102.0 0.0 L -98.0 0.0 Q -100.0 0.0 -100.0 -2.0 Z",
+     "fill": "$frame"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -93,
+       -9
+      ],
+      [
+       -91.5,
+       -13.8
+      ],
+      [
+       110.5,
+       -13.8
+      ],
+      [
+       103.5,
+       -9
+      ]
+     ],
+     "fill": "$frame.light",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       103.5,
+       -8.2
+      ],
+      [
+       110.8,
+       -13.4
+      ],
+      [
+       110.8,
+       -2.6
+      ],
+      [
+       103.5,
+       -1.0
+      ]
+     ],
+     "fill": "$frame.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -98.5,
+       -4.0
+      ],
+      [
+       103.0,
+       -4.0
+      ],
+      [
+       103.0,
+       -1.0
+      ],
+      [
+       -98.5,
+       -1.0
+      ]
+     ],
+     "fill": "$frame.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -97.9,
+       -38.6
+      ],
+      [
+       -93.8,
+       -38.6
+      ],
+      [
+       -93.8,
+       -35.800000000000004
+      ],
+      [
+       -97.9,
+       -35.800000000000004
+      ]
+     ],
+     "fill": "$frame.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -97.9,
+       -66.80000000000001
+      ],
+      [
+       -93.8,
+       -66.80000000000001
+      ],
+      [
+       -93.8,
+       -64.0
+      ],
+      [
+       -97.9,
+       -64.0
+      ]
+     ],
+     "fill": "$frame.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -97.9,
+       -95.0
+      ],
+      [
+       -93.8,
+       -95.0
+      ],
+      [
+       -93.8,
+       -92.19999999999999
+      ],
+      [
+       -97.9,
+       -92.19999999999999
+      ]
+     ],
+     "fill": "$frame.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -97.9,
+       -123.2
+      ],
+      [
+       -93.8,
+       -123.2
+      ],
+      [
+       -93.8,
+       -120.39999999999999
+      ],
+      [
+       -97.9,
+       -120.39999999999999
+      ]
+     ],
+     "fill": "$frame.shade",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  },
+  {
+   "id": "bar_1",
+   "joint": [
+    -63.0,
+    -9
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -76,
+       -67
+      ],
+      [
+       -68,
+       -73
+      ],
+      [
+       -42,
+       -73
+      ],
+      [
+       -42,
+       -15
+      ],
+      [
+       -50,
+       -5
+      ],
+      [
+       -76,
+       -5
+      ]
+     ],
+     "fill": "$green",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -50,
+       -66.5
+      ],
+      [
+       -42.8,
+       -71.8
+      ],
+      [
+       -42.8,
+       -15
+      ],
+      [
+       -50,
+       -7
+      ]
+     ],
+     "fill": "$green.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -75.0,
+       -67.4
+      ],
+      [
+       -67.2,
+       -72.2
+      ],
+      [
+       -42.8,
+       -72.2
+      ],
+      [
+       -50.3,
+       -67.4
+      ]
+     ],
+     "fill": "$green.light",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -72,
+       -62
+      ],
+      [
+       -68,
+       -62
+      ],
+      [
+       -69,
+       -37.64
+      ],
+      [
+       -72,
+       -38.8
+      ]
+     ],
+     "fill": "$green.light",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": -1
+  },
+  {
+   "id": "bar_2",
+   "joint": [
+    -20.0,
+    -9
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -33,
+       -111
+      ],
+      [
+       -25,
+       -117
+      ],
+      [
+       1,
+       -117
+      ],
+      [
+       1,
+       -15
+      ],
+      [
+       -7,
+       -5
+      ],
+      [
+       -33,
+       -5
+      ]
+     ],
+     "fill": "$orange",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -7,
+       -110.5
+      ],
+      [
+       0.19999999999999996,
+       -115.8
+      ],
+      [
+       0.19999999999999996,
+       -15
+      ],
+      [
+       -7,
+       -7
+      ]
+     ],
+     "fill": "$orange.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -32.0,
+       -111.4
+      ],
+      [
+       -24.2,
+       -116.2
+      ],
+      [
+       0.19999999999999996,
+       -116.2
+      ],
+      [
+       -7.3,
+       -111.4
+      ]
+     ],
+     "fill": "$orange.light",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -29,
+       -106
+      ],
+      [
+       -25,
+       -106
+      ],
+      [
+       -26,
+       -63.160000000000004
+      ],
+      [
+       -29,
+       -65.19999999999999
+      ]
+     ],
+     "fill": "$orange.light",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": -1
+  },
+  {
+   "id": "bar_3",
+   "joint": [
+    23.0,
+    -9
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       10,
+       -87
+      ],
+      [
+       18,
+       -93
+      ],
+      [
+       44,
+       -93
+      ],
+      [
+       44,
+       -15
+      ],
+      [
+       36,
+       -5
+      ],
+      [
+       10,
+       -5
+      ]
+     ],
+     "fill": "$red",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       36,
+       -86.5
+      ],
+      [
+       43.2,
+       -91.8
+      ],
+      [
+       43.2,
+       -15
+      ],
+      [
+       36,
+       -7
+      ]
+     ],
+     "fill": "$red.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       11.0,
+       -87.4
+      ],
+      [
+       18.8,
+       -92.2
+      ],
+      [
+       43.2,
+       -92.2
+      ],
+      [
+       35.7,
+       -87.4
+      ]
+     ],
+     "fill": "$red.light",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       14,
+       -82
+      ],
+      [
+       18,
+       -82
+      ],
+      [
+       17,
+       -49.24
+      ],
+      [
+       14,
+       -50.8
+      ]
+     ],
+     "fill": "$red.light",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": -1
+  },
+  {
+   "id": "bar_4",
+   "joint": [
+    66.0,
+    -9
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       53,
+       -135
+      ],
+      [
+       61,
+       -141
+      ],
+      [
+       87,
+       -141
+      ],
+      [
+       87,
+       -15
+      ],
+      [
+       79,
+       -5
+      ],
+      [
+       53,
+       -5
+      ]
+     ],
+     "fill": "$blue",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       79,
+       -134.5
+      ],
+      [
+       86.2,
+       -139.8
+      ],
+      [
+       86.2,
+       -15
+      ],
+      [
+       79,
+       -7
+      ]
+     ],
+     "fill": "$blue.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       54.0,
+       -135.4
+      ],
+      [
+       61.8,
+       -140.2
+      ],
+      [
+       86.2,
+       -140.2
+      ],
+      [
+       78.7,
+       -135.4
+      ]
+     ],
+     "fill": "$blue.light",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       57,
+       -130
+      ],
+      [
+       61,
+       -130
+      ],
+      [
+       60,
+       -77.08000000000001
+      ],
+      [
+       57,
+       -79.6
+      ]
+     ],
+     "fill": "$blue.light",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": -1
+  }
+ ],
+ "line": {
+  "colour": "$line",
+  "width": 2
+ },
+ "states": {
+  "high": {
+   "bar_1": {
+    "scale_y": 1
+   },
+   "bar_2": {
+    "scale_y": 1
+   },
+   "bar_3": {
+    "scale_y": 1
+   },
+   "bar_4": {
+    "scale_y": 1
+   }
+  },
+  "low": {
+   "bar_1": {
+    "scale_y": 0.75
+   },
+   "bar_2": {
+    "scale_y": 0.45
+   },
+   "bar_3": {
+    "scale_y": 0.6
+   },
+   "bar_4": {
+    "scale_y": 0.35
+   }
+  }
+ },
+ "asset": {
+  "style": "professional",
+  "id": "bar_chart",
+  "name": "bar chart",
+  "emoji": "1F4CA",
+  "group": "objects",
+  "subgroup": "office",
+  "tags": [
+   "bar chart",
+   "chart",
+   "graph",
+   "statistics",
+   "data",
+   "report",
+   "results",
+   "presentation"
+  ],
+  "kind": "object",
+  "template": "object_rigid",
+  "drawn": "side",
+  "main": "blue",
+  "tier": 1,
+  "aliases": [
+   "bar graph",
+   "column chart",
+   "stats"
+  ],
+  "size_cm": {
+   "h": 20,
+   "w": 28.3
+  }
+ },
+ "description": "Professional bar chart, side view: clean slim green, orange, red and blue bars on a grey base with an upright axis; states high (as drawn) and low (bars shrunk).",
+ "units": 2
+}

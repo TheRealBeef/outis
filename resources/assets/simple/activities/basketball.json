@@ -1,0 +1,477 @@
+{
+ "name": "Basketball",
+ "kind": "object",
+ "colours": {
+  "ball": "#ff9a2e",
+  "seam": "#5d3015",
+  "line": "#8c4a12"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0.0,
+    -60.446
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       13.796,
+       0.0
+      ],
+      [
+       -13.796,
+       0.0
+      ],
+      [
+       -38.656,
+       -11.972
+      ],
+      [
+       -55.86,
+       -33.545
+      ],
+      [
+       -62.0,
+       -60.446
+      ],
+      [
+       -55.86,
+       -87.346
+      ],
+      [
+       -38.656,
+       -108.919
+      ],
+      [
+       -13.796,
+       -120.891
+      ],
+      [
+       13.796,
+       -120.891
+      ],
+      [
+       38.656,
+       -108.919
+      ],
+      [
+       55.86,
+       -87.346
+      ],
+      [
+       62.0,
+       -60.446
+      ],
+      [
+       55.86,
+       -33.545
+      ],
+      [
+       38.656,
+       -11.972
+      ]
+     ],
+     "fill": "$ball",
+     "smooth": false
+    }
+   ],
+   "std": "body",
+   "z": 0
+  },
+  {
+   "id": "shade",
+   "joint": [
+    0.0,
+    -60.446
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       13.46,
+       -1.466
+      ],
+      [
+       -13.46,
+       -1.466
+      ],
+      [
+       -22.41,
+       -5.776
+      ],
+      [
+       55.7,
+       -81.466
+      ],
+      [
+       60.5,
+       -60.446
+      ],
+      [
+       54.51,
+       -34.196
+      ],
+      [
+       37.72,
+       -13.146
+      ]
+     ],
+     "fill": "$ball.shade",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": 1,
+   "steady": true
+  },
+  {
+   "id": "seams",
+   "joint": [
+    0.0,
+    -60.446
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       53.29,
+       -78.876
+      ],
+      [
+       53.28,
+       -78.756
+      ],
+      [
+       44.73,
+       -68.526
+      ],
+      [
+       28.82,
+       -56.836
+      ],
+      [
+       8.23,
+       -45.886
+      ],
+      [
+       -13.75,
+       -37.466
+      ],
+      [
+       -33.63,
+       -32.886
+      ],
+      [
+       -47.92,
+       -32.796
+      ],
+      [
+       -51.11,
+       -34.626
+      ],
+      [
+       -45.68,
+       -27.806
+      ],
+      [
+       -33.04,
+       -27.896
+      ],
+      [
+       -12.29,
+       -32.676
+      ],
+      [
+       10.31,
+       -41.326
+      ],
+      [
+       31.49,
+       -52.596
+      ],
+      [
+       48.17,
+       -64.856
+      ],
+      [
+       54.71,
+       -72.676
+      ]
+     ],
+     "fill": "$seam",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       35.85,
+       -15.486
+      ],
+      [
+       40.56,
+       -21.396
+      ],
+      [
+       39.51,
+       -35.046
+      ],
+      [
+       32.45,
+       -55.726
+      ],
+      [
+       20.79,
+       -77.126
+      ],
+      [
+       6.21,
+       -96.186
+      ],
+      [
+       -9.22,
+       -110.126
+      ],
+      [
+       -17.72,
+       -114.136
+      ],
+      [
+       -23.53,
+       -111.336
+      ],
+      [
+       -12.02,
+       -105.916
+      ],
+      [
+       2.52,
+       -92.786
+      ],
+      [
+       16.58,
+       -74.396
+      ],
+      [
+       27.86,
+       -53.706
+      ],
+      [
+       34.57,
+       -34.026
+      ],
+      [
+       35.74,
+       -18.766
+      ],
+      [
+       33.73,
+       -14.476
+      ]
+     ],
+     "fill": "$seam",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       57.5,
+       -60.446
+      ],
+      [
+       53.19,
+       -79.326
+      ],
+      [
+       46.19,
+       -92.156
+      ],
+      [
+       40.95,
+       -99.006
+      ],
+      [
+       35.85,
+       -105.406
+      ],
+      [
+       21.86,
+       -112.136
+      ],
+      [
+       30.79,
+       -104.066
+      ],
+      [
+       41.99,
+       -89.426
+      ],
+      [
+       50.97,
+       -72.946
+      ],
+      [
+       56.31,
+       -57.306
+      ],
+      [
+       56.43,
+       -55.756
+      ]
+     ],
+     "fill": "$seam",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       2.25,
+       -4.386
+      ],
+      [
+       4.02,
+       -8.176
+      ],
+      [
+       2.96,
+       -22.126
+      ],
+      [
+       -2.72,
+       -38.776
+      ],
+      [
+       -12.09,
+       -55.976
+      ],
+      [
+       -23.81,
+       -71.286
+      ],
+      [
+       -36.24,
+       -82.516
+      ],
+      [
+       -48.01,
+       -88.056
+      ],
+      [
+       -49.99,
+       -87.666
+      ],
+      [
+       -51.81,
+       -85.396
+      ],
+      [
+       -52.56,
+       -82.066
+      ],
+      [
+       -48.65,
+       -82.836
+      ],
+      [
+       -39.04,
+       -78.306
+      ],
+      [
+       -27.5,
+       -67.876
+      ],
+      [
+       -16.3,
+       -53.236
+      ],
+      [
+       -7.32,
+       -36.756
+      ],
+      [
+       -1.98,
+       -21.116
+      ],
+      [
+       -1.06,
+       -9.096
+      ],
+      [
+       -3.26,
+       -4.386
+      ]
+     ],
+     "fill": "$seam",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": 2
+  },
+  {
+   "id": "grip",
+   "shapes": [],
+   "parent": "body",
+   "z": 1,
+   "joint": [
+    -9.3,
+    -21.7
+   ]
+  }
+ ],
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "simple",
+  "size_cm": {
+   "h": 24,
+   "w": 24
+  },
+  "id": "basketball",
+  "name": "basketball",
+  "emoji": "1F3C0",
+  "group": "activities",
+  "subgroup": "sport",
+  "tags": [
+   "basketball",
+   "ball",
+   "sport",
+   "hoops",
+   "game",
+   "bounce"
+  ],
+  "kind": "object",
+  "template": "object_rigid",
+  "drawn": "side",
+  "main": "ball",
+  "tier": 1,
+  "aliases": [
+   "basket ball"
+  ],
+  "wear": {
+   "part": "hand_r",
+   "point": "centre",
+   "fit": "held",
+   "self": "grip"
+  }
+ },
+ "views": {
+  "side": {}
+ },
+ "description": "Simple basketball: a 14-facet orange ball with straight-segment seams (two crossing seams and two curved side seams). Rolls in place with spin (the seams turn, the shade and gloss stay lower right / top left); a scene element's bounce fx bounces it on the floor (\"bounce\": {\"times\": 3, \"dx\": 40}). Holdable: attach {\"to\": \"<person>\"} puts it in the hand (asset.wear: its drawing-less grip part on the hand_r centre, fit held (its real size against the holder's); attach keys given override it: part hand_l, fit, behind ...); front view on a front-facing person. Standalone it keeps its own drawing.",
+ "units": 2
+}

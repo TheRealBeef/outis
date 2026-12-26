@@ -1,0 +1,377 @@
+{
+ "name": "Carrot",
+ "kind": "object",
+ "colours": {
+  "orange": "#ff9a2e",
+  "green": "#5cc46a",
+  "line": "#9a4a0e"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    -80.92,
+    0.0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -80.92,
+       0.0
+      ],
+      [
+       -53.42,
+       -33.02
+      ],
+      [
+       -24.47,
+       -64.19
+      ],
+      [
+       5.46,
+       -95.4
+      ],
+      [
+       13.28,
+       -96.82
+      ],
+      [
+       22.63,
+       -94.86
+      ],
+      [
+       36.17,
+       -77.52
+      ],
+      [
+       35.82,
+       -67.98
+      ],
+      [
+       32.54,
+       -60.73
+      ],
+      [
+       -4.98,
+       -39.25
+      ],
+      [
+       -42.23,
+       -18.7
+      ]
+     ],
+     "fill": "$orange",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -71.85,
+       -4.39
+      ],
+      [
+       33.74,
+       -80.65
+      ],
+      [
+       36.17,
+       -77.52
+      ],
+      [
+       35.81,
+       -67.98
+      ],
+      [
+       32.54,
+       -60.73
+      ],
+      [
+       -4.98,
+       -39.24
+      ],
+      [
+       -42.23,
+       -18.69
+      ]
+     ],
+     "fill": "$orange.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -46.32,
+       -28.49
+      ],
+      [
+       -43.57,
+       -30.64
+      ],
+      [
+       -46.1,
+       -33.88
+      ],
+      [
+       -48.86,
+       -31.73
+      ]
+     ],
+     "fill": "$orange.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -21.33,
+       -48.8
+      ],
+      [
+       -18.58,
+       -50.96
+      ],
+      [
+       -22.94,
+       -56.54
+      ],
+      [
+       -25.7,
+       -54.39
+      ]
+     ],
+     "fill": "$orange.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       1.51,
+       -67.31
+      ],
+      [
+       4.27,
+       -69.47
+      ],
+      [
+       -0.79,
+       -75.95
+      ],
+      [
+       -3.55,
+       -73.79
+      ]
+     ],
+     "fill": "$orange.shade",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  },
+  {
+   "id": "prop",
+   "joint": [
+    23.16,
+    -81.32
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       20.03,
+       -84.34
+      ],
+      [
+       27.76,
+       -111.74
+      ],
+      [
+       39.67,
+       -111.24
+      ],
+      [
+       45.49,
+       -125.82
+      ],
+      [
+       69.01,
+       -128.79
+      ],
+      [
+       66.85,
+       -105.18
+      ],
+      [
+       52.49,
+       -98.87
+      ],
+      [
+       53.4,
+       -86.98
+      ],
+      [
+       26.29,
+       -78.29
+      ]
+     ],
+     "fill": "$green",
+     "smooth": false
+    }
+   ],
+   "parent": "body",
+   "std": "prop",
+   "z": -1
+  },
+  {
+   "id": "leaf_near",
+   "joint": [
+    23.16,
+    -81.32
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       22.76,
+       -85.13
+      ],
+      [
+       43.47,
+       -99.22
+      ],
+      [
+       51.22,
+       -92.15
+      ],
+      [
+       63.38,
+       -98.68
+      ],
+      [
+       80.92,
+       -87.39
+      ],
+      [
+       66.11,
+       -72.69
+      ],
+      [
+       52.86,
+       -76.55
+      ],
+      [
+       46.75,
+       -68.03
+      ],
+      [
+       23.56,
+       -77.5
+      ]
+     ],
+     "fill": "$green",
+     "smooth": false
+    }
+   ],
+   "parent": "prop",
+   "z": -2
+  },
+  {
+   "id": "leaf_far",
+   "joint": [
+    23.16,
+    -81.32
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       19.5,
+       -81.44
+      ],
+      [
+       8.94,
+       -102.89
+      ],
+      [
+       16.65,
+       -109.28
+      ],
+      [
+       12.09,
+       -121.64
+      ],
+      [
+       25.1,
+       -136.72
+      ],
+      [
+       37.02,
+       -120.77
+      ],
+      [
+       31.61,
+       -108.76
+      ],
+      [
+       38.86,
+       -101.85
+      ],
+      [
+       26.82,
+       -81.19
+      ]
+     ],
+     "fill": "$green.shade",
+     "smooth": false
+    }
+   ],
+   "parent": "prop",
+   "z": -3
+  }
+ ],
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "simple",
+  "id": "carrot",
+  "name": "carrot",
+  "emoji": "1F955",
+  "group": "food_drink",
+  "subgroup": "food-vegetable",
+  "tags": [
+   "carrot",
+   "vegetable",
+   "food",
+   "orange",
+   "healthy",
+   "garden",
+   "rabbit"
+  ],
+  "kind": "food",
+  "template": "object_rigid",
+  "drawn": "side",
+  "main": "orange",
+  "tier": 1,
+  "size_cm": {
+   "h": 16.5,
+   "w": 19.6,
+   "d": 3.5
+  }
+ },
+ "description": "Simple crisp cut-card carrot lying tilted, tip down on the ground at the left, crown up at the right: orange root with ridges, green leafy top (sways).",
+ "units": 2
+}

@@ -1,7 +1,7 @@
 ---
 name: scheduling-coordination
 description: "Coordinate availability, confirmations, calendar changes, and participant notifications with read-back verification"
-version: 1.0.0
+version: 1.3.0
 category: communication
 tags: [calendar, scheduling, coordination, availability]
 status: published
@@ -12,28 +12,21 @@ created: "2026-08-30T00:00:00Z"
 
 ## When to Use
 
-Use when arranging or changing a meeting across multiple participants, calendars, time zones, or communication channels.
-
-Do not create or modify an event when the user asked only for available options or a draft invitation.
+Arranging or changing a meeting across several participants, calendars or time zones. Only options or a draft invitation asked for: change no event. A reminder for the user is a task, not an event.
 
 ## Procedure
 
-1. Extract participants, duration, date range, time zones, location constraints, and required attendees.
-2. Resolve participant identities and inspect the relevant availability using declared calendar and contact capabilities.
-3. Compute candidate intervals in one explicit reference time zone and reject conflicts or insufficient travel buffers.
-4. Present or draft a small set of viable options when confirmation is still required.
-5. After authorization or recorded participant confirmation, create or update the event once with stable attendee identifiers.
-6. Read the event back and verify title, start, end, time zone, attendees, location, and conferencing details before drafting notifications.
+1. Extract participants, duration, date range, time zones and location; resolve people through entities (ask when a name matches several).
+2. Check availability with `find_tasks` `agenda`; compute candidates in one named time zone, dropping conflicts and too-short buffers.
+3. Unconfirmed: offer a few options or a draft.
+4. Authorized or confirmed: create or update once as a dated task (`change_task` `start` + `duration`); participants, location and call link go in `content`.
+5. Read the returned task back before drafting notifications.
 
 ## Pitfalls
 
-- Do not overwrite or cancel unrelated events to manufacture availability.
-- Do not mix local times without naming the time zone.
-- Do not treat a proposed time as confirmed.
-- Do not create duplicates when an existing event can be updated safely.
+- Moving or cancelling unrelated events; subscribed calendars are read-only.
+- Times without a named time zone; a proposed time treated as confirmed; a duplicate instead of an update.
 
 ## Verification
 
-- The selected interval satisfies duration, availability, and time-zone constraints.
-- The calendar read-back matches the authorized event details.
-- Notifications describe the same confirmed event and remain drafts unless sending was explicitly authorized.
+- The read-back matches the authorized details; notifications stay drafts unless sending was authorized.

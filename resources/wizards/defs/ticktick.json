@@ -1,0 +1,91 @@
+{
+ "_comment": "Connect TickTick (kind setup) with its API token; finishes with POST /api/integrations/ticktick/token (validates the token and runs the first sync), then the sync interval (the choices of the Settings > Integrations TickTick card).",
+ "id": "ticktick",
+ "order": 80,
+ "title": "Connect TickTick",
+ "kind": "setup",
+ "area": "integrations",
+ "description": "Sync your tasks with TickTick using its API token.",
+ "runs_in": "modal",
+ "available": true,
+ "steps": [
+  {
+   "id": "token",
+   "label": "Token",
+   "mode": "static",
+   "questions": [
+    {
+     "id": "token",
+     "question": "TickTick API token (TickTick web: Settings, Account, API token; stored encrypted)",
+     "kind": "text",
+     "secret": true,
+     "allow_note": false
+    }
+   ]
+  },
+  {
+   "id": "sync",
+   "label": "Sync",
+   "mode": "static",
+   "questions": [
+    {
+     "id": "interval",
+     "question": "Sync every",
+     "kind": "dropdown",
+     "default": "2 min",
+     "allow_note": false,
+     "options": [
+      {
+       "label": "Manual only"
+      },
+      {
+       "label": "1 min"
+      },
+      {
+       "label": "2 min"
+      },
+      {
+       "label": "5 min"
+      },
+      {
+       "label": "10 min"
+      },
+      {
+       "label": "15 min"
+      },
+      {
+       "label": "30 min"
+      },
+      {
+       "label": "60 min"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "review",
+   "label": "Review",
+   "mode": "review"
+  }
+ ],
+ "preview": {
+  "kind": "fields",
+  "title": "TickTick",
+  "fields": [
+   {
+    "label": "Token",
+    "from": "token",
+    "secret": true
+   },
+   {
+    "label": "Sync every",
+    "from": "interval"
+   }
+  ]
+ },
+ "finish": {
+  "handler": "ticktick",
+  "label": "Connect and sync"
+ }
+}

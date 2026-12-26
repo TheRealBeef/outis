@@ -1,0 +1,377 @@
+{
+ "name": "Envelope",
+ "kind": "object",
+ "colours": {
+  "paper": "#fbf6ea",
+  "inside": "#e2d6bf",
+  "seal": "#e8443a",
+  "letter": "#ffffff",
+  "text": "#9aa3ad",
+  "trail": "#9aa3ad",
+  "line": "#3a3128"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0,
+    0
+   ],
+   "shapes": [
+    {
+     "shape": "rect",
+     "x": -86.0,
+     "y": -100,
+     "w": 172,
+     "h": 100,
+     "r": 16,
+     "fill": "$paper"
+    },
+    {
+     "shape": "path",
+     "d": "M -74.5 -93.0 Q -78 -95 -74.0 -95.0 L 74.0 -95.0 Q 78 -95 74.5 -93.0 L 8.7 -55.0 Q 0 -50 -8.7 -55.0 Z",
+     "fill": "$inside",
+     "stroke": "none"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  },
+  {
+   "id": "letter",
+   "joint": [
+    0,
+    -100
+   ],
+   "shapes": [],
+   "parent": "body",
+   "z": 1,
+   "swaps": {
+    "sheet": {
+     "shapes": [
+      {
+       "shape": "rect",
+       "x": -56.760000000000005,
+       "y": -136.0,
+       "w": 113.52000000000001,
+       "h": 95.0,
+       "r": 7,
+       "fill": "$letter"
+      },
+      {
+       "shape": "rect",
+       "x": -39.732,
+       "y": -122.0,
+       "w": 74.92320000000001,
+       "h": 5,
+       "r": 2.5,
+       "fill": "$text",
+       "stroke": "none"
+      },
+      {
+       "shape": "rect",
+       "x": -39.732,
+       "y": -111.0,
+       "w": 74.92320000000001,
+       "h": 5,
+       "r": 2.5,
+       "fill": "$text",
+       "stroke": "none"
+      },
+      {
+       "shape": "rect",
+       "x": -39.732,
+       "y": -100.0,
+       "w": 51.084,
+       "h": 5,
+       "r": 2.5,
+       "fill": "$text",
+       "stroke": "none"
+      }
+     ]
+    },
+    "sheet_in": {
+     "shapes": [
+      {
+       "shape": "rect",
+       "x": -56.760000000000005,
+       "y": -106.0,
+       "w": 113.52000000000001,
+       "h": 95.0,
+       "r": 7,
+       "fill": "$letter"
+      },
+      {
+       "shape": "rect",
+       "x": -39.732,
+       "y": -92.0,
+       "w": 74.92320000000001,
+       "h": 5,
+       "r": 2.5,
+       "fill": "$text",
+       "stroke": "none"
+      },
+      {
+       "shape": "rect",
+       "x": -39.732,
+       "y": -81.0,
+       "w": 74.92320000000001,
+       "h": 5,
+       "r": 2.5,
+       "fill": "$text",
+       "stroke": "none"
+      },
+      {
+       "shape": "rect",
+       "x": -39.732,
+       "y": -70.0,
+       "w": 51.084,
+       "h": 5,
+       "r": 2.5,
+       "fill": "$text",
+       "stroke": "none"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "trail",
+   "joint": [
+    -86.0,
+    -50.0
+   ],
+   "shapes": [],
+   "parent": "body",
+   "z": -1,
+   "swaps": {
+    "lines": {
+     "shapes": [
+      {
+       "shape": "capsule",
+       "a": [
+        -146.0,
+        -80.0
+       ],
+       "b": [
+        -100.0,
+        -80.0
+       ],
+       "r": 5,
+       "r2": 5,
+       "fill": "$trail",
+       "stroke": "none"
+      },
+      {
+       "shape": "capsule",
+       "a": [
+        -164.0,
+        -50.0
+       ],
+       "b": [
+        -100.0,
+        -50.0
+       ],
+       "r": 5,
+       "r2": 5,
+       "fill": "$trail",
+       "stroke": "none"
+      },
+      {
+       "shape": "capsule",
+       "a": [
+        -140.0,
+        -20.0
+       ],
+       "b": [
+        -100.0,
+        -20.0
+       ],
+       "r": 5,
+       "r2": 5,
+       "fill": "$trail",
+       "stroke": "none"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "pocket",
+   "joint": [
+    0,
+    0
+   ],
+   "shapes": [
+    {
+     "shape": "path",
+     "d": "M -85.0 -84.0 Q -85 -99 -72.0 -91.5 L -10.4 -56.0 Q 0 -50 10.4 -56.0 L 72.0 -91.5 Q 85 -99 85.0 -84.0 L 85.0 -16.0 Q 85 -1 70.0 -1.0 L -70.0 -1.0 Q -85 -1 -85.0 -16.0 Z",
+     "fill": "$paper",
+     "stroke": "none"
+    },
+    {
+     "shape": "capsule",
+     "a": [
+      -72.0,
+      -10
+     ],
+     "b": [
+      -12.959999999999999,
+      -42.0
+     ],
+     "r": 2.6,
+     "r2": 2.6,
+     "fill": "$paper.shade",
+     "stroke": "none"
+    },
+    {
+     "shape": "capsule",
+     "a": [
+      72.0,
+      -10
+     ],
+     "b": [
+      12.959999999999999,
+      -42.0
+     ],
+     "r": 2.6,
+     "r2": 2.6,
+     "fill": "$paper.shade",
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": 2
+  },
+  {
+   "id": "flap",
+   "joint": [
+    0,
+    -100
+   ],
+   "shapes": [
+    {
+     "shape": "path",
+     "d": "M -75.3 -89.3 Q -80 -93 -74.0 -93.0 L 74.0 -93.0 Q 80 -93 75.3 -89.3 L 12.6 -40.8 Q 0 -31 -12.6 -40.8 Z",
+     "fill": "$paper.shade",
+     "stroke": "none"
+    },
+    {
+     "shape": "path",
+     "d": "M -72.5 -91.0 Q -84 -99 -70.0 -99.0 L 70.0 -99.0 Q 84 -99 72.5 -91.0 L 13.1 -49.2 Q 0 -40 -13.1 -49.2 Z",
+     "fill": "$paper"
+    },
+    {
+     "shape": "path",
+     "d": "M 0.0 -39.6 C -16.9 -50.7 -13.0 -65.7 0.0 -57.9 C 13.0 -65.7 16.9 -50.7 0.0 -39.6 Z",
+     "fill": "$seal",
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": 4,
+   "swaps": {
+    "inside": {
+     "shapes": [
+      {
+       "shape": "path",
+       "d": "M -72.5 -91.0 Q -84 -99 -70.0 -99.0 L 70.0 -99.0 Q 84 -99 72.5 -91.0 L 13.1 -49.2 Q 0 -40 -13.1 -49.2 Z",
+       "fill": "$inside"
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "rounded",
+  "id": "envelope",
+  "name": "envelope",
+  "emoji": "2709",
+  "group": "objects",
+  "subgroup": "mail",
+  "tags": [
+   "envelope",
+   "letter",
+   "mail",
+   "post",
+   "message",
+   "email"
+  ],
+  "kind": "object",
+  "template": "object_rigid",
+  "size_cm": {
+   "h": 11,
+   "w": 22
+  },
+  "drawn": "side",
+  "main": "paper",
+  "tier": 1,
+  "aliases": [
+   "letter",
+   "mail",
+   "incoming envelope",
+   "envelope with arrow"
+  ]
+ },
+ "states": {
+  "closed": {
+   "flap": {
+    "swap": "plain",
+    "scale_y": 1,
+    "z": 4
+   },
+   "letter": {
+    "swap": "plain"
+   },
+   "trail": {
+    "swap": "plain"
+   }
+  },
+  "open": {
+   "flap": {
+    "swap": "inside",
+    "scale_y": -1,
+    "z": 0.5
+   },
+   "letter": {
+    "swap": "sheet"
+   },
+   "trail": {
+    "swap": "plain"
+   }
+  },
+  "sending": {
+   "flap": {
+    "swap": "inside",
+    "scale_y": -1,
+    "z": 0.5
+   },
+   "letter": {
+    "swap": "sheet_in"
+   },
+   "trail": {
+    "swap": "plain"
+   }
+  },
+  "arriving": {
+   "flap": {
+    "swap": "plain",
+    "scale_y": 1,
+    "z": 4
+   },
+   "letter": {
+    "swap": "plain"
+   },
+   "trail": {
+    "swap": "lines"
+   }
+  }
+ },
+ "description": "Rounded white envelope, soft rounded, flap side with a red seal; states closed, open (flap folds up, letter out), sending (letter slides in), arriving (speed lines).",
+ "units": 2
+}

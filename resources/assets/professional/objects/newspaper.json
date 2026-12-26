@@ -1,0 +1,458 @@
+{
+ "name": "Newspaper",
+ "kind": "object",
+ "colours": {
+  "paper": "#f8f6f0",
+  "sheet": "#e4dfd3",
+  "ink": "#3a3f47",
+  "text": "#9b9ea3",
+  "photo": "#a9c3dd",
+  "hill": "#3a7cc4",
+  "sun": "#e2b843",
+  "line": "#4a453d"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0.0,
+    -71.0
+   ],
+   "shapes": [
+    {
+     "shape": "rect",
+     "x": -56.5,
+     "y": -142,
+     "w": 104,
+     "h": 142,
+     "r": 2,
+     "fill": "$paper"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       43.5,
+       -140
+      ],
+      [
+       46.5,
+       -140
+      ],
+      [
+       46.5,
+       -1
+      ],
+      [
+       -54.5,
+       -1
+      ],
+      [
+       -54.5,
+       -3.5
+      ],
+      [
+       43.5,
+       -3.5
+      ]
+     ],
+     "fill": "$paper.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -48.5,
+     "y": -134,
+     "w": 88.0,
+     "h": 12,
+     "r": 1,
+     "fill": "$ink",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -48.5,
+     "y": -119.5,
+     "w": 88.0,
+     "h": 2,
+     "r": 0,
+     "fill": "$ink",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -48.5,
+     "y": -112.9,
+     "w": 72.16,
+     "h": 6,
+     "r": 1,
+     "fill": "$ink",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -48.5,
+     "y": -101.7,
+     "w": 44.0,
+     "h": 38,
+     "r": 1,
+     "fill": "$photo",
+     "stroke": "none"
+    },
+    {
+     "shape": "path",
+     "d": "M -48.5 -73.58 C -37.5 -82.7 -26.5 -83.46000000000001 -17.700000000000003 -78.9 S -8.019999999999996 -80.8 -4.5 -82.7 L -4.5 -63.7 L -48.5 -63.7 Z",
+     "fill": "$hill",
+     "stroke": "none"
+    },
+    {
+     "shape": "ellipse",
+     "cx": -16.82,
+     "cy": -91.82000000000001,
+     "rx": 4,
+     "ry": 4,
+     "rotate": 0,
+     "fill": "$sun",
+     "stroke": "none"
+    },
+    {
+     "shape": "ellipse",
+     "cx": -38.82,
+     "cy": -94.86,
+     "rx": 1.3,
+     "ry": 7,
+     "rotate": 60,
+     "fill": "#ffffff",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": 0.7000000000000002,
+     "y": -101.7,
+     "w": 38.8,
+     "h": 3,
+     "r": 0.8,
+     "fill": "$text",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": 0.7000000000000002,
+     "y": -95.2,
+     "w": 38.8,
+     "h": 3,
+     "r": 0.8,
+     "fill": "$text",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": 0.7000000000000002,
+     "y": -88.7,
+     "w": 38.8,
+     "h": 3,
+     "r": 0.8,
+     "fill": "$text",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": 0.7000000000000002,
+     "y": -82.2,
+     "w": 38.8,
+     "h": 3,
+     "r": 0.8,
+     "fill": "$text",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": 0.7000000000000002,
+     "y": -75.7,
+     "w": 38.8,
+     "h": 3,
+     "r": 0.8,
+     "fill": "$text",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": 0.7000000000000002,
+     "y": -69.2,
+     "w": 38.8,
+     "h": 3,
+     "r": 0.8,
+     "fill": "$text",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -48.5,
+     "y": -59.35,
+     "w": 40.75,
+     "h": 3,
+     "r": 0.8,
+     "fill": "$text",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -1.25,
+     "y": -59.35,
+     "w": 40.75,
+     "h": 3,
+     "r": 0.8,
+     "fill": "$text",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -48.5,
+     "y": -53.30625,
+     "w": 40.75,
+     "h": 3,
+     "r": 0.8,
+     "fill": "$text",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -1.25,
+     "y": -53.30625,
+     "w": 22.4125,
+     "h": 3,
+     "r": 0.8,
+     "fill": "$text",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -48.5,
+     "y": -47.2625,
+     "w": 22.4125,
+     "h": 3,
+     "r": 0.8,
+     "fill": "$text",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -1.25,
+     "y": -47.2625,
+     "w": 40.75,
+     "h": 3,
+     "r": 0.8,
+     "fill": "$text",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -48.5,
+     "y": -41.21875,
+     "w": 40.75,
+     "h": 3,
+     "r": 0.8,
+     "fill": "$text",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -1.25,
+     "y": -41.21875,
+     "w": 40.75,
+     "h": 3,
+     "r": 0.8,
+     "fill": "$text",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -48.5,
+     "y": -35.175,
+     "w": 40.75,
+     "h": 3,
+     "r": 0.8,
+     "fill": "$text",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -1.25,
+     "y": -35.175,
+     "w": 22.4125,
+     "h": 3,
+     "r": 0.8,
+     "fill": "$text",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -48.5,
+     "y": -29.13125,
+     "w": 22.4125,
+     "h": 3,
+     "r": 0.8,
+     "fill": "$text",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -1.25,
+     "y": -29.13125,
+     "w": 40.75,
+     "h": 3,
+     "r": 0.8,
+     "fill": "$text",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -48.5,
+     "y": -23.0875,
+     "w": 40.75,
+     "h": 3,
+     "r": 0.8,
+     "fill": "$text",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -1.25,
+     "y": -23.0875,
+     "w": 40.75,
+     "h": 3,
+     "r": 0.8,
+     "fill": "$text",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -48.5,
+     "y": -17.043750000000003,
+     "w": 40.75,
+     "h": 3,
+     "r": 0.8,
+     "fill": "$text",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -1.25,
+     "y": -17.043750000000003,
+     "w": 22.4125,
+     "h": 3,
+     "r": 0.8,
+     "fill": "$text",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -48.5,
+     "y": -11.0,
+     "w": 22.4125,
+     "h": 3,
+     "r": 0.8,
+     "fill": "$text",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -1.25,
+     "y": -11.0,
+     "w": 40.75,
+     "h": 3,
+     "r": 0.8,
+     "fill": "$text",
+     "stroke": "none"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  },
+  {
+   "id": "back",
+   "joint": [
+    4.5,
+    -71.0
+   ],
+   "shapes": [
+    {
+     "shape": "rect",
+     "x": -47.5,
+     "y": -149,
+     "w": 104,
+     "h": 149,
+     "r": 2,
+     "fill": "$sheet"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       53.0,
+       -147
+      ],
+      [
+       55.5,
+       -147
+      ],
+      [
+       55.5,
+       -1
+      ],
+      [
+       53.0,
+       -1
+      ]
+     ],
+     "fill": "$sheet.shade",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": -1
+  }
+ ],
+ "line": {
+  "colour": "$line",
+  "width": 2
+ },
+ "asset": {
+  "style": "professional",
+  "id": "newspaper",
+  "name": "newspaper",
+  "emoji": "1F4F0",
+  "group": "objects",
+  "subgroup": "book-paper",
+  "tags": [
+   "newspaper",
+   "news",
+   "paper",
+   "press",
+   "headline",
+   "daily",
+   "journal",
+   "article"
+  ],
+  "kind": "object",
+  "template": "object_rigid",
+  "size_cm": {
+   "h": 38,
+   "w": 28.8,
+   "d": 1
+  },
+  "drawn": "front",
+  "main": "paper",
+  "tier": 1,
+  "aliases": [
+   "news",
+   "paper",
+   "daily paper",
+   "press"
+  ]
+ },
+ "description": "Professional newspaper, front view: clean folded off-white front page with a dark masthead, a headline, a blue photo and grey text columns; the inner sheets a shade darker behind it. One rigid piece.",
+ "units": 2
+}

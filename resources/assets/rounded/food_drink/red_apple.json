@@ -1,0 +1,97 @@
+{
+ "name": "Red apple",
+ "kind": "object",
+ "colours": {
+  "apple": "#e8443a",
+  "stem": "#7a4424",
+  "leaf": "#5cc46a",
+  "line": "#5a1410"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0,
+    0
+   ],
+   "shapes": [
+    {
+     "shape": "capsule",
+     "a": [
+      0,
+      -48
+     ],
+     "b": [
+      5,
+      -64
+     ],
+     "r": 3,
+     "r2": 2.6,
+     "fill": "$stem"
+    },
+    {
+     "shape": "path",
+     "d": "M 4 -56 Q 18 -70 32 -64 Q 22 -50 4 -56 Z",
+     "fill": "$leaf"
+    },
+    {
+     "shape": "path",
+     "d": "M 0 -48 Q -14 -58 -28 -52 Q -42 -44 -40 -24 Q -38 -4 -20 0 Q -8 2 0 -2 Q 8 2 20 0 Q 38 -4 40 -24 Q 42 -44 28 -52 Q 14 -58 0 -48 Z",
+     "fill": "$apple"
+    },
+    {
+     "shape": "path",
+     "d": "M 30 -40 Q 40 -26 34 -14 Q 26 -2 12 -1 Q 30 -12 30 -40 Z",
+     "fill": "$apple.shade"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  }
+ ],
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "rounded",
+  "id": "red_apple",
+  "name": "red apple",
+  "emoji": "1F34E",
+  "group": "food_drink",
+  "subgroup": "food-fruit",
+  "tags": [
+   "apple",
+   "fruit",
+   "food",
+   "red",
+   "healthy"
+  ],
+  "kind": "food",
+  "template": "object_rigid",
+  "size_cm": {
+   "h": 10,
+   "w": 12,
+   "d": 12
+  },
+  "drawn": "side",
+  "main": "apple",
+  "tier": 1,
+  "aliases": [
+   "apple"
+  ]
+ },
+ "variants": {
+  "colour": {
+   "green": {
+    "colours": {
+     "apple": "#5cc46a",
+     "leaf": "#3d8f4a",
+     "line": "#254e2a"
+    }
+   }
+  }
+ },
+ "description": "Rounded (picture-book) red apple with a leaf.",
+ "units": 2
+}

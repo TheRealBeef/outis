@@ -1,8 +1,3 @@
-// Settings navigation primitives.
-//
-// This module owns panel activation and sidebar click routing only. Individual
-// panels continue to own their data loading and side effects.
-
 import { DEFAULT_SETTINGS_PANEL_ID, isAdminManagedSettingsTab } from './registry.js';
 
 const _boundModals = new WeakSet();
@@ -37,9 +32,6 @@ export function bindSettingsNavigation(modalEl, options = {}) {
       const tab = button.dataset.settingsTab;
       if (!tab) return;
 
-      // Preserve the existing lazy-admin path: when the admin module accepts
-      // the tab, it owns activation/rendering and the Settings shell does not
-      // perform a second local switch.
       if (
         isAdminManagedSettingsTab(tab)
         && typeof openAdminTab === 'function'

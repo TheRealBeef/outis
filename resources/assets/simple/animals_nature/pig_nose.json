@@ -1,0 +1,383 @@
+{
+ "name": "Pig nose",
+ "kind": "object",
+ "colours": {
+  "snout": "#ff8fa3",
+  "nostril": "#7a2a3c",
+  "line": "#9a3a50"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0.0,
+    -60.85
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       81.14,
+       -47.54
+      ],
+      [
+       80.68,
+       -44.7
+      ],
+      [
+       79.31,
+       -42.16
+      ],
+      [
+       61.23,
+       -18.68
+      ],
+      [
+       59.17,
+       -16.6
+      ],
+      [
+       56.65,
+       -15.11
+      ],
+      [
+       24.49,
+       -1.19
+      ],
+      [
+       21.68,
+       -0.3
+      ],
+      [
+       18.74,
+       0.0
+      ],
+      [
+       -18.74,
+       0.0
+      ],
+      [
+       -21.68,
+       -0.3
+      ],
+      [
+       -24.49,
+       -1.19
+      ],
+      [
+       -56.65,
+       -15.11
+      ],
+      [
+       -59.17,
+       -16.6
+      ],
+      [
+       -61.23,
+       -18.68
+      ],
+      [
+       -79.31,
+       -42.16
+      ],
+      [
+       -80.68,
+       -44.7
+      ],
+      [
+       -81.14,
+       -47.54
+      ],
+      [
+       -81.14,
+       -74.16
+      ],
+      [
+       -80.68,
+       -77.0
+      ],
+      [
+       -79.31,
+       -79.54
+      ],
+      [
+       -61.23,
+       -103.02
+      ],
+      [
+       -59.17,
+       -105.1
+      ],
+      [
+       -56.65,
+       -106.59
+      ],
+      [
+       -24.49,
+       -120.51
+      ],
+      [
+       -21.68,
+       -121.4
+      ],
+      [
+       -18.74,
+       -121.7
+      ],
+      [
+       18.74,
+       -121.7
+      ],
+      [
+       21.68,
+       -121.4
+      ],
+      [
+       24.49,
+       -120.51
+      ],
+      [
+       56.65,
+       -106.59
+      ],
+      [
+       59.17,
+       -105.1
+      ],
+      [
+       61.23,
+       -103.02
+      ],
+      [
+       79.31,
+       -79.54
+      ],
+      [
+       80.68,
+       -77.0
+      ],
+      [
+       81.14,
+       -74.16
+      ]
+     ],
+     "fill": "$snout",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       81.14,
+       -64.34
+      ],
+      [
+       81.14,
+       -47.54
+      ],
+      [
+       80.68,
+       -44.7
+      ],
+      [
+       79.31,
+       -42.16
+      ],
+      [
+       61.23,
+       -18.68
+      ],
+      [
+       59.17,
+       -16.6
+      ],
+      [
+       56.65,
+       -15.11
+      ],
+      [
+       24.49,
+       -1.19
+      ],
+      [
+       21.68,
+       -0.3
+      ],
+      [
+       18.74,
+       0.0
+      ],
+      [
+       -18.74,
+       0.0
+      ],
+      [
+       -21.68,
+       -0.3
+      ],
+      [
+       -24.49,
+       -1.19
+      ],
+      [
+       -25.03,
+       -1.42
+      ]
+     ],
+     "fill": "$snout.shade",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  },
+  {
+   "id": "nostrils",
+   "joint": [
+    0.0,
+    -60.85
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -16.0,
+       -60.85
+      ],
+      [
+       -19.51,
+       -44.59
+      ],
+      [
+       -28.0,
+       -37.85
+      ],
+      [
+       -36.49,
+       -44.59
+      ],
+      [
+       -40.0,
+       -60.85
+      ],
+      [
+       -36.49,
+       -77.11
+      ],
+      [
+       -28.0,
+       -83.85
+      ],
+      [
+       -19.51,
+       -77.11
+      ]
+     ],
+     "fill": "$nostril",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       40.0,
+       -60.85
+      ],
+      [
+       36.49,
+       -44.59
+      ],
+      [
+       28.0,
+       -37.85
+      ],
+      [
+       19.51,
+       -44.59
+      ],
+      [
+       16.0,
+       -60.85
+      ],
+      [
+       19.51,
+       -77.11
+      ],
+      [
+       28.0,
+       -83.85
+      ],
+      [
+       36.49,
+       -77.11
+      ]
+     ],
+     "fill": "$nostril",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": 1
+  }
+ ],
+ "units": 2,
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "simple",
+  "id": "pig_nose",
+  "name": "pig nose",
+  "emoji": "1F43D",
+  "group": "animals_nature",
+  "subgroup": "animal-mammal",
+  "tags": [
+   "pig nose",
+   "snout",
+   "pig",
+   "nose",
+   "oink",
+   "sniff",
+   "farm animal",
+   "piggy"
+  ],
+  "kind": "prop",
+  "template": "object_rigid",
+  "drawn": "front",
+  "main": "snout",
+  "tier": 2,
+  "size_cm": {
+   "h": 6,
+   "w": 8,
+   "d": 4
+  },
+  "aliases": [
+   "pig snout",
+   "snout"
+  ]
+ },
+ "views": {
+  "front": {}
+ },
+ "states": {
+  "plain": {
+   "nostrils": {
+    "scale_x": 1,
+    "scale_y": 1
+   }
+  },
+  "flare": {
+   "nostrils": {
+    "scale_x": 1.22,
+    "scale_y": 1.12
+   }
+  }
+ },
+ "description": "Simple pig nose (snout) seen face-on, like the emoji: a crisp 12-facet cut-card disc with a straight-chord shade and faceted nostrils; a pink oval snout disc, wider than tall, with two dark rose oval nostrils (part nostrils). States: plain, flare (the nostrils widen: a sniff; do flare / plain in turn). Default motion pulse. One rigid disc; for a pig, use the pig rig."
+}

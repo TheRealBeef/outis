@@ -1,0 +1,277 @@
+{
+ "name": "Billed cap",
+ "kind": "object",
+ "colours": {
+  "cap": "#3d8bff",
+  "line": "#255399"
+ },
+ "parts": [
+  {
+   "id": "button",
+   "joint": [
+    0.0,
+    -100
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -8,
+       -97
+      ],
+      [
+       -4.8,
+       -105.6
+      ],
+      [
+       4.8,
+       -105.6
+      ],
+      [
+       8,
+       -97
+      ]
+     ],
+     "fill": "$cap",
+     "smooth": false
+    }
+   ],
+   "parent": "body",
+   "z": -2
+  },
+  {
+   "id": "bill",
+   "joint": [
+    58,
+    -24
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       35.74,
+       -30.99
+      ],
+      [
+       79.85,
+       -30.26
+      ],
+      [
+       117.55,
+       -23.91
+      ],
+      [
+       148.84,
+       -11.78
+      ],
+      [
+       150.8,
+       -7.5
+      ],
+      [
+       143.16,
+       -1.22
+      ],
+      [
+       114.45,
+       -12.31
+      ],
+      [
+       78.82,
+       -18.3
+      ],
+      [
+       36.26,
+       -19.01
+      ]
+     ],
+     "fill": "$cap",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       79.28,
+       -23.68
+      ],
+      [
+       115.85,
+       -17.53
+      ],
+      [
+       145.72,
+       -5.97
+      ],
+      [
+       143.16,
+       -1.22
+      ],
+      [
+       114.45,
+       -12.31
+      ],
+      [
+       78.82,
+       -18.3
+      ]
+     ],
+     "fill": "$cap.shade",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": -1
+  },
+  {
+   "id": "body",
+   "joint": [
+    0.0,
+    -50.0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -76,
+       -2
+      ],
+      [
+       -80,
+       -42.0
+      ],
+      [
+       -60,
+       -80.0
+      ],
+      [
+       -24,
+       -100
+      ],
+      [
+       24,
+       -100
+      ],
+      [
+       54,
+       -78.0
+      ],
+      [
+       70,
+       -42.0
+      ],
+      [
+       66,
+       -20
+      ]
+     ],
+     "fill": "$cap",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -5.28,
+       -10.96
+      ],
+      [
+       64.36,
+       -54.69
+      ],
+      [
+       70,
+       -42.0
+      ],
+      [
+       66,
+       -20
+      ]
+     ],
+     "fill": "$cap.shade",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  },
+  {
+   "id": "wear",
+   "joint": [
+    0.0,
+    -44.016
+   ],
+   "shapes": [],
+   "parent": "body",
+   "z": 1
+  }
+ ],
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "simple",
+  "id": "billed_cap",
+  "name": "billed cap",
+  "emoji": "1F9E2",
+  "group": "objects",
+  "subgroup": "clothing",
+  "tags": [
+   "cap",
+   "baseball cap",
+   "hat",
+   "headwear",
+   "clothing",
+   "wearable",
+   "sport"
+  ],
+  "kind": "object",
+  "template": "object_rigid",
+  "size_cm": {
+   "h": 13,
+   "w": 28,
+   "d": 19
+  },
+  "drawn": "side",
+  "main": "cap",
+  "tier": 1,
+  "aliases": [
+   "baseball cap",
+   "cap",
+   "peaked cap"
+  ],
+  "wear": {
+   "part": "head",
+   "point": "top",
+   "fit": 1.55,
+   "self": "wear"
+  }
+ },
+ "views": {
+  "side": {}
+ },
+ "variants": {
+  "colour": {
+   "blue": {
+    "colours": {
+     "cap": "#3d8bff",
+     "line": "#255399"
+    }
+   },
+   "red": {
+    "colours": {
+     "cap": "#e8443a",
+     "line": "#8c2a24"
+    }
+   }
+  }
+ },
+ "description": "Simple blue baseball cap (billed cap), side view facing right: domed crown with a top button, the bill sticking out to the right; colour variants blue / red. Wearable: attach {\"to\": \"<person>\"} puts it on (asset.wear: its drawing-less wear part on the head top, 1.55 x the head width; attach keys given override it: part hand_l, fit, behind ...); front view on a front-facing person. Standalone it keeps its own drawing.",
+ "units": 2
+}

@@ -1,19 +1,3 @@
-/* 06-admin-settings - part of the former static/style.css.
- *
- * The stylesheet is split by area, but the split is mechanical: rules were
- * moved verbatim and NOT regrouped. The numeric prefix is the load order, and
- * that order is what preserves the cascade. A rule sits in the file its
- * original position fell into, so an area's rules are not all in its file and
- * a file is not only that area's rules.
- *
- * Do not reorder the <link> tags in static/index.html, and do not move a rule
- * between files: with 1,151 redeclarations and 1,886 !important in this
- * cascade, either can change which declaration wins.
- *
- * static/index.html and the PRECACHE list in static/sw.js must agree on this
- * order. tests/test_static_stylesheet_manifest.py and
- * tests/test_css_computed_style_snapshot.py fail if that drifts.
- */
 .admin-slider::before {
   content: '';
   position: absolute;
@@ -24,7 +8,7 @@
   background: var(--panel);
   border-radius: 50%;
   transition: transform 0.08s;
-  box-shadow: 0 1px 2px rgba(0,0,0,0.25);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, calc(0.25 * var(--shadow-strength)));
 }
 .admin-switch input:checked + .admin-slider {
   background: var(--red);
@@ -33,14 +17,13 @@
   transform: translateX(14px);
 }
 
-/* User rows */
 .admin-user-row {
   display: flex;
   flex-direction: column;
-  padding: 10px 12px;
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  margin-bottom: 6px;
+  padding: calc(10px * var(--space-scale)) var(--space-4);
+  border: var(--border-width) solid var(--border);
+  border-radius: var(--radius-md);
+  margin-bottom: calc(6px * var(--space-scale));
   transition: border-color 0.15s;
 }
 .admin-user-row:hover {
@@ -49,10 +32,9 @@
 .admin-user-info {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--space-3);
 }
-.admin-user-name { font-size: 13px; font-weight: 500; }
-/* Privilege panel */
+.admin-user-name { font-size: var(--text-md); font-weight: 500; }
 .admin-priv-panel {
   max-height: 600px;
   transition: max-height 0.3s ease, opacity 0.2s ease, padding 0.2s ease;
@@ -66,29 +48,26 @@
   margin-top: 0 !important;
   border-top: none !important;
 }
-/* Privilege toggle rows */
 .admin-priv-panel [data-priv] {
-  accent-color: var(--accent, var(--red));
+  accent-color: var(--accent);
 }
-/* Section headers */
 .admin-priv-section {
-  font-size: 10px;
+  font-size: calc(10px * var(--font-scale));
   text-transform: uppercase;
   letter-spacing: 0.5px;
   opacity: 0.35;
   font-weight: 600;
-  margin: 10px 0 4px;
+  margin: calc(10px * var(--space-scale)) 0 var(--space-2);
 }
 .admin-priv-section:first-child {
   margin-top: 0;
 }
-/* Model checkbox list */
 .priv-models-list {
   max-height: 150px;
   overflow-y: auto;
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  padding: 4px 6px;
+  border: var(--border-width) solid var(--border);
+  border-radius: calc(6px * var(--radius-scale));
+  padding: var(--space-2) calc(6px * var(--space-scale));
   background: var(--bg);
   scrollbar-width: thin;
 }
@@ -97,30 +76,29 @@
 }
 .priv-models-list::-webkit-scrollbar-thumb {
   background: color-mix(in srgb, var(--fg) 15%, transparent);
-  border-radius: 2px;
+  border-radius: var(--radius-xs);
 }
 .priv-models-list label {
   display: flex;
   align-items: center;
-  gap: 6px;
-  padding: 3px 2px;
-  font-size: 11px;
+  gap: calc(6px * var(--space-scale));
+  padding: calc(3px * var(--space-scale)) var(--space-1);
+  font-size: var(--text-xs);
   cursor: pointer;
-  border-radius: 3px;
+  border-radius: calc(3px * var(--radius-scale));
   transition: background 0.1s;
 }
 .priv-models-list label:hover {
   background: color-mix(in srgb, var(--fg) 5%, transparent);
 }
 .priv-models-list input[type="checkbox"] {
-  accent-color: var(--accent, var(--red));
+  accent-color: var(--accent);
   margin: 0;
   flex-shrink: 0;
 }
-/* All/None links */
 .priv-models-all,
 .priv-models-none {
-  font-size: 10px;
+  font-size: calc(10px * var(--font-scale));
   opacity: 0.5;
   color: var(--fg);
   text-decoration: none;
@@ -132,12 +110,11 @@
   opacity: 1;
 }
 
-/* MCP tool toggles panel */
 .mcp-tools-panel {
   width: 100%;
-  padding: 8px 0 4px;
-  border-top: 1px solid var(--border);
-  margin-top: 8px;
+  padding: var(--space-3) 0 var(--space-2);
+  border-top: var(--border-width) solid var(--border);
+  margin-top: var(--space-3);
   max-height: 600px;
   transition: max-height 0.3s ease, opacity 0.2s ease, padding 0.2s ease;
   overflow: hidden;
@@ -153,17 +130,17 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 6px;
+  margin-bottom: calc(6px * var(--space-scale));
 }
 .mcp-tools-panel .mcp-tools-header span:first-child {
-  font-size: 10px;
+  font-size: calc(10px * var(--font-scale));
   text-transform: uppercase;
   letter-spacing: 0.5px;
   opacity: 0.35;
   font-weight: 600;
 }
 .mcp-tools-panel .mcp-tools-header a {
-  font-size: 10px;
+  font-size: calc(10px * var(--font-scale));
   opacity: 0.5;
   color: var(--fg);
   text-decoration: none;
@@ -176,9 +153,9 @@
 .mcp-tools-list {
   max-height: 200px;
   overflow-y: auto;
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  padding: 4px 6px;
+  border: var(--border-width) solid var(--border);
+  border-radius: calc(6px * var(--radius-scale));
+  padding: var(--space-2) calc(6px * var(--space-scale));
   background: color-mix(in srgb, var(--fg) 3%, transparent);
 }
 .mcp-tools-list::-webkit-scrollbar {
@@ -186,16 +163,16 @@
 }
 .mcp-tools-list::-webkit-scrollbar-thumb {
   background: color-mix(in srgb, var(--fg) 15%, transparent);
-  border-radius: 2px;
+  border-radius: var(--radius-xs);
 }
 .mcp-tools-list label {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 4px 6px;
-  font-size: 11px;
+  gap: var(--space-3);
+  padding: var(--space-2) calc(6px * var(--space-scale));
+  font-size: var(--text-xs);
   cursor: pointer;
-  border-radius: 3px;
+  border-radius: calc(3px * var(--radius-scale));
   min-width: 0;
 }
 .mcp-tools-list label > span {
@@ -209,12 +186,10 @@
   background: color-mix(in srgb, var(--fg) 5%, transparent);
 }
 .mcp-tools-list input[type="checkbox"] {
-  accent-color: var(--accent, var(--red));
+  accent-color: var(--accent);
   margin: 0;
   flex-shrink: 0;
 }
-/* Dot-style toggle (mirrors .note-check-dot) for the Add Models row,
-   replacing the native checkbox while keeping it for click handling. */
 .adm-cb-hidden {
   position: absolute;
   width: 0;
@@ -223,9 +198,6 @@
   pointer-events: none;
 }
 .adm-check-dot {
-  /* Lock the dot to a fixed 12×12 box. The parent rule
-     `.mcp-tools-list label > span { flex: 1 }` was stretching this span
-     to fill the row when it didn't have its own flex override. */
   flex: 0 0 12px !important;
   width: 12px !important;
   height: 12px;
@@ -240,9 +212,9 @@
 .adm-model-row {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--space-3);
   min-height: 28px;
-  padding: 2px 4px;
+  padding: var(--space-1) var(--space-2);
   box-sizing: border-box;
   width: 100%;
 }
@@ -250,7 +222,7 @@
   width: auto;
   min-height: 0;
   padding: 0;
-  margin-right: 5px;
+  margin-right: calc(5px * var(--space-scale));
   flex: 0 0 auto;
   justify-content: flex-start;
   cursor: pointer;
@@ -258,7 +230,7 @@
 .adm-model-label {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--space-3);
   flex: 1 1 auto;
   min-width: 0;
   cursor: pointer;
@@ -273,12 +245,12 @@
 .adm-model-tools-col {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: calc(6px * var(--space-scale));
   flex: 0 0 auto;
   margin-left: auto;
 }
 .adm-model-tools-label {
-  font-size: 10px;
+  font-size: calc(10px * var(--font-scale));
   opacity: 0.45;
   flex-shrink: 0;
   user-select: none;
@@ -288,13 +260,13 @@
   height: 24px;
   min-height: 24px;
   line-height: 22px;
-  font-size: 11px;
-  padding: 0 18px 0 6px;
+  font-size: var(--text-xs);
+  padding: 0 calc(18px * var(--space-scale)) 0 calc(6px * var(--space-scale));
   width: 124px;
   max-width: 130px;
   flex-shrink: 0;
-  border-radius: 4px;
-  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  border: var(--border-width) solid var(--border);
   background-color: var(--select-bg);
   color: var(--select-fg);
   box-sizing: border-box;
@@ -305,19 +277,18 @@
   .admin-tools-select {
     width: 105px;
     max-width: 110px;
-    font-size: 10px;
-    padding: 0 14px 0 4px;
+    font-size: calc(10px * var(--font-scale));
+    padding: 0 calc(14px * var(--space-scale)) 0 var(--space-2);
   }
 }
 .adm-model-row:hover .adm-check-dot {
-  border-color: var(--accent, var(--red));
+  border-color: var(--accent);
   transform: scale(1.15);
 }
 .adm-cb-hidden:checked + .adm-check-dot {
-  background: var(--accent, var(--red));
-  border-color: var(--accent, var(--red));
+  background: var(--accent);
+  border-color: var(--accent);
 }
-/* Added Models bulk selection uses the shared dot, without a check glyph. */
 .adm-endpoint-select-dot {
   flex-basis: 11px !important;
   width: 11px !important;
@@ -325,42 +296,35 @@
   min-width: 11px;
   max-width: 11px;
 }
-/* Disabled endpoints — dim the row but keep the toggle/delete buttons
-   at full opacity so the user can re-enable or remove without squinting. */
 .admin-user-row.admin-ep-disabled { opacity: 0.55; }
 
-
 .admin-user-row.adm-ep-just-added {
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   animation: adm-ep-just-added-glow 2.2s ease-out;
 }
 .admin-user-row.admin-ep-disabled .admin-btn-sm,
 .admin-user-row.admin-ep-disabled .admin-btn-delete,
 .admin-user-row.admin-ep-disabled .admin-badge-off { opacity: 1; }
-/* Local / API subsection labels inside the Endpoints card */
 .adm-ep-section-head {
   display: flex;
   align-items: center;
-  font-size: 10px;
+  font-size: calc(10px * var(--font-scale));
   font-weight: 600;
   letter-spacing: 0.04em;
   text-transform: uppercase;
   color: var(--fg);
   opacity: 0.5;
-  margin-bottom: 4px;
+  margin-bottom: var(--space-2);
 }
 
-/* Collapsible Add-Models subsections (API / Local) — the whole header row
-   acts as a toggle so a long cloud-API form can be tucked away when you
-   only want to paste a local URL. */
 .adm-section-toggle {
   cursor: pointer;
   user-select: none;
   opacity: 0.8;
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  padding: 6px 9px;
-  margin-bottom: 6px;
+  border: var(--border-width) solid var(--border);
+  border-radius: calc(6px * var(--radius-scale));
+  padding: calc(6px * var(--space-scale)) calc(9px * var(--space-scale));
+  margin-bottom: calc(6px * var(--space-scale));
   background: color-mix(in srgb, var(--fg) 4%, transparent);
   transition: border-color 0.12s, background 0.12s, opacity 0.12s;
 }
@@ -370,8 +334,6 @@
   background: color-mix(in srgb, var(--red) 8%, transparent);
 }
 .adm-section-toggle .adm-section-caret { opacity: 0.6; }
-/* When expanded, square off the bottom so the header reads as attached to
-   the form it controls. */
 .adm-add-section:not(.collapsed) .adm-section-toggle {
   border-bottom-left-radius: 0;
   border-bottom-right-radius: 0;
@@ -385,14 +347,14 @@
 .adm-quickstart-toggle {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: calc(6px * var(--space-scale));
   cursor: pointer;
   user-select: none;
   opacity: 0.72;
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  padding: 4px 8px;
-  font-size: 11px;
+  border: var(--border-width) solid var(--border);
+  border-radius: calc(6px * var(--radius-scale));
+  padding: var(--space-2) var(--space-3);
+  font-size: var(--text-xs);
   background: color-mix(in srgb, var(--fg) 3%, transparent);
 }
 .adm-quickstart-toggle:hover {
@@ -402,15 +364,14 @@
 .adm-quickstart-body {
   display: flex;
   align-items: center;
-  gap: 6px;
-  border: 1px solid var(--border);
+  gap: calc(6px * var(--space-scale));
+  border: var(--border-width) solid var(--border);
   border-top: 0;
-  border-radius: 0 0 6px 6px;
-  padding: 6px 8px;
+  border-radius: 0 0 calc(6px * var(--radius-scale)) calc(6px * var(--radius-scale));
+  padding: calc(6px * var(--space-scale)) var(--space-3);
 }
 
-/* Custom provider picker (logo + name) replacing the native <select> */
-.adm-provider-picker { position: relative; margin-bottom: 6px; }
+.adm-provider-picker { position: relative; margin-bottom: calc(6px * var(--space-scale)); }
 .adm-provider-combo {
   display: flex;
   align-items: stretch;
@@ -423,11 +384,11 @@
 }
 .adm-provider-btn {
   width: 100%;
-  display: flex; align-items: center; gap: 8px;
+  display: flex; align-items: center; gap: var(--space-3);
   background: var(--bg); color: var(--fg);
-  border: 1px solid var(--border); border-radius: 6px;
-  padding: 5px 8px; font-family: inherit; font-size: 12px;
-  cursor: pointer; text-align: left;
+  border: var(--border-width) solid var(--border); border-radius: calc(6px * var(--radius-scale));
+  padding: calc(5px * var(--space-scale)) var(--space-3); font-size: var(--text-sm);
+  text-align: left;
 }
 .adm-provider-combo .adm-provider-btn {
   width: 128px;
@@ -438,26 +399,15 @@
   justify-content: space-between;
 }
 .adm-provider-btn:hover { border-color: color-mix(in srgb, var(--fg) 30%, var(--border)); }
-.adm-provider-current { flex: 1; display: flex; align-items: center; gap: 8px; min-width: 0; }
+.adm-provider-current { flex: 1; display: flex; align-items: center; gap: var(--space-3); min-width: 0; }
 .adm-provider-logo {
   width: 14px; height: 14px;
   display: inline-flex; align-items: center; justify-content: center;
   flex-shrink: 0; color: var(--fg); opacity: 0.85;
 }
 .adm-provider-logo svg { width: 14px; height: 14px; }
-/* Pull the settings-select 4px closer to its logo chip so the row
-   reads as logo+select instead of having an extra gap. */
-.adm-model-logo + .settings-select { margin-left: -4px; }
-/* Fallback rows: stretch the model select so the trash button on
-   the right aligns with the right edge of the Endpoint and Model
-   dropdowns above the fallback list. Without flex:1 the model
-   select shrinks to its content and the trash button rides up
-   tight to it. */
+.adm-model-logo + .settings-select { margin-left: calc(-4px * var(--space-scale)); }
 .settings-fallback-row > .settings-select { flex: 1 1 0; min-width: 0; }
-/* Constrain logo SVGs in settings dropdown chips. Many provider
-   icons in providers.js declare only viewBox (no width/height),
-   so without this rule the browser falls back to 300x150 and
-   blows up the row. */
 .settings-fallback-row > span[style*="width:18px"] svg:not([width]),
 .settings-row > span[style*="width:18px"] svg:not([width]),
 span[id$="-logo"] svg:not([width]) {
@@ -477,39 +427,32 @@ span[id$="-logo"] svg:not([width]) {
   position: absolute; top: calc(100% + 4px); left: 0; right: 0; z-index: 100;
   max-height: 280px; overflow-y: auto;
   background: var(--panel);
-  border: 1px solid var(--border); border-radius: 6px;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
-  padding: 4px;
+  border: var(--border-width) solid var(--border); border-radius: calc(6px * var(--radius-scale));
+  box-shadow: 0 4px 16px rgba(0, 0, 0, calc(0.25 * var(--shadow-strength)));
+  padding: var(--space-2);
 }
 .adm-provider-menu.hidden { display: none; }
 .adm-provider-item {
-  display: flex; align-items: center; gap: 8px;
-  padding: 5px 8px; border-radius: 4px;
-  font-size: 12px; cursor: pointer;
+  display: flex; align-items: center; gap: var(--space-3);
+  padding: calc(5px * var(--space-scale)) var(--space-3); border-radius: var(--radius-sm);
+  font-size: var(--text-sm); cursor: pointer;
 }
 .adm-provider-item:hover { background: color-mix(in srgb, var(--fg) 8%, transparent); }
-.adm-provider-item.active { background: color-mix(in srgb, var(--accent, var(--red)) 14%, transparent); }
+.adm-provider-item.active { background: color-mix(in srgb, var(--accent) 14%, transparent); }
 
-/* When the Appearance tab is open, the #settings-modal-opacity slider (in
-   the header) fades the modal so the user can see the rest of the UI react
-   as toggles flip. The fade is applied as a background color-mix in JS
-   (settings.js) rather than element opacity, so the controls/text stay
-   crisp — mirroring the Theme customizer's opacity slider. */
-
-/* Search provider fallback chain — chips + drag-reorder */
 .search-fallback-chain {
   flex: 1; display: flex; align-items: center;
-  flex-wrap: wrap; gap: 6px; min-height: 28px;
+  flex-wrap: wrap; gap: calc(6px * var(--space-scale)); min-height: 28px;
 }
 .search-fb-chip {
-  display: inline-flex; align-items: center; gap: 4px;
-  padding: 3px 4px 3px 6px;
+  display: inline-flex; align-items: center; gap: var(--space-2);
+  padding: calc(3px * var(--space-scale)) var(--space-2) calc(3px * var(--space-scale)) calc(6px * var(--space-scale));
   background: color-mix(in srgb, var(--fg) 6%, transparent);
-  border: 1px solid var(--border); border-radius: 10px;
-  font-size: 11px; cursor: grab; user-select: none;
+  border: var(--border-width) solid var(--border); border-radius: calc(10px * var(--radius-scale));
+  font-size: var(--text-xs); cursor: grab; user-select: none;
 }
 .search-fb-chip.dragging { opacity: 0.4; }
-.search-fb-grip { opacity: 0.35; font-size: 10px; line-height: 1; cursor: grab; }
+.search-fb-grip { opacity: 0.35; font-size: calc(10px * var(--font-scale)); line-height: 1; cursor: grab; }
 .search-fb-logo {
   width: 12px; height: 12px;
   display: inline-flex; align-items: center; justify-content: center;
@@ -519,32 +462,32 @@ span[id$="-logo"] svg:not([width]) {
 .search-fb-remove {
   background: none; border: none; color: var(--fg);
   opacity: 0.45; cursor: pointer;
-  font-size: 14px; line-height: 1; padding: 0 2px;
+  font-size: var(--text-base); line-height: 1; padding: 0 var(--space-1);
   transition: opacity 0.15s, color 0.15s;
 }
 .search-fb-remove:hover { opacity: 1; color: var(--red); }
 .search-fb-add {
   background: var(--bg); color: var(--fg);
-  border: 1px dashed var(--border); border-radius: 10px;
-  padding: 2px 6px; font-family: inherit; font-size: 11px;
+  border: var(--border-width) dashed var(--border); border-radius: calc(10px * var(--radius-scale));
+  padding: var(--space-1) calc(6px * var(--space-scale)); font-family: inherit; font-size: var(--text-xs);
   outline: none; cursor: pointer;
 }
 .search-fb-add:focus,
 .search-fb-add:hover {
-  border-color: var(--accent, var(--red));
+  border-color: var(--accent);
   border-style: solid;
 }
 
 .mcp-tools-search {
   width: 100%;
   box-sizing: border-box;
-  margin-bottom: 6px;
-  padding: 5px 8px;
-  font-size: 11px;
+  margin-bottom: calc(6px * var(--space-scale));
+  padding: calc(5px * var(--space-scale)) var(--space-3);
+  font-size: var(--text-xs);
   font-family: inherit;
   background: color-mix(in srgb, var(--fg) 4%, transparent);
-  border: 1px solid var(--border);
-  border-radius: 4px;
+  border: var(--border-width) solid var(--border);
+  border-radius: var(--radius-sm);
   color: var(--fg);
   outline: none;
 }
@@ -552,16 +495,15 @@ span[id$="-logo"] svg:not([width]) {
   border-color: color-mix(in srgb, var(--accent) 60%, var(--border));
 }
 .mcp-tools-count {
-  font-size: 11px;
+  font-size: var(--text-xs);
   font-weight: 600;
   opacity: 0.7;
 }
 
-/* Badges */
 .admin-badge {
-  font-size: 10px;
-  padding: 2px 6px;
-  border-radius: 4px;
+  font-size: calc(10px * var(--font-scale));
+  padding: var(--space-1) calc(6px * var(--space-scale));
+  border-radius: var(--radius-sm);
   background: color-mix(in srgb, var(--red) 20%, transparent);
   color: var(--red);
   font-weight: 600;
@@ -571,96 +513,83 @@ span[id$="-logo"] svg:not([width]) {
   color: var(--color-error);
 }
 
-/* Buttons */
 .admin-btn-delete {
   background: none;
-  border: 1px solid color-mix(in srgb, var(--color-error) 27%, transparent);
-  color: var(--color-error);
-  padding: 4px 10px;
-  border-radius: 6px;
+  border: var(--border-width) solid color-mix(in srgb, var(--color-error) 55%, transparent);
+  color: color-mix(in srgb, var(--color-error) 82%, var(--fg));
+  padding: var(--space-2) calc(10px * var(--space-scale));
+  border-radius: calc(6px * var(--radius-scale));
   cursor: pointer;
-  font-size: 11px;
+  font-size: var(--text-xs);
   font-family: inherit;
   transition: all 0.15s;
 }
-.admin-btn-delete:hover {
+.admin-btn-delete:hover:not(:disabled) {
   background: var(--color-error);
   border-color: var(--color-error);
-  color: #fff;
+  color: var(--on-accent);
 }
+.admin-btn-delete:disabled { opacity: var(--disabled-opacity); cursor: not-allowed; }
 .admin-btn-add {
-  padding: 4px 10px;
-  border: 1px solid var(--accent, var(--red));
-  border-radius: 6px;
-  background: var(--accent, var(--red));
-  color: var(--bg);
+  padding: var(--space-2) calc(10px * var(--space-scale));
+  border: var(--border-width) solid var(--accent);
+  border-radius: calc(6px * var(--radius-scale));
+  background: var(--accent);
+  color: var(--on-accent);
   cursor: pointer;
   font-weight: 600;
-  font-size: 11px;
+  font-size: var(--text-xs);
   font-family: inherit;
   box-sizing: border-box;
   transition: opacity 0.15s, background 0.15s, border-color 0.15s;
 }
 .admin-btn-add:hover {
-  background: var(--accent, var(--red));
-  border-color: var(--accent, var(--red));
+  background: var(--accent);
+  border-color: var(--accent);
   opacity: 0.9;
 }
-.admin-btn-add:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-}
+.admin-btn-add:disabled { cursor: not-allowed; }
 .admin-btn-sm {
-  padding: 3px 8px;
-  border: 1px solid var(--border);
-  border-radius: 6px;
+  padding: calc(3px * var(--space-scale)) var(--space-3);
+  border: var(--border-width) solid var(--border);
+  border-radius: calc(6px * var(--radius-scale));
   background: var(--panel);
   color: var(--fg);
   cursor: pointer;
-  font-size: 11px;
+  font-size: var(--text-xs);
 }
 .admin-btn-sm:hover {
-  background: var(--border);
+  background: color-mix(in srgb, var(--red) 10%, var(--panel));
   border-color: var(--red);
 }
-.admin-spinner {
-  display: inline-block;
-  width: 12px;
-  height: 12px;
-  border: 2px solid var(--border);
-  border-top-color: var(--red);
-  border-radius: 50%;
-  animation: admin-spin 0.6s linear infinite;
-  vertical-align: -2px;
-  margin-right: 2px;
-}
+.admin-btn-sm:disabled { opacity: var(--disabled-opacity); cursor: not-allowed; }
+.admin-btn-sm:disabled:hover { background: var(--panel); border-color: var(--border); }
 
-/* Forms */
 .admin-add-form {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
-  margin-top: 8px;
+  gap: calc(6px * var(--space-scale));
+  margin-top: var(--space-3);
 }
-.admin-add-form input {
+.admin-add-form input:not([type="checkbox"]) {
   flex: 1;
   min-width: 120px;
-  padding: 5px 8px;
+  padding: calc(5px * var(--space-scale)) var(--space-3);
   height: 32px;
   box-sizing: border-box;
   background: var(--bg);
-  border: 1px solid var(--border);
-  border-radius: 6px;
+  border: var(--border-width) solid var(--border);
+  border-radius: calc(6px * var(--radius-scale));
   color: var(--fg);
   font-family: inherit;
-  font-size: 12px;
+  font-size: var(--text-sm);
 }
 .admin-add-form input:focus { outline: none; border-color: var(--red); }
 .admin-switch-inline {
   display: flex;
   align-items: center;
-  gap: 6px;
-  font-size: 11px;
+  gap: calc(6px * var(--space-scale));
+  font-size: var(--text-xs);
   color: color-mix(in srgb, var(--fg) 60%, transparent);
   cursor: default;
 }
@@ -668,30 +597,28 @@ span[id$="-logo"] svg:not([width]) {
 .admin-model-form {
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  margin-bottom: 8px;
+  gap: calc(6px * var(--space-scale));
+  margin-bottom: var(--space-3);
 }
 .admin-model-form input,
 .admin-model-form select {
-  padding: 5px 8px;
+  padding: calc(5px * var(--space-scale)) var(--space-3);
   background: var(--bg);
-  border: 1px solid var(--border);
-  border-radius: 6px;
+  border: var(--border-width) solid var(--border);
+  border-radius: calc(6px * var(--radius-scale));
   color: var(--fg);
-  font-size: 12px;
+  font-size: var(--text-sm);
 }
 .admin-model-form input:focus { outline: none; border-color: var(--red); }
 .admin-model-form-row {
   display: flex;
-  gap: 6px;
-  flex-wrap: wrap;       /* let buttons drop to a new row on narrow widths
-                             instead of overflowing the modal */
+  gap: calc(6px * var(--space-scale));
+  flex-wrap: wrap;
   align-items: center;
 }
 .admin-model-form-row input {
-  flex: 1 1 180px;       /* api-key input takes the long axis but allows
-                             dropping below the buttons at small widths */
-  min-width: 0;          /* don't refuse to shrink past content width */
+  flex: 1 1 180px;
+  min-width: 0;
 }
 .admin-model-form-row select {
   flex: 0 0 auto;
@@ -700,210 +627,92 @@ span[id$="-logo"] svg:not([width]) {
   flex: 0 0 auto;
   white-space: nowrap;
 }
-/* On narrow screens, give buttons their own row + push the Add button
-   to the right so it remains the obvious primary action. */
 @media (max-width: 540px) {
   .admin-model-form-row input { flex-basis: 100%; }
   .admin-model-form-row .admin-btn-add { margin-left: auto; }
 }
 .adm-ep-inline-msg {
   min-height: 16px;
-  margin-top: 5px;
-  font-size: 11px;
+  margin-top: calc(5px * var(--space-scale));
+  font-size: var(--text-xs);
 }
 
-/* Endpoint items */
 .admin-ep-item {
   display: flex;
   align-items: center;
-  gap: 6px;
-  padding: 6px 8px;
+  gap: calc(6px * var(--space-scale));
+  padding: calc(6px * var(--space-scale)) var(--space-3);
   background: var(--bg);
-  border-radius: 6px;
-  margin-bottom: 4px;
-  font-size: 12px;
+  border-radius: calc(6px * var(--radius-scale));
+  margin-bottom: var(--space-2);
+  font-size: var(--text-sm);
 }
 .admin-ep-info { flex: 1; overflow: hidden; }
 .admin-ep-name { color: var(--fg); font-weight: 500; }
 .admin-ep-detail {
   color: color-mix(in srgb, var(--fg) 40%, transparent);
-  font-size: 10px;
+  font-size: calc(10px * var(--font-scale));
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  margin-top: -4px;
+  margin-top: calc(-4px * var(--space-scale));
 }
 
-/* Settings panel — tint each card's h2 title icon with the user's accent
-   colour. Direct-child selector (`> h2 > svg`) so SVGs nested inside
-   header buttons (Test, kebab, etc.) are untouched. Each title icon uses
-   stroke="currentColor", so setting color propagates; existing inline
-   opacity:0.6 stays so the tint reads soft. */
-/* Selected integration card — class beats inline borderColor reset */
-.intg-card.intg-card-active { border-color: var(--accent, var(--red)) !important; }
-
-/* Edge-dock resize handle: invisible at rest, accent stripe animates in
-   on hover. Inline background:transparent + transition come from
-   modalSnap.js; this rule paints the accent gradient on hover, beating
-   the inline style with !important. */
-.edge-dock-resize-handle-left:hover {
-  background: linear-gradient(to right, transparent 0 3px, color-mix(in srgb, var(--accent, var(--red)) 35%, transparent) 3px 7px, transparent 7px 10px) !important;
-}
-.edge-dock-resize-handle-right:hover {
-  background: linear-gradient(to left, transparent 0 3px, color-mix(in srgb, var(--accent, var(--red)) 35%, transparent) 3px 7px, transparent 7px 10px) !important;
-}
+.intg-card.intg-card-active { border-color: var(--accent) !important; }
 
 [data-settings-panel] .admin-card > h2 > svg,
 #theme-popup .admin-card > h2 > svg,
-[data-settings-panel="added-models"] .adm-ep-section-head > svg {
-  color: var(--accent, var(--red));
+[data-settings-panel="hosts"] .adm-ep-section-head > svg {
+  color: var(--accent);
 }
 .admin-ep-actions {
   display: flex;
-  gap: 4px;
+  gap: var(--space-2);
   flex-shrink: 0;
 }
 
-/* Status messages */
-.admin-error { color: var(--color-error); font-size: 11px; margin-top: 4px; }
-.admin-success { color: var(--color-success); font-size: 11px; margin-top: 4px; }
-.admin-empty {
-  color: color-mix(in srgb, var(--fg) 40%, transparent);
-  font-size: 12px;
-  padding: 10px 0;
-  text-align: center;
-}
-/* Endpoint-list empty states ("No endpoints configured" / "None") get a
-   left-aligned, accent-colored treatment so they read as "this row is your
-   placeholder, click Add" rather than a centered "nothing here" grey blob. */
-#adm-epList-local .admin-empty,
-#adm-epList-api .admin-empty {
-  text-align: left;
-  padding: 8px 4px;
-  color: var(--accent-primary, var(--accent, var(--red)));
-}
+.admin-error { color: var(--color-error); font-size: var(--text-xs); margin-top: var(--space-2); }
+.admin-success { color: var(--color-success); font-size: var(--text-xs); margin-top: var(--space-2); }
 
-/* RAG upload zone */
-.admin-rag-upload-zone {
-  border: 2px dashed var(--border);
-  border-radius: 8px;
-  padding: 14px;
-  text-align: center;
-  cursor: pointer;
-  transition: border-color 0.2s, background 0.2s;
-  margin-bottom: 8px;
-}
-.admin-rag-upload-zone:hover,
-.admin-rag-upload-zone.dragover {
-  border-color: var(--red);
-  background: color-mix(in srgb, var(--red) 7%, transparent);
-}
-.admin-rag-upload-zone p {
-  color: color-mix(in srgb, var(--fg) 50%, transparent);
-  font-size: 11px;
-  margin-top: 4px;
-}
-.admin-rag-icon { font-size: 18px; }
-.admin-rag-dir-row {
-  display: flex;
-  gap: 6px;
-  margin-bottom: 8px;
-}
-.admin-rag-dir-row input {
-  flex: 1;
-  padding: 5px 8px;
-  background: var(--bg);
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  color: var(--fg);
-  font-size: 12px;
-}
-.admin-rag-dir-row input:focus { outline: none; border-color: var(--red); }
-.admin-rag-dir-row button {
-  padding: 5px 8px;
-  border: none;
-  border-radius: 6px;
-  background: var(--red);
-  color: #fff;
-  cursor: pointer;
-  font-size: 12px;
-  white-space: nowrap;
-}
-.admin-rag-toolbar {
-  display: flex;
-  justify-content: flex-end;
-  margin-bottom: 6px;
-}
-.admin-rag-section-label {
-  font-size: 10px;
-  color: color-mix(in srgb, var(--fg) 50%, transparent);
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  margin: 8px 0 4px;
-}
-.admin-rag-item {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 6px 8px;
-  background: var(--bg);
-  border-radius: 6px;
-  margin-bottom: 4px;
-  font-size: 12px;
-}
-.admin-rag-item-name {
-  flex: 1;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  color: var(--fg);
-}
-.admin-rag-item-meta {
-  color: color-mix(in srgb, var(--fg) 40%, transparent);
-  font-size: 10px;
-  margin: 0 6px;
-  flex-shrink: 0;
-}
-.admin-rag-status {
-  font-size: 11px;
-  color: color-mix(in srgb, var(--fg) 50%, transparent);
-  margin-top: 6px;
-}
-
-/* Token reveal */
 .admin-token-reveal {
-  margin-top: 8px;
-  padding: 8px;
+  margin-top: var(--space-3);
+  padding: var(--space-3);
   background: color-mix(in srgb, var(--red) 8%, var(--bg));
-  border: 1px solid color-mix(in srgb, var(--red) 25%, var(--border));
-  border-radius: 8px;
+  border: var(--border-width) solid color-mix(in srgb, var(--red) 25%, var(--border));
+  border-radius: var(--radius-md);
 }
 
-/* Selects in admin cards */
 .admin-card select {
   background: var(--bg);
-  border: 1px solid var(--border);
-  border-radius: 6px;
+  border: var(--border-width) solid var(--border);
+  border-radius: calc(6px * var(--radius-scale));
   color: var(--fg);
-  font-size: 12px;
+  font-size: var(--text-sm);
 }
 .admin-card input {
   font-family: inherit;
-  font-size: 12px;
+  font-size: var(--text-sm);
 }
 .admin-card label {
-  font-size: 12px;
+  font-size: var(--text-sm);
 }
 
-/* ---- Document Library ---- */
+/* ── Document Library ── */
 
 .doclib-modal-content {
-  width: min(600px, 92vw);
+  width: min(960px, 92vw);
   max-height: 85vh;
-  font-size: 12px;
+  font-size: var(--text-sm);
   background: var(--bg);
 }
-/* Anchor doclib modal to top so only the bottom edge moves on resize */
+.email-lib-modal-content {
+  width: min(720px, 92vw);
+  max-height: 85vh;
+  font-size: var(--text-sm);
+  background: var(--bg);
+}
+.email-lib-modal-content .modal-header h4 { font-size: 1rem; }
+.email-reader-tab-content { display: flex; flex-direction: column; }
 #doclib-modal {
   align-items: flex-start;
   padding-top: 8vh;
@@ -911,53 +720,41 @@ span[id$="-logo"] svg:not([width]) {
 .doclib-modal-content .modal-header h4 {
   font-size: 1rem;
 }
-/* The "open in new tab" email modal inherited the 1rem doclib header, which
-   read way bigger than the email subject in the regular (inline) reader. Pin
-   it smaller so the two views are consistent. */
 .email-reader-tab-modal .modal-header h4 {
-  font-size: 13px;
+  font-size: var(--text-md);
   font-weight: 600;
 }
-/* Match the sticky modal-header to the doclib modal-content body color
-   (var(--bg)) instead of the global var(--panel) default — otherwise the
-   header reads as a darker stripe above the email list. */
 .doclib-modal-content > .modal-header {
   background: var(--bg);
 }
 .doclib-stats {
-  font-size: 11px;
-  color: var(--fg-muted);
-  margin-bottom: 8px;
-}
-.doclib-toolbar {
-  display: flex;
-  gap: 8px;
-  margin-bottom: 8px;
-  align-items: center;
+  font-size: var(--text-xs);
+  color: var(--color-muted);
+  margin-bottom: var(--space-3);
 }
 .doclib-search {
   flex: 1;
-  padding: 6px 8px;
+  padding: calc(6px * var(--space-scale)) var(--space-3);
   background: var(--bg);
-  border: 1px solid var(--border);
-  border-radius: 6px;
+  border: var(--border-width) solid var(--border);
+  border-radius: calc(6px * var(--radius-scale));
   color: var(--fg);
-  font-size: 12px;
+  font-size: var(--text-sm);
   font-family: inherit;
   outline: none;
   transition: border-color 0.15s;
 }
-#archive-select-btn { height: auto; padding: 5px 8px; }
+#archive-select-btn { height: auto; padding: calc(5px * var(--space-scale)) var(--space-3); }
 .doclib-search:focus {
   border-color: var(--red);
 }
 .doclib-sort {
-  padding: 6px 8px;
+  padding: calc(6px * var(--space-scale)) var(--space-3);
   background: var(--bg);
-  border: 1px solid var(--border);
-  border-radius: 6px;
+  border: var(--border-width) solid var(--border);
+  border-radius: calc(6px * var(--radius-scale));
   color: var(--fg);
-  font-size: 12px;
+  font-size: var(--text-sm);
   font-family: inherit;
   outline: none;
   cursor: pointer;
@@ -965,16 +762,16 @@ span[id$="-logo"] svg:not([width]) {
 .doclib-chips {
   display: flex;
   flex-wrap: wrap;
-  gap: 4px;
-  margin-bottom: 8px;
+  gap: var(--space-2);
+  margin-bottom: var(--space-3);
 }
 .doclib-chip {
-  padding: 2px 10px;
-  border-radius: 12px;
-  font-size: 10px;
-  border: 1px solid var(--border);
+  padding: var(--space-1) calc(10px * var(--space-scale));
+  border-radius: var(--radius-lg);
+  font-size: calc(10px * var(--font-scale));
+  border: var(--border-width) solid var(--border);
   background: transparent;
-  color: var(--fg-muted);
+  color: var(--color-muted);
   cursor: pointer;
   user-select: none;
   transition: background 0.15s, border-color 0.15s;
@@ -987,18 +784,15 @@ span[id$="-logo"] svg:not([width]) {
   border-color: color-mix(in srgb, var(--red) 40%, transparent);
   color: var(--red);
 }
-/* Document library — language chip row */
 .doclib-lang-chips {
   display: flex;
   flex-wrap: wrap;
-  gap: 4px;
-  padding: 2px 0;
+  gap: var(--space-2);
+  padding: var(--space-1) 0;
   max-height: 52px;
   overflow-y: auto;
 }
 .doclib-lang-chips:empty { display: none; }
-/* Mobile: keep tag chips on ONE row and scroll horizontally instead of wrapping
-   into a tall multi-line block (Serve, library — anywhere .doclib-lang-chips is used). */
 @media (max-width: 768px) {
   .doclib-lang-chips {
     flex-wrap: nowrap;
@@ -1011,24 +805,16 @@ span[id$="-logo"] svg:not([width]) {
   .doclib-lang-chips::-webkit-scrollbar { display: none; }
   .doclib-lang-chips > * { flex-shrink: 0; }
 }
-#doclib-tidy-btn, #doclib-select-btn, #doclib-chats-tidy-btn {
-  position: relative;
-  top: -3px;
-}
-/* Document library — list layout */
 .doclib-grid {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: var(--space-2);
   max-height: 400px;
   overflow-y: auto;
   padding: 0;
   position: relative;
 }
 
-/* Gallery grid domino-in cascade on open — same recipe as the document/email
-   libraries. Applied to #gallery-grid in gallery.js on the first render after
-   each open, removed after the longest delay so re-renders feel instant. */
 .gallery-just-opened > .gallery-card {
   animation: section-domino-in 0.36s cubic-bezier(0.22, 1.61, 0.36, 1) backwards;
 }
@@ -1054,38 +840,31 @@ span[id$="-logo"] svg:not([width]) {
 .gallery-just-opened > :nth-child(20) { animation-delay: 0.40s; }
 .gallery-just-opened > :nth-child(n+21) { animation-delay: 0.42s; }
 
-/* Tasks list domino-in cascade on open — mirrors gallery / doclib. Applied to
-   #tasks-list in tasks.js on the first render after each open, removed after
-   the longest delay so re-renders feel instant. */
-.tasks-just-opened > .task-card {
+.automations-just-opened > .automation-card {
   animation: section-domino-in 0.36s cubic-bezier(0.22, 1.61, 0.36, 1) backwards;
 }
-.tasks-just-opened > :nth-child(1)  { animation-delay: 0.02s; }
-.tasks-just-opened > :nth-child(2)  { animation-delay: 0.04s; }
-.tasks-just-opened > :nth-child(3)  { animation-delay: 0.06s; }
-.tasks-just-opened > :nth-child(4)  { animation-delay: 0.08s; }
-.tasks-just-opened > :nth-child(5)  { animation-delay: 0.10s; }
-.tasks-just-opened > :nth-child(6)  { animation-delay: 0.12s; }
-.tasks-just-opened > :nth-child(7)  { animation-delay: 0.14s; }
-.tasks-just-opened > :nth-child(8)  { animation-delay: 0.16s; }
-.tasks-just-opened > :nth-child(9)  { animation-delay: 0.18s; }
-.tasks-just-opened > :nth-child(10) { animation-delay: 0.20s; }
-.tasks-just-opened > :nth-child(11) { animation-delay: 0.22s; }
-.tasks-just-opened > :nth-child(12) { animation-delay: 0.24s; }
-.tasks-just-opened > :nth-child(13) { animation-delay: 0.26s; }
-.tasks-just-opened > :nth-child(14) { animation-delay: 0.28s; }
-.tasks-just-opened > :nth-child(15) { animation-delay: 0.30s; }
-.tasks-just-opened > :nth-child(16) { animation-delay: 0.32s; }
-.tasks-just-opened > :nth-child(17) { animation-delay: 0.34s; }
-.tasks-just-opened > :nth-child(18) { animation-delay: 0.36s; }
-.tasks-just-opened > :nth-child(19) { animation-delay: 0.38s; }
-.tasks-just-opened > :nth-child(20) { animation-delay: 0.40s; }
-.tasks-just-opened > :nth-child(n+21) { animation-delay: 0.42s; }
+.automations-just-opened > :nth-child(1)  { animation-delay: 0.02s; }
+.automations-just-opened > :nth-child(2)  { animation-delay: 0.04s; }
+.automations-just-opened > :nth-child(3)  { animation-delay: 0.06s; }
+.automations-just-opened > :nth-child(4)  { animation-delay: 0.08s; }
+.automations-just-opened > :nth-child(5)  { animation-delay: 0.10s; }
+.automations-just-opened > :nth-child(6)  { animation-delay: 0.12s; }
+.automations-just-opened > :nth-child(7)  { animation-delay: 0.14s; }
+.automations-just-opened > :nth-child(8)  { animation-delay: 0.16s; }
+.automations-just-opened > :nth-child(9)  { animation-delay: 0.18s; }
+.automations-just-opened > :nth-child(10) { animation-delay: 0.20s; }
+.automations-just-opened > :nth-child(11) { animation-delay: 0.22s; }
+.automations-just-opened > :nth-child(12) { animation-delay: 0.24s; }
+.automations-just-opened > :nth-child(13) { animation-delay: 0.26s; }
+.automations-just-opened > :nth-child(14) { animation-delay: 0.28s; }
+.automations-just-opened > :nth-child(15) { animation-delay: 0.30s; }
+.automations-just-opened > :nth-child(16) { animation-delay: 0.32s; }
+.automations-just-opened > :nth-child(17) { animation-delay: 0.34s; }
+.automations-just-opened > :nth-child(18) { animation-delay: 0.36s; }
+.automations-just-opened > :nth-child(19) { animation-delay: 0.38s; }
+.automations-just-opened > :nth-child(20) { animation-delay: 0.40s; }
+.automations-just-opened > :nth-child(n+21) { animation-delay: 0.42s; }
 
-/* Document library cascade — same recipe as email library, applied per-tab
-   the first time content loads (chats / archive / research / documents).
-   Module-level Set in documentLibrary.js prevents re-firing on tab swaps
-   or filter/sort re-renders within the same page session. */
 .doclib-just-opened > .memory-item,
 .doclib-just-opened > .doclib-card {
   animation: section-domino-in 0.36s cubic-bezier(0.22, 1.61, 0.36, 1) backwards;
@@ -1112,10 +891,6 @@ span[id$="-logo"] svg:not([width]) {
 .doclib-just-opened > :nth-child(20) { animation-delay: 0.40s; }
 .doclib-just-opened > :nth-child(n+21) { animation-delay: 0.42s; }
 
-/* Domino cascade on first open of the email library — mirrors the sidebar
-   .section-just-expanded recipe so list items spring in staggered. Class
-   is applied to #email-lib-grid in emailLibrary.js on the first render
-   only, then removed after the longest delay so re-renders feel instant. */
 .email-lib-just-opened :is(.doclib-card, .date-section-header) {
   animation: section-domino-in 0.36s cubic-bezier(0.22, 1.61, 0.36, 1) backwards;
 }
@@ -1139,15 +914,8 @@ span[id$="-logo"] svg:not([width]) {
 .email-lib-just-opened :is(.doclib-card, .date-section-header):nth-child(18) { animation-delay: 0.36s; }
 .email-lib-just-opened :is(.doclib-card, .date-section-header):nth-child(19) { animation-delay: 0.38s; }
 .email-lib-just-opened :is(.doclib-card, .date-section-header):nth-child(20) { animation-delay: 0.40s; }
-/* Cap the cascade at 20 — beyond that they animate together so opening a
-   long inbox doesn't take forever to settle. */
 .email-lib-just-opened :is(.doclib-card, .date-section-header):nth-child(n+21) { animation-delay: 0.42s; }
 
-/* Inside the email library modal, the grid needs to grow with the modal —
-   but `flex: 1 1 0` collapses to 0 when the parent isn't height-constrained
-   (which is the non-fullscreen default). Use `auto` basis + a sensible
-   `min-height` floor so it shows ~400px naturally and absorbs more when
-   the modal is resized / fullscreened. */
 #email-lib-modal .doclib-grid {
   max-height: none;
   height: auto;
@@ -1155,25 +923,16 @@ span[id$="-logo"] svg:not([width]) {
   min-height: 400px;
 }
 
-/* ── Mobile compose FAB (email) ──
-   Replaces the top-right "New" button on phones with a round mail-icon button
-   bottom-right that collapses to a circle while the list scrolls and springs
-   back out to "New" when scrolling stops. Desktop is unchanged. */
 .email-lib-fab { display: none; }
 @media (max-width: 768px) {
-  /* The absolute FAB anchors to the email panel card. */
   #email-lib-modal .admin-card { position: relative; }
-  /* Hide the toolbar "New" button — the FAB is the mobile entry point. */
   #email-lib-compose-btn { display: none; }
 
   #email-lib-modal .email-lib-fab {
     --fab-size: 56px;
     display: flex;
     align-items: center;
-    gap: 9px;
-    /* Hidden until the email list has rendered; JS adds .fab-revealed to pop
-       it in (scale-from-center). Avoids the button flashing at the top and
-       sliding down before _positionFab() places it. */
+    gap: calc(9px * var(--space-scale));
     transform: scale(0);
     opacity: 0;
     transform-origin: center center;
@@ -1182,20 +941,19 @@ span[id$="-logo"] svg:not([width]) {
     bottom: calc(18px + env(safe-area-inset-bottom, 0px));
     height: var(--fab-size);
     min-width: var(--fab-size);
-    padding: 0 20px 0 18px;
+    padding: 0 calc(20px * var(--space-scale)) 0 calc(18px * var(--space-scale));
     border: none;
     border-radius: 999px;
-    background: var(--accent-primary, var(--red));
-    color: #fff;
+    background: var(--accent-primary);
+    color: var(--on-accent);
     font-family: inherit;
-    font-size: 15px;
+    font-size: calc(15px * var(--font-scale));
     font-weight: 600;
     line-height: 1;
     cursor: pointer;
-    box-shadow: 0 6px 18px rgba(0,0,0,.38), 0 2px 6px rgba(0,0,0,.28);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, calc(0.38 * var(--shadow-strength))), 0 2px 6px rgba(0, 0, 0, calc(0.28 * var(--shadow-strength)));
     z-index: 30;
     pointer-events: auto;
-    /* This (base) transition governs the EXPAND — slower + graceful. */
     transition:
       padding 420ms cubic-bezier(0.22, 1, 0.36, 1),
       box-shadow 240ms ease,
@@ -1209,17 +967,12 @@ span[id$="-logo"] svg:not([width]) {
     white-space: nowrap;
     max-width: 120px;
     opacity: 1;
-    /* EXPAND timing — label eases out a touch after the width opens up. */
     transition:
       max-width 420ms cubic-bezier(0.22, 1, 0.36, 1),
       opacity 300ms 60ms cubic-bezier(0.22, 1, 0.36, 1),
       margin 420ms cubic-bezier(0.22, 1, 0.36, 1);
   }
-  /* Collapsed (while scrolling) → pure circle, icon only. We DON'T set an
-     explicit width: the container is auto-width and shrinks smoothly as the
-     padding + label max-width animate (min-width keeps it circular). Setting a
-     fixed width here made the collapse snap, since auto↔px width can't tween.
-     This (.collapsed) transition governs the COLLAPSE — kept snappy. */
+  /* Collapsed: circle, auto width (px width won't tween) */
   #email-lib-modal .email-lib-fab.collapsed {
     padding: 0;
     justify-content: center;
@@ -1231,15 +984,12 @@ span[id$="-logo"] svg:not([width]) {
   #email-lib-modal .email-lib-fab.collapsed .email-lib-fab-label {
     max-width: 0;
     opacity: 0;
-    margin-left: -9px;
+    margin-left: calc(-9px * var(--space-scale));
     transition:
       max-width 230ms cubic-bezier(0.4, 0, 0.2, 1),
       opacity 150ms cubic-bezier(0.4, 0, 0.2, 1),
       margin 230ms cubic-bezier(0.4, 0, 0.2, 1);
   }
-  /* Entrance: circle-expand-from-middle pop, played once when revealed. No
-     `forwards` fill so the resting transform (scale 1) comes from this rule —
-     that keeps the :active press transform working afterwards. */
   #email-lib-modal .email-lib-fab.fab-revealed {
     transform: scale(1);
     opacity: 1;
@@ -1248,7 +998,7 @@ span[id$="-logo"] svg:not([width]) {
   #email-lib-modal .email-lib-fab:active {
     transform: scale(0.93);
     filter: brightness(0.92);
-    box-shadow: 0 3px 10px rgba(0,0,0,.4);
+    box-shadow: 0 3px 10px rgba(0, 0, 0, calc(0.4 * var(--shadow-strength)));
   }
 }
 @keyframes emailFabPop {
@@ -1261,62 +1011,37 @@ span[id$="-logo"] svg:not([width]) {
   #email-lib-modal .email-lib-fab .email-lib-fab-label { transition-duration: 1ms; }
   #email-lib-modal .email-lib-fab.fab-revealed { animation: none; }
 }
-/* When the modal-content has explicit height (fullscreen or user-resized),
-   drop the floor so the grid sizes purely from flex. */
 #email-lib-modal.email-lib-fullscreen .doclib-grid,
 #email-lib-modal .modal-content[style*="height"] .doclib-grid {
   min-height: 0;
 }
-/* Document library: same fix as the email library (#74). When fullscreened
-   the modal-content gets an inline `height: 100vh`, but the inner
-   .doclib-grid stays capped at the 400px default so the list looks like a
-   tiny strip floating in a giant empty modal. Mirror the email recipe:
-   make the modal a flex column, give the body/admin-card claim of the
-   remaining height, and let the grid take the rest. Scoped to the
-   fullscreen class so windowed-mode layout is unchanged. */
-/* Inner flex chain that lets the chats/documents grid claim the full
-   remaining height of the modal. Applies in BOTH fullscreen AND
-   right-docked states — without the docked state included, dragging a
-   fullscreen doclib to the right snap zone breaks the flex layout
-   because exitFullscreen removes .doclib-fullscreen, and the grid
-   falls back to its base max-height: 400px showing only ~8 items.
-   The CSS variable :is() selector lets both states share one rule. */
 #doclib-modal.doclib-fullscreen .doclib-modal-content,
-#doclib-modal.modal-right-docked .doclib-modal-content,
-#doclib-modal.modal-left-docked .doclib-modal-content {
+#doclib-modal.modal-col-docked .doclib-modal-content {
   display: flex;
   flex-direction: column;
   overflow: hidden;
 }
-/* Fullscreen positioning — scoped to NOT apply when also right-docked.
-   Without this exclusion, dragging a fullscreen doclib to the right snap
-   zone keeps .doclib-fullscreen on the modal and these !important rules
-   override the dock's inline styles, leaving the modal stuck fullscreen
-   instead of becoming a side panel. */
-#doclib-modal.doclib-fullscreen:not(.modal-right-docked) .doclib-modal-content {
+#doclib-modal.doclib-fullscreen:not(.modal-col-docked) .doclib-modal-content {
   position: fixed !important;
-  top: 0 !important;
-  left: calc(var(--icon-rail-w, 48px) + var(--sidebar-w, 0px)) !important;
-  right: 0 !important;
-  bottom: 0 !important;
-  width: auto !important;
+  top: var(--ws-t, 0px) !important;
+  left: var(--ws-l, 0px) !important;
+  right: auto !important;
+  bottom: auto !important;
+  width: var(--ws-w, 100vw) !important;
   max-width: none !important;
-  height: 100vh !important;
-  max-height: 100vh !important;
+  height: var(--ws-h, 100vh) !important;
+  max-height: none !important;
   border-radius: 0 !important;
   transform: none !important;
 }
 #doclib-modal.doclib-fullscreen .modal-header,
 #doclib-modal.doclib-fullscreen .lib-tabs,
-#doclib-modal.modal-right-docked .modal-header,
-#doclib-modal.modal-right-docked .lib-tabs,
-#doclib-modal.modal-left-docked .modal-header,
-#doclib-modal.modal-left-docked .lib-tabs {
+#doclib-modal.modal-col-docked .modal-header,
+#doclib-modal.modal-col-docked .lib-tabs {
   flex: 0 0 auto;
 }
 #doclib-modal.doclib-fullscreen .modal-body,
-#doclib-modal.modal-right-docked .modal-body,
-#doclib-modal.modal-left-docked .modal-body {
+#doclib-modal.modal-col-docked .modal-body {
   flex: 1 1 0;
   min-height: 0;
   overflow: hidden;
@@ -1324,112 +1049,419 @@ span[id$="-logo"] svg:not([width]) {
   flex-direction: column;
 }
 #doclib-modal.doclib-fullscreen .admin-card,
-#doclib-modal.modal-right-docked .admin-card,
-#doclib-modal.modal-left-docked .admin-card {
+#doclib-modal.modal-col-docked .admin-card {
   flex: 1 1 0;
   min-height: 0;
   display: flex;
   flex-direction: column;
 }
 #doclib-modal.doclib-fullscreen .doclib-grid:not(:has(.doclib-card-expanded)),
-#doclib-modal.modal-right-docked .doclib-grid:not(:has(.doclib-card-expanded)),
-#doclib-modal.modal-left-docked .doclib-grid:not(:has(.doclib-card-expanded)) {
+#doclib-modal.modal-col-docked .doclib-grid:not(:has(.doclib-card-expanded)) {
   max-height: none;
   height: auto;
   flex: 1 1 auto;
   min-height: 0;
   overflow-y: auto;
 }
-/* "Reply" docks the open email modal to the left as a sidebar so the doc
-   panel (which slides in from the right of the chat area) is visible
-   side-by-side. The .modal backdrop is already pointer-events:none for
-   email modals — only the content takes pointer events — so the chat /
-   doc panel underneath stays interactive. */
-.modal.email-snap-left {
-  align-items: stretch;
-  justify-content: flex-start;
-  left: 0 !important;
-  width: 100% !important;
+
+/* System prompt sections editor + memory injection tools */
+.sp-enabled { display: inline-flex; align-items: center; gap: var(--space-3); flex-shrink: 0; }
+.sp-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: calc(6px * var(--space-scale)); }
+.sp-grow { flex: 1 1 160px; min-width: 0; }
+.sp-toolbar .sp-variant { flex: 0 0 auto; width: auto; }
+.sp-toolbar .admin-toggle-sub, .sp-row-info .admin-toggle-sub { margin: 0; }
+.sp-banner {
+  display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3);
+  padding: calc(6px * var(--space-scale)) var(--space-3); font-size: var(--text-sm); border-radius: calc(6px * var(--radius-scale));
+  border: var(--border-width) solid var(--warn);
+  background: color-mix(in srgb, var(--warn) 10%, transparent);
+  color: var(--fg);
 }
-.modal.email-snap-left .modal-content {
-  left: var(--email-doc-split-left-x, 0px) !important;
-  width: var(--email-doc-split-email-w, 420px) !important;
-  max-width: var(--email-doc-split-email-w, 420px) !important;
-  border-right: 1px solid var(--border);
-  box-shadow: 4px 0 14px rgba(0, 0, 0, 0.18);
-  border-radius: 0;
+.sp-banner[hidden], .sp-preview[hidden], .sp-proposals[hidden] { display: none; }
+.sp-list { display: flex; flex-direction: column; gap: var(--space-2); }
+.sp-row { border: var(--border-width) solid var(--border); border-radius: calc(6px * var(--radius-scale)); min-width: 0; }
+.sp-row.sp-open { border-color: color-mix(in srgb, var(--red) 45%, var(--border)); }
+.sp-row-head {
+  display: flex; align-items: center; gap: var(--space-3); width: 100%;
+  padding: calc(6px * var(--space-scale)) var(--space-3); background: none; border: 0; border-radius: calc(6px * var(--radius-scale));
+  color: var(--fg); font: inherit; font-size: var(--text-sm); text-align: left; cursor: pointer;
 }
-@media (min-width: 769px) {
-  body.email-doc-split-active.doc-view #email-lib-modal,
-  body.email-doc-split-active.doc-view.email-front #email-lib-modal,
-  body.email-doc-split-active.doc-view .modal[id^="email-reader-"],
-  body.email-doc-split-active.doc-view.email-front .modal[id^="email-reader-"] {
-    z-index: 150 !important;
+.sp-row-head:hover { background: color-mix(in srgb, var(--fg) 6%, transparent); }
+.sp-row-head:focus-visible { outline: 2px solid var(--red); outline-offset: -2px; }
+.sp-chevron { flex-shrink: 0; opacity: 0.6; transition: transform 0.15s; }
+.sp-row-head[aria-expanded="true"] .sp-chevron { transform: rotate(90deg); }
+.sp-row-title { flex: 1 1 auto; min-width: 0; }
+.sp-unavailable .sp-row-title, .sp-off .sp-row-title { opacity: 0.55; }
+.sp-row-chips { display: inline-flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--space-2); }
+.sp-row-tokens { flex: 0 0 52px; text-align: right; font-size: var(--text-xs); opacity: 0.75; font-variant-numeric: tabular-nums; }
+.sp-chip {
+  font-size: calc(10px * var(--font-scale)); line-height: 1.5; padding: 0 calc(6px * var(--space-scale)); border-radius: var(--radius-sm); white-space: nowrap;
+  border: var(--border-width) solid var(--border); color: color-mix(in srgb, var(--fg) 75%, transparent);
+}
+.sp-chip-custom { border-color: var(--red); color: var(--red); }
+.sp-chip-off { opacity: 0.7; }
+.sp-chip-update { border-color: var(--warn); color: var(--warn); }
+.sp-chip-safety { border-color: var(--red); color: var(--red); font-weight: 600; }
+.sp-safety-note { color: var(--red); }
+.sp-row-body { display: flex; flex-direction: column; gap: calc(6px * var(--space-scale)); padding: 0 var(--space-3) var(--space-3); }
+.sp-row-body[hidden] { display: none; }
+.sp-row-info { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); }
+.sp-textarea { font-family: 'Fira Code', monospace; font-size: var(--text-sm); resize: vertical; width: 100%; box-sizing: border-box; }
+.sp-pre {
+  white-space: pre-wrap; word-break: break-word; max-height: 320px; overflow: auto; margin: 0;
+  font-family: 'Fira Code', monospace; font-size: var(--text-xs);
+}
+.sp-error { color: var(--red); font-size: var(--text-xs); }
+.sp-error:empty { display: none; }
+.sp-btns { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: calc(6px * var(--space-scale)); }
+.sp-btns button:disabled { opacity: 0.45; cursor: default; }
+.sp-update, .sp-proposal {
+  display: flex; flex-direction: column; gap: calc(6px * var(--space-scale)); padding: calc(6px * var(--space-scale)) var(--space-3); border-radius: calc(6px * var(--radius-scale));
+  border: var(--border-width) dashed var(--warn);
+}
+.sp-proposals { display: flex; flex-direction: column; gap: calc(6px * var(--space-scale)); }
+.sp-proposal { border-style: solid; border-color: var(--border); }
+.sp-proposal-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-3); font-size: var(--text-sm); }
+.sp-diff {
+  container: sp-diff / inline-size; width: 100%; box-sizing: border-box; min-width: 0; flex-shrink: 0;
+  margin: 0; padding: 0; max-height: 260px; overflow: auto;
+  font-family: 'Fira Code', monospace; font-size: var(--text-xs); line-height: 1.45; white-space: normal;
+  border: var(--border-width) solid var(--border); border-radius: calc(6px * var(--radius-scale)); background: var(--panel); color: var(--fg);
+}
+.sp-diff-head {
+  position: sticky; top: 0; z-index: 1; display: flex; align-items: center; gap: var(--space-3);
+  padding: var(--space-1) calc(6px * var(--space-scale)); background: var(--panel); border-bottom: var(--border-width) solid var(--border);
+}
+.sp-diff-stat-del { color: var(--red); }
+.sp-diff-stat-add { color: color-mix(in srgb, var(--green) 55%, var(--fg)); }
+.sp-diff-layout {
+  display: none; margin-left: auto; height: auto; padding: 0 var(--space-2); cursor: pointer;
+  background: none; border: var(--border-width) solid var(--border); border-radius: var(--radius-xs); color: var(--fg); font: inherit;
+}
+.sp-diff-layout:hover, .sp-diff-layout[aria-pressed="true"] { border-color: var(--red); }
+.sp-diff-layout:focus-visible, .sp-diff-expand:focus-visible, .sp-diff-c:focus-visible { outline: 2px solid var(--red); outline-offset: -2px; }
+.sp-diff-c:focus:not(:focus-visible) { outline: none; }
+.sp-diff-body { padding: var(--space-1) 0; }
+.sp-diff-chunk { display: flex; flex-direction: column; }
+.sp-diff-chunk[hidden] { display: none; }
+.sp-diff-pair { display: contents; }
+.sp-diff-c {
+  display: block; position: relative; min-width: 0;
+  padding: 0 calc(6px * var(--space-scale)) 0 calc(6px * var(--space-scale) + 2ch); text-indent: -2ch;
+  white-space: pre-wrap; overflow-wrap: anywhere;
+}
+.sp-diff-chunk > .sp-diff-pair > .sp-diff-del { order: 1; }
+.sp-diff-chunk > .sp-diff-pair > .sp-diff-add { order: 2; }
+.sp-diff-none, .sp-diff-dup { display: none; }
+.sp-diff-eq { color: var(--color-muted); }
+/* Sign never wraps from text */
+.sp-diff-sign { white-space: pre; }
+.sp-diff-del > .sp-diff-sign { color: var(--red); }
+.sp-diff-add > .sp-diff-sign { color: color-mix(in srgb, var(--green) 55%, var(--fg)); }
+.sp-diff-del { background: color-mix(in srgb, var(--red) 14%, transparent); box-shadow: inset 2px 0 0 color-mix(in srgb, var(--red) 70%, transparent); }
+.sp-diff-add { background: color-mix(in srgb, var(--green) 14%, transparent); box-shadow: inset 2px 0 0 color-mix(in srgb, var(--green) 70%, transparent); }
+.sp-diff-w {
+  border-radius: var(--radius-xs); -webkit-box-decoration-break: clone; box-decoration-break: clone;
+  text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px;
+}
+.sp-diff-del .sp-diff-w { background: color-mix(in srgb, var(--red) 40%, transparent); }
+.sp-diff-add .sp-diff-w { background: color-mix(in srgb, var(--green) 40%, transparent); }
+.sp-diff-hunk { padding: 0 calc(6px * var(--space-scale)); color: var(--color-muted); background: color-mix(in srgb, var(--fg) 6%, transparent); overflow-wrap: anywhere; }
+.sp-diff-expand {
+  display: block; width: 100%; height: auto; margin: 0; padding: 0 calc(6px * var(--space-scale)); text-align: left;
+  background: color-mix(in srgb, var(--fg) 5%, transparent); border: 0; border-radius: 0; color: var(--color-muted); font: inherit;
+}
+button.sp-diff-expand { cursor: pointer; }
+button.sp-diff-expand:hover { color: var(--fg); }
+.sp-diff-more, .sp-diff-note, .sp-diff-empty { padding: 0 calc(6px * var(--space-scale)); font-style: italic; color: var(--color-muted); }
+@container sp-diff (min-width: 900px) {
+  .sp-diff-layout { display: inline-block; }
+  .sp-diff[data-layout="auto"] .sp-diff-chunk { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .sp-diff[data-layout="auto"] .sp-diff-chunk[hidden] { display: none; }
+  .sp-diff[data-layout="auto"] .sp-diff-chunk > .sp-diff-pair > .sp-diff-c { order: 0; }
+  .sp-diff[data-layout="auto"] .sp-diff-none, .sp-diff[data-layout="auto"] .sp-diff-dup { display: block; }
+  .sp-diff[data-layout="auto"] .sp-diff-none { background: color-mix(in srgb, var(--fg) 4%, transparent); }
+  .sp-diff[data-layout="auto"] .sp-diff-pair > .sp-diff-c:first-child { border-right: var(--border-width) solid var(--border); }
+  .sp-diff[data-layout="auto"] .sp-diff-c { padding-left: calc(6px * var(--space-scale) + 7ch); }
+  .sp-diff[data-layout="auto"] .sp-diff-c[data-n]::before {
+    content: attr(data-n); position: absolute; left: calc(6px * var(--space-scale)); top: 0; width: 4ch;
+    text-indent: 0; text-align: right; color: var(--color-muted); opacity: 0.7;
   }
-  body.email-doc-split-active #email-lib-modal.email-snap-left,
-  body.email-doc-split-active #email-lib-modal.modal-left-docked {
-    left: var(--email-doc-split-left-x, 0px) !important;
-    width: var(--email-doc-split-email-w, 420px) !important;
-    overflow: hidden !important;
-    z-index: 155 !important;
-  }
-  body.email-doc-split-active #email-lib-modal.email-snap-left:not(.modal-dragging) .modal-content,
-  body.email-doc-split-active #email-lib-modal.modal-left-docked:not(.modal-dragging) .modal-content,
-  body.email-doc-split-active .modal[id^="email-reader-"].email-snap-left:not(.modal-dragging) .modal-content,
-  body.email-doc-split-active .modal[id^="email-reader-"].modal-left-docked:not(.modal-dragging) .modal-content {
-    position: absolute !important;
-    left: 0 !important;
-    top: 0 !important;
-    bottom: 0 !important;
-    right: auto !important;
-    width: var(--email-doc-split-email-w, 420px) !important;
-    max-width: var(--email-doc-split-email-w, 420px) !important;
-    height: 100vh !important;
-    max-height: 100vh !important;
-    transform: none !important;
-    margin: 0 !important;
-  }
-  body.email-doc-split-active.doc-view .doc-divider {
-    display: none !important;
-  }
-  body.email-doc-split-active.doc-view .doc-editor-pane {
-    position: fixed !important;
-    left: var(--email-doc-split-right-x, 420px) !important;
-    right: var(--right-dock-w, 0px) !important;
-    top: 0 !important;
-    bottom: 0 !important;
-    width: auto !important;
-    max-width: none !important;
-    height: 100vh !important;
-    z-index: 260 !important;
-    margin-top: 0 !important;
-    transform: none !important;
-    border-left: none !important;
-  }
+}
+.sp-vars code { font-size: calc(10px * var(--font-scale)); }
+.sp-preview { display: flex; flex-direction: column; gap: calc(6px * var(--space-scale)); }
+.sp-advanced > summary, .sp-rendered > summary { cursor: pointer; font-size: var(--text-sm); }
+.sp-advanced > summary:focus-visible, .sp-rendered > summary:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+/* Override global button height */
+.sp-list .sp-row-head { height: auto; min-height: 32px; }
+@media (max-width: 520px) {
+  .sp-row-chips .sp-chip-default, .sp-row-chips .sp-chip-runtime { display: none; }
+  .sp-row-tokens { flex-basis: auto; }
 }
 
-/* Edge docking. Docked panels are fixed to the viewport edge; the workspace
-   panes reserve room with margins so left + right docks can be active at the
-   same time without skewing the entire body box. */
-body.right-dock-active {
-  padding-right: 0;
+.mi-row { display: flex; gap: calc(6px * var(--space-scale)); align-items: center; margin-top: var(--space-3); }
+.mi-row > input[type="text"] { flex: 1 1 auto; min-width: 0; }
+.mi-result { display: flex; flex-direction: column; gap: var(--space-3); margin-top: var(--space-3); font-size: var(--text-sm); }
+.mi-result h3 { margin: 0; font-size: var(--text-sm); font-weight: 600; }
+.mi-list { display: flex; flex-direction: column; gap: var(--space-2); margin: 0; padding: 0; list-style: none; }
+.mi-item { padding: var(--space-2) calc(6px * var(--space-scale)); border: var(--border-width) solid var(--border); border-radius: calc(6px * var(--radius-scale)); }
+.mi-item-meta { font-size: var(--text-xs); opacity: 0.65; margin-top: var(--space-1); }
+.mi-item-meta.mi-near-miss { opacity: 0.9; font-style: italic; }
+.mi-promote {
+  display: flex; flex-direction: column; gap: calc(6px * var(--space-scale)); margin: var(--space-1) 0 calc(6px * var(--space-scale)); padding: calc(6px * var(--space-scale)) var(--space-3);
+  border: var(--border-width) solid var(--border); border-radius: calc(6px * var(--radius-scale)); font-size: var(--text-sm); background: var(--panel);
 }
-body.left-dock-active {
-  padding-left: 0;
+.mi-promote fieldset { border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--space-2); }
+.mi-promote label { display: flex; gap: calc(6px * var(--space-scale)); align-items: baseline; }
+/* `hidden` must win over the display rules of .settings-col / .admin-card here. */
+.sp-card [hidden], .mi-cards [hidden], .mi-cards[hidden] { display: none !important; }
+.dl-wrap { margin-top: calc(14px * var(--space-scale)); padding-top: calc(10px * var(--space-scale)); border-top: var(--border-width) solid var(--border); display: flex; flex-direction: column; gap: calc(6px * var(--space-scale)); }
+.dl-title { margin: 0; font-size: var(--text-sm); font-weight: 600; }
+.dl-toolbar, .dl-footer, .dl-filters, .dl-label-row { display: flex; flex-wrap: wrap; align-items: center; gap: calc(6px * var(--space-scale)); }
+.dl-grow { flex: 1 1 auto; }
+.dl-toolbar .dl-select { flex: 1 1 140px; width: auto; min-width: 120px; max-width: 220px; }
+.dl-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.dl-wrap .admin-btn-sm[aria-pressed="true"] { border-color: var(--red); color: var(--fg); }
+.dl-wrap a.admin-btn-sm { text-decoration: none; display: inline-flex; align-items: center; }
+.dl-list { max-height: 520px; overflow: auto; }
+.dl-row { display: block; cursor: default; }
+.dl-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: calc(6px * var(--space-scale)); width: 100%; padding: 0; border: 0; background: none; color: var(--fg); font: inherit; text-align: left; cursor: pointer; }
+.dl-head:focus-visible { outline: 1px solid var(--red); outline-offset: 2px; }
+.dl-head-line { font-weight: 600; }
+.dl-head-meta { margin-left: auto; font-size: calc(10.5px * var(--font-scale)); color: color-mix(in srgb, var(--fg) 60%, transparent); }
+.dl-chip { font-size: calc(10px * var(--font-scale)); padding: 0 calc(5px * var(--space-scale)); border: var(--border-width) solid var(--border); border-radius: var(--radius-md); color: color-mix(in srgb, var(--fg) 75%, transparent); }
+.dl-chip-bad { border-color: var(--red); color: var(--red); }
+.dl-excerpt { margin: var(--space-2) 0; white-space: pre-wrap; word-break: break-word; max-height: 60px; overflow: hidden; }
+.dl-body { margin-top: var(--space-2); display: flex; flex-direction: column; gap: calc(6px * var(--space-scale)); }
+.dl-body[hidden] { display: none; }
+.dl-sec { border-left: 2px solid var(--border); padding-left: var(--space-3); font-size: var(--text-xs); line-height: 1.45; }
+.dl-sec-title { font-weight: 600; margin-bottom: var(--space-1); }
+.dl-line { word-break: break-word; }
+.dl-pre { margin: calc(3px * var(--space-scale)) 0; white-space: pre-wrap; word-break: break-word; max-height: 240px; overflow: auto; }
+.dl-raw > summary { cursor: pointer; font-size: calc(10.5px * var(--font-scale)); }
+.dl-note { flex: 1 1 180px; min-width: 120px; }
+
+.tool-settings-slot { flex-shrink: 0; width: 24px; display: inline-flex; justify-content: center; }
+.tool-settings-gear {
+  background: transparent; color: color-mix(in srgb, var(--fg) 58%, transparent);
+  border: var(--border-width) solid transparent; border-radius: 999px; width: 24px; height: 24px; padding: 0;
+  display: inline-flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0;
 }
-body.left-dock-active:not(.email-doc-split-active) .chat-container {
-  margin-left: var(--left-dock-w, 0px);
+.modal-header > .tool-settings-gear { margin-left: auto; }
+.modal-header > .tool-settings-gear ~ :is(.dockarea-menu-btn, .tool-fs-btn) { margin-left: 0 !important; }
+.tool-settings-gear:hover, .tool-settings-gear:focus-visible {
+  background: color-mix(in srgb, var(--fg) 10%, transparent);
+  border-color: color-mix(in srgb, var(--fg) 12%, transparent); color: var(--fg);
 }
-body.right-dock-active .chat-container,
-body.right-dock-active:not(.email-doc-split-active) .doc-editor-pane {
-  margin-right: var(--right-dock-w, 0px);
+.tool-settings-gear.is-edited { color: var(--accent); }
+.set-wizard-row { align-items: center; gap: calc(10px * var(--space-scale)); }
+.set-wizard-text { flex: 1 1 auto; min-width: 0; }
+.set-wizard-text .settings-label { width: auto; }
+.set-wizard-group { display: flex; flex-direction: column; gap: var(--space-2); margin-bottom: var(--space-4); }
+.set-wizard-group-head { display: flex; align-items: baseline; gap: var(--space-3); padding: var(--space-1) 0 var(--space-2); border-bottom: var(--border-width) solid var(--border); }
+.set-wizard-group-head .settings-label { width: auto; font-weight: 600; }
+.set-wizard-item { display: flex; flex-direction: column; gap: var(--space-2); }
+.set-wizard-item.is-hidden .set-wizard-text { opacity: 0.5; }
+.set-wizard-item + .set-wizard-item { border-top: var(--border-width) solid color-mix(in srgb, var(--border) 50%, transparent); padding-top: var(--space-2); }
+.set-wizard-show:has(input:disabled) { opacity: 0.5; cursor: not-allowed; }
+.set-wizard-defaults { display: flex; flex-direction: column; gap: calc(6px * var(--space-scale)); margin: 0 0 var(--space-3); padding: var(--space-3) calc(10px * var(--space-scale)); border: var(--border-width) solid var(--border); border-radius: var(--radius-md); background: var(--card); }
+.set-wizard-defaults[hidden] { display: none; }
+.set-wizard-default { align-items: center; gap: calc(10px * var(--space-scale)); flex-wrap: wrap; }
+.set-wizard-default .settings-label { flex: 1 1 220px; width: auto; }
+.set-wizard-default .settings-select { flex: 0 1 220px; min-width: 0; }
+.set-wizard-multi { display: flex; flex-wrap: wrap; gap: var(--space-2) calc(10px * var(--space-scale)); flex: 0 1 260px; }
+.set-wizard-check { display: inline-flex; align-items: center; gap: var(--space-2); font-size: var(--text-xs); }
+.set-wizard-from-setting { font-size: var(--text-xs); color: var(--fg); opacity: 0.8; text-decoration: underline; }
+.set-wizard-default-actions { justify-content: flex-end; gap: var(--space-3); }
+@media (max-width: 520px) {
+  .set-wizard-row { flex-wrap: wrap; }
+  .set-wizard-text { flex-basis: 100%; }
+  .set-wizard-default .settings-select, .set-wizard-multi { flex-basis: 100%; }
 }
-.modal.modal-right-docked {
-  align-items: stretch;
-  justify-content: flex-end;
+#set-setup-strip { margin-bottom: calc(10px * var(--space-scale)); }
+.setup-chain-body { display: flex; flex-direction: column; gap: calc(6px * var(--space-scale)); min-height: 80px; }
+.setup-chain-intro { margin-bottom: var(--space-2); }
+.setup-chain-row { align-items: center; gap: calc(10px * var(--space-scale)); }
+.setup-chain-row + .setup-chain-row { border-top: var(--border-width) solid color-mix(in srgb, var(--border) 50%, transparent); padding-top: calc(6px * var(--space-scale)); }
+.setup-chain-text { flex: 1 1 auto; min-width: 0; }
+.setup-chain-text .settings-label { width: auto; }
+.setup-chain-state.is-ok { color: var(--fg); opacity: 0.9; }
+.setup-chain-link { font-size: var(--text-xs); color: var(--fg); opacity: 0.8; text-decoration: underline; white-space: nowrap; }
+.setup-chain-roles { display: grid; grid-template-columns: minmax(90px, max-content) 1fr; gap: calc(3px * var(--space-scale)) var(--space-4); font-size: var(--text-sm); }
+.setup-chain-role { display: contents; }
+.setup-chain-role-label { font-weight: 600; }
+.setup-chain-role-value { min-width: 0; overflow-wrap: anywhere; opacity: 0.65; }
+.setup-chain-role.is-set .setup-chain-role-value { opacity: 1; }
+.setup-chain-actions { justify-content: flex-start; margin-top: calc(6px * var(--space-scale)); }
+.setup-chain-actions .setup-chain-link.admin-btn-add { text-decoration: none; opacity: 1; color: var(--bg); }
+.setup-chain-foot { display: flex; align-items: center; gap: var(--space-3); margin-top: var(--space-4); padding-top: calc(10px * var(--space-scale)); border-top: var(--border-width) solid var(--border); }
+.setup-chain-spacer { flex: 1 1 auto; }
+.setup-chain-next { margin: var(--space-2) 0 0; padding-left: var(--space-5); font-size: var(--text-sm); line-height: 1.6; }
+.setup-chain-warn { color: var(--red); }
+@media (max-width: 520px) {
+  .setup-chain-row { flex-wrap: wrap; }
+  .setup-chain-text { flex-basis: 100%; }
 }
-.modal.modal-right-docked .modal-content {
-  border-left: 1px solid var(--border);
-  box-shadow: -4px 0 14px rgba(0, 0, 0, 0.18);
-  border-radius: 0;
+.tool-page-changed { margin-top: var(--space-3); }
+.tool-page-changed .settings-row { justify-content: space-between; gap: var(--space-3); }
+.tool-page-changed-list { margin: var(--space-2) 0 0; padding-left: var(--space-5); }
+.admin-tool-ctx[data-tool-risk] { min-width: 52px; text-align: right; }
+.admin-tool-ctx[data-tool-risk="destructive"], .admin-tool-ctx[data-tool-risk="code"] { color: var(--red); opacity: 0.85; }
+.admin-tool-ctx[data-tool-danger] { opacity: 0.55; }
+.admin-tool-ctx[data-tool-danger="high"] { color: var(--red); opacity: 0.85; }
+.tool-safety-labels { display: flex; flex-wrap: wrap; gap: calc(3px * var(--space-scale)); margin-top: var(--space-1); }
+.tool-safety-label { font-size: calc(9px * var(--font-scale)); padding: 0 calc(5px * var(--space-scale)); border: var(--border-width) solid var(--border); border-radius: var(--radius-sm); opacity: 0.7; line-height: 1.6; }
+.tool-safety-label[data-tool-label="deletes"], .tool-safety-label[data-tool-label="runs_code"],
+.tool-safety-label[data-tool-label="sends_outside"], .tool-safety-label[data-tool-label="admin_change"] {
+  border-color: color-mix(in srgb, var(--red) 45%, transparent); color: var(--red); }
+.tool-safety-unverified { font-size: calc(9px * var(--font-scale)); opacity: 0.5; font-style: italic; }
+.tool-row-filtered { display: none !important; }
+.tool-label-bar { margin-bottom: var(--space-4); }
+.tool-label-bar-row { display: flex; flex-wrap: wrap; align-items: center; gap: calc(6px * var(--space-scale)); }
+.tool-label-bar-row .settings-select { flex: 1 1 180px; min-width: 0; }
+[data-tool-label-summary] { margin-top: calc(6px * var(--space-scale)); }
+.settings-field-flash { outline: 1px solid var(--accent); outline-offset: 3px; border-radius: var(--radius-sm); }
+.settings-field-pending { outline: 1px dashed var(--accent); outline-offset: 3px; border-radius: var(--radius-sm); }
+.lookout-set-checks { display: flex; flex-wrap: wrap; gap: var(--space-2) calc(14px * var(--space-scale)); margin-top: var(--space-2); }
+.lookout-set-checks label, .lookout-set-actions label { display: inline-flex; align-items: center; gap: calc(5px * var(--space-scale)); font-size: var(--text-xs); cursor: pointer; }
+.lookout-set-kind { display: grid; grid-template-columns: auto minmax(0, 1fr) minmax(0, 170px); align-items: center; gap: var(--space-2) calc(10px * var(--space-scale)); padding: calc(5px * var(--space-scale)) 0; border-bottom: var(--border-width) solid var(--border); }
+.lookout-set-kind:last-child { border-bottom: 0; }
+.lookout-set-kind .settings-label { margin: 0; }
+.lookout-set-kind .admin-toggle-sub { grid-column: 2 / 4; margin: 0; }
+.lookout-set-kind input[type="text"] { width: 100%; min-width: 0; box-sizing: border-box; }
+@media (max-width: 520px) {
+  .lookout-set-kind { grid-template-columns: auto minmax(0, 1fr); }
+  .lookout-set-kind input[type="text"], .lookout-set-kind .admin-toggle-sub { grid-column: 1 / 3; }
 }
+.lookout-set-kind-group { margin: var(--space-3) 0 var(--space-1); font-size: calc(10.5px * var(--font-scale)); opacity: 0.75; text-transform: uppercase; letter-spacing: 0.04em; }
+.lookout-set-area { padding: calc(5px * var(--space-scale)) 0; border-bottom: var(--border-width) solid var(--border); }
+.lookout-set-area:last-child { border-bottom: 0; }
+.lookout-set-area-actions { display: flex; flex-wrap: wrap; gap: calc(3px * var(--space-scale)) calc(14px * var(--space-scale)); margin-top: calc(3px * var(--space-scale)); }
+.lookout-set-instr { width: 100%; box-sizing: border-box; }
+.lookout-set-instr-bar { justify-content: flex-end; gap: calc(6px * var(--space-scale)); flex-wrap: wrap; }
+.lookout-set-instr-bar #set-lookout-instr-state { flex: 1 1 auto; }
+/* Normal fold look (beats the global warn-tinted details) */
+details.lookout-set-details, details.lookout-set-details[open] {
+  margin: calc(6px * var(--space-scale)) 0 0; padding: 0; overflow: hidden;
+  background: transparent; border: var(--border-width) solid var(--border); border-radius: var(--radius-md);
+}
+details.lookout-set-details > summary {
+  cursor: pointer; margin: 0; padding: var(--space-2) var(--space-3); background: transparent; color: var(--fg);
+  border-bottom: var(--border-width) solid color-mix(in srgb, var(--border) 50%, transparent);
+}
+details.lookout-set-details:not([open]) > summary { border-bottom: 0; }
+details.lookout-set-details > summary:hover { background: color-mix(in srgb, var(--fg) 4%, transparent); }
+details.lookout-set-details > div { padding: var(--space-2) var(--space-3); }
+.lookout-set-frame { display: block; margin: var(--space-3); max-width: calc(100% - 2 * var(--space-3)); white-space: pre-wrap; word-break: break-word; font-size: calc(10.5px * var(--font-scale)); max-height: 320px; overflow: auto; padding: var(--space-3); border: var(--border-width) solid var(--border); border-radius: calc(6px * var(--radius-scale)); background: var(--card); }
+.lookout-set-hist { display: flex; align-items: flex-start; gap: var(--space-3); padding: calc(5px * var(--space-scale)) 0; border-bottom: var(--border-width) solid var(--border); }
+.lookout-set-hist .lookout-set-hist-text { flex: 1 1 auto; min-width: 0; white-space: pre-wrap; word-break: break-word; font-size: calc(10.5px * var(--font-scale)); max-height: 5.5em; overflow: hidden; }
+.lookout-set-tally { display: grid; grid-template-columns: minmax(0, 1fr) repeat(3, auto); gap: var(--space-1) var(--space-4); font-size: var(--text-xs); margin-bottom: var(--space-3); }
+.lookout-set-tally .lookout-set-th { opacity: 0.7; font-size: calc(10px * var(--font-scale)); }
+.lookout-set-log { max-height: 320px; overflow: auto; }
+.lookout-set-trends { display: grid; grid-template-columns: minmax(0, 1fr) repeat(5, auto); gap: var(--space-1) var(--space-4); font-size: var(--text-xs); margin-bottom: var(--space-3); }
+.lookout-set-trends .lookout-set-th { opacity: 0.7; font-size: calc(10px * var(--font-scale)); }
+.lookout-set-trends .lookout-set-was { opacity: 0.6; }
+.lookout-set-trends[hidden] { display: none; }
+.lookout-set-log-row { padding: calc(5px * var(--space-scale)) 0; border-bottom: var(--border-width) solid var(--border); font-size: var(--text-xs); }
+.lookout-set-log-row .lookout-set-log-meta { opacity: 0.7; font-size: calc(10px * var(--font-scale)); }
+.lookout-set-log-note { font-size: calc(10.5px * var(--font-scale)); color: var(--red); }
+.settings-nav-search-row { display: flex; gap: calc(6px * var(--space-scale)); align-items: center; }
+.settings-nav-search-row .settings-nav-search { flex: 1 1 auto; }
+.settings-changed-toggle[aria-pressed="true"] { border-color: var(--red); color: var(--fg); }
+.settings-search-section-head { display: flex; align-items: center; justify-content: space-between; gap: calc(6px * var(--space-scale)); padding: calc(6px * var(--space-scale)) calc(9px * var(--space-scale)) var(--space-1); font-size: calc(10.5px * var(--font-scale)); opacity: 0.8; }
+.settings-search-section-head .admin-btn-sm { flex-shrink: 0; }
+
+.host-status-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; background: var(--green); margin: 0 var(--space-2); vertical-align: middle; }
+.host-status-dot[data-host-state="down"], .host-status-dot[data-host-state="error"] { background: var(--red); }
+.host-status-dot[data-host-state="waking"], .host-status-dot[data-host-state="full"] { background: var(--warn); }
+.host-status-dot[data-host-state="unknown"] { background: var(--border); }
+.hosts-list { display: flex; flex-direction: column; gap: calc(6px * var(--space-scale)); }
+.host-card { display: flex; flex-direction: column; gap: var(--space-2); padding: var(--space-3) calc(10px * var(--space-scale)); }
+.host-card-head { display: flex; align-items: center; gap: calc(6px * var(--space-scale)); flex-wrap: wrap; }
+.host-card-head .host-status-dot { margin: 0 var(--space-1) 0 0; }
+.host-state-badge[data-host-state="down"], .host-state-badge[data-host-state="error"] { color: var(--red); }
+.host-state-badge[data-host-state="waking"] { color: var(--warn); }
+.host-card-url { font-size: var(--text-xs); opacity: 0.55; word-break: break-all; }
+.host-card-facts { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); font-size: calc(11.5px * var(--font-scale)); opacity: 0.85; }
+.host-meta-item.is-bad, .host-card-error.is-bad, .host-token-source .is-bad, .host-idle-sub .is-bad { color: var(--red); }
+.host-sep { opacity: 0.4; }
+.host-card-error { font-size: calc(11.5px * var(--font-scale)); color: var(--warn); }
+.host-card-actions { display: flex; gap: var(--space-2); flex-wrap: wrap; }
+.host-models { display: flex; flex-direction: column; gap: var(--space-1); border-top: var(--border-width) solid var(--border); padding-top: calc(6px * var(--space-scale)); }
+.host-model-row { display: flex; align-items: center; gap: calc(6px * var(--space-scale)); font-size: var(--text-sm); min-width: 0; }
+.host-model-name { min-width: 0; }
+.host-model-state[data-model-state="loaded"] { color: var(--green); }
+.host-model-state[data-model-state="loading"] { color: var(--warn); }
+.host-spacer { flex: 1 1 auto; }
+.host-options { border-top: var(--border-width) solid var(--border); padding-top: calc(6px * var(--space-scale)); }
+.host-options .host-idle-input { width: 90px; flex: 0 0 90px; }
+.host-card .admin-btn-sm:disabled { opacity: var(--disabled-opacity); cursor: not-allowed; }
+.model-switch-item .host-status-dot { margin: 0 var(--space-1) 0 0; }
+.hosts-roles { display: flex; flex-direction: column; gap: var(--space-1); }
+.host-role-chain { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); font-size: calc(11.5px * var(--font-scale)); margin: 0 0 var(--space-3) var(--space-1); }
+.host-chain-step { opacity: 0.75; }
+.host-chain-step.is-now { opacity: 1; font-weight: 600; }
+.host-chain-step.is-off { text-decoration: line-through; }
+.host-chain-arrow { opacity: 0.4; }
+.automation-host-problem .host-status-dot { margin-left: 0; }
+.hosts-scan[hidden] { display: none; }
+[data-settings-panel="hosts"] .admin-toggle-sub a, [data-settings-panel="models"] .admin-toggle-sub a,
+[data-settings-panel="wizards"] .admin-toggle-sub a {
+  color: var(--accent); text-decoration: underline; font-weight: 600; }
+.set-about-value { font-size: var(--text-sm); min-width: 0; overflow-wrap: anywhere; }
+.set-about-value a { color: var(--accent); text-decoration: underline; }
+.set-about-commit { opacity: 0.7; }
+.hosts-scan {display: flex; flex-direction: column; gap: var(--space-2); margin-bottom: var(--space-3); padding: calc(6px * var(--space-scale)) var(--space-3); border: var(--border-width) dashed var(--border); border-radius: calc(6px * var(--radius-scale)); }
+.hosts-scan-row { display: flex; align-items: center; gap: calc(6px * var(--space-scale)); font-size: var(--text-sm); min-width: 0; }
+.adm-ep-add-head { display: flex; align-items: center; gap: calc(6px * var(--space-scale)); flex-wrap: wrap; margin: calc(14px * var(--space-scale)) 0 calc(6px * var(--space-scale)); }
+.adm-ep-add-head .adm-ep-section-head { margin-bottom: 0; }
+.adm-model-ctx { font-size: calc(10.5px * var(--font-scale)); opacity: 0.6; white-space: nowrap; flex-shrink: 0; }
+.adm-model-alias { width: 120px; flex: 0 1 120px; min-width: 70px; height: 24px; font-size: var(--text-xs); padding: 0 calc(6px * var(--space-scale)); box-sizing: border-box; }
+.adm-model-tools-col + .adm-model-tools-col { margin-left: 0; }
+.adm-model-effort.admin-tools-select { width: 84px; }
+.reindex-card { margin: 0 0 calc(10px * var(--space-scale)); padding: var(--space-3) calc(10px * var(--space-scale)); border: var(--border-width) solid var(--border); border-radius: calc(6px * var(--radius-scale)); font-size: var(--text-sm); }
+.reindex-card-head { display: flex; align-items: center; justify-content: space-between; gap: calc(6px * var(--space-scale)); font-weight: 600; }
+.reindex-steps { list-style: none; margin: calc(6px * var(--space-scale)) 0 0; padding: 0; display: flex; flex-direction: column; gap: var(--space-1); }
+.reindex-step { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 var(--space-3); }
+.reindex-step-note { flex-basis: 100%; margin: 0; overflow-wrap: anywhere; }
+.reindex-step[data-step-state="waiting"], .reindex-step[data-step-state="skipped"] { opacity: 0.55; }
+.reindex-step[data-step-state="error"] .reindex-step-state { color: var(--red); }
+.reindex-step[data-step-state="done"] .reindex-step-state { color: var(--green); }
+@media (max-width: 600px) {
+  .host-model-row { flex-wrap: wrap; }
+  #adm-epList-models .adm-model-row { flex-wrap: wrap; }
+  #adm-epList-models .adm-model-label { flex: 1 1 100%; }
+  .adm-model-alias { flex: 1 1 0; width: auto; }
+}
+
+.data-areas { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: var(--space-2) var(--space-4); margin: calc(10px * var(--space-scale)) 0; }
+.data-area { display: inline-flex; align-items: center; gap: calc(6px * var(--space-scale)); font-size: var(--text-sm); cursor: pointer; min-width: 0; }
+.data-area input { margin: 0; flex-shrink: 0; accent-color: var(--red); }
+.data-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); margin-top: var(--space-3); }
+.data-input { flex: 1 1 200px; min-width: 0; padding: calc(6px * var(--space-scale)) var(--space-3); background: var(--bg); border: var(--border-width) solid var(--border); border-radius: var(--radius-sm); color: var(--fg); font-family: inherit; font-size: var(--text-sm); }
+.data-preview { display: flex; flex-direction: column; gap: calc(6px * var(--space-scale)); margin-top: var(--space-3); }
+.data-preview-row { display: grid; grid-template-columns: minmax(130px, 1fr) 2fr minmax(140px, 1fr); align-items: center; gap: var(--space-3); padding: calc(6px * var(--space-scale)) 0; border-top: var(--border-width) solid var(--border); }
+.data-preview-row .admin-toggle-sub { margin: 0; }
+.data-backup-row { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); padding: calc(6px * var(--space-scale)) 0; border-top: var(--border-width) solid var(--border); }
+.data-backup-info { min-width: 0; }
+.data-backup-info .admin-toggle-sub { margin: 0; }
+.data-backup-actions { display: flex; flex-wrap: wrap; gap: calc(6px * var(--space-scale)); justify-content: flex-end; }
+.data-backup-actions a.admin-btn-sm { text-decoration: none; display: inline-flex; align-items: center; }
+.data-reset-card h2 { color: var(--red); }
+.data-step { margin-top: calc(10px * var(--space-scale)); padding-top: var(--space-3); border-top: var(--border-width) solid var(--border); }
+.data-step a, .data-reset-card .admin-success a { color: inherit; }
+@media (max-width: 600px) {
+  .data-preview-row { grid-template-columns: 1fr; gap: var(--space-2); }
+  .data-backup-row { flex-direction: column; align-items: stretch; }
+  .data-backup-actions { justify-content: flex-start; }
+}
+
+@media (max-width: 600px) {
+  #settings-modal .vis-reset-btn,
+  #settings-modal .email-style-extract-help,
+  #settings-modal .theme-opacity-toggle { min-width: 32px; min-height: 32px; }
+  #settings-modal input[type="range"] { min-height: 32px; }
+}
+
+#data-purge-copies:not(:empty) { margin-top: var(--space-2); }
+.admin-card:empty { display: none; }

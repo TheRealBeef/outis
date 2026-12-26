@@ -1,0 +1,174 @@
+{
+ "name": "Wall cupboard",
+ "kind": "object",
+ "colours": {
+  "cupboard": "#f6f1e7",
+  "metal": "#b8c0c8",
+  "line": "#5a4a3c"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0.0,
+    0.0
+   ],
+   "shapes": [
+    {
+     "shape": "rect",
+     "x": -64.0,
+     "y": -112,
+     "w": 128,
+     "h": 112,
+     "r": 6.72,
+     "fill": "$cupboard.shade"
+    },
+    {
+     "shape": "rect",
+     "x": -60.0,
+     "y": -108,
+     "w": 58.0,
+     "h": 104,
+     "r": 3.48,
+     "fill": "$cupboard"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -2.0,
+       -40.07
+      ],
+      [
+       -2.0,
+       -4
+      ],
+      [
+       -22.88,
+       -4.0
+      ]
+     ],
+     "fill": "$cupboard.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -12.620000000000001,
+       -92.0
+      ],
+      [
+       -7.620000000000001,
+       -92.0
+      ],
+      [
+       -7.620000000000001,
+       -68.0
+      ],
+      [
+       -12.620000000000001,
+       -68.0
+      ]
+     ],
+     "fill": "$metal",
+     "smooth": false
+    },
+    {
+     "shape": "rect",
+     "x": 2.0,
+     "y": -108,
+     "w": 58.0,
+     "h": 104,
+     "r": 3.48,
+     "fill": "$cupboard"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       60.0,
+       -40.07
+      ],
+      [
+       60.0,
+       -4
+      ],
+      [
+       39.12,
+       -4.0
+      ]
+     ],
+     "fill": "$cupboard.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       7.620000000000001,
+       -92.0
+      ],
+      [
+       12.620000000000001,
+       -92.0
+      ],
+      [
+       12.620000000000001,
+       -68.0
+      ],
+      [
+       7.620000000000001,
+       -68.0
+      ]
+     ],
+     "fill": "$metal",
+     "smooth": false
+    }
+   ],
+   "std": "body",
+   "z": 0
+  }
+ ],
+ "units": 2,
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "simple",
+  "id": "wall_cupboard",
+  "name": "wall cupboard",
+  "group": "objects",
+  "subgroup": "household",
+  "tags": [
+   "wall cupboard",
+   "cupboard",
+   "cabinet",
+   "kitchen",
+   "wall unit",
+   "fixture"
+  ],
+  "kind": "object",
+  "template": "object_rigid",
+  "size_cm": {
+   "h": 70,
+   "w": 80,
+   "d": 35
+  },
+  "drawn": "front",
+  "main": "cupboard",
+  "tier": 2,
+  "aliases": [
+   "wall cabinet",
+   "kitchen cupboard"
+  ],
+  "shadow": "none"
+ },
+ "views": {
+  "front": {}
+ },
+ "description": "Simple wall cupboard seen front-on: two cream doors meeting in the middle with their handles. Room fixture: hangs in a wall_* slot (mount_cm 145)."
+}

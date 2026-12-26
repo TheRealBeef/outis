@@ -1,0 +1,116 @@
+{
+ "name": "Wall cupboard",
+ "kind": "object",
+ "colours": {
+  "cupboard": "#fff3dc",
+  "metal": "#b8c2cc",
+  "line": "#3a2c22"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0.0,
+    0.0
+   ],
+   "shapes": [
+    {
+     "shape": "rect",
+     "x": -64.0,
+     "y": -112,
+     "w": 128,
+     "h": 112,
+     "r": 14.0,
+     "fill": "$cupboard.shade"
+    },
+    {
+     "shape": "rect",
+     "x": -58.0,
+     "y": -106,
+     "w": 55.0,
+     "h": 100,
+     "r": 8.8,
+     "fill": "$cupboard"
+    },
+    {
+     "shape": "capsule",
+     "a": [
+      -10.700000000000001,
+      -90.0
+     ],
+     "b": [
+      -10.700000000000001,
+      -66.0
+     ],
+     "r": 3.0,
+     "r2": 3.0,
+     "fill": "$metal"
+    },
+    {
+     "shape": "rect",
+     "x": 3.0,
+     "y": -106,
+     "w": 55.0,
+     "h": 100,
+     "r": 8.8,
+     "fill": "$cupboard"
+    },
+    {
+     "shape": "capsule",
+     "a": [
+      10.700000000000001,
+      -90.0
+     ],
+     "b": [
+      10.700000000000001,
+      -66.0
+     ],
+     "r": 3.0,
+     "r2": 3.0,
+     "fill": "$metal"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  }
+ ],
+ "units": 2,
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "rounded",
+  "id": "wall_cupboard",
+  "name": "wall cupboard",
+  "group": "objects",
+  "subgroup": "household",
+  "tags": [
+   "wall cupboard",
+   "cupboard",
+   "cabinet",
+   "kitchen",
+   "wall unit",
+   "fixture"
+  ],
+  "kind": "object",
+  "template": "object_rigid",
+  "size_cm": {
+   "h": 70,
+   "w": 80,
+   "d": 35
+  },
+  "drawn": "front",
+  "main": "cupboard",
+  "tier": 2,
+  "aliases": [
+   "wall cabinet",
+   "kitchen cupboard"
+  ],
+  "shadow": "none"
+ },
+ "views": {
+  "front": {}
+ },
+ "description": "Rounded wall cupboard seen front-on: two cream doors meeting in the middle with their handles. Room fixture: hangs in a wall_* slot (mount_cm 145)."
+}

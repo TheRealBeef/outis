@@ -1,0 +1,711 @@
+{
+ "name": "Bell",
+ "kind": "object",
+ "colours": {
+  "bell": "#ffd23f",
+  "lip": "#f0b040",
+  "clapper": "#c98a4b",
+  "sound": "#fff3dc",
+  "slash": "#e8443a",
+  "line": "#8a6418"
+ },
+ "parts": [
+  {
+   "id": "clapper",
+   "joint": [
+    0.0,
+    -52
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -4,
+       -52
+      ],
+      [
+       4,
+       -52
+      ],
+      [
+       4,
+       -12
+      ],
+      [
+       -4,
+       -12
+      ]
+     ],
+     "fill": "$clapper",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       11.08655439013544,
+       -7.407798811618923
+      ],
+      [
+       4.592201188381078,
+       -0.91344560986456
+      ],
+      [
+       -4.592201188381077,
+       -0.91344560986456
+      ],
+      [
+       -11.08655439013544,
+       -7.407798811618921
+      ],
+      [
+       -11.086554390135442,
+       -16.592201188381075
+      ],
+      [
+       -4.592201188381074,
+       -23.08655439013544
+      ],
+      [
+       4.59220118838108,
+       -23.08655439013544
+      ],
+      [
+       11.086554390135442,
+       -16.592201188381075
+      ]
+     ],
+     "fill": "$clapper",
+     "smooth": false
+    }
+   ],
+   "parent": "body",
+   "std": "prop",
+   "z": -1
+  },
+  {
+   "id": "body",
+   "joint": [
+    0.0,
+    -72
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       0,
+       -130
+      ],
+      [
+       20,
+       -129
+      ],
+      [
+       34,
+       -121
+      ],
+      [
+       41,
+       -106
+      ],
+      [
+       45,
+       -80
+      ],
+      [
+       50,
+       -56
+      ],
+      [
+       58,
+       -40
+      ],
+      [
+       68,
+       -31
+      ],
+      [
+       68,
+       -29
+      ],
+      [
+       -68,
+       -29
+      ],
+      [
+       -68,
+       -31
+      ],
+      [
+       -58,
+       -40
+      ],
+      [
+       -50,
+       -56
+      ],
+      [
+       -45,
+       -80
+      ],
+      [
+       -41,
+       -106
+      ],
+      [
+       -34,
+       -121
+      ],
+      [
+       -20,
+       -129
+      ]
+     ],
+     "fill": "$bell",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       19.0,
+       -129.05
+      ],
+      [
+       20,
+       -129
+      ],
+      [
+       34,
+       -121
+      ],
+      [
+       41,
+       -106
+      ],
+      [
+       45,
+       -80
+      ],
+      [
+       49.55,
+       -58.17
+      ],
+      [
+       53.5,
+       -49.0
+      ],
+      [
+       58,
+       -40
+      ],
+      [
+       68,
+       -31
+      ],
+      [
+       68,
+       -29
+      ],
+      [
+       62.12,
+       -29.0
+      ]
+     ],
+     "fill": "$bell.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -14.0,
+       -152.0
+      ],
+      [
+       -13.92,
+       -152.92
+      ],
+      [
+       -13.67,
+       -153.67
+      ],
+      [
+       -13.25,
+       -154.25
+      ],
+      [
+       -12.67,
+       -154.67
+      ],
+      [
+       -11.92,
+       -154.92
+      ],
+      [
+       -11.0,
+       -155.0
+      ],
+      [
+       11.0,
+       -155.0
+      ],
+      [
+       11.92,
+       -154.92
+      ],
+      [
+       12.67,
+       -154.67
+      ],
+      [
+       13.25,
+       -154.25
+      ],
+      [
+       13.67,
+       -153.67
+      ],
+      [
+       13.92,
+       -152.92
+      ],
+      [
+       14.0,
+       -152.0
+      ],
+      [
+       14.0,
+       -124.0
+      ],
+      [
+       13.92,
+       -123.08
+      ],
+      [
+       13.67,
+       -122.33
+      ],
+      [
+       13.25,
+       -121.75
+      ],
+      [
+       12.67,
+       -121.33
+      ],
+      [
+       11.92,
+       -121.08
+      ],
+      [
+       11.0,
+       -121.0
+      ],
+      [
+       -11.0,
+       -121.0
+      ],
+      [
+       -11.92,
+       -121.08
+      ],
+      [
+       -12.67,
+       -121.33
+      ],
+      [
+       -13.25,
+       -121.75
+      ],
+      [
+       -13.67,
+       -122.33
+      ],
+      [
+       -13.92,
+       -123.08
+      ],
+      [
+       -14.0,
+       -124.0
+      ]
+     ],
+     "fill": "$bell",
+     "smooth": false,
+     "holes": [
+      [
+       [
+        -7,
+        -148
+       ],
+       [
+        7,
+        -148
+       ],
+       [
+        7,
+        -134
+       ],
+       [
+        -7,
+        -134
+       ]
+      ]
+     ]
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -72,
+       -33
+      ],
+      [
+       72,
+       -33
+      ],
+      [
+       72,
+       -10
+      ],
+      [
+       -72,
+       -10
+      ]
+     ],
+     "fill": "$lip",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       68.28,
+       -33.0
+      ],
+      [
+       72,
+       -33
+      ],
+      [
+       72,
+       -10
+      ],
+      [
+       23.86,
+       -10.0
+      ]
+     ],
+     "fill": "$lip.shade",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  },
+  {
+   "id": "slash",
+   "joint": [
+    0.0,
+    -72
+   ],
+   "shapes": [],
+   "parent": "body",
+   "z": 6,
+   "swaps": {
+    "slash": {
+     "shapes": [
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -69.84,
+         -135.07
+        ],
+        [
+         64.16,
+         -4.07
+        ],
+        [
+         71.84,
+         -11.93
+        ],
+        [
+         -62.16,
+         -142.93
+        ]
+       ],
+       "fill": "$slash",
+       "smooth": false
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "piece_1",
+   "joint": [
+    -88,
+    -64
+   ],
+   "shapes": [],
+   "parent": "body",
+   "z": 4,
+   "swaps": {
+    "wave": {
+     "shapes": [
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -83.82,
+         -100.52
+        ],
+        [
+         -91.58,
+         -64.0
+        ],
+        [
+         -83.82,
+         -27.48
+        ],
+        [
+         -76.97,
+         -28.93
+        ],
+        [
+         -84.42,
+         -64.0
+        ],
+        [
+         -76.97,
+         -99.07
+        ]
+       ],
+       "fill": "$sound",
+       "smooth": false
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -100.24,
+         -99.84
+        ],
+        [
+         -106.55,
+         -64.0
+        ],
+        [
+         -100.24,
+         -28.16
+        ],
+        [
+         -93.34,
+         -29.38
+        ],
+        [
+         -99.45,
+         -64.0
+        ],
+        [
+         -93.34,
+         -98.62
+        ]
+       ],
+       "fill": "$sound",
+       "smooth": false
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "piece_2",
+   "joint": [
+    88,
+    -64
+   ],
+   "shapes": [],
+   "parent": "body",
+   "z": 4,
+   "swaps": {
+    "wave": {
+     "shapes": [
+      {
+       "shape": "poly",
+       "points": [
+        [
+         76.97,
+         -99.07
+        ],
+        [
+         84.42,
+         -64.0
+        ],
+        [
+         76.97,
+         -28.93
+        ],
+        [
+         83.82,
+         -27.48
+        ],
+        [
+         91.58,
+         -64.0
+        ],
+        [
+         83.82,
+         -100.52
+        ]
+       ],
+       "fill": "$sound",
+       "smooth": false
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         93.34,
+         -98.62
+        ],
+        [
+         99.45,
+         -64.0
+        ],
+        [
+         93.34,
+         -29.38
+        ],
+        [
+         100.24,
+         -28.16
+        ],
+        [
+         106.55,
+         -64.0
+        ],
+        [
+         100.24,
+         -99.84
+        ]
+       ],
+       "fill": "$sound",
+       "smooth": false
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "grip",
+   "shapes": [],
+   "parent": "clapper",
+   "z": 1,
+   "joint": [
+    0.0,
+    -141.0
+   ]
+  }
+ ],
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "simple",
+  "id": "bell",
+  "name": "bell",
+  "emoji": "1F514",
+  "group": "objects",
+  "subgroup": "sound",
+  "tags": [
+   "bell",
+   "ring",
+   "ringing",
+   "chime",
+   "notification",
+   "alert",
+   "sound",
+   "handbell",
+   "mute"
+  ],
+  "kind": "object",
+  "template": "object_rigid",
+  "drawn": "side",
+  "main": "bell",
+  "tier": 1,
+  "aliases": [
+   "handbell",
+   "notification bell",
+   "bell with slash",
+   "muted bell"
+  ],
+  "size_cm": {
+   "h": 14,
+   "w": 13.0,
+   "d": 13.0
+  },
+  "wear": {
+   "part": "hand_r",
+   "point": "centre",
+   "fit": "held",
+   "self": "grip"
+  }
+ },
+ "views": {
+  "side": {}
+ },
+ "states": {
+  "quiet": {
+   "clapper": {
+    "rotate": 0
+   },
+   "slash": {
+    "swap": "plain"
+   },
+   "piece_1": {
+    "swap": "plain"
+   },
+   "piece_2": {
+    "swap": "plain"
+   }
+  },
+  "ringing": {
+   "clapper": {
+    "rotate": 14
+   },
+   "slash": {
+    "swap": "plain"
+   },
+   "piece_1": {
+    "swap": "wave"
+   },
+   "piece_2": {
+    "swap": "wave"
+   }
+  },
+  "muted": {
+   "clapper": {
+    "rotate": 0
+   },
+   "slash": {
+    "swap": "slash"
+   },
+   "piece_1": {
+    "swap": "plain"
+   },
+   "piece_2": {
+    "swap": "plain"
+   }
+  }
+ },
+ "description": "Simple golden bell seen from the side: a rounded dome flaring to a darker gold lip band, a loop on top and a bronze clapper ball peeking under the lip (part clapper, pivot high inside the dome: the default shake motion rattles the bell and swings it). States quiet (rest), ringing (ring lines either side and the clapper swung) and muted (a red slash across: the bell-with-slash notification sign). Holdable: attach {\"to\": \"<person>\"} puts it in the hand (asset.wear: its drawing-less grip part on the hand_r centre, fit held (its real size against the holder's); attach keys given override it: part hand_l, fit, behind ...); front view on a front-facing person. Standalone it keeps its own drawing.",
+ "units": 2
+}

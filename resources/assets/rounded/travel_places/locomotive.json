@@ -1,0 +1,733 @@
+{
+ "name": "Locomotive",
+ "kind": "vehicle",
+ "colours": {
+  "body": "#e8443a",
+  "iron": "#5d636e",
+  "trim": "#ffd23f",
+  "tyre": "#555a63",
+  "wheel": "#e8443a",
+  "metal": "#d7dde4",
+  "window": "#bfe3ff",
+  "lamp": "#ffd23f",
+  "steam": "#f4f6fa",
+  "steam_edge": "#adb7c4",
+  "line": "#5a1410"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0,
+    -78
+   ],
+   "shapes": [
+    {
+     "shape": "rect",
+     "x": -48,
+     "y": -100,
+     "w": 124,
+     "h": 44,
+     "r": 22,
+     "fill": "$body"
+    },
+    {
+     "shape": "rect",
+     "x": -114,
+     "y": -110,
+     "w": 76,
+     "h": 58,
+     "r": 12,
+     "fill": "$body"
+    },
+    {
+     "shape": "path",
+     "d": "M -116.0 -108.0 Q -122 -108 -120.0 -113.0 L -120.0 -113.0 Q -118 -118 -112.0 -118.0 L -44.0 -118.0 Q -38 -118 -35.0 -113.0 L -35.0 -113.0 Q -32 -108 -38.0 -108.0 Z",
+     "fill": "$iron"
+    },
+    {
+     "shape": "rect",
+     "x": 64,
+     "y": -104,
+     "w": 32,
+     "h": 52,
+     "r": 14,
+     "fill": "$iron"
+    },
+    {
+     "shape": "path",
+     "d": "M 71.2 -102.9 Q 72 -98 77.0 -98.0 L 87.0 -98.0 Q 92 -98 92.8 -102.9 L 95.2 -117.1 Q 96 -122 97.0 -126.0 L 97.0 -126.0 Q 98 -130 93.0 -130.0 L 71.0 -130.0 Q 66 -130 67.0 -126.0 L 67.0 -126.0 Q 68 -122 68.8 -117.1 Z",
+     "fill": "$iron"
+    },
+    {
+     "shape": "ellipse",
+     "cx": 22,
+     "cy": -102,
+     "rx": 13,
+     "ry": 12,
+     "rotate": 0,
+     "fill": "$trim"
+    },
+    {
+     "shape": "rect",
+     "x": -114,
+     "y": -58,
+     "w": 210,
+     "h": 12,
+     "r": 6,
+     "fill": "$iron"
+    },
+    {
+     "shape": "rect",
+     "x": -97,
+     "y": -50,
+     "w": 179,
+     "h": 14,
+     "r": 5,
+     "fill": "$iron"
+    },
+    {
+     "shape": "path",
+     "d": "M 90.0 -45.0 Q 90 -50 95.0 -50.0 L 95.0 -50.0 Q 100 -50 101.8 -45.3 L 114.2 -12.7 Q 116 -8 111.0 -8.0 L 95.0 -8.0 Q 90 -8 90.0 -13.0 Z",
+     "fill": "$iron"
+    },
+    {
+     "shape": "ellipse",
+     "cx": 98,
+     "cy": -102,
+     "rx": 7,
+     "ry": 6,
+     "rotate": 0,
+     "fill": "$lamp"
+    },
+    {
+     "shape": "rect",
+     "x": -118,
+     "y": -56,
+     "w": 10,
+     "h": 8,
+     "r": 3,
+     "fill": "$metal"
+    },
+    {
+     "shape": "rect",
+     "x": -44,
+     "y": -65,
+     "w": 114,
+     "h": 7,
+     "r": 3.5,
+     "fill": "$body.shade",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -26,
+     "y": -97,
+     "w": 7,
+     "h": 38,
+     "r": 3,
+     "fill": "$trim",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": 24.0,
+     "y": -97,
+     "w": 7,
+     "h": 38,
+     "r": 3,
+     "fill": "$trim",
+     "stroke": "none"
+    },
+    {
+     "shape": "circle",
+     "cx": -80.0,
+     "cy": -86,
+     "r": 12,
+     "fill": "$window",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -108,
+     "y": -70,
+     "w": 64,
+     "h": 7,
+     "r": 3.5,
+     "fill": "$body.shade",
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       98,
+       -42
+      ],
+      [
+       104,
+       -42
+      ],
+      [
+       104,
+       -15
+      ],
+      [
+       98,
+       -15
+      ]
+     ],
+     "fill": "$iron.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       106,
+       -33
+      ],
+      [
+       112,
+       -33
+      ],
+      [
+       112,
+       -15
+      ],
+      [
+       106,
+       -15
+      ]
+     ],
+     "fill": "$iron.shade",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "std": "body",
+   "z": 0,
+   "swaps": {
+    "front": {
+     "shapes": [
+      {
+       "shape": "path",
+       "d": "M -44.0 -106.0 Q -44 -116 -34.0 -116.0 L 34.0 -116.0 Q 44 -116 44.0 -106.0 L 44.0 -66.0 Q 44 -56 34.0 -56.0 L -34.0 -56.0 Q -44 -56 -44.0 -66.0 Z",
+       "fill": "$body"
+      },
+      {
+       "shape": "rect",
+       "x": -50.0,
+       "y": -122,
+       "w": 100,
+       "h": 12,
+       "r": 6,
+       "fill": "$iron"
+      },
+      {
+       "shape": "rect",
+       "x": -46.0,
+       "y": -60,
+       "w": 92,
+       "h": 14,
+       "r": 6,
+       "fill": "$body"
+      },
+      {
+       "shape": "path",
+       "d": "M -28.7 -43.1 Q -27.6 -48 -22.6 -48.0 L 22.6 -48.0 Q 27.6 -48 28.7 -43.1 L 35.7 -12.9 Q 36.8 -8 31.8 -8.0 L -31.8 -8.0 Q -36.8 -8 -35.7 -12.9 Z",
+       "fill": "$iron"
+      },
+      {
+       "shape": "circle",
+       "cx": 0,
+       "cy": -78,
+       "r": 26,
+       "fill": "$iron"
+      },
+      {
+       "shape": "path",
+       "d": "M -10.9 -104.9 Q -10 -100 -5.0 -100.0 L 5.0 -100.0 Q 10 -100 10.9 -104.9 L 13.1 -117.1 Q 14 -122 15.0 -126.0 L 15.0 -126.0 Q 16 -130 11.0 -130.0 L -11.0 -130.0 Q -16 -130 -15.0 -126.0 L -15.0 -126.0 Q -14 -122 -13.1 -117.1 Z",
+       "fill": "$iron"
+      },
+      {
+       "shape": "ellipse",
+       "cx": 0,
+       "cy": -103,
+       "rx": 7,
+       "ry": 6,
+       "rotate": 0,
+       "fill": "$lamp"
+      },
+      {
+       "shape": "circle",
+       "cx": -37.0,
+       "cy": -53,
+       "r": 5,
+       "fill": "$metal"
+      },
+      {
+       "shape": "rect",
+       "x": -43.0,
+       "y": -98,
+       "w": 14,
+       "h": 18,
+       "r": 6,
+       "fill": "$window",
+       "stroke": "none"
+      },
+      {
+       "shape": "circle",
+       "cx": 37.0,
+       "cy": -53,
+       "r": 5,
+       "fill": "$metal"
+      },
+      {
+       "shape": "rect",
+       "x": 29.0,
+       "y": -98,
+       "w": 14,
+       "h": 18,
+       "r": 6,
+       "fill": "$window",
+       "stroke": "none"
+      },
+      {
+       "shape": "circle",
+       "cx": 0,
+       "cy": -77,
+       "r": 16,
+       "fill": "$iron.shade",
+       "stroke": "none"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "wheel_1",
+   "joint": [
+    -72,
+    -25
+   ],
+   "shapes": [
+    {
+     "shape": "circle",
+     "cx": -72,
+     "cy": -25,
+     "r": 25,
+     "fill": "$tyre"
+    },
+    {
+     "shape": "circle",
+     "cx": -72,
+     "cy": -25,
+     "r": 15.0,
+     "fill": "$wheel",
+     "stroke": "none"
+    },
+    {
+     "shape": "capsule",
+     "a": [
+      -81.3,
+      -25
+     ],
+     "b": [
+      -62.7,
+      -25
+     ],
+     "r": 3.25,
+     "r2": 3.25,
+     "fill": "$metal",
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "std": "wheel_1",
+   "z": 1,
+   "swaps": {
+    "front": {
+     "shapes": [
+      {
+       "shape": "rect",
+       "x": -46.0,
+       "y": -50,
+       "w": 12,
+       "h": 50,
+       "r": 5,
+       "fill": "$tyre"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "wheel_2",
+   "joint": [
+    -8,
+    -25
+   ],
+   "shapes": [
+    {
+     "shape": "circle",
+     "cx": -8,
+     "cy": -25,
+     "r": 25,
+     "fill": "$tyre"
+    },
+    {
+     "shape": "circle",
+     "cx": -8,
+     "cy": -25,
+     "r": 15.0,
+     "fill": "$wheel",
+     "stroke": "none"
+    },
+    {
+     "shape": "capsule",
+     "a": [
+      -17.3,
+      -25
+     ],
+     "b": [
+      1.3000000000000007,
+      -25
+     ],
+     "r": 3.25,
+     "r2": 3.25,
+     "fill": "$metal",
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "std": "wheel_2",
+   "z": 1,
+   "swaps": {
+    "front": {
+     "shapes": [
+      {
+       "shape": "rect",
+       "x": 34.0,
+       "y": -50,
+       "w": 12,
+       "h": 50,
+       "r": 5,
+       "fill": "$tyre"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "wheel_3",
+   "joint": [
+    56,
+    -14
+   ],
+   "shapes": [
+    {
+     "shape": "circle",
+     "cx": 56,
+     "cy": -14,
+     "r": 14,
+     "fill": "$tyre"
+    },
+    {
+     "shape": "circle",
+     "cx": 56,
+     "cy": -14,
+     "r": 8.4,
+     "fill": "$wheel",
+     "stroke": "none"
+    },
+    {
+     "shape": "capsule",
+     "a": [
+      50.792,
+      -14
+     ],
+     "b": [
+      61.208,
+      -14
+     ],
+     "r": 3.2,
+     "r2": 3.2,
+     "fill": "$metal",
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "std": "wheel_3",
+   "z": 1,
+   "swaps": {
+    "front": {
+     "shapes": [
+      {
+       "shape": "rect",
+       "x": -46.0,
+       "y": -28,
+       "w": 12,
+       "h": 28,
+       "r": 5,
+       "fill": "$tyre"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "wheel_4",
+   "joint": [
+    82,
+    -14
+   ],
+   "shapes": [
+    {
+     "shape": "circle",
+     "cx": 82,
+     "cy": -14,
+     "r": 14,
+     "fill": "$tyre"
+    },
+    {
+     "shape": "circle",
+     "cx": 82,
+     "cy": -14,
+     "r": 8.4,
+     "fill": "$wheel",
+     "stroke": "none"
+    },
+    {
+     "shape": "capsule",
+     "a": [
+      76.792,
+      -14
+     ],
+     "b": [
+      87.208,
+      -14
+     ],
+     "r": 3.2,
+     "r2": 3.2,
+     "fill": "$metal",
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "std": "wheel_4",
+   "z": 1,
+   "swaps": {
+    "front": {
+     "shapes": [
+      {
+       "shape": "rect",
+       "x": 34.0,
+       "y": -28,
+       "w": 12,
+       "h": 28,
+       "r": 5,
+       "fill": "$tyre"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "rod",
+   "joint": [
+    -40.0,
+    -25
+   ],
+   "shapes": [
+    {
+     "shape": "capsule",
+     "a": [
+      -72,
+      -25
+     ],
+     "b": [
+      -8,
+      -25
+     ],
+     "r": 4,
+     "r2": 4,
+     "fill": "$metal"
+    }
+   ],
+   "parent": "body",
+   "z": 2,
+   "swaps": {
+    "front": {
+     "shapes": []
+    }
+   }
+  },
+  {
+   "id": "prop",
+   "joint": [
+    82,
+    -136
+   ],
+   "shapes": [
+    {
+     "shape": "circle",
+     "cx": 78,
+     "cy": -144,
+     "r": 10.6,
+     "fill": "$steam_edge",
+     "stroke": "none"
+    },
+    {
+     "shape": "circle",
+     "cx": 78,
+     "cy": -144,
+     "r": 9,
+     "fill": "$steam",
+     "stroke": "none"
+    },
+    {
+     "shape": "circle",
+     "cx": 90,
+     "cy": -148,
+     "r": 8.6,
+     "fill": "$steam_edge",
+     "stroke": "none"
+    },
+    {
+     "shape": "circle",
+     "cx": 90,
+     "cy": -148,
+     "r": 7,
+     "fill": "$steam",
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "std": "prop",
+   "z": 3,
+   "emit": {
+    "preset": "steam",
+    "copies": 3,
+    "distance": 1.6
+   },
+   "swaps": {
+    "front": {
+     "shapes": [
+      {
+       "shape": "circle",
+       "cx": -5,
+       "cy": -144,
+       "r": 10.6,
+       "fill": "$steam_edge",
+       "stroke": "none"
+      },
+      {
+       "shape": "circle",
+       "cx": -5,
+       "cy": -144,
+       "r": 9,
+       "fill": "$steam",
+       "stroke": "none"
+      },
+      {
+       "shape": "circle",
+       "cx": 7,
+       "cy": -148,
+       "r": 8.6,
+       "fill": "$steam_edge",
+       "stroke": "none"
+      },
+      {
+       "shape": "circle",
+       "cx": 7,
+       "cy": -148,
+       "r": 7,
+       "fill": "$steam",
+       "stroke": "none"
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "rounded",
+  "id": "locomotive",
+  "name": "locomotive",
+  "emoji": "1F682",
+  "group": "travel_places",
+  "subgroup": "transport-ground",
+  "tags": [
+   "locomotive",
+   "steam engine",
+   "train",
+   "railway",
+   "engine",
+   "vehicle",
+   "transport"
+  ],
+  "kind": "vehicle",
+  "template": "vehicle_wheeled",
+  "drawn": "side",
+  "main": "body",
+  "tier": 1,
+  "aliases": [
+   "steam locomotive",
+   "steam engine",
+   "train engine"
+  ],
+  "size_cm": {
+   "h": 390,
+   "w": 570,
+   "d": 260
+  }
+ },
+ "views": {
+  "front": {
+   "body": {
+    "swap": "front"
+   },
+   "wheel_1": {
+    "swap": "front",
+    "z": -1
+   },
+   "wheel_2": {
+    "swap": "front",
+    "z": -1
+   },
+   "wheel_3": {
+    "swap": "front",
+    "z": -1
+   },
+   "wheel_4": {
+    "swap": "front",
+    "z": -1
+   },
+   "rod": {
+    "swap": "front"
+   },
+   "prop": {
+    "swap": "front"
+   }
+  }
+ },
+ "variants": {
+  "colour": {
+   "green": {
+    "colours": {
+     "body": "#5cc46a",
+     "wheel": "#5cc46a",
+     "line": "#1f4a24"
+    }
+   }
+  }
+ },
+ "description": "Rounded red steam locomotive (tank engine), side view facing right: a toy engine of fat soft blobs: tube boiler, pot chimney, round cab window, chunky wheels; front view (smokebox door, chimney, buffers, cowcatcher); drives with rolling wheels (wheel_1 / wheel_2 drivers, wheel_3 / wheel_4 leading wheels) and a coupling rod; steam puffs rise from the chimney (emit steam); colour variant green.",
+ "units": 2
+}

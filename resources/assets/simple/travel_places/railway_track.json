@@ -1,0 +1,259 @@
+{
+ "name": "RailwayTrack",
+ "kind": "object",
+ "colours": {
+  "ballast": "#8d96a1",
+  "wood": "#c98a4b",
+  "steel": "#dbe2ea",
+  "line": "#4a5260"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0,
+    0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -120,
+       0
+      ],
+      [
+       120,
+       0
+      ],
+      [
+       114,
+       -12
+      ],
+      [
+       104,
+       -56
+      ],
+      [
+       -104,
+       -56
+      ],
+      [
+       -114,
+       -12
+      ]
+     ],
+     "fill": "$ballast",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       18.0,
+       0.0
+      ],
+      [
+       120,
+       0
+      ],
+      [
+       114,
+       -12
+      ],
+      [
+       108.8,
+       -34.89
+      ]
+     ],
+     "fill": "$ballast.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -99.0,
+     "y": -53,
+     "w": 17,
+     "h": 38,
+     "r": 1.5,
+     "fill": "$wood",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -68.83,
+     "y": -53,
+     "w": 17,
+     "h": 38,
+     "r": 1.5,
+     "fill": "$wood",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -38.67,
+     "y": -53,
+     "w": 17,
+     "h": 38,
+     "r": 1.5,
+     "fill": "$wood",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -8.5,
+     "y": -53,
+     "w": 17,
+     "h": 38,
+     "r": 1.5,
+     "fill": "$wood",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": 21.67,
+     "y": -53,
+     "w": 17,
+     "h": 38,
+     "r": 1.5,
+     "fill": "$wood",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": 51.83,
+     "y": -53,
+     "w": 17,
+     "h": 38,
+     "r": 1.5,
+     "fill": "$wood",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": 82.0,
+     "y": -53,
+     "w": 17,
+     "h": 38,
+     "r": 1.5,
+     "fill": "$wood",
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -106,
+       -45
+      ],
+      [
+       106,
+       -45
+      ],
+      [
+       106,
+       -38
+      ],
+      [
+       -106,
+       -38
+      ]
+     ],
+     "fill": "$steel",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -106,
+       -27
+      ],
+      [
+       106,
+       -27
+      ],
+      [
+       106,
+       -19
+      ],
+      [
+       -106,
+       -19
+      ]
+     ],
+     "fill": "$steel",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  },
+  {
+   "id": "deck",
+   "joint": [
+    0,
+    -27
+   ],
+   "shapes": [],
+   "parent": "body",
+   "z": 2
+  }
+ ],
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "simple",
+  "id": "railway_track",
+  "name": "railway track",
+  "emoji": "1F6E4 FE0F",
+  "group": "travel_places",
+  "subgroup": "transport-ground",
+  "tags": [
+   "railway",
+   "railroad",
+   "track",
+   "rails",
+   "sleepers",
+   "ties",
+   "train track",
+   "ground strip",
+   "scenery"
+  ],
+  "kind": "place",
+  "template": "object_rigid",
+  "size_cm": {
+   "h": 100,
+   "w": 430,
+   "d": 300
+  },
+  "drawn": "side",
+  "main": "ballast",
+  "tier": 1,
+  "aliases": [
+   "railroad track",
+   "train track",
+   "rail track",
+   "railway line"
+  ]
+ },
+ "views": {
+  "side": {}
+ },
+ "variants": {
+  "sleepers": {
+   "concrete": {
+    "colours": {
+     "wood": "#dfe3e8"
+    }
+   }
+  }
+ },
+ "description": "Simple railway track, a straight 4 m stretch seen from the side and a little above: a cut-card trapezoid bed with one straight shade cut, block sleepers and bar rails; grey stone ballast, brown wooden sleepers, silver steel rails. A ground strip for scenery: tile it along the ground line or lay it on a ground layer under a train; the part deck is the near rail's top (attach {\"to\": <train>, \"part\": \"deck\"} stands the train on it). No default motion, no states. Variant sleepers: concrete (pale grey sleepers).",
+ "units": 2
+}

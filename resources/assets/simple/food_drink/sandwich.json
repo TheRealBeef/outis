@@ -1,0 +1,538 @@
+{
+ "name": "Sandwich",
+ "kind": "object",
+ "colours": {
+  "bread": "#f7c65c",
+  "crust": "#d98a32",
+  "lettuce": "#5cc46a",
+  "tomato": "#e8443a",
+  "ham": "#ff8fa3",
+  "cheese": "#ffe14d",
+  "line": "#8c5a1c"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0,
+    -15.0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -73,
+       -33
+      ],
+      [
+       73,
+       -33
+      ],
+      [
+       80,
+       -26
+      ],
+      [
+       80,
+       -7
+      ],
+      [
+       73,
+       0
+      ],
+      [
+       -73,
+       0
+      ],
+      [
+       -80,
+       -7
+      ],
+      [
+       -80,
+       -26
+      ]
+     ],
+     "fill": "$crust",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -68,
+       -33
+      ],
+      [
+       68,
+       -33
+      ],
+      [
+       72,
+       -29
+      ],
+      [
+       72,
+       -10
+      ],
+      [
+       68,
+       -6
+      ],
+      [
+       -68,
+       -6
+      ],
+      [
+       -72,
+       -10
+      ],
+      [
+       -72,
+       -29
+      ]
+     ],
+     "fill": "$bread",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       72.0,
+       -28.0
+      ],
+      [
+       72,
+       -10
+      ],
+      [
+       68,
+       -6
+      ],
+      [
+       20.0,
+       -6.0
+      ]
+     ],
+     "fill": "$bread.shade",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  },
+  {
+   "id": "lettuce",
+   "joint": [
+    0,
+    -35.0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -84,
+       -40
+      ],
+      [
+       -87,
+       -28
+      ],
+      [
+       -83.0,
+       -25
+      ],
+      [
+       -71.14285714285714,
+       -31
+      ],
+      [
+       -59.285714285714285,
+       -25
+      ],
+      [
+       -47.42857142857143,
+       -31
+      ],
+      [
+       -35.57142857142857,
+       -25
+      ],
+      [
+       -23.714285714285715,
+       -31
+      ],
+      [
+       -11.857142857142861,
+       -25
+      ],
+      [
+       0.0,
+       -31
+      ],
+      [
+       11.857142857142861,
+       -25
+      ],
+      [
+       23.714285714285708,
+       -31
+      ],
+      [
+       35.57142857142857,
+       -25
+      ],
+      [
+       47.428571428571416,
+       -31
+      ],
+      [
+       59.28571428571428,
+       -25
+      ],
+      [
+       71.14285714285714,
+       -31
+      ],
+      [
+       83.0,
+       -25
+      ],
+      [
+       87,
+       -28
+      ],
+      [
+       84,
+       -40
+      ]
+     ],
+     "fill": "$lettuce",
+     "smooth": false
+    }
+   ],
+   "parent": "body",
+   "z": 1
+  },
+  {
+   "id": "tomato",
+   "joint": [
+    0,
+    -45.5
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -73,
+       -52
+      ],
+      [
+       73,
+       -52
+      ],
+      [
+       76,
+       -49
+      ],
+      [
+       76,
+       -41
+      ],
+      [
+       73,
+       -38
+      ],
+      [
+       -73,
+       -38
+      ],
+      [
+       -76,
+       -41
+      ],
+      [
+       -76,
+       -49
+      ]
+     ],
+     "fill": "$tomato",
+     "smooth": false
+    }
+   ],
+   "parent": "body",
+   "z": 2
+  },
+  {
+   "id": "ham",
+   "joint": [
+    0,
+    -56.5
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -80,
+       -63
+      ],
+      [
+       80,
+       -63
+      ],
+      [
+       83,
+       -60
+      ],
+      [
+       83,
+       -53
+      ],
+      [
+       80,
+       -50
+      ],
+      [
+       -80,
+       -50
+      ],
+      [
+       -83,
+       -53
+      ],
+      [
+       -83,
+       -60
+      ]
+     ],
+     "fill": "$ham",
+     "smooth": false
+    }
+   ],
+   "parent": "body",
+   "z": 3
+  },
+  {
+   "id": "cheese",
+   "joint": [
+    0,
+    -65.0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -79,
+       -70
+      ],
+      [
+       79,
+       -70
+      ],
+      [
+       83,
+       -66
+      ],
+      [
+       83,
+       -54
+      ],
+      [
+       78,
+       -61
+      ],
+      [
+       -78,
+       -61
+      ],
+      [
+       -83,
+       -54
+      ],
+      [
+       -83,
+       -66
+      ]
+     ],
+     "fill": "$cheese",
+     "smooth": false
+    }
+   ],
+   "parent": "body",
+   "z": 4
+  },
+  {
+   "id": "bread_top",
+   "joint": [
+    -74,
+    -66
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -68,
+       -100
+      ],
+      [
+       68,
+       -100
+      ],
+      [
+       80,
+       -88
+      ],
+      [
+       80,
+       -77
+      ],
+      [
+       68,
+       -65
+      ],
+      [
+       -68,
+       -65
+      ],
+      [
+       -80,
+       -77
+      ],
+      [
+       -80,
+       -88
+      ]
+     ],
+     "fill": "$crust",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -65,
+       -92
+      ],
+      [
+       65,
+       -92
+      ],
+      [
+       72,
+       -85
+      ],
+      [
+       72,
+       -76
+      ],
+      [
+       65,
+       -69
+      ],
+      [
+       -65,
+       -69
+      ],
+      [
+       -72,
+       -76
+      ],
+      [
+       -72,
+       -85
+      ]
+     ],
+     "fill": "$bread",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       72.0,
+       -80.0
+      ],
+      [
+       72,
+       -76
+      ],
+      [
+       65,
+       -69
+      ],
+      [
+       8.0,
+       -69.0
+      ]
+     ],
+     "fill": "$bread.shade",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": 5
+  }
+ ],
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "simple",
+  "size_cm": {
+   "h": 7.5,
+   "w": 12.5
+  },
+  "id": "sandwich",
+  "name": "sandwich",
+  "emoji": "1F96A",
+  "group": "food_drink",
+  "subgroup": "food-prepared",
+  "tags": [
+   "sandwich",
+   "food",
+   "lunch",
+   "bread",
+   "snack",
+   "ham",
+   "cheese",
+   "picnic"
+  ],
+  "kind": "food",
+  "template": "object_rigid",
+  "drawn": "side",
+  "main": "bread",
+  "tier": 1,
+  "aliases": [
+   "sub",
+   "club sandwich"
+  ]
+ },
+ "states": {
+  "closed": {
+   "bread_top": {
+    "rotate": 0,
+    "y": 0.0
+   }
+  },
+  "open": {
+   "bread_top": {
+    "rotate": -14,
+    "y": -0.16
+   }
+  }
+ },
+ "description": "Simple cut-card sandwich seen from the side: two golden bread slices with crust caps around cheese drooping at the ends, pink ham, red tomato and a wavy green lettuce leaf; states closed / open (the top slice tips up).",
+ "units": 2
+}

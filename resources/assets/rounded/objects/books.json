@@ -1,0 +1,140 @@
+{
+ "name": "Books",
+ "kind": "object",
+ "colours": {
+  "red": "#e8443a",
+  "blue": "#3d8bff",
+  "green": "#5cc46a",
+  "pages": "#fff3dc",
+  "band": "#ffd23f",
+  "line": "#5a1410"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0,
+    0.0
+   ],
+   "shapes": [
+    {
+     "shape": "path",
+     "d": "M -75.0 -27.0 Q -75.0 -40.0 -62.0 -40.0 L 62.0 -40.0 Q 75.0 -40.0 75.0 -27.0 L 75.0 -13.0 Q 75.0 0.0 62.0 0.0 L -62.0 0.0 Q -75.0 0.0 -75.0 -13.0 Z",
+     "fill": "$red"
+    },
+    {
+     "shape": "path",
+     "d": "M -55.0 -26.0 Q -55.0 -31.0 -50.0 -31.0 L 64.0 -31.0 Q 69.0 -31.0 69.0 -26.0 L 69.0 -14.0 Q 69.0 -9.0 64.0 -9.0 L -50.0 -9.0 Q -55.0 -9.0 -55.0 -14.0 Z",
+     "fill": "$pages",
+     "stroke": "none"
+    },
+    {
+     "shape": "path",
+     "d": "M -69.0 -23.6 Q -69.0 -25.6 -67.0 -25.6 L -65.0 -25.6 Q -63.0 -25.6 -63.0 -23.6 L -63.0 -16.4 Q -63.0 -14.4 -65.0 -14.4 L -67.0 -14.4 Q -69.0 -14.4 -69.0 -16.4 Z",
+     "fill": "$band",
+     "stroke": "none"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  },
+  {
+   "id": "book_2",
+   "joint": [
+    6,
+    -40.0
+   ],
+   "shapes": [
+    {
+     "shape": "path",
+     "d": "M -60.0 -63.0 Q -60.0 -76.0 -47.0 -76.0 L 59.0 -76.0 Q 72.0 -76.0 72.0 -63.0 L 72.0 -53.0 Q 72.0 -40.0 59.0 -40.0 L -47.0 -40.0 Q -60.0 -40.0 -60.0 -53.0 Z",
+     "fill": "$blue"
+    },
+    {
+     "shape": "path",
+     "d": "M -54.0 -62.0 Q -54.0 -67.0 -49.0 -67.0 L 47.0 -67.0 Q 52.0 -67.0 52.0 -62.0 L 52.0 -54.0 Q 52.0 -49.0 47.0 -49.0 L -49.0 -49.0 Q -54.0 -49.0 -54.0 -54.0 Z",
+     "fill": "$pages",
+     "stroke": "none"
+    },
+    {
+     "shape": "path",
+     "d": "M 60.0 -61.0 Q 60.0 -63.0 62.0 -63.0 L 64.0 -63.0 Q 66.0 -63.0 66.0 -61.0 L 66.0 -55.0 Q 66.0 -53.0 64.0 -53.0 L 62.0 -53.0 Q 60.0 -53.0 60.0 -55.0 Z",
+     "fill": "$band",
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": 1
+  },
+  {
+   "id": "book_3",
+   "joint": [
+    -4,
+    -78.16146242014192
+   ],
+   "shapes": [
+    {
+     "shape": "path",
+     "d": "M -67.6 -93.7 Q -68.7 -106.6 -55.8 -107.8 L 41.9 -116.3 Q 54.8 -117.4 55.9 -104.5 L 56.6 -96.5 Q 57.8 -83.6 44.8 -82.4 L -52.8 -73.9 Q -65.8 -72.8 -66.9 -85.7 Z",
+     "fill": "$green"
+    },
+    {
+     "shape": "path",
+     "d": "M -47.6 -94.4 Q -48.0 -99.4 -43.0 -99.8 L 44.6 -107.5 Q 49.6 -107.9 50.0 -103.0 L 50.6 -97.0 Q 51.0 -92.0 46.0 -91.6 L -41.6 -83.9 Q -46.6 -83.5 -47.1 -88.4 Z",
+     "fill": "$pages",
+     "stroke": "none"
+    },
+    {
+     "shape": "path",
+     "d": "M -61.5 -93.0 Q -61.7 -95.0 -59.7 -95.1 L -57.7 -95.3 Q -55.7 -95.5 -55.5 -93.5 L -55.1 -88.0 Q -54.9 -86.0 -56.9 -85.8 L -58.9 -85.6 Q -60.9 -85.5 -61.0 -87.5 Z",
+     "fill": "$band",
+     "stroke": "none"
+    }
+   ],
+   "parent": "book_2",
+   "z": 2
+  }
+ ],
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "rounded",
+  "id": "books",
+  "name": "books",
+  "emoji": "1F4DA",
+  "group": "objects",
+  "subgroup": "book-paper",
+  "tags": [
+   "books",
+   "book",
+   "stack",
+   "reading",
+   "library",
+   "study",
+   "school"
+  ],
+  "kind": "object",
+  "template": "object_rigid",
+  "size_cm": {
+   "h": 14,
+   "w": 17.9,
+   "d": 19
+  },
+  "ground": [
+   0,
+   0
+  ],
+  "drawn": "side",
+  "main": "red",
+  "tier": 1,
+  "aliases": [
+   "book stack",
+   "stack of books",
+   "library"
+  ]
+ },
+ "description": "Rounded stack of three books, side view: chunky soft red, blue and green books with cream page edges and spine bands; the top one a little askew.",
+ "units": 2
+}

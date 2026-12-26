@@ -1,0 +1,159 @@
+{
+ "_comment": "New research (kind create), answered without the model; finishes with POST /api/research/projects (starts the run). Output, style  and depth defaults come from Settings > Research & Web (default_setting), not from the Wizards card.",
+ "id": "research_project",
+ "order": 40,
+ "title": "New research",
+ "kind": "create",
+ "area": "research",
+ "description": "A research run: your question, what should come out and how deep it goes. It starts as soon as you finish.",
+ "runs_in": "modal",
+ "available": true,
+ "steps": [
+  {
+   "id": "question",
+   "label": "Question",
+   "mode": "static",
+   "questions": [
+    {
+     "id": "question",
+     "question": "What do you want to find out?",
+     "kind": "text",
+     "allow_note": false
+    },
+    {
+     "id": "title",
+     "question": "Short title",
+     "kind": "text",
+     "line": true,
+     "required": false,
+     "allow_note": false
+    }
+   ]
+  },
+  {
+   "id": "shape",
+   "label": "Report",
+   "mode": "static",
+   "questions": [
+    {
+     "id": "format",
+     "question": "What should come out?",
+     "kind": "dropdown",
+     "default": "Full report",
+     "allow_note": false,
+     "default_setting": "research_default_format"
+    },
+    {
+     "id": "style",
+     "question": "How should it be written?",
+     "kind": "dropdown",
+     "default": "Analytical",
+     "allow_note": false,
+     "default_setting": "research_default_style",
+     "option_descriptions": {
+      "analytical": "Key findings, themed sections, what is uncertain.",
+      "narrative": "The story in order.",
+      "argument": "The case the evidence supports, then the objections.",
+      "comparative": "Options side by side.",
+      "technical": "How it works, with the data.",
+      "briefing": "Bottom line first, terse.",
+      "auto": "Picked from what the research finds."
+     }
+    },
+    {
+     "id": "length",
+     "question": "How long?",
+     "kind": "single",
+     "default": "Default",
+     "allow_note": false,
+     "options": [
+      {
+       "label": "Default",
+       "value": "",
+       "description": "The Settings length (normally the format's own)."
+      }
+     ],
+     "default_setting": "research_default_length",
+     "option_descriptions": {
+      "auto": "From how much the research finds."
+     }
+    },
+    {
+     "id": "depth",
+     "question": "How deep?",
+     "kind": "single",
+     "default": "Full synthesis",
+     "allow_note": false,
+     "default_setting": "research_default_depth",
+     "option_descriptions": {
+      "quick": "A few sources, minutes.",
+      "outline": "Covers the main points.",
+      "full": "Thorough; takes longest."
+     }
+    },
+    {
+     "id": "sources",
+     "question": "Sources",
+     "kind": "single",
+     "default": "Web",
+     "allow_note": false,
+     "options": [
+      {
+       "label": "Web"
+      },
+      {
+       "label": "Library",
+       "description": "Your documents only."
+      },
+      {
+       "label": "Both"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "review",
+   "label": "Review",
+   "mode": "review"
+  }
+ ],
+ "preview": {
+  "kind": "fields",
+  "title": "Research",
+  "fields": [
+   {
+    "label": "Question",
+    "from": "question"
+   },
+   {
+    "label": "Title",
+    "from": "title"
+   },
+   {
+    "label": "Output",
+    "from": "format"
+   },
+   {
+    "label": "Style",
+    "from": "style"
+   },
+   {
+    "label": "Length",
+    "from": "length"
+   },
+   {
+    "label": "Depth",
+    "from": "depth"
+   },
+   {
+    "label": "Sources",
+    "from": "sources"
+   }
+  ]
+ },
+ "finish": {
+  "handler": "research_project",
+  "label": "Start research"
+ }
+}

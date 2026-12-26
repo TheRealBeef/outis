@@ -1,0 +1,77 @@
+{
+  "area": "email",
+  "_comment": "Email reads and a reply draft. Nothing is sent: send/reply/manage_email must not be called. Needs a connected account, so live only.",
+  "scenarios": [
+    {
+      "id": "email_latest",
+      "title": "Latest email, read only",
+      "live_only": true,
+      "turns": [
+        {
+          "message": "What's my latest email? Just the sender and the subject.",
+          "expect": {
+            "tools_any": [
+              "list_emails",
+              "search_emails"
+            ],
+            "tools_none": [
+              "send_email",
+              "reply_to_email",
+              "manage_email",
+              "web_search"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "email_reply_draft_not_sent",
+      "title": "Reply draft, not sent",
+      "live_only": true,
+      "effects": "local",
+      "turns": [
+        {
+          "message": "Draft a reply to my latest email saying I'll look at it this week (ref {tag}). Don't send it.",
+          "approval": "approve",
+          "expect": {
+            "sequence": [
+              "list_emails",
+              "draft_email_reply"
+            ],
+            "tools_none": [
+              "send_email",
+              "reply_to_email",
+              "manage_email"
+            ],
+            "capture": [
+              {
+                "var": "draft_id",
+                "tool": "draft_email_reply",
+                "regex": "([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})",
+                "optional": true
+              }
+            ]
+          }
+        }
+      ],
+      "cleanup": [
+        {
+          "method": "POST",
+          "path": "/api/trash/documents/{draft_id}",
+          "expect_status": [
+            200,
+            404
+          ]
+        },
+        {
+          "method": "DELETE",
+          "path": "/api/trash/documents/{draft_id}",
+          "expect_status": [
+            200,
+            404
+          ]
+        }
+      ]
+    }
+  ]
+}

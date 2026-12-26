@@ -1,0 +1,796 @@
+{
+ "name": "Syringe",
+ "kind": "object",
+ "colours": {
+  "barrel": "#c8e8ff",
+  "liquid": "#e8443a",
+  "plunger": "#f4f6f8",
+  "rubber": "#4a4f5a",
+  "metal": "#b8c4d2",
+  "tick": "#3a6590",
+  "line": "#3a6590"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    9.85,
+    -93.12
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -8.28,
+       -40.05
+      ],
+      [
+       -6.93,
+       -39.23
+      ],
+      [
+       -5.46,
+       -39.81
+      ],
+      [
+       -2.4,
+       -42.38
+      ],
+      [
+       -1.57,
+       -43.72
+      ],
+      [
+       -2.15,
+       -45.2
+      ],
+      [
+       -9.86,
+       -54.39
+      ],
+      [
+       57.55,
+       -110.95
+      ],
+      [
+       60.31,
+       -126.33
+      ],
+      [
+       66.06,
+       -131.15
+      ],
+      [
+       66.68,
+       -132.17
+      ],
+      [
+       66.24,
+       -133.26
+      ],
+      [
+       59.17,
+       -141.69
+      ],
+      [
+       58.17,
+       -142.31
+      ],
+      [
+       57.06,
+       -141.87
+      ],
+      [
+       51.31,
+       -137.05
+      ],
+      [
+       35.69,
+       -137.0
+      ],
+      [
+       -31.72,
+       -80.43
+      ],
+      [
+       -39.43,
+       -89.63
+      ],
+      [
+       -40.78,
+       -90.45
+      ],
+      [
+       -42.25,
+       -89.87
+      ],
+      [
+       -45.31,
+       -87.3
+      ],
+      [
+       -46.14,
+       -85.95
+      ],
+      [
+       -45.56,
+       -84.48
+      ]
+     ],
+     "fill": "$barrel",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -17.52,
+       -63.5
+      ],
+      [
+       -12.76,
+       -57.83
+      ],
+      [
+       53.89,
+       -113.76
+      ],
+      [
+       49.13,
+       -119.43
+      ]
+     ],
+     "fill": "$barrel.shade",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  },
+  {
+   "id": "needle",
+   "joint": [
+    62.71,
+    -137.47
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       54.42,
+       -127.13
+      ],
+      [
+       90.18,
+       -157.13
+      ],
+      [
+       94.21,
+       -165.27
+      ],
+      [
+       91.62,
+       -165.13
+      ],
+      [
+       51.08,
+       -131.11
+      ]
+     ],
+     "fill": "$metal",
+     "smooth": false
+    }
+   ],
+   "parent": "body",
+   "z": -2
+  },
+  {
+   "id": "plunger",
+   "joint": [
+    -74.0,
+    -22.76
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -66.63,
+       -1.53
+      ],
+      [
+       -65.28,
+       -0.71
+      ],
+      [
+       -63.81,
+       -1.29
+      ],
+      [
+       -60.75,
+       -3.86
+      ],
+      [
+       -59.92,
+       -5.2
+      ],
+      [
+       -60.5,
+       -6.68
+      ],
+      [
+       -69.5,
+       -17.4
+      ],
+      [
+       -3.24,
+       -73.0
+      ],
+      [
+       -12.24,
+       -83.73
+      ],
+      [
+       -78.5,
+       -28.12
+      ],
+      [
+       -87.5,
+       -38.85
+      ],
+      [
+       -88.85,
+       -39.68
+      ],
+      [
+       -90.32,
+       -39.1
+      ],
+      [
+       -93.38,
+       -36.52
+      ],
+      [
+       -94.21,
+       -35.18
+      ],
+      [
+       -93.63,
+       -33.71
+      ]
+     ],
+     "fill": "$plunger",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -75.7,
+       -12.34
+      ],
+      [
+       -65.35,
+       0.0
+      ],
+      [
+       -59.22,
+       -5.14
+      ],
+      [
+       -69.57,
+       -17.48
+      ]
+     ],
+     "fill": "$plunger.shade",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": -1
+  },
+  {
+   "id": "liquid",
+   "joint": [
+    9.85,
+    -93.12
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       7.19,
+       -74.57
+      ],
+      [
+       52.59,
+       -112.66
+      ],
+      [
+       36.52,
+       -131.82
+      ],
+      [
+       -8.88,
+       -93.72
+      ]
+     ],
+     "fill": "$liquid",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       2.43,
+       -80.24
+      ],
+      [
+       7.19,
+       -74.57
+      ],
+      [
+       52.59,
+       -112.66
+      ],
+      [
+       47.83,
+       -118.33
+      ]
+     ],
+     "fill": "$liquid.shade",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": 1,
+   "swaps": {
+    "half": {
+     "shapes": [
+      {
+       "shape": "poly",
+       "points": [
+        [
+         29.99,
+         -93.7
+        ],
+        [
+         52.59,
+         -112.66
+        ],
+        [
+         36.52,
+         -131.82
+        ],
+        [
+         13.92,
+         -112.85
+        ]
+       ],
+       "fill": "$liquid",
+       "smooth": false,
+       "stroke": "none"
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         25.23,
+         -99.37
+        ],
+        [
+         29.99,
+         -93.7
+        ],
+        [
+         52.59,
+         -112.66
+        ],
+        [
+         47.83,
+         -118.33
+        ]
+       ],
+       "fill": "$liquid.shade",
+       "smooth": false,
+       "stroke": "none"
+      }
+     ]
+    },
+    "squirt": {
+     "shapes": [
+      {
+       "shape": "poly",
+       "points": [
+        [
+         13.07,
+         -79.51
+        ],
+        [
+         52.59,
+         -112.66
+        ],
+        [
+         36.52,
+         -131.82
+        ],
+        [
+         -3.0,
+         -98.66
+        ]
+       ],
+       "fill": "$liquid",
+       "smooth": false,
+       "stroke": "none"
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         8.32,
+         -85.18
+        ],
+        [
+         13.07,
+         -79.51
+        ],
+        [
+         52.59,
+         -112.66
+        ],
+        [
+         47.83,
+         -118.33
+        ]
+       ],
+       "fill": "$liquid.shade",
+       "smooth": false,
+       "stroke": "none"
+      }
+     ]
+    },
+    "empty": {
+     "shapes": []
+    }
+   }
+  },
+  {
+   "id": "stopper",
+   "joint": [
+    -9.27,
+    -77.08
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -1.88,
+       -68.27
+      ],
+      [
+       -0.87,
+       -67.65
+      ],
+      [
+       0.23,
+       -68.08
+      ],
+      [
+       7.13,
+       -73.87
+      ],
+      [
+       7.74,
+       -74.88
+      ],
+      [
+       7.31,
+       -75.98
+      ],
+      [
+       -7.47,
+       -93.6
+      ],
+      [
+       -8.48,
+       -94.21
+      ],
+      [
+       -9.58,
+       -93.79
+      ],
+      [
+       -16.48,
+       -88.0
+      ],
+      [
+       -17.09,
+       -86.99
+      ],
+      [
+       -16.66,
+       -85.89
+      ]
+     ],
+     "fill": "$rubber",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "plunger",
+   "z": 2
+  },
+  {
+   "id": "glass",
+   "joint": [
+    9.85,
+    -93.12
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -25.76,
+       -79.56
+      ],
+      [
+       -22.7,
+       -82.13
+      ],
+      [
+       -16.14,
+       -74.31
+      ],
+      [
+       -19.21,
+       -71.74
+      ]
+     ],
+     "fill": "$tick",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -6.87,
+       -95.41
+      ],
+      [
+       -3.8,
+       -97.98
+      ],
+      [
+       0.35,
+       -93.03
+      ],
+      [
+       -2.71,
+       -90.46
+      ]
+     ],
+     "fill": "$tick",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       12.03,
+       -111.27
+      ],
+      [
+       15.09,
+       -113.84
+      ],
+      [
+       21.65,
+       -106.03
+      ],
+      [
+       18.59,
+       -103.45
+      ]
+     ],
+     "fill": "$tick",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       30.92,
+       -127.12
+      ],
+      [
+       33.99,
+       -129.69
+      ],
+      [
+       38.14,
+       -124.75
+      ],
+      [
+       35.08,
+       -122.17
+      ]
+     ],
+     "fill": "$tick",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": 3
+  },
+  {
+   "id": "drop",
+   "joint": [
+    94.88,
+    -164.47
+   ],
+   "shapes": [],
+   "parent": "body",
+   "z": 4,
+   "swaps": {
+    "drop": {
+     "shapes": [
+      {
+       "shape": "poly",
+       "points": [
+        [
+         100.36,
+         -169.07
+        ],
+        [
+         109.59,
+         -169.22
+        ],
+        [
+         113.52,
+         -174.27
+        ],
+        [
+         112.02,
+         -178.85
+        ],
+        [
+         107.77,
+         -181.13
+        ],
+        [
+         102.11,
+         -178.13
+        ]
+       ],
+       "fill": "$liquid",
+       "smooth": false
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "simple",
+  "id": "syringe",
+  "name": "syringe",
+  "emoji": "1F489",
+  "group": "objects",
+  "subgroup": "medical",
+  "tags": [
+   "syringe",
+   "needle",
+   "injection",
+   "jab",
+   "shot",
+   "vaccine",
+   "vaccination",
+   "medicine",
+   "doctor",
+   "nurse",
+   "hospital",
+   "medical",
+   "health"
+  ],
+  "kind": "object",
+  "template": "object_rigid",
+  "drawn": "side",
+  "main": "barrel",
+  "tier": 1,
+  "aliases": [
+   "hypodermic needle",
+   "injection",
+   "jab",
+   "shot"
+  ],
+  "size_cm": {
+   "h": 10.1,
+   "w": 11.5,
+   "d": 3.8
+  }
+ },
+ "views": {
+  "side": {}
+ },
+ "states": {
+  "full": {
+   "body": {
+    "y": 0.0
+   },
+   "plunger": {
+    "x": 0.0,
+    "y": -0.0
+   },
+   "liquid": {
+    "swap": "plain"
+   },
+   "drop": {
+    "swap": "plain"
+   }
+  },
+  "half": {
+   "body": {
+    "y": 0.2315
+   },
+   "plunger": {
+    "x": 0.275912,
+    "y": -0.2315
+   },
+   "liquid": {
+    "swap": "half"
+   },
+   "drop": {
+    "swap": "plain"
+   }
+  },
+  "empty": {
+   "body": {
+    "y": 0.431415
+   },
+   "plunger": {
+    "x": 0.514068,
+    "y": -0.431415
+   },
+   "liquid": {
+    "swap": "empty"
+   },
+   "drop": {
+    "swap": "plain"
+   }
+  },
+  "squirt": {
+   "body": {
+    "y": 0.059781
+   },
+   "plunger": {
+    "x": 0.071156,
+    "y": -0.059781
+   },
+   "liquid": {
+    "swap": "squirt"
+   },
+   "drop": {
+    "swap": "drop"
+   }
+  }
+ },
+ "description": "Simple medical syringe, side view leaning with the needle up and right: a cut-card straight barrel with a straight-chord shade; clear light-blue barrel of red medicine, white plunger, grey rubber stopper, silver needle. States full / half / empty (the plunger slides in) and squirt (a drop off the needle tip). Holdable: a person holds it at hand_r (point centre).",
+ "units": 2
+}

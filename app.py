@@ -1,30 +1,20 @@
-# app.py — slim orchestrator
+from core.off_loop import off_loop
+import hashlib
 import mimetypes
 import os
+import re
 import sys
 import asyncio
 import time
 import shutil
 import socket
 
-# On Windows, asyncio.create_subprocess_exec/shell require the ProactorEventLoop.
-# When started via `python -m uvicorn` from a terminal, uvicorn sets this
-# automatically. But the VS Code debugger (and other non-uvicorn entrypoints)
-# use the default SelectorEventLoop, which raises NotImplementedError on any
-# subprocess call. Force ProactorEventLoop here so the right loop is always
-# used, regardless of how the process is launched.
 if sys.platform == "win32":
     asyncio.set_event_loop_policy(asyncio.WindowsProactorEventLoopPolicy())
 
 
 def register_static_mime_types() -> None:
-    """Force stable JS module MIME types across platforms.
-
-    Some native Windows setups inherit stale/incorrect registry mappings for
-    ``.js``/``.mjs``, which can make Starlette serve ES modules with a non-JS
-    ``Content-Type`` and cause the UI to load but fail on click. Re-register the
-    standard MIME types at startup so static assets are served consistently.
-    """
+    """Force JS MIME types; stale Windows registry breaks ES modules."""
 
     mimetypes.add_type("text/javascript", ".js")
     mimetypes.add_type("application/javascript", ".mjs")
@@ -32,22 +22,18 @@ def register_static_mime_types() -> None:
 
 register_static_mime_types()
 
-# Windows: force HuggingFace/fastembed to COPY model files instead of symlinking.
-# On a network-share/UNC data dir Windows can't follow HF's symlinks ([WinError
-# 1463]), so the ONNX embedding model fails to load. huggingface_hub reads this
-# at import time, so set it before anything pulls it in. (Mirrored in
-# src/embeddings.py for non-server entrypoints.)
 if os.name == "nt":
     os.environ.setdefault("HF_HUB_DISABLE_SYMLINKS", "1")
     os.environ.setdefault("HF_HUB_DISABLE_SYMLINKS_WARNING", "1")
 
+from src.models.onnx_runtime import quiet_env as _ort_quiet_env
+_ort_quiet_env()
+
 from dotenv import load_dotenv
-# encoding="utf-8-sig" tolerates a UTF-8 BOM in .env — a common Windows gotcha
-# when the file is saved from Notepad. Without this, the first key parses as
-# "﻿AUTH_ENABLED" instead of "AUTH_ENABLED", so AUTH_ENABLED=false (etc.)
-# is silently ignored and the user is unexpectedly forced to log in (issue #142).
-# utf-8-sig reads plain UTF-8 (no BOM) identically, so this is safe everywhere.
 load_dotenv(encoding="utf-8-sig")
+
+from core import server_tick as _server_tick
+_server_tick.install()
 
 import asyncio
 import logging
@@ -57,19 +43,19 @@ from typing import Dict
 
 from contextlib import asynccontextmanager
 from fastapi import FastAPI, Request, HTTPException
-from fastapi.responses import JSONResponse, FileResponse
+from fastapi.responses import JSONResponse
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 from starlette.middleware.base import BaseHTTPMiddleware
 from starlette.middleware.gzip import GZipMiddleware
 
-# Core imports
-from core.constants import (
+from src.constants import (
     BASE_DIR, STATIC_DIR, SESSIONS_FILE,
     REQUEST_TIMEOUT, OPENAI_API_KEY, AUTH_FILE,
 )
 from core.database import SessionLocal, ApiToken
 from core.middleware import (
+    CrossSiteRequestMiddleware,
     SecurityHeadersMiddleware,
     get_application_route_path,
     is_cors_preflight,
@@ -77,6 +63,7 @@ from core.middleware import (
     with_asgi_root_path,
 )
 from core.auth import AuthManager, normalize_known_username
+from core.log_safety import redact_url
 from core.exceptions import (
     SessionNotFoundError, InvalidFileUploadError,
     LLMServiceError, WebSearchError,
@@ -84,20 +71,18 @@ from core.exceptions import (
 
 import bcrypt as _bcrypt
 
-from src.app_helpers import abs_join, serve_html_with_nonce
-from src.generated_images import GENERATED_IMAGE_HEADERS, resolve_generated_image_path
-from src.owner_identity import auth_disabled
+from src.app.helpers import abs_join, serve_html_with_nonce
+from core.owner_identity import auth_disabled
 from starlette.responses import RedirectResponse
 
-# ========= LOGGING =========
+# ── LOGGING ───────────────────────────────────────────────────────────────
 import logging.handlers
-from core.constants import DATA_DIR
+from src.constants import DATA_DIR, API_TOKEN_PREFIXES
 
 _root_logger = logging.getLogger()
 _root_logger.setLevel(logging.INFO)
 _formatter = logging.Formatter('%(asctime)s - %(name)s - %(levelname)s - %(message)s')
 
-# Clear existing handlers to avoid duplicates
 for _h in list(_root_logger.handlers):
     _root_logger.removeHandler(_h)
 
@@ -110,9 +95,6 @@ try:
     os.makedirs(_log_dir, exist_ok=True)
     _log_file = os.path.join(_log_dir, "app.log")
 
-    # RotatingFileHandler is not multi-process safe (e.g. if uvicorn is run with --workers N).
-    # Odysseus is single-process by convention, so this is acceptable, but be aware that
-    # concurrent log rotation issues can arise if multiple workers are configured.
     _file_h = logging.handlers.RotatingFileHandler(
         _log_file, maxBytes=5 * 1024 * 1024, backupCount=3, encoding="utf-8"
     )
@@ -121,19 +103,25 @@ try:
 except Exception as e:
     _root_logger.warning(f"Failed to initialize file logging handler (falling back to console-only): {e}")
 
+from core.log_safety import install as _install_log_redaction
+_install_log_redaction()
+
 logger = logging.getLogger(__name__)
 
-# ========= APP =========
-# Lifespan is defined below (after all helpers it references are in scope)
-# and passed to FastAPI so we can use the modern context-manager lifecycle
-# instead of the deprecated @app.on_event("startup"/"shutdown") decorators.
+try:
+    from src.settings.env import warn_legacy_env as _warn_legacy_env
+    _warn_legacy_env()
+except Exception:
+    logger.debug("Legacy env check failed", exc_info=True)
+
+# ── APP ───────────────────────────────────────────────────────────────────
 app = FastAPI(
-    title="AI Chat Application",
-    description="Comprehensive AI chat with memory, research, and multi-modal capabilities",
+    title="Outis",
+    description="Self-hosted AI chat, agents, projects, and more",
     version="1.0.0",
 )
 
-# ========= CORS =========
+# ── CORS ──────────────────────────────────────────────────────────────────
 CORS_ALLOW_METHODS = ["GET", "POST", "PUT", "PATCH", "DELETE"]
 allowed_origins = os.getenv("ALLOWED_ORIGINS", "http://localhost,http://127.0.0.1").split(",")
 app.add_middleware(
@@ -147,57 +135,69 @@ app.add_middleware(
         "Content-Type",
         "X-API-Key",
         "X-Auth-Token",
-        "X-Odysseus-Internal-Token",
-        "X-Odysseus-Owner",
+        "X-Outis-Internal-Token",
+        "X-Outis-Owner",
         "X-Requested-With",
         "X-TZ-Offset",
     ],
 )
 
-# ========= RESPONSE COMPRESSION (gzip) =========
-# The frontend's text assets (style.css, index.html, the JS bundles) shipped
-# uncompressed on every cold load. gzip cuts CSS/JS/HTML by ~75-85% on the wire
-# with no behavioural change. Starlette's GZipMiddleware excludes
-# `text/event-stream` by default, so the SSE streams (chat, shell, research,
-# model-probe — all served with media_type="text/event-stream") are never
-# compressed or buffered; only complete bodies over minimum_size are. The
-# security-header middleware composes cleanly on top.
+from core.middleware import ApiETagMiddleware  # noqa: E402
+app.add_middleware(ApiETagMiddleware)
+
+# ── RESPONSE COMPRESSION (gzip) ───────────────────────────────────────────
+# SSE never buffered
 if os.getenv("RESPONSE_COMPRESSION_ENABLED", "true").strip().lower() not in {"0", "false", "no", "off"}:
     app.add_middleware(GZipMiddleware, minimum_size=1024, compresslevel=6)
 
-# ========= SECURITY HEADERS MIDDLEWARE =========
+# ── SECURITY HEADERS MIDDLEWARE ───────────────────────────────────────────
 app.add_middleware(SecurityHeadersMiddleware)
+# Refuse cross-origin cookie-authed unsafe /api/ calls
+app.add_middleware(CrossSiteRequestMiddleware)
 
 
-# ========= REQUEST TIMEOUT (FALLBACK FOR HUNG HANDLERS) =========
-# If a single request takes longer than REQUEST_HARD_TIMEOUT, abort it and
-# return 504 instead of holding the event loop hostage. Whitelisted paths
-# (streaming, long-running shell exec, research) are exempt because they
-# legitimately stay open. Without this, a single hung subprocess.run or
-# missing-timeout httpx call locks up the entire server for everyone.
+# ── REQUEST TIMEOUT (FALLBACK FOR HUNG HANDLERS) ──────────────────────────
 import asyncio as _asyncio
 from starlette.middleware.base import BaseHTTPMiddleware as _BaseHTTPMiddleware
 from starlette.responses import JSONResponse as _JSONResponse
 
 REQUEST_HARD_TIMEOUT = float(os.getenv("REQUEST_HARD_TIMEOUT", "45"))
 _TIMEOUT_EXEMPT_PREFIXES = (
-    "/api/chat",            # streaming
-    "/api/shell/stream",    # SSE
-    "/api/research",        # multi-minute jobs
-    "/api/model/download",  # tmux setup may run pip installs
-    "/api/model/probe",     # SSE; iterates models with up to 8s timeout each
-    "/api/model-endpoints", # /probe sub-route also iterates models
-    "/api/cookbook/setup",  # remote pacman/apt installs
-    "/api/upload",          # large files
-    "/api/image",           # diffusion proxies (inpaint/harmonize/upscale/etc.) — own 120s httpx timeout
-    "/api/memory/audit",    # retains own 120s LLM inactivity timeout
+    "/api/chat",
+    "/api/events/stream",
+    "/api/research",
+    "/api/model/probe",
+    "/api/model-endpoints",
+    "/api/upload",
+    "/api/image",
+    "/api/memory/audit",
+    # Own limits; cancel would orphan work
+    "/api/documents/import-office",
+    "/api/integrations/ticktick/sync",
+    "/api/data/import",
+    "/api/lookout/pane/review",
+    "/api/lookout/pane/ask",
+    "/api/visuals/fill",
+    "/api/block-edit",
+    "/api/diagrams/markdown-zip",
+    "/api/email/messages-download-bulk",
+    "/api/skills/actions/",
+    "/api/skills/assist",
+    "/api/skills/from-chat",
+    "/api/trust/check",
+    "/api/stt/transcribe",
+    "/api/tts/synthesize",
+    "/api/speech/assets/",
 )
+_TIMEOUT_EXEMPT_RE = re.compile(r"^/api/document/[^/]+/(?:convert-original/|print-pdf$)"
+                                r"|^/api/model-hosts/[^/]+/(?:load|unload|switch)$"
+                                r"|^/api/session/[^/]+/compact$")
 
 
 class _RequestTimeoutMiddleware(_BaseHTTPMiddleware):
     async def dispatch(self, request, call_next):
         path = request.url.path or ""
-        if any(path.startswith(p) for p in _TIMEOUT_EXEMPT_PREFIXES):
+        if any(path.startswith(p) for p in _TIMEOUT_EXEMPT_PREFIXES) or _TIMEOUT_EXEMPT_RE.match(path):
             return await call_next(request)
         try:
             return await _asyncio.wait_for(call_next(request), timeout=REQUEST_HARD_TIMEOUT)
@@ -210,16 +210,16 @@ class _RequestTimeoutMiddleware(_BaseHTTPMiddleware):
 
 class _InteractiveActivityMiddleware(_BaseHTTPMiddleware):
     async def dispatch(self, request, call_next):
-        from src.interactive_gate import should_track_interactive_request, track_interactive_request
+        from src.models.interactive_gate import should_track_interactive_request, track_interactive_request
 
         path = request.url.path or ""
         if not should_track_interactive_request(path, request.method):
             return await call_next(request)
         async def _stop_background():
             try:
-                await task_scheduler.stop_background_tasks_for_foreground(reason=f"foreground request {request.method} {path}")
+                await automation_scheduler.preempt_for_foreground(reason=f"foreground request {request.method} {path}")
             except Exception:
-                logging.getLogger("app.foreground_gate").debug("foreground task stop failed", exc_info=True)
+                logging.getLogger("app.foreground_gate").debug("foreground automation stop failed", exc_info=True)
         asyncio.create_task(_stop_background())
         async with track_interactive_request(path, request.method):
             return await call_next(request)
@@ -236,7 +236,7 @@ class _SlowRequestLogMiddleware(_BaseHTTPMiddleware):
         finally:
             elapsed = time.perf_counter() - start
             try:
-                threshold = float(os.getenv("ODYSSEUS_SLOW_REQUEST_LOG_SECONDS", "0.75") or "0.75")
+                threshold = float(os.getenv("OUTIS_SLOW_REQUEST_LOG_SECONDS", "0.75") or "0.75")
             except Exception:
                 threshold = 0.75
             if elapsed >= threshold:
@@ -253,8 +253,11 @@ app.add_middleware(_RequestTimeoutMiddleware)
 app.add_middleware(_InteractiveActivityMiddleware)
 app.add_middleware(_SlowRequestLogMiddleware)
 
-# ========= AUTH =========
-from routes.auth_routes import setup_auth_routes, SESSION_COOKIE
+# ── AUTH ──────────────────────────────────────────────────────────────────
+from src.app.routes.auth import (
+    setup_auth_routes, session_token, uses_legacy_session_cookie, reissue_session_cookie,
+    reissued_cookie_max_age,
+)
 
 auth_manager = AuthManager()
 app.state.auth_manager = auth_manager
@@ -270,25 +273,23 @@ if AUTH_ENABLED:
         "/api/auth/login",
         "/api/auth/logout",
         "/api/auth/status",
-        "/api/auth/features",
-        "/api/auth/settings",
+        "/api/auth/policy",
+        "/api/auth/device/login",
         "/api/auth/integrations/presets",
         "/api/health",
         "/api/version",
         "/login",
+        "/favicon.ico",
     }
     AUTH_EXEMPT_PREFIXES = ["/static"]
-    # Dynamic paths whose own handler proves identity via a path-embedded
-    # secret instead of the session/bearer auth. The route handler at
-    # routes/task_routes.py validates the per-task `webhook_token` itself
-    # and returns 404 on mismatch, so the path is the credential — the
-    # UI labels these URLs "no auth needed" precisely because external
-    # callers (Zapier, n8n, curl) can't supply a session cookie. Without
-    # this exemption AuthMiddleware rejects every POST with 401 before
-    # the token is ever checked.
     import re as _re
     AUTH_EXEMPT_PATTERNS = [
-        _re.compile(r"^/api/tasks/[^/]+/webhook/[^/]+/?$"),
+        _re.compile(r"^/api/automations/[^/]+/webhook/[^/]+/?$"),
+        _re.compile(r"^/api/meters/[^/]+/webhook/[^/]+/?$"),
+        _re.compile(r"^/api/podcast/[^/]+/(?:feed\.xml|audio/[^/]+)$"),
+        _re.compile(r"^/share/d/[A-Za-z0-9_-]{1,200}(?:/comments)?/?$"),
+        _re.compile(r"^/share/?$"),
+        _re.compile(r"^/(?:carddav(?:/.*)?|\.well-known/carddav/?)$"),
     ]
 
     def _is_auth_exempt(path: str) -> bool:
@@ -298,11 +299,6 @@ if AUTH_ENABLED:
             return True
         return any(p.match(path) for p in AUTH_EXEMPT_PATTERNS)
 
-    # In-memory token cache: prefix → list[(token_id, token_hash, owner, scopes)]. The DB
-    # query was running on every API-bearer request and scanning bcrypt
-    # checks linearly. With this cache, we hit the DB only when the cache
-    # version bumps (token created/revoked) — see _token_cache_invalidate
-    # in app.state, called by routes/api_token_routes.
     _token_cache: dict = {}
     _token_cache_lock = _asyncio.Lock()
     _token_cache_dirty = True
@@ -315,12 +311,11 @@ if AUTH_ENABLED:
     app.state._token_cache_dirty = True
 
     def _refresh_token_cache():
-        """Rebuild the prefix→[(id,hash)] map from the DB."""
+        """Rebuild prefix map from DB."""
         global _token_cache
         from collections import defaultdict
         new_map = defaultdict(list)
-        db = SessionLocal()
-        try:
+        with SessionLocal() as db:
             rows = db.query(ApiToken).filter(ApiToken.is_active == True).all()
             for r in rows:
                 owner_key = normalize_known_username(auth_manager.users, getattr(r, "owner", None))
@@ -333,29 +328,18 @@ if AUTH_ENABLED:
                     continue
                 scopes = [s.strip() for s in (getattr(r, "scopes", "") or "chat").split(",") if s.strip()]
                 new_map[r.token_prefix].append((r.id, r.token_hash, owner_key, scopes))
-        finally:
-            db.close()
         _token_cache = dict(new_map)
         app.state._token_cache = _token_cache
         app.state._token_cache_dirty = False
 
-    # Headers that prove a request was forwarded by a proxy/tunnel (cloudflared,
-    # nginx, Caddy, Tailscale Funnel, …). cloudflared connects to the app FROM
-    # 127.0.0.1, so without this check every tunneled request would look like
-    # loopback and could bypass auth.
+    # Proxy headers: tunnels connect from loopback, so loopback alone untrusted.
     _PROXY_FWD_HEADERS = (
         "cf-connecting-ip", "cf-ray", "cf-visitor",
         "x-forwarded-for", "x-forwarded-host", "x-real-ip", "forwarded",
     )
 
     def _is_trusted_loopback(request: Request) -> bool:
-        """True ONLY for a DIRECT loopback connection with no proxy/tunnel
-        forwarding headers. A bare ``client.host in ('127.0.0.1','::1')`` check is
-        unsafe behind a Cloudflare tunnel / reverse proxy: those connect from
-        loopback, so a remote visitor would otherwise inherit local trust and
-        slip past LOCALHOST_BYPASS or spoof the internal-tool path. Odysseus's own
-        in-process agent loopback calls carry none of these headers, so they still
-        qualify."""
+        """Direct loopback without proxy headers; tunnels would bypass auth."""
         host = request.client.host if request.client else None
         if host not in ("127.0.0.1", "::1"):
             return False
@@ -367,30 +351,15 @@ if AUTH_ENABLED:
     class AuthMiddleware(BaseHTTPMiddleware):
         async def dispatch(self, request: Request, call_next):
             path = get_application_route_path(request.scope)
-            # A genuine CORS preflight (OPTIONS + Access-Control-Request-Method)
-            # carries no credentials by design and must reach CORSMiddleware to be
-            # answered. AuthMiddleware is the outermost middleware, so gating the
-            # preflight on auth 401s it before CORS can respond -- which blocks
-            # every cross-origin browser/WebView client before the real request
-            # is sent. Let real preflights through (only OPTIONS w/ the ACRM
-            # header; never a credentialed request).
             if is_cors_preflight(request.method, request.headers):
                 return await call_next(request)
             if _is_auth_exempt(path):
                 return await call_next(request)
-            # In-process internal-tool token bypass. Used by the agent
-            # tool layer when it HTTP-loopbacks to admin-gated routes
-            # (no admin cookie available in that context). Restricted to
-            # loopback clients + matching token to keep it locked down.
             try:
                 from core.middleware import INTERNAL_TOOL_HEADER, INTERNAL_TOOL_TOKEN as _ITT, INTERNAL_TOOL_USER
                 _hdr = request.headers.get(INTERNAL_TOOL_HEADER)
                 if _hdr and secrets.compare_digest(_hdr, _ITT) and _is_trusted_loopback(request):
-                    # Impersonation: when the agent's loopback call sets
-                    # X-Odysseus-Owner, attribute the request to that user only
-                    # if they exist. Authorization checks remain separate; this
-                    # is just owner attribution for notes/calendar/etc.
-                    _impersonate = (request.headers.get("X-Odysseus-Owner") or "").strip()
+                    _impersonate = (request.headers.get("X-Outis-Owner") or "").strip()
                     _auth_mgr = getattr(request.app.state, "auth_manager", None) or auth_manager
                     if _impersonate and _impersonate in getattr(_auth_mgr, "users", {}):
                         request.state.current_user = _impersonate
@@ -400,15 +369,27 @@ if AUTH_ENABLED:
                     return await call_next(request)
             except Exception as _e:
                 logger.warning("Internal tool auth header check failed", exc_info=_e)
-            # Allow DIRECT localhost requests (internal service calls from
-            # heartbeats etc.). Tunnel/proxy-forwarded requests are excluded by
-            # _is_trusted_loopback so LOCALHOST_BYPASS can't be abused over a
-            # Cloudflare tunnel / reverse proxy. Keep LOCALHOST_BYPASS=false for
-            # network-exposed deployments regardless.
+            try:
+                from src.agent.wakeups import TICKET_HEADER as _WTH, peek_ticket as _peek_wake_ticket
+                _wake_hdr = request.headers.get(_WTH)
+                if _wake_hdr:
+                    _wake = _peek_wake_ticket(_wake_hdr) if _is_trusted_loopback(request) else None
+                    if _wake is None:
+                        return JSONResponse(status_code=403, content={"error": "Invalid continuation ticket"})
+                    if path != "/api/chat_stream":
+                        return JSONResponse(status_code=403, content={"error": "Continuation tickets open chat turns only"})
+                    _wake_auth = getattr(request.app.state, "auth_manager", None) or auth_manager
+                    if _wake["owner"] and _wake["owner"] in {str(u).casefold() for u in getattr(_wake_auth, "users", {})}:
+                        _wake_user = next(u for u in getattr(_wake_auth, "users", {}) if str(u).casefold() == _wake["owner"])
+                        request.state.current_user = _wake_user
+                    request.state.api_token = False
+                    return await call_next(request)
+            except Exception as _e:
+                logger.warning("Continuation ticket check failed", exc_info=_e)
+                return JSONResponse(status_code=403, content={"error": "Invalid continuation ticket"})
             if LOCALHOST_BYPASS and _is_trusted_loopback(request):
                 return await call_next(request)
             if not auth_manager.is_configured:
-                # No users yet — redirect to login for first-time setup
                 if not path.startswith("/api/"):
                     return RedirectResponse(
                         url=with_asgi_root_path(request.scope, "/login"),
@@ -416,11 +397,10 @@ if AUTH_ENABLED:
                     )
                 return JSONResponse(status_code=401, content={"error": "Setup required"})
 
-            # --- Bearer token auth (API tokens for external integrations) ---
+            # ── Bearer token auth (API tokens) ────────────────────────────────────────
             auth_header = request.headers.get("authorization", "")
-            if auth_header.startswith("Bearer ody_"):
+            if auth_header.startswith(tuple("Bearer " + p for p in API_TOKEN_PREFIXES)):
                 raw_token = auth_header[7:]
-                # Sanity check: tokens are "ody_" + 43 chars of base64
                 if len(raw_token) < 12 or len(raw_token) > 100:
                     return JSONResponse(status_code=401, content={"error": "Invalid API token"})
                 prefix = raw_token[:8]
@@ -440,158 +420,140 @@ if AUTH_ENABLED:
                             matched_scopes = scopes or []
                             break
                     if matched_id:
-                        # Update last_used_at off the hot path. Doing it
-                        # inline used to keep the request open across an
-                        # extra commit; do it fire-and-forget instead.
                         async def _touch_last_used(tid: str):
                             def _do():
-                                _db = SessionLocal()
-                                try:
+                                with SessionLocal() as _db:
                                     _db.query(ApiToken).filter(ApiToken.id == tid).update(
                                         {"last_used_at": datetime.utcnow()}
                                     )
                                     _db.commit()
-                                finally:
-                                    _db.close()
                             try:
                                 await _asyncio.to_thread(_do)
                             except Exception as _e:
                                 logger.debug("Failed to update token last_used_at", exc_info=_e)
                         _asyncio.create_task(_touch_last_used(matched_id))
-                        # Keep bearer-token callers out of normal cookie/user
                         request.state.current_user = "api"
                         request.state.api_token = True
                         request.state.api_token_id = matched_id
                         request.state.api_token_owner = matched_owner
                         request.state.api_token_scopes = matched_scopes
+                        from core.api_token_gate import refusal as _token_refusal
+                        _refused = _token_refusal(path, matched_scopes)
+                        if _refused:
+                            return JSONResponse(status_code=403, content={"error": _refused, "detail": _refused})
                         return await call_next(request)
                 except Exception:
                     logger.warning("API token auth error", exc_info=False)
-                # Invalid bearer token — reject immediately
                 return JSONResponse(status_code=401, content={"error": "Invalid API token"})
 
-            # --- Cookie-based session auth ---
-            token = request.cookies.get(SESSION_COOKIE)
+            # ── device session (Authorization: Device <token>) ────────────────────────
+            from core import device_sessions as _devices
+            if _devices.is_device_header(auth_header):
+                _dev = None
+                _dev_token = _devices.token_from_header(auth_header)
+                if _dev_token:
+                    try:
+                        _dev = await _asyncio.to_thread(
+                            _devices.authenticate, _dev_token,
+                            request.client.host if request.client else "",
+                            list(getattr(auth_manager, "users", {})))
+                    except Exception:
+                        logger.warning("Device session auth error", exc_info=False)
+                if not _dev:
+                    return JSONResponse(status_code=401, content={"error": "Not authenticated", "error_code": "not_authenticated"})
+                request.state.current_user = _dev["owner"]
+                request.state.api_token = False
+                request.state.auth_kind = _devices.AUTH_KIND
+                request.state.device_id = _dev["id"]
+                return await call_next(request)
+
+            # ── Cookie-based session auth ─────────────────────────────────────────────
+            token = session_token(request)
             if not auth_manager.validate_token(token):
                 if path.startswith("/api/"):
-                    return JSONResponse(status_code=401, content={"error": "Not authenticated"})
+                    return JSONResponse(status_code=401, content={"error": "Not authenticated", "error_code": "not_authenticated"})
                 return RedirectResponse(
                     url=with_asgi_root_path(request.scope, "/login"),
                     status_code=302,
                 )
 
-            # Attach current username to request state for downstream routes
             request.state.current_user = auth_manager.get_username_for_token(token)
             request.state.api_token = False
-            return await call_next(request)
+            request.state.session_key = hashlib.sha256(("outis-session:" + token).encode("utf-8")).hexdigest()
+            response = await call_next(request)
+            if uses_legacy_session_cookie(request):
+                try:
+                    reissue_session_cookie(
+                        request, response, token,
+                        max_age=reissued_cookie_max_age(auth_manager, token),
+                    )
+                except Exception:
+                    logger.debug("Legacy session cookie re-issue failed", exc_info=True)
+            return response
 
     app.add_middleware(AuthMiddleware)
     logger.info("Auth middleware enabled (AUTH_ENABLED=true)")
 else:
     logger.info("Auth middleware disabled (set AUTH_ENABLED=true to enable)")
+from src.settings.user_time import UserTimeMiddleware  # noqa: E402
+app.add_middleware(UserTimeMiddleware)
 
-# ========= STATIC FILES =========
+# ── STATIC FILES ──────────────────────────────────────────────────────────
 os.makedirs(STATIC_DIR, exist_ok=True)
 
 
+def _query_hash(scope) -> str:
+    from urllib.parse import parse_qs
+    try:
+        return (parse_qs((scope.get("query_string") or b"").decode("latin-1")).get("h") or [""])[0][:64]
+    except Exception:
+        return ""
+
+
 class _RevalidatingStatic(StaticFiles):
-    """Serve static assets normally, but force the browser to REVALIDATE
-    source files (.js/.css/.html) on every load instead of serving a stale
-    copy from disk cache. The app ships raw ES modules with no build step or
-    versioned URLs, so browsers were caching modules across deploys — a code
-    change wouldn't appear without a manual hard-refresh. `no-cache` keeps the
-    cached bytes but requires a conditional request; unchanged files still
-    return a cheap 304 (ETag/Last-Modified are preserved)."""
+    """Force revalidation of .js/.css/.html; no versioned URLs."""
 
     async def get_response(self, path, scope):
         resp = await super().get_response(path, scope)
         if path.endswith((".js", ".css", ".html")):
             resp.headers["Cache-Control"] = "no-cache"
+            h = _query_hash(scope)
+            if h and resp.status_code == 200:
+                from src.app import static_versions
+                if static_versions.is_current("/static/" + path.replace(os.sep, "/"), h):
+                    from src.constants import STATIC_IMMUTABLE_MAX_AGE
+                    resp.headers["Cache-Control"] = f"public, max-age={STATIC_IMMUTABLE_MAX_AGE}, immutable"
+        if path == "sw.js":
+            resp.headers["Service-Worker-Allowed"] = "/"
         return resp
 
 
 app.mount("/static", _RevalidatingStatic(directory=STATIC_DIR), name="static")
 
-# ========= GENERATED IMAGES =========
-@app.get("/api/generated-image/{filename}")
-async def serve_generated_image(filename: str, request: Request):
-    """Serve generated images from the data directory."""
-    img_path = resolve_generated_image_path(filename)
-    # SECURITY: filename is the only key, so anyone who knows / guesses a
-    # 12-hex content hash could pull another user's image bytes. Require
-    # auth and verify ownership via the gallery row (when one exists).
-    try:
-        from src.auth_helpers import get_current_user
-        from core.database import SessionLocal as _SL, GalleryImage as _GI
-        _user = get_current_user(request)
-        if _user:
-            _db = _SL()
-            try:
-                _row = _db.query(_GI).filter(_GI.filename == filename).first()
-                # Generated-but-not-yet-imported images have no row → allow.
-                # Row exists with a different owner → 404 (don't confirm existence).
-                if _row is not None and _row.owner and _row.owner != _user:
-                    raise HTTPException(status_code=404, detail="Image not found")
-            finally:
-                _db.close()
-    except HTTPException:
-        raise
-    except Exception as _e:
-        logger.warning("Image ownership verification failed for %r", filename, exc_info=_e)
-    ext = filename.rsplit('.', 1)[-1].lower()
-    mime = {
-        "png": "image/png", "jpg": "image/jpeg", "jpeg": "image/jpeg",
-        "webp": "image/webp", "gif": "image/gif",
-        "mp4": "video/mp4", "mov": "video/quicktime", "webm": "video/webm",
-        "mkv": "video/x-matroska", "m4v": "video/mp4",
-    }.get(ext, "application/octet-stream")
-    # Generated-image filenames are content hashes → the bytes for a given
-    # filename never change. Cache them hard so the gallery doesn't
-    # re-download every full-size image each time it's opened. `immutable`
-    # tells the browser it never needs to revalidate within the max-age.
-    return FileResponse(
-        str(img_path),
-        media_type=mime,
-        headers=GENERATED_IMAGE_HEADERS,
-    )
 
-# ========= YOUTUBE INIT =========
-from services.youtube import init_youtube
-init_youtube()
+@app.get("/favicon.ico", include_in_schema=False)
+async def favicon():
+    from fastapi.responses import FileResponse
+    from src.constants import FAVICON_FILE
+    return FileResponse(FAVICON_FILE, media_type="image/x-icon", headers={"Cache-Control": "public, max-age=86400"})
 
-# ========= RAG (vector document RAG) =========
-# VectorRAG (ChromaDB-backed personal-document semantic search). Initialized
-# lazily via get_rag_manager() — returns None if ChromaDB isn't reachable
-# (no server running on the configured host:port), in which case personal-doc
-# routes return a clean 503 instead of busy-retrying every request.
-#
-# Note: this was previously hardcoded off because chromadb 1.4.1 / pydantic
-# 2.12 were mutually incompatible at the time. With the current pins
-# (chromadb 1.5.x + pydantic 2.13.x) the init works and Personal Docs
-# (POST /api/personal/add_directory etc.) is functional again.
-from src.rag_singleton import get_rag_manager
-rag_manager = get_rag_manager()
-rag_available = rag_manager is not None
-if rag_available:
-    logger.info("Vector document RAG initialized")
-else:
-    logger.info(
-        "Vector document RAG not available at startup "
-        "(ChromaDB may not be reachable yet — routes will retry lazily)"
-    )
 
-# ========= IMPORT CONFIG =========
-from src.config import config
+@app.get("/static-versions.json", include_in_schema=False)
+async def static_versions_manifest():
+    from fastapi.responses import JSONResponse
+    from src.app import static_versions
+    table = await asyncio.to_thread(static_versions.manifest)
+    return JSONResponse(table, headers={"Cache-Control": "no-cache"})
 
-# ========= COMPONENT INITIALIZATION =========
-from src.app_initializer import initialize_managers
 
-components = initialize_managers(BASE_DIR, rag_manager)
+# ── YOUTUBE INIT ──────────────────────────────────────────────────────────
+
+# ── COMPONENT INITIALIZATION ──────────────────────────────────────────────
+from src.app.initializer import initialize_managers
+
+components = initialize_managers(BASE_DIR, lazy_vectors=True)
 
 session_manager   = components["session_manager"]
-from src.assistant_log import set_session_manager as _set_asst_sm
-_set_asst_sm(session_manager)
-# Set the global session manager singleton (used by core.models.Session.add_message)
 from core.models import set_session_manager_instance
 set_session_manager_instance(session_manager)
 app.state.session_manager = session_manager
@@ -599,10 +561,10 @@ memory_manager    = components["memory_manager"]
 memory_vector     = components.get("memory_vector")
 upload_handler    = components["upload_handler"]
 app.state.upload_handler = upload_handler
-personal_docs_mgr = components["personal_docs_manager"]
-app.state.personal_docs_manager = personal_docs_mgr
 api_key_manager   = components["api_key_manager"]
 preset_manager    = components["preset_manager"]
+from src.data.owner_data import bind_preset_manager as _bind_preset_manager
+_bind_preset_manager(preset_manager)
 chat_processor    = components["chat_processor"]
 research_handler  = components["research_handler"]
 app.state.research_handler = research_handler
@@ -610,13 +572,12 @@ chat_handler      = components["chat_handler"]
 model_discovery   = components["model_discovery"]
 skills_manager    = components["skills_manager"]
 
-# TTS
-from services.tts import get_tts_service
+from src.speech.tts.service import get_tts_service
 
 tts_service = get_tts_service()
 logger.info("TTS service initialized (provider managed via admin settings)")
 
-# ========= EXCEPTION HANDLERS =========
+# ── EXCEPTION HANDLERS ────────────────────────────────────────────────────
 @app.exception_handler(SessionNotFoundError)
 async def session_not_found_handler(request: Request, exc: SessionNotFoundError):
     return JSONResponse(status_code=404, content={"error": "SESSION_NOT_FOUND", "message": str(exc)})
@@ -633,35 +594,57 @@ async def llm_service_error_handler(request: Request, exc: LLMServiceError):
 async def web_search_error_handler(request: Request, exc: WebSearchError):
     return JSONResponse(status_code=502, content={"error": "WEB_SEARCH_ERROR", "message": str(exc)})
 
-# ========= WEBHOOK MANAGER =========
-from src.webhook_manager import WebhookManager
+from core.secret_storage import SecretKeyUnavailable
 
-webhook_manager = WebhookManager(api_key_manager=api_key_manager)
+@app.exception_handler(SecretKeyUnavailable)
+async def secret_key_unavailable_handler(request: Request, exc: SecretKeyUnavailable):
+    logger.error("%s", exc)
+    return JSONResponse(status_code=503, content={"error": str(exc), "detail": str(exc)})
 
-# ========= INCLUDE ROUTERS =========
+from core import disk_full as _disk_full
+_disk_full.install(app)
+from core import error_shape as _error_shape
+_error_shape.install(app)
+from core.exceptions import install_stale_handler as _install_stale_handler
+_install_stale_handler(app)
 
-# Auth
+# ── WEBHOOK MANAGER ───────────────────────────────────────────────────────
+from src.automations.webhooks import WebhookManager
+
+webhook_manager = WebhookManager()
+
+# ── INCLUDE ROUTERS ───────────────────────────────────────────────────────
+
 auth_router = setup_auth_routes(auth_manager)
 app.include_router(auth_router)
 
 
 @app.post("/api/activity/heartbeat")
-async def activity_heartbeat():
-    from src.interactive_gate import (
-        mark_browser_activity,
-        maybe_stop_background_tasks_for_heartbeat,
-    )
+async def activity_heartbeat(request: Request):
+    from src.models.interactive_gate import mark_browser_activity, maybe_stop_automations_for_heartbeat
+
+    try:
+        body = await request.json()
+    except Exception:
+        body = {}
+    try:
+        from src.notify import desktop_presence
+        desktop_presence.note_heartbeat(request, body, auth_manager if AUTH_ENABLED else None)
+    except Exception:
+        logging.getLogger("app.foreground_gate").debug("desktop presence failed", exc_info=True)
+    if isinstance(body, dict) and body.get("visible") is False:
+        return {"ok": True}
 
     await mark_browser_activity()
 
     async def _stop_background():
         try:
-            await maybe_stop_background_tasks_for_heartbeat(
-                task_scheduler.stop_background_tasks_for_foreground
+            await maybe_stop_automations_for_heartbeat(
+                automation_scheduler.preempt_for_foreground
             )
         except Exception:
             logging.getLogger("app.foreground_gate").debug(
-                "heartbeat task stop failed",
+                "heartbeat automation stop failed",
                 exc_info=True,
             )
 
@@ -669,19 +652,15 @@ async def activity_heartbeat():
     return {"ok": True}
 
 
-# Uploads
-from routes.upload_routes import setup_upload_routes
+from src.documents.routes.uploads import setup_upload_routes
 upload_router, upload_cleanup_func = setup_upload_routes(upload_handler)
 app.include_router(upload_router)
 upload_cleanup_task = None
 
-# Emoji SVG proxy (same-origin, lazy-cached Twemoji) — lets the chat render
-# emojis as flat SVG instead of system color glyphs.
-from routes.emoji_routes import setup_emoji_routes
+from src.ui.routes.emoji import setup_emoji_routes
 app.include_router(setup_emoji_routes())
 
-# Sessions
-from routes.session_routes import setup_session_routes
+from src.chat.routes.sessions import setup_session_routes
 session_config = {"REQUEST_TIMEOUT": REQUEST_TIMEOUT, "OPENAI_API_KEY": OPENAI_API_KEY, "SESSIONS_FILE": SESSIONS_FILE}
 app.include_router(setup_session_routes(
     session_manager,
@@ -691,19 +670,15 @@ app.include_router(setup_session_routes(
     skills_manager=skills_manager,
 ))
 
-# Admin Danger Zone wipes (Settings → System → Danger Zone)
-from routes.admin_wipe.admin_wipe_routes import setup_admin_wipe_routes
-app.include_router(setup_admin_wipe_routes(session_manager))
-
-# Memory
-from routes.memory.memory_routes import setup_memory_routes
+from src.memory.routes import setup_memory_routes
 memory_router = setup_memory_routes(memory_manager, session_manager, memory_vector=memory_vector)
 app.include_router(memory_router)
-from routes.skills_routes import setup_skills_routes
+from src.skills.routes import setup_skills_routes
 app.include_router(setup_skills_routes(skills_manager))
+from src.trust.routes.trust import setup_trust_routes
+app.include_router(setup_trust_routes(memory_manager, skills_manager))
 
-# Chat
-from routes.chat_routes import setup_chat_routes
+from src.chat.routes.chat import setup_chat_routes
 app.include_router(setup_chat_routes(
     session_manager, chat_handler, chat_processor,
     memory_manager, research_handler, upload_handler,
@@ -711,198 +686,289 @@ app.include_router(setup_chat_routes(
     webhook_manager=webhook_manager,
     skills_manager=skills_manager,
 ))
+from src.chat.routes.steer import setup_chat_steer_routes
+app.include_router(setup_chat_steer_routes(session_manager))
 
-# Research (background deep-research tasks)
-from routes.research.research_routes import setup_research_routes
+from src.research.routes import setup_research_routes
 app.include_router(setup_research_routes(research_handler, session_manager=session_manager))
 
-# History
-from routes.history.history_routes import setup_history_routes
+from src.chat.routes.history import setup_history_routes
 app.include_router(setup_history_routes(session_manager, upload_handler=upload_handler))
 
-# Search
-from routes.search.search_routes import setup_search_routes
-app.include_router(setup_search_routes(config))
+from src.search.routes.search import setup_search_routes
+app.include_router(setup_search_routes())
 
-# Presets
-from routes.preset_routes import setup_preset_routes
+from src.chat.routes.presets import setup_preset_routes, setup_persona_switch_routes
 app.include_router(setup_preset_routes(preset_manager))
+app.include_router(setup_persona_switch_routes(preset_manager, session_manager))
+from src.lookout.routes import setup_lookout_routes
+app.include_router(setup_lookout_routes(session_manager, memory_manager=memory_manager,
+                                       skills_manager=skills_manager, preset_manager=preset_manager,
+                                       memory_vector=memory_vector))
 
-# Diagnostics
-from routes.diagnostics_routes import setup_diagnostics_routes
-app.include_router(setup_diagnostics_routes(rag_manager, rag_available, research_handler, memory_vector))
+from src.app.routes.diagnostics import setup_diagnostics_routes
+app.include_router(setup_diagnostics_routes(memory_vector))
 
-# Cleanup
-from routes.cleanup.cleanup_routes import setup_cleanup_routes
+from src.data.routes.cleanup import setup_cleanup_routes
 app.include_router(setup_cleanup_routes(session_manager))
 
-# Personal docs
-from routes.personal_routes import setup_personal_routes
-app.include_router(setup_personal_routes(personal_docs_mgr, rag_manager, rag_available))
-
-# Embedding model management
-from routes.embedding_routes import setup_embedding_routes
+from src.models.routes.embeddings import setup_embedding_routes
 app.include_router(setup_embedding_routes())
 
-# Models
-from routes.model_routes import setup_model_routes
+from src.models.routes.models import setup_model_routes
 app.include_router(setup_model_routes(model_discovery))
 
-# GitHub Copilot device-flow login
-from routes.copilot_routes import setup_copilot_routes
-app.include_router(setup_copilot_routes())
-
-# ChatGPT Subscription device-flow login
-from routes.chatgpt_subscription_routes import setup_chatgpt_subscription_routes
-app.include_router(setup_chatgpt_subscription_routes())
-
-# TTS
-from routes.tts_routes import setup_tts_routes
+from src.speech.routes.tts import setup_tts_routes
 app.include_router(setup_tts_routes(tts_service))
 
-# STT
-from services.stt import get_stt_service
+from src.speech.stt.service import get_stt_service
 stt_service = get_stt_service()
-from routes.stt_routes import setup_stt_routes
+from src.speech.routes.stt import setup_stt_routes
 app.include_router(setup_stt_routes(stt_service))
+from src.speech.routes.assets import setup_speech_asset_routes
+app.include_router(setup_speech_asset_routes())
 logger.info("STT service initialized (provider managed via settings)")
 
-# Documents (artifacts/canvas)
-from routes.document.document_routes import setup_document_routes
+from src.documents.routes.folders import setup_folder_routes
+app.include_router(setup_folder_routes())
+from src.documents.routes.reference import setup_reference_routes
+app.include_router(setup_reference_routes(upload_handler))
+from src.documents.routes.documents import setup_document_routes
 document_router = setup_document_routes(session_manager, upload_handler)
 app.include_router(document_router)
+from src.documents.routes.comments import setup_document_comment_routes
+app.include_router(setup_document_comment_routes())
 
-# Signatures (reusable image stamps)
-from routes.signature_routes import setup_signature_routes
+from src.documents.routes.signatures import setup_signature_routes
 app.include_router(setup_signature_routes())
 
-# Gallery (image library)
-from routes.gallery.gallery_routes import setup_gallery_routes
-app.include_router(setup_gallery_routes())
+from src.documents.routes.latex import setup_latex_routes
+app.include_router(setup_latex_routes())
 
-# Persisted image-editor drafts (server-backed projects)
-from routes.editor_draft_routes import setup_editor_draft_routes
+from src.gallery.routes.gallery import setup_gallery_routes
+app.include_router(setup_gallery_routes())
+from src.gallery.routes.visual_library import setup_visual_library_routes
+app.include_router(setup_visual_library_routes())
+from src.gallery.routes.autorig import setup_autorig_routes
+app.include_router(setup_autorig_routes())
+from src.gallery.routes.visuals import setup_visuals_routes
+app.include_router(setup_visuals_routes())
+from src.video.routes import setup_video_routes
+app.include_router(setup_video_routes())
+from src.video.sound_routes import setup_sound_routes
+app.include_router(setup_sound_routes())
+from src.studio.routes import setup_studio_routes
+app.include_router(setup_studio_routes())
+from src.storyboard.routes import setup_storyboard_routes
+app.include_router(setup_storyboard_routes())
+from src.vault.routes.block_edit import setup_block_edit_routes
+app.include_router(setup_block_edit_routes())
+from src.vault.routes.open_items import setup_open_items_routes
+from src.tools.impl import open_items as open_items_tool
+app.include_router(setup_open_items_routes(open_items_tool.run_change, open_items_tool.WRITE_ACTIONS))
+from src.vault.routes.formats import setup_formats_routes
+app.include_router(setup_formats_routes())
+from src.vault.routes.canvas import setup_canvas_routes
+app.include_router(setup_canvas_routes())
+from src.vault.routes.pdf import setup_pdf_routes
+app.include_router(setup_pdf_routes())
+from src.vault.routes.query import setup_vault_query_routes
+app.include_router(setup_vault_query_routes())
+
+from src.gallery.routes.editor_drafts import setup_editor_draft_routes
 app.include_router(setup_editor_draft_routes())
 
-# Scheduled tasks + event bus
-from src.task_scheduler import TaskScheduler
-task_scheduler = TaskScheduler(session_manager)
-from src.event_bus import set_task_scheduler
-set_task_scheduler(task_scheduler)
-from routes.task.task_routes import setup_task_routes
-app.include_router(setup_task_routes(task_scheduler))
+from src.automations.scheduler import AutomationScheduler
+automation_scheduler = AutomationScheduler(session_manager)
+from src.automations.event_bus import set_automation_scheduler
+set_automation_scheduler(automation_scheduler)
+from src.automations.routes.automations import setup_automation_routes
+app.include_router(setup_automation_routes(automation_scheduler))
+from src.automations.routes.quality import setup_automation_quality_routes
+app.include_router(setup_automation_quality_routes(automation_scheduler))
 
-from routes.assistant_routes import setup_assistant_routes
-app.include_router(setup_assistant_routes(task_scheduler))
-
-# Calendar (CalDAV)
-from routes.calendar_routes import setup_calendar_routes
+from src.tasks.routes.calendar import setup_calendar_routes
 calendar_router = setup_calendar_routes(upload_handler=upload_handler)
 app.include_router(calendar_router)
+from src.tasks.routes.tasks import setup_todo_routes
+app.include_router(setup_todo_routes())
+from src.integrations.routes.ticktick import setup_ticktick_routes
+app.include_router(setup_ticktick_routes())
+from src.notify.routes.notifications import setup_notification_routes
+app.include_router(setup_notification_routes())
+from src.messages.routes import setup_message_routes
+app.include_router(setup_message_routes())
+from src.notify.routes.push import setup_push_routes
+app.include_router(setup_push_routes())
+from src.notify.routes.events import setup_events_routes
+app.include_router(setup_events_routes(preset_manager))
+from src.entities.routes import setup_entity_routes
+app.include_router(setup_entity_routes(memory_manager, memory_vector=memory_vector))
+from src.entities.meter_routes import setup_meter_routes
+app.include_router(setup_meter_routes())
+from src.entities.routes import setup_carddav_routes
+app.include_router(setup_carddav_routes())
+from src.items.routes import setup_item_talk_routes
+app.include_router(setup_item_talk_routes(memory_manager, memory_vector=memory_vector, skills_manager=skills_manager,
+                                          preset_manager=preset_manager))
+from src.timeline.routes import setup_timeline_routes
+app.include_router(setup_timeline_routes())
+from src.questions.routes import setup_question_routes
+app.include_router(setup_question_routes())
+from src.chat.routes.page_review import setup_page_review_routes
+app.include_router(setup_page_review_routes())
+from src.notify.routes.needs_you import setup_needs_you_routes
+app.include_router(setup_needs_you_routes(memory_manager))
+from src.app.routes.seen import setup_seen_routes
+app.include_router(setup_seen_routes())
+from src.app.routes.activity import setup_activity_routes
+app.include_router(setup_activity_routes())
+from src.agent.routes.autonomy import setup_autonomy_routes
+app.include_router(setup_autonomy_routes())
+from src.agent.routes.queue import setup_queue_routes
+app.include_router(setup_queue_routes())
+from src.agent.routes.run import setup_run_routes
+from src.chat.helpers import model_supports_vision as _run_vision_check
+app.include_router(setup_run_routes(vision_check=_run_vision_check))
+from src.projects.outside_log import setup_log_routes
+app.include_router(setup_log_routes(session_manager))
+from src.overnight.routes import setup_overnight_routes
+app.include_router(setup_overnight_routes())
+from src.agent.routes.drafts import setup_draft_routes
+app.include_router(setup_draft_routes())
+from src.automations.routes.review_updates import setup_review_updates_routes
+app.include_router(setup_review_updates_routes())
+from src.trust.routes.keyvault import setup_keyvault_routes
+app.include_router(setup_keyvault_routes())
+from src.integrations.routes.forge import setup_forge_routes
+app.include_router(setup_forge_routes())
+from src.machines.routes import setup_machines_routes
+app.include_router(setup_machines_routes())
 
-# Shell (user-facing command execution)
-from routes.shell_routes import setup_shell_routes
+from src.sandbox.routes.shell import setup_shell_routes
 app.include_router(setup_shell_routes())
+from src.sandbox.routes.python_packages import setup_python_packages_routes
+app.include_router(setup_python_packages_routes())
 
-# Cookbook (model download/serve/cache, cookbook state sync)
-from routes.cookbook_routes import setup_cookbook_routes
-app.include_router(setup_cookbook_routes())
-
-from routes.workspace_routes import setup_workspace_routes
+from src.workspace.routes import setup_workspace_routes
 app.include_router(setup_workspace_routes())
+from src.agent.routes.context_refs import setup_context_ref_routes
+app.include_router(setup_context_ref_routes())
+from src.search.routes.search_all import setup_search_all_routes
+app.include_router(setup_search_all_routes())
+from src.vault.routes.vault import setup_notes_vault_routes
+app.include_router(setup_notes_vault_routes())
+from src.data.routes.trash import setup_trash_routes
+app.include_router(setup_trash_routes(session_manager, auth_manager))
+from src.data.routes.archive import setup_archive_routes
+app.include_router(setup_archive_routes())
+from src.projects.views_routes import setup_project_views_routes
+app.include_router(setup_project_views_routes())
+from src.projects.routes import setup_project_routes
+app.include_router(setup_project_routes(session_manager))
+from src.projects.code_routes import setup_project_code_routes
+app.include_router(setup_project_code_routes())
+from src.projects.sections_routes import setup_project_sections_routes
+app.include_router(setup_project_sections_routes())
+from src.projects.board_routes import setup_project_board_routes
+app.include_router(setup_project_board_routes())
+from src.projects.review_routes import setup_project_review_routes
+app.include_router(setup_project_review_routes())
+from src.projects.nav_routes import setup_project_nav_routes
+app.include_router(setup_project_nav_routes())
+from src.integrations.routes.forge_issues import setup_forge_issues_routes
+app.include_router(setup_forge_issues_routes())
+from src.integrations.routes.forge_watch import setup_forge_watch_routes
+app.include_router(setup_forge_watch_routes())
+from src.app.routes.live import setup_live_routes
+app.include_router(setup_live_routes())
+from src.app.routes.status import setup_status_routes
+app.include_router(setup_status_routes(research_handler))
+from src.data.routes.bulk_tidy import setup_bulk_tidy_routes
+app.include_router(setup_bulk_tidy_routes())
+from src.notify.routes.share import setup_share_routes
+app.include_router(setup_share_routes())
+from src.vault.routes.prompt_templates import setup_prompt_template_routes
+app.include_router(setup_prompt_template_routes())
+from src.plans.routes import setup_plan_routes
+app.include_router(setup_plan_routes())
+from src.chat.routes.summaries import setup_summary_routes
+app.include_router(setup_summary_routes(session_manager))
+from src.chat.routes.branch import setup_chat_branch_routes
+app.include_router(setup_chat_branch_routes(session_manager))
+from src.settings.routes.wizards import setup_wizard_routes
+app.include_router(setup_wizard_routes())
+from src.settings.routes.setup import setup_setup_routes
+app.include_router(setup_setup_routes())
 
-# Hardware model fitting (cookbook "What Fits?" tab)
-from routes.hwfit_routes import setup_hwfit_routes
-app.include_router(setup_hwfit_routes())
-
-# Model A/B Comparison
-from routes.compare.compare_routes import setup_compare_routes
-app.include_router(setup_compare_routes(session_manager))
-
-# User Preferences
-from routes.prefs_routes import setup_prefs_routes
+from src.settings.routes.prefs import setup_prefs_routes
 app.include_router(setup_prefs_routes())
+from src.ui.routes.home import setup_home_routes
+app.include_router(setup_home_routes())
 
-# Backup (export/import user data)
-from routes.backup_routes import setup_backup_routes
-app.include_router(setup_backup_routes(memory_manager, preset_manager, skills_manager))
+from src.data.routes.data import setup_data_routes
+app.include_router(setup_data_routes(session_manager=session_manager, preset_manager=preset_manager,
+                                     skills_manager=skills_manager, automation_scheduler=automation_scheduler))
 
-from routes.font_routes import setup_font_routes
+from src.ui.routes.fonts import setup_font_routes
 app.include_router(setup_font_routes())
+from src.ui.routes.theme_css import setup_theme_css_routes
+app.include_router(setup_theme_css_routes())
 
 
-# MCP (Model Context Protocol)
-from src.mcp_manager import McpManager
-from src.agent_tools import set_mcp_manager
-from routes.mcp.mcp_routes import setup_mcp_routes
+from src.mcp_host.manager import McpManager
+from src.tools.utils import set_mcp_manager
+from src.mcp_host.routes import setup_mcp_routes
 
 mcp_manager = McpManager()
 set_mcp_manager(mcp_manager)
 app.include_router(setup_mcp_routes(mcp_manager))
 logger.info("MCP routes initialized")
 
-# AI Interaction tools (debates, pipelines, self-managing AI, UI control)
-from src.ai_interaction import set_session_manager as set_ai_session_manager, set_memory_manager as set_ai_memory_manager, set_rag_manager as set_ai_rag_manager
+from src.agent.ai_interaction import (
+    set_session_manager as set_ai_session_manager, set_memory_manager as set_ai_memory_manager,
+)
 set_ai_session_manager(session_manager)
 set_ai_memory_manager(memory_manager, memory_vector)
-set_ai_rag_manager(rag_manager, personal_docs_mgr)
-logger.info("AI interaction tools initialized (session, memory, RAG, UI control)")
+logger.info("AI interaction tools initialized (session, memory, UI control)")
 
-# Webhooks
-from routes.webhook.webhook_routes import setup_webhook_routes
-app.include_router(setup_webhook_routes(webhook_manager, auth_manager, session_manager, api_key_manager))
+from src.automations.routes.webhooks import setup_webhook_routes
+app.include_router(setup_webhook_routes(webhook_manager, auth_manager, session_manager))
 
-# API Tokens
-from routes.api_token_routes import setup_api_token_routes
+from src.app.routes.api_tokens import setup_api_token_routes
 app.include_router(setup_api_token_routes())
+from src.app.routes.spec import setup_app_spec_routes
+app.include_router(setup_app_spec_routes())
+
+from src.trust.routes.approval_review import setup_approval_review_routes
+app.include_router(setup_approval_review_routes())
+
+from src.agent.routes.system_prompt import setup_system_prompt_routes, setup_user_profile_routes
+app.include_router(setup_system_prompt_routes())
+app.include_router(setup_user_profile_routes())
+
+from src.models.routes.hosts import setup_model_host_routes
+app.include_router(setup_model_host_routes())
+from src.models.routes.reindex import setup_reindex_routes
+app.include_router(setup_reindex_routes(memory_manager=memory_manager, memory_vector=memory_vector))
 
 logger.info("Webhook & API token routes initialized")
 
-# Notes (Google Keep-style notes/todos)
-from routes.note.note_routes import setup_note_routes
-app.include_router(setup_note_routes(task_scheduler, upload_handler=upload_handler))
 
-# Email
-from routes.email_routes import setup_email_routes
+from src.mail.routes import setup_email_routes
 email_router = setup_email_routes()
 app.include_router(email_router)
 
-# Codex integration — HTTP surface for the Codex plugin/MCP bridge. Reuses
-# api_token scopes (todos:read|write, email:read|draft|send) so external
-# Codex sessions can only touch the data the user explicitly allowed. Mounted
-# AFTER email so the codex_routes can borrow the email router for shared
-# search/threading helpers.
-from routes.codex_routes import setup_codex_routes, setup_claude_routes
-app.include_router(setup_codex_routes(
-    email_router=email_router,
-    memory_router=memory_router,
-    calendar_router=calendar_router,
-    document_router=document_router,
-))
-app.include_router(setup_claude_routes())
-
-from routes.vault.vault_routes import setup_vault_routes
-app.include_router(setup_vault_routes())
-
-# Contacts (CardDAV)
-from routes.contacts.contacts_routes import setup_contacts_routes
-app.include_router(setup_contacts_routes())
-
-from companion import setup_companion_routes
+from src.notify.routes.companion import setup_companion_routes
 app.include_router(setup_companion_routes())
 
-# ========= ROUTES (kept in app.py) =========
+# ── ROUTES (kept in app.py) ───────────────────────────────────────────────
 
 @app.get("/")
 async def serve_index(request: Request):
     static_path = abs_join(BASE_DIR, "static/index.html")
     if os.path.exists(static_path):
         return serve_html_with_nonce(request, static_path)
-    # No static bundle — fall back to a root-level index.html if one is shipped.
-    # If neither exists, serve_html_with_nonce logs it and returns a generic 500:
-    # a missing index.html is a broken deployment (server fault), not a client
-    # "not found". This keeps the app-shell route consistent with the other
-    # bundled-template routes instead of mislabelling the fault as a 404.
     return serve_html_with_nonce(request, abs_join(BASE_DIR, "index.html"))
 
 @app.get("/notes")
@@ -911,14 +977,6 @@ async def serve_notes(request: Request):
 
 @app.get("/calendar")
 async def serve_calendar(request: Request):
-    return await serve_index(request)
-
-# Per-tool deep-link routes — all serve the same SPA, the JS auto-opens
-# the matching modal based on window.location.pathname. Each route also
-# gets a unique favicon + page title via inline script in index.html so
-# bookmarks render with tool-specific icons.
-@app.get("/cookbook")
-async def serve_cookbook(request: Request):
     return await serve_index(request)
 
 @app.get("/email")
@@ -937,14 +995,13 @@ async def serve_gallery(request: Request):
 async def serve_tasks(request: Request):
     return await serve_index(request)
 
+@app.get("/automations")
+async def serve_automations(request: Request):
+    return await serve_index(request)
+
 @app.get("/library")
 async def serve_library(request: Request):
     return await serve_index(request)
-
-@app.get("/backgrounds")
-async def serve_backgrounds(request: Request):
-    """Sandbox page for prototyping background effects. No auth required."""
-    return serve_html_with_nonce(request, abs_join(BASE_DIR, "static/backgrounds.html"))
 
 @app.get("/login")
 async def serve_login(request: Request):
@@ -954,20 +1011,36 @@ async def serve_login(request: Request):
 
 @app.get("/api/version")
 async def get_version():
-    from core.constants import APP_BUILD_VERSION, APP_SOURCE_COMMIT, APP_VERSION
+    from src.constants import APP_BUILD_VERSION, APP_SOURCE_COMMIT, APP_VERSION
+    from src.constants import APP_API_LEVEL, MIN_APP_API_LEVEL
+    from src.app.handshake import server_features
+    from src.ui import branding
     return {
         "version": APP_VERSION,
         "build": APP_BUILD_VERSION,
         "source_commit": APP_SOURCE_COMMIT,
+        "name": branding.BRAND_NAME,
+        "credit": branding.FORK_CREDIT,
+        "upstream_url": branding.UPSTREAM_URL,
+        "license": branding.LICENSE_NAME,
+        "license_url": branding.LICENSE_URL,
+        "source_url": branding.SOURCE_URL,
+        "api_level": APP_API_LEVEL,
+        "min_app_api_level": MIN_APP_API_LEVEL,
+        "features": server_features(),
     }
 
 @app.get("/api/health")
 async def health_check() -> Dict[str, str]:
-    return {"status": "healthy", "timestamp": datetime.now(timezone.utc).isoformat()}
+    out = {"status": "healthy", "timestamp": datetime.now(timezone.utc).isoformat()}
+    from core.health import storage_damaged
+    if storage_damaged():
+        out["storage"] = "damaged"
+    return out
 
 @app.post("/api/client-perf")
 async def client_perf(request: Request):
-    """Low-volume frontend timing reports for stalls that happen before SSE logs."""
+    """Frontend timing reports for pre-SSE stalls."""
     try:
         data = await request.json()
     except Exception:
@@ -995,16 +1068,13 @@ async def client_perf(request: Request):
 
 @app.get("/api/ready")
 async def readiness_check() -> JSONResponse:
-    """Readiness / integrity self-check — DB, data dir, local-first storage.
-
-    Unlike /api/health (liveness), this returns 503 unless every critical
-    subsystem is whole, so an orchestrator can gate traffic on real readiness.
-    """
-    from src.readiness import check_readiness
+    """Readiness: 503 unless DB, data dir, storage OK."""
+    from core.health import check_readiness
     result = check_readiness()
     return JSONResponse(status_code=200 if result.get("ready") else 503, content=result)
 
 @app.get("/api/runtime")
+@off_loop
 async def runtime_info() -> Dict[str, object]:
     in_docker = os.path.exists("/.dockerenv")
     if not in_docker:
@@ -1019,7 +1089,7 @@ async def runtime_info() -> Dict[str, object]:
         or os.getenv("OLLAMA_URL")
         or ("http://host.docker.internal:11434/v1" if in_docker else "http://127.0.0.1:11434/v1")
     )
-    network_mode = os.getenv("ODYSSEUS_CONTAINER_NETWORK_MODE", "").strip()
+    network_mode = os.getenv("OUTIS_CONTAINER_NETWORK_MODE", "").strip()
     host_gateway_reachable = False
     host_gateway_address = ""
     if in_docker and network_mode != "host":
@@ -1066,7 +1136,7 @@ async def runtime_info() -> Dict[str, object]:
     }
     return {
         "in_docker": in_docker,
-        "ollama_base_url": ollama_url,
+        "ollama_base_url": redact_url(ollama_url),
         "container": container,
         "commands": commands,
         "capabilities": capabilities,
@@ -1089,26 +1159,42 @@ def _docker_default_gateway_ip() -> str:
         return ""
     return ""
 
-# ========= LIFECYCLE =========
+# ── LIFECYCLE ─────────────────────────────────────────────────────────────
 
 @asynccontextmanager
 async def _lifespan(app):
-    """Modern lifespan context manager replacing deprecated @app.on_event."""
-    # ── STARTUP ──
+    """App startup and shutdown."""
     await _startup_event()
     yield
-    # ── SHUTDOWN ──
     await _shutdown_event()
 
 app.router.lifespan_context = _lifespan
 
 
+def _warm_vector_stores():
+    """Background ChromaDB connect."""
+    try:
+        if memory_vector is not None:
+            memory_vector.ensure_ready()
+    except Exception as e:
+        logger.warning(f"Memory vector warm-up failed: {e}")
+
+
 async def _startup_event():
     global upload_cleanup_task
+    _install_log_redaction()
     logger.info("Application starting up...")
+    from core.health import check_storage
+    asyncio.get_running_loop().run_in_executor(None, check_storage)
+    from core.secret_storage import check_key_at_start
+    asyncio.get_running_loop().run_in_executor(None, check_key_at_start)
+    from src.app import static_versions as _static_versions
+    asyncio.get_running_loop().run_in_executor(None, _static_versions.import_map)
+    if os.environ.get("OUTIS_VECTOR_WARMUP", "1").strip().lower() not in ("0", "false", "no", "off"):
+        asyncio.get_running_loop().run_in_executor(None, _warm_vector_stores)
     webhook_manager.set_loop(asyncio.get_running_loop())
-    # Wipe any leftover incognito sessions from previous process — they're
-    # ephemeral by design and must not survive a restart.
+    from core import wake_signal as _wake_signal
+    _wake_signal.start()
     try:
         from core.database import SessionLocal as _SL, Session as _DbSess, ChatMessage as _DbMsg
         _db = _SL()
@@ -1124,13 +1210,11 @@ async def _startup_event():
             _db.close()
     except Exception as e:
         logger.debug(f"Incognito purge skipped: {e}")
-    # Strong refs to fire-and-forget startup tasks. Without this, Python may
-    # GC tasks created with `asyncio.create_task(...)` before they finish.
     _startup_tasks: list[asyncio.Task] = getattr(app.state, "_startup_tasks", [])
     app.state._startup_tasks = _startup_tasks
-    from src.background_tool_jobs import BackgroundToolJobs
-    from routes.chat_routes import _active_streams
-    from src import agent_runs
+    from src.sandbox.background_tool_jobs import BackgroundToolJobs
+    from src.chat.routes.chat import _active_streams
+    from src.agent import runs as agent_runs
     app.state.background_tool_jobs = BackgroundToolJobs(
         is_busy=lambda sid: sid in _active_streams or agent_runs.is_active(sid),
         session_manager=session_manager, research_handler=research_handler,
@@ -1139,18 +1223,67 @@ async def _startup_event():
     _startup_tasks.append(app.state.background_tool_delivery_task)
     if upload_cleanup_func:
         upload_cleanup_task = asyncio.create_task(upload_cleanup_func())
-    # Always-on monitor that auto-continues the agent when a background bash
-    # job (#!bg) finishes — re-invokes the turn with the job output.
     try:
-        from src.bg_monitor import start_bg_monitor
+        from src.sandbox.bg_monitor import start_bg_monitor
         _startup_tasks.append(start_bg_monitor())
     except Exception as _e:
         logger.warning("Failed to start background-job monitor: %s", _e)
-    # MCP servers can be slow or blocked by local tooling. Connect them after
-    # the web server is accepting traffic instead of delaying the whole UI.
+    try:
+        from src.agent import subagents as _chat_helpers_mod, wakeups as _wakeups_mod
+        _chat_helpers_mod.recover()
+        _wakeups_mod.bind_app(app)
+        _startup_tasks.append(_wakeups_mod.start())
+    except Exception as _e:
+        logger.warning("Failed to start the wakeup runner: %s", _e)
+    try:
+        from src.agent import chat_queue as _chat_queue_mod
+        _chat_queue_mod.bind_app(app)
+        _startup_tasks.append(_chat_queue_mod.start())
+    except Exception as _e:
+        logger.warning("Failed to start the chat queue runner: %s", _e)
+    try:
+        from src.items import answer_queue as _answer_queue_mod
+        _startup_tasks.append(_answer_queue_mod.start())
+    except Exception as _e:
+        logger.warning("Failed to start the answer queue: %s", _e)
+    try:
+        from src.vault.store import sync_loop as _vault_sync_loop
+        _startup_tasks.append(asyncio.create_task(_vault_sync_loop()))
+    except Exception as _e:
+        logger.warning("Failed to start vault sync: %s", _e)
+    try:
+        from src.data.knowledge_migration import startup_loop as _knowledge_migration
+        _startup_tasks.append(asyncio.create_task(_knowledge_migration()))
+    except Exception as _e:
+        logger.warning("Failed to start the knowledge library migration: %s", _e)
+    try:
+        from src.projects.spot_move import startup_loop as _project_spot_move
+        _startup_tasks.append(asyncio.create_task(_project_spot_move()))
+    except Exception as _e:
+        logger.warning("Failed to start the project folder move: %s", _e)
+    try:
+        from src.vault.retire_notes import startup_loop as _retire_notes
+        _startup_tasks.append(asyncio.create_task(_retire_notes()))
+    except Exception as _e:
+        logger.warning("Failed to start the move of the old notes: %s", _e)
+    try:
+        from src.projects.code import recover_setups as _project_setups
+        asyncio.get_running_loop().run_in_executor(None, _project_setups)
+    except Exception as _e:
+        logger.warning("Project setup recovery failed: %s", _e)
+    try:
+        from src.memory.sources import backfill_titles as _memory_titles
+        _startup_tasks.append(asyncio.create_task(asyncio.to_thread(_memory_titles)))
+    except Exception as _e:
+        logger.warning("Failed to start the memory title backfill: %s", _e)
+    try:
+        from src.trust.triage import loop as _trust_triage_loop
+        _startup_tasks.append(asyncio.create_task(_trust_triage_loop()))
+    except Exception as _e:
+        logger.warning("Failed to start Trust triage: %s", _e)
     async def _startup_mcp_connections():
         try:
-            from src.builtin_mcp import register_builtin_servers
+            from src.mcp_host.builtin import register_builtin_servers
             await register_builtin_servers(mcp_manager)
         except BaseException as e:
             logger.warning(f"Built-in MCP registration failed (non-critical): {type(e).__name__}: {e}")
@@ -1162,12 +1295,14 @@ async def _startup_event():
             logger.warning(f"MCP startup failed (non-critical): {type(e).__name__}: {e}")
 
     _startup_tasks.append(asyncio.create_task(_startup_mcp_connections()))
+    from src.entities.extraction import bind_loop as _bind_entity_scan_loop
+    _bind_entity_scan_loop(asyncio.get_running_loop())
 
-    # Semantic tool selection is part of the agent serving contract. Initialize
-    # it in a background thread by default so startup remains nonblocking while
-    # harness deployments can wait for the explicit readiness state.
-    from src.tool_index import prewarm_tool_index, tool_index_prewarm_enabled
-    if tool_index_prewarm_enabled():
+    from src.tools.index import prewarm_tool_index, tool_index_prewarm_enabled
+    from src.models.vector_switches import tool_vectors_enabled as _tool_vectors_enabled
+    if not _tool_vectors_enabled():
+        logger.info("Tool index prewarm skipped (semantic tool search is off)")
+    elif tool_index_prewarm_enabled():
         async def _warmup_tool_index():
             status = await asyncio.to_thread(prewarm_tool_index)
             if status.get("ready"):
@@ -1185,11 +1320,9 @@ async def _startup_event():
 
         _startup_tasks.append(asyncio.create_task(_warmup_tool_index()))
     else:
-        logger.info("Tool index prewarm disabled (ODYSSEUS_TOOL_INDEX_PREWARM=0)")
+        logger.info("Tool index prewarm disabled (OUTIS_TOOL_INDEX_PREWARM=0)")
 
-    # Model endpoint pings remain opt-in. They can compete with the first seconds
-    # of UI use on slow or busy machines and are not required for local startup.
-    _startup_warmups_enabled = str(os.getenv("ODYSSEUS_STARTUP_WARMUPS", "")).lower() in {"1", "true", "yes", "on"}
+    _startup_warmups_enabled = str(os.getenv("OUTIS_STARTUP_WARMUPS", "")).lower() in {"1", "true", "yes", "on"}
     if _startup_warmups_enabled:
         async def _warmup_endpoints():
             try:
@@ -1210,12 +1343,9 @@ async def _startup_event():
 
         _startup_tasks.append(asyncio.create_task(_warmup_endpoints()))
     else:
-        logger.info("Model endpoint warmups disabled (set ODYSSEUS_STARTUP_WARMUPS=1 to enable)")
+        logger.info("Model endpoint warmups disabled (set OUTIS_STARTUP_WARMUPS=1 to enable)")
 
-    # Keep-alive is opt-in. The ping path performs model discovery, and when
-    # stale LAN endpoints are configured it can add periodic backend pressure
-    # that delays unrelated UI requests such as Notes/Documents.
-    _keepalive_enabled = str(os.getenv("ODYSSEUS_MODEL_KEEPALIVE", "")).lower() in {"1", "true", "yes", "on"}
+    _keepalive_enabled = str(os.getenv("OUTIS_MODEL_KEEPALIVE", "")).lower() in {"1", "true", "yes", "on"}
     if _keepalive_enabled:
         async def _keepalive_loop():
             while True:
@@ -1224,12 +1354,17 @@ async def _startup_event():
                     await _warmup_endpoints()
                 except Exception as e:
                     logger.warning(f"Keepalive loop error: {e}")
-                    await asyncio.sleep(300)  # Back off on error
+                    await asyncio.sleep(300)
 
         _startup_tasks.append(asyncio.create_task(_keepalive_loop()))
 
-    async def _ensure_default_tasks():
-        # Create/reconcile default automation tasks + personal assistant for every user.
+    try:
+        from src.models.hosts import maintenance_loop as _host_maintenance_loop
+        _startup_tasks.append(asyncio.create_task(_host_maintenance_loop()))
+    except Exception as e:
+        logger.debug(f"Model host maintenance not started: {e}")
+
+    async def _ensure_default_automations():
         owners = set()
         try:
             import json as _json
@@ -1238,48 +1373,37 @@ async def _startup_event():
                 users = _json.load(f).get("users", {})
             owners.update(users.keys())
         except Exception as e:
-            logger.debug(f"Default task auth-owner scan: {e}")
+            logger.debug(f"Default automation auth-owner scan: {e}")
 
-        # Also reconcile owners already present in scheduled_tasks. This cleans
-        # up stale/demo/deleted-user built-ins that are no longer in auth.json;
-        # otherwise their old scheduled rows can keep firing forever.
         try:
-            from core.database import SessionLocal, ScheduledTask
-            from src.task_scheduler import HOUSEKEEPING_DEFAULTS
+            from core.database import SessionLocal, Automation
+            from src.automations.scheduler import HOUSEKEEPING_DEFAULTS
             builtin_names = []
             for defs in HOUSEKEEPING_DEFAULTS.values():
                 builtin_names.append(defs["name"])
                 builtin_names.extend(defs.get("legacy_names") or [])
-            db_seed = SessionLocal()
-            try:
-                rows = db_seed.query(ScheduledTask.owner).filter(
-                    (ScheduledTask.action.in_(list(HOUSEKEEPING_DEFAULTS.keys())))
-                    | (ScheduledTask.name.in_(builtin_names))
+            with SessionLocal() as db_seed:
+                rows = db_seed.query(Automation.owner).filter(
+                    (Automation.action.in_(list(HOUSEKEEPING_DEFAULTS.keys())))
+                    | (Automation.name.in_(builtin_names))
                 ).distinct().all()
                 owners.update(row[0] for row in rows if row[0])
-            finally:
-                db_seed.close()
         except Exception as e:
-            logger.debug(f"Default task existing-owner scan: {e}")
+            logger.debug(f"Default automation existing-owner scan: {e}")
 
         try:
             for uname in sorted(owners):
                 try:
-                    await task_scheduler.ensure_defaults(uname)
+                    await automation_scheduler.ensure_defaults(uname)
                 except Exception as e:
                     logger.debug(f"ensure_defaults({uname}): {e}")
         except Exception as e:
-            logger.debug(f"Default tasks: {e}")
+            logger.debug(f"Default automations: {e}")
 
-    # Reconcile built-in tasks before the runner starts. Otherwise legacy
-    # scheduled built-ins can fire once before being converted to event tasks.
-    await _ensure_default_tasks()
+    await _ensure_default_automations()
 
-    # Disk-backed skills are not covered by the DB legacy-owner sweep. Repair
-    # ownerless or deleted/test-owner SKILL.md files so strict owner filtering
-    # does not make an existing library look empty after auth/account changes.
     try:
-        from services.memory.builtin_skills import install_builtin_skills
+        from src.skills.builtin import install_builtin_skills
         installed = install_builtin_skills(skills_manager, ())
         if installed:
             logger.info("Installed %s built-in skill file(s)", installed)
@@ -1305,58 +1429,71 @@ async def _startup_event():
     except Exception as e:
         logger.debug(f"Skill owner backfill skipped: {e}")
 
-    # Start scheduled task runner — skip when running under a cron-driven
-    # deployment where an external worker drives task firing. Mirrors
-    # `ODYSSEUS_INPROCESS_POLLERS` from the email pollers.
-    _tasks_inprocess = os.environ.get("ODYSSEUS_INPROCESS_TASKS", "1").strip().lower()
-    if _tasks_inprocess not in ("0", "false", "no", "off", ""):
-        await task_scheduler.start()
+    from core.instance_lock import acquire_background_lock
+    _runs_background = acquire_background_lock()
+    if _runs_background:
+        try:
+            from src.data.reset import resume_interrupted
+            await asyncio.to_thread(resume_interrupted)
+        except Exception:
+            logger.warning("Finishing an interrupted data reset failed", exc_info=True)
+    try:
+        import threading as _threading
+        from core.database import backfill_document_search_text
+        _threading.Thread(target=backfill_document_search_text, name="doc-search-text-backfill",
+                          daemon=True).start()
+    except Exception:
+        logger.warning("Document search_text backfill did not start", exc_info=True)
+
+    _automations_inprocess = os.environ.get("OUTIS_INPROCESS_AUTOMATIONS", "1").strip().lower()
+    if not _runs_background:
+        logger.warning("Automation scheduler not started: another process on this data dir runs it")
+    elif _automations_inprocess not in ("0", "false", "no", "off", ""):
+        await automation_scheduler.start()
     else:
         logger.info(
-            "In-process task scheduler disabled (ODYSSEUS_INPROCESS_TASKS=0); "
-            "drive task firing externally (e.g. cron)."
+            "In-process automation scheduler disabled (OUTIS_INPROCESS_AUTOMATIONS=0); "
+            "drive automation runs externally (e.g. cron)."
         )
-    # Periodic null-owner sweep — re-runs the legacy-owner assignment hourly
-    # so any data created while auth was disabled / localhost-bypassed gets
-    # claimed by the admin instead of staying world-visible (M19).
-    async def _null_owner_sweep_loop():
-        while True:
-            try:
-                await asyncio.sleep(3600)
-                from core.database import _migrate_assign_legacy_owner
-                await asyncio.to_thread(_migrate_assign_legacy_owner)
-            except Exception as e:
-                logger.debug(f"Null-owner sweep skipped: {e}")
-                await asyncio.sleep(3600)
+    if _runs_background:
+        from src.tasks.reminders import run_reminder_loop
+        app.state.task_reminder_task = asyncio.create_task(run_reminder_loop())
+    if _runs_background:
+        from src.tasks.caldav_sync import caldav_pull_loop
+        app.state.caldav_pull_task = asyncio.create_task(caldav_pull_loop())
+    if _runs_background:
+        from src.overnight import worker as _overnight_worker
+        _overnight_worker.start(scheduler=automation_scheduler)
+    if _runs_background:
+        from src.automations.folder_watch import run_loop as _folder_watch_loop
+        app.state.folder_watch_task = asyncio.create_task(_folder_watch_loop())
 
-    _startup_tasks.append(asyncio.create_task(_null_owner_sweep_loop()))
 
-    # Skills Audit is scheduled per owner by TaskScheduler. Do not also start
-    # an ownerless audit here: its sidecar results cannot be read back through
-    # an authenticated owner's skill namespace, and its model activity can
-    # defer the real per-owner task at the same time of night.
+    from core.heap import trim_loop as _heap_trim_loop
+    _startup_tasks.append(asyncio.create_task(_heap_trim_loop()))
 
-    # Cookbook serve lifecycle — kills scheduler-launched serves whose
-    # window-end has passed. Paired with the cookbook_serve builtin
-    # action; both are no-ops unless a scheduled task actually launches
-    # something with end_after_min set. Removing this line + the
-    # cookbook_serve entry in BUILTIN_ACTIONS + src/cookbook_serve_lifecycle.py
-    # removes the feature.
-    from src.cookbook_serve_lifecycle import cookbook_serve_lifecycle_loop
-    _startup_tasks.append(asyncio.create_task(cookbook_serve_lifecycle_loop()))
-
-    # Reconcile the processes a previous run left behind: tear down orphaned
-    # containment grants, and stop trusting background-job records whose pid the
-    # kernel has since reassigned. Runs once, and deliberately runs *here* —
-    # every record it sees predates this run, which is what makes "I cannot
-    # identify this process" a safe thing to act on. See src/process_reaper.py.
-    from src.process_reaper import reap_orphans_at_startup
+    from src.sandbox.process_reaper import reap_orphans_at_startup
     _startup_tasks.append(asyncio.create_task(reap_orphans_at_startup()))
 
     logger.info("Application startup complete")
 
 async def _shutdown_event():
     logger.info("Application shutting down...")
+    try:
+        from src.agent import wakeups as _wakeups_stop
+        await _wakeups_stop.stop()
+    except Exception:
+        logger.debug("wakeup runner not stopped", exc_info=True)
+    try:
+        from src.overnight import worker as _overnight_stop
+        await _overnight_stop.stop()
+    except Exception:
+        logger.debug("overnight queue worker not stopped", exc_info=True)
+    try:
+        from src.agent import chat_queue as _chat_queue_stop
+        await _chat_queue_stop.stop_runner()
+    except Exception:
+        logger.debug("chat queue runner not stopped", exc_info=True)
     background_delivery = getattr(app.state, 'background_tool_delivery_task', None)
     if background_delivery:
         background_delivery.cancel()
@@ -1364,32 +1501,40 @@ async def _shutdown_event():
             await background_delivery
         except asyncio.CancelledError:
             pass
-    try:
-        from src.agent_tools.web_tools import shutdown_private_browser_sessions
-        await shutdown_private_browser_sessions()
-    except Exception as e:
-        logger.warning(f"Private browser shutdown error: {e}")
     if upload_cleanup_task:
         upload_cleanup_task.cancel()
         try:
             await upload_cleanup_task
         except asyncio.CancelledError:
             pass
-    # Stop task scheduler (no-op if it never started under the gate)
     try:
-        await task_scheduler.stop()
+        from src.tasks.reminders import shutdown_loop
+        from src.integrations.ticktick.sync import shutdown_sync_tasks
+        await shutdown_loop(getattr(app.state, "task_reminder_task", None))
+        await shutdown_sync_tasks()
+        caldav_task = getattr(app.state, "caldav_pull_task", None)
+        if caldav_task is not None:
+            caldav_task.cancel()
+        await shutdown_loop(getattr(app.state, "folder_watch_task", None))
+    except Exception as e:
+        logger.warning(f"Task loop / TickTick sync shutdown error: {e}")
+    try:
+        await automation_scheduler.stop()
     except Exception:
         pass
-    # Close webhook manager
     try:
         await webhook_manager.close()
     except Exception as e:
         logger.warning(f"Webhook manager shutdown error: {e}")
-    # Disconnect all MCP servers
     try:
         await mcp_manager.disconnect_all()
     except Exception as e:
         logger.warning(f"MCP shutdown error: {e}")
+    try:
+        from src.sandbox.remote_shell import close_masters
+        await close_masters()
+    except Exception:
+        logger.debug("sandbox ssh masters not closed", exc_info=True)
     logger.info("Application shutdown complete")
 
 

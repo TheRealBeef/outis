@@ -1,0 +1,336 @@
+{
+ "name": "Printer",
+ "kind": "object",
+ "colours": {
+  "case": "#d3d8de",
+  "base": "#5b636d",
+  "dark": "#555c66",
+  "paper": "#ffffff",
+  "text": "#9b9ea3",
+  "screen": "#6a9fd6",
+  "button": "#4e9a58",
+  "line": "#4a525d"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0,
+    0
+   ],
+   "shapes": [
+    {
+     "shape": "path",
+     "d": "M -82.0 0.0 Q -86 -0 -86.0 -4.0 L -86.0 -80.0 Q -86 -84 -82.0 -84.0 L -66.5 -84.0 Q -64.48 -84 -63.6 -85.8 L -59.7 -94.3 Q -58.48 -97 -55.5 -97.0 L 55.5 -97.0 Q 58.48 -97 59.7 -94.3 L 63.6 -85.8 Q 64.48 -84 66.5 -84.0 L 82.0 -84.0 Q 86 -84 86.0 -80.0 L 86.0 -4.0 Q 86 -0 82.0 0.0 Z",
+     "fill": "$case"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       74.0,
+       -53
+      ],
+      [
+       85.2,
+       -53
+      ],
+      [
+       85.2,
+       -0.8
+      ],
+      [
+       74.0,
+       -0.8
+      ]
+     ],
+     "fill": "$case.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "path",
+     "d": "M -86.0 -11.0 Q -86 -11 -86.0 -11.0 L 86.0 -11.0 Q 86 -11 86.0 -11.0 L 86.0 -4.0 Q 86 0 82.0 0.0 L -82.0 0.0 Q -86 0 -86.0 -4.0 Z",
+     "fill": "$base"
+    },
+    {
+     "shape": "rect",
+     "x": -56.760000000000005,
+     "y": -56,
+     "w": 113.52000000000001,
+     "h": 6,
+     "r": 1,
+     "fill": "$dark"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -55.04,
+       -24
+      ],
+      [
+       55.04,
+       -24
+      ],
+      [
+       51.6,
+       -14
+      ],
+      [
+       -51.6,
+       -14
+      ]
+     ],
+     "fill": "$dark",
+     "smooth": false
+    }
+   ],
+   "std": "body",
+   "z": 0
+  },
+  {
+   "id": "paper_in",
+   "joint": [
+    0,
+    -97
+   ],
+   "shapes": [
+    {
+     "shape": "rect",
+     "x": -43.0,
+     "y": -134,
+     "w": 86.0,
+     "h": 51,
+     "r": 1,
+     "fill": "$paper"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       35.0,
+       -133.2
+      ],
+      [
+       42.2,
+       -133.2
+      ],
+      [
+       42.2,
+       -97
+      ],
+      [
+       35.0,
+       -97
+      ]
+     ],
+     "fill": "$paper.shade",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": -1
+  },
+  {
+   "id": "paper",
+   "joint": [
+    0,
+    -55
+   ],
+   "shapes": [
+    {
+     "shape": "rect",
+     "x": -41.28,
+     "y": -59,
+     "w": 82.56,
+     "h": 40,
+     "r": 1,
+     "fill": "$paper"
+    },
+    {
+     "shape": "rect",
+     "x": -33.28,
+     "y": -47.0,
+     "w": 46.592,
+     "h": 2.2,
+     "r": 0.264,
+     "fill": "$text",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -33.28,
+     "y": -39.5,
+     "w": 36.608000000000004,
+     "h": 2.2,
+     "r": 0.264,
+     "fill": "$text",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -33.28,
+     "y": -32.0,
+     "w": 23.296,
+     "h": 2.2,
+     "r": 0.264,
+     "fill": "$text",
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": 1
+  },
+  {
+   "id": "cover",
+   "joint": [
+    0,
+    -55
+   ],
+   "shapes": [
+    {
+     "shape": "path",
+     "d": "M -84.2 -52.0 Q -85.2 -52 -85.2 -53.0 L -85.2 -79.2 Q -85.2 -83.2 -81.2 -83.2 L -65.9 -83.2 Q -63.936 -83.2 -63.1 -85.0 L -59.2 -93.5 Q -57.936 -96.2 -54.9 -96.2 L 54.9 -96.2 Q 57.936 -96.2 59.2 -93.5 L 63.1 -85.0 Q 63.936 -83.2 65.9 -83.2 L 81.2 -83.2 Q 85.2 -83.2 85.2 -79.2 L 85.2 -53.0 Q 85.2 -52 84.2 -52.0 Z",
+     "fill": "$case",
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       74.0,
+       -83.2
+      ],
+      [
+       85.2,
+       -83.2
+      ],
+      [
+       85.2,
+       -52
+      ],
+      [
+       74.0,
+       -52
+      ]
+     ],
+     "fill": "$case.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -56.760000000000005,
+       -52.8
+      ],
+      [
+       56.760000000000005,
+       -52.8
+      ],
+      [
+       55.260000000000005,
+       -55.6
+      ],
+      [
+       -55.260000000000005,
+       -55.6
+      ]
+     ],
+     "fill": "$case.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": 25.8,
+     "y": -75,
+     "w": 29.240000000000002,
+     "h": 13,
+     "r": 1.5,
+     "fill": "$screen"
+    },
+    {
+     "shape": "circle",
+     "cx": 67.08,
+     "cy": -68.5,
+     "r": 4.6,
+     "fill": "$button"
+    },
+    {
+     "shape": "circle",
+     "cx": -68.8,
+     "cy": -68.5,
+     "r": 3.2,
+     "fill": "$base"
+    },
+    {
+     "shape": "ellipse",
+     "cx": -42.480000000000004,
+     "cy": -90.5,
+     "rx": 2.2,
+     "ry": 11,
+     "rotate": 68,
+     "fill": "#ffffff",
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": 2
+  }
+ ],
+ "line": {
+  "colour": "$line",
+  "width": 2
+ },
+ "asset": {
+  "style": "professional",
+  "id": "printer",
+  "name": "printer",
+  "emoji": "1F5A8 FE0F",
+  "group": "objects",
+  "subgroup": "computer",
+  "tags": [
+   "printer",
+   "print",
+   "paper",
+   "office",
+   "document",
+   "computer"
+  ],
+  "kind": "object",
+  "template": "object_rigid",
+  "size_cm": {
+   "h": 36,
+   "w": 46
+  },
+  "drawn": "side",
+  "main": "case",
+  "tier": 1
+ },
+ "views": {
+  "side": {}
+ },
+ "states": {
+  "idle": {
+   "paper": {
+    "y": -0.507463
+   }
+  },
+  "printing": {
+   "paper": {
+    "y": -0.253731
+   }
+  },
+  "done": {
+   "paper": {
+    "y": 0.0
+   }
+  }
+ },
+ "description": "Professional light grey desktop printer, clean office, seen from the front: blank sheet in the feeder, printed sheet out of the slot onto the tray, blue screen and green button; states idle (no sheet), printing (half out), done (sheet out).",
+ "units": 2
+}

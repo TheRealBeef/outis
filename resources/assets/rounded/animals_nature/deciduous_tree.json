@@ -1,0 +1,196 @@
+{
+ "name": "Deciduous tree",
+ "kind": "plant",
+ "colours": {
+  "leaf": "#5cc46a",
+  "bark": "#a0623a",
+  "line": "#1f4a24"
+ },
+ "parts": [
+  {
+   "id": "roots",
+   "joint": [
+    0,
+    0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -22,
+       0
+      ],
+      [
+       -12,
+       -7
+      ],
+      [
+       -10,
+       -22
+      ],
+      [
+       10,
+       -22
+      ],
+      [
+       12,
+       -7
+      ],
+      [
+       22,
+       0
+      ]
+     ],
+     "fill": "$bark",
+     "smooth": true
+    }
+   ],
+   "z": 1
+  },
+  {
+   "id": "stem_1",
+   "joint": [
+    0,
+    -16
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -10,
+       -12
+      ],
+      [
+       -9,
+       -40
+      ],
+      [
+       -8,
+       -80
+      ],
+      [
+       8,
+       -80
+      ],
+      [
+       9,
+       -40
+      ],
+      [
+       10,
+       -12
+      ]
+     ],
+     "fill": "$bark",
+     "smooth": true
+    }
+   ],
+   "parent": "roots",
+   "std": "stem_1",
+   "z": 0
+  },
+  {
+   "id": "stem_2",
+   "joint": [
+    0,
+    -74
+   ],
+   "shapes": [
+    {
+     "shape": "circle",
+     "cx": -40,
+     "cy": -108,
+     "r": 34,
+     "fill": "$leaf.shade"
+    },
+    {
+     "shape": "circle",
+     "cx": 36,
+     "cy": -106,
+     "r": 34,
+     "fill": "$leaf.shade"
+    },
+    {
+     "shape": "circle",
+     "cx": 0,
+     "cy": -100,
+     "r": 36,
+     "fill": "$leaf"
+    },
+    {
+     "shape": "circle",
+     "cx": -30,
+     "cy": -138,
+     "r": 38,
+     "fill": "$leaf"
+    },
+    {
+     "shape": "circle",
+     "cx": 28,
+     "cy": -140,
+     "r": 38,
+     "fill": "$leaf"
+    }
+   ],
+   "parent": "stem_1",
+   "std": "stem_2",
+   "z": 2,
+   "lag": 0.12
+  },
+  {
+   "id": "stem_3",
+   "joint": [
+    0,
+    -150
+   ],
+   "shapes": [
+    {
+     "shape": "circle",
+     "cx": 0,
+     "cy": -170,
+     "r": 40,
+     "fill": "$leaf"
+    }
+   ],
+   "parent": "stem_2",
+   "std": "stem_3",
+   "z": 3,
+   "lag": 0.24
+  }
+ ],
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "rounded",
+  "id": "deciduous_tree",
+  "name": "deciduous tree",
+  "emoji": "1F333",
+  "group": "animals_nature",
+  "subgroup": "plant-other",
+  "tags": [
+   "tree",
+   "deciduous",
+   "oak",
+   "plant",
+   "nature",
+   "park"
+  ],
+  "kind": "plant",
+  "template": "plant",
+  "size_cm": 800,
+  "drawn": "side",
+  "main": "leaf",
+  "tier": 1,
+  "aliases": [
+   "tree",
+   "oak tree",
+   "broadleaf tree"
+  ]
+ },
+ "description": "Rounded (picture-book) round-crowned tree: still roots, trunk (stem_1), crown (stem_2, stem_3) that trails the trunk as it sways.",
+ "units": 2
+}

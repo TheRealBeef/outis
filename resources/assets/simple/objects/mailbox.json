@@ -1,0 +1,743 @@
+{
+ "name": "Mailbox",
+ "kind": "object",
+ "colours": {
+  "box": "#3d8bff",
+  "flag": "#e8443a",
+  "post": "#c98a4b",
+  "inside": "#27354d",
+  "letter": "#fff3dc",
+  "latch": "#b8c4d2",
+  "line": "#2556a0"
+ },
+ "parts": [
+  {
+   "id": "post",
+   "joint": [
+    0.0,
+    -94
+   ],
+   "shapes": [
+    {
+     "shape": "rect",
+     "x": -9.0,
+     "y": -107,
+     "w": 18,
+     "h": 107,
+     "r": 2,
+     "fill": "$post"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       2.7,
+       -106
+      ],
+      [
+       9.0,
+       -106
+      ],
+      [
+       9.0,
+       -1
+      ],
+      [
+       2.7,
+       -1
+      ]
+     ],
+     "fill": "$post.shade",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": -1
+  },
+  {
+   "id": "body",
+   "joint": [
+    0.0,
+    0.0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -84.0,
+       -139
+      ],
+      [
+       -74.63,
+       -158.8
+      ],
+      [
+       -52.0,
+       -167.0
+      ],
+      [
+       52.0,
+       -154.0
+      ],
+      [
+       74.63,
+       -145.8
+      ],
+      [
+       84.0,
+       -126.0
+      ],
+      [
+       84.0,
+       -94.0
+      ],
+      [
+       20.0,
+       -94.0
+      ],
+      [
+       -84.0,
+       -107.0
+      ]
+     ],
+     "fill": "$box",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       84.0,
+       -115.99
+      ],
+      [
+       84.0,
+       -94.0
+      ],
+      [
+       20.0,
+       -94.0
+      ],
+      [
+       -37.2,
+       -101.15
+      ]
+     ],
+     "fill": "$box.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       20.0,
+       -94.0
+      ],
+      [
+       84.0,
+       -94.0
+      ],
+      [
+       84.0,
+       -126.0
+      ],
+      [
+       74.63,
+       -145.8
+      ],
+      [
+       52.0,
+       -154.0
+      ],
+      [
+       29.37,
+       -145.8
+      ],
+      [
+       20.0,
+       -126.0
+      ]
+     ],
+     "fill": "$box.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       25.0,
+       -99.0
+      ],
+      [
+       79.0,
+       -99.0
+      ],
+      [
+       79.0,
+       -126.0
+      ],
+      [
+       71.09,
+       -142.26
+      ],
+      [
+       52.0,
+       -149.0
+      ],
+      [
+       32.91,
+       -142.26
+      ],
+      [
+       25.0,
+       -126.0
+      ]
+     ],
+     "fill": "$inside",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": 31.0,
+     "y": -118,
+     "w": 42,
+     "h": 16,
+     "r": 1.5,
+     "fill": "$letter",
+     "stroke": "none"
+    }
+   ],
+   "std": "body",
+   "z": 0,
+   "swaps": {
+    "side": {
+     "shapes": [
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -66.0,
+         -94
+        ],
+        [
+         66.0,
+         -94
+        ],
+        [
+         66.0,
+         -146
+        ],
+        [
+         58.0,
+         -154
+        ],
+        [
+         -58.0,
+         -154
+        ],
+        [
+         -66.0,
+         -146
+        ]
+       ],
+       "fill": "$box",
+       "smooth": false
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -6.6,
+         -94.0
+        ],
+        [
+         66.0,
+         -94
+        ],
+        [
+         66.0,
+         -127.0
+        ]
+       ],
+       "fill": "$box.shade",
+       "smooth": false,
+       "stroke": "none"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "door",
+   "joint": [
+    52.0,
+    -94
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       20.0,
+       -94.0
+      ],
+      [
+       84.0,
+       -94.0
+      ],
+      [
+       84.0,
+       -126.0
+      ],
+      [
+       74.63,
+       -145.8
+      ],
+      [
+       52.0,
+       -154.0
+      ],
+      [
+       29.37,
+       -145.8
+      ],
+      [
+       20.0,
+       -126.0
+      ]
+     ],
+     "fill": "$box",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       41.83,
+       -95.5
+      ],
+      [
+       82.5,
+       -95.5
+      ],
+      [
+       82.5,
+       -118.74
+      ]
+     ],
+     "fill": "$box.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       20.0,
+       -126.0
+      ],
+      [
+       20.0,
+       -94.0
+      ],
+      [
+       23.0,
+       -94.0
+      ],
+      [
+       23.0,
+       -125.33
+      ],
+      [
+       31.55,
+       -143.4
+      ],
+      [
+       53.02,
+       -151.18
+      ],
+      [
+       52.0,
+       -154.0
+      ],
+      [
+       52.0,
+       -154.0
+      ],
+      [
+       29.37,
+       -145.8
+      ]
+     ],
+     "fill": "$box.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": 46.0,
+     "y": -149,
+     "w": 12,
+     "h": 7,
+     "r": 1,
+     "fill": "$latch",
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "std": "door",
+   "z": 2,
+   "swaps": {
+    "inside": {
+     "shapes": [
+      {
+       "shape": "poly",
+       "points": [
+        [
+         20.0,
+         -94.0
+        ],
+        [
+         84.0,
+         -94.0
+        ],
+        [
+         84.0,
+         -126.0
+        ],
+        [
+         74.63,
+         -145.8
+        ],
+        [
+         52.0,
+         -154.0
+        ],
+        [
+         29.37,
+         -145.8
+        ],
+        [
+         20.0,
+         -126.0
+        ]
+       ],
+       "fill": "$box.shade",
+       "smooth": false
+      }
+     ]
+    },
+    "side": {
+     "shapes": []
+    },
+    "inside@side": {
+     "shapes": []
+    }
+   }
+  },
+  {
+   "id": "hinge_side",
+   "joint": [
+    66.0,
+    -94
+   ],
+   "shapes": [],
+   "parent": "body",
+   "z": 2
+  },
+  {
+   "id": "door_side",
+   "joint": [
+    66.0,
+    -94
+   ],
+   "shapes": [],
+   "parent": "hinge_side",
+   "z": 2,
+   "swaps": {
+    "side": {
+     "shapes": [
+      {
+       "shape": "rect",
+       "x": 64.0,
+       "y": -154,
+       "w": 6,
+       "h": 60,
+       "r": 1,
+       "fill": "$box.shade"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "flag",
+   "joint": [
+    7.0,
+    -119.6
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       4.0,
+       -116.6
+      ],
+      [
+       10.0,
+       -116.6
+      ],
+      [
+       10.0,
+       -181.6
+      ],
+      [
+       4.0,
+       -181.6
+      ]
+     ],
+     "fill": "$flag",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       10.0,
+       -186.9
+      ],
+      [
+       -8.0,
+       -186.9
+      ],
+      [
+       -8.0,
+       -164.9
+      ],
+      [
+       10.0,
+       -164.9
+      ]
+     ],
+     "fill": "$flag",
+     "smooth": false
+    },
+    {
+     "shape": "rect",
+     "x": 3.5,
+     "y": -123.1,
+     "w": 7,
+     "h": 7,
+     "r": 1,
+     "fill": "$latch",
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "std": "prop",
+   "z": 3
+  }
+ ],
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "simple",
+  "id": "mailbox",
+  "name": "mailbox",
+  "emoji": "1F4EB",
+  "group": "objects",
+  "subgroup": "mail",
+  "tags": [
+   "mailbox",
+   "mail",
+   "post",
+   "letterbox",
+   "letter",
+   "delivery"
+  ],
+  "kind": "object",
+  "template": "object_hinged",
+  "size_cm": 125,
+  "drawn": "three_quarter",
+  "main": "box",
+  "tier": 1,
+  "aliases": [
+   "closed mailbox with raised flag",
+   "closed mailbox with lowered flag",
+   "open mailbox with raised flag",
+   "open mailbox with lowered flag",
+   "letterbox",
+   "postbox"
+  ]
+ },
+ "views": {
+  "three_quarter": {},
+  "side": {
+   "body": {
+    "swap": "side"
+   },
+   "door": {
+    "swap": "side"
+   },
+   "door_side": {
+    "swap": "side"
+   }
+  }
+ },
+ "states": {
+  "closed_flag_up": {
+   "door": {
+    "swap": "plain",
+    "scale_y": 1
+   },
+   "flag": {
+    "rotate": 0
+   },
+   "hinge_side": {
+    "rotate": 0
+   }
+  },
+  "closed_flag_up@side": {
+   "door": {
+    "swap": "side",
+    "scale_y": 1
+   },
+   "flag": {
+    "rotate": 0
+   },
+   "hinge_side": {
+    "rotate": 0
+   }
+  },
+  "closed_flag_down": {
+   "door": {
+    "swap": "plain",
+    "scale_y": 1
+   },
+   "flag": {
+    "rotate": -90
+   },
+   "hinge_side": {
+    "rotate": 0
+   }
+  },
+  "closed_flag_down@side": {
+   "door": {
+    "swap": "side",
+    "scale_y": 1
+   },
+   "flag": {
+    "rotate": -90
+   },
+   "hinge_side": {
+    "rotate": 0
+   }
+  },
+  "open_flag_up": {
+   "door": {
+    "swap": "inside",
+    "scale_y": -0.42
+   },
+   "flag": {
+    "rotate": 0
+   },
+   "hinge_side": {
+    "rotate": 0
+   }
+  },
+  "open_flag_up@side": {
+   "door": {
+    "swap": "side",
+    "scale_y": 1
+   },
+   "flag": {
+    "rotate": 0
+   },
+   "hinge_side": {
+    "rotate": 92
+   }
+  },
+  "open_flag_down": {
+   "door": {
+    "swap": "inside",
+    "scale_y": -0.42
+   },
+   "flag": {
+    "rotate": -90
+   },
+   "hinge_side": {
+    "rotate": 0
+   }
+  },
+  "open_flag_down@side": {
+   "door": {
+    "swap": "side",
+    "scale_y": 1
+   },
+   "flag": {
+    "rotate": -90
+   },
+   "hinge_side": {
+    "rotate": 92
+   }
+  },
+  "closed": {
+   "door": {
+    "swap": "plain",
+    "scale_y": 1
+   },
+   "flag": {
+    "rotate": 0
+   },
+   "hinge_side": {
+    "rotate": 0
+   }
+  },
+  "closed@side": {
+   "door": {
+    "swap": "side",
+    "scale_y": 1
+   },
+   "flag": {
+    "rotate": 0
+   },
+   "hinge_side": {
+    "rotate": 0
+   }
+  },
+  "open": {
+   "door": {
+    "swap": "inside",
+    "scale_y": -0.42
+   },
+   "flag": {
+    "rotate": 0
+   },
+   "hinge_side": {
+    "rotate": 0
+   }
+  },
+  "open@side": {
+   "door": {
+    "swap": "side",
+    "scale_y": 1
+   },
+   "flag": {
+    "rotate": 0
+   },
+   "hinge_side": {
+    "rotate": 92
+   }
+  }
+ },
+ "description": "Simple crisp cut-card blue rural mailbox on a wooden post, red flag; three-quarter view (door end at the right) and side view; states closed / open (door drops forward on its bottom hinge, a letter inside) x flag up / down.",
+ "units": 2
+}

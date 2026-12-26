@@ -1,0 +1,577 @@
+{
+ "name": "Kitchen counter",
+ "kind": "object",
+ "colours": {
+  "cupboard": "#f3f1ec",
+  "worktop": "#a8784e",
+  "metal": "#c9d0d7",
+  "plinth": "#5d4a3e",
+  "sink": "#a7afb7",
+  "line": "#3d3a36"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0.0,
+    0.0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -74.0,
+       -8
+      ],
+      [
+       74.0,
+       -8
+      ],
+      [
+       74.0,
+       0
+      ],
+      [
+       -74.0,
+       0
+      ]
+     ],
+     "fill": "$plinth",
+     "smooth": false
+    },
+    {
+     "shape": "rect",
+     "x": -78.0,
+     "y": -110,
+     "w": 156,
+     "h": 102,
+     "r": 2.04,
+     "fill": "$cupboard.shade"
+    },
+    {
+     "shape": "rect",
+     "x": -75.0,
+     "y": -107,
+     "w": 73.5,
+     "h": 96,
+     "r": 1.47,
+     "fill": "$cupboard"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -6.6450000000000005,
+       -101.855
+      ],
+      [
+       -1.5,
+       -107
+      ],
+      [
+       -1.5,
+       -11
+      ],
+      [
+       -75.0,
+       -11
+      ],
+      [
+       -69.855,
+       -16.145
+      ],
+      [
+       -6.6450000000000005,
+       -16.145
+      ]
+     ],
+     "fill": "$cupboard.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -70.59,
+       -102.59
+      ],
+      [
+       -54.42,
+       -102.59
+      ],
+      [
+       -66.18,
+       -98.18
+      ],
+      [
+       -66.18,
+       -59.0
+      ],
+      [
+       -70.59,
+       -54.199999999999996
+      ]
+     ],
+     "fill": "$cupboard.light",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -67.65,
+       -99.65
+      ],
+      [
+       -8.850000000000009,
+       -99.65
+      ],
+      [
+       -8.850000000000009,
+       -18.35000000000001
+      ],
+      [
+       -67.65,
+       -18.35000000000001
+      ]
+     ],
+     "fill": "$cupboard",
+     "smooth": false,
+     "stroke": "$cupboard.shade",
+     "stroke_width": 1.2
+    },
+    {
+     "shape": "rect",
+     "x": -13.49,
+     "y": -91.0,
+     "w": 3.4,
+     "h": 24,
+     "r": 1.7,
+     "fill": "$metal"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -12.790000000000001,
+       -89.0
+      ],
+      [
+       -10.790000000000001,
+       -89.0
+      ],
+      [
+       -10.790000000000001,
+       -77.0
+      ],
+      [
+       -12.790000000000001,
+       -77.0
+      ]
+     ],
+     "fill": "$metal.light",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": 1.5,
+     "y": -107,
+     "w": 73.5,
+     "h": 96,
+     "r": 1.47,
+     "fill": "$cupboard"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       69.855,
+       -101.855
+      ],
+      [
+       75.0,
+       -107
+      ],
+      [
+       75.0,
+       -11
+      ],
+      [
+       1.5,
+       -11
+      ],
+      [
+       6.6450000000000005,
+       -16.145
+      ],
+      [
+       69.855,
+       -16.145
+      ]
+     ],
+     "fill": "$cupboard.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       5.91,
+       -102.59
+      ],
+      [
+       22.080000000000002,
+       -102.59
+      ],
+      [
+       10.32,
+       -98.18
+      ],
+      [
+       10.32,
+       -59.0
+      ],
+      [
+       5.91,
+       -54.199999999999996
+      ]
+     ],
+     "fill": "$cupboard.light",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       8.850000000000001,
+       -99.65
+      ],
+      [
+       67.65,
+       -99.65
+      ],
+      [
+       67.65,
+       -18.35000000000001
+      ],
+      [
+       8.850000000000001,
+       -18.35000000000001
+      ]
+     ],
+     "fill": "$cupboard",
+     "smooth": false,
+     "stroke": "$cupboard.shade",
+     "stroke_width": 1.2
+    },
+    {
+     "shape": "rect",
+     "x": 10.090000000000002,
+     "y": -91.0,
+     "w": 3.4,
+     "h": 24,
+     "r": 1.7,
+     "fill": "$metal"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       10.790000000000001,
+       -89.0
+      ],
+      [
+       12.790000000000001,
+       -89.0
+      ],
+      [
+       12.790000000000001,
+       -77.0
+      ],
+      [
+       10.790000000000001,
+       -77.0
+      ]
+     ],
+     "fill": "$metal.light",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -81.0,
+       -117
+      ],
+      [
+       81.0,
+       -117
+      ],
+      [
+       72.6,
+       -131
+      ],
+      [
+       -72.6,
+       -131
+      ]
+     ],
+     "fill": "$worktop",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -70.6,
+       -129.5
+      ],
+      [
+       -24.300000000000004,
+       -129.5
+      ],
+      [
+       -27.54,
+       -125.3
+      ],
+      [
+       -69.6,
+       -125.3
+      ]
+     ],
+     "fill": "$worktop.light",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -81.0,
+     "y": -117,
+     "w": 162,
+     "h": 7,
+     "r": 0.14,
+     "fill": "$worktop"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       79.0,
+       -115.0
+      ],
+      [
+       81.0,
+       -117
+      ],
+      [
+       81.0,
+       -110
+      ],
+      [
+       -81.0,
+       -110
+      ],
+      [
+       -79.0,
+       -112.0
+      ],
+      [
+       79.0,
+       -112.0
+      ]
+     ],
+     "fill": "$worktop.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -9.36,
+       -119.8
+      ],
+      [
+       46.8,
+       -119.8
+      ],
+      [
+       41.592,
+       -128.48
+      ],
+      [
+       -4.152,
+       -128.48
+      ]
+     ],
+     "fill": "$sink",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -4.152,
+       -128.48
+      ],
+      [
+       41.592,
+       -128.48
+      ],
+      [
+       40.029599999999995,
+       -123.706
+      ],
+      [
+       -2.5896,
+       -123.706
+      ]
+     ],
+     "fill": "$sink.shade",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  },
+  {
+   "id": "tap",
+   "joint": [
+    18.72,
+    -128.2
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       16.919999999999998,
+       -156.9
+      ],
+      [
+       20.52,
+       -156.9
+      ],
+      [
+       20.52,
+       -128.9
+      ],
+      [
+       16.919999999999998,
+       -128.9
+      ]
+     ],
+     "fill": "$metal",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       16.919999999999998,
+       -156.9
+      ],
+      [
+       31.72,
+       -155.9
+      ],
+      [
+       31.72,
+       -152.3
+      ],
+      [
+       20.52,
+       -153.3
+      ]
+     ],
+     "fill": "$metal",
+     "smooth": false
+    },
+    {
+     "shape": "rect",
+     "x": 5.719999999999999,
+     "y": -136.6,
+     "w": 8,
+     "h": 3.4,
+     "r": 1.7,
+     "fill": "$metal"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       7.719999999999999,
+       -135.9
+      ],
+      [
+       11.719999999999999,
+       -135.9
+      ],
+      [
+       11.719999999999999,
+       -133.9
+      ],
+      [
+       7.719999999999999,
+       -133.9
+      ]
+     ],
+     "fill": "$metal.light",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": 2
+  }
+ ],
+ "units": 2,
+ "line": {
+  "colour": "$line",
+  "width": 2
+ },
+ "asset": {
+  "style": "professional",
+  "id": "kitchen_counter",
+  "name": "kitchen counter",
+  "group": "objects",
+  "subgroup": "household",
+  "tags": [
+   "kitchen counter",
+   "counter",
+   "worktop",
+   "sink",
+   "kitchen",
+   "cupboard",
+   "base unit",
+   "fixture"
+  ],
+  "kind": "object",
+  "template": "object_rigid",
+  "size_cm": {
+   "h": 110,
+   "w": 124,
+   "d": 60
+  },
+  "drawn": "front",
+  "main": "cupboard",
+  "tier": 2,
+  "aliases": [
+   "kitchen sink",
+   "kitchen unit",
+   "countertop"
+  ]
+ },
+ "views": {
+  "front": {}
+ },
+ "description": "Professional kitchen counter seen front-on: a base unit with two cream cupboard doors on a dark plinth, a wooden worktop (its top a thin band) with a steel sink and a mixer tap. Room fixture: stands in a floor_back_* slot."
+}

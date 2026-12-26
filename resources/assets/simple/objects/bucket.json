@@ -1,0 +1,347 @@
+{
+ "name": "Bucket",
+ "kind": "object",
+ "colours": {
+  "pail": "#3d8bff",
+  "inside": "#2563c8",
+  "metal": "#b8c4d2",
+  "grip": "#5d636e",
+  "line": "#255399"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0.0,
+    -52.0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -60,
+       -104
+      ],
+      [
+       -42.0,
+       -116
+      ],
+      [
+       42.0,
+       -116
+      ],
+      [
+       60,
+       -104
+      ],
+      [
+       46,
+       -8
+      ],
+      [
+       25.3,
+       0
+      ],
+      [
+       -25.3,
+       0
+      ],
+      [
+       -46,
+       -8
+      ]
+     ],
+     "fill": "$pail",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       54.71,
+       -67.73
+      ],
+      [
+       46,
+       -8
+      ],
+      [
+       25.3,
+       0
+      ],
+      [
+       4.6,
+       0.0
+      ]
+     ],
+     "fill": "$pail.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -53,
+       -103
+      ],
+      [
+       -39.6,
+       -112
+      ],
+      [
+       39.6,
+       -112
+      ],
+      [
+       53,
+       -103
+      ],
+      [
+       39.6,
+       -95
+      ],
+      [
+       -39.6,
+       -95
+      ]
+     ],
+     "fill": "$inside",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  },
+  {
+   "id": "handle",
+   "joint": [
+    0.0,
+    -85
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -63,
+       -82
+      ],
+      [
+       -63,
+       -126.76
+      ],
+      [
+       -36.540000000000006,
+       -157
+      ],
+      [
+       36.540000000000006,
+       -157
+      ],
+      [
+       63,
+       -126.76
+      ],
+      [
+       63,
+       -82
+      ],
+      [
+       56,
+       -82
+      ],
+      [
+       56,
+       -121.3
+      ],
+      [
+       33.88,
+       -150
+      ],
+      [
+       -33.88,
+       -150
+      ],
+      [
+       -56,
+       -121.3
+      ],
+      [
+       -56,
+       -82
+      ]
+     ],
+     "fill": "$metal",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -14,
+       -160.0
+      ],
+      [
+       14,
+       -160.0
+      ],
+      [
+       14,
+       -147.0
+      ],
+      [
+       -14,
+       -147.0
+      ]
+     ],
+     "fill": "$grip",
+     "smooth": false
+    }
+   ],
+   "parent": "body",
+   "z": 1
+  },
+  {
+   "id": "ears",
+   "joint": [
+    0.0,
+    -85
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -66.5,
+       -89.9
+      ],
+      [
+       -64.4,
+       -92
+      ],
+      [
+       -54.6,
+       -92
+      ],
+      [
+       -52.5,
+       -89.9
+      ],
+      [
+       -52.5,
+       -80.1
+      ],
+      [
+       -54.6,
+       -78
+      ],
+      [
+       -64.4,
+       -78
+      ],
+      [
+       -66.5,
+       -80.1
+      ]
+     ],
+     "fill": "$metal",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       52.5,
+       -89.9
+      ],
+      [
+       54.6,
+       -92
+      ],
+      [
+       64.4,
+       -92
+      ],
+      [
+       66.5,
+       -89.9
+      ],
+      [
+       66.5,
+       -80.1
+      ],
+      [
+       64.4,
+       -78
+      ],
+      [
+       54.6,
+       -78
+      ],
+      [
+       52.5,
+       -80.1
+      ]
+     ],
+     "fill": "$metal",
+     "smooth": false
+    }
+   ],
+   "parent": "body",
+   "z": 2
+  }
+ ],
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "simple",
+  "id": "bucket",
+  "name": "bucket",
+  "emoji": "1FAA3",
+  "group": "objects",
+  "subgroup": "household",
+  "tags": [
+   "bucket",
+   "pail",
+   "water",
+   "cleaning",
+   "garden",
+   "carry"
+  ],
+  "kind": "object",
+  "template": "object_rigid",
+  "size_cm": {
+   "h": 41,
+   "w": 31
+  },
+  "drawn": "side",
+  "main": "pail",
+  "tier": 1,
+  "aliases": [
+   "pail",
+   "water bucket"
+  ]
+ },
+ "views": {
+  "side": {}
+ },
+ "states": {
+  "up": {
+   "handle": {
+    "scale_y": 1
+   }
+  },
+  "down": {
+   "handle": {
+    "scale_y": -0.8
+   }
+  }
+ },
+ "description": "Simple blue pail with a silver wire bail and a dark grip, side view from a little above; states up (bail over the opening) and down (bail folded onto the front wall).",
+ "units": 2
+}

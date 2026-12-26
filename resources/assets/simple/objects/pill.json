@@ -1,0 +1,326 @@
+{
+ "name": "Pill",
+ "kind": "object",
+ "colours": {
+  "shell": "#e8443a",
+  "cap": "#fff3dc",
+  "line": "#8a2a20"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    -45.43,
+    -33.86
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -23.58,
+       -7.82
+      ],
+      [
+       -48.4,
+       0.0
+      ],
+      [
+       -71.48,
+       -12.01
+      ],
+      [
+       -79.3,
+       -36.83
+      ],
+      [
+       -67.29,
+       -59.91
+      ],
+      [
+       -6.77,
+       -110.69
+      ],
+      [
+       -5.65,
+       -111.39
+      ],
+      [
+       -4.57,
+       -111.56
+      ],
+      [
+       -3.53,
+       -111.2
+      ],
+      [
+       -2.55,
+       -110.32
+      ],
+      [
+       37.31,
+       -62.83
+      ],
+      [
+       38.0,
+       -61.7
+      ],
+      [
+       38.18,
+       -60.62
+      ],
+      [
+       37.82,
+       -59.59
+      ],
+      [
+       36.94,
+       -58.6
+      ]
+     ],
+     "fill": "$shell",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -23.58,
+       -7.82
+      ],
+      [
+       -48.4,
+       0.0
+      ],
+      [
+       -61.87,
+       -7.01
+      ],
+      [
+       22.3,
+       -80.71
+      ],
+      [
+       37.31,
+       -62.83
+      ],
+      [
+       38.0,
+       -61.7
+      ],
+      [
+       38.18,
+       -60.62
+      ],
+      [
+       37.82,
+       -59.59
+      ],
+      [
+       36.94,
+       -58.6
+      ]
+     ],
+     "fill": "$shell.shade",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  },
+  {
+   "id": "cap",
+   "joint": [
+    -4.07,
+    -68.58
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       21.37,
+       -42.93
+      ],
+      [
+       20.24,
+       -42.23
+      ],
+      [
+       19.16,
+       -42.05
+      ],
+      [
+       18.13,
+       -42.41
+      ],
+      [
+       17.14,
+       -43.3
+      ],
+      [
+       -25.28,
+       -93.85
+      ],
+      [
+       -25.98,
+       -94.98
+      ],
+      [
+       -26.15,
+       -96.06
+      ],
+      [
+       -25.79,
+       -97.09
+      ],
+      [
+       -24.91,
+       -98.08
+      ],
+      [
+       20.29,
+       -136.01
+      ],
+      [
+       46.56,
+       -144.3
+      ],
+      [
+       71.0,
+       -131.57
+      ],
+      [
+       79.3,
+       -105.29
+      ],
+      [
+       66.57,
+       -80.85
+      ]
+     ],
+     "fill": "$cap",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       21.37,
+       -42.93
+      ],
+      [
+       20.24,
+       -42.23
+      ],
+      [
+       19.16,
+       -42.05
+      ],
+      [
+       18.13,
+       -42.41
+      ],
+      [
+       17.14,
+       -43.3
+      ],
+      [
+       1.23,
+       -62.26
+      ],
+      [
+       73.04,
+       -125.13
+      ],
+      [
+       79.3,
+       -105.29
+      ],
+      [
+       66.57,
+       -80.85
+      ]
+     ],
+     "fill": "$cap.shade",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": 1
+  }
+ ],
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "states": {
+  "closed": {
+   "cap": {
+    "x": 0.0,
+    "y": 0.0
+   }
+  },
+  "open": {
+   "cap": {
+    "x": 0.637006,
+    "y": -0.534581
+   }
+  }
+ },
+ "asset": {
+  "style": "simple",
+  "size_cm": {
+   "h": 1.73,
+   "w": 1.9,
+   "d": 0.8
+  },
+  "id": "pill",
+  "name": "pill",
+  "emoji": "1F48A",
+  "group": "objects",
+  "subgroup": "medical",
+  "tags": [
+   "pill",
+   "capsule",
+   "medicine",
+   "drug",
+   "tablet",
+   "medication",
+   "pharmacy",
+   "health",
+   "dose",
+   "vitamin"
+  ],
+  "kind": "object",
+  "template": "object_rigid",
+  "drawn": "side",
+  "main": "shell",
+  "tier": 1,
+  "aliases": [
+   "capsule",
+   "medicine",
+   "tablet"
+  ]
+ },
+ "variants": {
+  "colour": {
+   "blue": {
+    "colours": {
+     "shell": "#3d8bff",
+     "line": "#1f4f9a"
+    }
+   },
+   "yellow": {
+    "colours": {
+     "shell": "#ffd23f",
+     "line": "#8a6a1a"
+    }
+   }
+  }
+ },
+ "description": "Simple two-piece medicine capsule leaning at 40 degrees, red body half at the lower left on the ground, white cap half up and right: cut-card capsule with faceted ends, a square step at the cap and one straight-chord shade; states closed / open (the cap slides off along the axis); colour variants blue and yellow.",
+ "units": 2
+}

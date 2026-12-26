@@ -1,0 +1,319 @@
+{
+ "name": "Deciduous tree",
+ "kind": "plant",
+ "colours": {
+  "leaf": "#4e9a58",
+  "bark": "#975f3c",
+  "line": "#1f3e23"
+ },
+ "parts": [
+  {
+   "id": "roots",
+   "joint": [
+    0,
+    0
+   ],
+   "shapes": [
+    {
+     "shape": "path",
+     "d": "M-18,0 C-10,-2 -10.5,-6 -9.5,-16 L9.5,-16 C10.5,-6 10,-2 18,0 Z",
+     "fill": "$bark"
+    }
+   ],
+   "z": -1
+  },
+  {
+   "id": "stem_1",
+   "joint": [
+    0,
+    -10
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -12.5,
+       0
+      ],
+      [
+       -9.5,
+       -35.0
+      ],
+      [
+       -8.0,
+       -54
+      ],
+      [
+       -28,
+       -88
+      ],
+      [
+       -22,
+       -94
+      ],
+      [
+       -2,
+       -66
+      ],
+      [
+       27,
+       -90
+      ],
+      [
+       32,
+       -84
+      ],
+      [
+       8.0,
+       -58
+      ],
+      [
+       9.5,
+       -35.0
+      ],
+      [
+       12.5,
+       0
+      ]
+     ],
+     "fill": "$bark",
+     "smooth": true
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       7.0,
+       -56
+      ],
+      [
+       9.5,
+       -35.0
+      ],
+      [
+       11.5,
+       -2
+      ],
+      [
+       4.5,
+       -2
+      ],
+      [
+       3.0,
+       -35.0
+      ]
+     ],
+     "fill": "$bark.shade",
+     "smooth": true,
+     "stroke": "none"
+    }
+   ],
+   "parent": "roots",
+   "std": "stem_1",
+   "z": 0
+  },
+  {
+   "id": "stem_2",
+   "joint": [
+    0,
+    -64
+   ],
+   "shapes": [
+    {
+     "shape": "circle",
+     "cx": 30.6,
+     "cy": -137.88,
+     "r": 24.480000000000004,
+     "fill": "$leaf.shade"
+    },
+    {
+     "shape": "circle",
+     "cx": 28.152,
+     "cy": -140.328,
+     "r": 21.297600000000003,
+     "fill": "$leaf",
+     "stroke": "none"
+    },
+    {
+     "shape": "circle",
+     "cx": -27.200000000000003,
+     "cy": -136.7,
+     "r": 29.376,
+     "fill": "$leaf.shade"
+    },
+    {
+     "shape": "circle",
+     "cx": -30.137600000000003,
+     "cy": -139.6376,
+     "r": 25.55712,
+     "fill": "$leaf",
+     "stroke": "none"
+    },
+    {
+     "shape": "circle",
+     "cx": 3.4000000000000004,
+     "cy": -130.8,
+     "r": 31.824,
+     "fill": "$leaf.shade"
+    },
+    {
+     "shape": "circle",
+     "cx": 0.21760000000000002,
+     "cy": -133.9824,
+     "r": 27.686880000000002,
+     "fill": "$leaf",
+     "stroke": "none"
+    },
+    {
+     "shape": "circle",
+     "cx": 20.4,
+     "cy": -116.05,
+     "r": 30.6,
+     "fill": "$leaf.shade"
+    },
+    {
+     "shape": "circle",
+     "cx": 17.339999999999996,
+     "cy": -119.11,
+     "r": 26.622,
+     "fill": "$leaf",
+     "stroke": "none"
+    },
+    {
+     "shape": "circle",
+     "cx": -37.400000000000006,
+     "cy": -107.2,
+     "r": 28.152,
+     "fill": "$leaf.shade"
+    },
+    {
+     "shape": "circle",
+     "cx": -40.2152,
+     "cy": -110.01520000000001,
+     "r": 24.492240000000002,
+     "fill": "$leaf",
+     "stroke": "none"
+    },
+    {
+     "shape": "circle",
+     "cx": -6.800000000000001,
+     "cy": -100.12,
+     "r": 30.6,
+     "fill": "$leaf.shade"
+    },
+    {
+     "shape": "circle",
+     "cx": -9.860000000000001,
+     "cy": -103.18,
+     "r": 26.622,
+     "fill": "$leaf",
+     "stroke": "none"
+    },
+    {
+     "shape": "ellipse",
+     "cx": -32.693312000000006,
+     "cy": -151.138304,
+     "rx": 10.222848,
+     "ry": 3.0668544,
+     "rotate": -28,
+     "fill": "$leaf.light",
+     "stroke": "none"
+    }
+   ],
+   "parent": "stem_1",
+   "std": "stem_2",
+   "z": 2,
+   "lag": 0.1
+  },
+  {
+   "id": "stem_3",
+   "joint": [
+    0,
+    -139.65
+   ],
+   "shapes": [
+    {
+     "shape": "circle",
+     "cx": -3.4000000000000004,
+     "cy": -155.57999999999998,
+     "r": 28.152,
+     "fill": "$leaf.shade"
+    },
+    {
+     "shape": "circle",
+     "cx": -6.215200000000001,
+     "cy": -158.3952,
+     "r": 24.492240000000002,
+     "fill": "$leaf",
+     "stroke": "none"
+    }
+   ],
+   "parent": "stem_2",
+   "std": "stem_3",
+   "z": 1,
+   "lag": 0.2
+  },
+  {
+   "id": "leaf",
+   "joint": [
+    27.200000000000003,
+    -113.1
+   ],
+   "shapes": [
+    {
+     "shape": "circle",
+     "cx": 42.16,
+     "cy": -106.02,
+     "r": 24.480000000000004,
+     "fill": "$leaf.shade"
+    },
+    {
+     "shape": "circle",
+     "cx": 39.711999999999996,
+     "cy": -108.46799999999999,
+     "r": 21.297600000000003,
+     "fill": "$leaf",
+     "stroke": "none"
+    }
+   ],
+   "parent": "stem_2",
+   "std": "leaf",
+   "z": 4,
+   "lag": 0.25
+  }
+ ],
+ "line": {
+  "colour": "$line",
+  "width": 2
+ },
+ "asset": {
+  "style": "professional",
+  "id": "deciduous_tree",
+  "name": "deciduous tree",
+  "emoji": "1F333",
+  "group": "animals_nature",
+  "subgroup": "plant-other",
+  "tags": [
+   "tree",
+   "deciduous",
+   "oak",
+   "plant",
+   "nature",
+   "park"
+  ],
+  "kind": "plant",
+  "template": "plant",
+  "size_cm": 800,
+  "drawn": "side",
+  "main": "leaf",
+  "tier": 1,
+  "aliases": [
+   "tree",
+   "oak tree",
+   "broadleaf tree"
+  ]
+ },
+ "description": "Professional deciduous tree (broadleaf, round crown), side view; still roots, trunk (stem_1), crown (stem_2, stem_3, leaf) trails as it sways.",
+ "units": 2
+}

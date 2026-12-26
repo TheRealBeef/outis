@@ -1,0 +1,411 @@
+{
+ "name": "Spiral calendar",
+ "kind": "object",
+ "colours": {
+  "page": "#ffffff",
+  "cover": "#e8443a",
+  "ring": "#b8c4d2",
+  "hole": "#5a1410",
+  "label": "#fff3dc",
+  "grid": "#e4e4ee",
+  "line": "#5a1410"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0,
+    -62.0
+   ],
+   "shapes": [
+    {
+     "shape": "rect",
+     "x": -69.5,
+     "y": -117,
+     "w": 146,
+     "h": 117,
+     "r": 20,
+     "fill": "$page.shade"
+    },
+    {
+     "shape": "rect",
+     "x": -76.5,
+     "y": -124,
+     "w": 146,
+     "h": 117,
+     "r": 20,
+     "fill": "$page"
+    },
+    {
+     "shape": "rect",
+     "x": -76.5,
+     "y": -124,
+     "w": 146,
+     "h": 72,
+     "r": 20,
+     "fill": "$cover",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -76.5,
+     "y": -92,
+     "w": 146,
+     "h": 40,
+     "r": 2,
+     "fill": "$page",
+     "stroke": "none"
+    },
+    {
+     "shape": "capsule",
+     "a": [
+      -26.86,
+      -104.16
+     ],
+     "b": [
+      19.86,
+      -104.16
+     ],
+     "r": 4.5,
+     "r2": 4.5,
+     "fill": "$label",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -64.0,
+     "y": -79.5,
+     "w": 18.6,
+     "h": 15.333333333333332,
+     "r": 6.133333333333333,
+     "fill": "$grid",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -38.4,
+     "y": -79.5,
+     "w": 18.6,
+     "h": 15.333333333333332,
+     "r": 6.133333333333333,
+     "fill": "$grid",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -12.799999999999997,
+     "y": -79.5,
+     "w": 18.6,
+     "h": 15.333333333333332,
+     "r": 6.133333333333333,
+     "fill": "$grid",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": 12.800000000000011,
+     "y": -79.5,
+     "w": 18.6,
+     "h": 15.333333333333332,
+     "r": 6.133333333333333,
+     "fill": "$grid",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": 38.400000000000006,
+     "y": -79.5,
+     "w": 18.6,
+     "h": 15.333333333333332,
+     "r": 6.133333333333333,
+     "fill": "$grid",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -64.0,
+     "y": -57.16666666666667,
+     "w": 18.6,
+     "h": 15.333333333333332,
+     "r": 6.133333333333333,
+     "fill": "$grid",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -38.4,
+     "y": -57.16666666666667,
+     "w": 18.6,
+     "h": 15.333333333333332,
+     "r": 6.133333333333333,
+     "fill": "$grid",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -12.799999999999997,
+     "y": -57.16666666666667,
+     "w": 18.6,
+     "h": 15.333333333333332,
+     "r": 6.133333333333333,
+     "fill": "$cover",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": 12.800000000000011,
+     "y": -57.16666666666667,
+     "w": 18.6,
+     "h": 15.333333333333332,
+     "r": 6.133333333333333,
+     "fill": "$grid",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": 38.400000000000006,
+     "y": -57.16666666666667,
+     "w": 18.6,
+     "h": 15.333333333333332,
+     "r": 6.133333333333333,
+     "fill": "$grid",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -64.0,
+     "y": -34.833333333333336,
+     "w": 18.6,
+     "h": 15.333333333333332,
+     "r": 6.133333333333333,
+     "fill": "$grid",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -38.4,
+     "y": -34.833333333333336,
+     "w": 18.6,
+     "h": 15.333333333333332,
+     "r": 6.133333333333333,
+     "fill": "$grid",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -12.799999999999997,
+     "y": -34.833333333333336,
+     "w": 18.6,
+     "h": 15.333333333333332,
+     "r": 6.133333333333333,
+     "fill": "$grid",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": 12.800000000000011,
+     "y": -34.833333333333336,
+     "w": 18.6,
+     "h": 15.333333333333332,
+     "r": 6.133333333333333,
+     "fill": "$grid",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": 38.400000000000006,
+     "y": -34.833333333333336,
+     "w": 18.6,
+     "h": 15.333333333333332,
+     "r": 6.133333333333333,
+     "fill": "$grid",
+     "stroke": "none"
+    },
+    {
+     "shape": "ellipse",
+     "cx": -57.9,
+     "cy": -114,
+     "rx": 4.2749999999999995,
+     "ry": 4,
+     "rotate": 0,
+     "fill": "$hole",
+     "stroke": "none"
+    },
+    {
+     "shape": "capsule",
+     "a": [
+      -65.9,
+      -134.5
+     ],
+     "b": [
+      -57.9,
+      -115
+     ],
+     "r": 4.5,
+     "r2": 4.5,
+     "fill": "$ring"
+    },
+    {
+     "shape": "ellipse",
+     "cx": -34.54,
+     "cy": -114,
+     "rx": 4.2749999999999995,
+     "ry": 4,
+     "rotate": 0,
+     "fill": "$hole",
+     "stroke": "none"
+    },
+    {
+     "shape": "capsule",
+     "a": [
+      -42.54,
+      -134.5
+     ],
+     "b": [
+      -34.54,
+      -115
+     ],
+     "r": 4.5,
+     "r2": 4.5,
+     "fill": "$ring"
+    },
+    {
+     "shape": "ellipse",
+     "cx": -11.18,
+     "cy": -114,
+     "rx": 4.2749999999999995,
+     "ry": 4,
+     "rotate": 0,
+     "fill": "$hole",
+     "stroke": "none"
+    },
+    {
+     "shape": "capsule",
+     "a": [
+      -19.18,
+      -134.5
+     ],
+     "b": [
+      -11.18,
+      -115
+     ],
+     "r": 4.5,
+     "r2": 4.5,
+     "fill": "$ring"
+    },
+    {
+     "shape": "ellipse",
+     "cx": 12.18,
+     "cy": -114,
+     "rx": 4.2749999999999995,
+     "ry": 4,
+     "rotate": 0,
+     "fill": "$hole",
+     "stroke": "none"
+    },
+    {
+     "shape": "capsule",
+     "a": [
+      4.18,
+      -134.5
+     ],
+     "b": [
+      12.18,
+      -115
+     ],
+     "r": 4.5,
+     "r2": 4.5,
+     "fill": "$ring"
+    },
+    {
+     "shape": "ellipse",
+     "cx": 35.54,
+     "cy": -114,
+     "rx": 4.2749999999999995,
+     "ry": 4,
+     "rotate": 0,
+     "fill": "$hole",
+     "stroke": "none"
+    },
+    {
+     "shape": "capsule",
+     "a": [
+      27.54,
+      -134.5
+     ],
+     "b": [
+      35.54,
+      -115
+     ],
+     "r": 4.5,
+     "r2": 4.5,
+     "fill": "$ring"
+    },
+    {
+     "shape": "ellipse",
+     "cx": 58.9,
+     "cy": -114,
+     "rx": 4.2749999999999995,
+     "ry": 4,
+     "rotate": 0,
+     "fill": "$hole",
+     "stroke": "none"
+    },
+    {
+     "shape": "capsule",
+     "a": [
+      50.9,
+      -134.5
+     ],
+     "b": [
+      58.9,
+      -115
+     ],
+     "r": 4.5,
+     "r2": 4.5,
+     "fill": "$ring"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  }
+ ],
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "rounded",
+  "id": "spiral_calendar",
+  "name": "spiral calendar",
+  "emoji": "1F5D3 FE0F",
+  "group": "objects",
+  "subgroup": "office",
+  "tags": [
+   "calendar",
+   "spiral",
+   "month",
+   "date",
+   "schedule",
+   "office",
+   "planner"
+  ],
+  "kind": "object",
+  "template": "object_rigid",
+  "size_cm": {
+   "h": 20,
+   "w": 22,
+   "d": 1
+  },
+  "drawn": "front",
+  "main": "page",
+  "tier": 2,
+  "aliases": [
+   "spiral calendar pad",
+   "month calendar",
+   "wall calendar"
+  ]
+ },
+ "description": "Rounded spiral calendar, front view: soft rounded white page with a red month band, a row of slanted wire coils looping over the top edge and a grid of day cells with today in red; the next sheets peek out behind. One rigid piece.",
+ "units": 2
+}

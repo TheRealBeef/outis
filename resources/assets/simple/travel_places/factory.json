@@ -1,0 +1,744 @@
+{
+ "name": "Factory",
+ "kind": "object",
+ "colours": {
+  "walls": "#e8443a",
+  "roof": "#9aa3ad",
+  "glass": "#8fc4ff",
+  "frame": "#fff3dc",
+  "dark": "#4a3a30",
+  "door": "#b8c4d2",
+  "smoke": "#c9d0da",
+  "line": "#8a2a20"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0,
+    0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -86.0,
+       0.0
+      ],
+      [
+       -87.5,
+       -0.5
+      ],
+      [
+       -88.0,
+       -2.0
+      ],
+      [
+       -88.0,
+       -60.0
+      ],
+      [
+       -87.55,
+       -61.72
+      ],
+      [
+       -86.2,
+       -62.86
+      ],
+      [
+       -31.14,
+       -89.14
+      ],
+      [
+       -29.78,
+       -89.28
+      ],
+      [
+       -29.33,
+       -88.0
+      ],
+      [
+       -29.33,
+       -64.0
+      ],
+      [
+       -28.88,
+       -62.72
+      ],
+      [
+       -27.53,
+       -62.86
+      ],
+      [
+       27.53,
+       -89.14
+      ],
+      [
+       28.88,
+       -89.28
+      ],
+      [
+       29.33,
+       -88.0
+      ],
+      [
+       29.33,
+       -64.0
+      ],
+      [
+       29.78,
+       -62.72
+      ],
+      [
+       31.14,
+       -62.86
+      ],
+      [
+       86.2,
+       -89.14
+      ],
+      [
+       87.55,
+       -89.28
+      ],
+      [
+       88.0,
+       -88.0
+      ],
+      [
+       88.0,
+       -2.0
+      ],
+      [
+       87.5,
+       -0.5
+      ],
+      [
+       86.0,
+       0.0
+      ]
+     ],
+     "fill": "$walls",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       87.0,
+       -42.85
+      ],
+      [
+       87,
+       -1
+      ],
+      [
+       10.62,
+       -1.0
+      ]
+     ],
+     "fill": "$walls.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -73.33,
+       -61.0
+      ],
+      [
+       -87.74,
+       -61.0
+      ],
+      [
+       -87.55,
+       -61.72
+      ],
+      [
+       -86.2,
+       -62.86
+      ],
+      [
+       -31.14,
+       -89.14
+      ],
+      [
+       -29.78,
+       -89.28
+      ],
+      [
+       -29.33,
+       -88.0
+      ],
+      [
+       -29.33,
+       -82.05
+      ]
+     ],
+     "fill": "$roof",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -63.36,
+       -62.760000000000005
+      ],
+      [
+       -34.333333333333336,
+       -76.61363636363636
+      ],
+      [
+       -34.333333333333336,
+       -68.61363636363636
+      ],
+      [
+       -63.36,
+       -54.760000000000005
+      ]
+     ],
+     "fill": "$glass",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -14.67,
+       -61.0
+      ],
+      [
+       -31.33,
+       -61.0
+      ],
+      [
+       -27.73,
+       -62.84
+      ],
+      [
+       -27.53,
+       -62.86
+      ],
+      [
+       27.53,
+       -89.14
+      ],
+      [
+       28.88,
+       -89.28
+      ],
+      [
+       29.33,
+       -88.0
+      ],
+      [
+       29.33,
+       -82.04
+      ]
+     ],
+     "fill": "$roof",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -4.693333333333339,
+       -62.760000000000005
+      ],
+      [
+       24.33333333333333,
+       -76.61363636363636
+      ],
+      [
+       24.33333333333333,
+       -68.61363636363636
+      ],
+      [
+       -4.693333333333339,
+       -54.760000000000005
+      ]
+     ],
+     "fill": "$glass",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       44.0,
+       -61.0
+      ],
+      [
+       27.33,
+       -61.0
+      ],
+      [
+       30.93,
+       -62.84
+      ],
+      [
+       31.14,
+       -62.86
+      ],
+      [
+       86.2,
+       -89.14
+      ],
+      [
+       87.55,
+       -89.28
+      ],
+      [
+       88.0,
+       -88.0
+      ],
+      [
+       88.0,
+       -82.04
+      ]
+     ],
+     "fill": "$roof",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       53.97333333333333,
+       -62.760000000000005
+      ],
+      [
+       83.0,
+       -76.61363636363636
+      ],
+      [
+       83.0,
+       -68.61363636363636
+      ],
+      [
+       53.97333333333333,
+       -54.760000000000005
+      ]
+     ],
+     "fill": "$glass",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -31,
+     "y": -46,
+     "w": 22,
+     "h": 20,
+     "r": 1.5,
+     "fill": "$frame",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -27.5,
+     "y": -42.5,
+     "w": 15,
+     "h": 13,
+     "r": 1,
+     "fill": "$glass",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -22.25,
+     "y": -42.5,
+     "w": 4.5,
+     "h": 13,
+     "r": 0,
+     "fill": "$frame",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": 7,
+     "y": -46,
+     "w": 22,
+     "h": 20,
+     "r": 1.5,
+     "fill": "$frame",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": 10.5,
+     "y": -42.5,
+     "w": 15,
+     "h": 13,
+     "r": 1,
+     "fill": "$glass",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": 15.75,
+     "y": -42.5,
+     "w": 4.5,
+     "h": 13,
+     "r": 0,
+     "fill": "$frame",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": 45,
+     "y": -46,
+     "w": 22,
+     "h": 20,
+     "r": 1.5,
+     "fill": "$frame",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": 48.5,
+     "y": -42.5,
+     "w": 15,
+     "h": 13,
+     "r": 1,
+     "fill": "$glass",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": 53.75,
+     "y": -42.5,
+     "w": 4.5,
+     "h": 13,
+     "r": 0,
+     "fill": "$frame",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -76,
+     "y": -40,
+     "w": 30,
+     "h": 40,
+     "r": 1.5,
+     "fill": "$dark",
+     "stroke": "none"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  },
+  {
+   "id": "chimney",
+   "joint": [
+    43.0,
+    -62
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       34.0,
+       -54.0
+      ],
+      [
+       32.52,
+       -54.5
+      ],
+      [
+       32.08,
+       -56.0
+      ],
+      [
+       35.92,
+       -148.0
+      ],
+      [
+       36.48,
+       -149.5
+      ],
+      [
+       38.0,
+       -150.0
+      ],
+      [
+       48.0,
+       -150.0
+      ],
+      [
+       49.52,
+       -149.5
+      ],
+      [
+       50.08,
+       -148.0
+      ],
+      [
+       53.92,
+       -56.0
+      ],
+      [
+       53.48,
+       -54.5
+      ],
+      [
+       52.0,
+       -54.0
+      ]
+     ],
+     "fill": "$walls",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       45,
+       -54
+      ],
+      [
+       47.5,
+       -149
+      ],
+      [
+       49.7,
+       -149
+      ],
+      [
+       53.7,
+       -54
+      ]
+     ],
+     "fill": "$walls.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       37,
+       -138
+      ],
+      [
+       49,
+       -138
+      ],
+      [
+       49.2,
+       -131
+      ],
+      [
+       36.8,
+       -131
+      ]
+     ],
+     "fill": "$frame",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": -1
+  },
+  {
+   "id": "door",
+   "joint": [
+    -61.0,
+    -40
+   ],
+   "shapes": [
+    {
+     "shape": "rect",
+     "x": -76,
+     "y": -40,
+     "w": 30,
+     "h": 40,
+     "r": 1.5,
+     "fill": "$door",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -73,
+     "y": -32.25,
+     "w": 24,
+     "h": 4.5,
+     "r": 0,
+     "fill": "$door.shade",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -73,
+     "y": -22.25,
+     "w": 24,
+     "h": 4.5,
+     "r": 0,
+     "fill": "$door.shade",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -73,
+     "y": -12.25,
+     "w": 24,
+     "h": 4.5,
+     "r": 0,
+     "fill": "$door.shade",
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "std": "door",
+   "z": 1
+  },
+  {
+   "id": "prop",
+   "joint": [
+    43.0,
+    -152
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       48.76,
+       -158.2
+      ],
+      [
+       43.67,
+       -154.71
+      ],
+      [
+       37.32,
+       -155.96
+      ],
+      [
+       34.5,
+       -161.0
+      ],
+      [
+       37.32,
+       -166.04
+      ],
+      [
+       43.67,
+       -167.29
+      ],
+      [
+       48.76,
+       -163.8
+      ]
+     ],
+     "fill": "$smoke",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       53.76,
+       -168.63
+      ],
+      [
+       49.0,
+       -166.27
+      ],
+      [
+       44.24,
+       -168.63
+      ],
+      [
+       44.24,
+       -173.37
+      ],
+      [
+       49.0,
+       -175.73
+      ],
+      [
+       53.76,
+       -173.37
+      ]
+     ],
+     "fill": "$smoke",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "std": "prop",
+   "z": 2,
+   "emit": {
+    "preset": "steam",
+    "copies": 3,
+    "distance": 1.4
+   }
+  }
+ ],
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "simple",
+  "id": "factory",
+  "name": "factory",
+  "emoji": "1F3ED",
+  "group": "travel_places",
+  "subgroup": "place-building",
+  "tags": [
+   "factory",
+   "industry",
+   "plant",
+   "works",
+   "mill",
+   "building",
+   "place",
+   "smoke"
+  ],
+  "kind": "place",
+  "template": "object_rigid",
+  "size_cm": {
+   "h": 3000,
+   "w": 3300
+  },
+  "drawn": "side",
+  "main": "walls",
+  "tier": 1,
+  "aliases": [
+   "industry",
+   "plant",
+   "works",
+   "mill"
+  ]
+ },
+ "states": {
+  "closed": {
+   "door": {
+    "scale_y": 1
+   }
+  },
+  "open": {
+   "door": {
+    "scale_y": 0.12
+   }
+  }
+ },
+ "description": "Simple factory, side: brick red hall with a grey sawtooth roof and skylights, a tall chimney stack with smoke (rising puffs, emit steam), a grey roller loading door (states closed / open); large scenery; a crisp cut-card hall with sharp roof teeth, one hard shade facet, faceted puffs.",
+ "units": 2
+}

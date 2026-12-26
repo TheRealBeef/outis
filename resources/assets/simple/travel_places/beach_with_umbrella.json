@@ -1,0 +1,743 @@
+{
+ "name": "Beach with umbrella",
+ "kind": "object",
+ "colours": {
+  "sand": "#f0c060",
+  "sea": "#3d8bff",
+  "foam": "#ffffff",
+  "canopy": "#e8443a",
+  "stripe": "#fff3dc",
+  "pole": "#b8c4d2",
+  "towel": "#9b6bff",
+  "line": "#8f6a24"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0.0,
+    -20.0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       126.0,
+       0.0
+      ],
+      [
+       -126.0,
+       0.0
+      ],
+      [
+       -126.0,
+       -6.0
+      ],
+      [
+       -98.0,
+       -34.0
+      ],
+      [
+       -52.0,
+       -49.0
+      ],
+      [
+       -6.0,
+       -55.0
+      ],
+      [
+       52.0,
+       -51.0
+      ],
+      [
+       100.0,
+       -35.0
+      ],
+      [
+       126.0,
+       -6.0
+      ]
+     ],
+     "fill": "$sand",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       126.0,
+       0.0
+      ],
+      [
+       -20.0,
+       0.0
+      ],
+      [
+       100.83,
+       -34.08
+      ],
+      [
+       126.0,
+       -6.0
+      ]
+     ],
+     "fill": "$sand.shade",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  },
+  {
+   "id": "sea",
+   "joint": [
+    0.0,
+    -90.0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -100.0,
+       -10.0
+      ],
+      [
+       -114.0,
+       -68.0
+      ],
+      [
+       -96.0,
+       -90.0
+      ],
+      [
+       96.0,
+       -90.0
+      ],
+      [
+       114.0,
+       -68.0
+      ],
+      [
+       100.0,
+       -10.0
+      ]
+     ],
+     "fill": "$sea",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -86.0,
+       -42.529
+      ],
+      [
+       -73.714,
+       -51.565
+      ],
+      [
+       -61.429,
+       -49.787
+      ],
+      [
+       -49.143,
+       -57.63
+      ],
+      [
+       -36.857,
+       -55.069
+      ],
+      [
+       -24.571,
+       -61.826
+      ],
+      [
+       -12.286,
+       -57.791
+      ],
+      [
+       0.0,
+       -63.053
+      ],
+      [
+       12.286,
+       -57.85
+      ],
+      [
+       24.571,
+       -62.255
+      ],
+      [
+       36.857,
+       -56.185
+      ],
+      [
+       49.143,
+       -59.475
+      ],
+      [
+       61.429,
+       -52.019
+      ],
+      [
+       73.714,
+       -53.846
+      ],
+      [
+       86.0,
+       -44.704
+      ],
+      [
+       86.0,
+       -37.704
+      ],
+      [
+       73.714,
+       -41.846
+      ],
+      [
+       61.429,
+       -45.019
+      ],
+      [
+       49.143,
+       -47.475
+      ],
+      [
+       36.857,
+       -49.185
+      ],
+      [
+       24.571,
+       -50.255
+      ],
+      [
+       12.286,
+       -50.85
+      ],
+      [
+       0.0,
+       -51.053
+      ],
+      [
+       -12.286,
+       -50.791
+      ],
+      [
+       -24.571,
+       -49.826
+      ],
+      [
+       -36.857,
+       -48.069
+      ],
+      [
+       -49.143,
+       -45.63
+      ],
+      [
+       -61.429,
+       -42.787
+      ],
+      [
+       -73.714,
+       -39.565
+      ],
+      [
+       -86.0,
+       -35.529
+      ]
+     ],
+     "fill": "$foam",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": -2
+  },
+  {
+   "id": "towel",
+   "joint": [
+    -62.0,
+    -13.0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -98.0,
+       -13.0
+      ],
+      [
+       -36.0,
+       -13.0
+      ],
+      [
+       -26.0,
+       -27.0
+      ],
+      [
+       -88.0,
+       -27.0
+      ]
+     ],
+     "fill": "$towel",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -79.4,
+       -13.0
+      ],
+      [
+       -67.0,
+       -13.0
+      ],
+      [
+       -57.0,
+       -27.0
+      ],
+      [
+       -69.4,
+       -27.0
+      ]
+     ],
+     "fill": "$stripe",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -54.6,
+       -13.0
+      ],
+      [
+       -43.44,
+       -13.0
+      ],
+      [
+       -33.44,
+       -27.0
+      ],
+      [
+       -44.6,
+       -27.0
+      ]
+     ],
+     "fill": "$stripe",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": 1
+  },
+  {
+   "id": "prop",
+   "joint": [
+    36.0,
+    -47.27
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       33.07,
+       -46.65
+      ],
+      [
+       38.93,
+       -47.89
+      ],
+      [
+       11.49,
+       -177.01
+      ],
+      [
+       5.62,
+       -175.76
+      ]
+     ],
+     "fill": "$pole",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       5.21,
+       -177.72
+      ],
+      [
+       11.07,
+       -178.97
+      ],
+      [
+       8.22,
+       -187.56
+      ],
+      [
+       4.31,
+       -186.73
+      ]
+     ],
+     "fill": "$pole",
+     "smooth": false
+    }
+   ],
+   "parent": "body",
+   "std": "prop",
+   "z": 2
+  },
+  {
+   "id": "canopy",
+   "joint": [
+    14.79,
+    -147.04
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -55.63,
+       -132.07
+      ],
+      [
+       -49.73,
+       -150.71
+      ],
+      [
+       -26.54,
+       -168.36
+      ],
+      [
+       7.72,
+       -180.3
+      ],
+      [
+       43.88,
+       -183.33
+      ],
+      [
+       72.25,
+       -176.63
+      ],
+      [
+       85.22,
+       -162.01
+      ],
+      [
+       80.11,
+       -169.1
+      ],
+      [
+       71.77,
+       -159.15
+      ],
+      [
+       54.53,
+       -163.67
+      ],
+      [
+       36.56,
+       -151.67
+      ],
+      [
+       13.13,
+       -154.87
+      ],
+      [
+       -6.97,
+       -142.42
+      ],
+      [
+       -28.27,
+       -146.07
+      ],
+      [
+       -42.18,
+       -134.93
+      ],
+      [
+       -53.85,
+       -140.63
+      ]
+     ],
+     "fill": "$canopy",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -38.08,
+       -153.18
+      ],
+      [
+       -19.82,
+       -169.79
+      ],
+      [
+       7.72,
+       -180.3
+      ],
+      [
+       7.72,
+       -180.3
+      ],
+      [
+       7.72,
+       -180.3
+      ],
+      [
+       -6.97,
+       -142.42
+      ],
+      [
+       -6.97,
+       -142.42
+      ],
+      [
+       -28.27,
+       -146.07
+      ],
+      [
+       -42.18,
+       -134.93
+      ],
+      [
+       -42.18,
+       -134.93
+      ]
+     ],
+     "fill": "$stripe",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       7.72,
+       -180.3
+      ],
+      [
+       7.72,
+       -180.3
+      ],
+      [
+       7.72,
+       -180.3
+      ],
+      [
+       7.72,
+       -180.3
+      ],
+      [
+       37.16,
+       -181.9
+      ],
+      [
+       60.6,
+       -174.16
+      ],
+      [
+       71.77,
+       -159.15
+      ],
+      [
+       71.77,
+       -159.15
+      ],
+      [
+       54.53,
+       -163.67
+      ],
+      [
+       36.56,
+       -151.67
+      ],
+      [
+       36.56,
+       -151.67
+      ]
+     ],
+     "fill": "$stripe",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       70.05,
+       -177.15
+      ],
+      [
+       72.25,
+       -176.63
+      ],
+      [
+       85.22,
+       -162.01
+      ],
+      [
+       80.11,
+       -169.1
+      ],
+      [
+       71.77,
+       -159.15
+      ],
+      [
+       54.53,
+       -163.67
+      ],
+      [
+       42.97,
+       -155.95
+      ]
+     ],
+     "fill": "$canopy.shade",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "prop",
+   "z": 3,
+   "swaps": {
+    "furled": {
+     "shapes": [
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -25.9,
+         -157.32
+        ],
+        [
+         -62.46,
+         -137.02
+        ],
+        [
+         -76.96,
+         -111.65
+        ],
+        [
+         -78.15,
+         -98.76
+        ],
+        [
+         -23.09,
+         -96.89
+        ],
+        [
+         8.6,
+         -108.74
+        ],
+        [
+         59.85,
+         -132.86
+        ],
+        [
+         78.04,
+         -153.79
+        ],
+        [
+         58.98,
+         -180.3
+        ]
+       ],
+       "fill": "$canopy",
+       "smooth": false
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "spot",
+   "joint": [
+    -62.0,
+    -20.0
+   ],
+   "shapes": [],
+   "parent": "body",
+   "z": 4
+  }
+ ],
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "simple",
+  "id": "beach_with_umbrella",
+  "name": "beach with umbrella",
+  "emoji": "1F3D6 FE0F",
+  "group": "travel_places",
+  "subgroup": "place-geographic",
+  "tier": 1,
+  "kind": "place",
+  "template": "object_rigid",
+  "drawn": "side",
+  "main": "sand",
+  "tags": [
+   "beach",
+   "beach umbrella",
+   "parasol",
+   "sand",
+   "sea",
+   "seaside",
+   "coast",
+   "shore",
+   "holiday",
+   "vacation",
+   "summer",
+   "towel",
+   "scenery",
+   "backdrop"
+  ],
+  "aliases": [
+   "beach",
+   "seaside",
+   "beach scene",
+   "beach umbrella"
+  ],
+  "size_cm": {
+   "h": 400.0,
+   "w": 537.4
+  }
+ },
+ "views": {
+  "side": {}
+ },
+ "states": {
+  "open": {
+   "canopy": {
+    "swap": "plain",
+    "scale_x": 1
+   }
+  },
+  "closed": {
+   "canopy": {
+    "swap": "furled",
+    "scale_x": -0.16
+   }
+  }
+ },
+ "description": "Simple beach scene, side view: a cut-card beach: faceted dune and dome, straight sea band, one straight-chord shade each; golden sand dune with a towel, blue sea behind with a foam line, a red and white striped beach umbrella planted in the sand. Scenery (stage scale, a backdrop or far-plane piece): no ground shadow, no default motion; states open (rest) and closed (the canopy folds round the pole). Drawing-less part spot = the towel's top, where a character lies or stands (attach part spot).",
+ "units": 2
+}

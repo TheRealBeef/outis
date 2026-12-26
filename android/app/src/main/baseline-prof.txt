@@ -1,0 +1,14 @@
+# Hand-written startup profile (no device to record one): process start, DI, network/session core,
+# theme, the shell and the first screen (chat list + composer). profileinstaller (via Compose) installs it.
+HSPLdev/outis/app/OutisApp**->**(**)**
+HSPLdev/outis/app/AppContainer**->**(**)**
+HSPLdev/outis/app/MainActivity**->**(**)**
+HSPLdev/outis/app/core/network/**->**(**)**
+HSPLdev/outis/app/core/data/**->**(**)**
+HSPLdev/outis/app/core/platform/**->**(**)**
+HSPLdev/outis/app/core/ui/**->**(**)**
+HSPLdev/outis/app/feature/theme/**->**(**)**
+HSPLdev/outis/app/feature/shell/**->**(**)**
+HSPLdev/outis/app/feature/chat/list/**->**(**)**
+HSPLdev/outis/app/feature/chat/composer/**->**(**)**
+HSPLdev/outis/app/feature/chat/**->**(**)**

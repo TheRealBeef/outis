@@ -1,0 +1,431 @@
+{
+ "name": "Padlock",
+ "kind": "object",
+ "colours": {
+  "brass": "#ffd23f",
+  "steel": "#b8c4d2",
+  "hole": "#5d4a1a",
+  "line": "#8a5a0e"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0.0,
+    0.0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -42.5,
+       0
+      ],
+      [
+       57.5,
+       0
+      ],
+      [
+       57.5,
+       -80
+      ],
+      [
+       42.5,
+       -91
+      ],
+      [
+       -57.5,
+       -91
+      ],
+      [
+       -57.5,
+       -11
+      ]
+     ],
+     "fill": "$brass",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -42.5,
+       0
+      ],
+      [
+       -42.5,
+       -80
+      ],
+      [
+       -57.5,
+       -91
+      ],
+      [
+       -57.5,
+       -11
+      ]
+     ],
+     "fill": "$brass.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -12.5,
+       0.0
+      ],
+      [
+       57.5,
+       0
+      ],
+      [
+       57.5,
+       -54.4
+      ]
+     ],
+     "fill": "$brass.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       14.89,
+       -44.94
+      ],
+      [
+       10.56,
+       -40.61
+      ],
+      [
+       4.44,
+       -40.61
+      ],
+      [
+       0.11,
+       -44.94
+      ],
+      [
+       0.11,
+       -51.06
+      ],
+      [
+       4.44,
+       -55.39
+      ],
+      [
+       10.56,
+       -55.39
+      ],
+      [
+       14.89,
+       -51.06
+      ]
+     ],
+     "fill": "$hole",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       4.140000000000001,
+       -45.6
+      ],
+      [
+       10.86,
+       -45.6
+      ],
+      [
+       13.5,
+       -29.6
+      ],
+      [
+       1.5,
+       -29.6
+      ]
+     ],
+     "fill": "$hole",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "std": "body",
+   "z": 0,
+   "swaps": {
+    "side": {
+     "shapes": [
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -20.0,
+         -85.5
+        ],
+        [
+         20.0,
+         -85.5
+        ],
+        [
+         20.0,
+         0
+        ],
+        [
+         -20.0,
+         0
+        ]
+       ],
+       "fill": "$brass",
+       "smooth": false
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         10.0,
+         -85.5
+        ],
+        [
+         20.0,
+         -85.5
+        ],
+        [
+         20.0,
+         0
+        ],
+        [
+         10.0,
+         0
+        ]
+       ],
+       "fill": "$brass.shade",
+       "smooth": false,
+       "stroke": "none"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "shackle",
+   "joint": [
+    -26.0,
+    -85.5
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -32.0,
+       -39.5
+      ],
+      [
+       -32.0,
+       -113.5
+      ],
+      [
+       -25.89,
+       -132.31
+      ],
+      [
+       -9.89,
+       -143.93
+      ],
+      [
+       9.89,
+       -143.93
+      ],
+      [
+       25.89,
+       -132.31
+      ],
+      [
+       32.0,
+       -113.5
+      ],
+      [
+       32.0,
+       -76.0
+      ],
+      [
+       20.0,
+       -76.0
+      ],
+      [
+       20.0,
+       -113.5
+      ],
+      [
+       16.18,
+       -125.26
+      ],
+      [
+       6.18,
+       -132.52
+      ],
+      [
+       -6.18,
+       -132.52
+      ],
+      [
+       -16.18,
+       -125.26
+      ],
+      [
+       -20.0,
+       -113.5
+      ],
+      [
+       -20.0,
+       -39.5
+      ]
+     ],
+     "fill": "$steel",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       26.0,
+       -113.5
+      ],
+      [
+       30.0,
+       -111.5
+      ],
+      [
+       30.0,
+       -77.0
+      ],
+      [
+       26.0,
+       -77.0
+      ]
+     ],
+     "fill": "$steel.shade",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "std": "handle",
+   "z": -1,
+   "swaps": {
+    "side": {
+     "shapes": [
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -6.0,
+         -39.5
+        ],
+        [
+         -6.0,
+         -141.5
+        ],
+        [
+         -2.0,
+         -145.5
+        ],
+        [
+         2.0,
+         -145.5
+        ],
+        [
+         6.0,
+         -141.5
+        ],
+        [
+         6.0,
+         -39.5
+        ]
+       ],
+       "fill": "$steel",
+       "smooth": false
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "simple",
+  "id": "padlock",
+  "name": "padlock",
+  "emoji": "1F512",
+  "group": "objects",
+  "subgroup": "lock",
+  "tags": [
+   "padlock",
+   "lock",
+   "locked",
+   "security",
+   "secure",
+   "private",
+   "closed"
+  ],
+  "kind": "object",
+  "template": "object_hinged",
+  "size_cm": {
+   "h": 8
+  },
+  "drawn": "three_quarter",
+  "main": "brass",
+  "tier": 1,
+  "aliases": [
+   "lock",
+   "locked"
+  ]
+ },
+ "views": {
+  "three_quarter": {},
+  "side": {
+   "body": {
+    "swap": "side"
+   },
+   "shackle": {
+    "swap": "side"
+   }
+  }
+ },
+ "states": {
+  "locked": {
+   "shackle": {
+    "swap": "plain",
+    "y": 0.0
+   }
+  },
+  "unlocked": {
+   "shackle": {
+    "swap": "plain",
+    "y": -0.500243
+   }
+  },
+  "locked@side": {
+   "shackle": {
+    "swap": "side",
+    "y": 0.0
+   }
+  },
+  "unlocked@side": {
+   "shackle": {
+    "swap": "side",
+    "y": -0.500243
+   }
+  }
+ },
+ "description": "Simple brass padlock with a silver shackle, three-quarter view from the front; side view; states locked and unlocked (the shackle pops up, its short leg free of the case).",
+ "units": 2
+}

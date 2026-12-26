@@ -1,0 +1,524 @@
+{
+ "name": "Screwdriver",
+ "kind": "object",
+ "colours": {
+  "plastic": "#e8443a",
+  "metal": "#b8c4d2",
+  "line": "#8a2a22"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    -69.69,
+    -8.18
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -74.51,
+       -13.93
+      ],
+      [
+       -75.2,
+       -14.92
+      ],
+      [
+       -75.67,
+       -15.99
+      ],
+      [
+       -75.9,
+       -17.12
+      ],
+      [
+       -75.9,
+       -18.33
+      ],
+      [
+       -75.6,
+       -21.8
+      ],
+      [
+       -75.39,
+       -23.0
+      ],
+      [
+       -74.96,
+       -24.07
+      ],
+      [
+       -74.31,
+       -25.04
+      ],
+      [
+       -73.46,
+       -25.9
+      ],
+      [
+       -32.0,
+       -60.69
+      ],
+      [
+       -31.03,
+       -61.47
+      ],
+      [
+       -30.01,
+       -62.19
+      ],
+      [
+       -28.96,
+       -62.85
+      ],
+      [
+       -27.88,
+       -63.46
+      ],
+      [
+       -11.56,
+       -72.01
+      ],
+      [
+       -10.49,
+       -72.4
+      ],
+      [
+       -9.5,
+       -72.4
+      ],
+      [
+       -8.58,
+       -72.03
+      ],
+      [
+       -7.74,
+       -71.26
+      ],
+      [
+       3.19,
+       -58.23
+      ],
+      [
+       3.8,
+       -57.27
+      ],
+      [
+       4.01,
+       -56.3
+      ],
+      [
+       3.83,
+       -55.33
+      ],
+      [
+       3.26,
+       -54.34
+      ],
+      [
+       -7.99,
+       -39.76
+      ],
+      [
+       -8.78,
+       -38.8
+      ],
+      [
+       -9.61,
+       -37.87
+      ],
+      [
+       -10.5,
+       -37.0
+      ],
+      [
+       -11.44,
+       -36.17
+      ],
+      [
+       -52.89,
+       -1.39
+      ],
+      [
+       -53.88,
+       -0.7
+      ],
+      [
+       -54.95,
+       -0.23
+      ],
+      [
+       -56.09,
+       0.0
+      ],
+      [
+       -57.3,
+       0.0
+      ],
+      [
+       -60.77,
+       -0.3
+      ],
+      [
+       -61.96,
+       -0.51
+      ],
+      [
+       -63.04,
+       -0.94
+      ],
+      [
+       -64.01,
+       -1.59
+      ],
+      [
+       -64.87,
+       -2.43
+      ]
+     ],
+     "fill": "$plastic",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -65.34,
+       -5.33
+      ],
+      [
+       -2.49,
+       -62.66
+      ],
+      [
+       2.68,
+       -56.5
+      ],
+      [
+       -10.48,
+       -38.93
+      ],
+      [
+       -55.77,
+       -0.93
+      ],
+      [
+       -62.11,
+       -1.48
+      ]
+     ],
+     "fill": "$plastic.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -63.66,
+       -28.38
+      ],
+      [
+       -34.0,
+       -53.27
+      ],
+      [
+       -31.43,
+       -50.2
+      ],
+      [
+       -61.09,
+       -25.31
+      ]
+     ],
+     "fill": "$plastic.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -59.14,
+       -22.99
+      ],
+      [
+       -29.48,
+       -47.87
+      ],
+      [
+       -26.91,
+       -44.81
+      ],
+      [
+       -56.57,
+       -19.92
+      ]
+     ],
+     "fill": "$plastic.shade",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  },
+  {
+   "id": "shaft",
+   "joint": [
+    -2.28,
+    -64.75
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -13.47,
+       -62.53
+      ],
+      [
+       52.41,
+       -117.81
+      ],
+      [
+       63.82,
+       -130.65
+      ],
+      [
+       65.09,
+       -131.71
+      ],
+      [
+       65.6,
+       -132.02
+      ],
+      [
+       66.1,
+       -132.07
+      ],
+      [
+       66.6,
+       -131.89
+      ],
+      [
+       67.08,
+       -131.43
+      ],
+      [
+       75.44,
+       -121.47
+      ],
+      [
+       75.8,
+       -120.92
+      ],
+      [
+       75.9,
+       -120.4
+      ],
+      [
+       75.76,
+       -119.9
+      ],
+      [
+       75.37,
+       -119.46
+      ],
+      [
+       74.11,
+       -118.4
+      ],
+      [
+       59.48,
+       -109.38
+      ],
+      [
+       -6.4,
+       -54.1
+      ]
+     ],
+     "fill": "$metal",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -8.75,
+       -67.8
+      ],
+      [
+       -9.22,
+       -68.53
+      ],
+      [
+       -9.29,
+       -69.2
+      ],
+      [
+       -9.0,
+       -69.81
+      ],
+      [
+       -8.33,
+       -70.37
+      ],
+      [
+       -0.51,
+       -75.11
+      ],
+      [
+       0.32,
+       -75.48
+      ],
+      [
+       1.1,
+       -75.52
+      ],
+      [
+       1.83,
+       -75.23
+      ],
+      [
+       2.49,
+       -74.62
+      ],
+      [
+       8.27,
+       -67.73
+      ],
+      [
+       8.76,
+       -66.97
+      ],
+      [
+       8.92,
+       -66.2
+      ],
+      [
+       8.74,
+       -65.44
+      ],
+      [
+       8.24,
+       -64.69
+      ],
+      [
+       2.21,
+       -57.81
+      ],
+      [
+       1.54,
+       -57.25
+      ],
+      [
+       0.89,
+       -57.06
+      ],
+      [
+       0.25,
+       -57.26
+      ],
+      [
+       -0.4,
+       -57.84
+      ]
+     ],
+     "fill": "$metal",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       6.52,
+       -71.37
+      ],
+      [
+       70.85,
+       -125.08
+      ],
+      [
+       74.71,
+       -120.47
+      ],
+      [
+       73.33,
+       -119.32
+      ],
+      [
+       58.71,
+       -110.3
+      ],
+      [
+       8.91,
+       -68.52
+      ]
+     ],
+     "fill": "$metal.shade",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": -1
+  },
+  {
+   "id": "grip",
+   "shapes": [],
+   "parent": "body",
+   "z": 1,
+   "joint": [
+    -35.98,
+    -36.46
+   ]
+  }
+ ],
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "simple",
+  "id": "screwdriver",
+  "name": "screwdriver",
+  "emoji": "1FA9B",
+  "group": "objects",
+  "subgroup": "tool",
+  "tags": [
+   "screwdriver",
+   "tool",
+   "screw",
+   "fix",
+   "repair",
+   "diy",
+   "build",
+   "flat blade",
+   "workshop"
+  ],
+  "kind": "object",
+  "template": "object_rigid",
+  "drawn": "side",
+  "main": "plastic",
+  "tier": 1,
+  "size_cm": {
+   "h": 14.4,
+   "w": 16.5,
+   "d": 3.5
+  },
+  "wear": {
+   "part": "hand_r",
+   "point": "centre",
+   "fit": "held",
+   "self": "grip"
+  }
+ },
+ "views": {
+  "side": {}
+ },
+ "description": "Simple flat-blade screwdriver leaning 40 degrees, butt on the ground, blade tip up and right: cut-card chamfered handle, straight shaft and squared blade, one chord shade; red plastic handle, silver steel shaft and blade. Holdable: attach {\"to\": \"<person>\"} puts it in the hand (asset.wear: its drawing-less grip part on the hand_r centre, fit held (its real size against the holder's); attach keys given override it: part hand_l, fit, behind ...); front view on a front-facing person. Standalone it keeps its own drawing.",
+ "units": 2
+}

@@ -1,0 +1,277 @@
+{
+ "name": "Cup with straw",
+ "kind": "object",
+ "colours": {
+  "cup": "#e8443a",
+  "band": "#fff3dc",
+  "lid": "#fff3dc",
+  "straw": "#ffd23f",
+  "line": "#8a2a22"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0.0,
+    -48.0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -37,
+       -96
+      ],
+      [
+       37,
+       -96
+      ],
+      [
+       26,
+       0
+      ],
+      [
+       -26,
+       0
+      ]
+     ],
+     "fill": "$cup",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       27.75,
+       -96.0
+      ],
+      [
+       37,
+       -96
+      ],
+      [
+       26,
+       0
+      ],
+      [
+       6.5,
+       0.0
+      ]
+     ],
+     "fill": "$cup.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -31.6,
+       -57.6
+      ],
+      [
+       19.25,
+       -57.6
+      ],
+      [
+       14.15,
+       -34.56
+      ],
+      [
+       -28.96,
+       -34.56
+      ]
+     ],
+     "fill": "$band",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       19.25,
+       -57.6
+      ],
+      [
+       31.6,
+       -57.6
+      ],
+      [
+       28.96,
+       -34.56
+      ],
+      [
+       14.15,
+       -34.56
+      ]
+     ],
+     "fill": "$band.shade",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  },
+  {
+   "id": "straw",
+   "joint": [
+    6.0,
+    -109.8
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       10.0,
+       -103.0
+      ],
+      [
+       10.0,
+       -151.22
+      ],
+      [
+       22.06,
+       -162.07
+      ],
+      [
+       16.7,
+       -168.01
+      ],
+      [
+       2.0,
+       -154.78
+      ],
+      [
+       2.0,
+       -103.0
+      ]
+     ],
+     "fill": "$straw",
+     "smooth": false
+    }
+   ],
+   "parent": "body",
+   "z": 1
+  },
+  {
+   "id": "lid",
+   "joint": [
+    0.0,
+    -105
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -40,
+       -93
+      ],
+      [
+       -40,
+       -104
+      ],
+      [
+       -32,
+       -105
+      ],
+      [
+       -19.2,
+       -113
+      ],
+      [
+       19.2,
+       -113
+      ],
+      [
+       32,
+       -105
+      ],
+      [
+       40,
+       -104
+      ],
+      [
+       40,
+       -93
+      ]
+     ],
+     "fill": "$lid",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       12.95,
+       -93.0
+      ],
+      [
+       33.02,
+       -104.87
+      ],
+      [
+       40,
+       -104
+      ],
+      [
+       40,
+       -93
+      ]
+     ],
+     "fill": "$lid.shade",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": 2
+  }
+ ],
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "simple",
+  "id": "cup_with_straw",
+  "name": "cup with straw",
+  "emoji": "1F964",
+  "group": "food_drink",
+  "subgroup": "drink",
+  "tags": [
+   "cup",
+   "straw",
+   "soda",
+   "soft drink",
+   "cola",
+   "milkshake",
+   "drink",
+   "take-away"
+  ],
+  "kind": "food",
+  "template": "object_rigid",
+  "size_cm": {
+   "h": 24,
+   "w": 10.5
+  },
+  "drawn": "side",
+  "main": "cup",
+  "tier": 1,
+  "aliases": [
+   "soda cup",
+   "soft drink",
+   "takeaway cup",
+   "milkshake"
+  ]
+ },
+ "views": {
+  "side": {}
+ },
+ "description": "Simple take-away soft-drink cup: red paper cup with a white band, white lid and a bendy yellow straw, side view; pulses (food).",
+ "units": 2
+}

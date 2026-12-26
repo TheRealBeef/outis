@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The paths of the one FileProvider (core/platform/OutisFileProvider.kt). Cache only. -->
+<paths>
+    <!-- Workspace / Library / Gallery share-out: files downloaded for one send. -->
+    <cache-path name="share" path="share/" />
+    <!-- Email attachments downloaded for one open or share. -->
+    <cache-path name="email" path="email-attachments/" />
+    <!-- Quick capture camera output. -->
+    <cache-path name="capture" path="capture/" />
+    <!-- Chat composer camera photos. -->
+    <cache-path name="composer" path="composer/" />
+</paths>

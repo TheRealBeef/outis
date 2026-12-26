@@ -1,0 +1,591 @@
+{
+ "name": "Coral",
+ "kind": "plant",
+ "colours": {
+  "coral": "#f4645a",
+  "rock": "#9aa3ad",
+  "line": "#9a3a32"
+ },
+ "parts": [
+  {
+   "id": "stem_5",
+   "joint": [
+    -26.222,
+    -52.56
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -18.022,
+       -55.84
+      ],
+      [
+       -30.332,
+       -83.74
+      ],
+      [
+       -35.522,
+       -114.8
+      ],
+      [
+       -49.042,
+       -112.96
+      ],
+      [
+       -45.472,
+       -79.78
+      ],
+      [
+       -34.422,
+       -49.28
+      ]
+     ],
+     "fill": "$coral.shade",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -35.519,
+       -114.802
+      ],
+      [
+       -38.962,
+       -119.844
+      ],
+      [
+       -47.078,
+       -118.737
+      ],
+      [
+       -49.045,
+       -112.958
+      ]
+     ],
+     "fill": "$coral.shade",
+     "smooth": false
+    }
+   ],
+   "parent": "stem_2",
+   "std": "stem_5",
+   "z": -1,
+   "lag": 0.22
+  },
+  {
+   "id": "stem_1",
+   "joint": [
+    -2.862,
+    -20.44
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -20.528,
+       -18.44
+      ],
+      [
+       -15.71,
+       -44.88
+      ],
+      [
+       9.986,
+       -44.88
+      ],
+      [
+       14.804,
+       -18.44
+      ]
+     ],
+     "fill": "$coral",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       0.668,
+       -18.44
+      ],
+      [
+       4.848,
+       -44.88
+      ],
+      [
+       9.988,
+       -44.88
+      ],
+      [
+       14.808,
+       -18.44
+      ]
+     ],
+     "fill": "$coral.shade",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "rock",
+   "std": "stem_1",
+   "z": 0
+  },
+  {
+   "id": "stem_2",
+   "joint": [
+    -5.782,
+    -36.5
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -1.212,
+       -46.77
+      ],
+      [
+       -28.042,
+       -57.82
+      ],
+      [
+       -53.182,
+       -66.54
+      ],
+      [
+       -68.192,
+       -80.3
+      ],
+      [
+       -73.912,
+       -101.23
+      ],
+      [
+       -89.492,
+       -97.33
+      ],
+      [
+       -83.532,
+       -71.54
+      ],
+      [
+       -63.502,
+       -50.26
+      ],
+      [
+       -36.072,
+       -38.54
+      ],
+      [
+       -10.352,
+       -26.23
+      ]
+     ],
+     "fill": "$coral",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -73.912,
+       -101.228
+      ],
+      [
+       -78.586,
+       -106.681
+      ],
+      [
+       -87.935,
+       -104.344
+      ],
+      [
+       -89.493,
+       -97.332
+      ]
+     ],
+     "fill": "$coral",
+     "smooth": false
+    }
+   ],
+   "parent": "stem_1",
+   "std": "stem_2",
+   "z": 1,
+   "lag": 0.12
+  },
+  {
+   "id": "stem_3",
+   "joint": [
+    0.058,
+    -36.5
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       3.768,
+       -25.89
+      ],
+      [
+       32.638,
+       -36.84
+      ],
+      [
+       59.848,
+       -46.86
+      ],
+      [
+       82.938,
+       -64.64
+      ],
+      [
+       89.488,
+       -86.7
+      ],
+      [
+       74.148,
+       -91.42
+      ],
+      [
+       69.018,
+       -75.52
+      ],
+      [
+       51.228,
+       -64.1
+      ],
+      [
+       25.878,
+       -56.6
+      ],
+      [
+       -3.652,
+       -47.11
+      ]
+     ],
+     "fill": "$coral",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       89.493,
+       -86.698
+      ],
+      [
+       88.312,
+       -93.783
+      ],
+      [
+       79.102,
+       -96.617
+      ],
+      [
+       74.143,
+       -91.422
+      ]
+     ],
+     "fill": "$coral",
+     "smooth": false
+    }
+   ],
+   "parent": "stem_1",
+   "std": "stem_3",
+   "z": 1,
+   "lag": 0.12
+  },
+  {
+   "id": "stem_6",
+   "joint": [
+    23.418,
+    -49.64
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       31.318,
+       -45.69
+      ],
+      [
+       44.008,
+       -73.5
+      ],
+      [
+       49.118,
+       -106.82
+      ],
+      [
+       35.678,
+       -109.26
+      ],
+      [
+       29.108,
+       -78.34
+      ],
+      [
+       15.518,
+       -53.59
+      ]
+     ],
+     "fill": "$coral",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       49.113,
+       -106.819
+      ],
+      [
+       47.404,
+       -112.68
+      ],
+      [
+       39.345,
+       -114.145
+      ],
+      [
+       35.682,
+       -109.261
+      ]
+     ],
+     "fill": "$coral",
+     "smooth": false
+    }
+   ],
+   "parent": "stem_3",
+   "std": "stem_6",
+   "z": 1,
+   "lag": 0.22
+  },
+  {
+   "id": "stem_4",
+   "joint": [
+    -2.862,
+    -37.96
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       8.368,
+       -38.43
+      ],
+      [
+       5.978,
+       -72.68
+      ],
+      [
+       8.698,
+       -107.84
+      ],
+      [
+       5.548,
+       -140.73
+      ],
+      [
+       -11.272,
+       -139.59
+      ],
+      [
+       -10.042,
+       -108.24
+      ],
+      [
+       -14.622,
+       -73.32
+      ],
+      [
+       -14.092,
+       -37.49
+      ]
+     ],
+     "fill": "$coral",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       5.55,
+       -140.734
+      ],
+      [
+       1.726,
+       -147.234
+      ],
+      [
+       -8.368,
+       -146.545
+      ],
+      [
+       -11.274,
+       -139.586
+      ]
+     ],
+     "fill": "$coral",
+     "smooth": false
+    }
+   ],
+   "parent": "stem_1",
+   "std": "stem_4",
+   "z": 1,
+   "lag": 0.1
+  },
+  {
+   "id": "rock",
+   "joint": [
+    -2.862,
+    0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -42.862,
+       0
+      ],
+      [
+       -35.862,
+       -13
+      ],
+      [
+       -18.862,
+       -22
+      ],
+      [
+       1.138,
+       -24
+      ],
+      [
+       19.138,
+       -20
+      ],
+      [
+       32.138,
+       -11
+      ],
+      [
+       39.138,
+       0
+      ]
+     ],
+     "fill": "$rock",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       4.758,
+       0.0
+      ],
+      [
+       27.628,
+       -14.12
+      ],
+      [
+       32.138,
+       -11
+      ],
+      [
+       39.138,
+       0
+      ]
+     ],
+     "fill": "$rock.shade",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "z": 2
+  }
+ ],
+ "units": 2,
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "simple",
+  "id": "coral",
+  "name": "coral",
+  "emoji": "1FAB8",
+  "tier": 2,
+  "group": "animals_nature",
+  "subgroup": "animal-marine",
+  "tags": [
+   "coral",
+   "reef",
+   "sea",
+   "ocean",
+   "underwater",
+   "marine",
+   "nature",
+   "branching coral"
+  ],
+  "kind": "plant",
+  "template": "plant",
+  "size_cm": {
+   "h": 30,
+   "w": 32
+  },
+  "drawn": "side",
+  "main": "coral",
+  "aliases": [
+   "coral reef",
+   "reef coral",
+   "branching coral"
+  ]
+ },
+ "views": {
+  "side": {}
+ },
+ "merge_outline": [
+  "stem_1",
+  "stem_2",
+  "stem_3",
+  "stem_4",
+  "stem_5",
+  "stem_6"
+ ],
+ "variants": {
+  "colour": {
+   "pink": {
+    "colours": {
+     "coral": "#ff8fa3",
+     "line": "#8a3346"
+    }
+   },
+   "orange": {
+    "colours": {
+     "coral": "#ff9a2e",
+     "line": "#94561a"
+    }
+   },
+   "purple": {
+    "colours": {
+     "coral": "#9b6bff",
+     "line": "#55389a"
+    }
+   },
+   "bleached": {
+    "colours": {
+     "coral": "#f6f1ea",
+     "line": "#6a6e76"
+    }
+   }
+  }
+ },
+ "description": "Simple coral (branching reef coral), side view: straight-sided tapered branches with faceted cut tips on a faceted rock, chord shade; the rock stays planted on the sea floor, the trunk (stem_1) fans into a centre branch (stem_4), two side limbs (stem_2 left, stem_3 right) and two upright side branches (stem_5 far, stem_6); all trail the trunk as it sways in the current; colour variants pink / orange / purple / bleached (coral red default)."
+}

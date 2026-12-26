@@ -1,0 +1,262 @@
+{
+ "name": "Mountain",
+ "kind": "object",
+ "colours": {
+  "rock": "#929cad",
+  "back": "#b8c4d2",
+  "snow": "#ffffff",
+  "grass": "#5cc46a",
+  "line": "#4a5263"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0,
+    0
+   ],
+   "shapes": [
+    {
+     "shape": "path",
+     "d": "M -99.5 0.0 Q -102 0 -100.3 -1.8 L -65.7 -38.2 Q -64 -40 -62.7 -42.1 L -47.3 -67.9 Q -46 -70 -43.7 -71.0 L -34.3 -75.0 Q -32 -76 -30.6 -78.1 L 6.6 -131.9 Q 8 -134 9.5 -132.0 L 32.5 -102.0 Q 34 -100 36.0 -98.5 L 46.0 -91.5 Q 48 -90 49.2 -87.8 L 68.8 -50.2 Q 70 -48 71.4 -45.9 L 100.6 -2.1 Q 102 0 99.5 0.0 Z",
+     "fill": "$rock"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       37.12,
+       0.0
+      ],
+      [
+       7.67,
+       -133.52
+      ],
+      [
+       8,
+       -134
+      ],
+      [
+       34,
+       -100
+      ],
+      [
+       48,
+       -90
+      ],
+      [
+       70,
+       -48
+      ],
+      [
+       102,
+       0
+      ]
+     ],
+     "fill": "$rock.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       7.67,
+       -133.52
+      ],
+      [
+       15.54,
+       -97.82
+      ],
+      [
+       15.35,
+       -98
+      ],
+      [
+       4.62,
+       -88
+      ],
+      [
+       -6.1,
+       -98
+      ],
+      [
+       -16.83,
+       -98
+      ]
+     ],
+     "fill": "$snow",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       7.67,
+       -133.52
+      ],
+      [
+       8,
+       -134
+      ],
+      [
+       34,
+       -100
+      ],
+      [
+       36.8,
+       -98
+      ],
+      [
+       26.07,
+       -88
+      ],
+      [
+       15.54,
+       -97.82
+      ]
+     ],
+     "fill": "$snow.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       37.12,
+       0.0
+      ],
+      [
+       -102,
+       0
+      ],
+      [
+       -87.75,
+       -15.0
+      ],
+      [
+       33.81,
+       -15.0
+      ]
+     ],
+     "fill": "$grass",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       37.12,
+       0.0
+      ],
+      [
+       33.81,
+       -15.0
+      ],
+      [
+       92.0,
+       -15.0
+      ],
+      [
+       102,
+       0
+      ]
+     ],
+     "fill": "$grass.shade",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  },
+  {
+   "id": "peak_back",
+   "joint": [
+    -56.0,
+    0
+   ],
+   "shapes": [
+    {
+     "shape": "path",
+     "d": "M -111.5 0.0 Q -114 0 -112.8 -2.2 L -61.2 -97.8 Q -60 -100 -58.5 -98.0 L -35.5 -68.0 Q -34 -66 -32.8 -63.8 L 0.8 -2.2 Q 2 0 -0.5 0.0 Z",
+     "fill": "$back"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -60,
+       -100
+      ],
+      [
+       -44.705882352941174,
+       -80
+      ],
+      [
+       -53.752941176470586,
+       -72
+      ],
+      [
+       -61.752941176470586,
+       -80
+      ],
+      [
+       -70.8,
+       -80
+      ]
+     ],
+     "fill": "$snow.shade",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": -1
+  }
+ ],
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "views": {
+  "side": {}
+ },
+ "asset": {
+  "style": "simple",
+  "size_cm": {
+   "h": 1500,
+   "w": 2400
+  },
+  "id": "mountain",
+  "name": "mountain",
+  "emoji": "26F0 FE0F",
+  "group": "travel_places",
+  "subgroup": "place-geographic",
+  "tags": [
+   "mountain",
+   "peak",
+   "summit",
+   "alps",
+   "snow",
+   "scenery",
+   "landscape",
+   "backdrop",
+   "place"
+  ],
+  "kind": "place",
+  "template": "object_rigid",
+  "drawn": "side",
+  "main": "rock",
+  "tier": 1,
+  "aliases": [
+   "snow-capped mountain",
+   "peak"
+  ]
+ },
+ "description": "Simple mountain, side: a snow-capped grey peak with a lower far peak behind on the left and green foothills at the foot; large scenery (stage scale, h 1500 cm): a backdrop or far-plane piece, no moving parts; straight-sided cut-card peaks, a zigzag snow cap, one straight-chord shade on the right face.",
+ "units": 2
+}

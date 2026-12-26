@@ -1,0 +1,266 @@
+{
+ "name": "Credit card",
+ "kind": "object",
+ "colours": {
+  "card": "#3d8bff",
+  "chip": "#ffd23f",
+  "mark": "#bfe3ff",
+  "dot": "#ffd23f",
+  "stripe": "#4a4f5a",
+  "sign": "#fff3dc",
+  "line": "#143468"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0,
+    0
+   ],
+   "shapes": [
+    {
+     "shape": "rect",
+     "x": -82.0,
+     "y": -108,
+     "w": 164,
+     "h": 108,
+     "r": 18,
+     "fill": "$card"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  },
+  {
+   "id": "rim",
+   "joint": [
+    0,
+    0
+   ],
+   "shapes": [
+    {
+     "shape": "rect",
+     "x": -6,
+     "y": -108,
+     "w": 12,
+     "h": 108,
+     "r": 6,
+     "fill": "$card.shade"
+    }
+   ],
+   "parent": "body",
+   "z": -1
+  },
+  {
+   "id": "face",
+   "joint": [
+    0,
+    0
+   ],
+   "shapes": [
+    {
+     "shape": "rect",
+     "x": -64.0,
+     "y": -84.24000000000001,
+     "w": 34,
+     "h": 26,
+     "r": 7,
+     "fill": "$chip",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -60.0,
+     "y": -73.24000000000001,
+     "w": 26,
+     "h": 4.5,
+     "r": 2.2,
+     "fill": "$chip.shade",
+     "stroke": "none"
+    },
+    {
+     "shape": "capsule",
+     "a": [
+      -59.0,
+      -50.76
+     ],
+     "b": [
+      -42.0,
+      -50.76
+     ],
+     "r": 5,
+     "r2": 5,
+     "fill": "$mark",
+     "stroke": "none"
+    },
+    {
+     "shape": "capsule",
+     "a": [
+      -26.0,
+      -50.76
+     ],
+     "b": [
+      -9.0,
+      -50.76
+     ],
+     "r": 5,
+     "r2": 5,
+     "fill": "$mark",
+     "stroke": "none"
+    },
+    {
+     "shape": "capsule",
+     "a": [
+      7.0,
+      -50.76
+     ],
+     "b": [
+      24.0,
+      -50.76
+     ],
+     "r": 5,
+     "r2": 5,
+     "fill": "$mark",
+     "stroke": "none"
+    },
+    {
+     "shape": "capsule",
+     "a": [
+      40.0,
+      -50.76
+     ],
+     "b": [
+      57.0,
+      -50.76
+     ],
+     "r": 5,
+     "r2": 5,
+     "fill": "$mark",
+     "stroke": "none"
+    },
+    {
+     "shape": "circle",
+     "cx": 56.0,
+     "cy": -22,
+     "r": 11,
+     "fill": "$dot",
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": 1,
+   "swaps": {
+    "back": {
+     "shapes": [
+      {
+       "shape": "rect",
+       "x": -80.5,
+       "y": -86,
+       "w": 161,
+       "h": 24,
+       "r": 0,
+       "fill": "$stripe",
+       "stroke": "none"
+      },
+      {
+       "shape": "rect",
+       "x": -16.0,
+       "y": -45.36,
+       "w": 82.0,
+       "h": 18,
+       "r": 8,
+       "fill": "$sign",
+       "stroke": "none"
+      },
+      {
+       "shape": "circle",
+       "cx": -52.0,
+       "cy": -36.36,
+       "r": 11,
+       "fill": "$dot",
+       "stroke": "none"
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "rounded",
+  "id": "credit_card",
+  "name": "credit card",
+  "emoji": "1F4B3",
+  "group": "objects",
+  "subgroup": "money",
+  "tags": [
+   "credit card",
+   "card",
+   "bank card",
+   "debit card",
+   "payment",
+   "pay",
+   "money",
+   "shopping"
+  ],
+  "kind": "object",
+  "template": "object_rigid",
+  "drawn": "side",
+  "main": "card",
+  "tier": 1,
+  "size_cm": {
+   "h": 5.4,
+   "w": 8.56
+  },
+  "aliases": [
+   "debit card",
+   "bank card",
+   "payment card"
+  ]
+ },
+ "states": {
+  "front": {
+   "body": {
+    "scale_x": 1
+   },
+   "face": {
+    "swap": "plain",
+    "scale_x": 1
+   }
+  },
+  "back": {
+   "body": {
+    "scale_x": -1
+   },
+   "face": {
+    "swap": "back",
+    "scale_x": -1
+   }
+  }
+ },
+ "variants": {
+  "colour": {
+   "gold": {
+    "colours": {
+     "card": "#f0b040",
+     "chip": "#fff3dc",
+     "dot": "#fff3dc",
+     "mark": "#fff3dc",
+     "line": "#5a3a10"
+    }
+   },
+   "silver": {
+    "colours": {
+     "card": "#b8c4d2",
+     "line": "#3a4250",
+     "mark": "#ffffff"
+    }
+   }
+  }
+ },
+ "description": "Rounded blue credit card standing on its long edge (soft toy hull, flat): gold chip, number groups, brand dot; states front / back (turns over: magnetic stripe and signature strip); colour variants gold and silver.",
+ "units": 2
+}

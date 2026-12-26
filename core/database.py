@@ -1,32 +1,131 @@
+import json
 import os
 import logging
 import sqlite3
+import threading
+import weakref
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Optional
 from urllib.parse import unquote, urlparse
-from sqlalchemy import DDL, event, create_engine, Column, String, Text, Boolean, DateTime, Integer, Float, ForeignKey, JSON, Index, func, inspect, text
+from sqlalchemy import DDL, event, create_engine, Column, String, Text, Boolean, DateTime, Integer, BigInteger, Float, ForeignKey, JSON, Index, UniqueConstraint, func, inspect, text
 from sqlalchemy.engine import Engine, make_url
+from sqlalchemy.pool import StaticPool
 from sqlalchemy.types import TypeDecorator
 from sqlalchemy.ext.declarative import declarative_base, declared_attr
-from sqlalchemy.orm import relationship, sessionmaker, backref
+from sqlalchemy.orm import relationship, sessionmaker, backref, deferred
 
-from src.runtime_paths import get_app_root
+from core import hooks
+from core.runtime_paths import get_app_root
 from core.platform_compat import safe_chmod, IS_WINDOWS
 
 logger = logging.getLogger(__name__)
 
-# Create base class for declarative models
 Base = declarative_base()
 
 
 def utcnow_naive() -> datetime:
-    """Return naive UTC for existing DateTime columns."""
+    """Naive UTC for existing DateTime columns."""
     return datetime.now(timezone.utc).replace(tzinfo=None)
 
 
+def utc_iso(value: Optional[datetime], *, z: bool = False, timespec: str = "auto") -> Optional[str]:
+    """ISO in UTC (browsers read naive as local). Naive = UTC; aware converted, never re-labelled.
+    ``z``: "Z" suffix instead of "+00:00" (never both)."""
+    if value is None:
+        return None
+    if value.tzinfo is None:
+        value = value.replace(tzinfo=timezone.utc)
+    out = value.astimezone(timezone.utc).isoformat(timespec=timespec)
+    return out[:-6] + "Z" if z else out
+
+
+def naive_utc(value: Optional[datetime]) -> Optional[datetime]:
+    """Naive UTC for DateTime columns: aware converted, naive kept."""
+    if value is None or value.tzinfo is None:
+        return value
+    return value.astimezone(timezone.utc).replace(tzinfo=None)
+
+
+def like_escape(value: str) -> str:
+    """LIKE literal: ``\\``, ``%``, ``_`` escaped (pair with ``escape="\\"``)."""
+    return str(value).replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")
+
+
+def contains(column, value: str, *, ci: bool = True):
+    """``column`` holds ``value`` literally (wildcards escaped); case-insensitive by default."""
+    pattern = "%" + like_escape(value) + "%"
+    return column.ilike(pattern, escape="\\") if ci else column.like(pattern, escape="\\")
+
+
+def contains_words(value: str, *columns):
+    """Every word of ``value`` is in at least one of ``columns`` (any order; wildcards literal). No words = true."""
+    from sqlalchemy import and_, or_, true
+    return and_(true(), *(or_(*(contains(c, word) for c in columns)) for word in str(value or "").split()))
+
+
+def endswith(column, value: str, *, ci: bool = True):
+    pattern = "%" + like_escape(value)
+    return column.ilike(pattern, escape="\\") if ci else column.like(pattern, escape="\\")
+
+
+def startswith(column, value: str, *, ci: bool = True):
+    pattern = like_escape(value) + "%"
+    return column.ilike(pattern, escape="\\") if ci else column.like(pattern, escape="\\")
+
+
+def in_chunks(ids, size: Optional[int] = None):
+    """``ids`` as lists of at most ``size`` (SQL_IN_CHUNK) for ``IN (...)`` filters."""
+    from src.constants import SQL_IN_CHUNK
+    step = int(size or SQL_IN_CHUNK)
+    seq = list(ids)
+    for start in range(0, len(seq), step):
+        yield seq[start:start + step]
+
+
+def query_in(fetch, ids, *, size: Optional[int] = None) -> list:
+    """``fetch(chunk)`` per chunk of ``ids`` (an ``IN (...)`` query), results concatenated."""
+    out: list = []
+    for part in in_chunks(ids, size):
+        out.extend(fetch(part))
+    return out
+
+
+def row_snapshot(row, skip=()) -> dict:
+    """Column values of ORM ``row`` as JSON-ready dict (datetimes as ISO text)."""
+    out = {}
+    for col in row.__table__.columns:
+        if col.key in skip:
+            continue
+        value = getattr(row, col.key, None)
+        if value and isinstance(col.type, EncryptedText):
+            from core.secret_storage import encrypt
+            value = encrypt(value)
+        out[col.key] = value.isoformat() if isinstance(value, datetime) else value
+    return out
+
+
+def row_from_snapshot(model, data: dict):
+    """``model`` instance from :func:`row_snapshot` data; unknown keys dropped, bad dates = None."""
+    kwargs = {}
+    for col in model.__table__.columns:
+        if col.key not in data:
+            continue
+        value = data[col.key]
+        if value is not None and isinstance(col.type, DateTime) and isinstance(value, str):
+            try:
+                value = datetime.fromisoformat(value)
+            except ValueError:
+                value = None
+        if value and isinstance(col.type, EncryptedText):
+            from core.secret_storage import decrypt
+            value = decrypt(value)
+        kwargs[col.key] = value
+    return model(**kwargs)
+
+
 class TimestampMixin:
-    """Mixin that adds timestamp fields to models"""
+    """created_at / updated_at columns."""
     @declared_attr
     def created_at(cls):
         return Column(DateTime, default=utcnow_naive, nullable=False)
@@ -35,17 +134,16 @@ class TimestampMixin:
     def updated_at(cls):
         return Column(DateTime, default=utcnow_naive, onupdate=utcnow_naive, nullable=False)
 
-# Ensure the writable data directory exists before SQLite connects.
-from src.constants import DATA_DIR, AUTH_FILE, MEMORY_FILE, USER_PREFS_FILE, SETTINGS_FILE
+from src.constants import DATA_DIR, APP_DB, USER_PREFS_FILE, SETTINGS_FILE, SQLITE_JOURNAL_SIZE_LIMIT
 Path(DATA_DIR).mkdir(parents=True, exist_ok=True)
 
 
 def _default_database_url() -> str:
-    return f"sqlite:///{Path(DATA_DIR) / 'app.db'}"
+    return f"sqlite:///{APP_DB}"
 
 
 def _normalize_sqlite_url(url: str) -> str:
-    """Resolve relative ordinary SQLite paths without rewriting URI filenames."""
+    """Resolve relative plain SQLite paths; URI filenames untouched."""
     try:
         parsed = make_url(url)
     except Exception:
@@ -69,33 +167,34 @@ def _normalize_sqlite_url(url: str) -> str:
     )
 
 
-# Get database URL from environment, default to SQLite in DATA_DIR
 DATABASE_URL = _normalize_sqlite_url(os.getenv("DATABASE_URL", _default_database_url()))
 
-# Create engine
-engine = create_engine(
-    DATABASE_URL,
-    connect_args={"check_same_thread": False, "timeout": 30} if "sqlite" in DATABASE_URL else {}
-)
+def _is_plain_sqlite_memory_url(url: str) -> bool:
+    """True for ``sqlite://`` / ``sqlite:///:memory:``."""
+    try:
+        parsed = make_url(url)
+    except Exception:
+        return False
+    return parsed.get_backend_name() == "sqlite" and parsed.database in (None, "", ":memory:")
 
 
-# Sidecar files SQLite can create next to the main DB. -journal is the default
-# rollback journal; -wal/-shm appear once WAL is enabled. Each can hold copies of
-# secret-bearing pages, so they get the same 0o600 lockdown as the DB itself.
-_SQLITE_SIDECARS = ("-journal", "-wal", "-shm")
+def _engine_kwargs(url: str) -> dict:
+    kwargs = {
+        "connect_args": {"check_same_thread": False, "timeout": 30} if "sqlite" in url else {}
+    }
+    if _is_plain_sqlite_memory_url(url):
+        kwargs["poolclass"] = StaticPool
+    return kwargs
+
+
+engine = create_engine(DATABASE_URL, **_engine_kwargs(DATABASE_URL))
+
+
+_SQLITE_EXTRA_FILES = ("-journal", "-wal", "-shm")
 
 
 def _sqlite_db_path(url) -> Optional[str]:
-    """Return the filesystem path for a file-backed SQLite URL.
-
-    SQLite query parameters such as ``mode=memory`` only affect filename
-    semantics when SQLAlchemy enables URI handling with ``uri=true``. Ordinary
-    file URLs must therefore remain file-backed even when they contain a query
-    parameter named ``mode``.
-
-    For SQLite ``file:`` URIs, an empty authority or ``localhost`` identifies a
-    local path. Other authorities are retained as UNC-style paths.
-    """
+    """Filesystem path for a file-backed SQLite URL."""
     if url.get_backend_name() != "sqlite":
         return None
 
@@ -131,14 +230,36 @@ def _sqlite_db_path(url) -> Optional[str]:
 
     return unquote(fs_path)
 
-# Create session factory
 SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
 
 
-# Listening on the Engine class ensures this listener fires for all Engine
-# instances created within the process, not just the primary application engine.
-# The isinstance(sqlite3.Connection) check ensures that this PRAGMA foreign_keys=ON
-# configuration remains a no-op when using non-SQLite database backends.
+_TABLES_READY: "weakref.WeakKeyDictionary" = weakref.WeakKeyDictionary()
+_TABLES_READY_LOCK = threading.Lock()
+
+
+def ensure_tables(bind, *tables) -> None:
+    """Create ``tables`` (Table / model) once per engine. Keyed on the Engine object, never ``id()``. A Session
+    runs the DDL on its own connection (a second connection would wait on the session's own SQLite write
+    lock for the whole busy timeout)."""
+    ddl = bind
+    if hasattr(bind, "get_bind") and hasattr(bind, "connection"):
+        ddl, bind = bind.connection(), bind.get_bind()
+    engine_ = getattr(bind, "engine", bind)
+    names = [getattr(t, "__table__", t) for t in tables]
+    try:
+        done = _TABLES_READY.setdefault(engine_, set())
+    except TypeError:
+        done = set()
+    if all(t.name in done for t in names):
+        return
+    with _TABLES_READY_LOCK:
+        todo = [t for t in names if t.name not in done]
+        if todo:
+            todo[0].metadata.create_all(bind=ddl if ddl is not bind else engine_, tables=todo,
+                                        checkfirst=True)
+            done.update(t.name for t in todo)
+
+
 @event.listens_for(Engine, "connect")
 def set_sqlite_pragma(dbapi_connection, connection_record):
     if isinstance(dbapi_connection, sqlite3.Connection):
@@ -146,162 +267,191 @@ def set_sqlite_pragma(dbapi_connection, connection_record):
         cursor.execute("PRAGMA foreign_keys=ON")
         cursor.execute("PRAGMA busy_timeout=30000")
         cursor.execute("PRAGMA journal_mode=WAL")
+        cursor.execute(f"PRAGMA journal_size_limit={SQLITE_JOURNAL_SIZE_LIMIT}")
         cursor.close()
 
 
 class EncryptedText(TypeDecorator):
-    """Text column transparently encrypted at rest via src.secret_storage.
-
-    Writes are Fernet-encrypted (`enc:` prefix); reads decrypt back to
-    plaintext, so all consumers use the column normally. Legacy plaintext
-    rows pass through unchanged until their next write (a startup migration
-    encrypts them). Protects the SQLite file at rest (stolen backup / leaked
-    image), not a live process that can read the key.
-    """
+    """Text column Fernet-encrypted at rest (`enc:` prefix); plaintext passes until next write."""
     impl = Text
     cache_ok = True
 
     def process_bind_param(self, value, dialect):
         if value is None:
             return None
-        from src.secret_storage import encrypt
+        from core.secret_storage import encrypt
         return encrypt(value)
 
     def process_result_value(self, value, dialect):
         if value is None:
             return None
-        from src.secret_storage import decrypt
+        from core.secret_storage import decrypt
         return decrypt(value)
 
 
+class PublicHeaders(TypeDecorator):
+    """JSON headers without credentials, both ways. Auth comes from the bound endpoint at call time
+    (``core.models.Session.headers``), never from this column."""
+    impl = JSON
+    cache_ok = True
+
+    def process_bind_param(self, value, dialect):
+        if value is None:
+            return None
+        from core.secret_storage import public_headers
+        return public_headers(value)
+
+    def process_result_value(self, value, dialect):
+        if value is None:
+            return None
+        from core.secret_storage import public_headers
+        return public_headers(value)
+
+
 class Session(TimestampMixin, Base):
-    """
-    SQLAlchemy model for Session table.
-    Represents a chat session with its configuration and metadata.
-    """
+    """Chat session: configuration and metadata."""
     __tablename__ = "sessions"
     
-    # Primary key
     id = Column(String, primary_key=True, index=True)
     
-    # Session metadata
     name = Column(String, nullable=False)
     endpoint_url = Column(String, nullable=False)
     model = Column(String, nullable=False)
-    owner = Column(String, nullable=True, index=True)  # username; null = legacy/shared
+    owner = Column(String, nullable=True, index=True)
     
-    # Configuration flags
-    rag = Column(Boolean, default=False)
     archived = Column(Boolean, default=False)
+    trashed_at = Column(DateTime, nullable=True, default=None)
+    trashed_from_archive = Column(Boolean, nullable=True, default=None)
+    archived_at = Column(DateTime, nullable=True, default=None)
+    harvested_at = Column(DateTime, nullable=True, default=None)
+    harvest_hash = Column(String, nullable=True, default=None)
+    tags = Column(Text, nullable=True, default=None)
     memory_extraction_enabled = Column(Boolean, default=True)
     memory_injection_enabled = Column(Boolean, default=True)
     skill_injection_enabled = Column(Boolean, default=True)
-    thinking_mode = Column(String, nullable=True, default="off")
+    thinking_mode = Column(String, nullable=True, default="")
     temperature_override = Column(Float, nullable=True, default=None)
-    max_tokens_override = Column(Integer, nullable=True, default=None)
 
-    # Organization
     folder = Column(String, nullable=True, default=None)
     cwd = Column(String, nullable=True, default=None)
-    # Registered ModelEndpoint this session is bound to. endpoint_url alone
-    # cannot distinguish two endpoints that share a provider URL but use
-    # different credentials (e.g. two ChatGPT Subscription accounts), so the
-    # exact endpoint id is remembered here. NULL = legacy session; the first
-    # deterministic, owner-scoped resolution persists a binding.
+    ref_pins = Column(Text, nullable=True, default=None)
+    wizard = Column(Text, nullable=True, default=None)
+    branch_of = Column(Text, nullable=True, default=None)
+    last_prompt = Column(Text, nullable=True, default=None)
+    # outside-content taint {at, sources}; never branched
+    outside_content = Column(Text, nullable=True, default=None)
+    tool_grants = Column(Text, nullable=True, default=None)
+    plan_state = Column(String, nullable=True, default=None)
+    extracted_count = Column(Integer, nullable=True, default=None)
+    # Bound ModelEndpoint id; URL can't tell accounts apart.
     endpoint_id = Column(String, nullable=True, index=True)
     
-    # Headers stored as JSON
-    headers = Column(JSON, default=dict)
+    # JSON headers;  never credentials (PublicHeaders)
+    headers = Column(PublicHeaders, default=dict)
     
-    # Timestamps are provided by TimestampMixin
     last_accessed = Column(DateTime, default=func.now(), onupdate=func.now())
-    # Timestamp of the last actual MESSAGE in this session. Set explicitly
-    # only when a message is persisted (NOT onupdate) — so it's a clean
-    # "last conversation" signal, immune to renames / model swaps / merely
-    # opening the chat (all of which bump updated_at and last_accessed).
-    # The "Last active" sort uses this.
     last_message_at = Column(DateTime, nullable=True, default=None)
     
     
-    # Indexes - optimized composites
     __table_args__ = (
         Index('ix_sessions_active', 'archived', 'last_accessed'),
         Index('ix_sessions_search', 'name', 'archived'),
     )
     
-    # Properties
     is_important = Column(Boolean, default=False)
     message_count = Column(Integer, default=0)
     total_input_tokens = Column(Integer, default=0)
     total_output_tokens = Column(Integer, default=0)
     total_cost_usd = Column(Float, default=0.0)
-    mode = Column(String, nullable=True)  # 'agent', 'chat', or 'research'
-    crew_member_id = Column(String, nullable=True)  # links to crew_members.id
+    mode = Column(String, nullable=True)
 
-    # Relationship to chat messages
     messages = relationship("ChatMessage", back_populates="session", cascade="all, delete-orphan")
     
     @property
     def is_active(self):
-        """Check if session is active (not archived)"""
         return not self.archived
     
     def to_dict(self):
-        """Convert session to dictionary for JSON serialization"""
         return {
             'id': self.id,
             'name': self.name,
             'model': self.model,
             'endpoint_url': self.endpoint_url,
-            'rag': self.rag,
             'archived': self.archived,
             'memory_extraction_enabled': self.memory_extraction_enabled is not False,
             'memory_injection_enabled': self.memory_injection_enabled is not False,
             'skill_injection_enabled': self.skill_injection_enabled is not False,
             'thinking_mode': self.thinking_mode or '',
             'temperature_override': self.temperature_override,
-            'max_tokens_override': self.max_tokens_override,
-            'created_at': self.created_at.isoformat() if self.created_at else None,
-            'updated_at': self.updated_at.isoformat() if self.updated_at else None,
-            'last_accessed': self.last_accessed.isoformat() if self.last_accessed else None,
-            'last_message_at': self.last_message_at.isoformat() if self.last_message_at else None,
+            'created_at': utc_iso(self.created_at, z=True),
+            'updated_at': utc_iso(self.updated_at, z=True),
+            'last_accessed': utc_iso(self.last_accessed, z=True),
+            'last_message_at': utc_iso(self.last_message_at, z=True),
             'message_count': self.message_count,
             'is_important': self.is_important,
             'folder': self.folder,
             'total_input_tokens': self.total_input_tokens or 0,
             'total_output_tokens': self.total_output_tokens or 0,
             'total_cost_usd': self.total_cost_usd or 0.0,
-            'crew_member_id': self.crew_member_id,
         }
 
 class ChatMessage(Base):
-    """
-    SQLAlchemy model for ChatMessage table.
-    Represents individual chat messages within a session.
-    """
+    """Chat message in a session."""
     __tablename__ = "chat_messages"
     
-    # Primary key - using String to support UUIDs
     id = Column(String, primary_key=True, index=True)
     
-    # Foreign key to Session
     session_id = Column(String, ForeignKey("sessions.id", ondelete="CASCADE"), nullable=False, index=True)
     
-    # Message content
     role = Column(String, nullable=False)
     content = Column(Text, nullable=False)
-    meta_data = Column("metadata", Text, nullable=True)  # JSON string for metrics etc.
+    meta_data = Column("metadata", Text, nullable=True)
 
-    # Timestamp
     timestamp = Column(DateTime, default=utcnow_naive)
     
-    # Relationship to Session
     session = relationship("Session", back_populates="messages")
     
-    # Indexes - optimized composite
     __table_args__ = (
-        Index('ix_messages_session_time', 'session_id', 'timestamp'),  # Composite for efficient message retrieval
+        Index('ix_messages_session_time', 'session_id', 'timestamp'),
     )
+
+class ChatSummary(Base):
+    """One summary per compaction or /recap."""
+    __tablename__ = "chat_summaries"
+
+    id = Column(String, primary_key=True, index=True)
+    session_id = Column(String, ForeignKey("sessions.id", ondelete="CASCADE"), nullable=False, index=True)
+    owner = Column(String, nullable=True, index=True)
+    mode = Column(String, nullable=False, default="auto")
+    status = Column(String, nullable=False, default="active")
+    content = Column(Text, nullable=False, default="")
+    focus = Column(Text, nullable=True)
+    edited = Column(Boolean, default=False)
+    summarized_count = Column(Integer, default=0)
+    message_id = Column(String, nullable=True)
+    covers_until = Column(DateTime, nullable=True)
+    taint = Column(Text, nullable=True)
+    created_at = Column(DateTime, default=utcnow_naive)
+    updated_at = Column(DateTime, default=utcnow_naive)
+
+
+class ChatMessageArchive(Base):
+    """chat_messages rows replaced by a summary; never sent as history."""
+    __tablename__ = "chat_message_archive"
+
+    id = Column(String, primary_key=True)
+    session_id = Column(String, ForeignKey("sessions.id", ondelete="CASCADE"), nullable=False, index=True)
+    summary_id = Column(String, nullable=True, index=True)
+    role = Column(String, nullable=False)
+    content = Column(Text, nullable=False, default="")
+    meta_data = Column("metadata", Text, nullable=True)
+    timestamp = Column(DateTime, nullable=True)
+    archived_at = Column(DateTime, default=utcnow_naive)
+
+    __table_args__ = (
+        Index('ix_message_archive_session_time', 'session_id', 'timestamp'),
+    )
+
 
 class BackgroundToolJob(Base):
     """Durable origin and once-only chat delivery for background tool work."""
@@ -319,29 +469,222 @@ class BackgroundToolJob(Base):
     created_at = Column(DateTime, default=utcnow_naive)
 
 
+class ChatPlan(TimestampMixin, Base):
+    """Plan or checklist kept with its chat."""
+    __tablename__ = "chat_plans"
+    id = Column(String, primary_key=True)
+    session_id = Column(String, ForeignKey("sessions.id", ondelete="CASCADE"), nullable=True, index=True)
+    owner = Column(String, nullable=True, index=True)
+    kind = Column(String, nullable=False, default="plan")
+    status = Column(String, nullable=False, default="proposed", index=True)
+    title = Column(Text, nullable=False, default="")
+    goal = Column(Text, nullable=True)
+    steps = Column(Text, nullable=False, default="[]")
+    risks = Column(Text, nullable=True)
+    notebook_job = Column(Text, nullable=True)
+    wiki_path = Column(Text, nullable=True)
+    note_id = Column(String, nullable=True)
+    version = Column(Integer, nullable=False, default=0, server_default="0")
+    edited_by = Column(String, nullable=True)
+    agent_seen = Column(Integer, nullable=False, default=0, server_default="0")
+    untrusted = Column(Boolean, nullable=False, default=False, server_default="0")
+    pending_change = Column(Text, nullable=True)
+    change_undo = Column(Text, nullable=True)
+    notes = Column(Text, nullable=True)
+    log = Column(Text, nullable=True)
+    user_seen = Column(Text, nullable=True)
+    verify = Column(Text, nullable=True)
+    acceptance = Column(Text, nullable=True)
+    persona = Column(Text, nullable=True)
+
+
+class ChatEvidence(Base):
+    """What a tool call in a chat observed; acceptance ticks cite these ids."""
+    __tablename__ = "chat_evidence"
+    id = Column(String, primary_key=True)
+    session_id = Column(String, ForeignKey("sessions.id", ondelete="CASCADE"), nullable=False, index=True)
+    owner = Column(String, nullable=True, index=True)
+    kind = Column(String, nullable=False)
+    tool = Column(String, nullable=False, default="")
+    subject = Column(String, nullable=False, default="")
+    file_hash = Column(String, nullable=True)
+    times = Column(Text, nullable=True)
+    notes = Column(Text, nullable=True)
+    summary = Column(Text, nullable=False, default="")
+    created_at = Column(DateTime, default=utcnow_naive, nullable=False)
+
+
+class ChatAutonomy(Base):
+    """One row per chat that ever used wakeups or helpers."""
+    __tablename__ = "chat_autonomy"
+    session_id = Column(String, ForeignKey("sessions.id", ondelete="CASCADE"), primary_key=True)
+    owner = Column(String, nullable=True, index=True)
+    plan_auto = Column(Boolean, nullable=False, default=True, server_default="1")
+    paused = Column(Boolean, nullable=False, default=False, server_default="0")
+    day = Column(String, nullable=True)
+    wakeups_today = Column(Integer, nullable=False, default=0, server_default="0")
+    helpers_today = Column(Integer, nullable=False, default=0, server_default="0")
+    idle_in_row = Column(Integer, nullable=False, default=0, server_default="0")
+    failed_in_row = Column(Integer, nullable=False, default=0, server_default="0")
+    next_helper_no = Column(Integer, nullable=False, default=1, server_default="1")
+    last_progress = Column(Text, nullable=True)
+    warning = Column(Text, nullable=True)
+    updated_at = Column(DateTime, default=utcnow_naive, onupdate=utcnow_naive, nullable=False)
+
+
+class ChatWakeup(Base):
+    """A pending (or past) continuation of a chat the agent asked for."""
+    __tablename__ = "chat_wakeups"
+    id = Column(String, primary_key=True)
+    session_id = Column(String, ForeignKey("sessions.id", ondelete="CASCADE"), nullable=False, index=True)
+    owner = Column(String, nullable=True, index=True)
+    kind = Column(String, nullable=False)
+    arg = Column(Text, nullable=True)
+    due_at = Column(DateTime, nullable=True, index=True)
+    note = Column(Text, nullable=False, default="")
+    origin = Column(String, nullable=False, default="agent")
+    status = Column(String, nullable=False, default="pending", index=True)
+    authority_json = Column(Text, nullable=True)
+    request_json = Column(Text, nullable=True)
+    baseline = Column(Text, nullable=True)
+    turn_id = Column(String, nullable=True)
+    attempts = Column(Integer, nullable=False, default=0, server_default="0")
+    reason = Column(Text, nullable=True)
+    created_at = Column(DateTime, default=utcnow_naive, nullable=False)
+    fired_at = Column(DateTime, nullable=True)
+    loop_k = Column(Integer, nullable=True)
+    loop_n = Column(Integer, nullable=True)
+
+
+class ChatHelper(Base):
+    """A background helper (sub-agent) of a chat."""
+    __tablename__ = "chat_helpers"
+    id = Column(String, primary_key=True)
+    session_id = Column(String, ForeignKey("sessions.id", ondelete="CASCADE"), nullable=False, index=True)
+    owner = Column(String, nullable=True, index=True)
+    number = Column(Integer, nullable=False)
+    name = Column(String, nullable=False, default="")
+    task = Column(Text, nullable=False, default="")
+    tools = Column(Text, nullable=True)
+    model_choice = Column(String, nullable=False, default="default")
+    model = Column(String, nullable=True)
+    host = Column(String, nullable=True)
+    plan_id = Column(String, nullable=True)
+    plan_step = Column(Integer, nullable=True)
+    status = Column(String, nullable=False, default="queued", index=True)
+    sync = Column(Boolean, nullable=False, default=False, server_default="0")
+    rounds = Column(Integer, nullable=False, default=0, server_default="0")
+    max_rounds = Column(Integer, nullable=False, default=30)
+    steps = Column(Text, nullable=True)
+    calls = Column(Text, nullable=True)
+    summary = Column(Text, nullable=True)
+    result = Column(Text, nullable=True)
+    error = Column(Text, nullable=True)
+    stopped = Column(Text, nullable=True)
+    approval_id = Column(String, nullable=True)
+    approval = Column(Text, nullable=True)
+    delivered = Column(Boolean, nullable=False, default=False, server_default="0")
+    stop_requested = Column(Boolean, nullable=False, default=False, server_default="0")
+    outside_content = Column(Boolean, nullable=False, default=False, server_default="0")
+    mode = Column(String, nullable=True)
+    created_at = Column(DateTime, default=utcnow_naive, nullable=False)
+    started_at = Column(DateTime, nullable=True)
+    finished_at = Column(DateTime, nullable=True)
+    updated_at = Column(DateTime, default=utcnow_naive, onupdate=utcnow_naive, nullable=False)
+
+
+class ChatAutonomyLog(Base):
+    """Audit trail of wakeups, loops and helpers (Running panel, Lookout)."""
+    __tablename__ = "chat_autonomy_log"
+    id = Column(Integer, primary_key=True, autoincrement=True)
+    session_id = Column(String, ForeignKey("sessions.id", ondelete="CASCADE"), nullable=False, index=True)
+    owner = Column(String, nullable=True, index=True)
+    at = Column(DateTime, default=utcnow_naive, nullable=False, index=True)
+    event = Column(String, nullable=False)
+    ref = Column(String, nullable=True)
+    by = Column(String, nullable=True)
+    detail = Column(Text, nullable=True)
+
+
+class ChatGoal(Base):
+    """Chat goal (src/agent/goals.py); one active per chat."""
+    __tablename__ = "chat_goals"
+    id = Column(String, primary_key=True)
+    session_id = Column(String, ForeignKey("sessions.id", ondelete="CASCADE"), nullable=False, index=True)
+    owner = Column(String, nullable=True, index=True)
+    text = Column(Text, nullable=False, default="")
+    status = Column(String, nullable=False, default="active", index=True)
+    turns = Column(Integer, nullable=False, default=0, server_default="0")
+    idle_turns = Column(Integer, nullable=False, default=0, server_default="0")
+    moved = Column(Boolean, nullable=False, default=False, server_default="0")
+    progress = Column(Text, nullable=True)
+    claim = Column(Text, nullable=True)
+    checked = Column(Text, nullable=True)
+    wait = Column(Text, nullable=True)
+    reason = Column(Text, nullable=True)
+    started_at = Column(DateTime, default=utcnow_naive, nullable=False)
+    ended_at = Column(DateTime, nullable=True)
+    updated_at = Column(DateTime, default=utcnow_naive, onupdate=utcnow_naive, nullable=False)
+
+
+class ChatQueueItem(Base):
+    """Queued chat turn (src/agent/queue.py); one runs at a time."""
+    __tablename__ = "chat_queue_items"
+    id = Column(String, primary_key=True)
+    owner = Column(String, nullable=True, index=True)
+    session_id = Column(String, ForeignKey("sessions.id", ondelete="CASCADE"), nullable=False, index=True)
+    kind = Column(String, nullable=False, default="followup")
+    message = Column(Text, nullable=False, default="")
+    request_json = Column(Text, nullable=True)
+    authority_json = Column(Text, nullable=True)
+    start_kind = Column(String, nullable=False, default="free")
+    start_session_id = Column(String, nullable=True)
+    start_at = Column(DateTime, nullable=True)
+    position = Column(Integer, nullable=False, default=0)
+    status = Column(String, nullable=False, default="queued", index=True)
+    reason = Column(Text, nullable=True)
+    result = Column(Text, nullable=True)
+    digested = Column(Boolean, nullable=False, default=False, server_default="0")
+    created_at = Column(DateTime, default=utcnow_naive, nullable=False)
+    started_at = Column(DateTime, nullable=True)
+    finished_at = Column(DateTime, nullable=True)
+    updated_at = Column(DateTime, default=utcnow_naive, onupdate=utcnow_naive, nullable=False)
+
+
+class ChatQueueState(Base):
+    """per-owner queue switches and last digest."""
+    __tablename__ = "chat_queue_state"
+    owner = Column(String, primary_key=True)
+    paused = Column(Boolean, nullable=False, default=False, server_default="0")
+    paused_reason = Column(Text, nullable=True)
+    hold_clock = Column(String, nullable=True)
+    hold_until = Column(DateTime, nullable=True)
+    digest_clock = Column(String, nullable=True)
+    digest_day = Column(String, nullable=True)
+    tz = Column(String, nullable=True)
+    last_digest = Column(Text, nullable=True)
+    updated_at = Column(DateTime, default=utcnow_naive, onupdate=utcnow_naive, nullable=False)
+
+
 class Document(TimestampMixin, Base):
-    """Living document that the AI can create and edit in-place."""
+    """Living document the AI creates and edits in place."""
     __tablename__ = "documents"
 
     id              = Column(String, primary_key=True, index=True)
     session_id      = Column(String, ForeignKey("sessions.id", ondelete="SET NULL"), nullable=True, index=True)
     title           = Column(String, nullable=False, default="Untitled")
-    language        = Column(String, nullable=True)          # "python", "markdown", "text", etc.
+    language        = Column(String, nullable=True)
     current_content = Column(Text, nullable=False, default="")
     version_count   = Column(Integer, default=1)
     is_active       = Column(Boolean, default=True)
-    # Soft-archive: hidden from the Library's Documents list/search/Tidy until
-    # restored. Distinct from is_active (which tracks "open in a session").
     archived        = Column(Boolean, default=False)
-    # Owner of this document. Documents used to derive ownership from their
-    # linked chat session, but a session can be deleted (session_id → NULL via
-    # SET NULL), orphaning the doc and making it vanish from the owner's
-    # Library + search. Owning the row directly is robust against that.
     owner           = Column(String, nullable=True, index=True)
-    tidy_verdict    = Column(String, nullable=True)        # "keep", "junk", or None (not yet reviewed)
-    # Provenance: if this document was created by opening an email attachment,
-    # these point back to the source email so the "Sign and reply" flow can
-    # thread a response on the original conversation.
+    tidy_verdict    = Column(String, nullable=True)
+    search_text     = Column(Text, nullable=True)
+    tags            = Column(Text, nullable=True, default=None)
+    folder_id       = Column(String, ForeignKey("document_folders.id", ondelete="SET NULL"), nullable=True, index=True)
+    area            = Column(String, nullable=False, default="library", server_default="library", index=True)
+    research_kind   = Column(String, nullable=True)
     source_email_uid         = Column(String, nullable=True)
     source_email_folder      = Column(String, nullable=True)
     source_email_account_id  = Column(String, nullable=True)
@@ -352,36 +695,118 @@ class Document(TimestampMixin, Base):
                            cascade="all, delete-orphan", order_by="DocumentVersion.version_number")
 
 
+def _document_search_text(target) -> None:
+    from core.document_text import visible_text
+    target.search_text = visible_text(target.current_content or "")
+
+
+@event.listens_for(Document, "before_insert")
+def _document_search_text_on_insert(mapper, connection, target):
+    _document_search_text(target)
+
+
+@event.listens_for(Document, "before_update")
+def _document_search_text_on_update(mapper, connection, target):
+    if inspect(target).attrs.current_content.history.has_changes() or target.search_text is None:
+        _document_search_text(target)
+
+
 class DocumentVersion(Base):
-    """Immutable snapshot of a document at a point in time."""
+    """Immutable document snapshot."""
     __tablename__ = "document_versions"
 
     id             = Column(String, primary_key=True, index=True)
     document_id    = Column(String, ForeignKey("documents.id", ondelete="CASCADE"), nullable=False, index=True)
     version_number = Column(Integer, nullable=False)
     content        = Column(Text, nullable=False)
-    summary        = Column(String, nullable=True)     # Edit description
-    source         = Column(String, default="ai")      # "ai" or "user"
+    summary        = Column(String, nullable=True)
+    source         = Column(String, default="ai")
     created_at     = Column(DateTime, default=utcnow_naive)
+    source_msg     = Column(String, nullable=True)
 
     document = relationship("Document", back_populates="versions")
 
 
+@event.listens_for(DocumentVersion, "before_insert")
+def _document_version_turn(mapper, connection, target):
+    if getattr(target, "source_msg", None):
+        return
+    for turn_of in hooks.callbacks("document_version.turn"):
+        try:
+            target.source_msg = turn_of(connection)
+        except Exception:
+            pass
+
+
+class TrustMark(Base):
+    """One Trust window decision (history + Undo)."""
+    __tablename__ = "trust_marks"
+
+    id        = Column(String, primary_key=True)
+    owner     = Column(String, nullable=True, index=True)
+    store     = Column(String, nullable=False, index=True)
+    item_id   = Column(String, nullable=False, index=True)
+    title     = Column(String, nullable=True)
+    action    = Column(String, nullable=False, default="trusted")
+    fp        = Column(String, nullable=True)
+    ref       = Column(String, nullable=True)
+    prev      = Column(Text, nullable=True)
+    at        = Column(DateTime, nullable=False, default=utcnow_naive)
+    undone_at = Column(DateTime, nullable=True)
+
+
+class DocumentComment(Base):
+    """Document comment or reply; root carries anchor."""
+    __tablename__ = "document_comments"
+
+    id          = Column(String, primary_key=True, index=True)
+    document_id = Column(String, ForeignKey("documents.id", ondelete="CASCADE"), nullable=False, index=True)
+    parent_id   = Column(String, nullable=True, index=True)
+    author      = Column(String, nullable=True)
+    author_kind = Column(String, nullable=False, default="user")
+    body        = Column(Text, nullable=False, default="")
+    quote       = Column(Text, nullable=True)
+    prefix      = Column(String, nullable=True)
+    suffix      = Column(String, nullable=True)
+    anchor_offset = Column(Integer, nullable=True)
+    status      = Column(String, nullable=False, default="open")
+    share_link_id = Column(String, nullable=True)
+    created_at  = Column(DateTime, default=utcnow_naive)
+    updated_at  = Column(DateTime, default=utcnow_naive, onupdate=utcnow_naive)
+
+
+class DocumentShareLink(Base):
+    """Revocable read-only share link; only token SHA-256 stored."""
+    __tablename__ = "document_share_links"
+
+    id          = Column(String, primary_key=True, index=True)
+    document_id = Column(String, ForeignKey("documents.id", ondelete="CASCADE"), nullable=False, index=True)
+    token_hash  = Column(String, nullable=False, unique=True, index=True)
+    mode        = Column(String, nullable=False, default="view")
+    created_by  = Column(String, nullable=True)
+    created_at  = Column(DateTime, default=utcnow_naive)
+    expires_at  = Column(DateTime, nullable=True)
+    revoked_at  = Column(DateTime, nullable=True)
+    last_used_at = Column(DateTime, nullable=True)
+
+
 class GalleryAlbum(TimestampMixin, Base):
-    """A photo album/folder."""
+    """Photo album / folder."""
     __tablename__ = "gallery_albums"
 
     id          = Column(String, primary_key=True, index=True)
     name        = Column(String, nullable=False)
     description = Column(Text, default="")
-    cover_id    = Column(String, nullable=True)  # GalleryImage.id for cover photo
+    cover_id    = Column(String, nullable=True)
     owner       = Column(String, nullable=True, index=True)
+    sort        = Column(String, nullable=True)
+    folder      = Column(String, nullable=True)
 
     images = relationship("GalleryImage", back_populates="album")
 
 
 class GalleryImage(TimestampMixin, Base):
-    """Stores metadata for photos and AI-generated images."""
+    """Photo and AI-image metadata."""
     __tablename__ = "gallery_images"
 
     id         = Column(String, primary_key=True, index=True)
@@ -392,25 +817,33 @@ class GalleryImage(TimestampMixin, Base):
     size       = Column(String, nullable=True)
     quality    = Column(String, nullable=True)
     tags       = Column(String, nullable=True, default="")
-    ai_tags    = Column(Text, nullable=True, default="")       # AI-generated tags (comma-separated)
+    ai_tags    = Column(Text, nullable=True, default="")
     session_id = Column(String, ForeignKey("sessions.id", ondelete="SET NULL"), nullable=True, index=True)
     album_id   = Column(String, ForeignKey("gallery_albums.id", ondelete="SET NULL"), nullable=True, index=True)
     owner      = Column(String, nullable=True, index=True)
     is_active  = Column(Boolean, default=True)
     favorite   = Column(Boolean, default=False)
 
-    # File integrity
-    file_hash  = Column(String(64), nullable=True, index=True)  # SHA-256
+    file_hash  = Column(String(64), nullable=True, index=True)
 
-    # EXIF / photo metadata
-    taken_at       = Column(DateTime, nullable=True, index=True)  # EXIF DateTimeOriginal
+    taken_at       = Column(DateTime, nullable=True, index=True)
     camera_make    = Column(String, nullable=True)
     camera_model   = Column(String, nullable=True)
-    gps_lat        = Column(String, nullable=True)  # stored as string for precision
+    gps_lat        = Column(String, nullable=True)
     gps_lng        = Column(String, nullable=True)
     width          = Column(Integer, nullable=True)
     height         = Column(Integer, nullable=True)
-    file_size      = Column(Integer, nullable=True)  # bytes
+    file_size      = Column(Integer, nullable=True)
+
+    vault_path     = Column(String, nullable=True, index=True)
+    source         = Column(String, nullable=True)
+    # Caption author; NULL with caption = untrusted
+    caption_source = Column(String, nullable=True)
+    origin         = Column(String, nullable=True, index=True)
+    animated       = Column(Boolean, nullable=True)
+    album_pos      = Column(Integer, nullable=True)
+    ocr_text       = Column(Text, nullable=True)
+    vision_read_at = Column(DateTime, nullable=True)
 
     session = relationship("Session", backref=backref("gallery_images"))
     album   = relationship("GalleryAlbum", back_populates="images")
@@ -419,50 +852,39 @@ class GalleryImage(TimestampMixin, Base):
         Index('ix_gallery_images_tags', 'tags'),
         Index('ix_gallery_images_model', 'model'),
         Index('ix_gallery_images_active', 'is_active', 'created_at'),
+        Index('ix_gallery_images_hash_source', 'file_hash', 'source', 'is_active'),
     )
 
 
 class EmailAccount(TimestampMixin, Base):
-    """A configured IMAP/SMTP account. Supports multiple accounts per user —
-    exactly one row per owner has is_default=True.
-
-    Security note: imap_password / smtp_password are stored Fernet-encrypted
-    via src/secret_storage.py. The key lives at data/.app_key (mode 0o600,
-    gitignored). Anyone with read access to that file can decrypt every
-    row, so the threat model is "stolen SQLite backup" rather than
-    "process compromise". On first start any legacy plaintext rows are
-    migrated automatically (see _migrate_encrypt_email_passwords).
-    """
+    """IMAP/SMTP account; one is_default per owner. Passwords Fernet-encrypted."""
     __tablename__ = "email_accounts"
 
     id             = Column(String, primary_key=True, index=True)
     owner          = Column(String, nullable=True, index=True)
-    name           = Column(String, nullable=False)  # Display name: "Work", "Personal", etc.
+    name           = Column(String, nullable=False)
     is_default     = Column(Boolean, default=False, nullable=False)
     enabled        = Column(Boolean, default=True, nullable=False)
 
-    # IMAP (receiving)
     imap_host      = Column(String, default="")
     imap_port      = Column(Integer, default=993)
     imap_user      = Column(String, default="")
     imap_password  = Column(String, default="")
     imap_starttls  = Column(Boolean, default=True)
 
-    # SMTP (sending)
     smtp_host      = Column(String, default="")
     smtp_port      = Column(Integer, default=465)
-    smtp_security  = Column(String, default="ssl")  # ssl | starttls | none
+    smtp_security  = Column(String, default="ssl")
     smtp_user      = Column(String, default="")
     smtp_password  = Column(String, default="")
 
     from_address   = Column(String, default="")
-    display_name   = Column(String, nullable=True)   # "Hriday Ranka" — used in From: header
+    display_name   = Column(String, nullable=True)
 
-    # OAuth2 (Google / Google Workspace). Tokens stored encrypted via secret_storage.
-    oauth_provider      = Column(String, nullable=True)   # "google" or None
-    oauth_access_token  = Column(String, nullable=True)   # encrypted
-    oauth_refresh_token = Column(String, nullable=True)   # encrypted
-    oauth_token_expiry  = Column(String, nullable=True)   # unix timestamp string
+    oauth_provider      = Column(String, nullable=True)
+    oauth_access_token  = Column(String, nullable=True)
+    oauth_refresh_token = Column(String, nullable=True)
+    oauth_token_expiry  = Column(String, nullable=True)
 
     __table_args__ = (
         Index('ix_email_accounts_owner_default', 'owner', 'is_default'),
@@ -470,15 +892,7 @@ class EmailAccount(TimestampMixin, Base):
 
 
 class EmailAccountOwnerLock(Base):
-    """Durable per-owner mutex for email-account default mutations.
-
-    Row-locking databases serialize mutations by locking this row before they
-    inspect or stage EmailAccount changes.  SQLite uses ``BEGIN IMMEDIATE``
-    instead, because it ignores ``SELECT ... FOR UPDATE``; keeping the table in
-    the shared metadata still makes the non-SQLite path available without a
-    separate migration.  The empty key represents the normalized legacy /
-    unconfigured scope shared by ``owner IS NULL`` and ``owner = ''`` rows.
-    """
+    """Durable per-owner mutex for default-account changes."""
     __tablename__ = "email_account_owner_locks"
 
     owner_key = Column(String, primary_key=True)
@@ -497,11 +911,6 @@ _EMAIL_ACCOUNT_DEFAULT_INDEX_DDL = {
 }
 
 
-# SQLAlchemy cannot express one portable partial, functional index across the
-# two supported database families.  Register dialect-specific DDL so fresh
-# databases get the invariant as part of create_all(); the startup migration
-# below installs the same index on existing databases after normalizing legacy
-# duplicate rows.
 for _dialect_name, _index_ddl in _EMAIL_ACCOUNT_DEFAULT_INDEX_DDL.items():
     event.listen(
         EmailAccount.__table__,
@@ -511,15 +920,7 @@ for _dialect_name, _index_ddl in _EMAIL_ACCOUNT_DEFAULT_INDEX_DDL.items():
 
 
 def lock_email_account_owner_mutations(db, *owners: str) -> None:
-    """Lock normalized email-account owner scopes in canonical order.
-
-    ``NULL`` and the empty string are one legacy/single-user owner partition,
-    matching the unique default-account index.  SQLite has only a database
-    writer reservation, while row-locking databases use durable mutex rows.
-    Sorting all requested owner keys keeps multi-owner operations such as user
-    rename from deadlocking with another mutation that requests the same keys
-    in the opposite order.
-    """
+    """Lock owner scopes in sorted order (no deadlock). NULL and "" one scope."""
     from sqlalchemy.exc import IntegrityError
 
     owner_keys = sorted({owner or "" for owner in owners} or {""})
@@ -543,8 +944,6 @@ def lock_email_account_owner_mutations(db, *owners: str) -> None:
                 db.flush()
                 inserted = True
         except IntegrityError:
-            # A competing transaction created the mutex row first.  Once its
-            # insert commits, lock that durable row before touching accounts.
             pass
 
         if not inserted:
@@ -557,145 +956,96 @@ def lock_email_account_owner_mutations(db, *owners: str) -> None:
 
 
 class ModelEndpoint(TimestampMixin, Base):
-    """Admin-configured model endpoints. Models are auto-discovered via /v1/models."""
     __tablename__ = "model_endpoints"
 
     id = Column(String, primary_key=True, index=True)
-    name = Column(String, nullable=False)          # Display label, e.g. "Local vLLM", "OpenRouter"
-    base_url = Column(String, nullable=False)      # Base URL, e.g. "http://localhost:8002/v1"
-    api_key = Column(EncryptedText, nullable=True)  # Optional provider API key, encrypted at rest
+    name = Column(String, nullable=False)
+    base_url = Column(String, nullable=False)
+    api_key = Column(EncryptedText, nullable=True)
     is_enabled = Column(Boolean, default=True)
-    hidden_models = Column(Text, nullable=True)    # JSON list of model IDs that failed probing
-    cached_models = Column(Text, nullable=True)    # JSON list of last-known model IDs (avoids probe on list)
-    pinned_models = Column(Text, nullable=True)    # JSON list of admin-pinned model IDs (manual, may not appear in /v1/models)
-    model_type = Column(String, nullable=True, default="llm")  # "llm" or "image"
-    # auto = classify by URL; local = self-hosted server; api/proxy = external
-    # OpenAI-compatible API even when reachable through a private/tailnet IP.
+    hidden_models = Column(Text, nullable=True)
+    cached_models = Column(Text, nullable=True)
+    pinned_models = Column(Text, nullable=True)
+    model_type = Column(String, nullable=True, default="llm")
     endpoint_kind = Column(String, nullable=True, default="auto")
-    # auto = background refresh with TTL/backoff; manual/disabled = cached-first
-    # only unless an explicit endpoint probe is requested.
     model_refresh_mode = Column(String, nullable=True, default="auto")
     model_refresh_interval = Column(Integer, nullable=True, default=None)
     model_refresh_timeout = Column(Integer, nullable=True, default=None)
-    # Whether models on this endpoint accept OpenAI-style function
-    # schemas + emit `tool_calls`. Auto-detected at Cookbook auto-
-    # register time from `--enable-auto-tool-choice` in the serve cmd;
-    # can be toggled per-endpoint in the UI. NULL = unknown, falls
-    # back to the model-name keyword heuristic in agent_loop.py.
     supports_tools = Column(Boolean, nullable=True, default=None)
-    # JSON object: model id -> native tool schema surface preference.
-    # Values: none, compact, full. Missing key = legacy automatic behavior.
     model_tool_modes = Column(Text, nullable=True)
-    # Per-user ownership. NULL = legacy/shared (visible to every user) — this
-    # is the historical default. When non-null, the model picker only shows
-    # the endpoint to that user (admins always see everything).
     owner = Column(String, nullable=True, index=True)
-    # Optional OAuth/session-backed credential row. Used by subscription-backed
-    # providers that need refresh tokens instead of a static API key.
-    provider_auth_id = Column(String, nullable=True, index=True)
 
-
-class ProviderAuthSession(TimestampMixin, Base):
-    """Encrypted OAuth/session credentials for refresh-aware model providers."""
-    __tablename__ = "provider_auth_sessions"
-
-    id = Column(String, primary_key=True, index=True)
-    provider = Column(String, nullable=False, index=True)
-    owner = Column(String, nullable=True, index=True)
-    label = Column(String, nullable=True)
-    base_url = Column(String, nullable=False)
-    access_token = Column(EncryptedText, nullable=True)
-    refresh_token = Column(EncryptedText, nullable=True)
-    last_refresh = Column(DateTime, nullable=True)
-    auth_mode = Column(String, nullable=True)
 
 class McpServer(TimestampMixin, Base):
-    """Admin-configured MCP (Model Context Protocol) tool servers."""
+    """Admin MCP tool servers."""
     __tablename__ = "mcp_servers"
 
     id = Column(String, primary_key=True, index=True)
     name = Column(String, nullable=False)
-    transport = Column(String, nullable=False, default="stdio")  # "stdio" or "sse"
-    command = Column(String, nullable=True)      # For stdio: executable path
-    args = Column(Text, nullable=True)           # JSON array of command args
-    env = Column(Text, nullable=True)            # JSON object of env vars
-    url = Column(String, nullable=True)          # For SSE: server URL
+    transport = Column(String, nullable=False, default="stdio")
+    command = Column(String, nullable=True)
+    args = Column(Text, nullable=True)
+    env = Column(Text, nullable=True)
+    url = Column(String, nullable=True)
     is_enabled = Column(Boolean, default=True)
-    oauth_config = Column(Text, nullable=True)   # JSON: provider, keys_file, token_file, scopes
-    disabled_tools = Column(Text, nullable=True)  # JSON array of tool names to hide from LLM
-    oauth_tokens = Column(EncryptedText, nullable=True)  # JSON {tokens, client_info} for generic MCP OAuth, encrypted at rest
-
-
-class Comparison(TimestampMixin, Base):
-    """Stores A/B model comparison results."""
-    __tablename__ = "comparisons"
-
-    id = Column(String, primary_key=True, index=True)
-    session_id = Column(String, nullable=True)     # Parent session context (optional)
-    owner = Column(String, nullable=True, index=True)  # username
-    prompt = Column(Text, nullable=False)
-    model_a = Column(String, nullable=False)
-    model_b = Column(String, nullable=False)
-    endpoint_a = Column(String, nullable=False)
-    endpoint_b = Column(String, nullable=False)
-    response_a = Column(Text, nullable=True)
-    response_b = Column(Text, nullable=True)
-    metrics_a = Column(Text, nullable=True)         # JSON string
-    metrics_b = Column(Text, nullable=True)         # JSON string
-    winner = Column(String, nullable=True)           # "a", "b", "tie", or null
-    is_blind = Column(Boolean, default=True)
-    blind_mapping = Column(Text, nullable=True)      # JSON: {"left": "a"/"b", "right": "a"/"b"}
-    voted_at = Column(DateTime, nullable=True)
-
-    __table_args__ = (
-        Index('ix_comparisons_voted_at', 'voted_at'),
-    )
+    oauth_config = Column(Text, nullable=True)
+    disabled_tools = Column(Text, nullable=True)
+    oauth_tokens = Column(EncryptedText, nullable=True)
+    request_headers = Column(EncryptedText, nullable=True)
 
 
 class Signature(TimestampMixin, Base):
-    """User-saved visual signatures (image stamps).
-
-    Reusable across PDF form filling, email composition, and document editing.
-    `data_png` is a base64-encoded PNG (no `data:` prefix). The SVG vector
-    column is reserved for future smooth vector storage. Both are stored
-    Fernet-encrypted at rest (see EncryptedText / src.secret_storage); a
-    handwritten signature is sensitive, so it must never sit plaintext in the
-    DB file. Existing rows are migrated automatically on startup.
-    """
+    """Saved signature images; Fernet-encrypted at rest."""
     __tablename__ = "signatures"
 
     id = Column(String, primary_key=True, index=True)
     owner = Column(String, nullable=True, index=True)
     name = Column(String, nullable=False, default="Signature")
-    data_png = Column(EncryptedText, nullable=False)   # base64 PNG, encrypted at rest
+    data_png = Column(EncryptedText, nullable=False)
     width = Column(Integer, nullable=True)
     height = Column(Integer, nullable=True)
-    svg = Column(EncryptedText, nullable=True)         # vector signature, encrypted at rest
+    svg = Column(EncryptedText, nullable=True)
 
 
 class ApiToken(TimestampMixin, Base):
-    """API tokens for external integrations (n8n, Make, etc.)."""
+    """API tokens for integrations (n8n, Make, ...)."""
     __tablename__ = "api_tokens"
 
     id = Column(String, primary_key=True, index=True)
     owner = Column(String, nullable=True, index=True)
     name = Column(String, nullable=False)
     token_hash = Column(String, nullable=False)
-    token_prefix = Column(String, nullable=False)  # first 8 chars for display
+    token_prefix = Column(String, nullable=False)
     scopes = Column(String, nullable=False, default="chat")
     is_active = Column(Boolean, default=True)
     last_used_at = Column(DateTime, nullable=True)
 
 
+class DeviceSession(TimestampMixin, Base):
+    """Native client long-lived login; only token hash stored."""
+    __tablename__ = "device_sessions"
+
+    id = Column(String, primary_key=True, index=True)
+    owner = Column(String, nullable=False, index=True)
+    name = Column(String, nullable=False, default="")
+    platform = Column(String, nullable=False, default="")
+    app_version = Column(String, nullable=False, default="")
+    last_seen_at = Column(DateTime, nullable=True)
+    last_ip = Column(String, nullable=True)
+    token_prefix = Column(String, nullable=False, index=True)
+    token_hash = Column(String, nullable=False)
+    revoked_at = Column(DateTime, nullable=True)
+
+
 class Webhook(TimestampMixin, Base):
-    """Outgoing webhooks fired on events."""
+    """Outgoing event webhooks."""
     __tablename__ = "webhooks"
 
     id = Column(String, primary_key=True, index=True)
     name = Column(String, nullable=False)
     url = Column(String, nullable=False)
-    secret = Column(String, nullable=True)  # HMAC-SHA256 signing secret
-    events = Column(String, nullable=False)  # comma-separated event types
+    secret = Column(EncryptedText, nullable=True)
+    events = Column(String, nullable=False)
     is_active = Column(Boolean, default=True)
     last_triggered_at = Column(DateTime, nullable=True)
     last_status_code = Column(Integer, nullable=True)
@@ -703,7 +1053,7 @@ class Webhook(TimestampMixin, Base):
 
 
 class UserTool(TimestampMixin, Base):
-    """User-created sandboxed mini-apps/tools."""
+    """User sandboxed mini-apps."""
     __tablename__ = "user_tools"
 
     id            = Column(String, primary_key=True, index=True)
@@ -711,9 +1061,9 @@ class UserTool(TimestampMixin, Base):
     description   = Column(Text, nullable=True)
     icon          = Column(String, nullable=True, default="")
     html_content  = Column(Text, nullable=False)
-    scope         = Column(String, nullable=False, default="global")  # "global" or session_id
+    scope         = Column(String, nullable=False, default="global")
     session_id    = Column(String, ForeignKey("sessions.id", ondelete="SET NULL"), nullable=True)
-    owner         = Column(String, nullable=True, index=True)      # username
+    owner         = Column(String, nullable=True, index=True)
     is_pinned     = Column(Boolean, default=False)
     is_active     = Column(Boolean, default=True)
     version       = Column(Integer, default=1)
@@ -728,7 +1078,7 @@ class UserTool(TimestampMixin, Base):
 
 
 class UserToolData(Base):
-    """Key-value storage for user tool persistent data."""
+    """Key-value data for user tools."""
     __tablename__ = "user_tool_data"
 
     id         = Column(Integer, primary_key=True, autoincrement=True)
@@ -745,103 +1095,117 @@ class UserToolData(Base):
     )
 
 
-class CrewMember(TimestampMixin, Base):
-    """A custom AI persona ('crew member') with its own personality, model, tools, and memory scope."""
-    __tablename__ = "crew_members"
-
-    id            = Column(String, primary_key=True, index=True)
-    owner         = Column(String, nullable=True, index=True)
-    name          = Column(String, nullable=False)
-    avatar        = Column(String, nullable=True)
-    user_name     = Column(String, nullable=True)          # what they call the user
-    personality   = Column(Text, nullable=True)             # system prompt
-    model         = Column(String, nullable=True)
-    endpoint_url  = Column(String, nullable=True)
-    greeting      = Column(Text, nullable=True)
-    enabled_tools = Column(Text, nullable=True)             # JSON array or "all"
-    session_id    = Column(String, ForeignKey("sessions.id", ondelete="SET NULL"), nullable=True)
-    is_active     = Column(Boolean, default=True)
-    sort_order    = Column(Integer, default=0)
-    is_default_assistant = Column(Boolean, default=False)   # singleton per-owner "personal assistant"
-    timezone      = Column(String, nullable=True)           # IANA tz name (e.g. "America/New_York") for scheduled check-ins
-
-    session = relationship("Session", foreign_keys=[session_id],
-                           backref=backref("crew_member", uselist=False))
-
-
-class ScheduledTask(TimestampMixin, Base):
-    """A recurring or one-off task — LLM-powered or direct action, time or event triggered."""
-    __tablename__ = "scheduled_tasks"
+class Automation(TimestampMixin, Base):
+    """Automation: LLM or action, time or event triggered."""
+    __tablename__ = "automations"
 
     id             = Column(String, primary_key=True, index=True)
     owner          = Column(String, nullable=True, index=True)
-    name           = Column(String, nullable=False, default="Untitled Task")
-    prompt         = Column(Text, nullable=True)              # LLM prompt (for task_type="llm")
-    request_authority_json = Column(Text, nullable=True)       # server-only admitted request snapshot
-    task_type      = Column(String, default="llm")            # "llm" | "action"
-    action         = Column(String, nullable=True)            # builtin action name (for task_type="action")
-    schedule       = Column(String, nullable=True)            # "once", "daily", "weekly", "monthly"
-    scheduled_time = Column(String, nullable=True)            # "HH:MM" (24h, stored UTC)
-    scheduled_day  = Column(Integer, nullable=True)           # day-of-week 0=Mon for weekly, day-of-month for monthly
-    scheduled_date = Column(DateTime, nullable=True)          # exact datetime for "once"
-    trigger_type   = Column(String, default="schedule")       # "schedule" | "event"
-    trigger_event  = Column(String, nullable=True)            # e.g. "session_created", "message_sent"
-    trigger_count  = Column(Integer, nullable=True)           # fire every N events
-    trigger_counter = Column(Integer, default=0)              # current count toward trigger_count
+    name           = Column(String, nullable=False, default="Untitled automation")
+    prompt         = Column(Text, nullable=True)
+    request_authority_json = Column(Text, nullable=True)
+    automation_type      = Column(String, default="llm")
+    action         = Column(String, nullable=True)
+    schedule       = Column(String, nullable=True)
+    scheduled_time = Column(String, nullable=True)
+    scheduled_day  = Column(Integer, nullable=True)
+    scheduled_date = Column(DateTime, nullable=True)
+    trigger_type   = Column(String, default="schedule")
+    trigger_event  = Column(String, nullable=True)
+    trigger_count  = Column(Integer, nullable=True)
+    trigger_counter = Column(Integer, default=0)
     next_run       = Column(DateTime, nullable=True, index=True)
     last_run       = Column(DateTime, nullable=True)
-    status         = Column(String, default="active")         # "active", "paused", "completed"
-    output_target  = Column(String, default="session")        # "session" (extensible later)
+    status         = Column(String, default="active")
+    output_target  = Column(String, default="inbox")
     session_id     = Column(String, ForeignKey("sessions.id", ondelete="SET NULL"), nullable=True)
     model          = Column(String, nullable=True)
     endpoint_url   = Column(String, nullable=True)
     run_count      = Column(Integer, default=0)
 
-    cron_expression = Column(String, nullable=True)           # cron string e.g. "*/5 * * * *"
-    then_task_id   = Column(String, ForeignKey("scheduled_tasks.id", ondelete="SET NULL"), nullable=True)
-    webhook_token  = Column(String, nullable=True, unique=True)
-    crew_member_id = Column(String, nullable=True)     # optional link to crew_members.id
-    # character_id historically referenced an agent_characters table that was
-    # never actually created. Keep the column for schema compatibility but
-    # drop the ForeignKey so SQLAlchemy table sort doesn't fail on flush.
+    cron_expression = Column(String, nullable=True)
+    then_automation_id   = Column(String, ForeignKey("automations.id", ondelete="SET NULL"), nullable=True)
+    webhook_token  = Column(EncryptedText, nullable=True)
+    # no ForeignKey: table never existed
     character_id   = Column(String, nullable=True)
-    max_steps      = Column(Integer, nullable=True)       # max agent loop iterations (null=unlimited)
-    email_results  = Column(Boolean, default=True)        # email results to character.email_to
-    notifications_enabled = Column(Boolean, default=True) # per-task on/off for completion notifications
+    max_steps      = Column(Integer, nullable=True)
+    email_results  = Column(Boolean, default=True)
+    notifications_enabled = Column(Boolean, default=True)
+    needs_you        = Column(Boolean, default=True)
+    max_retries      = Column(Integer, default=2)
+    retry_delays_min = Column(String, default="5,15")
+    retry_attempt    = Column(Integer, default=0)
+    state_json       = Column(Text, nullable=True)
+    hop_count        = Column(Integer, default=0)
+    max_hops         = Column(Integer, default=10)
+    tool_families    = Column(Text, nullable=True)
+    use_memory       = Column(Boolean, default=False)
+    trigger_payload  = Column(Text, nullable=True)
+    builtin_customized = Column(Boolean, default=False)
+    created_via      = Column(String, nullable=True)
+    tool_names       = Column(Text, nullable=True)
+    outside_tools    = Column(String, nullable=True, default="review")
+    pending_trigger  = Column(Integer, default=0)
+    event_filter     = Column(Text, nullable=True)
+    approval_rules   = Column(Text, nullable=True)
+    monitor_json     = Column(Text, nullable=True)
+    monitor_state    = Column(Text, nullable=True)
+    monitor_review   = Column(Text, nullable=True)
+    research_spec    = Column(Text, nullable=True)
+    research_watch   = Column(Text, nullable=True)
+    save_to          = Column(String, nullable=True)
+    last_success_at  = Column(DateTime, nullable=True)
+    consecutive_failures = Column(Integer, default=0)
+    alert_after_failures = Column(Integer, nullable=True)
+    mute_until       = Column(DateTime, nullable=True)
+    mute_until_success = Column(Boolean, nullable=True)
+    unreachable_since = Column(DateTime, nullable=True)
+    category         = Column(String, nullable=True)
+    tags             = Column(Text, nullable=True)
+    # Autosaved form (paused, never runs until Create)
+    is_draft         = Column(Boolean, nullable=False, default=False, server_default="0")
+    keep_runs        = Column(Integer, nullable=True)
+    task_filter      = Column(String, nullable=True)
+    format_guide     = Column(String, nullable=True)
+    trigger_window   = Column(Text, nullable=True)
+    trigger_offset   = Column(Integer, nullable=True)
+    trigger_expect   = Column(Text, nullable=True)
+    expect_state     = Column(Text, nullable=True)
+    run_mode         = Column(String, nullable=True)
+    trigger_batch    = Column(Text, nullable=True)
+    self_check       = Column(Boolean, nullable=True)
+    output_checks    = Column(Text, nullable=True)
+    no_repeats       = Column(Boolean, nullable=True)
+    reported_items   = deferred(Column(Text, nullable=True))
+    lessons          = Column(Text, nullable=True)
+    lessons_rejected = Column(Text, nullable=True)
+    version          = Column(Integer, nullable=True)
+    gather_context   = Column(Boolean, nullable=True)
+    reply_note       = Column(String, nullable=True)
+    since_viewed     = Column(Boolean, nullable=True)
+    overnight        = Column(Boolean, nullable=True)
+    trigger_folder   = Column(Text, nullable=True)
 
-    session = relationship("Session", backref=backref("scheduled_tasks", cascade="save-update, merge"))
-    then_task = relationship("ScheduledTask", remote_side=[id], foreign_keys=[then_task_id])
+    session = relationship("Session", backref=backref("automations", cascade="save-update, merge"))
+    then_automation = relationship("Automation", remote_side=[id], foreign_keys=[then_automation_id])
 
     __table_args__ = (
-        Index('ix_scheduled_tasks_due', 'status', 'next_run'),
-        Index('ix_scheduled_tasks_event', 'trigger_type', 'trigger_event', 'status'),
+        Index('ix_automations_due', 'status', 'next_run'),
+        Index('ix_automations_event', 'trigger_type', 'trigger_event', 'status'),
     )
 
 
 class EditorDraft(TimestampMixin, Base):
-    """Persisted in-progress gallery-editor session — layered project state
-    that the user can close and reopen later. Stores the full layer payload
-    as JSON (with base64-encoded PNG dataURLs per layer) plus a small
-    thumbnail for the landing-screen list.
-    """
+    """Saved gallery-editor session: layers JSON (base64 PNGs) + list thumbnail."""
     __tablename__ = "editor_drafts"
 
     id              = Column(String, primary_key=True, index=True)
     owner           = Column(String, nullable=True, index=True)
     name            = Column(String, nullable=False, default="Untitled")
-    # If the draft was opened FROM a gallery photo, point back at it so we
-    # can show "Resuming edit of <photo>" and so reopening that photo picks
-    # up the same draft rather than starting fresh.
     source_image_id = Column(String, nullable=True, index=True)
     width           = Column(Integer, nullable=True)
     height          = Column(Integer, nullable=True)
-    # Full draft body — layer pixels (base64 PNG dataURLs), offsets,
-    # opacities, visibility, active id, next id, etc. Kept as TEXT/JSON so
-    # we don't have to re-shape the model every time the editor adds a
-    # new piece of state.
     payload         = Column(Text, nullable=False, default="")
-    # Tiny preview (data URL, ~128px wide) for the landing list. Stored
-    # inline so the list endpoint can return everything in one shot.
     thumbnail       = Column(Text, nullable=True)
     is_active       = Column(Boolean, default=True)
 
@@ -850,37 +1214,96 @@ class EditorDraft(TimestampMixin, Base):
     )
 
 
-class TaskRun(Base):
-    """Record of a single execution of a ScheduledTask."""
-    __tablename__ = "task_runs"
+class AutomationRun(Base):
+    """One Automation execution."""
+    __tablename__ = "automation_runs"
 
     id          = Column(String, primary_key=True, index=True)
-    task_id     = Column(String, ForeignKey("scheduled_tasks.id", ondelete="CASCADE"), nullable=False)
+    automation_id     = Column(String, ForeignKey("automations.id", ondelete="CASCADE"), nullable=False)
     started_at  = Column(DateTime, nullable=False, default=utcnow_naive)
     finished_at = Column(DateTime, nullable=True)
-    status      = Column(String, default="running")  # "running", "success", "error"
+    status      = Column(String, default="running")
     result      = Column(Text, nullable=True)
     error       = Column(Text, nullable=True)
     tokens_used = Column(Integer, nullable=True)
-    steps       = Column(Text, nullable=True)             # JSON log of agent tool calls
-    model       = Column(String, nullable=True)           # model that actually ran (resolved at execution)
+    steps       = Column(Text, nullable=True)
+    model       = Column(String, nullable=True)
+    attempt         = Column(Integer, nullable=True)
+    delivery_status = Column(String, nullable=True)
+    tool_failures   = Column(Text, nullable=True)
+    duration_ms     = Column(Integer, nullable=True)
+    waiting_reason  = Column(String, nullable=True)
+    warnings        = Column(Text, nullable=True)
+    details         = Column(Text, nullable=True)
+    dismissed_at    = Column(DateTime, nullable=True)
+    dry_run         = Column(Boolean, nullable=True)
+    replay_of       = Column(String, nullable=True)
+    trigger_input   = deferred(Column(Text, nullable=True))  # lists never load it
+    version         = Column(Integer, nullable=True)
 
-    task = relationship("ScheduledTask", backref=backref("runs", cascade="all, delete-orphan",
-                        order_by="TaskRun.started_at.desc()"))
+    automation = relationship("Automation", backref=backref("runs", cascade="all, delete-orphan",
+                        order_by="AutomationRun.started_at.desc()"))
 
     __table_args__ = (
-        Index('ix_task_runs_task', 'task_id', 'started_at'),
+        Index('ix_automation_runs_automation', 'automation_id', 'started_at'),
     )
 
 
+class AutomationVersion(Base):
+    """One saved definition of an automation (src/automations/versions.py)."""
+    __tablename__ = "automation_versions"
+
+    id            = Column(Integer, primary_key=True, autoincrement=True)
+    automation_id = Column(String, nullable=False, index=True)
+    owner         = Column(String, nullable=True)
+    number        = Column(Integer, nullable=False)
+    source        = Column(String, nullable=True)
+    note          = Column(String, nullable=True)
+    snapshot      = Column(Text, nullable=False)
+    created_at    = Column(DateTime, nullable=False, default=utcnow_naive)
+
+    __table_args__ = (
+        Index('ix_automation_versions_number', 'automation_id', 'number'),
+    )
+
+
+class AutomationRunTrash(Base):
+    """Cleared automation runs (restorable)."""
+    __tablename__ = "automation_run_trash"
+
+    id         = Column(String, primary_key=True, index=True)
+    owner      = Column(String, nullable=True, index=True)
+    automation_id    = Column(String, nullable=False, index=True)
+    automation_name  = Column(String, nullable=True)
+    count      = Column(Integer, nullable=False, default=0)
+    oldest_at  = Column(DateTime, nullable=True)
+    newest_at  = Column(DateTime, nullable=True)
+    rows_json  = Column(Text, nullable=False)
+    trashed_at = Column(DateTime, nullable=False, default=utcnow_naive)
+
+
+class AutomationTrash(Base):
+    """Deleted automation in Trash."""
+    __tablename__ = "automation_trash"
+
+    id         = Column(String, primary_key=True, index=True)
+    owner      = Column(String, nullable=True, index=True)
+    automation_id    = Column(String, nullable=False, index=True)
+    automation_name  = Column(String, nullable=True)
+    automation_json  = Column(Text, nullable=False)
+    runs_json  = Column(Text, nullable=False, default="[]")
+    links_json = Column(Text, nullable=False, default="[]")
+    trashed_at = Column(DateTime, nullable=False, default=utcnow_naive)
+
+
 class NotificationLog(Base):
-    """Persisted task notifications, including completion and error text."""
+    """Automation notifications incl. completion / error text."""
     __tablename__ = "notification_logs"
 
     id         = Column(String, primary_key=True, index=True)
     owner      = Column(String, nullable=True, index=True)
-    task_name  = Column(String, nullable=False)
-    task_id    = Column(String, nullable=True, index=True)
+    automation_name  = Column(String, nullable=False)
+    automation_id    = Column(String, nullable=True, index=True)
     status     = Column(String, nullable=False, default="success")
     body       = Column(Text, nullable=True)
     timestamp  = Column(DateTime, nullable=False, default=utcnow_naive, index=True)
@@ -890,793 +1313,132 @@ class NotificationLog(Base):
     )
 
 
+class NotificationFeedItem(Base):
+    """Stored notification feed; ``id`` only grows (client cursors)."""
+    __tablename__ = "notification_feed"
+
+    id         = Column(Integer, primary_key=True, autoincrement=True)
+    owner      = Column(String, nullable=True, index=True)
+    source     = Column(String, nullable=False, default="automation")
+    title      = Column(String, nullable=False, default="")
+    body       = Column(Text, nullable=True)
+    status     = Column(String, nullable=False, default="success")
+    automation_id    = Column(String, nullable=True)
+    automation_type  = Column(String, nullable=True)
+    chat_id    = Column(String, nullable=True)
+    item_id    = Column(String, nullable=True)
+    url        = Column(String, nullable=True)
+    kind       = Column(String, nullable=True)
+    web        = Column(Boolean, nullable=False, default=True)
+    app        = Column(Boolean, nullable=False, default=False)
+    data       = Column(Text, nullable=True)
+    read_at    = Column(DateTime, nullable=True)
+    quiet      = Column(Boolean, nullable=False, default=False)
+    created_at = Column(DateTime, nullable=False, default=utcnow_naive, index=True)
+
+    __table_args__ = (
+        Index('ix_notification_feed_owner_id', 'owner', 'id'),
+        # ids never reused: client cursors stay valid
+        {"sqlite_autoincrement": True},
+    )
+
+
+class UserMessage(Base):
+    """Messages: what Outis sent the user with ``send_user`` (automations, chats, ...); markdown body, read /
+    archived state (src/messages/)."""
+    __tablename__ = "user_messages"
+
+    id          = Column(String, primary_key=True, index=True)
+    owner       = Column(String, nullable=False, default="", index=True)
+    source_kind = Column(String, nullable=False, default="automation")
+    source_id   = Column(String, nullable=True, index=True)
+    source_name = Column(String, nullable=False, default="")
+    run_id      = Column(String, nullable=True, index=True)
+    body        = Column(Text, nullable=False, default="")
+    attachments = Column(Text, nullable=True)
+    questions   = Column(Text, nullable=True)
+    answers     = Column(Text, nullable=True)
+    answered_at = Column(DateTime, nullable=True)
+    read_at     = Column(DateTime, nullable=True)
+    archived_at = Column(DateTime, nullable=True)
+    created_at  = Column(DateTime, nullable=False, default=utcnow_naive, index=True)
+
+    __table_args__ = (
+        Index('ix_user_messages_owner_time', 'owner', 'created_at'),
+    )
+
+
+class PushSubscription(Base):
+    """owner's Web Push endpoint + keys."""
+    __tablename__ = "push_subscriptions"
+
+    id           = Column(String, primary_key=True, index=True)
+    owner        = Column(String, nullable=False, index=True)
+    device_id    = Column(String, nullable=True, index=True)
+    endpoint     = Column(Text, nullable=False, unique=True)
+    p256dh       = Column(String, nullable=False)
+    auth         = Column(String, nullable=False)
+    created_at   = Column(DateTime, nullable=False, default=utcnow_naive)
+    last_sent_at = Column(DateTime, nullable=True)
+    last_error   = Column(String, nullable=True)
+
+
 class Memory(Base):
-    """
-    SQLAlchemy model for Memory table.
-    Represents persistent memory entries with metadata.
-    """
+    """Persistent memory entry."""
     __tablename__ = "memories"
     
-    # Primary key
     id = Column(String, primary_key=True, index=True)
     
-    # Memory content
     text = Column(Text, nullable=False)
     
-    # Categorization
     category = Column(String, default='fact')
     source = Column(String, default='user')
 
-    # Owner (username)
     owner = Column(String, nullable=True, index=True)
 
-    # Reference to session (nullable)
     session_id = Column(String, ForeignKey("sessions.id", ondelete="SET NULL"), nullable=True, index=True)
 
-    # Timestamp as Unix timestamp
     timestamp = Column(Integer, default=lambda: int(utcnow_naive().timestamp()))
 
-    # Relationship to Session
     session = relationship("Session", backref="memories")
 
-    # Indexes - optimized composites
     __table_args__ = (
-        Index('ix_memories_lookup', 'category', 'timestamp'),  # Composite for category-based queries
-        Index('ix_memories_session', 'session_id', 'timestamp'),  # Composite for session-based queries
+        Index('ix_memories_lookup', 'category', 'timestamp'),
+        Index('ix_memories_session', 'session_id', 'timestamp'),
     )
 
-def _migrate_add_last_message_at_column():
-    """Add last_message_at to sessions + backfill from the latest message
-    timestamp per session (fallback to last_accessed / created_at when a
-    session has no messages). Idempotent: column-add is guarded, and the
-    backfill only touches rows where last_message_at is still NULL so it
-    won't clobber live values on later restarts."""
-    import sqlite3
-    db_path = DATABASE_URL.replace("sqlite:///", "")
-    if not os.path.exists(db_path):
-        return
-    conn = None
-    try:
-        conn = sqlite3.connect(db_path)
-        cursor = conn.execute("PRAGMA table_info(sessions)")
-        columns = [row[1] for row in cursor.fetchall()]
-        if "last_message_at" not in columns:
-            conn.execute("ALTER TABLE sessions ADD COLUMN last_message_at DATETIME")
-        # Backfill any NULL rows: newest message timestamp, else last_accessed,
-        # else created_at. Only fills NULLs so it's safe on every startup.
-        conn.execute(
-            """
-            UPDATE sessions
-               SET last_message_at = COALESCE(
-                   (SELECT MAX(timestamp) FROM chat_messages
-                     WHERE chat_messages.session_id = sessions.id),
-                   last_accessed,
-                   created_at
-               )
-             WHERE last_message_at IS NULL
-            """
-        )
-        conn.execute(
-            "CREATE INDEX IF NOT EXISTS ix_sessions_last_message_at "
-            "ON sessions(archived, last_message_at)"
-        )
-        conn.commit()
-        logging.getLogger(__name__).info("Migrated: added + backfilled 'last_message_at' on sessions")
-    except Exception as e:
-        logging.getLogger(__name__).warning(f"last_message_at migration failed: {e}")
-    finally:
-        try:
-            conn.close()
-        except Exception:
-            pass
 
-def _migrate_add_memory_extraction_enabled_column():
-    """Add per-session auto memory extraction toggle."""
-    import sqlite3
-    db_path = DATABASE_URL.replace("sqlite:///", "")
-    if not os.path.exists(db_path):
-        return
-    conn = None
-    try:
-        conn = sqlite3.connect(db_path)
-        columns = [row[1] for row in conn.execute("PRAGMA table_info(sessions)").fetchall()]
-        if "memory_extraction_enabled" not in columns:
-            conn.execute("ALTER TABLE sessions ADD COLUMN memory_extraction_enabled BOOLEAN DEFAULT 1")
-            conn.commit()
-            logging.getLogger(__name__).info("Migrated: added memory_extraction_enabled to sessions")
-    except Exception as e:
-        logging.getLogger(__name__).warning(f"memory_extraction_enabled migration failed: {e}")
-    finally:
-        try:
-            conn.close()
-        except Exception:
-            pass
+def legacy_owner_admin() -> Optional[str]:
+    """First admin (else first user): who gets ownerless data. None without users."""
+    from core.owner_identity import first_admin
+    return first_admin()
 
-def _migrate_add_skill_injection_enabled_column():
-    """Add per-session skill injection toggle."""
-    import sqlite3
-    db_path = DATABASE_URL.replace("sqlite:///", "")
-    if not os.path.exists(db_path):
-        return
-    conn = None
-    try:
-        conn = sqlite3.connect(db_path)
-        columns = [row[1] for row in conn.execute("PRAGMA table_info(sessions)").fetchall()]
-        if "skill_injection_enabled" not in columns:
-            conn.execute("ALTER TABLE sessions ADD COLUMN skill_injection_enabled BOOLEAN DEFAULT 1")
-            conn.commit()
-            logging.getLogger(__name__).info("Migrated: added skill_injection_enabled to sessions")
-    except Exception as e:
-        logging.getLogger(__name__).warning(f"skill_injection_enabled migration failed: {e}")
-    finally:
-        try:
-            conn.close()
-        except Exception:
-            pass
-
-def _migrate_add_memory_injection_enabled_column():
-    """Add per-session memory context injection toggle."""
-    import sqlite3
-    db_path = DATABASE_URL.replace("sqlite:///", "")
-    if not os.path.exists(db_path):
-        return
-    conn = None
-    try:
-        conn = sqlite3.connect(db_path)
-        columns = [row[1] for row in conn.execute("PRAGMA table_info(sessions)").fetchall()]
-        if "memory_injection_enabled" not in columns:
-            conn.execute("ALTER TABLE sessions ADD COLUMN memory_injection_enabled BOOLEAN DEFAULT 1")
-            conn.commit()
-            logging.getLogger(__name__).info("Migrated: added memory_injection_enabled to sessions")
-    except Exception as e:
-        logging.getLogger(__name__).warning(f"memory_injection_enabled migration failed: {e}")
-    finally:
-        try:
-            conn.close()
-        except Exception:
-            pass
-
-def _migrate_add_session_generation_settings_columns():
-    """Add per-chat model generation controls."""
-    db_path = DATABASE_URL.replace("sqlite:///", "")
-    if not os.path.exists(db_path):
-        return
-    conn = None
-    try:
-        conn = sqlite3.connect(db_path)
-        columns = {row[1] for row in conn.execute("PRAGMA table_info(sessions)").fetchall()}
-        additions = {
-            "thinking_mode": "VARCHAR DEFAULT 'off'",
-            "temperature_override": "FLOAT",
-            "max_tokens_override": "INTEGER",
-        }
-        for name, sql_type in additions.items():
-            if name not in columns:
-                conn.execute(f"ALTER TABLE sessions ADD COLUMN {name} {sql_type}")
-        conn.commit()
-    except Exception as e:
-        logging.getLogger(__name__).warning(f"session generation settings migration failed: {e}")
-    finally:
-        if conn is not None:
-            conn.close()
-
-def _migrate_add_document_archived_column():
-    """Add `archived` to documents (soft-archive flag). Guarded + idempotent."""
-    import sqlite3
-    db_path = DATABASE_URL.replace("sqlite:///", "")
-    if not os.path.exists(db_path):
-        return
-    conn = None
-    try:
-        conn = sqlite3.connect(db_path)
-        cursor = conn.execute("PRAGMA table_info(documents)")
-        columns = [row[1] for row in cursor.fetchall()]
-        if "archived" not in columns:
-            conn.execute("ALTER TABLE documents ADD COLUMN archived BOOLEAN DEFAULT 0")
-            conn.commit()
-            logging.getLogger(__name__).info("Migrated: added 'archived' to documents")
-    except Exception as e:
-        logging.getLogger(__name__).warning(f"documents.archived migration failed: {e}")
-    finally:
-        try:
-            conn.close()
-        except Exception:
-            pass
-
-
-def _migrate_add_owner_column():
-    """Add owner column to sessions table if it doesn't exist."""
-    import sqlite3
-    db_path = DATABASE_URL.replace("sqlite:///", "")
-    if not os.path.exists(db_path):
-        return
-    conn = None
-    try:
-        conn = sqlite3.connect(db_path)
-        cursor = conn.execute("PRAGMA table_info(sessions)")
-        columns = [row[1] for row in cursor.fetchall()]
-        if "owner" not in columns:
-            conn.execute("ALTER TABLE sessions ADD COLUMN owner TEXT")
-            conn.execute("CREATE INDEX IF NOT EXISTS ix_sessions_owner ON sessions(owner)")
-            conn.commit()
-            logging.getLogger(__name__).info("Migrated: added 'owner' column to sessions")
-    except Exception as e:
-        logging.getLogger(__name__).warning(f"Migration check failed: {e}")
-    finally:
-        try:
-            conn.close()
-        except Exception:
-            pass
-
-def _migrate_model_endpoints():
-    """Recreate model_endpoints table if schema changed (url->base_url)."""
-    import sqlite3
-    db_path = DATABASE_URL.replace("sqlite:///", "")
-    if not os.path.exists(db_path):
-        return
-    conn = None
-    try:
-        conn = sqlite3.connect(db_path)
-        cursor = conn.execute("PRAGMA table_info(model_endpoints)")
-        columns = [row[1] for row in cursor.fetchall()]
-        if columns and "base_url" not in columns:
-            conn.execute("DROP TABLE IF EXISTS model_endpoints")
-            conn.commit()
-            logging.getLogger(__name__).info("Migrated: dropped old model_endpoints table (schema change)")
-    except Exception as e:
-        logging.getLogger(__name__).warning(f"model_endpoints migration check failed: {e}")
-    finally:
-        try:
-            conn.close()
-        except Exception:
-            pass
-
-def _migrate_add_hidden_models_column():
-    """Add hidden_models column to model_endpoints if it doesn't exist."""
-    import sqlite3
-    db_path = DATABASE_URL.replace("sqlite:///", "")
-    if not os.path.exists(db_path):
-        return
-    conn = None
-    try:
-        conn = sqlite3.connect(db_path)
-        cursor = conn.execute("PRAGMA table_info(model_endpoints)")
-        columns = [row[1] for row in cursor.fetchall()]
-        if columns and "hidden_models" not in columns:
-            conn.execute("ALTER TABLE model_endpoints ADD COLUMN hidden_models TEXT")
-            conn.commit()
-            logging.getLogger(__name__).info("Migrated: added 'hidden_models' column to model_endpoints")
-    except Exception as e:
-        logging.getLogger(__name__).warning(f"hidden_models migration failed: {e}")
-    finally:
-        try:
-            conn.close()
-        except Exception:
-            pass
-
-def _migrate_add_model_endpoint_owner_column():
-    """Add owner column to model_endpoints if it doesn't exist.
-
-    Without this column, the per-user model picker query
-    `(owner == user) | (owner IS NULL)` fails with `OperationalError:
-    no such column: model_endpoints.owner`, leaving non-admin users
-    with an empty picker even when `allowed_models` is unrestricted.
-    Backfills NULL for existing rows (treated as shared by the filter).
-    """
-    import sqlite3
-    db_path = DATABASE_URL.replace("sqlite:///", "")
-    if not os.path.exists(db_path):
-        return
-    conn = None
-    try:
-        conn = sqlite3.connect(db_path)
-        cursor = conn.execute("PRAGMA table_info(model_endpoints)")
-        columns = [row[1] for row in cursor.fetchall()]
-        if columns and "owner" not in columns:
-            conn.execute("ALTER TABLE model_endpoints ADD COLUMN owner VARCHAR")
-            conn.execute("CREATE INDEX IF NOT EXISTS ix_model_endpoints_owner ON model_endpoints(owner)")
-            conn.commit()
-            logging.getLogger(__name__).info("Migrated: added 'owner' column + index to model_endpoints")
-    except Exception as e:
-        logging.getLogger(__name__).warning(f"model_endpoints.owner migration failed: {e}")
-    finally:
-        try:
-            conn.close()
-        except Exception:
-            pass
-
-
-def _migrate_add_provider_auth_id_column():
-    """Add provider_auth_id column to model_endpoints if it doesn't exist."""
-    import sqlite3
-    db_path = DATABASE_URL.replace("sqlite:///", "")
-    if not os.path.exists(db_path):
-        return
-    conn = None
-    try:
-        conn = sqlite3.connect(db_path)
-        cursor = conn.execute("PRAGMA table_info(model_endpoints)")
-        columns = [row[1] for row in cursor.fetchall()]
-        if columns and "provider_auth_id" not in columns:
-            conn.execute("ALTER TABLE model_endpoints ADD COLUMN provider_auth_id VARCHAR")
-            conn.execute("CREATE INDEX IF NOT EXISTS ix_model_endpoints_provider_auth_id ON model_endpoints(provider_auth_id)")
-            conn.commit()
-            logging.getLogger(__name__).info("Migrated: added 'provider_auth_id' column + index to model_endpoints")
-    except Exception as e:
-        logging.getLogger(__name__).warning(f"model_endpoints.provider_auth_id migration failed: {e}")
-    finally:
-        try:
-            conn.close()
-        except Exception:
-            pass
-
-
-def _migrate_add_model_type_column():
-    """Add model_type column to model_endpoints if it doesn't exist."""
-    import sqlite3
-    db_path = DATABASE_URL.replace("sqlite:///", "")
-    if not os.path.exists(db_path):
-        return
-    conn = None
-    try:
-        conn = sqlite3.connect(db_path)
-        cursor = conn.execute("PRAGMA table_info(model_endpoints)")
-        columns = [row[1] for row in cursor.fetchall()]
-        if columns and "model_type" not in columns:
-            conn.execute("ALTER TABLE model_endpoints ADD COLUMN model_type TEXT DEFAULT 'llm'")
-            conn.commit()
-            logging.getLogger(__name__).info("Migrated: added 'model_type' column to model_endpoints")
-    except Exception as e:
-        logging.getLogger(__name__).warning(f"model_type migration failed: {e}")
-    finally:
-        try:
-            conn.close()
-        except Exception:
-            pass
-
-def _migrate_add_model_endpoint_refresh_columns():
-    """Add endpoint classification / refresh policy columns if missing."""
-    import sqlite3
-    db_path = DATABASE_URL.replace("sqlite:///", "")
-    if not os.path.exists(db_path):
-        return
-    conn = None
-    try:
-        conn = sqlite3.connect(db_path)
-        cursor = conn.execute("PRAGMA table_info(model_endpoints)")
-        columns = [row[1] for row in cursor.fetchall()]
-        if columns and "endpoint_kind" not in columns:
-            conn.execute("ALTER TABLE model_endpoints ADD COLUMN endpoint_kind TEXT DEFAULT 'auto'")
-        if columns and "model_refresh_mode" not in columns:
-            conn.execute("ALTER TABLE model_endpoints ADD COLUMN model_refresh_mode TEXT DEFAULT 'auto'")
-        if columns and "model_refresh_interval" not in columns:
-            conn.execute("ALTER TABLE model_endpoints ADD COLUMN model_refresh_interval INTEGER")
-        if columns and "model_refresh_timeout" not in columns:
-            conn.execute("ALTER TABLE model_endpoints ADD COLUMN model_refresh_timeout INTEGER")
-        conn.commit()
-    except Exception as e:
-        logging.getLogger(__name__).warning(f"model_endpoints refresh-policy migration failed: {e}")
-    finally:
-        try:
-            conn.close()
-        except Exception:
-            pass
-
-def _migrate_add_task_run_model_column():
-    """Add model column to task_runs if it doesn't exist (records which model ran)."""
-    import sqlite3
-    db_path = DATABASE_URL.replace("sqlite:///", "")
-    if not os.path.exists(db_path):
-        return
-    conn = None
-    try:
-        conn = sqlite3.connect(db_path)
-        cursor = conn.execute("PRAGMA table_info(task_runs)")
-        columns = [row[1] for row in cursor.fetchall()]
-        if columns and "model" not in columns:
-            conn.execute("ALTER TABLE task_runs ADD COLUMN model TEXT")
-            conn.commit()
-            logging.getLogger(__name__).info("Migrated: added 'model' column to task_runs")
-    except Exception as e:
-        logging.getLogger(__name__).warning(f"task_runs model migration failed: {e}")
-    finally:
-        try:
-            conn.close()
-        except Exception:
-            pass
-
-def _migrate_add_supports_tools_column():
-    """Add supports_tools column to model_endpoints if it doesn't exist."""
-    import sqlite3
-    db_path = DATABASE_URL.replace("sqlite:///", "")
-    if not os.path.exists(db_path):
-        return
-    conn = None
-    try:
-        conn = sqlite3.connect(db_path)
-        cursor = conn.execute("PRAGMA table_info(model_endpoints)")
-        columns = [row[1] for row in cursor.fetchall()]
-        if columns and "supports_tools" not in columns:
-            conn.execute("ALTER TABLE model_endpoints ADD COLUMN supports_tools BOOLEAN")
-            conn.commit()
-            logging.getLogger(__name__).info("Migrated: added 'supports_tools' column to model_endpoints")
-    except Exception as e:
-        logging.getLogger(__name__).warning(f"supports_tools migration failed: {e}")
-    finally:
-        try:
-            conn.close()
-        except Exception:
-            pass
-
-
-def _migrate_add_model_tool_modes_column():
-    """Add per-model tool-surface preferences to model_endpoints if missing."""
-    import sqlite3
-    db_path = DATABASE_URL.replace("sqlite:///", "")
-    if not os.path.exists(db_path):
-        return
-    conn = None
-    try:
-        conn = sqlite3.connect(db_path)
-        cursor = conn.execute("PRAGMA table_info(model_endpoints)")
-        columns = [row[1] for row in cursor.fetchall()]
-        if columns and "model_tool_modes" not in columns:
-            conn.execute("ALTER TABLE model_endpoints ADD COLUMN model_tool_modes TEXT")
-            conn.commit()
-            logging.getLogger(__name__).info("Migrated: added 'model_tool_modes' column to model_endpoints")
-    except Exception as e:
-        logging.getLogger(__name__).warning(f"model_tool_modes migration failed: {e}")
-    finally:
-        try:
-            conn.close()
-        except Exception:
-            pass
-
-
-def _migrate_add_cached_models_column():
-    """Add cached_models column to model_endpoints if it doesn't exist."""
-    import sqlite3
-    db_path = DATABASE_URL.replace("sqlite:///", "")
-    if not os.path.exists(db_path):
-        return
-    conn = None
-    try:
-        conn = sqlite3.connect(db_path)
-        cursor = conn.execute("PRAGMA table_info(model_endpoints)")
-        columns = [row[1] for row in cursor.fetchall()]
-        if columns and "cached_models" not in columns:
-            conn.execute("ALTER TABLE model_endpoints ADD COLUMN cached_models TEXT")
-            conn.commit()
-    except Exception as e:
-        logging.getLogger(__name__).warning(f"cached_models migration failed: {e}")
-    finally:
-        try:
-            conn.close()
-        except Exception:
-            pass
-
-def _migrate_add_pinned_models_column():
-    """Add pinned_models column to model_endpoints if it doesn't exist."""
-    import sqlite3
-    db_path = DATABASE_URL.replace("sqlite:///", "")
-    if not os.path.exists(db_path):
-        return
-    conn = None
-    try:
-        conn = sqlite3.connect(db_path)
-        cursor = conn.execute("PRAGMA table_info(model_endpoints)")
-        columns = [row[1] for row in cursor.fetchall()]
-        if columns and "pinned_models" not in columns:
-            conn.execute("ALTER TABLE model_endpoints ADD COLUMN pinned_models TEXT")
-            conn.commit()
-            logging.getLogger(__name__).info("Migrated: added 'pinned_models' column to model_endpoints")
-    except Exception as e:
-        logging.getLogger(__name__).warning(f"pinned_models migration failed: {e}")
-    finally:
-        try:
-            conn.close()
-        except Exception:
-            pass
-
-def _migrate_add_notes_sort_order():
-    """Add sort_order, image_url, repeat columns to notes if they don't exist."""
-    import sqlite3
-    db_path = DATABASE_URL.replace("sqlite:///", "")
-    if not os.path.exists(db_path):
-        return
-    conn = None
-    try:
-        conn = sqlite3.connect(db_path)
-        cursor = conn.execute("PRAGMA table_info(notes)")
-        columns = [row[1] for row in cursor.fetchall()]
-        if columns and "sort_order" not in columns:
-            conn.execute("ALTER TABLE notes ADD COLUMN sort_order INTEGER DEFAULT 0")
-        if columns and "image_url" not in columns:
-            conn.execute("ALTER TABLE notes ADD COLUMN image_url TEXT")
-        if columns and "repeat" not in columns:
-            conn.execute("ALTER TABLE notes ADD COLUMN repeat TEXT DEFAULT 'none'")
-        if columns and "ai_classification" not in columns:
-            conn.execute("ALTER TABLE notes ADD COLUMN ai_classification TEXT")
-        if columns and "ai_content_hash" not in columns:
-            conn.execute("ALTER TABLE notes ADD COLUMN ai_content_hash TEXT")
-        if columns and "agent_session_id" not in columns:
-            conn.execute("ALTER TABLE notes ADD COLUMN agent_session_id TEXT")
-        conn.commit()
-    except Exception as e:
-        logging.getLogger(__name__).warning(f"notes migration failed: {e}")
-    finally:
-        try:
-            conn.close()
-        except Exception:
-            pass
-
-def _migrate_add_mode_column():
-    """Add mode column to sessions table if it doesn't exist."""
-    import sqlite3
-    db_path = DATABASE_URL.replace("sqlite:///", "")
-    if not os.path.exists(db_path):
-        return
-    conn = None
-    try:
-        conn = sqlite3.connect(db_path)
-        cursor = conn.execute("PRAGMA table_info(sessions)")
-        columns = [row[1] for row in cursor.fetchall()]
-        if "mode" not in columns:
-            conn.execute("ALTER TABLE sessions ADD COLUMN mode TEXT")
-            conn.commit()
-            logging.getLogger(__name__).info("Migrated: added 'mode' column to sessions")
-    except Exception as e:
-        logging.getLogger(__name__).warning(f"Migration check for mode failed: {e}")
-    finally:
-        try:
-            conn.close()
-        except Exception:
-            pass
-
-def _migrate_add_folder_column():
-    """Add folder column to sessions table if it doesn't exist."""
-    import sqlite3
-    db_path = DATABASE_URL.replace("sqlite:///", "")
-    if not os.path.exists(db_path):
-        return
-    conn = None
-    try:
-        conn = sqlite3.connect(db_path)
-        cursor = conn.execute("PRAGMA table_info(sessions)")
-        columns = [row[1] for row in cursor.fetchall()]
-        if "folder" not in columns:
-            conn.execute("ALTER TABLE sessions ADD COLUMN folder TEXT")
-            conn.commit()
-            logging.getLogger(__name__).info("Migrated: added 'folder' column to sessions")
-    except Exception as e:
-        logging.getLogger(__name__).warning(f"Migration check for folder failed: {e}")
-    finally:
-        try:
-            conn.close()
-        except Exception:
-            pass
-
-def _migrate_add_session_cwd_column():
-    """Add cwd column to sessions table if it doesn't exist."""
-    import sqlite3
-    db_path = DATABASE_URL.replace("sqlite:///", "")
-    if not os.path.exists(db_path):
-        return
-    conn = None
-    try:
-        conn = sqlite3.connect(db_path)
-        cursor = conn.execute("PRAGMA table_info(sessions)")
-        columns = [row[1] for row in cursor.fetchall()]
-        if "cwd" not in columns:
-            conn.execute("ALTER TABLE sessions ADD COLUMN cwd TEXT")
-            conn.commit()
-            logging.getLogger(__name__).info("Migrated: added 'cwd' column to sessions")
-    except Exception as e:
-        logging.getLogger(__name__).warning(f"Migration check for cwd failed: {e}")
-    finally:
-        try:
-            conn.close()
-        except Exception:
-            pass
-
-def _migrate_add_session_endpoint_id_column():
-    """Add the nullable binding and index without rewriting existing sessions."""
-    with engine.begin() as connection:
-        schema = inspect(connection)
-        if not schema.has_table("sessions"):
-            return
-        columns = {column["name"] for column in schema.get_columns("sessions")}
-        if "endpoint_id" not in columns:
-            connection.execute(text("ALTER TABLE sessions ADD COLUMN endpoint_id VARCHAR"))
-        index = next(index for index in Session.__table__.indexes if index.name == "ix_sessions_endpoint_id")
-        index.create(bind=connection, checkfirst=True)
-
-
-def _migrate_add_token_columns():
-    """Add cumulative token tracking columns to sessions table."""
-    import sqlite3
-    db_path = DATABASE_URL.replace("sqlite:///", "")
-    if not os.path.exists(db_path):
-        return
-    conn = None
-    try:
-        conn = sqlite3.connect(db_path)
-        cursor = conn.execute("PRAGMA table_info(sessions)")
-        columns = [row[1] for row in cursor.fetchall()]
-        if "total_input_tokens" not in columns:
-            conn.execute("ALTER TABLE sessions ADD COLUMN total_input_tokens INTEGER DEFAULT 0")
-            conn.execute("ALTER TABLE sessions ADD COLUMN total_output_tokens INTEGER DEFAULT 0")
-            conn.commit()
-            logging.getLogger(__name__).info("Migrated: added token tracking columns to sessions")
-    except Exception as e:
-        logging.getLogger(__name__).warning(f"Migration check for token columns failed: {e}")
-    finally:
-        try:
-            conn.close()
-        except Exception:
-            pass
-
-def _migrate_add_total_cost_usd():
-    """Add cumulative USD cost column to sessions table."""
-    import sqlite3
-    db_path = DATABASE_URL.replace("sqlite:///", "")
-    if not os.path.exists(db_path):
-        return
-    conn = None
-    try:
-        conn = sqlite3.connect(db_path)
-        cursor = conn.execute("PRAGMA table_info(sessions)")
-        columns = [row[1] for row in cursor.fetchall()]
-        if "total_cost_usd" not in columns:
-            conn.execute("ALTER TABLE sessions ADD COLUMN total_cost_usd REAL DEFAULT 0.0")
-            conn.commit()
-            logging.getLogger(__name__).info("Migrated: added total_cost_usd column to sessions")
-    except Exception as e:
-        logging.getLogger(__name__).warning(f"Migration check for total_cost_usd failed: {e}")
-    finally:
-        try:
-            conn.close()
-        except Exception:
-            pass
-
-def _migrate_add_owner_to_table(table_name: str, index_name: str):
-    """Generic helper: add owner TEXT column + index to a table if missing."""
-    import sqlite3
-    db_path = DATABASE_URL.replace("sqlite:///", "")
-    if not os.path.exists(db_path):
-        return
-    conn = None
-    try:
-        conn = sqlite3.connect(db_path)
-        cursor = conn.execute(f"PRAGMA table_info({table_name})")
-        columns = [row[1] for row in cursor.fetchall()]
-        if "owner" not in columns:
-            conn.execute(f"ALTER TABLE {table_name} ADD COLUMN owner TEXT")
-            conn.execute(f"CREATE INDEX IF NOT EXISTS {index_name} ON {table_name}(owner)")
-            conn.commit()
-            logging.getLogger(__name__).info(f"Migrated: added 'owner' column to {table_name}")
-    except Exception as e:
-        logging.getLogger(__name__).warning(f"Migration owner column for {table_name} failed: {e}")
-    finally:
-        try:
-            conn.close()
-        except Exception:
-            pass
-
-def _migrate_add_multiuser_owner_columns():
-    """Add owner column to memories, gallery_images, user_tools, comparisons."""
-    _migrate_add_owner_to_table("memories", "ix_memories_owner")
-    _migrate_add_owner_to_table("gallery_images", "ix_gallery_images_owner")
-    _migrate_add_owner_to_table("user_tools", "ix_user_tools_owner")
-    _migrate_add_owner_to_table("comparisons", "ix_comparisons_owner")
-    _migrate_add_owner_to_table("api_tokens", "ix_api_tokens_owner")
-    # documents derived ownership from their session join until this column
-    # existed; the legacy-owner sweep (below) backfills it on the next boot.
-    _migrate_add_owner_to_table("documents", "ix_documents_owner")
-
-
-def _migrate_add_gallery_caption_column():
-    """Add OCR/vision caption storage for gallery images."""
-    import sqlite3
-    db_path = DATABASE_URL.replace("sqlite:///", "")
-    if not os.path.exists(db_path):
-        return
-    conn = None
-    try:
-        conn = sqlite3.connect(db_path)
-        columns = [row[1] for row in conn.execute("PRAGMA table_info(gallery_images)").fetchall()]
-        if columns and "caption" not in columns:
-            conn.execute("ALTER TABLE gallery_images ADD COLUMN caption TEXT DEFAULT ''")
-            conn.commit()
-            logging.getLogger(__name__).info("Migrated: added caption column to gallery_images")
-    except Exception as e:
-        logging.getLogger(__name__).warning(f"Migration gallery caption column failed: {e}")
-    finally:
-        try:
-            conn.close()
-        except Exception:
-            pass
-
-
-def _migrate_add_api_token_scopes_column():
-    """Add API token scopes for existing installs.
-
-    Existing tokens get the current only-supported scope (`chat`) so they keep
-    working after the schema migration, but route checks no longer treat tokens
-    as an unscoped bearer credential.
-    """
-    import sqlite3
-    db_path = DATABASE_URL.replace("sqlite:///", "")
-    if not os.path.exists(db_path):
-        return
-    conn = None
-    try:
-        conn = sqlite3.connect(db_path)
-        columns = [row[1] for row in conn.execute("PRAGMA table_info(api_tokens)").fetchall()]
-        if columns and "scopes" not in columns:
-            conn.execute("ALTER TABLE api_tokens ADD COLUMN scopes TEXT NOT NULL DEFAULT 'chat'")
-            conn.execute("UPDATE api_tokens SET scopes = 'chat' WHERE scopes IS NULL OR scopes = ''")
-            conn.commit()
-            logging.getLogger(__name__).info("Migrated: added scopes column to api_tokens")
-    except Exception as e:
-        logging.getLogger(__name__).warning(f"api_tokens.scopes migration failed: {e}")
-    finally:
-        try:
-            conn.close()
-        except Exception:
-            pass
 
 def _migrate_assign_legacy_owner():
-    """Assign all null-owner data to the first (admin) user.
-
-    Runs at boot AND periodically (sweep_null_owners) so that data created
-    while auth is disabled / middleware is bypassed via localhost doesn't
-    sit in the DB as world-visible. Previously only swept 5 tables; the
-    actual set of owner-bearing tables is much larger.
-    """
+    """Assign null-owner data to first admin. Returns {table: rows}. Auth-off ("") feature stores:
+    src/data/owner_data.adopt_single_user_data (app startup)."""
     import sqlite3
     import json as _json
+    assigned = {}
 
-    # Find admin user from auth.json. The auth schema uses `is_admin: True`,
-    # not `role: "admin"` — old code looked for the wrong field and silently
-    # fell through to "first user" every time.
-    auth_path = os.path.join(os.path.dirname(DATABASE_URL.replace("sqlite:///", "")), "auth.json")
-    if not os.path.isabs(auth_path):
-        auth_path = AUTH_FILE
-    admin_user = None
-    try:
-        with open(auth_path, "r", encoding="utf-8") as f:
-            auth_data = _json.load(f)
-        users = auth_data.get("users", {})
-        if users:
-            for uname, udata in users.items():
-                if udata.get("is_admin") is True:
-                    admin_user = uname
-                    break
-            if not admin_user:
-                admin_user = next(iter(users))
-    except Exception:
-        pass
-
+    admin_user = legacy_owner_admin()
     if not admin_user:
-        return
+        return assigned
 
     db_path = DATABASE_URL.replace("sqlite:///", "")
     if not os.path.exists(db_path):
-        return
+        return assigned
 
     logger = logging.getLogger(__name__)
     conn = None
     try:
         conn = sqlite3.connect(db_path)
-        # Every table with an `owner` column. New tables added later will be
-        # picked up automatically because we only UPDATE when the column
-        # exists; the explicit list documents intent.
         tables = [
             "sessions", "memories", "gallery_images", "user_tools",
-            "comparisons", "documents", "signatures", "notes",
+            "documents", "signatures",
             "calendars", "calendar_events", "integrations",
-            "scheduled_tasks", "task_runs", "crew_members",
+            "automations", "automation_runs", "automation_run_trash",
+            "automation_trash",
             "gallery_albums", "gallery_people", "user_tool_data",
             "api_tokens", "webhooks",
         ]
@@ -1687,6 +1449,7 @@ def _migrate_assign_legacy_owner():
                 if "owner" in columns:
                     res = conn.execute(f"UPDATE {table} SET owner = ? WHERE owner IS NULL", (admin_user,))
                     if res.rowcount > 0:
+                        assigned[table] = res.rowcount
                         logger.info(f"Assigned {res.rowcount} legacy rows in {table} to '{admin_user}'")
             except Exception as e:
                 logger.warning(f"Legacy owner assignment for {table} failed: {e}")
@@ -1699,411 +1462,96 @@ def _migrate_assign_legacy_owner():
         except Exception:
             pass
 
-    # Also migrate memory.json
-    mem_path = MEMORY_FILE
-    try:
-        if os.path.exists(mem_path):
-            with open(mem_path, "r", encoding="utf-8") as f:
-                memories = _json.load(f)
-            changed = False
-            for m in memories:
-                if not m.get("owner"):
-                    m["owner"] = admin_user
-                    changed = True
-            if changed:
-                with open(mem_path, "w", encoding="utf-8") as f:
-                    _json.dump(memories, f, ensure_ascii=False, indent=2)
-                logger.info(f"Assigned {sum(1 for _ in memories)} legacy memories in memory.json to '{admin_user}'")
-    except Exception as e:
-        logger.warning(f"memory.json legacy migration failed: {e}")
-
-    # Also migrate user_prefs.json to per-user format
     prefs_path = USER_PREFS_FILE
     try:
         if os.path.exists(prefs_path):
             with open(prefs_path, "r", encoding="utf-8") as f:
                 prefs = _json.load(f)
             if "_users" not in prefs and prefs:
-                # Flat format → nest ordinary preferences under the admin
-                # user. Foreground fallback is an explicit per-owner opt-in,
-                # so auth-disabled consent must remain inert at the flat root
-                # rather than becoming consent for the first named owner.
-                foreground_keys = {
-                    "foreground_fallback_enabled",
-                    "foreground_model_fallbacks",
-                }
-                named_prefs = {
-                    key: value
-                    for key, value in prefs.items()
-                    if key not in foreground_keys
-                }
-                new_prefs = {
-                    key: prefs[key]
-                    for key in foreground_keys
-                    if key in prefs
-                }
-                new_prefs["_users"] = {admin_user: named_prefs}
+                new_prefs = {"_users": {admin_user: dict(prefs)}}
                 with open(prefs_path, "w", encoding="utf-8") as f:
                     _json.dump(new_prefs, f, indent=2)
                 logger.info(f"Migrated user_prefs.json to per-user format under '{admin_user}'")
     except Exception as e:
         logger.warning(f"user_prefs.json migration failed: {e}")
+    return assigned
 
 
-def _migrate_backfill_document_owner_from_session():
-    """Backfill documents.owner from the owner of the linked chat session.
+class VaultPage(Base):
+    """Index row of one vault .md file; files are truth."""
+    __tablename__ = "vault_pages"
 
-    Must run AFTER the owner column is added and BEFORE the blanket
-    legacy-owner sweep, so session-linked docs get their *true* owner
-    while only genuinely orphaned (sessionless) docs fall through to the
-    admin assignment. Idempotent — only touches NULL-owner rows."""
-    try:
-        with engine.connect() as conn:
-            cols = [r[1] for r in conn.execute(text("PRAGMA table_info(documents)"))]
-            if "owner" not in cols:
-                return
-            res = conn.execute(text(
-                "UPDATE documents SET owner = ("
-                "  SELECT s.owner FROM sessions s WHERE s.id = documents.session_id"
-                ") WHERE owner IS NULL AND session_id IS NOT NULL "
-                "AND EXISTS (SELECT 1 FROM sessions s WHERE s.id = documents.session_id "
-                "            AND s.owner IS NOT NULL)"
-            ))
-            conn.commit()
-            if res.rowcount:
-                logging.getLogger(__name__).info(
-                    f"Backfilled owner on {res.rowcount} session-linked documents")
-    except Exception as e:
-        logging.getLogger(__name__).warning(f"document owner backfill: {e}")
+    id          = Column(String, primary_key=True, index=True)
+    owner       = Column(String, nullable=True, index=True)
+    path        = Column(String, nullable=False, index=True)
+    title       = Column(String, default="")
+    aliases     = Column(Text, nullable=True)
+    tags        = Column(Text, nullable=True)
+    frontmatter = Column(Text, nullable=True)
+    mtime_ns    = Column(BigInteger, default=0)
+    size        = Column(Integer, default=0)
+    hash        = Column(String, nullable=True)
+    indexed_at  = Column(DateTime, default=utcnow_naive)
+    sort_order  = Column(Integer, default=0)
+    trust       = Column(String, nullable=True)
+    trust_hash  = Column(String, nullable=True)
+    unconfirmed = Column(Integer, default=0)
+    open_items  = Column(Text, nullable=True)
 
 
-def _migrate_add_tidy_verdict():
-    """Add tidy_verdict column to documents table if missing."""
-    try:
-        with engine.connect() as conn:
-            cols = [r[1] for r in conn.execute(text("PRAGMA table_info(documents)"))]
-            if "tidy_verdict" not in cols:
-                conn.execute(text("ALTER TABLE documents ADD COLUMN tidy_verdict VARCHAR"))
-                conn.commit()
-                logging.getLogger(__name__).info("Added tidy_verdict column to documents")
-    except Exception as e:
-        logging.getLogger(__name__).warning(f"tidy_verdict migration: {e}")
+class VaultLink(Base):
+    """One [[link]] or ![[embed]] in a vault page."""
+    __tablename__ = "vault_links"
+
+    pk        = Column(Integer, primary_key=True, autoincrement=True)
+    owner     = Column(String, nullable=True, index=True)
+    src_id    = Column(String, nullable=False, index=True)
+    target    = Column(String, nullable=False)
+    target_id = Column(String, nullable=True, index=True)
+    heading   = Column(String, nullable=True)
+    kind      = Column(String, default="link")
 
 
-def _migrate_add_doc_source_email_cols():
-    """Add source-email provenance columns to documents (for the Sign-and-Reply flow)."""
-    cols_to_add = {
-        "source_email_uid":        "VARCHAR",
-        "source_email_folder":     "VARCHAR",
-        "source_email_account_id": "VARCHAR",
-        "source_email_message_id": "VARCHAR",
-    }
-    try:
-        with engine.connect() as conn:
-            existing = {r[1] for r in conn.execute(text("PRAGMA table_info(documents)"))}
-            for col, spec in cols_to_add.items():
-                if col not in existing:
-                    conn.execute(text(f"ALTER TABLE documents ADD COLUMN {col} {spec}"))
-                    logging.getLogger(__name__).info(f"Added {col} column to documents")
-            # Index for lookup-by-message-id (the "find existing draft" path)
-            conn.execute(text(
-                "CREATE INDEX IF NOT EXISTS ix_documents_source_email_message_id "
-                "ON documents (source_email_message_id)"
-            ))
-            conn.commit()
-    except Exception as e:
-        logging.getLogger(__name__).warning(f"doc source-email migration: {e}")
+class VaultDocLink(Base):
+    """One ``[label](doc:<id>#page=N)`` link in a vault page (reference shelf)."""
+    __tablename__ = "vault_doc_links"
+
+    pk        = Column(Integer, primary_key=True, autoincrement=True)
+    owner     = Column(String, nullable=True, index=True)
+    src_id    = Column(String, nullable=False, index=True)
+    doc_id    = Column(String, nullable=False, index=True)
+    page      = Column(Integer, nullable=True)
+    label     = Column(String, nullable=True)
 
 
-def _migrate_add_calendar_source_email_cols():
-    """Add provenance fields so email-created events can link back to the email."""
-    cols_to_add = {
-        "source_email_uid": "VARCHAR",
-        "source_email_folder": "VARCHAR",
-        "source_email_account_id": "VARCHAR",
-        "source_email_message_id": "VARCHAR",
-    }
-    try:
-        with engine.connect() as conn:
-            existing = {r[1] for r in conn.execute(text("PRAGMA table_info(calendar_events)"))}
-            for col, spec in cols_to_add.items():
-                if col not in existing:
-                    conn.execute(text(f"ALTER TABLE calendar_events ADD COLUMN {col} {spec}"))
-            conn.execute(text(
-                "CREATE INDEX IF NOT EXISTS ix_calendar_events_source_email_message_id "
-                "ON calendar_events (source_email_message_id)"
-            ))
-            conn.commit()
-    except Exception as e:
-        logging.getLogger(__name__).warning(f"calendar source-email migration: {e}")
-
-def _migrate_add_task_automation_columns():
-    """Add automation columns to scheduled_tasks table if missing."""
-    new_cols = {
-        "task_type": "VARCHAR DEFAULT 'llm'",
-        "action": "VARCHAR",
-        "trigger_type": "VARCHAR DEFAULT 'schedule'",
-        "trigger_event": "VARCHAR",
-        "trigger_count": "INTEGER",
-        "trigger_counter": "INTEGER DEFAULT 0",
-    }
-    try:
-        with engine.connect() as conn:
-            cols_info = list(conn.execute(text("PRAGMA table_info(scheduled_tasks)")))
-            col_names = [r[1] for r in cols_info]
-            for col_name, col_def in new_cols.items():
-                if col_name not in col_names:
-                    conn.execute(text(f"ALTER TABLE scheduled_tasks ADD COLUMN {col_name} {col_def}"))
-
-            # Check if prompt/schedule/scheduled_time are still NOT NULL — need table rebuild
-            notnull_map = {r[1]: r[3] for r in cols_info}
-            needs_rebuild = (
-                notnull_map.get("prompt", 0) == 1 or
-                notnull_map.get("schedule", 0) == 1 or
-                notnull_map.get("scheduled_time", 0) == 1
-            )
-            if needs_rebuild:
-                logging.getLogger(__name__).info("Rebuilding scheduled_tasks to make prompt/schedule/scheduled_time nullable")
-                conn.execute(text("ALTER TABLE scheduled_tasks RENAME TO _old_scheduled_tasks"))
-                conn.execute(text("""
-                    CREATE TABLE scheduled_tasks (
-                        id VARCHAR PRIMARY KEY,
-                        owner VARCHAR,
-                        name VARCHAR NOT NULL,
-                        prompt TEXT,
-                        schedule VARCHAR,
-                        scheduled_time VARCHAR,
-                        scheduled_day INTEGER,
-                        scheduled_date DATETIME,
-                        next_run DATETIME,
-                        last_run DATETIME,
-                        status VARCHAR,
-                        output_target VARCHAR,
-                        session_id VARCHAR,
-                        model VARCHAR,
-                        endpoint_url VARCHAR,
-                        run_count INTEGER,
-                        created_at DATETIME NOT NULL,
-                        updated_at DATETIME NOT NULL,
-                        task_type VARCHAR DEFAULT 'llm',
-                        action VARCHAR,
-                        trigger_type VARCHAR DEFAULT 'schedule',
-                        trigger_event VARCHAR,
-                        trigger_count INTEGER,
-                        trigger_counter INTEGER DEFAULT 0
-                    )
-                """))
-                conn.execute(text("""
-                    INSERT INTO scheduled_tasks
-                    SELECT id, owner, name, prompt, schedule, scheduled_time,
-                           scheduled_day, scheduled_date, next_run, last_run,
-                           status, output_target, session_id, model, endpoint_url,
-                           run_count, created_at, updated_at,
-                           task_type, action, trigger_type, trigger_event,
-                           trigger_count, trigger_counter
-                    FROM _old_scheduled_tasks
-                """))
-                conn.execute(text("DROP TABLE _old_scheduled_tasks"))
-
-            conn.commit()
-            logging.getLogger(__name__).info("Task automation columns migration complete")
-    except Exception as e:
-        logging.getLogger(__name__).warning(f"task automation migration: {e}")
-
-def _migrate_add_email_oauth_columns():
-    """Add Google OAuth and display_name columns to email_accounts if missing."""
-    try:
-        with engine.connect() as conn:
-            cols = [r[1] for r in conn.execute(text("PRAGMA table_info(email_accounts)"))]
-            for col, typedef in [
-                ("oauth_provider",      "TEXT"),
-                ("oauth_access_token",  "TEXT"),
-                ("oauth_refresh_token", "TEXT"),
-                ("oauth_token_expiry",  "TEXT"),
-                ("display_name",        "TEXT"),
-            ]:
-                if col not in cols:
-                    conn.execute(text(f"ALTER TABLE email_accounts ADD COLUMN {col} {typedef}"))
-            conn.commit()
-    except Exception as e:
-        logging.getLogger(__name__).warning(f"email oauth columns migration: {e}")
+from sqlalchemy import LargeBinary  # noqa: E402
 
 
-def _migrate_add_oauth_config():
-    """Add oauth_config column to mcp_servers table if missing."""
-    try:
-        with engine.connect() as conn:
-            cols = [r[1] for r in conn.execute(text("PRAGMA table_info(mcp_servers)"))]
-            if "oauth_config" not in cols:
-                conn.execute(text("ALTER TABLE mcp_servers ADD COLUMN oauth_config TEXT"))
-                conn.commit()
-                logging.getLogger(__name__).info("Added oauth_config column to mcp_servers")
-    except Exception as e:
-        logging.getLogger(__name__).warning(f"oauth_config migration: {e}")
+class VaultChunk(Base):
+    """One heading section of a vault page (search unit)."""
+    __tablename__ = "vault_chunks"
 
-def _migrate_add_disabled_tools():
-    """Add disabled_tools column to mcp_servers table if missing."""
-    try:
-        with engine.connect() as conn:
-            cols = [r[1] for r in conn.execute(text("PRAGMA table_info(mcp_servers)"))]
-            if "disabled_tools" not in cols:
-                conn.execute(text("ALTER TABLE mcp_servers ADD COLUMN disabled_tools TEXT"))
-                conn.commit()
-                logging.getLogger(__name__).info("Added disabled_tools column to mcp_servers")
-    except Exception as e:
-        logging.getLogger(__name__).warning(f"disabled_tools migration: {e}")
-
-def _migrate_add_mcp_oauth_tokens_column():
-    """Add oauth_tokens column to mcp_servers table if missing.
-
-    The model declares this column as EncryptedText, but the SQL type is plain
-    TEXT on purpose: EncryptedText is a SQLAlchemy TypeDecorator that encrypts at
-    the Python layer and stores the ciphertext as TEXT, so the DB column type is
-    TEXT. This matches the existing encrypted columns (see _migrate_encrypt_*)."""
-    try:
-        with engine.connect() as conn:
-            cols = [r[1] for r in conn.execute(text("PRAGMA table_info(mcp_servers)"))]
-            if "oauth_tokens" not in cols:
-                conn.execute(text("ALTER TABLE mcp_servers ADD COLUMN oauth_tokens TEXT"))
-                conn.commit()
-                logging.getLogger(__name__).info("Added oauth_tokens column to mcp_servers")
-    except Exception as e:
-        logging.getLogger(__name__).warning(f"oauth_tokens migration: {e}")
-
-def _migrate_add_task_v2_columns():
-    """Add cron_expression, then_task_id, webhook_token to scheduled_tasks."""
-    new_cols = {
-        "cron_expression": "VARCHAR",
-        "then_task_id": "VARCHAR",
-        "webhook_token": "VARCHAR",
-    }
-    try:
-        with engine.connect() as conn:
-            cols = [r[1] for r in conn.execute(text("PRAGMA table_info(scheduled_tasks)"))]
-            for col_name, col_def in new_cols.items():
-                if col_name not in cols:
-                    conn.execute(text(f"ALTER TABLE scheduled_tasks ADD COLUMN {col_name} {col_def}"))
-            if "webhook_token" not in cols:
-                conn.execute(text("CREATE UNIQUE INDEX IF NOT EXISTS ix_scheduled_tasks_webhook ON scheduled_tasks(webhook_token)"))
-            conn.commit()
-            logging.getLogger(__name__).info("Task v2 columns migration complete")
-    except Exception as e:
-        logging.getLogger(__name__).warning(f"task v2 migration: {e}")
-
-def _migrate_drop_ping_notes_tasks():
-    """One-time cleanup: ping_notes and ping_events used to be seeded as
-    user-facing tasks. They're now pure background scanners inside the
-    scheduler (no LLM, don't belong in the Tasks UI). Remove existing rows
-    + their runs for both. (tidy_sessions/documents/research stay as tasks.)"""
-    targets = ("ping_notes", "ping_events")
-    try:
-        with engine.connect() as conn:
-            for action in targets:
-                conn.execute(text(
-                    "DELETE FROM task_runs WHERE task_id IN "
-                    "(SELECT id FROM scheduled_tasks WHERE action=:a)"
-                ), {"a": action})
-                r = conn.execute(text("DELETE FROM scheduled_tasks WHERE action=:a"), {"a": action})
-                if r.rowcount:
-                    logging.getLogger(__name__).info(f"Dropped {r.rowcount} {action} task row(s)")
-            conn.commit()
-    except Exception as e:
-        logging.getLogger(__name__).debug(f"drop_ping_notes_tasks: {e}")
-
-
-def _migrate_add_notifications_enabled():
-    """Per-task notification on/off toggle (default ON)."""
-    try:
-        with engine.connect() as conn:
-            cols = [r[1] for r in conn.execute(text("PRAGMA table_info(scheduled_tasks)"))]
-            if "notifications_enabled" not in cols:
-                conn.execute(text("ALTER TABLE scheduled_tasks ADD COLUMN notifications_enabled BOOLEAN DEFAULT 1"))
-                conn.commit()
-                logging.getLogger(__name__).info("Added notifications_enabled column to scheduled_tasks")
-    except Exception as e:
-        logging.getLogger(__name__).warning(f"notifications_enabled migration: {e}")
-
-
-def _migrate_add_crew_member_id():
-    """Add crew_member_id column to sessions and scheduled_tasks tables if missing."""
-    try:
-        with engine.connect() as conn:
-            cols = [r[1] for r in conn.execute(text("PRAGMA table_info(sessions)"))]
-            if "crew_member_id" not in cols:
-                conn.execute(text("ALTER TABLE sessions ADD COLUMN crew_member_id TEXT"))
-                conn.commit()
-                logging.getLogger(__name__).info("Added crew_member_id column to sessions")
-            cols2 = [r[1] for r in conn.execute(text("PRAGMA table_info(scheduled_tasks)"))]
-            if "crew_member_id" not in cols2:
-                conn.execute(text("ALTER TABLE scheduled_tasks ADD COLUMN crew_member_id TEXT"))
-                conn.commit()
-                logging.getLogger(__name__).info("Added crew_member_id column to scheduled_tasks")
-    except Exception as e:
-        logging.getLogger(__name__).warning(f"crew_member_id migration: {e}")
-
-def _migrate_add_assistant_columns():
-    """Add is_default_assistant + timezone columns to crew_members for the personal-assistant feature."""
-    try:
-        with engine.connect() as conn:
-            cols = [r[1] for r in conn.execute(text("PRAGMA table_info(crew_members)"))]
-            if "is_default_assistant" not in cols:
-                conn.execute(text("ALTER TABLE crew_members ADD COLUMN is_default_assistant BOOLEAN DEFAULT 0"))
-                conn.commit()
-                logging.getLogger(__name__).info("Added is_default_assistant column to crew_members")
-            if "timezone" not in cols:
-                conn.execute(text("ALTER TABLE crew_members ADD COLUMN timezone TEXT"))
-                conn.commit()
-                logging.getLogger(__name__).info("Added timezone column to crew_members")
-    except Exception as e:
-        logging.getLogger(__name__).warning(f"assistant columns migration: {e}")
-
-
-
-
-
-class Note(TimestampMixin, Base):
-    """A Google Keep-style note or checklist."""
-    __tablename__ = "notes"
-
-    id         = Column(String, primary_key=True, index=True)
-    owner      = Column(String, nullable=True, index=True)
-    title      = Column(String, default="")
-    content    = Column(Text, nullable=True)
-    items      = Column(Text, nullable=True)       # JSON string of [{text, done}]
-    note_type  = Column(String, default="note")     # "note" or "checklist"
-    color      = Column(String, nullable=True)
-    label      = Column(String, nullable=True)
-    pinned     = Column(Boolean, default=False)
-    archived   = Column(Boolean, default=False)
-    due_date   = Column(String, nullable=True)
-    source     = Column(String, default="user")     # "user" or "agent"
-    session_id = Column(String, nullable=True)
-    sort_order = Column(Integer, default=0)
-    image_url  = Column(String, nullable=True)      # uploaded image URL (relative path)
-    gallery_id = Column(String, nullable=True, index=True)  # stable Gallery image for drawings
-    repeat     = Column(String, default="none")     # none, daily, weekly, monthly, yearly
-    # Auto-AI fields — populated by /api/notes/{id}/classify. The classification
-    # JSON shape is { kind, solvable, confidence, task_prompt, tools, items?: [...] }.
-    # Content hash gates re-classification (avoid LLM spend on every save).
-    ai_classification = Column(Text, nullable=True)
-    ai_content_hash   = Column(String, nullable=True)
-    # Chat session spawned by the note's "Agent" button (solve-this-todo).
-    # The note shows a clickable tag that opens this session for review.
-    agent_session_id  = Column(String, nullable=True)
+    pk           = Column(Integer, primary_key=True, autoincrement=True)
+    owner        = Column(String, nullable=True, index=True)
+    page_id      = Column(String, nullable=False, index=True)
+    ord          = Column(Integer, default=0)
+    heading_path = Column(Text, nullable=True)
+    anchor       = Column(String, nullable=True)
+    text         = Column(Text, nullable=True)
+    page_hash    = Column(String, nullable=True)
+    vec          = Column(LargeBinary, nullable=True)
+    vec_model    = Column(String, nullable=True)
 
 
 class CalendarCal(TimestampMixin, Base):
-    """A calendar (e.g. 'Personal', 'TimeTree')."""
+    """Subscribed calendar, CalDAV or .ics. Read-only."""
     __tablename__ = "calendars"
 
     id    = Column(String, primary_key=True, index=True)
     owner = Column(String, nullable=True, index=True)
     name  = Column(String, nullable=False)
     color = Column(String, default="#5b8abf")
-    source = Column(String, default="local")  # "local" or "caldav"
-    # UUID of the CalDAV account in user prefs that owns this calendar.
-    # NULL for local calendars and for CalDAV calendars created before
-    # multi-account support was added (treated as "use any configured account").
+    source = Column(String, default="caldav")
     account_id = Column(String, nullable=True, index=True)
     caldav_base_url = Column(String, nullable=True)
 
@@ -2111,47 +1559,34 @@ class CalendarCal(TimestampMixin, Base):
 
 
 class CalendarEvent(TimestampMixin, Base):
-    """A calendar event."""
+    """Subscribed calendar event (read-only cache)."""
     __tablename__ = "calendar_events"
 
     uid         = Column(String, primary_key=True, index=True)
     calendar_id = Column(String, ForeignKey("calendars.id"), nullable=False, index=True)
+    source_uid  = Column(String, nullable=True)
+    tzid        = Column(String, nullable=True)
     summary     = Column(String, nullable=False, default="")
     description = Column(Text, default="")
     location    = Column(String, default="")
     dtstart     = Column(DateTime, nullable=False, index=True)
     dtend       = Column(DateTime, nullable=False)
     all_day     = Column(Boolean, default=False)
-    # True when dtstart/dtend are stored as UTC instants (set on import paths
-    # that preserve the source TZID). False = legacy naive-local. Drives the
-    # `Z`-suffix on serialization so the frontend interprets correctly.
     is_utc      = Column(Boolean, default=False, nullable=False)
     rrule       = Column(String, default="")
-    recurrence_exdates = Column(Text, default="")  # JSON list of skipped occurrence starts
-    color       = Column(String, nullable=True)  # per-event color override
-    status      = Column(String, default="confirmed")  # confirmed, cancelled
-    importance  = Column(String, default="normal")    # low | normal | high | critical
-    event_type  = Column(String, nullable=True)        # work | personal | health | travel | meal | social | admin | other
-    last_pinged = Column(DateTime, nullable=True)      # last time the assistant pinged about this event
-    # "caldav" = pulled from a CalDAV server (so the sync may prune it when it
-    # vanishes upstream). NULL/local = created locally (agent, email triage, or
-    # a UI event whose write-back failed) and must NOT be pruned by the sync.
-    origin      = Column(String, nullable=True, index=True)
-    remote_href = Column(String, nullable=True)        # CalDAV object URL for updates/deletes
-    remote_etag = Column(String, nullable=True)        # Last seen CalDAV ETag, when available
-    caldav_sync_pending = Column(String, nullable=True) # create | update | delete retry marker
-    # Provenance for events extracted from email. UID/folder form the frontend
-    # deep link: #email=<folder>:<imap uid>.
-    source_email_uid = Column(String, nullable=True, index=True)
-    source_email_folder = Column(String, nullable=True)
-    source_email_account_id = Column(String, nullable=True, index=True)
-    source_email_message_id = Column(String, nullable=True, index=True)
+    recurrence_exdates = Column(Text, default="")
+    color       = Column(String, nullable=True)
+    status      = Column(String, default="confirmed")
+    remote_href = Column(String, nullable=True)
+    remote_etag = Column(String, nullable=True)
 
     calendar = relationship("CalendarCal", back_populates="events")
 
+    __table_args__ = (Index("ix_calendar_events_cal_source_uid", "calendar_id", "source_uid"),)
+
 
 class EmailCalendarInvitation(TimestampMixin, Base):
-    """Revision/tombstone state for one owner's email invitation source."""
+    """Revision / tombstone state of one owner's email invitation source."""
     __tablename__ = "email_calendar_invitations"
 
     id = Column(String, primary_key=True)
@@ -2159,48 +1594,1038 @@ class EmailCalendarInvitation(TimestampMixin, Base):
     sender = Column(String, nullable=False)
     source_uid = Column(String, nullable=False)
     recurrence_id = Column(String, nullable=False, default="")
-    event_uid = Column(String, nullable=True)
+    item_id = Column(String, nullable=True)
     sequence = Column(Integer, nullable=False, default=0)
     stamp = Column(String, nullable=False, default="")
     cancelled = Column(Boolean, nullable=False, default=False)
 
 
-class CalendarDeletedEvent(TimestampMixin, Base):
-    """Hidden CalDAV delete tombstone retained until remote delete succeeds."""
-    __tablename__ = "caldav_deleted_events"
+class TaskFolder(TimestampMixin, Base):
+    """A folder of lists (TickTick project group)."""
+    __tablename__ = "task_folders"
 
-    uid = Column(String, primary_key=True, index=True)
-    owner = Column(String, nullable=True, index=True)
-    calendar_id = Column(String, nullable=True, index=True)
-    remote_href = Column(String, nullable=True)
-    remote_etag = Column(String, nullable=True)
-    caldav_base_url = Column(String, nullable=True)
-    summary = Column(String, nullable=True)
-    last_error = Column(Text, nullable=True)
+    id           = Column(String, primary_key=True, index=True)
+    owner        = Column(String, nullable=True, index=True)
+    name         = Column(String, nullable=False, default="")
+    sort_order   = Column(BigInteger, default=0)
+    remote_id    = Column(String, nullable=True, index=True)
+    sync_pending = Column(String, nullable=True)
+    deleted_at   = Column(DateTime, nullable=True)
+
+
+class TaskList(TimestampMixin, Base):
+    """A list (TickTick project): kind "task" or "note"."""
+    __tablename__ = "task_lists"
+
+    id           = Column(String, primary_key=True, index=True)
+    owner        = Column(String, nullable=True, index=True)
+    name         = Column(String, nullable=False, default="")
+    color        = Column(String, nullable=True)
+    icon         = Column(String, nullable=True)
+    kind         = Column(String, nullable=False, default="task")
+    folder_id    = Column(String, nullable=True, index=True)
+    view_mode    = Column(String, nullable=True)
+    sort_order   = Column(BigInteger, default=0)
+    closed       = Column(Boolean, default=False)
+    is_inbox     = Column(Boolean, default=False)
+    permission   = Column(String, nullable=True)
+    # Outis-only list, never pushed to TickTick; "unlink" job removes it there
+    local_only   = Column(Boolean, nullable=False, default=False)
+    remote_id    = Column(String, nullable=True, index=True)
+    sync_pending = Column(String, nullable=True)
+    sync_error   = Column(Text, nullable=True)
+    deleted_at   = Column(DateTime, nullable=True)
+
+
+class TaskColumn(TimestampMixin, Base):
+    """A kanban section of a list."""
+    __tablename__ = "task_columns"
+
+    id           = Column(String, primary_key=True, index=True)
+    owner        = Column(String, nullable=True, index=True)
+    list_id      = Column(String, nullable=False, index=True)
+    name         = Column(String, nullable=False, default="")
+    sort_order   = Column(BigInteger, default=0)
+    remote_id    = Column(String, nullable=True, index=True)
+    sync_pending = Column(String, nullable=True)
+
+
+class TaskTag(TimestampMixin, Base):
+    """A tag (TickTick tags are owned by name)."""
+    __tablename__ = "task_tags"
+
+    id           = Column(String, primary_key=True, index=True)
+    owner        = Column(String, nullable=True, index=True)
+    name         = Column(String, nullable=False)
+    label        = Column(String, nullable=True)
+    color        = Column(String, nullable=True)
+    parent       = Column(String, nullable=True)
+    sort_order   = Column(BigInteger, default=0)
+    sync_pending = Column(String, nullable=True)
+
+
+class TaskItem(TimestampMixin, Base):
+    """A task or a TickTick note (kind text | checklist | note)."""
+    __tablename__ = "task_items"
+
+    id            = Column(String, primary_key=True, index=True)
+    owner         = Column(String, nullable=True, index=True)
+    list_id       = Column(String, nullable=False, index=True)
+    parent_id     = Column(String, nullable=True, index=True)
+    column_id     = Column(String, nullable=True)
+    kind          = Column(String, nullable=False, default="text")
+    title         = Column(String, nullable=False, default="")
+    content       = Column(Text, nullable=True)
+    desc          = Column(Text, nullable=True)
+    start_at      = Column(DateTime, nullable=True, index=True)
+    due_at        = Column(DateTime, nullable=True, index=True)
+    all_day       = Column(Boolean, default=False)
+    timezone      = Column(String, nullable=True)
+    rrule         = Column(String, nullable=True)
+    repeat_from   = Column(String, nullable=True)
+    reminders     = Column(Text, nullable=True)
+    priority      = Column(Integer, default=0)
+    tags          = Column(Text, nullable=True)
+    status        = Column(Integer, default=0, index=True)
+    completed_at  = Column(DateTime, nullable=True)
+    sort_order    = Column(BigInteger, default=0)
+    checklist     = Column(Text, nullable=True)
+    assignee      = Column(String, nullable=True)
+    remote_id     = Column(String, nullable=True, index=True)
+    remote_etag   = Column(String, nullable=True)
+    base_snapshot = Column(Text, nullable=True)
+    sync_pending  = Column(String, nullable=True)
+    sync_error    = Column(Text, nullable=True)
+    conflict      = Column(Text, nullable=True)
+    deleted_at    = Column(DateTime, nullable=True)
+    undo_due_at    = Column(DateTime, nullable=True)
+    undo_start_at  = Column(DateTime, nullable=True)
+    undo_checklist = Column(Text, nullable=True)
+    undo_at        = Column(DateTime, nullable=True)
+    draft_at       = Column(DateTime, nullable=True)
+    wiki_link      = Column(Text, nullable=True)
+    mirror         = Column(Boolean, nullable=True)
+    mirror_list    = Column(String, nullable=True)
+    outis_meta     = Column(Text, nullable=True)
+    timeline_link  = Column(Text, nullable=True)
+    # Pinned to the top of its views (Outis only, never synced)
+    pinned_at      = Column(DateTime, nullable=True)
+
+
+# Tasks T15 / T16, Outis only (never pushed to TickTick)
+class TaskMove(Base):
+    """A task moved between lists / sections (todo_moved events; src/tasks/moves.py)."""
+    __tablename__ = "task_moves"
+    id          = Column(Integer, primary_key=True, autoincrement=True)
+    owner       = Column(String, nullable=False, default="", index=True)
+    item_id     = Column(String, nullable=False, index=True)
+    from_list   = Column(String, nullable=True)
+    to_list     = Column(String, nullable=True)
+    from_column = Column(String, nullable=True)
+    to_column   = Column(String, nullable=True)
+    at          = Column(DateTime, nullable=False, index=True)
+
+
+class TaskAttachment(Base):
+    """A link from a task to a workspace file, wiki page or email (src/tasks/attachments.py)."""
+    __tablename__ = "task_attachments"
+    id         = Column(String, primary_key=True)
+    owner      = Column(String, nullable=False, default="", index=True)
+    item_id    = Column(String, nullable=False, index=True)
+    kind       = Column(String, nullable=False)
+    ref        = Column(String, nullable=False)
+    title      = Column(String, nullable=True)
+    created_at = Column(DateTime, nullable=False)
+
+
+class TaskTemplate(Base):
+    """A saved task or list template (src/tasks/templates.py)."""
+    __tablename__ = "task_templates"
+    id         = Column(String, primary_key=True)
+    owner      = Column(String, nullable=False, default="", index=True)
+    kind       = Column(String, nullable=False, default="task")
+    name       = Column(String, nullable=False)
+    body       = Column(Text, nullable=False, default="{}")
+    created_at = Column(DateTime, nullable=False)
+    updated_at = Column(DateTime, nullable=False)
+
+
+class TaskChangeRun(Base):
+    __tablename__ = "task_change_runs"
+    id         = Column(String, primary_key=True)
+    owner      = Column(String, nullable=False, default="", index=True)
+    job        = Column(String, nullable=False, default="")
+    label      = Column(String, nullable=False, default="")
+    untrusted  = Column(Boolean, nullable=False, default=False)
+    changes    = Column(Text, nullable=False, default="[]")
+    created_at = Column(DateTime, nullable=False, index=True)
+    undone_at  = Column(DateTime, nullable=True)
+    undo_result = Column(Text, nullable=True)
+
+
+class TodoEventSeen(Base):
+    __tablename__ = "todo_event_seen"
+    owner      = Column(String, primary_key=True, default="")
+    item_id    = Column(String, primary_key=True)
+    event      = Column(String, primary_key=True)
+    key        = Column(String, primary_key=True)
+    seen_at    = Column(DateTime, nullable=False, index=True)
+
+
+class TodoEventOrigin(Base):
+    __tablename__ = "todo_event_origin"
+    owner      = Column(String, primary_key=True, default="")
+    item_id    = Column(String, primary_key=True)
+    event      = Column(String, primary_key=True)
+    automation_id    = Column(String, nullable=False)
+    hop        = Column(Integer, nullable=False, default=0)
+    title      = Column(String, nullable=True)
+    list_id    = Column(String, nullable=True)
+    at         = Column(DateTime, nullable=False, index=True)
+
+
+class PendingDraft(Base):
+    __tablename__ = "pending_drafts"
+    draft_id = Column(String, primary_key=True, index=True)
+    owner = Column(String, nullable=False, default="", index=True)
+    session_id = Column(String, nullable=False, default="", index=True)
+    origin_run_id = Column(String, nullable=True)
+    tool = Column(String, nullable=False)
+    action = Column(String, nullable=False)
+    target_id = Column(String, nullable=True)
+    object_type = Column(String, nullable=False, default="automations")
+    proposed_args = Column(Text, nullable=False)
+    args_digest = Column(String, nullable=True, index=True)
+    preview_json = Column(Text, nullable=True)
+    base_snapshot = Column(Text, nullable=True)
+    base_digest = Column(String, nullable=True)
+    request_authority_json = Column(Text, nullable=True)
+    untrusted_seen = Column(Boolean, default=False)
+    source = Column(String, nullable=False, default="chat")
+    status = Column(String, nullable=False, default="pending", index=True)
+    resolved_args = Column(Text, nullable=True)
+    result_ref = Column(String, nullable=True)
+    result_text = Column(Text, nullable=True)
+    undo_snapshot = Column(Text, nullable=True)
+    saved_digest = Column(String, nullable=True)
+    receipt_json = Column(Text, nullable=True)
+    typed_ok = Column(Boolean, default=True)
+    user_turn = Column(Integer, nullable=True)
+    turn_message_id = Column(String, nullable=True)
+    undone = Column(Boolean, default=False)
+    reported = Column(Boolean, default=False)
+    created_at = Column(DateTime, default=utcnow_naive, nullable=False)
+    expires_at = Column(DateTime, nullable=False)
+    resolved_at = Column(DateTime, nullable=True)
+
+
+class DocumentFolder(TimestampMixin, Base):
+    __tablename__ = "document_folders"
+    id = Column(String, primary_key=True, index=True)
+    owner = Column(String, nullable=False, default="", index=True)
+    parent_id = Column(String, ForeignKey("document_folders.id", ondelete="CASCADE"), nullable=True, index=True)
+    name = Column(String, nullable=False)
+    area = Column(String, nullable=False, default="library", index=True)
+    sort_order = Column(Integer, nullable=False, default=0)
+    pinned = Column(Boolean, nullable=False, default=False)
+    archived = Column(Boolean, nullable=False, default=False)
+
+
+class ResearchProject(TimestampMixin, Base):
+    __tablename__ = "research_projects"
+    id = Column(String, primary_key=True, index=True)
+    owner = Column(String, nullable=False, default="", index=True)
+    folder_id = Column(String, ForeignKey("document_folders.id", ondelete="SET NULL"), nullable=True, index=True)
+    title = Column(String, nullable=False, default="Untitled research")
+    question = Column(Text, nullable=False, default="")
+    spec_json = Column(Text, nullable=False, default="{}")
+    status = Column(String, nullable=False, default="draft", index=True)
+    phase = Column(String, nullable=True)
+    questions_json = Column(Text, nullable=True)
+    run_id = Column(String, nullable=True, index=True)
+    session_id = Column(String, nullable=True)
+    pinned = Column(Boolean, nullable=False, default=False)
+    archived = Column(Boolean, nullable=False, default=False)
+    tidied_at = Column(DateTime, nullable=True)
+    current_draft_id = Column(String, nullable=True)
+    legacy_id = Column(String, nullable=True, index=True)
+    error = Column(Text, nullable=True)
+    finished_at = Column(DateTime, nullable=True)
+
+
+class ResearchSource(Base):
+    __tablename__ = "research_sources"
+    id = Column(String, primary_key=True, index=True)
+    project_id = Column(String, ForeignKey("research_projects.id", ondelete="CASCADE"), nullable=False, index=True)
+    kind = Column(String, nullable=False, default="web")
+    url = Column(Text, nullable=True)
+    doc_id = Column(String, nullable=True)
+    upload_id = Column(String, nullable=True)
+    title = Column(Text, nullable=True)
+    source_class = Column(String, nullable=False, default="unknown")
+    class_reasons_json = Column(Text, nullable=True)
+    score = Column(Integer, nullable=False, default=40)
+    included = Column(Boolean, nullable=False, default=True)
+    user_override = Column(String, nullable=True)
+    agent_excluded = Column(Boolean, nullable=False, default=False)
+    agent_reason = Column(Text, nullable=True)
+    revision = Column(Integer, nullable=True)
+    topic = Column(String, nullable=True)
+    retrieval = Column(String, nullable=True)
+    published = Column(String, nullable=True)
+    image_url = Column(Text, nullable=True)
+    images_json = Column(Text, nullable=True)
+    fetched_at = Column(DateTime, nullable=True)
+    created_at = Column(DateTime, default=utcnow_naive, nullable=False)
+
+
+class ResearchFinding(Base):
+    __tablename__ = "research_findings"
+    id = Column(String, primary_key=True, index=True)
+    project_id = Column(String, ForeignKey("research_projects.id", ondelete="CASCADE"), nullable=False, index=True)
+    source_id = Column(String, ForeignKey("research_sources.id", ondelete="SET NULL"), nullable=True, index=True)
+    claim = Column(Text, nullable=False)
+    quote = Column(Text, nullable=True)
+    quote_verified = Column(Boolean, nullable=False, default=False)
+    confidence = Column(Float, nullable=True)
+    topic = Column(String, nullable=True)
+    round = Column(Integer, nullable=False, default=1)
+    focus = Column(Text, nullable=True)
+    group_id = Column(String, nullable=True, index=True)
+    contradicts_json = Column(Text, nullable=True)
+    status = Column(String, nullable=False, default="active")
+    drop_reason = Column(Text, nullable=True)
+    prev_status = Column(String, nullable=True)
+    history_json = Column(Text, nullable=True)
+    revision = Column(Integer, nullable=True)
+    created_at = Column(DateTime, default=utcnow_naive, nullable=False)
+
+
+class ResearchDraft(Base):
+    __tablename__ = "research_drafts"
+    id = Column(String, primary_key=True, index=True)
+    project_id = Column(String, ForeignKey("research_projects.id", ondelete="CASCADE"), nullable=False, index=True)
+    number = Column(Integer, nullable=False, default=1)
+    doc_id = Column(String, nullable=True)
+    spec_json = Column(Text, nullable=False, default="{}")
+    feedback = Column(Text, nullable=True)
+    outline_json = Column(Text, nullable=True)
+    markdown = Column(Text, nullable=True)
+    finding_ids_json = Column(Text, nullable=True)
+    check_report_json = Column(Text, nullable=True)
+    parent_draft_id = Column(String, nullable=True)
+    status = Column(String, nullable=False, default="writing")
+    created_at = Column(DateTime, default=utcnow_naive, nullable=False)
+
+
+class ResearchEvent(Base):
+    __tablename__ = "research_events"
+    id = Column(Integer, primary_key=True, autoincrement=True)
+    project_id = Column(String, ForeignKey("research_projects.id", ondelete="CASCADE"), nullable=False, index=True)
+    phase = Column(String, nullable=False)
+    message = Column(Text, nullable=True)
+    elapsed_ms = Column(Integer, nullable=True)
+    counts_json = Column(Text, nullable=True)
+    error = Column(Text, nullable=True)
+    change = Column(String, nullable=True)
+    target_id = Column(String, nullable=True)
+    data_json = Column(Text, nullable=True)
+    revision = Column(Integer, nullable=True)
+    reverted_at = Column(DateTime, nullable=True)
+    created_at = Column(DateTime, default=utcnow_naive, nullable=False)
+
+
+class DraftCardSkip(Base):
+    """"Save and don't ask again" scopes."""
+    __tablename__ = "draft_card_skips"
+    id = Column(Integer, primary_key=True, autoincrement=True)
+    owner = Column(String, nullable=False, default="", index=True)
+    tool = Column(String, nullable=False)
+    scope_kind = Column(String, nullable=False)
+    scope_id = Column(String, nullable=False)
+    created_at = Column(DateTime, default=utcnow_naive, nullable=False)
+    expires_at = Column(DateTime, nullable=True)
+
+
+class PromptPartText(Base):
+    """Full text of one model-request part; owner-checked reads only."""
+    __tablename__ = "prompt_part_texts"
+    hash = Column(String, primary_key=True)
+    kind = Column(String, nullable=False, default="")
+    text = Column(Text, nullable=False, default="")
+    chars = Column(Integer, nullable=False, default=0)
+    truncated = Column(Boolean, nullable=False, default=False)
+    created_at = Column(DateTime, default=utcnow_naive, nullable=False)
+    last_seen = Column(DateTime, default=utcnow_naive, nullable=False, index=True)
+
+
+class ReviewSkip(Base):
+    """Skipped "Review for updates" proposal."""
+    __tablename__ = "review_skips"
+    id = Column(Integer, primary_key=True, autoincrement=True)
+    owner = Column(String, nullable=False, default="", index=True)
+    object_type = Column(String, nullable=False)
+    object_id = Column(String, nullable=False)
+    object_digest = Column(String, nullable=False)
+    created_at = Column(DateTime, default=utcnow_naive, nullable=False)
+
+
+class PendingToolApprovalRow(Base):
+    """Pending chat tool approval, HMAC-sealed; bad mac never loaded."""
+    __tablename__ = "pending_tool_approvals"
+    approval_id = Column(String, primary_key=True)
+    owner = Column(String, nullable=False, default="", index=True)
+    session_id = Column(String, nullable=False, default="", index=True)
+    tool_name = Column(String, nullable=False, default="")
+    record_json = Column(Text, nullable=False)
+    mac = Column(String, nullable=False)
+    status = Column(String, nullable=False, default="pending", index=True)
+    created_at = Column(Float, nullable=False)
+
+
+# Entities index of vault pages; trust from change authors, never file.
+class EntityIndex(Base):
+    """One entity page."""
+    __tablename__ = "entity_index"
+
+    id            = Column(String, primary_key=True, index=True)
+    owner         = Column(String, nullable=True, index=True)
+    path          = Column(String, nullable=False, default="")
+    kind          = Column(String, nullable=False, default="person", index=True)
+    name          = Column(String, nullable=False, default="")
+    status        = Column(String, nullable=False, default="confirmed", index=True)
+    origin        = Column(String, nullable=True, index=True)
+    text_source   = Column(String, nullable=True)
+    name_key      = Column(String, nullable=True, index=True)
+    alias_keys    = Column(Text, nullable=True)
+    emails        = Column(Text, nullable=True)
+    phones        = Column(Text, nullable=True)
+    data          = Column(Text, nullable=True)
+    trust         = Column(Text, nullable=True)
+    hash          = Column(String, nullable=True)
+    created_at    = Column(DateTime, nullable=True)
+    updated_at    = Column(DateTime, nullable=True)
+    last_seen_at  = Column(DateTime, nullable=True)
+    archived_at   = Column(DateTime, nullable=True)
+
+
+class EntityRelIndex(Base):
+    """Typed edge on ``from`` entity page; ``to_id`` null while unresolved."""
+    __tablename__ = "entity_rel_index"
+
+    id      = Column(String, primary_key=True, index=True)
+    owner   = Column(String, nullable=True, index=True)
+    from_id = Column(String, nullable=False, index=True)
+    to_id   = Column(String, nullable=True, index=True)
+    to_stem = Column(String, nullable=True, index=True)
+    type    = Column(String, nullable=False, default="related_to")
+    note    = Column(Text, nullable=True)
+    source  = Column(String, nullable=True)
+    since   = Column(String, nullable=True)
+    until   = Column(String, nullable=True)
+
+
+class EntityDetail(Base):
+    """Normalised detail of an entity (phone, email, address, domain, geo); shared-detail links."""
+    __tablename__ = "entity_detail_index"
+    __table_args__ = (Index("ix_entity_detail_value", "owner", "detail", "value"),)
+
+    id        = Column(Integer, primary_key=True, autoincrement=True)
+    owner     = Column(String, nullable=False, default="", index=True)
+    entity_id = Column(String, nullable=False, index=True)
+    detail    = Column(String, nullable=False)
+    value     = Column(String, nullable=False, default="")
+    shown     = Column(String, nullable=True)
+    lat       = Column(Float, nullable=True)
+    lon       = Column(Float, nullable=True)
+
+
+class EntityProvenance(Base):
+    """One change of an entity field / relation with its source (src/entities/provenance.py)."""
+    __tablename__ = "entity_provenance"
+    __table_args__ = (Index("ix_entity_provenance_key", "entity_id", "key"),)
+
+    id        = Column(Integer, primary_key=True, autoincrement=True)
+    owner     = Column(String, nullable=False, default="", index=True)
+    entity_id = Column(String, nullable=False, index=True)
+    key       = Column(String, nullable=False)
+    action    = Column(String, nullable=False, default="set")
+    value     = Column(Text, nullable=True)
+    other_id  = Column(String, nullable=True, index=True)
+    other_name = Column(String, nullable=True)
+    source    = Column(String, nullable=False, default="")
+    label     = Column(String, nullable=True)
+    at        = Column(Float, nullable=False)
+    confirmed = Column(Boolean, nullable=False, default=False)
+    note      = Column(Text, nullable=True)
+
+
+class EntityMeter(Base):
+    """Meter / counter fact of an entity: a number with a unit that changes over time (src/entities/meters.py).
+    Service rule: due every ``every`` units since ``serviced_value``."""
+    __tablename__ = "entity_meters"
+
+    id             = Column(String, primary_key=True)
+    owner          = Column(String, nullable=False, default="", index=True)
+    entity_id      = Column(String, nullable=False, index=True)
+    name           = Column(String, nullable=False)
+    unit           = Column(String, nullable=False, default="")
+    value          = Column(Float, nullable=True)
+    value_at       = Column(Float, nullable=True)
+    every          = Column(Float, nullable=True)
+    margin         = Column(Float, nullable=True)
+    serviced_value = Column(Float, nullable=True)
+    serviced_at    = Column(Float, nullable=True)
+    due_fired_for  = Column(Float, nullable=True)
+    token          = Column(EncryptedText, nullable=True)
+    created_at     = Column(Float, nullable=False)
+    updated_at     = Column(Float, nullable=False)
+
+
+class EntityMeterReading(Base):
+    """One meter reading or service (history)."""
+    __tablename__ = "entity_meter_readings"
+    __table_args__ = (Index("ix_entity_meter_readings_meter", "meter_id", "at"),)
+
+    id       = Column(Integer, primary_key=True, autoincrement=True)
+    meter_id = Column(String, nullable=False)
+    kind     = Column(String, nullable=False, default="reading")
+    value    = Column(Float, nullable=True)
+    at       = Column(Float, nullable=False)
+    source   = Column(String, nullable=False, default="user")
+    note     = Column(Text, nullable=True)
+
+
+class EntityNotSame(Base):
+    __tablename__ = "entity_not_same"
+
+    id    = Column(String, primary_key=True)
+    owner = Column(String, nullable=False, default="", index=True)
+    at    = Column(Float, nullable=False)
+
+
+class TimelineIndex(Base):
+    """One Timeline entry: a ``## Timeline`` page line or a memory's from / until (src/timeline/index.py; pages
+    canonical, rebuilt per page)."""
+    __tablename__ = "timeline_index"
+
+    id           = Column(String, primary_key=True)
+    tl           = Column(String, nullable=False, index=True)
+    owner        = Column(String, nullable=False, default="", index=True)
+    subject_type = Column(String, nullable=False)
+    subject_id   = Column(String, nullable=False, index=True)
+    page_id      = Column(String, nullable=True, index=True)
+    line         = Column(Integer, nullable=True)
+    kind         = Column(String, nullable=False, default="event")
+    when         = Column(String, nullable=False)
+    end          = Column(String, nullable=True)
+    start_at     = Column(String, nullable=False, index=True)
+    end_at       = Column(String, nullable=False)
+    precision    = Column(String, nullable=False, default="day")
+    approx       = Column(Boolean, nullable=False, default=False)
+    rel          = Column(String, nullable=False, default="at")
+    status       = Column(String, nullable=True)
+    text         = Column(Text, nullable=False, default="")
+    source       = Column(String, nullable=False, default="")
+    confirmed    = Column(Boolean, nullable=False, default=False)
+    trusted      = Column(Boolean, nullable=False, default=True)
+    created      = Column(Float, nullable=True)
+
+
+class MemoryIndex(Base):
+    """Saved memory, index of ``Memory/`` page items."""
+    __tablename__ = "memory_index"
+
+    id         = Column(String, primary_key=True, index=True)
+    root       = Column(String, nullable=False, default="", index=True)
+    owner      = Column(String, nullable=True, index=True)
+    page_id    = Column(String, nullable=True, index=True)
+    path       = Column(String, nullable=True)
+    category   = Column(String, nullable=False, default="fact")
+    text       = Column(Text, nullable=False, default="")
+    text_hash  = Column(String, nullable=True)
+    created    = Column(Float, nullable=True)
+    archived   = Column(Boolean, nullable=False, default=False)
+    session_id = Column(String, nullable=True)
+    source     = Column(String, nullable=True)
+    uses       = Column(Integer, nullable=False, default=0)
+    extra      = Column(Text, nullable=True)
+    seq        = Column(Integer, nullable=False, default=0)
+    removed    = Column(Boolean, nullable=False, default=False, index=True)
+    removed_at = Column(Float, nullable=True)
+    bare       = Column(Boolean, nullable=False, default=False)
+    used       = Column(Integer, nullable=False, default=0)
+
+
+class KnowledgeUse(Base):
+    """Knowledge item shown to / used by the agent in one turn (src/vault/uses.py)."""
+    __tablename__ = "knowledge_uses"
+    __table_args__ = (UniqueConstraint("owner", "session", "turn", "kind", "item", "event",
+                                       name="uq_knowledge_uses_turn_item"),)
+
+    pk      = Column(Integer, primary_key=True, autoincrement=True)
+    owner   = Column(String, nullable=False, default="", index=True)
+    session = Column(String, nullable=False, default="")
+    turn    = Column(String, nullable=False, default="")
+    kind    = Column(String, nullable=False)
+    item    = Column(String, nullable=False)
+    event   = Column(String, nullable=False)
+    via     = Column(String, nullable=False, default="")
+    handle  = Column(String, nullable=True)  # exact text a citation must carry
+    ts      = Column(Float, nullable=False, index=True)
+    cost    = Column(Integer, nullable=True)
+
+
+class OrganiseCard(Base):
+    """Organise card per item; rebuilt on ``hash`` change."""
+    __tablename__ = "organise_cards"
+
+    id         = Column(String, primary_key=True, index=True)
+    owner      = Column(String, nullable=True, index=True)
+    area       = Column(String, nullable=False, index=True)
+    item_id    = Column(String, nullable=False)
+    title      = Column(String, nullable=False, default="")
+    path       = Column(String, nullable=True)
+    folder     = Column(String, nullable=True)
+    summary    = Column(Text, nullable=True)
+    facts      = Column(Text, nullable=True)
+    tags       = Column(Text, nullable=True)
+    entities   = Column(Text, nullable=True)
+    model_tags = Column(Text, nullable=True)
+    model_entities = Column(Text, nullable=True)
+    links_out  = Column(Text, nullable=True)
+    links_in   = Column(Text, nullable=True)
+    neighbours = Column(Text, nullable=True)
+    vec        = Column(LargeBinary, nullable=True)
+    vec_model  = Column(String, nullable=True)
+    size       = Column(Integer, nullable=False, default=0)
+    updated    = Column(Float, nullable=True)
+    source     = Column(String, nullable=True)
+    trust      = Column(String, nullable=True)
+    marker     = Column(String, nullable=True)
+    hash       = Column(String, nullable=True)
+    status     = Column(String, nullable=False, default="new")
+    model      = Column(String, nullable=True)
+    built_at   = Column(Float, nullable=True)
+    fm_summary = Column(Text, nullable=True)
+
+
+class OrganiseHarvestMark(Base):
+    """Organise harvest state per non-chat item."""
+    __tablename__ = "organise_harvest_marks"
+
+    __table_args__ = (Index("ix_organise_harvest_marks_item", "owner", "source", "item_id", unique=True),)
+
+    id           = Column(Integer, primary_key=True, autoincrement=True)
+    owner        = Column(String, nullable=False, default="", index=True)
+    source       = Column(String, nullable=False)
+    item_id      = Column(String, nullable=False)
+    hash         = Column(String, nullable=True)
+    marker       = Column(String, nullable=True)
+    harvested_at = Column(DateTime, nullable=True)
+    attempts     = Column(Integer, nullable=False, default=0)
+    failed_hash  = Column(String, nullable=True)
+
+
+class EntityLink(TimestampMixin, Base):
+    """Entity linked to an app item (note, task, event, email, ...)."""
+    __tablename__ = "entity_links"
+
+    id          = Column(String, primary_key=True, index=True)
+    owner       = Column(String, nullable=True, index=True)
+    entity_id   = Column(String, nullable=False, index=True)
+    target_type = Column(String, nullable=False)
+    target_id   = Column(String, nullable=False)
+    note        = Column(Text, nullable=True)
+
+
+class EntityTrashedLink(TimestampMixin, Base):
+    """Links of trashed entity page, kept until restore or purge."""
+    __tablename__ = "entity_trashed_links"
+
+    id          = Column(String, primary_key=True, index=True)
+    owner       = Column(String, nullable=True, index=True)
+    entity_id   = Column(String, nullable=False, index=True)
+    target_type = Column(String, nullable=False)
+    target_id   = Column(String, nullable=False)
+    note        = Column(Text, nullable=True)
+
+
+class EntityQuestion(Base):
+    """Extractor unsure about an entity: draft held as a question (src/entities/questions.py)."""
+    __tablename__ = "entity_questions"
+
+    id          = Column(String, primary_key=True, index=True)
+    owner       = Column(String, nullable=False, default="", index=True)
+    status      = Column(String, nullable=False, default="pending", index=True)
+    key         = Column(String, nullable=False, index=True)
+    name        = Column(String, nullable=False)
+    question    = Column(Text, nullable=False)
+    about       = Column(String, nullable=False, default="other")
+    options     = Column(Text, nullable=True)
+    target      = Column(String, nullable=True)
+    draft       = Column(Text, nullable=False)
+    sources     = Column(Text, nullable=True)
+    count       = Column(Integer, nullable=False, default=1)
+    trusted     = Column(Boolean, nullable=False, default=False)
+    answer      = Column(Text, nullable=True)
+    result      = Column(Text, nullable=True)
+    created_at  = Column(Float, nullable=False)
+    updated_at  = Column(Float, nullable=False)
+
+
+class ItemTalk(Base):
+    """Tell / Ask mini-thread of one item (src/items/talk.py); not a chat session."""
+    __tablename__ = "item_talk"
+
+    id         = Column(String, primary_key=True)
+    owner      = Column(String, nullable=False, default="", index=True)
+    item_type  = Column(String, nullable=False)
+    item_id    = Column(String, nullable=False)
+    thread     = Column(Text, nullable=False, default="[]")
+    updated_at = Column(Float, nullable=False)
+
+
+class ItemQuestion(Base):
+    """A question about one item (memory, wiki page), answered via Tell / Ask (src/items/questions.py)."""
+    __tablename__ = "item_questions"
+
+    id          = Column(String, primary_key=True)
+    owner       = Column(String, nullable=False, default="", index=True)
+    item_type   = Column(String, nullable=False)
+    item_id     = Column(String, nullable=False, index=True)
+    kind        = Column(String, nullable=False)
+    key         = Column(String, nullable=False)
+    status      = Column(String, nullable=False, default="pending", index=True)
+    question    = Column(Text, nullable=False)
+    options     = Column(Text, nullable=True)
+    context     = Column(Text, nullable=True)
+    item_hash   = Column(String, nullable=True)
+    trusted     = Column(Boolean, nullable=False, default=True)
+    followup    = Column(Text, nullable=True)
+    answer      = Column(Text, nullable=True)
+    result      = Column(Text, nullable=True)
+    asked_at    = Column(Float, nullable=False)
+    updated_at  = Column(Float, nullable=False)
+
+
+class KnowledgeAnswer(Base):
+    """One answer to an entity / item question, queued and taken in by intake (src/items/answer_queue.py); the
+    Needs you > Answered row."""
+    __tablename__ = "knowledge_answers"
+
+    id          = Column(String, primary_key=True)
+    owner       = Column(String, nullable=False, default="", index=True)
+    kind        = Column(String, nullable=False)
+    question_id = Column(String, nullable=False, index=True)
+    subject     = Column(String, nullable=False, index=True)
+    question    = Column(Text, nullable=False)
+    title       = Column(String, nullable=False, default="")
+    answer      = Column(Text, nullable=False)
+    option      = Column(String, nullable=True)
+    adjust      = Column(Text, nullable=True)
+    status      = Column(String, nullable=False, default="queued", index=True)
+    attempts    = Column(Integer, nullable=False, default=0)
+    next_at     = Column(Float, nullable=False, default=0.0)
+    error       = Column(Text, nullable=True)
+    result      = Column(Text, nullable=True)
+    group_id    = Column(String, nullable=True, index=True)
+    created_at  = Column(Float, nullable=False)
+    updated_at  = Column(Float, nullable=False)
+
+
+class UserQuestion(Base):
+    """One question card for the user (src/questions/): ask_user anywhere, a review page's checks. The asking chat
+    shows it; project scope mirrors the same row on the Overview, strip, Needs you, phone."""
+    __tablename__ = "user_questions"
+
+    id          = Column(String, primary_key=True)
+    owner       = Column(String, nullable=False, default="", index=True)
+    session_id  = Column(String, nullable=True, index=True)
+    project_id  = Column(String, nullable=True, index=True)
+    run_id      = Column(String, nullable=True, index=True)
+    worker_id   = Column(String, nullable=True)
+    asker       = Column(String, nullable=False, default="agent")
+    asker_label = Column(String, nullable=True)
+    scope       = Column(String, nullable=False, default="chat")
+    blocking    = Column(Boolean, nullable=False, default=True)
+    source      = Column(String, nullable=False, default="ask_user")
+    page        = Column(String, nullable=True)
+    scoping     = Column(Boolean, nullable=False, default=False)
+    round       = Column(Integer, nullable=True)
+    status      = Column(String, nullable=False, default="open", index=True)
+    form        = Column(Text, nullable=False)
+    answer      = Column(Text, nullable=True)
+    closed_reason = Column(Text, nullable=True)
+    created_at  = Column(DateTime, default=utcnow_naive, nullable=False)
+    answered_at = Column(DateTime, nullable=True)
+    read_at     = Column(DateTime, nullable=True)
+
+
+class PageReviewChat(Base):
+    """Chat bound to one wiki page (src/vault/page_review.py); kept out of the Chats lists."""
+    __tablename__ = "page_review_chats"
+    __table_args__ = (Index("ix_page_review_page", "owner", "page_id"),)
+
+    session_id = Column(String, ForeignKey("sessions.id", ondelete="CASCADE"), primary_key=True)
+    owner      = Column(String, nullable=False, default="", index=True)
+    page_id    = Column(String, nullable=False)
+    page_path  = Column(String, nullable=False, default="")  # last known; the id wins
+    created_at = Column(Float, nullable=False)
+
+
+class WikiRewrite(Base):
+    """whole-page rewrite the agent proposed (src/vault/rewrites.py); card in its chat."""
+    __tablename__ = "wiki_rewrites"
+    __table_args__ = (Index("ix_wiki_rewrites_state", "owner", "status"),)
+
+    id         = Column(String, primary_key=True)
+    owner      = Column(String, nullable=False, default="", index=True)
+    session_id = Column(String, nullable=False, default="", index=True)
+    page_id    = Column(String, nullable=False, default="", index=True)
+    page_path  = Column(String, nullable=False, default="")
+    title      = Column(String, nullable=False, default="")
+    base_hash  = Column(String, nullable=False, default="")
+    old_body   = Column(Text, nullable=False, default="")
+    new_body   = Column(Text, nullable=False, default="")
+    reason     = Column(Text, nullable=True)
+    missing    = Column(Text, nullable=False, default="[]")
+    choices    = Column(Text, nullable=False, default="{}")
+    review     = Column(Text, nullable=True)
+    status     = Column(String, nullable=False, default="waiting")
+    job        = Column(String, nullable=True)
+    untrusted  = Column(Boolean, nullable=False, default=False)
+    reported   = Column(Boolean, nullable=False, default=False)
+    created_at = Column(Float, nullable=False)
+    decided_at = Column(Float, nullable=True)
 
 
 class Integration(TimestampMixin, Base):
-    """An external service connection (email, RSS, webhook, etc.)."""
+    """External service connection (email, RSS, webhook, ...)."""
     __tablename__ = "integrations"
 
     id     = Column(String, primary_key=True, index=True)
     owner  = Column(String, nullable=True, index=True)
     name   = Column(String, nullable=False)
-    type   = Column(String, nullable=False)  # "email", "rss", "webhook"
-    config = Column(JSON, nullable=True)     # type-specific config
+    type   = Column(String, nullable=False)
+    config = Column(JSON, nullable=True)
     enabled = Column(Boolean, default=True)
 
 
+class Project(Base):
+    """Project workspace shared by chats."""
+    __tablename__ = "projects"
 
+    id            = Column(String, primary_key=True, index=True)
+    owner         = Column(String, nullable=False, default="", index=True)
+    name          = Column(String, nullable=False)
+    status        = Column(String, nullable=False, default="active", index=True)
+    created_at    = Column(DateTime, default=utcnow_naive, nullable=False)
+    last_activity = Column(DateTime, default=utcnow_naive, nullable=False)
+    archived_at   = Column(DateTime, nullable=True)
+    trashed_at    = Column(DateTime, nullable=True)
+    delete_days   = Column(Integer, nullable=True)
+    state         = Column(Text, nullable=True)
+    recap         = Column(Text, nullable=True)
+    kind          = Column(String, nullable=True)
+    slice         = Column(Text, nullable=True)
+    review_walk   = Column(Text, nullable=True)
+    overview_seen_at = Column(DateTime, nullable=True)
+    worker_mode   = Column(String, nullable=True)
+    code          = Column(Text, nullable=True)
+    sections      = Column(Text, nullable=True)
+    nav           = Column(Text, nullable=True)
+    stage         = Column(String, nullable=True)
+    wiki_folder   = Column(String, nullable=True)
+    marks         = Column(Text, nullable=True)
+
+
+class ProjectChat(Base):
+    """chat's project (at most one)."""
+    __tablename__ = "project_chats"
+
+    session_id = Column(String, ForeignKey("sessions.id", ondelete="CASCADE"), primary_key=True)
+    project_id = Column(String, ForeignKey("projects.id", ondelete="CASCADE"), nullable=False, index=True)
+    added_at   = Column(DateTime, default=utcnow_naive, nullable=False)
+
+
+class LeadRun(Base):
+    """Lead chat over worker chats (src/agent/lead/); several active per project, one per lead chat."""
+    __tablename__ = "lead_runs"
+
+    id          = Column(String, primary_key=True)
+    kind        = Column(String, nullable=False, default="project")
+    project_id  = Column(String, ForeignKey("projects.id", ondelete="CASCADE"), nullable=True, index=True)
+    session_id  = Column(String, ForeignKey("sessions.id", ondelete="CASCADE"), nullable=False, index=True)
+    owner       = Column(String, nullable=True, index=True)
+    goal        = Column(Text, nullable=False, default="")
+    done_when   = Column(Text, nullable=False, default="")
+    status      = Column(String, nullable=False, default="active", index=True)
+    reason      = Column(Text, nullable=True)
+    max_hours   = Column(Integer, nullable=True)
+    max_turns   = Column(Integer, nullable=True)
+    max_chats   = Column(Integer, nullable=True)
+    report_day  = Column(String, nullable=True)
+    last_report = Column(Text, nullable=True)
+    phase       = Column(String, nullable=True)
+    brief       = Column(Text, nullable=True)
+    started_at  = Column(DateTime, default=utcnow_naive, nullable=False)
+    ended_at    = Column(DateTime, nullable=True)
+    continued    = Column(Integer, nullable=False, default=0)
+    counted_from = Column(DateTime, nullable=True)
+    chats_base   = Column(Integer, nullable=False, default=0)
+    ended_live   = Column(Text, nullable=True)
+    history      = Column(Text, nullable=True)
+    paused_at    = Column(DateTime, nullable=True)
+    pause_reason = Column(String, nullable=True)
+    pause_detail = Column(String, nullable=True)
+    worked_seconds = Column(Float, nullable=True)
+    worked_since = Column(DateTime, nullable=True)
+    walk_turns   = Column(Integer, nullable=False, default=0)
+    turns_base   = Column(Integer, nullable=False, default=0)
+    wait         = Column(Text, nullable=True)
+
+
+class LeadWorker(Base):
+    """Worker chat a lead started."""
+    __tablename__ = "lead_workers"
+
+    id         = Column(String, primary_key=True)
+    lead_id    = Column(String, ForeignKey("lead_runs.id", ondelete="CASCADE"), nullable=False, index=True)
+    session_id = Column(String, ForeignKey("sessions.id", ondelete="CASCADE"), nullable=False, index=True)
+    owner      = Column(String, nullable=True)
+    number     = Column(Integer, nullable=False, default=1)
+    name       = Column(String, nullable=False, default="")
+    step       = Column(Integer, nullable=True)
+    step_ids   = Column(Text, nullable=True)
+    reason     = Column(Text, nullable=True)
+    goal       = Column(Text, nullable=False, default="")
+    check      = Column(Text, nullable=True)
+    brief      = Column(Text, nullable=True)
+    persona    = Column(String, nullable=True)
+    status     = Column(String, nullable=False, default="queued", index=True)
+    last_line  = Column(Text, nullable=True)
+    result     = Column(Text, nullable=True)
+    messages   = Column(Text, nullable=True)
+    request_json   = Column(Text, nullable=True)
+    authority_json = Column(Text, nullable=True)
+    outside    = Column(Boolean, nullable=False, default=False, server_default="0")
+    read_only  = Column(Boolean, nullable=False, default=False, server_default="0")
+    mode       = Column(String, nullable=True)
+    scope      = Column(Text, nullable=True)
+    talk       = Column(Text, nullable=True)
+    waiting_lead = Column(DateTime, nullable=True)
+    created_at = Column(DateTime, default=utcnow_naive, nullable=False)
+    started_at = Column(DateTime, nullable=True)
+    ended_at   = Column(DateTime, nullable=True)
+    updated_at = Column(DateTime, nullable=True, default=utcnow_naive, onupdate=utcnow_naive)
+
+
+class LookoutDelivery(Base):
+    """A Lookout card that reached the agent, and what the agent did next (src/lookout/effects.py)."""
+    __tablename__ = "lookout_deliveries"
+
+    id           = Column(String, primary_key=True)
+    owner        = Column(String, nullable=False, default="", index=True)
+    card_id      = Column(String, nullable=False, default="", index=True)
+    note_id      = Column(String, nullable=False, default="")
+    kind         = Column(String, nullable=False, default="")
+    area         = Column(String, nullable=False, default="")
+    how          = Column(String, nullable=False, default="")
+    sender       = Column(String, nullable=False, default="")
+    untrusted    = Column(Boolean, nullable=False, default=False, server_default="0")
+    session_id   = Column(String, nullable=False, default="", index=True)
+    round        = Column(Integer, nullable=True)
+    turn_n       = Column(Integer, nullable=True)
+    run_id       = Column(String, nullable=True)
+    delivered_at = Column(DateTime, default=utcnow_naive, nullable=False, index=True)
+    text         = Column(Text, nullable=False, default="")
+    evidence     = Column(Text, nullable=True)
+    message_id   = Column(String, nullable=True)
+    settled_at   = Column(DateTime, nullable=True, index=True)
+    response     = Column(String, nullable=True)
+    reaction     = Column(Text, nullable=True)
+    label        = Column(String, nullable=True)
+    label_reason = Column(Text, nullable=True)
+    compacted_at = Column(DateTime, nullable=True)
+    size         = Column(Integer, nullable=False, default=0, server_default="0")
+
+
+class LeadEvent(Base):
+    """Event for the lead (worker finished / blocked / asked, user answer)."""
+    __tablename__ = "lead_events"
+
+    id        = Column(Integer, primary_key=True, autoincrement=True)
+    lead_id   = Column(String, ForeignKey("lead_runs.id", ondelete="CASCADE"), nullable=False, index=True)
+    worker_id = Column(String, nullable=True)
+    kind      = Column(String, nullable=False)
+    text      = Column(Text, nullable=False, default="")
+    delivered = Column(Boolean, nullable=False, default=False, server_default="0")
+    at        = Column(DateTime, default=utcnow_naive, nullable=False)
+
+
+class SeenMark(Base):
+    """Seen service (core/seen.py). item_id "" = the list row (cutoff in seen_at)."""
+    __tablename__ = "seen_marks"
+
+    owner     = Column(String, primary_key=True, default="")
+    list_key  = Column(String, primary_key=True)
+    item_id   = Column(String, primary_key=True, default="")
+    fp        = Column(String, nullable=False, default="")
+    snap      = Column(Text, nullable=False, default="")
+    seen_at   = Column(Float, nullable=False)
+    viewed_at = Column(Float, nullable=True)
+
+
+class DecisionSnooze(Base):
+    """"Decide later" on a Needs-you item (core/snooze.py); keyed by source + item id."""
+    __tablename__ = "decision_snoozes"
+
+    owner     = Column(String, primary_key=True, default="")
+    source    = Column(String, primary_key=True)
+    item_id   = Column(String, primary_key=True)
+    title     = Column(String, nullable=False, default="")
+    until     = Column(Float, nullable=False, index=True)
+    at        = Column(Float, nullable=False)
+
+
+class ForgeIssueLink(Base):
+    """Project task <-> Forgejo issue (src/integrations/forge_issues_sync.py). ``base`` = values as last synced
+    (title / open / labels / due / body hash); ``unlinked_at`` = tombstone (task deleted: neither side is
+    made again)."""
+    __tablename__ = "forge_issue_links"
+
+    id           = Column(String, primary_key=True)
+    owner        = Column(String, nullable=False, default="", index=True)
+    project_id   = Column(String, nullable=False, index=True)
+    task_id      = Column(String, nullable=True, index=True)
+    repo         = Column(String, nullable=False)
+    number       = Column(Integer, nullable=False)
+    base         = Column(Text, nullable=True)
+    issue_updated = Column(String, nullable=True)
+    unlinked_at  = Column(DateTime, nullable=True)
+    created_at   = Column(DateTime, default=utcnow_naive, nullable=False)
+
+
+class ActivityEvent(Base):
+    """chat-side ending for Running > Activity (core/activity_log.py): helper, goal, plan, research, lead run."""
+    __tablename__ = "activity_events"
+
+    id         = Column(String, primary_key=True)
+    owner      = Column(String, nullable=False, default="", index=True)
+    kind       = Column(String, nullable=False)
+    ref        = Column(String, nullable=False, default="")
+    session_id = Column(String, nullable=True, index=True)
+    project_id = Column(String, nullable=True)
+    state      = Column(String, nullable=False)
+    title      = Column(String, nullable=False, default="")
+    detail     = Column(Text, nullable=False, default="")
+    href       = Column(String, nullable=False, default="")
+    at         = Column(Float, nullable=False, index=True)
 
 
 def _migrate_email_account_default_invariant():
-    """Normalize legacy duplicates and install durable at-most-one enforcement.
-
-    Older databases only had a non-unique ``(owner, is_default)`` lookup index.
-    Keep the oldest default deterministically in each normalized owner scope,
-    then add the same partial functional unique index used for fresh schemas.
-    """
+    """Dedupe legacy default accounts; install unique index."""
     dialect_name = engine.dialect.name
     index_ddl = _EMAIL_ACCOUNT_DEFAULT_INDEX_DDL.get(dialect_name)
     if index_ddl is None:
@@ -2250,237 +2675,431 @@ def _migrate_email_account_default_invariant():
                 _EMAIL_ACCOUNT_DEFAULT_INDEX,
             )
     except Exception:
-        # Starting without the constraint would silently retain the race this
-        # migration is intended to close.  Fail startup so an operator sees and
-        # can repair an incompatible schema instead of accepting unsafe writes.
+        # fail startup: no constraint = race
         logger.exception("Failed to enforce the email-account default invariant")
         raise
 
 
-def _migrate_seed_email_account():
-    """Atomically seed one legacy default account when no account exists.
-
-    Reading settings is intentionally done before taking the owner mutex.  The
-    decisive emptiness check and insert share one locked transaction, so two
-    application workers starting together cannot both seed a default row.
-    """
-    import json as _json
-    import uuid as _uuid
-
-    settings_file = Path(SETTINGS_FILE)
-    if not settings_file.exists():
-        return
+def _migrate_m16_one_item_type():
+    """Drop old native calendar events store; runs once on old shape."""
     try:
-        s = _json.loads(settings_file.read_text(encoding="utf-8"))
-    except Exception:
-        return
-
-    imap_host = (s.get("imap_host") or "").strip()
-    smtp_host = (s.get("smtp_host") or "").strip()
-    if not imap_host and not smtp_host:
-        return
-
-    db = None
-    try:
-        if not inspect(engine).has_table(EmailAccount.__tablename__):
-            return
-        db = SessionLocal()
-        lock_email_account_owner_mutations(db, "")
-        existing = db.execute(text("SELECT COUNT(*) FROM email_accounts")).scalar() or 0
-        if existing > 0:
-            return
-
-        now = utcnow_naive()
-        db.execute(text("""
-            INSERT INTO email_accounts
-              (id, owner, name, is_default, enabled,
-               imap_host, imap_port, imap_user, imap_password, imap_starttls,
-               smtp_host, smtp_port, smtp_user, smtp_password,
-               from_address, created_at, updated_at)
-            VALUES
-              (:id, :owner, :name, :is_default, :enabled,
-               :imap_host, :imap_port, :imap_user, :imap_password, :imap_starttls,
-               :smtp_host, :smtp_port, :smtp_user, :smtp_password,
-               :from_address, :created_at, :updated_at)
-        """), {
-            "id": _uuid.uuid4().hex,
-            "owner": None,
-            "name": "Default",
-            "is_default": True,
-            "enabled": True,
-            "imap_host": imap_host,
-            "imap_port": int(s.get("imap_port") or 993),
-            "imap_user": s.get("imap_user") or "",
-            "imap_password": s.get("imap_password") or "",
-            "imap_starttls": bool(s.get("imap_starttls", True)),
-            "smtp_host": smtp_host,
-            "smtp_port": int(s.get("smtp_port") or 465),
-            "smtp_user": s.get("smtp_user") or "",
-            "smtp_password": s.get("smtp_password") or "",
-            "from_address": s.get("email_from") or "",
-            "created_at": now,
-            "updated_at": now,
-        })
-        db.commit()
-        logger.info("Seeded email_accounts 'Default' from settings.json")
+        with engine.connect() as conn:
+            cols = [r[1] for r in conn.execute(text("PRAGMA table_info(calendar_events)"))]
+            inv_cols = [r[1] for r in conn.execute(text("PRAGMA table_info(email_calendar_invitations)"))]
+            old_event_cols = {"list_id", "origin", "importance", "caldav_sync_pending", "source_email_uid"}
+            if not (set(cols) & old_event_cols) and not (inv_cols and "item_id" not in inv_cols):
+                return
+            for table in ("calendar_events", "calendar_task_links", "caldav_deleted_events",
+                          "email_calendar_invitations"):
+                conn.execute(text(f"DROP TABLE IF EXISTS {table}"))
+            conn.execute(text("DELETE FROM calendars WHERE COALESCE(source, 'local') != 'caldav'"))
+            conn.commit()
+        logging.getLogger(__name__).info("Todo M16: native calendar events dropped (Outis items are tasks now)")
     except Exception as e:
-        if db is not None:
-            db.rollback()
-        logger.warning("seed email account migration: %s", e)
-    finally:
-        if db is not None:
-            db.close()
+        logging.getLogger(__name__).warning(f"M16 calendar events drop: {e}")
 
 
-# WARNING: Foreign-key enforcement is enabled globally for all SQLite connections.
-# Any future migrations or schema changes that temporarily violate foreign-key
-# constraints will fail. To perform such operations, foreign_keys must be
-# temporarily disabled around the migration workflow.
-def _migrate_add_task_authority_column():
-    """Retain snapshots after legacy task-table rebuilds; support all DBs."""
-    from sqlalchemy import inspect
-    with engine.begin() as conn:
-        columns = {column["name"] for column in inspect(conn).get_columns("scheduled_tasks")}
-        if "request_authority_json" not in columns:
-            conn.execute(text("ALTER TABLE scheduled_tasks ADD COLUMN request_authority_json TEXT"))
+LEAD_LIMIT_TO_PAUSED_SQL = (
+    "UPDATE lead_runs SET "
+    "status = CASE WHEN {newest} THEN 'active' ELSE 'stopped' END, "
+    "paused_at = CASE WHEN {newest} THEN COALESCE(ended_at, started_at) END, "
+    "pause_reason = CASE WHEN {newest} THEN 'limit' END, "
+    "pause_detail = CASE WHEN {newest} THEN (CASE WHEN reason LIKE '%turns%' THEN 'turns' ELSE 'hours' END) END, "
+    "ended_at = CASE WHEN {newest} THEN NULL ELSE ended_at END "
+    "WHERE status = 'limit'").format(newest=(
+        "(NOT EXISTS (SELECT 1 FROM lead_runs o WHERE o.project_id = lead_runs.project_id "
+        "AND (o.status = 'active' OR o.started_at > lead_runs.started_at)))"))
+
+
+LATE_COLUMNS = (("sessions", "trashed_at", "DATETIME"),
+                ("sessions", "trashed_from_archive", "BOOLEAN"),
+                ("sessions", "archived_at", "DATETIME"),
+                ("sessions", "harvested_at", "DATETIME"),
+                ("sessions", "harvest_hash", "VARCHAR"),
+                ("sessions", "last_prompt", "TEXT"),
+                ("sessions", "outside_content", "TEXT"),
+                ("sessions", "extracted_count", "INTEGER"),
+                ("sessions", "tags", "TEXT"),
+                ("documents", "tags", "TEXT"),
+                ("notification_feed", "app", "BOOLEAN NOT NULL DEFAULT 0"),
+                ("notification_feed", "data", "TEXT"),
+                ("notification_feed", "read_at", "DATETIME"),
+                ("notification_feed", "quiet", "BOOLEAN NOT NULL DEFAULT 0"),
+                ("gallery_images", "caption", "TEXT DEFAULT ''"),
+                ("gallery_images", "vault_path", "VARCHAR"),
+                ("gallery_images", "source", "VARCHAR"),
+                ("gallery_images", "caption_source", "VARCHAR"),
+                ("gallery_images", "ocr_text", "TEXT"),
+                ("gallery_images", "vision_read_at", "DATETIME"),
+                ("calendar_events", "source_uid", "VARCHAR"),
+                ("calendar_events", "tzid", "VARCHAR"),
+                ("task_lists", "icon", "VARCHAR"),
+                ("task_items", "draft_at", "DATETIME"),
+                ("chat_plans", "pending_change", "TEXT"),
+                ("chat_plans", "change_undo", "TEXT"),
+                ("chat_plans", "notes", "TEXT"),
+                ("chat_plans", "log", "TEXT"),
+                ("chat_plans", "user_seen", "TEXT"),
+                ("chat_plans", "verify", "TEXT"),
+                ("chat_plans", "acceptance", "TEXT"),
+                ("chat_plans", "persona", "TEXT"),
+                ("research_sources", "image_url", "TEXT"),
+                ("research_sources", "images_json", "TEXT"),
+                ("chat_wakeups", "loop_k", "INTEGER"),
+                ("chat_wakeups", "loop_n", "INTEGER"),
+                ("memory_index", "bare", "BOOLEAN NOT NULL DEFAULT 0"),
+                ("memory_index", "used", "INTEGER NOT NULL DEFAULT 0"),
+                ("organise_harvest_marks", "attempts", "INTEGER NOT NULL DEFAULT 0"),
+                ("organise_harvest_marks", "failed_hash", "VARCHAR"),
+                ("organise_cards", "model_tags", "TEXT"),
+                ("organise_cards", "model_entities", "TEXT"),
+                ("chat_plans", "version", "INTEGER NOT NULL DEFAULT 0"),
+                ("chat_plans", "edited_by", "VARCHAR"),
+                ("chat_plans", "agent_seen", "INTEGER NOT NULL DEFAULT 0"),
+                ("chat_plans", "untrusted", "BOOLEAN NOT NULL DEFAULT 0"),
+                ("chat_plans", "note_id", "VARCHAR"),
+                ("sessions", "tool_grants", "TEXT"),
+                ("sessions", "plan_state", "VARCHAR"),
+                ("document_versions", "source_msg", "VARCHAR"),
+                ("pending_drafts", "turn_message_id", "VARCHAR"),
+                ("projects", "kind", "VARCHAR"),
+                ("lead_runs", "phase", "VARCHAR"),
+                ("lead_runs", "brief", "TEXT"),
+                ("lead_runs", "continued", "INTEGER NOT NULL DEFAULT 0"),
+                ("lead_runs", "counted_from", "DATETIME"),
+                ("lead_runs", "chats_base", "INTEGER NOT NULL DEFAULT 0"),
+                ("lead_runs", "ended_live", "TEXT"),
+                ("lead_runs", "history", "TEXT"),
+                ("lead_runs", "paused_at", "DATETIME"),
+                ("lead_runs", "pause_reason", "VARCHAR"),
+                ("lead_runs", "pause_detail", "VARCHAR"),
+                ("lead_runs", "worked_seconds", "FLOAT"),
+                ("lead_runs", "worked_since", "DATETIME"),
+                ("lead_runs", "walk_turns", "INTEGER NOT NULL DEFAULT 0"),
+                ("lead_runs", "turns_base", "INTEGER NOT NULL DEFAULT 0"),
+                ("chat_goals", "wait", "TEXT"),
+                ("lead_runs", "wait", "TEXT"),
+                ("lead_workers", "step_ids", "TEXT"),
+                ("lead_workers", "reason", "TEXT"),
+                ("lead_workers", "updated_at", "DATETIME"),
+                ("projects", "overview_seen_at", "DATETIME"),
+                ("projects", "worker_mode", "VARCHAR"),
+                ("projects", "slice", "TEXT"),
+                ("lead_workers", "read_only", "BOOLEAN NOT NULL DEFAULT 0"),
+                ("lead_workers", "scope", "TEXT"),
+                ("lead_workers", "talk", "TEXT"),
+                ("lead_workers", "waiting_lead", "DATETIME"),
+                ("lead_workers", "mode", "VARCHAR"),
+                ("chat_helpers", "mode", "VARCHAR"),
+                ("vault_pages", "unconfirmed", "INTEGER NOT NULL DEFAULT 0"),
+                ("vault_pages", "open_items", "TEXT"),
+                ("task_items", "wiki_link", "TEXT"),
+                ("task_lists", "local_only", "BOOLEAN NOT NULL DEFAULT 0"),
+                ("task_items", "mirror", "BOOLEAN"),
+                ("task_items", "mirror_list", "VARCHAR"),
+                ("task_items", "outis_meta", "TEXT"),
+                ("task_items", "timeline_link", "TEXT"),
+                ("task_items", "pinned_at", "DATETIME"),
+                ("projects", "review_walk", "TEXT"),
+                ("projects", "code", "TEXT"),
+                ("projects", "sections", "TEXT"),
+                ("projects", "nav", "TEXT"),
+                ("projects", "stage", "VARCHAR"),
+                ("projects", "wiki_folder", "VARCHAR"),
+                ("projects", "marks", "TEXT"),
+                ("automations", "is_draft", "BOOLEAN NOT NULL DEFAULT 0"),
+                ("automations", "keep_runs", "INTEGER"),
+                ("automations", "task_filter", "VARCHAR"),
+                ("automations", "format_guide", "VARCHAR"),
+                ("automations", "alert_after_failures", "INTEGER"),
+                ("automations", "mute_until", "DATETIME"),
+                ("automations", "mute_until_success", "BOOLEAN"),
+                ("automations", "unreachable_since", "DATETIME"),
+                ("automations", "trigger_window", "TEXT"),
+                ("automations", "trigger_offset", "INTEGER"),
+                ("automations", "trigger_expect", "TEXT"),
+                ("automations", "expect_state", "TEXT"),
+                ("automations", "run_mode", "VARCHAR"),
+                ("automations", "trigger_batch", "TEXT"),
+                ("automations", "self_check", "BOOLEAN"),
+                ("automations", "output_checks", "TEXT"),
+                ("automations", "no_repeats", "BOOLEAN"),
+                ("automations", "reported_items", "TEXT"),
+                ("automation_runs", "dry_run", "BOOLEAN"),
+                ("automation_runs", "replay_of", "VARCHAR"),
+                ("automation_runs", "trigger_input", "TEXT"),
+                ("automations", "lessons", "TEXT"),
+                ("automations", "lessons_rejected", "TEXT"),
+                ("automations", "version", "INTEGER"),
+                ("automation_runs", "version", "INTEGER"),
+                ("automations", "gather_context", "BOOLEAN"),
+                ("automations", "reply_note", "VARCHAR"),
+                ("automations", "since_viewed", "BOOLEAN"),
+                ("automations", "overnight", "BOOLEAN"),
+                ("automations", "trigger_folder", "TEXT"),
+                ("seen_marks", "viewed_at", "FLOAT"),
+                ("entity_rel_index", "since", "VARCHAR"),
+                ("entity_rel_index", "until", "VARCHAR"),
+                ("entity_provenance", "note", "TEXT"),
+                ("knowledge_uses", "cost", "INTEGER"),
+                ("gallery_images", "origin", "VARCHAR"),
+                ("gallery_images", "animated", "BOOLEAN"),
+                ("gallery_images", "album_pos", "INTEGER"),
+                ("gallery_albums", "sort", "VARCHAR"),
+                ("gallery_albums", "folder", "VARCHAR"),
+                ("user_messages", "attachments", "TEXT"),
+                ("user_messages", "questions", "TEXT"),
+                ("user_messages", "answers", "TEXT"),
+                ("user_messages", "answered_at", "DATETIME"))
+
+
+def _migrate_add_late_columns():
+    """Later columns on deployed tables (added / dropped); guarded ALTERs."""
+    late = LATE_COLUMNS
+    dropped = (("memory_index", "pinned"),)
+    renamed = (("lead_runs", "max_workers", "max_chats"),)
+    on_add = {("calendar_events", "source_uid"): "UPDATE calendar_events SET source_uid = uid",
+              ("lead_runs", "walk_turns"): LEAD_LIMIT_TO_PAUSED_SQL}
+    indexes = (("gallery_images", "CREATE INDEX IF NOT EXISTS ix_gallery_images_vault_path ON gallery_images (vault_path)"),
+               ("gallery_images", "CREATE INDEX IF NOT EXISTS ix_gallery_images_origin ON gallery_images (origin)"),
+               ("gallery_images", "CREATE INDEX IF NOT EXISTS ix_gallery_images_hash_source "
+                                  "ON gallery_images (file_hash, source, is_active)"),
+               ("calendar_events", "CREATE INDEX IF NOT EXISTS ix_calendar_events_cal_source_uid "
+                                   "ON calendar_events (calendar_id, source_uid)"))
+    # bound engine (never a path cut from DATABASE_URL); one PRAGMA per table; one table's failure skips only
+    # it
+    cols: dict = {}
+
+    def _cols(conn, table):
+        if table not in cols:
+            cols[table] = [r[1] for r in conn.execute(text(f"PRAGMA table_info({table})"))]
+        return cols[table]
+
+    def _step(conn, label, fn):
+        try:
+            fn()
+            conn.commit()
+        except Exception as e:
+            conn.rollback()
+            logging.getLogger(__name__).warning(f"late columns migration ({label}): {e}")
+
+    try:
+        with engine.connect() as conn:
+            for table, old, new in renamed:
+                def _rename(table=table, old=old, new=new):
+                    have = _cols(conn, table)
+                    if old in have and new not in have:
+                        conn.execute(text(f"ALTER TABLE {table} RENAME COLUMN {old} TO {new}"))
+                        cols.pop(table, None)
+                _step(conn, table, _rename)
+            for table, col_name, col_def in late:
+                def _add(table=table, col_name=col_name, col_def=col_def):
+                    have = _cols(conn, table)
+                    if have and col_name not in have:
+                        conn.execute(text(f"ALTER TABLE {table} ADD COLUMN {col_name} {col_def}"))
+                        have.append(col_name)
+                        if (table, col_name) in on_add:
+                            conn.execute(text(on_add[(table, col_name)]))
+                _step(conn, f"{table}.{col_name}", _add)
+            for table, col_name in dropped:
+                def _drop(table=table, col_name=col_name):
+                    have = _cols(conn, table)
+                    if col_name in have:
+                        conn.execute(text(f"ALTER TABLE {table} DROP COLUMN {col_name}"))
+                        have.remove(col_name)
+                _step(conn, f"{table}.{col_name}", _drop)
+            for table, sql in indexes:
+                _step(conn, table, lambda table=table, sql=sql: _cols(conn, table) and conn.execute(text(sql)))
+    except Exception as e:
+        logging.getLogger(__name__).warning(f"late columns migration: {e}")
+
+
+def backfill_document_search_text(batch: int = 200, limit: Optional[int] = None) -> int:
+    """Fill missing search_text; returns rows filled."""
+    from core.document_text import visible_text
+    done = 0
+    while True:
+        with SessionLocal() as db:
+            try:
+                rows = (db.query(Document.id, Document.current_content)
+                        .filter(Document.search_text.is_(None)).limit(batch).all())
+                db.rollback()
+                if not rows:
+                    return done
+                texts = [(doc_id, visible_text(content or "")) for doc_id, content in rows]
+                for doc_id, text in texts:
+                    db.query(Document).filter(Document.id == doc_id, Document.search_text.is_(None)).update(
+                        {Document.search_text: text}, synchronize_session=False)
+                db.commit()
+                done += len(rows)
+                if limit is not None and done >= limit:
+                    return done
+            except Exception as e:
+                db.rollback()
+                logging.getLogger(__name__).warning(f"document search_text backfill: {e}")
+                return done
+
+
+def _legacy_automation_settings() -> Optional[dict]:
+    """settings.json when it still holds pre-rename task_* automation keys, else None."""
+    from src.constants import LEGACY_AUTOMATION_SETTING_KEYS
+    try:
+        with open(SETTINGS_FILE, "r", encoding="utf-8") as f:
+            saved = json.load(f)
+    except (OSError, ValueError):
+        return None
+    if isinstance(saved, dict) and any(k in saved for k in LEGACY_AUTOMATION_SETTING_KEYS):
+        return saved
+    return None
+
+
+def _purge_legacy_automation_store():
+    """Drop pre-rename automation tables (and tables with old task_* columns), files and settings keys;
+    app.db / settings.json copied to DB_PURGE_BACKUPS_DIR first."""
+    from core.atomic_io import atomic_write_json
+    from src.constants import (DB_PURGE_BACKUPS_DIR, LEGACY_AUTOMATION_COLUMNS, LEGACY_AUTOMATION_FILES,
+                               LEGACY_AUTOMATION_SETTING_KEYS, LEGACY_AUTOMATION_TABLES)
+    log = logging.getLogger(__name__)
+    try:
+        with engine.connect() as conn:
+            found = [t for t in LEGACY_AUTOMATION_TABLES
+                     if conn.execute(text("SELECT 1 FROM sqlite_master WHERE type='table' AND name=:n"),
+                                     {"n": t}).first()]
+            found += [t for t, col in LEGACY_AUTOMATION_COLUMNS.items()
+                      if any(r[1] == col for r in conn.execute(text(f'PRAGMA table_info("{t}")')))]
+    except Exception as e:
+        log.warning(f"Legacy automation tables check: {e}")
+        return
+    files = [os.path.join(DATA_DIR, f) for f in LEGACY_AUTOMATION_FILES if os.path.isfile(os.path.join(DATA_DIR, f))]
+    settings = _legacy_automation_settings()
+    if not found and not files and settings is None:
+        return
+    stamp = datetime.now(timezone.utc).strftime("%Y%m%d-%H%M%S")
+    dest = os.path.join(DB_PURGE_BACKUPS_DIR, stamp)
+    db_path = _sqlite_db_path(engine.url)
+    try:
+        if (found and db_path) or files or settings is not None:
+            os.makedirs(dest, exist_ok=True)
+        if found and db_path:
+            raw = engine.raw_connection()
+            try:
+                out = sqlite3.connect(os.path.join(dest, "app.db"))
+                try:
+                    raw.driver_connection.backup(out)
+                finally:
+                    out.close()
+            finally:
+                raw.close()
+            safe_chmod(os.path.join(dest, "app.db"), 0o600)
+        if settings is not None:
+            atomic_write_json(os.path.join(dest, "settings.json"), settings, indent=2, mode=0o600)
+        for f in files:
+            os.replace(f, os.path.join(dest, os.path.basename(f)))
+    except Exception as e:
+        log.error(f"Legacy automation store kept, backup to {dest} failed: {e}")
+        return
+    if found:
+        with engine.connect() as conn:
+            conn.execute(text("PRAGMA foreign_keys=OFF"))
+            for t in found:
+                conn.execute(text(f"DROP TABLE IF EXISTS {t}"))
+            conn.commit()
+            conn.execute(text("PRAGMA foreign_keys=ON"))
+    if settings is not None:
+        atomic_write_json(SETTINGS_FILE, {k: v for k, v in settings.items()
+                                          if k not in LEGACY_AUTOMATION_SETTING_KEYS}, indent=2)
+    log.warning(f"Old automations purged (tables {', '.join(found) or '-'}, {len(files)} file(s), "
+                f"settings keys {'dropped' if settings is not None else '-'}); copy in {dest}")
+
+
+def _refuse_foreign_database():
+    """Chats table Outis can't use (Odysseus data): stop before anything is changed."""
+    with engine.connect() as conn:
+        have = {r[1] for r in conn.execute(text("PRAGMA table_info(sessions)"))}
+    late = {col for table, col, _ in LATE_COLUMNS if table == "sessions"}
+    missing = {c.name for c in Session.__table__.columns} - have - late
+    if have and missing:
+        raise SystemExit(
+            "This data folder was made by Odysseus or a version Outis can't open.\n"
+            "The database was not changed. Start Outis with an empty data folder.\n"
+            f"Missing in the chats table: {', '.join(sorted(missing))}")
 
 
 def init_db():
-    """
-    Initialize the database by creating all tables.
-    Should be called when starting the application.
-    """
-    _migrate_model_endpoints()
+    """Create all tables; call at startup."""
+    _refuse_foreign_database()
+    _purge_legacy_automation_store()
+    _migrate_m16_one_item_type()
     Base.metadata.create_all(bind=engine)
-    # Lock the DB file (and any SQLite sidecars) to 0o600 — it holds bearer-token
-    # + bcrypt hashes and encrypted provider keys. POSIX only; safe_chmod no-ops
-    # on Windows (ACL-restricted profile dir) and the path helper returns None for
-    # Postgres / in-memory. Must stay AFTER create_all: the file is born here at
-    # the umask default, and nothing below resets the mode. The path comes from
-    # engine.url (SQLAlchemy's parsed URL), so a driver-qualified or query-tagged
-    # DATABASE_URL still resolves to the real file instead of slipping through.
+    # Lock DB file + WAL/journal to 0o600; must stay after create_all.
     db_path = _sqlite_db_path(engine.url)
     if db_path is not None:
-        # Fail closed-loud on the main file: this is the only access control on
-        # it, so if the chmod genuinely fails (read-only FS, foreign owner) an
-        # operator should hear about it. safe_chmod also returns False as a
-        # Windows no-op, so guard on IS_WINDOWS to avoid a spurious warning there.
         if not safe_chmod(db_path, 0o600) and not IS_WINDOWS:
             logger.warning(
                 "Could not restrict %s to 0o600; it holds secrets and may be "
                 "world-readable. Check filesystem permissions and ownership.",
                 db_path,
             )
-        # Re-lock any sidecars present at startup. New ones inherit the main
-        # file's mode (now 0o600, since we set it first), and they're usually
-        # absent here, but a stale -wal/-shm/-journal left by an older 0o644
-        # install could still expose secret pages. Absent sidecars are the
-        # normal case, not an error — only a failed chmod warrants a warning.
-        for suffix in _SQLITE_SIDECARS:
-            sidecar = db_path + suffix
+        for suffix in _SQLITE_EXTRA_FILES:
+            extra = db_path + suffix
             if (
-                os.path.exists(sidecar)
-                and not safe_chmod(sidecar, 0o600)
+                os.path.exists(extra)
+                and not safe_chmod(extra, 0o600)
                 and not IS_WINDOWS
             ):
                 logger.warning(
                     "Could not restrict %s to 0o600; it may expose DB pages.",
-                    sidecar,
+                    extra,
                 )
-    _migrate_add_hidden_models_column()
-    _migrate_add_cached_models_column()
-    _migrate_add_pinned_models_column()
-    _migrate_add_notes_sort_order()
-    _migrate_add_model_type_column()
-    _migrate_add_model_endpoint_refresh_columns()
-    _migrate_add_model_endpoint_owner_column()
-    _migrate_add_provider_auth_id_column()
-    _migrate_add_supports_tools_column()
-    _migrate_add_model_tool_modes_column()
-    _migrate_add_task_run_model_column()
-    _migrate_add_owner_column()
-    _migrate_add_document_archived_column()
-    _migrate_add_last_message_at_column()
-    _migrate_add_memory_extraction_enabled_column()
-    _migrate_add_memory_injection_enabled_column()
-    _migrate_add_skill_injection_enabled_column()
-    _migrate_add_session_generation_settings_columns()
-    _migrate_add_folder_column()
-    _migrate_add_session_cwd_column()
-    _migrate_add_session_endpoint_id_column()
-    _migrate_add_token_columns()
-    _migrate_add_total_cost_usd()
-    _migrate_add_mode_column()
-    _migrate_add_multiuser_owner_columns()
-    _migrate_add_gallery_caption_column()
-    _migrate_add_api_token_scopes_column()
-    _migrate_backfill_document_owner_from_session()
     _migrate_assign_legacy_owner()
-    _migrate_add_tidy_verdict()
-    _migrate_add_doc_source_email_cols()
-    _migrate_add_calendar_source_email_cols()
-    _migrate_add_oauth_config()
-    _migrate_add_email_oauth_columns()
-    _migrate_add_task_automation_columns()
-    _migrate_add_task_authority_column()
-    _migrate_add_disabled_tools()
-    _migrate_add_mcp_oauth_tokens_column()
-    _migrate_add_task_v2_columns()
-    _migrate_add_notifications_enabled()
-    _migrate_drop_ping_notes_tasks()
-    _migrate_add_crew_member_id()
-    _migrate_add_assistant_columns()
-    _migrate_add_email_smtp_security()
+    _migrate_add_late_columns()
     _migrate_email_account_default_invariant()
-    _migrate_seed_email_account()
-    _migrate_add_calendar_metadata()
-    _migrate_add_calendar_is_utc()
-    _migrate_add_calendar_origin()
-    _migrate_add_calendar_account_id()
-    _migrate_add_caldav_sync_columns()
-    _migrate_add_calendar_recurrence_exdates()
-    _migrate_add_note_gallery_id()
     _migrate_chat_messages_fts()
+    _migrate_vault_link_target_indexes()
     _migrate_encrypt_email_passwords()
     _migrate_encrypt_signatures()
     _migrate_encrypt_endpoint_keys()
-    _migrate_backfill_task_folders()
+    purge_session_secret_headers()
+    _seal_webhook_secrets()
+    _optimize_query_planner()
 
 
-def _migrate_backfill_task_folders():
-    """Backfill folder='Tasks' on pre-existing task/research sessions.
-
-    Sessions created by the task scheduler (LLM tasks, action tasks, research
-    runs) now set folder='Tasks' at creation time.  This migration tags any
-    older sessions that predate that assignment.  Idempotent — only touches
-    rows where folder is NULL or empty and the title matches known prefixes.
-    """
+def _optimize_query_planner():
+    """Bounded ANALYZE (``PRAGMA optimize``) at start: without table stats SQLite guessed index choice (the
+    Gallery's duplicate probe scanned every image per image). ~15 ms on a 300 MB DB."""
+    if not DATABASE_URL.startswith("sqlite"):
+        return
     try:
-        with engine.connect() as conn:
-            cols = [r[1] for r in conn.execute(text("PRAGMA table_info(sessions)"))]
-            if "folder" not in cols:
-                return
-            res = conn.execute(text(
-                "UPDATE sessions SET folder = 'Tasks' "
-                "WHERE (folder IS NULL OR folder = '') "
-                "AND (name LIKE '[Task] %' OR name LIKE '[Research] %')"
-            ))
-            conn.commit()
-            if res.rowcount:
-                logging.getLogger(__name__).info(
-                    f"Backfilled folder='Tasks' on {res.rowcount} task/research sessions")
+        with engine.begin() as conn:
+            conn.execute(text("PRAGMA analysis_limit=400"))
+            conn.execute(text("PRAGMA optimize=0x10002"))
     except Exception as e:
-        logging.getLogger(__name__).warning(f"task folder backfill: {e}")
+        logging.getLogger(__name__).warning(f"query planner stats not refreshed: {e}")
+
+
+def _migrate_vault_link_target_indexes():
+    """Expression indexes for ``lower(target)`` / ``lower(trim(target))`` link lookups (MOC backlinks, "also linked
+    by name"); they scanned every link per page view / memory add."""
+    if not DATABASE_URL.startswith("sqlite"):
+        return
+    try:
+        with engine.begin() as conn:
+            conn.execute(text("CREATE INDEX IF NOT EXISTS ix_vault_links_target_lower ON vault_links (lower(target))"))
+            conn.execute(text("CREATE INDEX IF NOT EXISTS ix_vault_links_target_lower_trim "
+                              "ON vault_links (lower(trim(target)))"))
+    except Exception as e:
+        logging.getLogger(__name__).warning(f"vault_links target indexes not made: {e}")
 
 
 def _migrate_chat_messages_fts():
-    """Create and backfill the session transcript FTS index for SQLite."""
+    """Create and backfill session transcript FTS index (SQLite)."""
     if not DATABASE_URL.startswith("sqlite"):
         return
 
     db_path = DATABASE_URL.replace("sqlite:///", "")
     if db_path == ":memory:":
         return
+    from src.constants import CHAT_SEARCH_MEDIA_PLACEHOLDER
     conn = None
     try:
         conn = sqlite3.connect(db_path)
@@ -2488,23 +3107,39 @@ def _migrate_chat_messages_fts():
             "CASE WHEN instr(COALESCE(new.content, ''), ';base64,') > 0 "
             "OR instr(COALESCE(new.content, ''), 'data:image/') > 0 "
             "OR instr(COALESCE(new.content, ''), 'data:audio/') > 0 "
-            "THEN '[inline media omitted from search index]' "
+            f"THEN '{CHAT_SEARCH_MEDIA_PLACEHOLDER}' "
             "ELSE COALESCE(new.content, '') END"
         )
         fts_content_expr_cm = (
             "CASE WHEN instr(COALESCE(cm.content, ''), ';base64,') > 0 "
             "OR instr(COALESCE(cm.content, ''), 'data:image/') > 0 "
             "OR instr(COALESCE(cm.content, ''), 'data:audio/') > 0 "
-            "THEN '[inline media omitted from search index]' "
+            f"THEN '{CHAT_SEARCH_MEDIA_PLACEHOLDER}' "
             "ELSE COALESCE(cm.content, '') END"
         )
         try:
-            conn.execute("CREATE VIRTUAL TABLE IF NOT EXISTS temp._odysseus_fts5_probe USING fts5(content)")
-            conn.execute("DROP TABLE IF EXISTS temp._odysseus_fts5_probe")
+            conn.execute("CREATE VIRTUAL TABLE IF NOT EXISTS temp._outis_fts5_probe USING fts5(content)")
+            conn.execute("DROP TABLE IF EXISTS temp._outis_fts5_probe")
         except Exception as e:
             logging.getLogger(__name__).warning(f"chat_messages FTS migration skipped; FTS5 unavailable: {e}")
             return
 
+        had_map = conn.execute(
+            "SELECT 1 FROM sqlite_master WHERE type='table' AND name='chat_messages_fts_map'").fetchone()
+        from src.constants import CHAT_TRIGRAM_TABLE as trgm
+        had_trgm = conn.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name=?", (trgm,)).fetchone()
+        try:
+            conn.execute(f"CREATE VIRTUAL TABLE IF NOT EXISTS {trgm} USING fts5("
+                         "content, tokenize='trigram', content='', contentless_delete=1, detail=none)")
+            use_trgm = True
+        except Exception as e:
+            logging.getLogger(__name__).info(f"chat_messages trigram index skipped: {e}")
+            use_trgm = False
+        rid_new = "(SELECT rid FROM chat_messages_fts_map WHERE message_id = new.id)"
+        rid_old = "(SELECT rid FROM chat_messages_fts_map WHERE message_id = old.id)"
+        trgm_add = (f"INSERT INTO {trgm}(rowid, content) VALUES ({rid_new}, {fts_content_expr_new});"
+                    if use_trgm else "")
+        trgm_drop = f"DELETE FROM {trgm} WHERE rowid = {rid_old};" if use_trgm else ""
         conn.executescript(
             f"""
             CREATE VIRTUAL TABLE IF NOT EXISTS chat_messages_fts USING fts5(
@@ -2513,6 +3148,10 @@ def _migrate_chat_messages_fts():
                 session_id UNINDEXED,
                 role UNINDEXED
             );
+            CREATE TABLE IF NOT EXISTS chat_messages_fts_map (
+                message_id TEXT PRIMARY KEY,
+                rid INTEGER NOT NULL
+            ) WITHOUT ROWID;
 
             DROP TRIGGER IF EXISTS chat_messages_fts_ai;
             DROP TRIGGER IF EXISTS chat_messages_fts_ad;
@@ -2522,46 +3161,54 @@ def _migrate_chat_messages_fts():
             AFTER INSERT ON chat_messages BEGIN
                 INSERT INTO chat_messages_fts(content, message_id, session_id, role)
                 VALUES ({fts_content_expr_new}, new.id, new.session_id, new.role);
+                INSERT OR REPLACE INTO chat_messages_fts_map(message_id, rid) VALUES (new.id, last_insert_rowid());
+                {trgm_add}
             END;
 
             CREATE TRIGGER IF NOT EXISTS chat_messages_fts_ad
             AFTER DELETE ON chat_messages BEGIN
-                DELETE FROM chat_messages_fts WHERE message_id = old.id;
+                {trgm_drop}
+                DELETE FROM chat_messages_fts
+                 WHERE rowid = (SELECT rid FROM chat_messages_fts_map WHERE message_id = old.id);
+                DELETE FROM chat_messages_fts_map WHERE message_id = old.id;
             END;
 
             CREATE TRIGGER IF NOT EXISTS chat_messages_fts_au
-            AFTER UPDATE ON chat_messages BEGIN
-                DELETE FROM chat_messages_fts WHERE message_id = old.id;
+            AFTER UPDATE OF content, session_id, role, id ON chat_messages BEGIN
+                {trgm_drop}
+                DELETE FROM chat_messages_fts
+                 WHERE rowid = (SELECT rid FROM chat_messages_fts_map WHERE message_id = old.id);
+                DELETE FROM chat_messages_fts_map WHERE message_id = old.id;
                 INSERT INTO chat_messages_fts(content, message_id, session_id, role)
                 VALUES ({fts_content_expr_new}, new.id, new.session_id, new.role);
+                INSERT OR REPLACE INTO chat_messages_fts_map(message_id, rid) VALUES (new.id, last_insert_rowid());
+                {trgm_add}
             END;
             """
         )
-        # message_id is deliberately UNINDEXED in the FTS table.  A correlated
-        # NOT EXISTS against it therefore becomes quadratic once the transcript
-        # grows large, even when there is nothing left to backfill.  Build a
-        # temporary indexed set only when the row counts show that reconciliation
-        # is needed.  Normal inserts/updates/deletes stay synchronized by the
-        # triggers above.
         chat_count = conn.execute("SELECT COUNT(*) FROM chat_messages").fetchone()[0]
+        map_count = conn.execute("SELECT COUNT(*) FROM chat_messages_fts_map").fetchone()[0]
         fts_count = conn.execute("SELECT COUNT(*) FROM chat_messages_fts").fetchone()[0]
-        if chat_count != fts_count:
-            conn.execute(
-                "CREATE TEMP TABLE IF NOT EXISTS _odysseus_fts_message_ids "
-                "(message_id TEXT PRIMARY KEY) WITHOUT ROWID"
-            )
-            conn.execute("DELETE FROM temp._odysseus_fts_message_ids")
-            conn.execute(
-                "INSERT OR IGNORE INTO temp._odysseus_fts_message_ids(message_id) "
-                "SELECT message_id FROM chat_messages_fts"
-            )
+        rebuilt = not had_map or not (chat_count == map_count == fts_count)
+        if rebuilt:
+            conn.execute("DELETE FROM chat_messages_fts")
+            conn.execute("DELETE FROM chat_messages_fts_map")
             conn.execute(
                 f"""
-                INSERT INTO chat_messages_fts(content, message_id, session_id, role)
-                SELECT {fts_content_expr_cm}, cm.id, cm.session_id, cm.role
+                INSERT INTO chat_messages_fts(rowid, content, message_id, session_id, role)
+                SELECT cm.rowid, {fts_content_expr_cm}, cm.id, cm.session_id, cm.role
                 FROM chat_messages cm
-                LEFT JOIN temp._odysseus_fts_message_ids known ON known.message_id = cm.id
-                WHERE known.message_id IS NULL
+                """
+            )
+            conn.execute("INSERT INTO chat_messages_fts_map(message_id, rid) SELECT id, rowid FROM chat_messages")
+        if use_trgm and (rebuilt or not had_trgm
+                         or conn.execute(f"SELECT COUNT(*) FROM {trgm}").fetchone()[0] != chat_count):
+            conn.execute(f"DELETE FROM {trgm}")
+            conn.execute(
+                f"""
+                INSERT INTO {trgm}(rowid, content)
+                SELECT m.rid, {fts_content_expr_cm}
+                FROM chat_messages cm JOIN chat_messages_fts_map m ON m.message_id = cm.id
                 """
             )
         _scrub_legacy_chat_message_fts_media(conn)
@@ -2576,72 +3223,99 @@ def _migrate_chat_messages_fts():
 
 
 def _scrub_legacy_chat_message_fts_media(conn) -> None:
-    """Replace already-indexed inline media rows with searchable text only."""
+    """Indexed inline-media rows to searchable text only (rows still holding the trigger's placeholder)."""
     try:
-        from src.attachment_refs import search_index_text
+        from core.attachment_refs import search_index_text
+        from src.constants import CHAT_SEARCH_MEDIA_PLACEHOLDER
     except Exception as e:
         logging.getLogger(__name__).warning(f"chat_messages FTS media scrub skipped: {e}")
         return
 
     try:
+        phrase = '"' + CHAT_SEARCH_MEDIA_PLACEHOLDER.replace('"', '""') + '"'
         rows = conn.execute(
             """
-            SELECT id, session_id, role, content
-            FROM chat_messages
-            WHERE instr(COALESCE(content, ''), ';base64,') > 0
-               OR instr(COALESCE(content, ''), 'data:image/') > 0
-               OR instr(COALESCE(content, ''), 'data:audio/') > 0
-            """
+            SELECT f.rowid, cm.content
+            FROM chat_messages_fts f
+            JOIN chat_messages cm ON cm.id = f.message_id
+            JOIN chat_messages_fts_map m ON m.message_id = cm.id AND m.rid = f.rowid
+            WHERE chat_messages_fts MATCH ?
+              AND f.content = ?
+              AND (instr(COALESCE(cm.content, ''), ';base64,') > 0
+               OR instr(COALESCE(cm.content, ''), 'data:image/') > 0
+               OR instr(COALESCE(cm.content, ''), 'data:audio/') > 0)
+            """, (phrase, CHAT_SEARCH_MEDIA_PLACEHOLDER)
         ).fetchall()
-        for message_id, session_id, role, content in rows:
-            conn.execute("DELETE FROM chat_messages_fts WHERE message_id = ?", (message_id,))
-            conn.execute(
-                """
-                INSERT INTO chat_messages_fts(content, message_id, session_id, role)
-                VALUES (?, ?, ?, ?)
-                """,
-                (search_index_text(content), message_id, session_id, role),
-            )
+        for rid, content in rows:
+            conn.execute("UPDATE chat_messages_fts SET content = ? WHERE rowid = ?",
+                         (search_index_text(content), rid))
     except Exception as e:
         logging.getLogger(__name__).warning(f"chat_messages FTS media scrub failed: {e}")
 
 
-def _migrate_add_email_smtp_security():
-    """Add explicit SMTP security mode for Proton Bridge/custom local SMTP."""
-    import sqlite3
-    db_path = DATABASE_URL.replace("sqlite:///", "")
-    if not os.path.exists(db_path):
-        return
-    conn = None
+def purge_session_secret_headers() -> int:
+    """Strip credential headers stored on session rows (raw column text, so rows written before ``PublicHeaders``
+    are rewritten). Idempotent; never logs a value. Returns rows rewritten."""
+    import json as _json
+    from core.secret_storage import public_headers
+    rewritten = 0
     try:
-        conn = sqlite3.connect(db_path)
-        cursor = conn.execute("PRAGMA table_info(email_accounts)")
-        columns = [row[1] for row in cursor.fetchall()]
-        if columns and "smtp_security" not in columns:
-            conn.execute("ALTER TABLE email_accounts ADD COLUMN smtp_security TEXT DEFAULT 'ssl'")
-            conn.execute(
-                "UPDATE email_accounts SET smtp_security = CASE "
-                "WHEN COALESCE(smtp_port, 465) = 587 THEN 'starttls' "
-                "WHEN COALESCE(smtp_port, 465) = 465 THEN 'ssl' "
-                "ELSE 'ssl' END "
-                "WHERE smtp_security IS NULL OR smtp_security = ''"
-            )
-            conn.commit()
-            logging.getLogger(__name__).info("Migrated: added smtp_security column to email_accounts")
+        with engine.connect() as conn:
+            rows = conn.execute(text("SELECT id, headers FROM sessions WHERE headers IS NOT NULL")).fetchall()
+            for rid, raw in rows:
+                kept = public_headers(raw)
+                try:
+                    before = _json.loads(raw) if isinstance(raw, str) else raw
+                except (TypeError, ValueError):
+                    before = None
+                if before == kept:
+                    continue
+                conn.execute(text("UPDATE sessions SET headers = :h WHERE id = :id"),
+                             {"h": _json.dumps(kept), "id": rid})
+                rewritten += 1
+            if rewritten:
+                conn.commit()
+                logger.info("Removed stored credential headers from %d session row(s)", rewritten)
     except Exception as e:
-        logging.getLogger(__name__).warning(f"smtp_security migration skipped: {e}")
-    finally:
-        try:
-            conn.close()
-        except Exception:
-            pass
+        logger.warning("Session header purge skipped: %s", type(e).__name__)
+    return rewritten
+
+
+def _seal_webhook_secrets() -> None:
+    """Plaintext automation webhook tokens get encrypted in place (callers keep their URL). Outgoing webhook keys
+    without the ``enc:`` prefix came from the old separate key file, unreadable here: the key is dropped and
+    the webhook switched off (never sends unsigned); the user makes it again. Idempotent."""
+    try:
+        from core.secret_storage import encrypt, is_encrypted
+        with engine.connect() as conn:
+            sealed = 0
+            for rid, token in conn.execute(text(
+                    "SELECT id, webhook_token FROM automations WHERE webhook_token IS NOT NULL")).fetchall():
+                if token and not is_encrypted(token):
+                    conn.execute(text("UPDATE automations SET webhook_token = :t WHERE id = :id"),
+                                 {"t": encrypt(token), "id": rid})
+                    sealed += 1
+            dropped = 0
+            for rid, secret in conn.execute(text(
+                    "SELECT id, secret FROM webhooks WHERE secret IS NOT NULL AND secret != ''")).fetchall():
+                if not is_encrypted(secret):
+                    conn.execute(text("UPDATE webhooks SET secret = NULL, is_active = 0, last_error = :e "
+                                      "WHERE id = :id"),
+                                 {"e": "Signing secret unreadable after an update; make this webhook again",
+                                  "id": rid})
+                    dropped += 1
+            if sealed or dropped:
+                conn.commit()
+                logger.info("Webhook secrets: %d token(s) encrypted, %d unreadable signing key(s) dropped",
+                            sealed, dropped)
+    except Exception as e:
+        logger.warning("Webhook secret sealing skipped: %s", type(e).__name__)
 
 
 def _migrate_encrypt_endpoint_keys():
-    """Encrypt any plaintext provider API keys in model_endpoints. Idempotent;
-    raw SQL so the EncryptedText decorator isn't applied twice."""
+    """Encrypt plaintext endpoint API keys. Idempotent."""
     try:
-        from src.secret_storage import encrypt, is_encrypted
+        from core.secret_storage import encrypt, is_encrypted
     except Exception as e:
         logger.warning(f"secret_storage import failed; skipping endpoint-key migration: {e}")
         return
@@ -2662,11 +3336,9 @@ def _migrate_encrypt_endpoint_keys():
 
 
 def _migrate_encrypt_signatures():
-    """Encrypt any plaintext signature images still in the signatures table.
-    Idempotent — rows already prefixed with `enc:` are skipped. Uses raw SQL
-    so the EncryptedText type decorator isn't applied twice."""
+    """Encrypt plaintext signatures. Idempotent."""
     try:
-        from src.secret_storage import encrypt, is_encrypted
+        from core.secret_storage import encrypt, is_encrypted
     except Exception as e:
         logger.warning(f"secret_storage import failed; skipping signature migration: {e}")
         return
@@ -2694,11 +3366,9 @@ def _migrate_encrypt_signatures():
 
 
 def _migrate_encrypt_email_passwords():
-    """Encrypt any plaintext IMAP/SMTP passwords still in the email_accounts
-    table. Idempotent — rows already prefixed with `enc:` are skipped.
-    Safe to run on every startup."""
+    """Encrypt plaintext IMAP/SMTP passwords. Idempotent."""
     try:
-        from src.secret_storage import encrypt, is_encrypted
+        from core.secret_storage import encrypt, is_encrypted
     except Exception as e:
         logger.warning(f"secret_storage import failed; skipping password migration: {e}")
         return
@@ -2727,184 +3397,8 @@ def _migrate_encrypt_email_passwords():
         logger.warning(f"Password migration failed (will retry next start): {e}")
 
 
-def _migrate_add_calendar_is_utc():
-    """Add is_utc column to calendar_events so imported events can preserve
-    their original UTC timestamps (Z-suffix on the wire) without touching
-    legacy naive-local rows."""
-    import sqlite3
-    db_path = DATABASE_URL.replace("sqlite:///", "")
-    if not os.path.exists(db_path):
-        return
-    conn = None
-    try:
-        conn = sqlite3.connect(db_path)
-        cursor = conn.execute("PRAGMA table_info(calendar_events)")
-        columns = [row[1] for row in cursor.fetchall()]
-        if columns and "is_utc" not in columns:
-            conn.execute("ALTER TABLE calendar_events ADD COLUMN is_utc BOOLEAN DEFAULT 0 NOT NULL")
-            conn.commit()
-            logging.getLogger(__name__).info("Migrated: added 'is_utc' column to calendar_events")
-    except Exception as e:
-        logging.getLogger(__name__).warning(f"is_utc migration failed: {e}")
-    finally:
-        try:
-            conn.close()
-        except Exception:
-            pass
-
-
-def _migrate_add_calendar_origin():
-    """Add `origin` to calendar_events so the CalDAV sync can tell server-pulled
-    rows (prunable when they vanish upstream) from locally-created ones (agent /
-    email triage / failed write-back), which must never be pruned. Idempotent."""
-    import sqlite3
-    db_path = DATABASE_URL.replace("sqlite:///", "")
-    if not os.path.exists(db_path):
-        return
-    conn = None
-    try:
-        conn = sqlite3.connect(db_path)
-        cursor = conn.execute("PRAGMA table_info(calendar_events)")
-        columns = [row[1] for row in cursor.fetchall()]
-        if columns and "origin" not in columns:
-            conn.execute("ALTER TABLE calendar_events ADD COLUMN origin TEXT")
-            conn.execute("CREATE INDEX IF NOT EXISTS ix_calendar_events_origin ON calendar_events(origin)")
-            conn.commit()
-            logging.getLogger(__name__).info("Migrated: added 'origin' column to calendar_events")
-    except Exception as e:
-        logging.getLogger(__name__).warning(f"calendar_events.origin migration failed: {e}")
-    finally:
-        try:
-            conn.close()
-        except Exception:
-            pass
-
-
-def _migrate_add_calendar_account_id():
-    """Add `account_id` to calendars so each CalDAV-backed calendar knows which
-    credential set (from caldav_accounts in user prefs) owns it. Idempotent."""
-    import sqlite3
-    db_path = DATABASE_URL.replace("sqlite:///", "")
-    if not os.path.exists(db_path):
-        return
-    conn = None
-    try:
-        conn = sqlite3.connect(db_path)
-        cursor = conn.execute("PRAGMA table_info(calendars)")
-        columns = [row[1] for row in cursor.fetchall()]
-        if columns and "account_id" not in columns:
-            conn.execute("ALTER TABLE calendars ADD COLUMN account_id TEXT")
-            conn.execute("CREATE INDEX IF NOT EXISTS ix_calendars_account_id ON calendars(account_id)")
-            conn.commit()
-            logging.getLogger(__name__).info("Migrated: added 'account_id' column to calendars")
-    except Exception as e:
-        logging.getLogger(__name__).warning(f"calendars.account_id migration failed: {e}")
-    finally:
-        try:
-            conn.close()
-        except Exception:
-            pass
-
-
-def _migrate_add_caldav_sync_columns():
-    """Add remote CalDAV metadata used for bidirectional sync."""
-    import sqlite3
-    db_path = DATABASE_URL.replace("sqlite:///", "")
-    if not os.path.exists(db_path):
-        return
-    try:
-        conn = sqlite3.connect(db_path)
-        ev_columns = [row[1] for row in conn.execute("PRAGMA table_info(calendar_events)").fetchall()]
-        if ev_columns and "remote_href" not in ev_columns:
-            conn.execute("ALTER TABLE calendar_events ADD COLUMN remote_href TEXT")
-        if ev_columns and "remote_etag" not in ev_columns:
-            conn.execute("ALTER TABLE calendar_events ADD COLUMN remote_etag TEXT")
-        if ev_columns and "caldav_sync_pending" not in ev_columns:
-            conn.execute("ALTER TABLE calendar_events ADD COLUMN caldav_sync_pending TEXT")
-
-        cal_columns = [row[1] for row in conn.execute("PRAGMA table_info(calendars)").fetchall()]
-        if cal_columns and "caldav_base_url" not in cal_columns:
-            conn.execute("ALTER TABLE calendars ADD COLUMN caldav_base_url TEXT")
-        conn.commit()
-        conn.close()
-    except Exception as e:
-        logging.getLogger(__name__).warning(f"CalDAV sync metadata migration failed: {e}")
-
-
-def _migrate_add_calendar_metadata():
-    """Add importance/event_type/last_pinged columns to calendar_events table."""
-    import sqlite3
-    db_path = DATABASE_URL.replace("sqlite:///", "")
-    if not os.path.exists(db_path):
-        return
-    conn = None
-    try:
-        conn = sqlite3.connect(db_path)
-        cursor = conn.execute("PRAGMA table_info(calendar_events)")
-        columns = [row[1] for row in cursor.fetchall()]
-        if columns and "importance" not in columns:
-            conn.execute("ALTER TABLE calendar_events ADD COLUMN importance TEXT DEFAULT 'normal'")
-        if columns and "event_type" not in columns:
-            conn.execute("ALTER TABLE calendar_events ADD COLUMN event_type TEXT")
-        if columns and "last_pinged" not in columns:
-            conn.execute("ALTER TABLE calendar_events ADD COLUMN last_pinged DATETIME")
-        conn.commit()
-    except Exception as e:
-        logging.getLogger(__name__).warning(f"calendar_events migration failed: {e}")
-    finally:
-        try:
-            conn.close()
-        except Exception:
-            pass
-
-
-def _migrate_add_calendar_recurrence_exdates():
-    """Add skipped recurrence occurrences for deleting one instance of a series."""
-    import sqlite3
-    db_path = DATABASE_URL.replace("sqlite:///", "")
-    if not os.path.exists(db_path):
-        return
-    conn = None
-    try:
-        conn = sqlite3.connect(db_path)
-        columns = [row[1] for row in conn.execute("PRAGMA table_info(calendar_events)").fetchall()]
-        if columns and "recurrence_exdates" not in columns:
-            conn.execute("ALTER TABLE calendar_events ADD COLUMN recurrence_exdates TEXT DEFAULT ''")
-        conn.commit()
-    except Exception as e:
-        logging.getLogger(__name__).warning(f"calendar_events recurrence_exdates migration failed: {e}")
-    finally:
-        try:
-            conn.close()
-        except Exception:
-            pass
-
-def _migrate_add_note_gallery_id():
-    """Keep a drawn note linked to one Gallery image across edits."""
-    import sqlite3
-    db_path = DATABASE_URL.replace("sqlite:///", "")
-    if not os.path.exists(db_path):
-        return
-    conn = None
-    try:
-        conn = sqlite3.connect(db_path)
-        columns = [row[1] for row in conn.execute("PRAGMA table_info(notes)").fetchall()]
-        if columns and "gallery_id" not in columns:
-            conn.execute("ALTER TABLE notes ADD COLUMN gallery_id VARCHAR")
-            conn.execute("CREATE INDEX IF NOT EXISTS ix_notes_gallery_id ON notes(gallery_id)")
-            conn.commit()
-    except Exception as e:
-        logging.getLogger(__name__).warning(f"notes gallery_id migration failed: {e}")
-    finally:
-        if conn is not None:
-            conn.close()
-
-
 def get_db():
-    """
-    Dependency to get a database session.
-    Used in FastAPI routes to inject database sessions.
-    """
+    """FastAPI dependency: DB session."""
     db = SessionLocal()
     try:
         yield db
@@ -2916,7 +3410,7 @@ from typing import Generator
 
 @contextmanager
 def get_db_session() -> Generator:
-    """Context manager for database sessions"""
+    """DB session context manager."""
     session = SessionLocal()
     try:
         yield session
@@ -2928,7 +3422,7 @@ def get_db_session() -> Generator:
         session.close()
 
 def bulk_insert_messages(session_id: str, messages: list):
-    """Efficiently insert multiple messages"""
+    """Bulk insert messages."""
     with get_db_session() as db:
         db.bulk_insert_mappings(
             ChatMessage,
@@ -2943,23 +3437,8 @@ def bulk_insert_messages(session_id: str, messages: list):
             ]
         )
 
-def cleanup_old_sessions(days: int = 30):
-    """Remove sessions older than specified days"""
-    from datetime import timedelta
-    
-    with get_db_session() as db:
-        cutoff_date = utcnow_naive() - timedelta(days=days)
-        
-        deleted_count = db.query(Session).filter(
-            Session.archived == True,
-            Session.last_accessed < cutoff_date,
-            Session.is_important == False
-        ).delete()
-        
-        return deleted_count
-
 def get_session_stats():
-    """Get database statistics"""
+    """Database statistics."""
     with get_db_session() as db:
         stats = {
             'total_sessions': db.query(Session).count(),
@@ -2971,10 +3450,9 @@ def get_session_stats():
         return stats
 
 def get_detailed_stats():
-    """Get comprehensive database statistics including file size"""
-    stats = get_session_stats()  # Use existing function
+    """Stats plus DB file size."""
+    stats = get_session_stats()
     
-    # Add database file size
     db_size_mb = 0.0
     if "sqlite" in DATABASE_URL:
         db_path = DATABASE_URL.replace("sqlite:///", "")
@@ -2989,7 +3467,6 @@ def get_detailed_stats():
     return stats
 
 def update_session_last_accessed(session_id: str):
-    """Update the last_accessed timestamp for a session"""
     with get_db_session() as db:
         db_session = db.query(Session).filter(Session.id == session_id).first()
         if db_session:
@@ -2999,11 +3476,7 @@ def update_session_last_accessed(session_id: str):
     return False
 
 def get_session_mode(session_id: str):
-    """Return a session's persisted `mode`, or None if unset/unknown.
-
-    Best-effort: never raises (returns None on any DB error) so callers on hot
-    request paths needn't guard it. Routed through get_db_session() so the
-    connection is always returned to the pool."""
+    """Persisted session `mode`, or None. Never raises."""
     try:
         with get_db_session() as db:
             return db.query(Session.mode).filter(Session.id == session_id).scalar()
@@ -3012,11 +3485,7 @@ def get_session_mode(session_id: str):
         return None
 
 def set_session_mode(session_id: str, mode: str) -> bool:
-    """Persist a session's `mode`. Best-effort: never raises, returns success.
-
-    Routed through get_db_session() so a failure mid-write (e.g. a SQLite
-    'database is locked' under concurrent streams) still returns the connection
-    to the pool instead of leaking it — repeated leaks would exhaust it."""
+    """Persist session `mode`; never raises, returns success."""
     try:
         with get_db_session() as db:
             db.query(Session).filter(Session.id == session_id).update({"mode": mode})
@@ -3026,47 +3495,27 @@ def set_session_mode(session_id: str, mode: str) -> bool:
         return False
 
 def get_session_by_id(session_id: str):
-    """Get a session by ID"""
     with get_db_session() as db:
         return db.query(Session).filter(Session.id == session_id).first()
 
-def get_upcoming_events(owner, horizon_days: int = 60, limit: int = 40):
-    """Upcoming, non-cancelled events as {uid, title, start} dicts, soonest first.
-
-    owner=None means NO owner scoping (single-user / legacy). Multi-user callers
-    MUST pass the owning username — otherwise they read every tenant's events.
-    The autonomous email->calendar pass relies on this to avoid disclosing (and
-    acting on) other users' calendars."""
+def get_upcoming_dated_tasks(owner, horizon_days: int = 60, limit: int = 40):
+    """owner's upcoming open dated tasks {id, title, start}, soonest first."""
     from datetime import timedelta
     now = utcnow_naive()
+    horizon = now + timedelta(days=horizon_days)
     with get_db_session() as db:
-        q = db.query(CalendarEvent).join(CalendarCal).filter(
-            CalendarEvent.dtstart >= now,
-            CalendarEvent.dtstart <= now + timedelta(days=horizon_days),
-            CalendarEvent.status != "cancelled",
-        )
-        if owner is not None:
-            q = q.filter(CalendarCal.owner == owner)
-        return [
-            {
-                "uid": e.uid,
-                "title": e.summary or "",
-                "start": e.dtstart.isoformat() if e.dtstart else "",
-            }
-            for e in q.order_by(CalendarEvent.dtstart).limit(limit).all()
-        ]
-
-def archive_session(session_id: str):
-    """Archive a session"""
-    with get_db_session() as db:
-        session = db.query(Session).filter(Session.id == session_id).first()
-        if session:
-            session.archived = True
-            db.commit()
-            return True
-    return False
-
-# Initialize the database by creating all tables
-
+        rows = db.query(TaskItem).filter(
+            TaskItem.owner == (owner or ""), TaskItem.status == 0, TaskItem.deleted_at.is_(None),
+            TaskItem.kind != "note", TaskItem.draft_at.is_(None),
+        ).all()
+        dated = []
+        for r in rows:
+            moment = r.start_at or r.due_at
+            if moment is not None and now - timedelta(days=1) <= moment <= horizon:
+                dated.append((moment, r))
+        dated.sort(key=lambda pair: pair[0])
+        return [{"id": r.id, "title": r.title or "", "start": moment.isoformat() + "Z"}
+                for moment, r in dated[:limit]]
 
 init_db()
+

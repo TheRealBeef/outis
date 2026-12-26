@@ -1,0 +1,533 @@
+{
+ "name": "Ring",
+ "kind": "object",
+ "colours": {
+  "gold": "#ffd23f",
+  "gem": "#bfe3ff",
+  "line": "#8c6512"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0,
+    -50.76
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       3.3065463576978537e-15,
+       -101.52
+      ],
+      [
+       27.000000000000007,
+       -94.7194494960981
+      ],
+      [
+       46.76537180435969,
+       -76.13999999999999
+      ],
+      [
+       54.0,
+       -50.76
+      ],
+      [
+       46.76537180435969,
+       -25.380000000000003
+      ],
+      [
+       27.000000000000007,
+       -6.800550503901896
+      ],
+      [
+       3.3065463576978537e-15,
+       0.0
+      ],
+      [
+       -26.99999999999999,
+       -6.8005505039018885
+      ],
+      [
+       -46.76537180435969,
+       -25.380000000000003
+      ],
+      [
+       -54.0,
+       -50.75999999999999
+      ],
+      [
+       -46.76537180435968,
+       -76.14
+      ],
+      [
+       -27.000000000000025,
+       -94.7194494960981
+      ]
+     ],
+     "fill": "$gold",
+     "smooth": false,
+     "holes": [
+      [
+       [
+        2.326828918379971e-15,
+        -86.47999999999999
+       ],
+       [
+        19.000000000000004,
+        -81.69442742318014
+       ],
+       [
+        32.908965343808674,
+        -68.61999999999999
+       ],
+       [
+        38.0,
+        -50.76
+       ],
+       [
+        32.908965343808674,
+        -32.900000000000006
+       ],
+       [
+        19.000000000000004,
+        -19.82557257681985
+       ],
+       [
+        2.326828918379971e-15,
+        -15.04
+       ],
+       [
+        -18.999999999999993,
+        -19.825572576819848
+       ],
+       [
+        -32.908965343808674,
+        -32.900000000000006
+       ],
+       [
+        -38.0,
+        -50.75999999999999
+       ],
+       [
+        -32.90896534380867,
+        -68.62
+       ],
+       [
+        -19.000000000000018,
+        -81.69442742318014
+       ]
+      ]
+     ]
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       27.000000000000007,
+       -94.7194494960981
+      ],
+      [
+       46.76537180435969,
+       -76.13999999999999
+      ],
+      [
+       54.0,
+       -50.76
+      ],
+      [
+       46.76537180435969,
+       -25.380000000000003
+      ],
+      [
+       27.000000000000007,
+       -6.800550503901896
+      ],
+      [
+       3.3065463576978537e-15,
+       0.0
+      ],
+      [
+       2.326828918379971e-15,
+       -15.04
+      ],
+      [
+       19.000000000000004,
+       -19.82557257681985
+      ],
+      [
+       32.908965343808674,
+       -32.900000000000006
+      ],
+      [
+       38.0,
+       -50.76
+      ],
+      [
+       32.908965343808674,
+       -68.61999999999999
+      ],
+      [
+       19.000000000000004,
+       -81.69442742318014
+      ]
+     ],
+     "fill": "$gold.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -16.0,
+       -110.52
+      ],
+      [
+       16.0,
+       -110.52
+      ],
+      [
+       10.0,
+       -98.52
+      ],
+      [
+       -10.0,
+       -98.52
+      ]
+     ],
+     "fill": "$gold",
+     "smooth": false
+    }
+   ],
+   "std": "body",
+   "z": 0
+  },
+  {
+   "id": "gem",
+   "joint": [
+    0,
+    -108.72
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -15.5,
+       -152.51999999999998
+      ],
+      [
+       15.5,
+       -152.51999999999998
+      ],
+      [
+       31.0,
+       -136.51999999999998
+      ],
+      [
+       0,
+       -106.51999999999998
+      ],
+      [
+       -31.0,
+       -136.51999999999998
+      ]
+     ],
+     "fill": "$gem",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       7.09,
+       -152.52
+      ],
+      [
+       15.5,
+       -152.52
+      ],
+      [
+       31.0,
+       -136.52
+      ],
+      [
+       0,
+       -106.52
+      ],
+      [
+       -0.76,
+       -107.26
+      ]
+     ],
+     "fill": "$gem.shade",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": -1
+  },
+  {
+   "id": "wear",
+   "joint": [
+    0,
+    -50.76
+   ],
+   "shapes": [],
+   "parent": "body",
+   "z": 2
+  },
+  {
+   "id": "glow",
+   "joint": [
+    0,
+    -126.72
+   ],
+   "shapes": [],
+   "parent": "body",
+   "z": -5,
+   "swaps": {
+    "on": {
+     "shapes": [
+      {
+       "shape": "circle",
+       "cx": 0,
+       "cy": -126.72,
+       "r": 47.43,
+       "fill": "#8fcbff",
+       "opacity": 0.12,
+       "stroke": "none"
+      },
+      {
+       "shape": "circle",
+       "cx": 0,
+       "cy": -126.72,
+       "r": 39.06,
+       "fill": "#8fcbff",
+       "opacity": 0.18,
+       "stroke": "none"
+      },
+      {
+       "shape": "circle",
+       "cx": 0,
+       "cy": -126.72,
+       "r": 32.09,
+       "fill": "#8fcbff",
+       "opacity": 0.26,
+       "stroke": "none"
+      },
+      {
+       "shape": "capsule",
+       "a": [
+        0.0,
+        -162.99
+       ],
+       "b": [
+        0.0,
+        -175.55
+       ],
+       "r": 1.95,
+       "r2": 1.17,
+       "fill": "#8fcbff",
+       "opacity": 0.55,
+       "stroke": "none"
+      },
+      {
+       "shape": "capsule",
+       "a": [
+        25.65,
+        -152.37
+       ],
+       "b": [
+        34.52,
+        -161.24
+       ],
+       "r": 1.95,
+       "r2": 1.17,
+       "fill": "#8fcbff",
+       "opacity": 0.55,
+       "stroke": "none"
+      },
+      {
+       "shape": "capsule",
+       "a": [
+        36.27,
+        -126.72
+       ],
+       "b": [
+        48.83,
+        -126.72
+       ],
+       "r": 1.95,
+       "r2": 1.17,
+       "fill": "#8fcbff",
+       "opacity": 0.55,
+       "stroke": "none"
+      },
+      {
+       "shape": "capsule",
+       "a": [
+        25.65,
+        -101.07
+       ],
+       "b": [
+        34.52,
+        -92.2
+       ],
+       "r": 1.95,
+       "r2": 1.17,
+       "fill": "#8fcbff",
+       "opacity": 0.55,
+       "stroke": "none"
+      },
+      {
+       "shape": "capsule",
+       "a": [
+        0.0,
+        -90.45
+       ],
+       "b": [
+        0.0,
+        -77.89
+       ],
+       "r": 1.95,
+       "r2": 1.17,
+       "fill": "#8fcbff",
+       "opacity": 0.55,
+       "stroke": "none"
+      },
+      {
+       "shape": "capsule",
+       "a": [
+        -25.65,
+        -101.07
+       ],
+       "b": [
+        -34.52,
+        -92.2
+       ],
+       "r": 1.95,
+       "r2": 1.17,
+       "fill": "#8fcbff",
+       "opacity": 0.55,
+       "stroke": "none"
+      },
+      {
+       "shape": "capsule",
+       "a": [
+        -36.27,
+        -126.72
+       ],
+       "b": [
+        -48.83,
+        -126.72
+       ],
+       "r": 1.95,
+       "r2": 1.17,
+       "fill": "#8fcbff",
+       "opacity": 0.55,
+       "stroke": "none"
+      },
+      {
+       "shape": "capsule",
+       "a": [
+        -25.65,
+        -152.37
+       ],
+       "b": [
+        -34.52,
+        -161.24
+       ],
+       "r": 1.95,
+       "r2": 1.17,
+       "fill": "#8fcbff",
+       "opacity": 0.55,
+       "stroke": "none"
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "simple",
+  "size_cm": {
+   "h": 2.8,
+   "w": 2.2
+  },
+  "id": "ring",
+  "name": "ring",
+  "emoji": "1F48D",
+  "group": "objects",
+  "subgroup": "clothing",
+  "tags": [
+   "ring",
+   "jewellery",
+   "jewelry",
+   "diamond",
+   "engagement",
+   "wedding",
+   "gem",
+   "wearable"
+  ],
+  "kind": "object",
+  "template": "object_rigid",
+  "drawn": "side",
+  "main": "gold",
+  "tier": 1,
+  "aliases": [
+   "diamond ring",
+   "engagement ring"
+  ],
+  "wear": {
+   "part": "hand_r",
+   "point": "centre",
+   "fit": 0.35,
+   "self": "wear"
+  }
+ },
+ "views": {
+  "side": {}
+ },
+ "states": {
+  "plain": {
+   "gem": {
+    "swap": "plain"
+   }
+  },
+  "sparkle": {
+   "gem": {
+    "swap": "plain"
+   },
+   "glow": {
+    "swap": "on"
+   }
+  }
+ },
+ "variants": {
+  "colour": {
+   "silver": {
+    "colours": {
+     "gold": "#b8c4d2",
+     "line": "#5c6672"
+    }
+   }
+  },
+  "gem": {
+   "ruby": {
+    "colours": {
+     "gem": "#e8443a"
+    }
+   }
+  }
+ },
+ "description": "Simple ring standing upright: a 12-facet gold band with a straight-sided cut stone on top; states plain / sparkle (the stone glints); variants colour silver, gem ruby. Holdable: attach {\"to\": \"<person>\"} puts it in the hand (asset.wear: its drawing-less wear part on the hand_r centre, 0.35 x the hand_r width; attach keys given override it: part hand_l, fit, behind ...); front view on a front-facing person. Standalone it keeps its own drawing.",
+ "units": 2
+}

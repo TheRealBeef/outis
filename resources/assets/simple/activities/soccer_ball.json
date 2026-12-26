@@ -1,0 +1,404 @@
+{
+ "name": "Soccer ball",
+ "kind": "object",
+ "colours": {
+  "ball": "#f6f6f3",
+  "patch": "#454a53",
+  "line": "#3a3f47"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0.0,
+    -68.24
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       70.0,
+       -68.24
+      ],
+      [
+       63.07,
+       -37.87
+      ],
+      [
+       43.64,
+       -13.51
+      ],
+      [
+       15.58,
+       0.0
+      ],
+      [
+       -15.58,
+       0.0
+      ],
+      [
+       -43.64,
+       -13.51
+      ],
+      [
+       -63.07,
+       -37.87
+      ],
+      [
+       -70.0,
+       -68.24
+      ],
+      [
+       -63.07,
+       -98.61
+      ],
+      [
+       -43.64,
+       -122.97
+      ],
+      [
+       -15.58,
+       -136.48
+      ],
+      [
+       15.58,
+       -136.48
+      ],
+      [
+       43.64,
+       -122.97
+      ],
+      [
+       63.07,
+       -98.61
+      ]
+     ],
+     "fill": "$ball",
+     "smooth": false
+    }
+   ],
+   "std": "body",
+   "z": 0
+  },
+  {
+   "id": "shade",
+   "joint": [
+    0.0,
+    -68.24
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       65.85,
+       -65.39
+      ],
+      [
+       59.91,
+       -39.39
+      ],
+      [
+       41.46,
+       -16.25
+      ],
+      [
+       14.8,
+       -3.41
+      ],
+      [
+       -14.8,
+       -3.41
+      ],
+      [
+       -41.46,
+       -16.25
+      ],
+      [
+       -48.68,
+       -25.3
+      ]
+     ],
+     "fill": "$ball.shade",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": 1,
+   "steady": true
+  },
+  {
+   "id": "panels",
+   "joint": [
+    0.0,
+    -68.24
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -3.117,
+       -90.422
+      ],
+      [
+       20.133,
+       -78.06
+      ],
+      [
+       15.56,
+       -52.127
+      ],
+      [
+       -10.516,
+       -48.462
+      ],
+      [
+       -22.06,
+       -72.13
+      ]
+     ],
+     "fill": "$patch",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -6.45,
+       -114.16
+      ],
+      [
+       -29.81,
+       -122.48
+      ],
+      [
+       -28.66,
+       -126.39
+      ],
+      [
+       -14.8,
+       -133.07
+      ],
+      [
+       10.88,
+       -133.07
+      ],
+      [
+       13.7,
+       -128.59
+      ]
+     ],
+     "fill": "$patch",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       41.68,
+       -88.57
+      ],
+      [
+       42.37,
+       -113.35
+      ],
+      [
+       46.84,
+       -113.48
+      ],
+      [
+       59.91,
+       -97.09
+      ],
+      [
+       64.44,
+       -77.24
+      ],
+      [
+       61.64,
+       -73.86
+      ]
+     ],
+     "fill": "$patch",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       32.21,
+       -34.89
+      ],
+      [
+       56.0,
+       -41.88
+      ],
+      [
+       57.83,
+       -36.78
+      ],
+      [
+       41.46,
+       -16.25
+      ],
+      [
+       28.17,
+       -9.85
+      ],
+      [
+       24.39,
+       -11.36
+      ]
+     ],
+     "fill": "$patch",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -21.77,
+       -27.3
+      ],
+      [
+       -7.77,
+       -6.84
+      ],
+      [
+       -12.2,
+       -3.41
+      ],
+      [
+       -14.8,
+       -3.41
+      ],
+      [
+       -41.46,
+       -16.25
+      ],
+      [
+       -46.85,
+       -23.01
+      ],
+      [
+       -46.56,
+       -27.47
+      ]
+     ],
+     "fill": "$patch",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -45.66,
+       -76.29
+      ],
+      [
+       -60.8,
+       -56.65
+      ],
+      [
+       -64.42,
+       -59.12
+      ],
+      [
+       -66.5,
+       -68.24
+      ],
+      [
+       -59.91,
+       -97.09
+      ],
+      [
+       -58.79,
+       -98.49
+      ],
+      [
+       -53.17,
+       -99.92
+      ]
+     ],
+     "fill": "$patch",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": 2
+  },
+  {
+   "id": "gloss",
+   "joint": [
+    0.0,
+    -68.24
+   ],
+   "shapes": [],
+   "parent": "body",
+   "z": 3,
+   "steady": true
+  },
+  {
+   "id": "grip",
+   "shapes": [],
+   "parent": "body",
+   "z": 1,
+   "joint": [
+    0.0,
+    -70.0
+   ]
+  }
+ ],
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "simple",
+  "size_cm": {
+   "h": 22.0,
+   "w": 22.0
+  },
+  "id": "soccer_ball",
+  "name": "soccer ball",
+  "emoji": "26BD",
+  "group": "activities",
+  "subgroup": "sport",
+  "tags": [
+   "soccer",
+   "football",
+   "ball",
+   "sport",
+   "kick",
+   "game"
+  ],
+  "kind": "object",
+  "template": "object_rigid",
+  "drawn": "side",
+  "main": "ball",
+  "tier": 1,
+  "aliases": [
+   "football"
+  ],
+  "wear": {
+   "part": "hand_r",
+   "point": "centre",
+   "fit": "held",
+   "self": "grip"
+  }
+ },
+ "views": {
+  "side": {}
+ },
+ "description": "Simple classic soccer ball (football), white panels with black pentagon patches: 14-facet white ball with sharp pentagon patches and a straight-chord shade. Spin rolls it in place (patches turn, the light stays top left). Holdable: attach {\"to\": \"<person>\"} puts it in the hand (asset.wear: its drawing-less grip part on the hand_r centre, fit held (its real size against the holder's); attach keys given override it: part hand_l, fit, behind ...); front view on a front-facing person. Standalone it keeps its own drawing.",
+ "units": 2
+}

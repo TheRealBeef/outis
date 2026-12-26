@@ -1,0 +1,805 @@
+{
+ "name": "Laptop",
+ "kind": "object",
+ "colours": {
+  "case": "#c4cad1",
+  "keys": "#4e5a61",
+  "bezel": "#4f5b63",
+  "display": "#6a9fd6",
+  "dark": "#546e7a",
+  "line": "#455061"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0.0,
+    0.0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -74.5,
+       -8.0
+      ],
+      [
+       95.5,
+       -8.0
+      ],
+      [
+       95.5,
+       0
+      ],
+      [
+       -74.5,
+       0
+      ]
+     ],
+     "fill": "$case.shade",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -74.5,
+       -8.0
+      ],
+      [
+       -95.5,
+       -43.0
+      ],
+      [
+       -95.5,
+       -35
+      ],
+      [
+       -74.5,
+       0
+      ]
+     ],
+     "fill": "$case.shade",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -74.5,
+       -8.0
+      ],
+      [
+       95.5,
+       -8.0
+      ],
+      [
+       74.5,
+       -43.0
+      ],
+      [
+       -95.5,
+       -43.0
+      ]
+     ],
+     "fill": "$case",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -72.7,
+       -22.0
+      ],
+      [
+       76.9,
+       -22.0
+      ],
+      [
+       65.98,
+       -40.2
+      ],
+      [
+       -83.62,
+       -40.2
+      ]
+     ],
+     "fill": "$keys",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -68.44,
+       -23.4
+      ],
+      [
+       70.96,
+       -23.4
+      ],
+      [
+       69.49,
+       -25.85
+      ],
+      [
+       -69.91,
+       -25.85
+      ]
+     ],
+     "fill": "$keys.light",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -70.96,
+       -27.6
+      ],
+      [
+       68.44,
+       -27.6
+      ],
+      [
+       66.97,
+       -30.05
+      ],
+      [
+       -72.43,
+       -30.05
+      ]
+     ],
+     "fill": "$keys.light",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -73.48,
+       -31.8
+      ],
+      [
+       65.92,
+       -31.8
+      ],
+      [
+       64.45,
+       -34.25
+      ],
+      [
+       -74.95,
+       -34.25
+      ]
+     ],
+     "fill": "$keys.light",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -76.0,
+       -36.0
+      ],
+      [
+       63.4,
+       -36.0
+      ],
+      [
+       61.93,
+       -38.45
+      ],
+      [
+       -77.47,
+       -38.45
+      ]
+     ],
+     "fill": "$keys.light",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -14.98,
+       -10.8
+      ],
+      [
+       32.62,
+       -10.8
+      ],
+      [
+       27.37,
+       -19.55
+      ],
+      [
+       -20.23,
+       -19.55
+      ]
+     ],
+     "fill": "$case.light",
+     "smooth": false
+    }
+   ],
+   "std": "body",
+   "z": 0,
+   "swaps": {
+    "side": {
+     "shapes": [
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -65.0,
+         -8
+        ],
+        [
+         65.0,
+         -8
+        ],
+        [
+         65.0,
+         0
+        ],
+        [
+         -65.0,
+         0
+        ]
+       ],
+       "fill": "$case",
+       "smooth": false
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -63.0,
+         -3.6
+        ],
+        [
+         63.0,
+         -3.6
+        ],
+        [
+         62.0,
+         -1
+        ],
+        [
+         -62.0,
+         -1
+        ]
+       ],
+       "fill": "$case.shade",
+       "smooth": false,
+       "stroke": "none"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "screen",
+   "joint": [
+    42.56,
+    -43
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -95.5,
+       -43
+      ],
+      [
+       74.5,
+       -43
+      ],
+      [
+       63.5,
+       -133
+      ],
+      [
+       -106.5,
+       -133
+      ]
+     ],
+     "fill": "$bezel",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -88.73,
+       -50.2
+      ],
+      [
+       65.97,
+       -50.2
+      ],
+      [
+       56.62,
+       -126.7
+      ],
+      [
+       -98.08,
+       -126.7
+      ]
+     ],
+     "fill": "$display",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -3.73,
+       -126.7
+      ],
+      [
+       23.47,
+       -126.7
+      ],
+      [
+       -11.38,
+       -50.2
+      ],
+      [
+       -38.58,
+       -50.2
+      ]
+     ],
+     "fill": "$display.light",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "std": "screen",
+   "z": -1,
+   "swaps": {
+    "off": {
+     "shapes": [
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -95.5,
+         -43
+        ],
+        [
+         74.5,
+         -43
+        ],
+        [
+         63.5,
+         -133
+        ],
+        [
+         -106.5,
+         -133
+        ]
+       ],
+       "fill": "$bezel",
+       "smooth": false
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -88.73,
+         -50.2
+        ],
+        [
+         65.97,
+         -50.2
+        ],
+        [
+         56.62,
+         -126.7
+        ],
+        [
+         -98.08,
+         -126.7
+        ]
+       ],
+       "fill": "$dark",
+       "smooth": false
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -3.73,
+         -126.7
+        ],
+        [
+         23.47,
+         -126.7
+        ],
+        [
+         -11.38,
+         -50.2
+        ],
+        [
+         -38.58,
+         -50.2
+        ]
+       ],
+       "fill": "$dark.light",
+       "smooth": false,
+       "stroke": "none"
+      }
+     ]
+    },
+    "side": {
+     "shapes": []
+    },
+    "off@side": {
+     "shapes": []
+    },
+    "shut": {
+     "shapes": []
+    },
+    "shut@side": {
+     "shapes": []
+    }
+   }
+  },
+  {
+   "id": "hinge_side",
+   "joint": [
+    -65.0,
+    -8
+   ],
+   "shapes": [],
+   "parent": "body",
+   "z": 2
+  },
+  {
+   "id": "screen_side",
+   "joint": [
+    -65.0,
+    -8
+   ],
+   "shapes": [],
+   "parent": "hinge_side",
+   "z": 2,
+   "swaps": {
+    "side": {
+     "shapes": [
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -65.0,
+         -8.0
+        ],
+        [
+         -96.45,
+         -134.14
+        ],
+        [
+         -101.79,
+         -132.81
+        ],
+        [
+         -70.34,
+         -6.67
+        ]
+       ],
+       "fill": "$case",
+       "smooth": false
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "lid",
+   "joint": [
+    -74.28,
+    -43
+   ],
+   "shapes": [],
+   "parent": "body",
+   "std": "lid",
+   "z": 2,
+   "swaps": {
+    "down": {
+     "shapes": [
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -74.5,
+         -122.71
+        ],
+        [
+         95.5,
+         -122.71
+        ],
+        [
+         95.5,
+         -133.0
+        ],
+        [
+         -74.5,
+         -133.0
+        ]
+       ],
+       "fill": "$case.shade",
+       "smooth": false
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -74.5,
+         -122.71
+        ],
+        [
+         -95.5,
+         -32.71
+        ],
+        [
+         -95.5,
+         -43.0
+        ],
+        [
+         -74.5,
+         -133.0
+        ]
+       ],
+       "fill": "$case.shade",
+       "smooth": false
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -74.5,
+         -122.71
+        ],
+        [
+         95.5,
+         -122.71
+        ],
+        [
+         74.5,
+         -32.71
+        ],
+        [
+         -95.5,
+         -32.71
+        ]
+       ],
+       "fill": "$case",
+       "smooth": false
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -80.66,
+         -45.31
+        ],
+        [
+         -63.66,
+         -45.31
+        ],
+        [
+         -23.02,
+         -102.91
+        ],
+        [
+         -40.02,
+         -102.91
+        ]
+       ],
+       "fill": "$case.light",
+       "smooth": false,
+       "stroke": "none"
+      }
+     ]
+    },
+    "open": {
+     "shapes": []
+    },
+    "side": {
+     "shapes": []
+    },
+    "open@side": {
+     "shapes": []
+    },
+    "down@side": {
+     "shapes": []
+    }
+   }
+  },
+  {
+   "id": "rim",
+   "joint": [
+    0.0,
+    -43
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -92.5,
+       -46.5
+      ],
+      [
+       71.5,
+       -46.5
+      ],
+      [
+       71.5,
+       -41
+      ],
+      [
+       -92.5,
+       -41
+      ]
+     ],
+     "fill": "$case",
+     "smooth": false
+    }
+   ],
+   "parent": "body",
+   "z": -2,
+   "swaps": {
+    "side": {
+     "shapes": []
+    }
+   }
+  }
+ ],
+ "line": {
+  "colour": "$line",
+  "width": 2
+ },
+ "asset": {
+  "style": "professional",
+  "id": "laptop",
+  "name": "laptop",
+  "emoji": "1F4BB",
+  "group": "objects",
+  "subgroup": "computer",
+  "tags": [
+   "laptop",
+   "computer",
+   "notebook",
+   "work",
+   "office",
+   "screen"
+  ],
+  "kind": "object",
+  "template": "object_hinged",
+  "size_cm": {
+   "h": 22,
+   "w": 32,
+   "d": 22
+  },
+  "drawn": "three_quarter",
+  "main": "case",
+  "tier": 1,
+  "aliases": [
+   "notebook computer",
+   "computer"
+  ]
+ },
+ "views": {
+  "three_quarter": {},
+  "side": {
+   "body": {
+    "swap": "side"
+   },
+   "screen": {
+    "swap": "side"
+   },
+   "screen_side": {
+    "swap": "side"
+   },
+   "lid": {
+    "swap": "side"
+   },
+   "rim": {
+    "swap": "side"
+   }
+  }
+ },
+ "states": {
+  "open": {
+   "screen": {
+    "swap": "plain",
+    "scale_y": 1,
+    "scale_x": 1
+   },
+   "lid": {
+    "swap": "open",
+    "scale_y": 1,
+    "scale_x": 0.4951
+   }
+  },
+  "off": {
+   "screen": {
+    "swap": "off",
+    "scale_y": 1,
+    "scale_x": 1
+   },
+   "lid": {
+    "swap": "open",
+    "scale_y": 1,
+    "scale_x": 0.4951
+   }
+  },
+  "closed": {
+   "screen": {
+    "swap": "shut",
+    "scale_y": -0.3889,
+    "scale_x": 0.8696
+   },
+   "lid": {
+    "swap": "down",
+    "scale_y": -0.3889,
+    "scale_x": 1
+   }
+  },
+  "open@side": {
+   "screen": {
+    "swap": "side",
+    "scale_y": 1
+   },
+   "lid": {
+    "swap": "side",
+    "scale_y": 1,
+    "scale_x": 1
+   },
+   "hinge_side": {
+    "rotate": 0
+   }
+  },
+  "off@side": {
+   "screen": {
+    "swap": "side",
+    "scale_y": 1
+   },
+   "lid": {
+    "swap": "side",
+    "scale_y": 1,
+    "scale_x": 1
+   },
+   "hinge_side": {
+    "rotate": 0
+   }
+  },
+  "closed@side": {
+   "screen": {
+    "swap": "side",
+    "scale_y": 1
+   },
+   "lid": {
+    "swap": "side",
+    "scale_y": 1,
+    "scale_x": 1
+   },
+   "hinge_side": {
+    "rotate": 104
+   }
+  }
+ },
+ "description": "Professional silver laptop, three-quarter view from the front; side view; states open (screen on), off, closed (the lid folds on its hinge).",
+ "units": 2
+}

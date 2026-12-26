@@ -1,0 +1,514 @@
+{
+ "name": "Shower",
+ "kind": "object",
+ "colours": {
+  "metal": "#b8c4d2",
+  "water": "#5aa9ff",
+  "line": "#4f5b6b"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0.0,
+    0.0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -24.0,
+       -4.0
+      ],
+      [
+       -24.0,
+       -167.51
+      ],
+      [
+       -21.51,
+       -170.0
+      ],
+      [
+       9.51,
+       -170.0
+      ],
+      [
+       12.0,
+       -167.51
+      ],
+      [
+       12.0,
+       -148.0
+      ],
+      [
+       24.0,
+       -148.0
+      ],
+      [
+       24.0,
+       -172.49
+      ],
+      [
+       14.49,
+       -182.0
+      ],
+      [
+       -26.49,
+       -182.0
+      ],
+      [
+       -36.0,
+       -172.49
+      ],
+      [
+       -36.0,
+       -4.0
+      ]
+     ],
+     "fill": "$metal",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       10,
+       -152
+      ],
+      [
+       26,
+       -152
+      ],
+      [
+       47,
+       -126
+      ],
+      [
+       47,
+       -121
+      ],
+      [
+       -11,
+       -121
+      ],
+      [
+       -11,
+       -126
+      ]
+     ],
+     "fill": "$metal",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       36.76,
+       -138.68
+      ],
+      [
+       47,
+       -126
+      ],
+      [
+       47,
+       -121
+      ],
+      [
+       12.0,
+       -121.0
+      ]
+     ],
+     "fill": "$metal.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -30.5,
+       -6
+      ],
+      [
+       -24.8,
+       -6
+      ],
+      [
+       -24.8,
+       -168
+      ],
+      [
+       -30.5,
+       -166
+      ]
+     ],
+     "fill": "$metal.shade",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  },
+  {
+   "id": "base",
+   "joint": [
+    -30,
+    0.0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -50,
+       0
+      ],
+      [
+       -46,
+       -9
+      ],
+      [
+       -14,
+       -9
+      ],
+      [
+       -10,
+       0
+      ]
+     ],
+     "fill": "$metal",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -32.0,
+       0.0
+      ],
+      [
+       -14.0,
+       -9.0
+      ],
+      [
+       -14,
+       -9
+      ],
+      [
+       -10,
+       0
+      ]
+     ],
+     "fill": "$metal.shade",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": 1
+  },
+  {
+   "id": "valve",
+   "joint": [
+    -30,
+    -84
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -27.48,
+       -80.27
+      ],
+      [
+       -9.24,
+       -92.57
+      ],
+      [
+       -14.28,
+       -100.03
+      ],
+      [
+       -32.52,
+       -87.73
+      ]
+     ],
+     "fill": "$metal",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -20.76,
+       -80.17
+      ],
+      [
+       -26.17,
+       -74.76
+      ],
+      [
+       -33.83,
+       -74.76
+      ],
+      [
+       -39.24,
+       -80.17
+      ],
+      [
+       -39.24,
+       -87.83
+      ],
+      [
+       -33.83,
+       -93.24
+      ],
+      [
+       -26.17,
+       -93.24
+      ],
+      [
+       -20.76,
+       -87.83
+      ]
+     ],
+     "fill": "$metal",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -20.76,
+       -80.17
+      ],
+      [
+       -26.17,
+       -74.76
+      ],
+      [
+       -33.83,
+       -74.76
+      ],
+      [
+       -36.53,
+       -77.47
+      ],
+      [
+       -23.47,
+       -90.53
+      ],
+      [
+       -20.76,
+       -87.83
+      ]
+     ],
+     "fill": "$metal.shade",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": 2,
+   "rest": 52
+  },
+  {
+   "id": "spray",
+   "joint": [
+    18,
+    -124
+   ],
+   "shapes": [],
+   "parent": "body",
+   "z": -2
+  },
+  {
+   "id": "prop",
+   "joint": [
+    18,
+    -115
+   ],
+   "shapes": [],
+   "parent": "spray",
+   "std": "prop",
+   "z": 0,
+   "emit": {
+    "preset": "rain",
+    "copies": 3,
+    "distance": 3.28
+   },
+   "swaps": {
+    "on": {
+     "shapes": [
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -2,
+         -115.0
+        ],
+        [
+         2.5,
+         -106.2
+        ],
+        [
+         1.7799999999999998,
+         -101.4
+        ],
+        [
+         -0.19999999999999996,
+         -99.0
+        ],
+        [
+         -3.8,
+         -99.0
+        ],
+        [
+         -5.779999999999999,
+         -101.4
+        ],
+        [
+         -6.5,
+         -106.2
+        ]
+       ],
+       "fill": "$water",
+       "smooth": false
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         18,
+         -106.0
+        ],
+        [
+         22.5,
+         -97.2
+        ],
+        [
+         21.78,
+         -92.4
+        ],
+        [
+         19.8,
+         -90.0
+        ],
+        [
+         16.2,
+         -90.0
+        ],
+        [
+         14.22,
+         -92.4
+        ],
+        [
+         13.5,
+         -97.2
+        ]
+       ],
+       "fill": "$water",
+       "smooth": false
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         38,
+         -115.0
+        ],
+        [
+         42.5,
+         -106.2
+        ],
+        [
+         41.78,
+         -101.4
+        ],
+        [
+         39.8,
+         -99.0
+        ],
+        [
+         36.2,
+         -99.0
+        ],
+        [
+         34.22,
+         -101.4
+        ],
+        [
+         33.5,
+         -106.2
+        ]
+       ],
+       "fill": "$water",
+       "smooth": false
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "simple",
+  "size_cm": {
+   "h": 207,
+   "w": 110
+  },
+  "id": "shower",
+  "name": "shower",
+  "emoji": "1F6BF",
+  "group": "objects",
+  "subgroup": "household",
+  "tags": [
+   "shower",
+   "bathroom",
+   "wash",
+   "water",
+   "shower head",
+   "furniture",
+   "fixture"
+  ],
+  "kind": "object",
+  "template": "object_rigid",
+  "drawn": "side",
+  "main": "metal",
+  "tier": 1,
+  "aliases": [
+   "shower head",
+   "showerhead"
+  ]
+ },
+ "views": {
+  "side": {}
+ },
+ "states": {
+  "off": {
+   "valve": {
+    "rotate": 0
+   },
+   "prop": {
+    "swap": "plain"
+   }
+  },
+  "on": {
+   "valve": {
+    "rotate": -52
+   },
+   "prop": {
+    "swap": "on"
+   }
+  }
+ },
+ "description": "Simple shower (a bathroom fixture, furniture: no motion of its own), side view: a chrome riser on a floor flange bending over into a shower head, a mixer lever on the pipe, light blue water falling from the head (rain emitter, prop under the drawing-less spray pivot, drawn only in the on state); states off (rest: lever down, dry) and on (lever up, water running: the sheet plays rain in it); a person stands under the head; crisp cut-card blocks, a squared gooseneck.",
+ "units": 2
+}

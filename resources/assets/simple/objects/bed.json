@@ -1,0 +1,467 @@
+{
+ "name": "Bed",
+ "kind": "object",
+ "colours": {
+  "blanket": "#3d8bff",
+  "wood": "#c98a4b",
+  "sheet": "#fff3dc",
+  "line": "#7a4a22"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0.0,
+    0.0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -102.0,
+       0
+      ],
+      [
+       -87.0,
+       0
+      ],
+      [
+       -87.0,
+       -102
+      ],
+      [
+       -90.0,
+       -106
+      ],
+      [
+       -99.0,
+       -106
+      ],
+      [
+       -102.0,
+       -102
+      ]
+     ],
+     "fill": "$wood",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -102.0,
+       -26.5
+      ],
+      [
+       -102.0,
+       0
+      ],
+      [
+       -87.0,
+       0
+      ],
+      [
+       -87.0,
+       -63.27
+      ]
+     ],
+     "fill": "$wood.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       87.0,
+       0
+      ],
+      [
+       102.0,
+       0
+      ],
+      [
+       102.0,
+       -69
+      ],
+      [
+       99.0,
+       -72
+      ],
+      [
+       90.0,
+       -72
+      ],
+      [
+       87.0,
+       -69
+      ]
+     ],
+     "fill": "$wood",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       87.0,
+       -14.4
+      ],
+      [
+       87.0,
+       0
+      ],
+      [
+       102.0,
+       0
+      ],
+      [
+       102.0,
+       -41.4
+      ]
+     ],
+     "fill": "$wood.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -91.0,
+       -37
+      ],
+      [
+       91.0,
+       -37
+      ],
+      [
+       91.0,
+       -22
+      ],
+      [
+       -91.0,
+       -22
+      ]
+     ],
+     "fill": "$wood",
+     "smooth": false
+    }
+   ],
+   "std": "body",
+   "z": 0
+  },
+  {
+   "id": "mattress",
+   "joint": [
+    0.0,
+    -37
+   ],
+   "shapes": [
+    {
+     "shape": "rect",
+     "x": -91.0,
+     "y": -57,
+     "w": 182.0,
+     "h": 23,
+     "r": 2,
+     "fill": "$sheet"
+    }
+   ],
+   "parent": "body",
+   "z": -4
+  },
+  {
+   "id": "pillow",
+   "joint": [
+    -64.0,
+    -57
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -86.0,
+       -55
+      ],
+      [
+       -40.0,
+       -55
+      ],
+      [
+       -37.0,
+       -65.1
+      ],
+      [
+       -46.0,
+       -75
+      ],
+      [
+       -80.0,
+       -75
+      ],
+      [
+       -87.0,
+       -65.1
+      ]
+     ],
+     "fill": "$sheet",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -69.58,
+       -55.0
+      ],
+      [
+       -40.0,
+       -55
+      ],
+      [
+       -37.0,
+       -65.1
+      ],
+      [
+       -38.57,
+       -66.82
+      ]
+     ],
+     "fill": "$sheet.shade",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": -3
+  },
+  {
+   "id": "blanket",
+   "joint": [
+    0.0,
+    -57
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -51.12,
+       -34
+      ],
+      [
+       91.0,
+       -34
+      ],
+      [
+       91.0,
+       -63.0
+      ],
+      [
+       -48.12,
+       -63.0
+      ],
+      [
+       -51.12,
+       -60.0
+      ]
+     ],
+     "fill": "$blanket",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -9.24,
+       -34.0
+      ],
+      [
+       91.0,
+       -34
+      ],
+      [
+       91.0,
+       -49.79
+      ]
+     ],
+     "fill": "$blanket.shade",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": -2,
+   "swaps": {
+    "folded": {
+     "shapes": [
+      {
+       "shape": "poly",
+       "points": [
+        [
+         0.0,
+         -34
+        ],
+        [
+         91.0,
+         -34
+        ],
+        [
+         91.0,
+         -63.0
+        ],
+        [
+         3.0,
+         -63.0
+        ],
+        [
+         0.0,
+         -60.0
+        ]
+       ],
+       "fill": "$blanket",
+       "smooth": false
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         26.84,
+         -34.0
+        ],
+        [
+         91.0,
+         -34
+        ],
+        [
+         91.0,
+         -49.71
+        ]
+       ],
+       "fill": "$blanket.shade",
+       "smooth": false,
+       "stroke": "none"
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -2.0,
+         -51.0
+        ],
+        [
+         30.0,
+         -51.0
+        ],
+        [
+         32.0,
+         -67.0
+        ],
+        [
+         26.0,
+         -72.0
+        ],
+        [
+         3.0,
+         -72.0
+        ],
+        [
+         -2.0,
+         -67.0
+        ]
+       ],
+       "fill": "$blanket",
+       "smooth": false
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -2.0,
+         -55.0
+        ],
+        [
+         -2.0,
+         -51.0
+        ],
+        [
+         30.0,
+         -51.0
+        ],
+        [
+         31.7,
+         -64.63
+        ]
+       ],
+       "fill": "$blanket.shade",
+       "smooth": false,
+       "stroke": "none"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "mattress_top",
+   "joint": [
+    7.9,
+    -57
+   ],
+   "shapes": [],
+   "parent": "body",
+   "z": -1
+  }
+ ],
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "simple",
+  "id": "bed",
+  "name": "bed",
+  "emoji": "1F6CF FE0F",
+  "group": "objects",
+  "subgroup": "household",
+  "tags": [
+   "bed",
+   "sleep",
+   "bedroom",
+   "furniture",
+   "household",
+   "rest",
+   "night"
+  ],
+  "kind": "object",
+  "template": "object_rigid",
+  "size_cm": {
+   "h": 110,
+   "w": 205,
+   "d": 140
+  },
+  "drawn": "side",
+  "main": "wood",
+  "tier": 1,
+  "aliases": [
+   "bed",
+   "double bed"
+  ]
+ },
+ "states": {
+  "made": {
+   "blanket": {
+    "swap": "plain"
+   }
+  },
+  "turned_back": {
+   "blanket": {
+    "swap": "folded"
+   }
+  }
+ },
+ "description": "Simple bed seen from the side, head on the left: cut-card blocks with small corners, a faceted pillow and one straight-chord shade per block; states made / turned_back (blanket folded back to the foot); part mattress_top = where a sleeper lies (attach).",
+ "units": 2
+}

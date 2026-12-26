@@ -1,0 +1,338 @@
+{
+ "name": "Calendar",
+ "kind": "object",
+ "colours": {
+  "page": "#ffffff",
+  "cover": "#e8443a",
+  "ring": "#b8c4d2",
+  "hole": "#94261f",
+  "label": "#fff3dc",
+  "num": "#4a4f5a",
+  "line": "#94261f"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0,
+    -64.0
+   ],
+   "shapes": [
+    {
+     "shape": "rect",
+     "x": -59.0,
+     "y": -122,
+     "w": 124,
+     "h": 122,
+     "r": 6,
+     "fill": "$page.shade"
+    },
+    {
+     "shape": "rect",
+     "x": -65.0,
+     "y": -128,
+     "w": 124,
+     "h": 122,
+     "r": 6,
+     "fill": "$page"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       59.0,
+       -64.56
+      ],
+      [
+       59.0,
+       -12.0
+      ],
+      [
+       58.19615242270663,
+       -9.0
+      ],
+      [
+       56.0,
+       -6.803847577293368
+      ],
+      [
+       53.0,
+       -6.0
+      ],
+      [
+       -12.920000000000002,
+       -6
+      ]
+     ],
+     "fill": "$page.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -65.0,
+       -122.0
+      ],
+      [
+       -64.19615242270663,
+       -125.0
+      ],
+      [
+       -62.0,
+       -127.19615242270663
+      ],
+      [
+       -59.0,
+       -128.0
+      ],
+      [
+       53.0,
+       -128.0
+      ],
+      [
+       56.0,
+       -127.19615242270663
+      ],
+      [
+       58.19615242270663,
+       -125.0
+      ],
+      [
+       59.0,
+       -122.0
+      ],
+      [
+       59.0,
+       -94
+      ],
+      [
+       -65.0,
+       -94
+      ]
+     ],
+     "fill": "$cover",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       59.0,
+       -119.5
+      ],
+      [
+       59.0,
+       -94
+      ],
+      [
+       11.879999999999995,
+       -94
+      ]
+     ],
+     "fill": "$cover.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -27.800000000000004,
+     "y": -114.4,
+     "w": 49.6,
+     "h": 8,
+     "r": 1,
+     "fill": "$label",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -38.85,
+     "y": -122,
+     "w": 11.700000000000001,
+     "h": 6,
+     "r": 0.8,
+     "fill": "$hole",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -39.5,
+     "y": -142,
+     "w": 13.0,
+     "h": 24,
+     "r": 2,
+     "fill": "$ring"
+    },
+    {
+     "shape": "rect",
+     "x": 21.15,
+     "y": -122,
+     "w": 11.700000000000001,
+     "h": 6,
+     "r": 0.8,
+     "fill": "$hole",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": 20.5,
+     "y": -142,
+     "w": 13.0,
+     "h": 24,
+     "r": 2,
+     "fill": "$ring"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -25.46,
+       -72.0
+      ],
+      [
+       -16.46,
+       -72.0
+      ],
+      [
+       -16.46,
+       -28.0
+      ],
+      [
+       -25.46,
+       -28.0
+      ],
+      [
+       -25.46,
+       -57.6
+      ],
+      [
+       -33.632,
+       -52.2
+      ],
+      [
+       -33.632,
+       -62.1
+      ]
+     ],
+     "fill": "$num",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       12.200000000000001,
+       -72.0
+      ],
+      [
+       21.2,
+       -72.0
+      ],
+      [
+       21.2,
+       -28.0
+      ],
+      [
+       12.200000000000001,
+       -28.0
+      ]
+     ],
+     "fill": "$num",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -1.5999999999999979,
+       -72.0
+      ],
+      [
+       7.400000000000002,
+       -72.0
+      ],
+      [
+       7.400000000000002,
+       -45.6
+      ],
+      [
+       -1.5999999999999979,
+       -45.6
+      ]
+     ],
+     "fill": "$num",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -1.5999999999999979,
+       -45.6
+      ],
+      [
+       24.8,
+       -45.6
+      ],
+      [
+       24.8,
+       -36.6
+      ],
+      [
+       -1.5999999999999979,
+       -36.6
+      ]
+     ],
+     "fill": "$num",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  }
+ ],
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "simple",
+  "id": "calendar",
+  "name": "calendar",
+  "emoji": "1F4C5",
+  "group": "objects",
+  "subgroup": "office",
+  "tags": [
+   "calendar",
+   "date",
+   "day",
+   "month",
+   "schedule",
+   "office",
+   "planner"
+  ],
+  "kind": "object",
+  "template": "object_rigid",
+  "size_cm": {
+   "h": 20,
+   "w": 17.5,
+   "d": 2
+  },
+  "drawn": "front",
+  "main": "page",
+  "tier": 1,
+  "aliases": [
+   "date",
+   "desk calendar",
+   "calendar page"
+  ]
+ },
+ "description": "Simple calendar, front view: crisp cut-card white page with a red header band, two binding rings on top and the day number 14; the next sheets peek out behind. One rigid piece.",
+ "units": 2
+}

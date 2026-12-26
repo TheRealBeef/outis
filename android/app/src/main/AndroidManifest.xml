@@ -1,0 +1,291 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <!-- Platform integration (shell agent): notifications on Android 13+, expedited work. -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- The app's own connection to Outis (core/platform/events/EventsService): a foreground service of type
+         remoteMessaging (Android 14+), started at boot / after an update, optionally exempt from battery optimisation;
+         a <= 10 s wakelock only while handling a received event. -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_REMOTE_MESSAGING" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <!-- Voice: chat composer and quick capture (feature/chat/composer/Voice.kt). -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+
+    <queries>
+        <!-- "Open Tailscale" on the connectivity banner. -->
+        <package android:name="com.tailscale.ipn" />
+        <!-- Speech: the on-device recognizer (Voice.kt DeviceSpeech) and the phone's TextToSpeech engine (ChatTts.kt). -->
+        <intent>
+            <action android:name="android.speech.RecognitionService" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.TTS_SERVICE" />
+        </intent>
+        <intent>
+            <action android:name="android.media.action.IMAGE_CAPTURE" />
+        </intent>
+    </queries>
+    <!-- Web stopgap downloads to Downloads/ on Android 9 (scoped storage covers 10+). -->
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="28" />
+
+    <application
+        android:name=".OutisApp"
+        android:allowBackup="false"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="false"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:networkSecurityConfig="@xml/network_security_config"
+        android:supportsRtl="true"
+        android:enableOnBackInvokedCallback="true"
+        android:theme="@style/Theme.Outis">
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:windowSoftInputMode="adjustResize"
+            android:launchMode="singleTask">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <!-- Deep links: outis://chat/<id>, outis://<featureKey>/<arg> (core/platform/DeepLinks.kt). -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="outis" />
+            </intent-filter>
+            <meta-data
+                android:name="android.app.shortcuts"
+                android:resource="@xml/shortcuts" />
+        </activity>
+
+        <!-- Share target: ACTION_SEND / SEND_MULTIPLE, destination sheet (feature/share). Types = src/constants.py SHARE_ACCEPT_TYPES (app spec uploads.share_types): change both together. -->
+        <activity
+            android:name=".feature.share.ShareActivity"
+            android:exported="true"
+            android:label="@string/share_label"
+            android:excludeFromRecents="true"
+            android:taskAffinity=""
+            android:windowSoftInputMode="adjustResize"
+            android:theme="@style/Theme.Outis.Sheet">
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="image/*" />
+                <data android:mimeType="application/pdf" />
+                <data android:mimeType="text/plain" />
+                <data android:mimeType="text/markdown" />
+                <data android:mimeType="text/csv" />
+                <data android:mimeType="text/html" />
+                <data android:mimeType="application/vnd.openxmlformats-officedocument.wordprocessingml.document" />
+                <data android:mimeType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" />
+                <data android:mimeType="application/vnd.openxmlformats-officedocument.presentationml.presentation" />
+                <data android:mimeType="application/vnd.oasis.opendocument.text" />
+                <data android:mimeType="application/epub+zip" />
+                <data android:mimeType="application/json" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.SEND_MULTIPLE" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="image/*" />
+                <data android:mimeType="application/pdf" />
+                <data android:mimeType="text/plain" />
+                <data android:mimeType="text/markdown" />
+                <data android:mimeType="text/csv" />
+                <data android:mimeType="text/html" />
+                <data android:mimeType="application/vnd.openxmlformats-officedocument.wordprocessingml.document" />
+                <data android:mimeType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" />
+                <data android:mimeType="application/vnd.openxmlformats-officedocument.presentationml.presentation" />
+                <data android:mimeType="application/vnd.oasis.opendocument.text" />
+                <data android:mimeType="application/epub+zip" />
+                <data android:mimeType="application/json" />
+            </intent-filter>
+        </activity>
+
+        <!-- "Save to Outis workspace": second share target, any file type or text, opens on the workspace folder picker
+             (feature/share/WorkspaceTargets.kt). -->
+        <activity-alias
+            android:name=".feature.share.SaveToWorkspace"
+            android:targetActivity=".feature.share.ShareActivity"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher"
+            android:label="@string/share_workspace_label">
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="*/*" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.SEND_MULTIPLE" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="*/*" />
+            </intent-filter>
+        </activity-alias>
+
+        <!-- Quick capture: small composer opened by widgets, tiles and shortcuts (feature/widgets). -->
+        <activity
+            android:name=".feature.widgets.QuickCaptureActivity"
+            android:exported="false"
+            android:label="@string/capture_label"
+            android:excludeFromRecents="true"
+            android:taskAffinity="dev.outis.app.capture"
+            android:launchMode="singleTask"
+            android:windowSoftInputMode="adjustResize|stateVisible"
+            android:theme="@style/Theme.Outis.Sheet" />
+
+        <!-- Shared web stopgap (core/ui/WebStopgap.kt, openWebStopgap). -->
+        <activity
+            android:name=".core.ui.WebStopgapActivity"
+            android:exported="false"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboard|keyboardHidden|navigation"
+            android:windowSoftInputMode="adjustResize" />
+
+        <!-- Vault: biometric confirmation host (feature/vault). -->
+        <activity
+            android:name=".feature.vault.VaultUnlockActivity"
+            android:exported="false"
+            android:excludeFromRecents="true"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+
+        <!-- The one FileProvider (core/platform/OutisFileProvider.kt, res/xml/file_paths.xml):
+             cache/share (Workspace, Library, Gallery share-out), cache/email-attachments,
+             cache/capture (quick capture camera), cache/composer (composer camera). -->
+        <provider
+            android:name=".core.platform.OutisFileProvider"
+            android:authorities="${applicationId}.files"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider>
+
+        <!-- The app's own connection to Outis: the push path (core/platform/events). -->
+        <service
+            android:name=".core.platform.events.EventsService"
+            android:exported="false"
+            android:foregroundServiceType="remoteMessaging" />
+        <receiver
+            android:name=".core.platform.events.EventsBootReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+        </receiver>
+        <!-- Notification actions: inline reply, ask_user options, approval decisions. -->
+        <receiver
+            android:name=".core.platform.events.EventActionReceiver"
+            android:exported="false" />
+
+        <!-- Quick Settings tiles. -->
+        <service
+            android:name=".core.platform.NewChatTileService"
+            android:exported="true"
+            android:icon="@drawable/ic_sc_chat"
+            android:label="@string/tile_new_chat"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+        </service>
+        <service
+            android:name=".core.platform.QuickTaskTileService"
+            android:exported="true"
+            android:icon="@drawable/ic_sc_task"
+            android:label="@string/tile_quick_task"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+        </service>
+
+        <!-- Glance widgets (feature/widgets). -->
+        <receiver
+            android:name=".feature.widgets.QuickAskWidgetReceiver"
+            android:exported="true"
+            android:label="@string/widget_quick_ask">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_quick_ask" />
+        </receiver>
+        <receiver
+            android:name=".feature.widgets.TodayWidgetReceiver"
+            android:exported="true"
+            android:label="@string/widget_today">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_today" />
+        </receiver>
+        <receiver
+            android:name=".feature.widgets.NeedsYouWidgetReceiver"
+            android:exported="true"
+            android:label="@string/widget_needs_you">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_needs_you" />
+        </receiver>
+        <!-- Task widgets (feature/widgets/TaskWidgets.kt). -->
+        <receiver
+            android:name=".feature.widgets.TaskListWidgetReceiver"
+            android:exported="true"
+            android:label="@string/widget_task_list">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_task_list" />
+        </receiver>
+        <receiver
+            android:name=".feature.widgets.QuickTaskWidgetReceiver"
+            android:exported="true"
+            android:label="@string/widget_quick_task">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_quick_task" />
+        </receiver>
+        <receiver
+            android:name=".feature.widgets.MatrixWidgetReceiver"
+            android:exported="true"
+            android:label="@string/widget_matrix">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_matrix" />
+        </receiver>
+        <!-- The list widget's picker (launcher opens it when the widget is placed or reconfigured). -->
+        <activity
+            android:name=".feature.widgets.TaskListWidgetConfigActivity"
+            android:exported="true"
+            android:excludeFromRecents="true"
+            android:label="@string/widget_task_list"
+            android:theme="@style/Theme.Outis.Sheet">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_CONFIGURE" />
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>

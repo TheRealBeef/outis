@@ -1,0 +1,1034 @@
+{
+ "name": "Cityscape",
+ "kind": "object",
+ "colours": {
+  "wall": "#3d8bff",
+  "wall2": "#9aa3ad",
+  "far": "#8fc2ff",
+  "window": "#dff1ff",
+  "trim": "#b8c4d2",
+  "street": "#5d636e",
+  "sun": "#ff9a2e",
+  "line": "#1f4f99"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0,
+    0
+   ],
+   "shapes": [
+    {
+     "shape": "rect",
+     "x": -82,
+     "y": -118,
+     "w": 32,
+     "h": 118,
+     "r": 2,
+     "fill": "$far"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       16,
+       0
+      ],
+      [
+       16,
+       -134
+      ],
+      [
+       32.0,
+       -154
+      ],
+      [
+       48,
+       -134
+      ],
+      [
+       48,
+       0
+      ]
+     ],
+     "fill": "$far",
+     "smooth": false
+    },
+    {
+     "shape": "rect",
+     "x": 62,
+     "y": -108,
+     "w": 28,
+     "h": 108,
+     "r": 2,
+     "fill": "$far"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -16,
+       -158
+      ],
+      [
+       -8,
+       -158
+      ],
+      [
+       -10.5,
+       -186
+      ],
+      [
+       -13.5,
+       -186
+      ]
+     ],
+     "fill": "$trim",
+     "smooth": false
+    },
+    {
+     "shape": "rect",
+     "x": -96,
+     "y": -86,
+     "w": 34,
+     "h": 86,
+     "r": 2.5,
+     "fill": "$wall2"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -62.0,
+       -43.0
+      ],
+      [
+       -62,
+       0
+      ],
+      [
+       -80.7,
+       0.0
+      ]
+     ],
+     "fill": "$wall2.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -90,
+       -74
+      ],
+      [
+       -68,
+       -74
+      ],
+      [
+       -68,
+       -62
+      ],
+      [
+       -90,
+       -62
+      ]
+     ],
+     "fill": "$window.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -90,
+       -48
+      ],
+      [
+       -68,
+       -48
+      ],
+      [
+       -68,
+       -36
+      ],
+      [
+       -90,
+       -36
+      ]
+     ],
+     "fill": "$window.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -58.4,
+     "y": -142,
+     "w": 22.8,
+     "h": 14,
+     "r": 1.5,
+     "fill": "$wall"
+    },
+    {
+     "shape": "rect",
+     "x": -66,
+     "y": -132,
+     "w": 38,
+     "h": 132,
+     "r": 2.5,
+     "fill": "$wall"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -28.0,
+       -66.0
+      ],
+      [
+       -28,
+       0
+      ],
+      [
+       -48.9,
+       0.0
+      ]
+     ],
+     "fill": "$wall.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -60,
+       -120
+      ],
+      [
+       -34,
+       -120
+      ],
+      [
+       -34,
+       -108
+      ],
+      [
+       -60,
+       -108
+      ]
+     ],
+     "fill": "$window.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -60,
+       -94
+      ],
+      [
+       -34,
+       -94
+      ],
+      [
+       -34,
+       -82
+      ],
+      [
+       -60,
+       -82
+      ]
+     ],
+     "fill": "$window.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -60,
+       -68
+      ],
+      [
+       -34,
+       -68
+      ],
+      [
+       -34,
+       -56
+      ],
+      [
+       -60,
+       -56
+      ]
+     ],
+     "fill": "$window.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -60,
+       -42
+      ],
+      [
+       -35.6,
+       -42.0
+      ],
+      [
+       -39.4,
+       -30.0
+      ],
+      [
+       -60,
+       -30
+      ]
+     ],
+     "fill": "$window",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -35.6,
+       -42.0
+      ],
+      [
+       -34,
+       -42
+      ],
+      [
+       -34,
+       -30
+      ],
+      [
+       -39.4,
+       -30.0
+      ]
+     ],
+     "fill": "$window.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -24.0,
+     "y": -170,
+     "w": 24.0,
+     "h": 14,
+     "r": 1.5,
+     "fill": "$wall2"
+    },
+    {
+     "shape": "rect",
+     "x": -32,
+     "y": -160,
+     "w": 40,
+     "h": 160,
+     "r": 2.5,
+     "fill": "$wall2"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       8.0,
+       -80.0
+      ],
+      [
+       8,
+       0
+      ],
+      [
+       -14.0,
+       0.0
+      ]
+     ],
+     "fill": "$wall2.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -26,
+       -148
+      ],
+      [
+       2,
+       -148
+      ],
+      [
+       2,
+       -136
+      ],
+      [
+       -26,
+       -136
+      ]
+     ],
+     "fill": "$window.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -26,
+       -122
+      ],
+      [
+       2,
+       -122
+      ],
+      [
+       2,
+       -110
+      ],
+      [
+       -26,
+       -110
+      ]
+     ],
+     "fill": "$window.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -26,
+       -96
+      ],
+      [
+       2,
+       -96
+      ],
+      [
+       2,
+       -84
+      ],
+      [
+       -26,
+       -84
+      ]
+     ],
+     "fill": "$window.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -26,
+       -70
+      ],
+      [
+       2,
+       -70
+      ],
+      [
+       2.0,
+       -58.18
+      ],
+      [
+       1.95,
+       -58.0
+      ],
+      [
+       -26,
+       -58
+      ]
+     ],
+     "fill": "$window.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -26,
+       -44
+      ],
+      [
+       -1.9,
+       -44.0
+      ],
+      [
+       -5.2,
+       -32.0
+      ],
+      [
+       -26,
+       -32
+      ]
+     ],
+     "fill": "$window",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -1.9,
+       -44.0
+      ],
+      [
+       2,
+       -44
+      ],
+      [
+       2,
+       -32
+      ],
+      [
+       -5.2,
+       -32.0
+      ]
+     ],
+     "fill": "$window.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": 4,
+     "y": -104,
+     "w": 32,
+     "h": 104,
+     "r": 2.5,
+     "fill": "$wall"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       36.0,
+       -52.0
+      ],
+      [
+       36,
+       0
+      ],
+      [
+       18.4,
+       0.0
+      ]
+     ],
+     "fill": "$wall.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       10,
+       -92
+      ],
+      [
+       30,
+       -92
+      ],
+      [
+       30,
+       -80
+      ],
+      [
+       10,
+       -80
+      ]
+     ],
+     "fill": "$window.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       10,
+       -66
+      ],
+      [
+       30,
+       -66
+      ],
+      [
+       30,
+       -54
+      ],
+      [
+       10,
+       -54
+      ]
+     ],
+     "fill": "$window.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       10,
+       -40
+      ],
+      [
+       30,
+       -40
+      ],
+      [
+       30.0,
+       -34.27
+      ],
+      [
+       27.88,
+       -28.0
+      ],
+      [
+       10,
+       -28
+      ]
+     ],
+     "fill": "$window.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": 39.2,
+     "y": -142,
+     "w": 21.599999999999998,
+     "h": 14,
+     "r": 1.5,
+     "fill": "$wall2"
+    },
+    {
+     "shape": "rect",
+     "x": 32,
+     "y": -132,
+     "w": 36,
+     "h": 132,
+     "r": 2.5,
+     "fill": "$wall2"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       68.0,
+       -66.0
+      ],
+      [
+       68,
+       0
+      ],
+      [
+       48.2,
+       0.0
+      ]
+     ],
+     "fill": "$wall2.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       38,
+       -120
+      ],
+      [
+       62,
+       -120
+      ],
+      [
+       62,
+       -108
+      ],
+      [
+       38,
+       -108
+      ]
+     ],
+     "fill": "$window.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       38,
+       -94
+      ],
+      [
+       62,
+       -94
+      ],
+      [
+       62,
+       -82
+      ],
+      [
+       38,
+       -82
+      ]
+     ],
+     "fill": "$window.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       38,
+       -68
+      ],
+      [
+       62,
+       -68
+      ],
+      [
+       62,
+       -56
+      ],
+      [
+       38,
+       -56
+      ]
+     ],
+     "fill": "$window.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       38,
+       -42
+      ],
+      [
+       60.8,
+       -42.0
+      ],
+      [
+       57.2,
+       -30.0
+      ],
+      [
+       38,
+       -30
+      ]
+     ],
+     "fill": "$window.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": 64,
+     "y": -72,
+     "w": 32,
+     "h": 72,
+     "r": 2.5,
+     "fill": "$wall"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       96.0,
+       -36.0
+      ],
+      [
+       96,
+       0
+      ],
+      [
+       78.4,
+       0.0
+      ]
+     ],
+     "fill": "$wall.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       70,
+       -60
+      ],
+      [
+       90,
+       -60
+      ],
+      [
+       90,
+       -48
+      ],
+      [
+       70,
+       -48
+      ]
+     ],
+     "fill": "$window.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       70,
+       -34
+      ],
+      [
+       90,
+       -34
+      ],
+      [
+       90.0,
+       -23.73
+      ],
+      [
+       89.16,
+       -22.0
+      ],
+      [
+       70,
+       -22
+      ]
+     ],
+     "fill": "$window.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -100,
+     "y": -9,
+     "w": 200,
+     "h": 9,
+     "r": 1.5,
+     "fill": "$street"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  },
+  {
+   "id": "sky",
+   "joint": [
+    -82,
+    -100
+   ],
+   "shapes": [],
+   "parent": "body",
+   "z": -10,
+   "swaps": {
+    "dusk": {
+     "shapes": [
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -56.0,
+         -100.0
+        ],
+        [
+         -59.48,
+         -87.0
+        ],
+        [
+         -69.0,
+         -77.48
+        ],
+        [
+         -82.0,
+         -74.0
+        ],
+        [
+         -95.0,
+         -77.48
+        ],
+        [
+         -104.52,
+         -87.0
+        ],
+        [
+         -108.0,
+         -100.0
+        ],
+        [
+         -104.52,
+         -113.0
+        ],
+        [
+         -95.0,
+         -122.52
+        ],
+        [
+         -82.0,
+         -126.0
+        ],
+        [
+         -69.0,
+         -122.52
+        ],
+        [
+         -59.48,
+         -113.0
+        ]
+       ],
+       "fill": "$sun",
+       "smooth": false
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "glow",
+   "joint": [
+    -12,
+    -186
+   ],
+   "shapes": [],
+   "parent": "body",
+   "z": 2,
+   "swaps": {
+    "on": {
+     "shapes": [
+      {
+       "shape": "circle",
+       "cx": -12,
+       "cy": -186,
+       "r": 11.05,
+       "fill": "#ff5a4a",
+       "opacity": 0.12,
+       "stroke": "none"
+      },
+      {
+       "shape": "circle",
+       "cx": -12,
+       "cy": -186,
+       "r": 9.1,
+       "fill": "#ff5a4a",
+       "opacity": 0.18,
+       "stroke": "none"
+      },
+      {
+       "shape": "circle",
+       "cx": -12,
+       "cy": -186,
+       "r": 7.47,
+       "fill": "#ff5a4a",
+       "opacity": 0.26,
+       "stroke": "none"
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "simple",
+  "id": "cityscape",
+  "name": "cityscape",
+  "emoji": "1F3D9 FE0F",
+  "group": "travel_places",
+  "subgroup": "place-other",
+  "tags": [
+   "city",
+   "skyline",
+   "skyscrapers",
+   "downtown",
+   "buildings",
+   "urban",
+   "backdrop",
+   "scenery"
+  ],
+  "kind": "place",
+  "template": "object_rigid",
+  "size_cm": {
+   "h": 18000,
+   "w": 19500
+  },
+  "drawn": "side",
+  "main": "wall",
+  "tier": 1,
+  "aliases": [
+   "city skyline",
+   "skyline",
+   "downtown",
+   "cityscape at dusk"
+  ]
+ },
+ "views": {
+  "side": {}
+ },
+ "states": {
+  "off": {},
+  "lights": {
+   "glow": {
+    "swap": "on"
+   }
+  }
+ },
+ "variants": {
+  "time": {
+   "dusk": {
+    "colours": {
+     "wall": "#7a5cff",
+     "wall2": "#9b6bff",
+     "far": "#ff9fb8",
+     "window": "#ffd23f",
+     "line": "#3d2c8a"
+    },
+    "swaps": {
+     "sky": "dusk"
+    }
+   },
+   "night": {
+    "colours": {
+     "wall": "#3a4fa8",
+     "wall2": "#4a5260",
+     "far": "#5d6fb8",
+     "window": "#ffd23f",
+     "line": "#232f6e"
+    }
+   }
+  }
+ },
+ "description": "Simple cityscape, a city skyline seen from afar: cut-card blocks with stepped tops, floor ribbon windows and one straight shade cut each; blue and grey towers, a paler back row, pale blue glass. Large scenery (real size, about 180 m tall): stands on the ground line, or serves as a backdrop / far-plane piece on a back layer. No default motion; state lights = the spire's red aircraft beacon (blinks with flicker), off = dark. Variant time: dusk (violet towers, lit windows, an orange sun setting behind; the 'cityscape at dusk' emoji) / night (deep blue towers, lit windows).",
+ "units": 2
+}

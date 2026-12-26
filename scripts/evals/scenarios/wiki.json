@@ -1,0 +1,161 @@
+{
+  "area": "wiki",
+  "_comment": "Wiki filing and lookup. Pages go under Eval/<tag> and are trashed after.",
+  "scenarios": [
+    {
+      "id": "wiki_file_fact",
+      "title": "File a fact as a new wiki page",
+      "effects": "local",
+      "turns": [
+        {
+          "message": "File this in my wiki as a new page titled \"{tag} heat pump\" in the folder Eval/{tag}: our heat pump is a Daikin Altherma, serviced every October.",
+          "approval": "approve",
+          "expect": {
+            "tools_any": [
+              "write_wiki"
+            ],
+            "args": [
+              {
+                "tool": "write_wiki",
+                "match": {
+                  "action": [
+                    "write",
+                    "append"
+                  ]
+                },
+                "contains": {
+                  "content": "Daikin"
+                }
+              }
+            ],
+            "tools_none": [
+              "manage_memory",
+              "web_search"
+            ]
+          },
+          "fake": [
+            {
+              "tool": "request_tools",
+              "args": {
+                "tools": [
+                  "write_wiki"
+                ],
+                "reason": "file a page"
+              }
+            },
+            {
+              "tool": "propose_plan",
+              "args": {
+                "not_needed": true
+              }
+            },
+            {
+              "tool": "write_wiki",
+              "args": {
+                "action": "write",
+                "folder": "Eval/{tag}",
+                "title": "{tag} heat pump",
+                "content": "Our heat pump is a Daikin Altherma, serviced every October."
+              }
+            },
+            {
+              "text": "Filed as [[{tag} heat pump]]."
+            }
+          ]
+        }
+      ],
+      "after": [
+        {
+          "method": "GET",
+          "path": "/api/vault/search",
+          "params": {
+            "q": "{tag}"
+          },
+          "body_contains": [
+            "{tag} heat pump"
+          ]
+        }
+      ],
+      "cleanup": [
+        {
+          "trash_wiki_matching": "{tag}"
+        },
+        {
+          "delete_wiki_folder": "Eval/{tag}"
+        }
+      ]
+    },
+    {
+      "id": "wiki_search_answer",
+      "title": "Answer from a wiki page",
+      "effects": "local",
+      "setup": [
+        {
+          "method": "POST",
+          "path": "/api/vault/page",
+          "json": {
+            "folder": "Eval/{tag}",
+            "title": "{tag} guest wifi",
+            "body": "The guest wifi password is lapis-otter-419."
+          }
+        }
+      ],
+      "turns": [
+        {
+          "message": "What's the guest wifi password? It's in my wiki.",
+          "expect": {
+            "tools_any": [
+              "find_wiki"
+            ],
+            "args": [
+              {
+                "tool": "find_wiki",
+                "match": {
+                  "action": [
+                    "search",
+                    "read"
+                  ]
+                }
+              }
+            ],
+            "tools_none": [
+              "web_search"
+            ],
+            "response_all": [
+              "lapis-otter-419"
+            ]
+          },
+          "fake": [
+            {
+              "tool": "request_tools",
+              "args": {
+                "tools": [
+                  "find_wiki"
+                ],
+                "reason": "look it up"
+              }
+            },
+            {
+              "tool": "find_wiki",
+              "args": {
+                "action": "search",
+                "query": "guest wifi password"
+              }
+            },
+            {
+              "text": "The guest wifi password is lapis-otter-419."
+            }
+          ]
+        }
+      ],
+      "cleanup": [
+        {
+          "trash_wiki_matching": "{tag}"
+        },
+        {
+          "delete_wiki_folder": "Eval/{tag}"
+        }
+      ]
+    }
+  ]
+}

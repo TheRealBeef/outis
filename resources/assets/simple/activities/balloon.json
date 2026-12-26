@@ -1,0 +1,274 @@
+{
+ "name": "Balloon",
+ "kind": "object",
+ "colours": {
+  "balloon": "#e8443a",
+  "string": "#e4e6ea",
+  "line": "#8e2a22"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0,
+    -133.0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -3,
+       -90
+      ],
+      [
+       3,
+       -90
+      ],
+      [
+       9,
+       -72
+      ],
+      [
+       -9,
+       -72
+      ]
+     ],
+     "fill": "$balloon",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       43.0,
+       -133.0
+      ],
+      [
+       35.75,
+       -108.5
+      ],
+      [
+       18.92,
+       -90.56
+      ],
+      [
+       0.0,
+       -84.0
+      ],
+      [
+       -18.92,
+       -90.56
+      ],
+      [
+       -35.75,
+       -108.5
+      ],
+      [
+       -43.0,
+       -133.0
+      ],
+      [
+       -37.24,
+       -157.5
+      ],
+      [
+       -21.5,
+       -175.44
+      ],
+      [
+       -0.0,
+       -182.0
+      ],
+      [
+       21.5,
+       -175.44
+      ],
+      [
+       37.24,
+       -157.5
+      ]
+     ],
+     "fill": "$balloon",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       42.6,
+       -134.72
+      ],
+      [
+       43.0,
+       -133.0
+      ],
+      [
+       35.75,
+       -108.5
+      ],
+      [
+       18.92,
+       -90.56
+      ],
+      [
+       0.0,
+       -84.0
+      ],
+      [
+       -18.92,
+       -90.56
+      ],
+      [
+       -23.57,
+       -95.51
+      ]
+     ],
+     "fill": "$balloon.shade",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  },
+  {
+   "id": "prop",
+   "joint": [
+    0,
+    -74
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -1.39,
+       -73.44
+      ],
+      [
+       4.53,
+       -59.5
+      ],
+      [
+       -7.5,
+       -44.4
+      ],
+      [
+       4.5,
+       -29.6
+      ],
+      [
+       -7.47,
+       -15.1
+      ],
+      [
+       -1.39,
+       0.56
+      ],
+      [
+       1.39,
+       -0.56
+      ],
+      [
+       -4.53,
+       -14.5
+      ],
+      [
+       7.5,
+       -29.6
+      ],
+      [
+       -4.5,
+       -44.4
+      ],
+      [
+       7.47,
+       -58.9
+      ],
+      [
+       1.39,
+       -74.56
+      ]
+     ],
+     "fill": "$string",
+     "smooth": false
+    }
+   ],
+   "parent": "body",
+   "std": "prop",
+   "z": -1
+  }
+ ],
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "simple",
+  "size_cm": {
+   "h": 75,
+   "w": 34
+  },
+  "id": "balloon",
+  "name": "balloon",
+  "emoji": "1F388",
+  "group": "activities",
+  "subgroup": "event",
+  "tags": [
+   "balloon",
+   "party",
+   "birthday",
+   "celebration",
+   "festival",
+   "float"
+  ],
+  "kind": "prop",
+  "template": "object_rigid",
+  "drawn": "side",
+  "main": "balloon",
+  "tier": 1,
+  "aliases": [
+   "party balloon"
+  ]
+ },
+ "views": {
+  "side": {}
+ },
+ "variants": {
+  "colour": {
+   "blue": {
+    "colours": {
+     "balloon": "#3d8bff",
+     "line": "#25549a"
+    }
+   },
+   "yellow": {
+    "colours": {
+     "balloon": "#ffd23f",
+     "line": "#8c6512"
+    }
+   },
+   "green": {
+    "colours": {
+     "balloon": "#5cc46a",
+     "line": "#2f6e38"
+    }
+   },
+   "pink": {
+    "colours": {
+     "balloon": "#ff8fa3",
+     "line": "#9a4658"
+    }
+   },
+   "purple": {
+    "colours": {
+     "balloon": "#9b6bff",
+     "line": "#5a3c9a"
+    }
+   }
+  }
+ },
+ "description": "Simple party balloon floating on its string (string end on the ground line, where a hand holds it): faceted cut-card egg with a trapezoid knot and a zigzag string; red, colour variants blue, yellow, green, pink, purple.",
+ "units": 2
+}

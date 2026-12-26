@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Outis is self-hosted, usually reached over a tailnet (WireGuard encrypts the link),
+  so plain http to the server is allowed. The onboarding screen warns when an http
+  URL is not a tailnet / private-LAN address. User-installed CAs are trusted so a
+  self-signed or private-CA https setup works.
+-->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true">
+        <trust-anchors>
+            <certificates src="system" />
+            <certificates src="user" />
+        </trust-anchors>
+    </base-config>
+</network-security-config>

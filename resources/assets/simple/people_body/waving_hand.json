@@ -1,0 +1,579 @@
+{
+ "name": "Waving hand",
+ "kind": "object",
+ "colours": {
+  "skin": "#f7bd8c",
+  "line": "#8f470a"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    -25.545,
+    -3.3
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -43.105,
+       -41.94
+      ],
+      [
+       -41.225,
+       -45.41
+      ],
+      [
+       -37.315,
+       -45.99
+      ],
+      [
+       0.115,
+       -39.39
+      ],
+      [
+       3.585,
+       -37.51
+      ],
+      [
+       4.165,
+       -33.6
+      ],
+      [
+       -1.045,
+       -4.06
+      ],
+      [
+       -2.925,
+       -0.58
+      ],
+      [
+       -6.835,
+       0.0
+      ],
+      [
+       -44.255,
+       -6.6
+      ],
+      [
+       -47.735,
+       -8.48
+      ],
+      [
+       -48.315,
+       -12.39
+      ]
+     ],
+     "fill": "$skin.shade",
+     "smooth": false
+    }
+   ],
+   "std": "body",
+   "z": 0
+  },
+  {
+   "id": "prop",
+   "joint": [
+    -21.095,
+    -28.51
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -49.875,
+       -38.05
+      ],
+      [
+       -54.215,
+       -40.33
+      ],
+      [
+       -55.365,
+       -45.08
+      ],
+      [
+       -53.505,
+       -71.52
+      ],
+      [
+       -52.635,
+       -77.41
+      ],
+      [
+       -50.885,
+       -83.09
+      ],
+      [
+       -44.205,
+       -100.13
+      ],
+      [
+       -41.085,
+       -104.06
+      ],
+      [
+       -36.105,
+       -104.67
+      ],
+      [
+       19.045,
+       -94.95
+      ],
+      [
+       23.485,
+       -92.66
+      ],
+      [
+       24.985,
+       -87.91
+      ],
+      [
+       25.105,
+       -66.36
+      ],
+      [
+       24.335,
+       -60.59
+      ],
+      [
+       21.975,
+       -55.27
+      ],
+      [
+       8.435,
+       -33.43
+      ],
+      [
+       4.585,
+       -29.86
+      ],
+      [
+       -0.635,
+       -29.37
+      ]
+     ],
+     "fill": "$skin",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -36.285,
+       -88.25
+      ],
+      [
+       -34.655,
+       -88.95
+      ],
+      [
+       -34.285,
+       -90.69
+      ],
+      [
+       -38.485,
+       -127.93
+      ],
+      [
+       -39.245,
+       -129.58
+      ],
+      [
+       -41.005,
+       -129.99
+      ],
+      [
+       -49.435,
+       -129.25
+      ],
+      [
+       -51.095,
+       -128.54
+      ],
+      [
+       -51.555,
+       -126.79
+      ],
+      [
+       -49.225,
+       -89.38
+      ],
+      [
+       -48.565,
+       -87.74
+      ],
+      [
+       -46.825,
+       -87.32
+      ]
+     ],
+     "fill": "$skin",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -15.795,
+       -85.41
+      ],
+      [
+       -13.845,
+       -85.88
+      ],
+      [
+       -13.085,
+       -87.75
+      ],
+      [
+       -9.725,
+       -138.52
+      ],
+      [
+       -10.245,
+       -140.49
+      ],
+      [
+       -12.115,
+       -141.29
+      ],
+      [
+       -21.655,
+       -142.13
+      ],
+      [
+       -23.635,
+       -141.66
+      ],
+      [
+       -24.485,
+       -139.81
+      ],
+      [
+       -30.005,
+       -89.22
+      ],
+      [
+       -29.575,
+       -87.26
+      ],
+      [
+       -27.725,
+       -86.45
+      ]
+     ],
+     "fill": "$skin",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       3.745,
+       -80.34
+      ],
+      [
+       5.855,
+       -80.51
+      ],
+      [
+       6.975,
+       -82.32
+      ],
+      [
+       19.065,
+       -135.58
+      ],
+      [
+       18.865,
+       -137.72
+      ],
+      [
+       17.045,
+       -138.86
+      ],
+      [
+       7.255,
+       -141.31
+      ],
+      [
+       5.115,
+       -141.14
+      ],
+      [
+       3.935,
+       -139.35
+      ],
+      [
+       -10.395,
+       -86.65
+      ],
+      [
+       -10.265,
+       -84.53
+      ],
+      [
+       -8.475,
+       -83.39
+      ]
+     ],
+     "fill": "$skin",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       22.425,
+       -73.01
+      ],
+      [
+       24.545,
+       -72.85
+      ],
+      [
+       25.915,
+       -74.47
+      ],
+      [
+       43.855,
+       -119.65
+      ],
+      [
+       43.975,
+       -121.8
+      ],
+      [
+       42.365,
+       -123.21
+      ],
+      [
+       33.095,
+       -127.15
+      ],
+      [
+       30.945,
+       -127.32
+      ],
+      [
+       29.495,
+       -125.74
+      ],
+      [
+       9.455,
+       -81.45
+      ],
+      [
+       9.245,
+       -79.34
+      ],
+      [
+       10.825,
+       -77.94
+      ]
+     ],
+     "fill": "$skin",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       15.485,
+       -44.41
+      ],
+      [
+       16.995,
+       -42.76
+      ],
+      [
+       19.215,
+       -43.04
+      ],
+      [
+       53.725,
+       -59.68
+      ],
+      [
+       55.365,
+       -61.26
+      ],
+      [
+       55.135,
+       -63.51
+      ],
+      [
+       50.805,
+       -73.23
+      ],
+      [
+       49.285,
+       -74.92
+      ],
+      [
+       47.015,
+       -74.77
+      ],
+      [
+       11.555,
+       -60.24
+      ],
+      [
+       9.865,
+       -58.78
+      ],
+      [
+       10.075,
+       -56.55
+      ]
+     ],
+     "fill": "$skin",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -14.735,
+       -31.86
+      ],
+      [
+       24.895,
+       -64.85
+      ],
+      [
+       24.335,
+       -60.59
+      ],
+      [
+       21.975,
+       -55.27
+      ],
+      [
+       8.435,
+       -33.43
+      ],
+      [
+       4.585,
+       -29.86
+      ],
+      [
+       -0.635,
+       -29.37
+      ]
+     ],
+     "fill": "$skin.shade",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "std": "prop",
+   "z": 1
+  },
+  {
+   "id": "wear",
+   "shapes": [],
+   "parent": "body",
+   "z": 1,
+   "joint": [
+    -94.121,
+    17.056
+   ]
+  }
+ ],
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "merge_outline": [
+  "prop"
+ ],
+ "asset": {
+  "style": "simple",
+  "size_cm": {
+   "h": 21.0,
+   "w": 16.4,
+   "d": 4.0
+  },
+  "id": "waving_hand",
+  "name": "waving hand",
+  "emoji": "1F44B",
+  "group": "people_body",
+  "subgroup": "hand-fingers-open",
+  "tags": [
+   "waving hand",
+   "wave",
+   "hand",
+   "hello",
+   "hi",
+   "goodbye",
+   "bye",
+   "greeting",
+   "palm",
+   "gesture"
+  ],
+  "kind": "prop",
+  "template": "object_rigid",
+  "drawn": "front",
+  "main": "skin",
+  "tier": 1,
+  "aliases": [
+   "hand wave",
+   "waving",
+   "hello hand"
+  ],
+  "wear": {
+   "part": "head",
+   "point": "top",
+   "fit": 0.6,
+   "fit_to": "head",
+   "self": "wear"
+  }
+ },
+ "views": {
+  "front": {},
+  "side": {},
+  "three_quarter": {}
+ },
+ "variants": {
+  "skin_tone": {
+   "default": {},
+   "light": {
+    "colours": {
+     "skin": "#f4d3b5",
+     "line": "#854a14"
+    }
+   },
+   "medium_light": {
+    "colours": {
+     "skin": "#e2b48c",
+     "line": "#7a491f"
+    }
+   },
+   "medium": {
+    "colours": {
+     "skin": "#c68f63",
+     "line": "#704929"
+    }
+   },
+   "medium_dark": {
+    "colours": {
+     "skin": "#8d5a3b",
+     "line": "#6c452d"
+    }
+   },
+   "dark": {
+    "colours": {
+     "skin": "#5a3826",
+     "line": "#392418"
+    }
+   }
+  }
+ },
+ "description": "Simple waving hand: a raised open right hand, palm out (thumb on the viewer's right), fingers a little spread, leaning 10 degrees: cut-card tapered fingers on a faceted palm with a straight-chord shade. Parts: body = the wrist stub (root, on the ground line), prop = the hand (pivot at the wrist): its own motion hand_wave rocks the hand to and fro (the wave; float bobs it); skin_tone light / medium_light / medium / medium_dark / dark recolours skin and ink. A hello / goodbye effect glyph, no ground shadow, drawn face-on. Effect: attach {\"to\": \"<person>\"} floats it up beside the head (asset.wear: its drawing-less wear part on the head top, 0.6 x the head width; attach keys given override it: part hand_l, fit, behind ...); front view on a front-facing person. Standalone it keeps its own drawing. Or attach it near a hand (part hand_r, point top).",
+ "units": 2
+}

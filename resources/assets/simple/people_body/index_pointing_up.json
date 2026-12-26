@@ -1,0 +1,853 @@
+{
+ "name": "Index pointing up",
+ "kind": "object",
+ "colours": {
+  "skin": "#fcbc88",
+  "line": "#834716"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    4.0,
+    0.0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -19.0,
+       -51.0
+      ],
+      [
+       -18.25,
+       -53.25
+      ],
+      [
+       -16.0,
+       -54.0
+      ],
+      [
+       22.0,
+       -54.0
+      ],
+      [
+       24.25,
+       -53.25
+      ],
+      [
+       25.0,
+       -51.0
+      ],
+      [
+       25.0,
+       -3.0
+      ],
+      [
+       24.25,
+       -0.75
+      ],
+      [
+       22.0,
+       0.0
+      ],
+      [
+       -16.0,
+       0.0
+      ],
+      [
+       -18.25,
+       -0.75
+      ],
+      [
+       -19.0,
+       -3.0
+      ]
+     ],
+     "fill": "$skin",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -42.0,
+       -97.0
+      ],
+      [
+       -41.1,
+       -102.92
+      ],
+      [
+       -38.4,
+       -106.7
+      ],
+      [
+       -37.6,
+       -107.3
+      ],
+      [
+       -33.15,
+       -109.33
+      ],
+      [
+       -27.0,
+       -110.0
+      ],
+      [
+       33.0,
+       -110.0
+      ],
+      [
+       39.15,
+       -109.1
+      ],
+      [
+       43.6,
+       -106.4
+      ],
+      [
+       44.4,
+       -105.6
+      ],
+      [
+       47.1,
+       -101.15
+      ],
+      [
+       48.0,
+       -95.0
+      ],
+      [
+       48.0,
+       -51.0
+      ],
+      [
+       46.76,
+       -44.51
+      ],
+      [
+       43.05,
+       -39.05
+      ],
+      [
+       40.95,
+       -36.95
+      ],
+      [
+       35.49,
+       -33.24
+      ],
+      [
+       29.0,
+       -32.0
+      ],
+      [
+       -25.0,
+       -32.0
+      ],
+      [
+       -31.38,
+       -33.12
+      ],
+      [
+       -36.5,
+       -36.5
+      ],
+      [
+       -37.5,
+       -37.5
+      ],
+      [
+       -40.88,
+       -42.62
+      ],
+      [
+       -42.0,
+       -49.0
+      ]
+     ],
+     "fill": "$skin",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       48.0,
+       -64.84
+      ],
+      [
+       48.0,
+       -51.0
+      ],
+      [
+       46.76,
+       -44.51
+      ],
+      [
+       43.05,
+       -39.05
+      ],
+      [
+       40.95,
+       -36.95
+      ],
+      [
+       35.49,
+       -33.24
+      ],
+      [
+       29.0,
+       -32.0
+      ],
+      [
+       -8.56,
+       -32.0
+      ]
+     ],
+     "fill": "$skin.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -48.0,
+       -106.5
+      ],
+      [
+       -47.0,
+       -109.5
+      ],
+      [
+       -44.0,
+       -110.5
+      ],
+      [
+       6.0,
+       -110.5
+      ],
+      [
+       9.0,
+       -109.5
+      ],
+      [
+       10.0,
+       -106.5
+      ],
+      [
+       10.0,
+       -93.5
+      ],
+      [
+       9.0,
+       -90.5
+      ],
+      [
+       6.0,
+       -89.5
+      ],
+      [
+       -44.0,
+       -89.5
+      ],
+      [
+       -47.0,
+       -90.5
+      ],
+      [
+       -48.0,
+       -93.5
+      ]
+     ],
+     "fill": "$skin",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -48.0,
+       -85.5
+      ],
+      [
+       -47.0,
+       -88.5
+      ],
+      [
+       -44.0,
+       -89.5
+      ],
+      [
+       6.0,
+       -89.5
+      ],
+      [
+       9.0,
+       -88.5
+      ],
+      [
+       10.0,
+       -85.5
+      ],
+      [
+       10.0,
+       -72.5
+      ],
+      [
+       9.0,
+       -69.5
+      ],
+      [
+       6.0,
+       -68.5
+      ],
+      [
+       -44.0,
+       -68.5
+      ],
+      [
+       -47.0,
+       -69.5
+      ],
+      [
+       -48.0,
+       -72.5
+      ]
+     ],
+     "fill": "$skin",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -48.0,
+       -64.5
+      ],
+      [
+       -47.0,
+       -67.5
+      ],
+      [
+       -44.0,
+       -68.5
+      ],
+      [
+       6.0,
+       -68.5
+      ],
+      [
+       9.0,
+       -67.5
+      ],
+      [
+       10.0,
+       -64.5
+      ],
+      [
+       10.0,
+       -51.5
+      ],
+      [
+       9.0,
+       -48.5
+      ],
+      [
+       6.0,
+       -47.5
+      ],
+      [
+       -44.0,
+       -47.5
+      ],
+      [
+       -47.0,
+       -48.5
+      ],
+      [
+       -48.0,
+       -51.5
+      ]
+     ],
+     "fill": "$skin",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       38.83,
+       -52.48
+      ],
+      [
+       38.92,
+       -54.82
+      ],
+      [
+       37.05,
+       -56.23
+      ],
+      [
+       5.16,
+       -66.8
+      ],
+      [
+       2.76,
+       -66.81
+      ],
+      [
+       1.25,
+       -64.94
+      ],
+      [
+       -3.25,
+       -53.06
+      ],
+      [
+       -3.35,
+       -50.66
+      ],
+      [
+       -1.55,
+       -49.08
+      ],
+      [
+       29.35,
+       -35.89
+      ],
+      [
+       31.68,
+       -35.71
+      ],
+      [
+       33.17,
+       -37.52
+      ]
+     ],
+     "fill": "$skin.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       38.77,
+       -57.51
+      ],
+      [
+       38.83,
+       -59.85
+      ],
+      [
+       36.95,
+       -61.24
+      ],
+      [
+       4.09,
+       -71.85
+      ],
+      [
+       1.69,
+       -71.84
+      ],
+      [
+       0.2,
+       -69.96
+      ],
+      [
+       -4.2,
+       -58.04
+      ],
+      [
+       -4.28,
+       -55.64
+      ],
+      [
+       -2.46,
+       -54.08
+      ],
+      [
+       29.43,
+       -40.83
+      ],
+      [
+       31.76,
+       -40.67
+      ],
+      [
+       33.23,
+       -42.49
+      ]
+     ],
+     "fill": "$skin",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -43.0,
+       -94.5
+      ],
+      [
+       6.0,
+       -94.5
+      ],
+      [
+       6.0,
+       -89.5
+      ],
+      [
+       -43.0,
+       -89.5
+      ]
+     ],
+     "fill": "$skin.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -43.0,
+       -73.5
+      ],
+      [
+       6.0,
+       -73.5
+      ],
+      [
+       6.0,
+       -68.5
+      ],
+      [
+       -43.0,
+       -68.5
+      ]
+     ],
+     "fill": "$skin.shade",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  },
+  {
+   "id": "finger",
+   "joint": [
+    24.0,
+    -96.0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       15.5,
+       -78.0
+      ],
+      [
+       13.64,
+       -78.62
+      ],
+      [
+       13.05,
+       -80.5
+      ],
+      [
+       14.95,
+       -171.5
+      ],
+      [
+       15.32,
+       -173.91
+      ],
+      [
+       16.32,
+       -176.12
+      ],
+      [
+       18.68,
+       -179.88
+      ],
+      [
+       20.29,
+       -181.47
+      ],
+      [
+       22.5,
+       -182.0
+      ],
+      [
+       25.5,
+       -182.0
+      ],
+      [
+       27.71,
+       -181.47
+      ],
+      [
+       29.32,
+       -179.88
+      ],
+      [
+       31.68,
+       -176.12
+      ],
+      [
+       32.68,
+       -173.91
+      ],
+      [
+       33.05,
+       -171.5
+      ],
+      [
+       34.95,
+       -80.5
+      ],
+      [
+       34.36,
+       -78.62
+      ],
+      [
+       32.5,
+       -78.0
+      ]
+     ],
+     "fill": "$skin",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       27.04,
+       -78.0
+      ],
+      [
+       28.88,
+       -180.31
+      ],
+      [
+       29.32,
+       -179.88
+      ],
+      [
+       31.68,
+       -176.12
+      ],
+      [
+       32.68,
+       -173.91
+      ],
+      [
+       33.05,
+       -171.5
+      ],
+      [
+       34.95,
+       -80.5
+      ],
+      [
+       34.36,
+       -78.62
+      ],
+      [
+       32.5,
+       -78.0
+      ]
+     ],
+     "fill": "$skin.shade",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": -1,
+   "swaps": {
+    "fold": {
+     "shapes": [
+      {
+       "shape": "poly",
+       "points": [
+        [
+         9.0,
+         -114.0
+        ],
+        [
+         10.0,
+         -117.0
+        ],
+        [
+         13.0,
+         -118.0
+        ],
+        [
+         31.0,
+         -118.0
+        ],
+        [
+         34.0,
+         -117.0
+        ],
+        [
+         35.0,
+         -114.0
+        ],
+        [
+         35.0,
+         -96.0
+        ],
+        [
+         34.0,
+         -93.0
+        ],
+        [
+         31.0,
+         -92.0
+        ],
+        [
+         13.0,
+         -92.0
+        ],
+        [
+         10.0,
+         -93.0
+        ],
+        [
+         9.0,
+         -96.0
+        ]
+       ],
+       "fill": "$skin",
+       "smooth": false
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "wear",
+   "shapes": [],
+   "parent": "body",
+   "z": 1,
+   "joint": [
+    -81.6,
+    21.84
+   ]
+  }
+ ],
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "merge_outline": [
+  "finger"
+ ],
+ "asset": {
+  "style": "simple",
+  "size_cm": {
+   "h": 19.0,
+   "w": 10.0,
+   "d": 5.0
+  },
+  "id": "index_pointing_up",
+  "name": "index pointing up",
+  "emoji": "261D FE0F",
+  "group": "people_body",
+  "subgroup": "hand-single-finger",
+  "tags": [
+   "index pointing up",
+   "hand",
+   "finger",
+   "point",
+   "pointing up",
+   "index",
+   "one",
+   "attention",
+   "idea",
+   "up",
+   "gesture"
+  ],
+  "kind": "prop",
+  "template": "object_rigid",
+  "drawn": "front",
+  "main": "skin",
+  "tier": 1,
+  "aliases": [
+   "pointing up",
+   "finger up",
+   "point up",
+   "number one"
+  ],
+  "wear": {
+   "part": "head",
+   "point": "top",
+   "fit": 0.6,
+   "fit_to": "head",
+   "self": "wear"
+  }
+ },
+ "views": {
+  "front": {},
+  "side": {},
+  "three_quarter": {}
+ },
+ "states": {
+  "point": {
+   "finger": {
+    "swap": "plain"
+   }
+  },
+  "fist": {
+   "finger": {
+    "swap": "fold"
+   }
+  }
+ },
+ "variants": {
+  "skin_tone": {
+   "default": {},
+   "light": {
+    "colours": {
+     "skin": "#f4d3b5",
+     "line": "#774a22"
+    }
+   },
+   "medium_light": {
+    "colours": {
+     "skin": "#e2b48c",
+     "line": "#6f4a2a"
+    }
+   },
+   "medium": {
+    "colours": {
+     "skin": "#c68f63",
+     "line": "#674a32"
+    }
+   },
+   "medium_dark": {
+    "colours": {
+     "skin": "#8d5a3b",
+     "line": "#462d1e"
+    }
+   },
+   "dark": {
+    "colours": {
+     "skin": "#5a3826",
+     "line": "#2d1c13"
+    }
+   }
+  }
+ },
+ "description": "Simple hand pointing up (right hand, palm to the viewer, index finger raised): a crisp cut-card fist with bar rolls, a tapered thumb and a straight-chord shade. Parts: body (fist on the wrist stub), finger (the raised index, pivot at the knuckle). States point (rest) / fist (index folded down). skin_tone light / medium_light / medium / medium_dark / dark. Default motion float (a little bob); no ground shadow; drawn face-on. Effect: attach {\"to\": \"<person>\"} floats it up beside the head (asset.wear: its drawing-less wear part on the head top, 0.6 x the head width; attach keys given override it: part hand_l, fit, behind ...); front view on a front-facing person. Standalone it keeps its own drawing. Or attach it near a hand (part hand_r, point top).",
+ "units": 2
+}

@@ -1,0 +1,380 @@
+{
+ "name": "Books",
+ "kind": "object",
+ "colours": {
+  "red": "#e8443a",
+  "blue": "#3d8bff",
+  "green": "#5cc46a",
+  "pages": "#fff3dc",
+  "band": "#ffd23f",
+  "line": "#94261f"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0,
+    0.0
+   ],
+   "shapes": [
+    {
+     "shape": "path",
+     "d": "M -82.0 -32.0 Q -82.0 -36.0 -78.0 -36.0 L 78.0 -36.0 Q 82.0 -36.0 82.0 -32.0 L 82.0 -4.0 Q 82.0 0.0 78.0 0.0 L -78.0 0.0 Q -82.0 0.0 -82.0 -4.0 Z",
+     "fill": "$red"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -79.0,
+       -6.0
+      ],
+      [
+       79.0,
+       -6.0
+      ],
+      [
+       79.0,
+       -1.5
+      ],
+      [
+       -79.0,
+       -1.5
+      ]
+     ],
+     "fill": "$red.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -66.0,
+       -29.0
+      ],
+      [
+       77.0,
+       -29.0
+      ],
+      [
+       77.0,
+       -7.0
+      ],
+      [
+       -66.0,
+       -7.0
+      ]
+     ],
+     "fill": "$pages",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       77.0,
+       -25.7
+      ],
+      [
+       77.0,
+       -7.0
+      ],
+      [
+       -1.6500000000000057,
+       -7.0
+      ]
+     ],
+     "fill": "$pages.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -78.0,
+       -25.200000000000003
+      ],
+      [
+       -72.0,
+       -25.200000000000003
+      ],
+      [
+       -72.0,
+       -10.799999999999999
+      ],
+      [
+       -78.0,
+       -10.799999999999999
+      ]
+     ],
+     "fill": "$band",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  },
+  {
+   "id": "book_2",
+   "joint": [
+    7,
+    -36.0
+   ],
+   "shapes": [
+    {
+     "shape": "path",
+     "d": "M -67.0 -66.0 Q -67.0 -70.0 -63.0 -70.0 L 77.0 -70.0 Q 81.0 -70.0 81.0 -66.0 L 81.0 -40.0 Q 81.0 -36.0 77.0 -36.0 L -63.0 -36.0 Q -67.0 -36.0 -67.0 -40.0 Z",
+     "fill": "$blue"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -64.0,
+       -42.0
+      ],
+      [
+       78.0,
+       -42.0
+      ],
+      [
+       78.0,
+       -37.5
+      ],
+      [
+       -64.0,
+       -37.5
+      ]
+     ],
+     "fill": "$blue.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -62.0,
+       -63.0
+      ],
+      [
+       65.0,
+       -63.0
+      ],
+      [
+       65.0,
+       -43.0
+      ],
+      [
+       -62.0,
+       -43.0
+      ]
+     ],
+     "fill": "$pages",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       65.0,
+       -60.0
+      ],
+      [
+       65.0,
+       -43.0
+      ],
+      [
+       -4.8500000000000085,
+       -43.0
+      ]
+     ],
+     "fill": "$pages.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       71.0,
+       -59.8
+      ],
+      [
+       77.0,
+       -59.8
+      ],
+      [
+       77.0,
+       -46.2
+      ],
+      [
+       71.0,
+       -46.2
+      ]
+     ],
+     "fill": "$band",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": 1
+  },
+  {
+   "id": "book_3",
+   "joint": [
+    -5,
+    -71.95318126483551
+   ],
+   "shapes": [
+    {
+     "shape": "path",
+     "d": "M -76.8 -95.0 Q -77.1 -99.0 -73.1 -99.3 L 58.6 -108.5 Q 62.6 -108.8 62.9 -104.8 L 64.6 -80.8 Q 64.8 -76.8 60.8 -76.6 L -70.8 -67.3 Q -74.8 -67.1 -75.1 -71.1 Z",
+     "fill": "$green"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -72.25533020987298,
+       -73.26488182553805
+      ],
+      [
+       61.418252524943476,
+       -82.61224930725083
+      ],
+      [
+       61.732156656792036,
+       -78.12321108108164
+      ],
+      [
+       -71.9414260780244,
+       -68.77584359936886
+      ]
+     ],
+     "fill": "$green.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -60.61237055763364,
+       -93.12543293914834
+      ],
+      [
+       58.097751423285445,
+       -101.42645331469926
+      ],
+      [
+       59.3533679506797,
+       -83.47030041002242
+      ],
+      [
+       -59.35675403023939,
+       -75.1692800344715
+      ]
+     ],
+     "fill": "$pages",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       58.28609390239458,
+       -98.73303037899774
+      ],
+      [
+       59.3533679506797,
+       -83.47030041002242
+      ],
+      [
+       -5.9371991388258,
+       -78.90473920346942
+      ]
+     ],
+     "fill": "$pages.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -72.40177232901681,
+       -89.69468872354331
+      ],
+      [
+       -66.41638802745787,
+       -90.11322756600806
+      ],
+      [
+       -65.52350516353306,
+       -77.3444077226823
+      ],
+      [
+       -71.508889465092,
+       -76.92586888021755
+      ]
+     ],
+     "fill": "$band",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "book_2",
+   "z": 2
+  }
+ ],
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "simple",
+  "id": "books",
+  "name": "books",
+  "emoji": "1F4DA",
+  "group": "objects",
+  "subgroup": "book-paper",
+  "tags": [
+   "books",
+   "book",
+   "stack",
+   "reading",
+   "library",
+   "study",
+   "school"
+  ],
+  "kind": "object",
+  "template": "object_rigid",
+  "size_cm": {
+   "h": 14,
+   "w": 21.1,
+   "d": 19
+  },
+  "ground": [
+   0,
+   0
+  ],
+  "drawn": "side",
+  "main": "red",
+  "tier": 1,
+  "aliases": [
+   "book stack",
+   "stack of books",
+   "library"
+  ]
+ },
+ "description": "Simple stack of three books, side view: crisp cut-card red, blue and green books with cream page edges and spine bands; the top one a little askew.",
+ "units": 2
+}

@@ -7,12 +7,9 @@
 #     exec(compile(f.read(), version_file, 'exec'))
 #     return locals()['__version__']
 #
-# Python 3.13+ implements PEP 667: locals() inside a function returns an
-# independent snapshot that exec() can no longer mutate, so the read raises
-# `KeyError: '__version__'` and the sdist build fails. That is why the Cookbook
-# "install realesrgan" button dies on the python:3.14 image. The packages have
-# no fixed release, so we patch get_version() to exec into an explicit namespace
-# dict (works on every Python) and build wheels from the patched source.
+# That is why a plain `pip install realesrgan` (gallery upscaling) dies on the python:3.14 image. The
+# packages have no fixed release, so we patch get_version() to exec into an explicit namespace dict
+# (works on every Python) and build wheels from the patched source.
 #
 # Usage: build-realesrgan-wheels.sh [OUTPUT_DIR]   (default: /wheels)
 set -euo pipefail
@@ -24,10 +21,15 @@ work="$(mktemp -d)"
 trap 'rm -rf "$work"' EXIT
 cd "$work"
 
-# Pinned to the versions Real-ESRGAN 0.3.0 resolves to.
-SPECS="basicsr==1.4.2 gfpgan==1.3.8 facexlib==0.3.0"
+# Pinned to the versions Real-ESRGAN 0.3.0 resolves to. Each sdist is checked against its PyPI
+# sha256.
+SPECS="basicsr==1.4.2=b89b595a87ef964cda9913b4d99380ddb6554c965577c0c10cb7b78e31301e87
+gfpgan==1.3.8=21618b06ce8ea6230448cb526b012004f23a9ab956b55c833f69b9fc8a60c4f9
+facexlib==0.3.0=7ae784a520eb52e05583e8bf9f68f77f45083239ac754d646d635017b49e7763"
 
-for spec in $SPECS; do
+for entry in $SPECS; do
+  sha="${entry##*=}"
+  spec="${entry%=*}"
   name="${spec%%==*}"
   ver="${spec##*==}"
   # pip download builds metadata (and trips the same bug), so fetch the raw
@@ -45,6 +47,7 @@ PY
 )"
   echo ">> fetching ${name} ${ver}: ${url}"
   curl -fsSL "$url" -o "${name}.tar.gz"
+  echo "${sha}  ${name}.tar.gz" | sha256sum -c -
   tar xzf "${name}.tar.gz"
 done
 

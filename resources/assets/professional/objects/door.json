@@ -1,0 +1,683 @@
+{
+ "name": "Door",
+ "kind": "object",
+ "colours": {
+  "wood": "#975f3c",
+  "panel": "#a96f48",
+  "frame": "#efe3cc",
+  "brass": "#e2b843",
+  "metal": "#9b9ea3",
+  "dark": "#3a3029",
+  "line": "#3c2618"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0.0,
+    0.0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -37.5,
+       0
+      ],
+      [
+       50.5,
+       0
+      ],
+      [
+       50.5,
+       -167
+      ],
+      [
+       37.5,
+       -176
+      ],
+      [
+       -50.5,
+       -176
+      ],
+      [
+       -50.5,
+       -9
+      ]
+     ],
+     "fill": "$frame",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -37.5,
+       0
+      ],
+      [
+       -37.5,
+       -167
+      ],
+      [
+       -50.5,
+       -176
+      ],
+      [
+       -50.5,
+       -9
+      ]
+     ],
+     "fill": "$frame.shade",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -37.5,
+       -167
+      ],
+      [
+       50.5,
+       -167
+      ],
+      [
+       37.5,
+       -176
+      ],
+      [
+       -50.5,
+       -176
+      ]
+     ],
+     "fill": "$frame.light",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -29.5,
+       0
+      ],
+      [
+       42.5,
+       0
+      ],
+      [
+       42.5,
+       -158
+      ],
+      [
+       -29.5,
+       -158
+      ]
+     ],
+     "fill": "$dark",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       42.5,
+       -158
+      ],
+      [
+       42.5,
+       0
+      ],
+      [
+       29.5,
+       -9
+      ],
+      [
+       29.5,
+       -158
+      ]
+     ],
+     "fill": "$frame.shade",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -29.5,
+       0
+      ],
+      [
+       42.5,
+       0
+      ],
+      [
+       29.5,
+       -9
+      ],
+      [
+       -29.5,
+       -9
+      ]
+     ],
+     "fill": "$frame",
+     "smooth": false
+    }
+   ],
+   "std": "body",
+   "z": 0,
+   "swaps": {
+    "side": {
+     "shapes": [
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -9.0,
+         -167
+        ],
+        [
+         9.0,
+         -167
+        ],
+        [
+         9.0,
+         0
+        ],
+        [
+         -9.0,
+         0
+        ]
+       ],
+       "fill": "$frame",
+       "smooth": false
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -9.0,
+         -167
+        ],
+        [
+         -4.0,
+         -167
+        ],
+        [
+         -4.0,
+         0
+        ],
+        [
+         -9.0,
+         0
+        ]
+       ],
+       "fill": "$frame.shade",
+       "smooth": false,
+       "stroke": "none"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "door",
+   "joint": [
+    42.5,
+    0.0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -29.5,
+       -1.5
+      ],
+      [
+       42.5,
+       -1.5
+      ],
+      [
+       42.5,
+       -158.0
+      ],
+      [
+       -29.5,
+       -158.0
+      ]
+     ],
+     "fill": "$wood",
+     "smooth": false
+    },
+    {
+     "shape": "rect",
+     "x": -15.1,
+     "y": -142.2,
+     "w": 43.2,
+     "h": 53.719999999999985,
+     "r": 1.5,
+     "fill": "$panel"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -15.1,
+       -142.2
+      ],
+      [
+       28.1,
+       -142.2
+      ],
+      [
+       25.1,
+       -139.2
+      ],
+      [
+       -12.1,
+       -139.2
+      ],
+      [
+       -12.1,
+       -91.48
+      ],
+      [
+       -15.1,
+       -88.48
+      ]
+     ],
+     "fill": "$panel.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -15.1,
+     "y": -71.1,
+     "w": 43.2,
+     "h": 55.3,
+     "r": 1.5,
+     "fill": "$panel"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -15.1,
+       -71.1
+      ],
+      [
+       28.1,
+       -71.1
+      ],
+      [
+       25.1,
+       -68.1
+      ],
+      [
+       -12.1,
+       -68.1
+      ],
+      [
+       -12.1,
+       -18.799999999999997
+      ],
+      [
+       -15.1,
+       -15.799999999999997
+      ]
+     ],
+     "fill": "$panel.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       35.3,
+       -1.5
+      ],
+      [
+       42.5,
+       -1.5
+      ],
+      [
+       42.5,
+       -158.0
+      ],
+      [
+       35.3,
+       -158.0
+      ]
+     ],
+     "fill": "$wood.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": 38.92,
+     "y": -32.28,
+     "w": 4,
+     "h": 14,
+     "r": 1,
+     "fill": "$metal"
+    },
+    {
+     "shape": "rect",
+     "x": 38.92,
+     "y": -136.56,
+     "w": 4,
+     "h": 14,
+     "r": 1,
+     "fill": "$metal"
+    },
+    {
+     "shape": "rect",
+     "x": -22.42,
+     "y": -85.26,
+     "w": 6,
+     "h": 22,
+     "r": 2,
+     "fill": "$brass.shade"
+    },
+    {
+     "shape": "circle",
+     "cx": -19.42,
+     "cy": -74.26,
+     "r": 4,
+     "fill": "$brass"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -22.020000000000003,
+       -75.26
+      ],
+      [
+       -20.62,
+       -77.46000000000001
+      ],
+      [
+       -19.020000000000003,
+       -76.86
+      ],
+      [
+       -21.020000000000003,
+       -74.46000000000001
+      ]
+     ],
+     "fill": "$brass.light",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -25.18,
+       -97.96
+      ],
+      [
+       -21.58,
+       -97.96
+      ],
+      [
+       -21.58,
+       -142.2
+      ],
+      [
+       -25.18,
+       -142.2
+      ]
+     ],
+     "fill": "$wood.light",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "std": "door",
+   "z": 2,
+   "swaps": {
+    "side": {
+     "shapes": [
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -2.0,
+         -158
+        ],
+        [
+         2.0,
+         -158
+        ],
+        [
+         2.0,
+         -1.5
+        ],
+        [
+         -2.0,
+         -1.5
+        ]
+       ],
+       "fill": "$wood",
+       "smooth": false,
+       "stroke": "none"
+      }
+     ]
+    },
+    "side_open": {
+     "shapes": []
+    }
+   }
+  },
+  {
+   "id": "door_side",
+   "joint": [
+    2.0,
+    0.0
+   ],
+   "shapes": [],
+   "parent": "body",
+   "z": -1,
+   "swaps": {
+    "edge": {
+     "shapes": [
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -7.0,
+         0
+        ],
+        [
+         2.0,
+         0
+        ],
+        [
+         2.0,
+         -158
+        ],
+        [
+         -7.0,
+         -158
+        ]
+       ],
+       "fill": "$wood",
+       "smooth": false,
+       "stroke": "none"
+      }
+     ]
+    },
+    "side": {
+     "shapes": [
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -70.0,
+         0
+        ],
+        [
+         2.0,
+         0
+        ],
+        [
+         2.0,
+         -158
+        ],
+        [
+         -70.0,
+         -158
+        ]
+       ],
+       "fill": "$wood",
+       "smooth": false
+      },
+      {
+       "shape": "rect",
+       "x": -55.6,
+       "y": -142.20000000000002,
+       "w": 43.2,
+       "h": 53.71999999999999,
+       "r": 1.5,
+       "fill": "$panel"
+      },
+      {
+       "shape": "rect",
+       "x": -55.6,
+       "y": -71.10000000000001,
+       "w": 43.2,
+       "h": 55.3,
+       "r": 1.5,
+       "fill": "$panel"
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -6.640000000000001,
+         0
+        ],
+        [
+         2.0,
+         0
+        ],
+        [
+         2.0,
+         -158
+        ],
+        [
+         -6.640000000000001,
+         -158
+        ]
+       ],
+       "fill": "$wood.shade",
+       "smooth": false,
+       "stroke": "none"
+      },
+      {
+       "shape": "circle",
+       "cx": -59.92,
+       "cy": -74.25999999999999,
+       "r": 4,
+       "fill": "$brass"
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "line": {
+  "colour": "$line",
+  "width": 2
+ },
+ "asset": {
+  "style": "professional",
+  "id": "door",
+  "name": "door",
+  "emoji": "1F6AA",
+  "group": "objects",
+  "subgroup": "household",
+  "tags": [
+   "door",
+   "doorway",
+   "entrance",
+   "exit",
+   "front door",
+   "house",
+   "home",
+   "open",
+   "close"
+  ],
+  "kind": "object",
+  "template": "object_hinged",
+  "size_cm": {
+   "h": 215
+  },
+  "drawn": "three_quarter",
+  "main": "wood",
+  "tier": 1
+ },
+ "views": {
+  "three_quarter": {},
+  "side": {
+   "body": {
+    "swap": "side"
+   },
+   "door": {
+    "swap": "side"
+   },
+   "door_side": {
+    "swap": "edge"
+   }
+  }
+ },
+ "states": {
+  "closed": {
+   "door": {
+    "scale_x": 1
+   },
+   "door_side": {
+    "scale_x": 1
+   }
+  },
+  "open": {
+   "door": {
+    "scale_x": 0.34
+   },
+   "door_side": {
+    "scale_x": 1
+   }
+  },
+  "closed@side": {
+   "door": {
+    "swap": "side",
+    "scale_x": 1
+   },
+   "door_side": {
+    "swap": "side",
+    "scale_x": 0.125
+   }
+  },
+  "open@side": {
+   "door": {
+    "swap": "side_open",
+    "scale_x": 1
+   },
+   "door_side": {
+    "swap": "side",
+    "scale_x": 1.0
+   }
+  }
+ },
+ "description": "Professional panelled wooden door in its frame, three-quarter view from the front; side view; states closed and open (the leaf swings into the room on its right-hand hinge, the dark doorway shows).",
+ "units": 2
+}

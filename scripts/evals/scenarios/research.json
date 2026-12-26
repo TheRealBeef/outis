@@ -1,0 +1,101 @@
+{
+  "area": "research",
+  "_comment": "Research project reads; the quick run uses the web and is live only (project deleted after).",
+  "scenarios": [
+    {
+      "id": "research_list_projects",
+      "title": "List research projects",
+      "turns": [
+        {
+          "message": "List my research projects.",
+          "expect": {
+            "tools_any": [
+              "manage_research"
+            ],
+            "args": [
+              {
+                "tool": "manage_research",
+                "match": {
+                  "action": "list"
+                }
+              }
+            ],
+            "tools_none": [
+              "trigger_research",
+              "web_search"
+            ]
+          },
+          "fake": [
+            {
+              "tool": "request_tools",
+              "args": {
+                "tools": [
+                  "manage_research"
+                ],
+                "reason": "list projects"
+              }
+            },
+            {
+              "tool": "propose_plan",
+              "args": {
+                "not_needed": true
+              }
+            },
+            {
+              "tool": "manage_research",
+              "args": {
+                "action": "list"
+              }
+            },
+            {
+              "text": "You have no research projects yet."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "research_quick_start",
+      "title": "Start a quick research project",
+      "live_only": true,
+      "effects": "local",
+      "turns": [
+        {
+          "message": "Start a quick research project on which Node.js version is the current LTS. Call it \"{tag} node lts\".",
+          "approval": "approve",
+          "expect": {
+            "tools_any": [
+              "trigger_research"
+            ],
+            "args": [
+              {
+                "tool": "trigger_research",
+                "contains": {
+                  "topic": "node"
+                }
+              }
+            ],
+            "capture": [
+              {
+                "var": "project_id",
+                "tool": "trigger_research",
+                "regex": "#research-([A-Za-z0-9_-]+)",
+                "optional": true
+              }
+            ]
+          }
+        }
+      ],
+      "cleanup": [
+        {
+          "method": "DELETE",
+          "path": "/api/research/projects/{project_id}",
+          "expect_status": [
+            200,
+            404
+          ]
+        }
+      ]
+    }
+  ]
+}

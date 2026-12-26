@@ -1,0 +1,299 @@
+{
+ "name": "Pig nose",
+ "kind": "object",
+ "colours": {
+  "snout": "#d98a9a",
+  "nostril": "#6a2e3a",
+  "line": "#573038"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0.0,
+    -66.0
+   ],
+   "shapes": [
+    {
+     "shape": "ellipse",
+     "cx": 0.0,
+     "cy": -66.0,
+     "rx": 88.0,
+     "ry": 66.0,
+     "rotate": 0,
+     "fill": "$snout"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       85.19,
+       -54.8
+      ],
+      [
+       82.99,
+       -47.8
+      ],
+      [
+       79.75,
+       -41.03
+      ],
+      [
+       75.53,
+       -34.57
+      ],
+      [
+       70.37,
+       -28.49
+      ],
+      [
+       64.34,
+       -22.89
+      ],
+      [
+       57.5,
+       -17.82
+      ],
+      [
+       49.96,
+       -13.34
+      ],
+      [
+       41.79,
+       -9.53
+      ],
+      [
+       33.1,
+       -6.41
+      ],
+      [
+       24.0,
+       -4.03
+      ],
+      [
+       14.61,
+       -2.43
+      ],
+      [
+       5.03,
+       -1.61
+      ],
+      [
+       -4.61,
+       -1.59
+      ],
+      [
+       -14.19,
+       -2.37
+      ],
+      [
+       -23.6,
+       -3.95
+      ],
+      [
+       -32.71,
+       -6.29
+      ],
+      [
+       -41.42,
+       -9.38
+      ],
+      [
+       -49.61,
+       -13.16
+      ],
+      [
+       -40.09,
+       -11.2
+      ],
+      [
+       -30.57,
+       -10.19
+      ],
+      [
+       -21.29,
+       -10.03
+      ],
+      [
+       -12.37,
+       -10.53
+      ],
+      [
+       -3.9,
+       -11.52
+      ],
+      [
+       4.15,
+       -12.83
+      ],
+      [
+       11.87,
+       -14.34
+      ],
+      [
+       19.38,
+       -15.97
+      ],
+      [
+       26.79,
+       -17.77
+      ],
+      [
+       34.17,
+       -19.82
+      ],
+      [
+       41.55,
+       -22.2
+      ],
+      [
+       48.87,
+       -25.05
+      ],
+      [
+       56.07,
+       -28.43
+      ],
+      [
+       63.0,
+       -32.42
+      ],
+      [
+       69.53,
+       -37.07
+      ],
+      [
+       75.51,
+       -42.36
+      ],
+      [
+       80.78,
+       -48.28
+      ]
+     ],
+     "fill": "$snout.shade",
+     "smooth": true,
+     "stroke": "none"
+    },
+    {
+     "shape": "ellipse",
+     "cx": -40.480000000000004,
+     "cy": -106.92,
+     "rx": 17.6,
+     "ry": 4.29,
+     "rotate": -24,
+     "fill": "$snout.light",
+     "stroke": "none"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  },
+  {
+   "id": "nostrils",
+   "joint": [
+    0.0,
+    -68.0
+   ],
+   "shapes": [
+    {
+     "shape": "ellipse",
+     "cx": -29.0,
+     "cy": -66.5,
+     "rx": 14.5,
+     "ry": 25.5,
+     "rotate": 12,
+     "fill": "$snout.shade",
+     "stroke": "none"
+    },
+    {
+     "shape": "ellipse",
+     "cx": -30.0,
+     "cy": -68.0,
+     "rx": 10.5,
+     "ry": 21,
+     "rotate": 12,
+     "fill": "$nostril",
+     "stroke": "none"
+    },
+    {
+     "shape": "ellipse",
+     "cx": 31.0,
+     "cy": -66.5,
+     "rx": 14.5,
+     "ry": 25.5,
+     "rotate": -12,
+     "fill": "$snout.shade",
+     "stroke": "none"
+    },
+    {
+     "shape": "ellipse",
+     "cx": 30.0,
+     "cy": -68.0,
+     "rx": 10.5,
+     "ry": 21,
+     "rotate": -12,
+     "fill": "$nostril",
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": 1
+  }
+ ],
+ "units": 2,
+ "line": {
+  "colour": "$line",
+  "width": 2
+ },
+ "asset": {
+  "style": "professional",
+  "id": "pig_nose",
+  "name": "pig nose",
+  "emoji": "1F43D",
+  "group": "animals_nature",
+  "subgroup": "animal-mammal",
+  "tags": [
+   "pig nose",
+   "snout",
+   "pig",
+   "nose",
+   "oink",
+   "sniff",
+   "farm animal",
+   "piggy"
+  ],
+  "kind": "prop",
+  "template": "object_rigid",
+  "drawn": "front",
+  "main": "snout",
+  "tier": 2,
+  "size_cm": {
+   "h": 6,
+   "w": 8,
+   "d": 4
+  },
+  "aliases": [
+   "pig snout",
+   "snout"
+  ]
+ },
+ "views": {
+  "front": {}
+ },
+ "states": {
+  "plain": {
+   "nostrils": {
+    "scale_x": 1,
+    "scale_y": 1
+   }
+  },
+  "flare": {
+   "nostrils": {
+    "scale_x": 1.22,
+    "scale_y": 1.12
+   }
+  }
+ },
+ "description": "Professional pig nose (snout) seen face-on, like the emoji: a real-ratio disc with a hard lower-right shade, a light streak and recessed nostrils; a pink oval snout disc, wider than tall, with two dark rose oval nostrils (part nostrils). States: plain, flare (the nostrils widen: a sniff; do flare / plain in turn). Default motion pulse. One rigid disc; for a pig, use the pig rig."
+}

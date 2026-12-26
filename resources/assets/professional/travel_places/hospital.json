@@ -1,0 +1,795 @@
+{
+ "name": "Hospital",
+ "kind": "object",
+ "colours": {
+  "wall": "#e9ecef",
+  "sign": "#ffffff",
+  "cross": "#c94a3f",
+  "window": "#a9cbe8",
+  "roof": "#9b9ea3",
+  "door": "#4a5868",
+  "line": "#3d4550"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0,
+    0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -104,
+       0
+      ],
+      [
+       -104,
+       -84
+      ],
+      [
+       -36,
+       -84
+      ],
+      [
+       -36,
+       -152
+      ],
+      [
+       36,
+       -152
+      ],
+      [
+       36,
+       -84
+      ],
+      [
+       104,
+       -84
+      ],
+      [
+       104,
+       0
+      ]
+     ],
+     "fill": "$wall",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       22.32,
+       -152
+      ],
+      [
+       36,
+       -152
+      ],
+      [
+       36,
+       -10
+      ],
+      [
+       22.32,
+       -10
+      ]
+     ],
+     "fill": "$wall.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -104,
+       -10
+      ],
+      [
+       104,
+       -10
+      ],
+      [
+       104,
+       0
+      ],
+      [
+       -104,
+       0
+      ]
+     ],
+     "fill": "$wall.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -39,
+     "y": -157,
+     "w": 78,
+     "h": 6,
+     "r": 1,
+     "fill": "$roof"
+    },
+    {
+     "shape": "rect",
+     "x": -106,
+     "y": -89,
+     "w": 70,
+     "h": 6,
+     "r": 1,
+     "fill": "$roof"
+    },
+    {
+     "shape": "rect",
+     "x": 36,
+     "y": -89,
+     "w": 70,
+     "h": 6,
+     "r": 1,
+     "fill": "$roof"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -95,
+       -72
+      ],
+      [
+       -43,
+       -72
+      ],
+      [
+       -43,
+       -54
+      ],
+      [
+       -95,
+       -54
+      ]
+     ],
+     "fill": "$window",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -95,
+       -44
+      ],
+      [
+       -43,
+       -44
+      ],
+      [
+       -43,
+       -26
+      ],
+      [
+       -95,
+       -26
+      ]
+     ],
+     "fill": "$window",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -79.26666666666667,
+       -72
+      ],
+      [
+       -76.06666666666668,
+       -72
+      ],
+      [
+       -76.06666666666668,
+       -54
+      ],
+      [
+       -79.26666666666667,
+       -54
+      ]
+     ],
+     "fill": "$wall",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -61.93333333333334,
+       -72
+      ],
+      [
+       -58.733333333333334,
+       -72
+      ],
+      [
+       -58.733333333333334,
+       -54
+      ],
+      [
+       -61.93333333333334,
+       -54
+      ]
+     ],
+     "fill": "$wall",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -79.26666666666667,
+       -44
+      ],
+      [
+       -76.06666666666668,
+       -44
+      ],
+      [
+       -76.06666666666668,
+       -26
+      ],
+      [
+       -79.26666666666667,
+       -26
+      ]
+     ],
+     "fill": "$wall",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -61.93333333333334,
+       -44
+      ],
+      [
+       -58.733333333333334,
+       -44
+      ],
+      [
+       -58.733333333333334,
+       -26
+      ],
+      [
+       -61.93333333333334,
+       -26
+      ]
+     ],
+     "fill": "$wall",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -92,
+       -58
+      ],
+      [
+       -86,
+       -70
+      ],
+      [
+       -82,
+       -70
+      ],
+      [
+       -89,
+       -56
+      ]
+     ],
+     "fill": "#ffffff",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       43,
+       -72
+      ],
+      [
+       95,
+       -72
+      ],
+      [
+       95,
+       -54
+      ],
+      [
+       43,
+       -54
+      ]
+     ],
+     "fill": "$window",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       43,
+       -44
+      ],
+      [
+       95,
+       -44
+      ],
+      [
+       95,
+       -26
+      ],
+      [
+       43,
+       -26
+      ]
+     ],
+     "fill": "$window",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       58.73333333333333,
+       -72
+      ],
+      [
+       61.93333333333333,
+       -72
+      ],
+      [
+       61.93333333333333,
+       -54
+      ],
+      [
+       58.73333333333333,
+       -54
+      ]
+     ],
+     "fill": "$wall",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       76.06666666666666,
+       -72
+      ],
+      [
+       79.26666666666665,
+       -72
+      ],
+      [
+       79.26666666666665,
+       -54
+      ],
+      [
+       76.06666666666666,
+       -54
+      ]
+     ],
+     "fill": "$wall",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       58.73333333333333,
+       -44
+      ],
+      [
+       61.93333333333333,
+       -44
+      ],
+      [
+       61.93333333333333,
+       -26
+      ],
+      [
+       58.73333333333333,
+       -26
+      ]
+     ],
+     "fill": "$wall",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       76.06666666666666,
+       -44
+      ],
+      [
+       79.26666666666665,
+       -44
+      ],
+      [
+       79.26666666666665,
+       -26
+      ],
+      [
+       76.06666666666666,
+       -26
+      ]
+     ],
+     "fill": "$wall",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       46,
+       -58
+      ],
+      [
+       52,
+       -70
+      ],
+      [
+       56,
+       -70
+      ],
+      [
+       49,
+       -56
+      ]
+     ],
+     "fill": "#ffffff",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -29,
+       -96
+      ],
+      [
+       17.32,
+       -96
+      ],
+      [
+       17.32,
+       -78
+      ],
+      [
+       -29,
+       -78
+      ]
+     ],
+     "fill": "$window",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -7.4399999999999995,
+       -96
+      ],
+      [
+       -4.24,
+       -96
+      ],
+      [
+       -4.24,
+       -78
+      ],
+      [
+       -7.4399999999999995,
+       -78
+      ]
+     ],
+     "fill": "$wall",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -29,
+       -70
+      ],
+      [
+       17.32,
+       -70
+      ],
+      [
+       17.32,
+       -52
+      ],
+      [
+       -29,
+       -52
+      ]
+     ],
+     "fill": "$window",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -7.4399999999999995,
+       -70
+      ],
+      [
+       -4.24,
+       -70
+      ],
+      [
+       -4.24,
+       -52
+      ],
+      [
+       -7.4399999999999995,
+       -52
+      ]
+     ],
+     "fill": "$wall",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -20,
+     "y": -142,
+     "w": 36,
+     "h": 36,
+     "r": 2.5,
+     "fill": "$sign"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -6.5,
+       -137
+      ],
+      [
+       2.5,
+       -137
+      ],
+      [
+       2.5,
+       -128.5
+      ],
+      [
+       11,
+       -128.5
+      ],
+      [
+       11,
+       -119.5
+      ],
+      [
+       2.5,
+       -119.5
+      ],
+      [
+       2.5,
+       -111
+      ],
+      [
+       -6.5,
+       -111
+      ],
+      [
+       -6.5,
+       -119.5
+      ],
+      [
+       -15,
+       -119.5
+      ],
+      [
+       -15,
+       -128.5
+      ],
+      [
+       -6.5,
+       -128.5
+      ]
+     ],
+     "fill": "$cross",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -15,
+       -36
+      ],
+      [
+       11,
+       -36
+      ],
+      [
+       11,
+       0
+      ],
+      [
+       -15,
+       0
+      ]
+     ],
+     "fill": "$door",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -3.6,
+       -35
+      ],
+      [
+       -0.4,
+       -35
+      ],
+      [
+       -0.4,
+       0
+      ],
+      [
+       -3.6,
+       0
+      ]
+     ],
+     "fill": "$roof",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -30,
+       -46
+      ],
+      [
+       26,
+       -46
+      ],
+      [
+       26,
+       -40
+      ],
+      [
+       -30,
+       -40
+      ]
+     ],
+     "fill": "$roof",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -28.5,
+       -40
+      ],
+      [
+       -25.5,
+       -40
+      ],
+      [
+       -25.5,
+       0
+      ],
+      [
+       -28.5,
+       0
+      ]
+     ],
+     "fill": "$roof",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       21.5,
+       -40
+      ],
+      [
+       24.5,
+       -40
+      ],
+      [
+       24.5,
+       0
+      ],
+      [
+       21.5,
+       0
+      ]
+     ],
+     "fill": "$roof",
+     "smooth": false
+    }
+   ],
+   "std": "body",
+   "z": 0
+  }
+ ],
+ "line": {
+  "colour": "$line",
+  "width": 2
+ },
+ "asset": {
+  "style": "professional",
+  "id": "hospital",
+  "name": "hospital",
+  "emoji": "1F3E5",
+  "group": "travel_places",
+  "subgroup": "place-building",
+  "tags": [
+   "hospital",
+   "building",
+   "clinic",
+   "medical",
+   "health",
+   "city"
+  ],
+  "kind": "place",
+  "template": "object_rigid",
+  "size_cm": {
+   "h": 2400,
+   "w": 3300,
+   "d": 2400
+  },
+  "drawn": "side",
+  "main": "wall",
+  "tier": 1,
+  "aliases": [
+   "clinic",
+   "infirmary",
+   "medical centre"
+  ]
+ },
+ "views": {
+  "side": {}
+ },
+ "variants": {
+  "lights": {
+   "on": {
+    "colours": {
+     "window": "#e2b843"
+    }
+   }
+  }
+ },
+ "description": "Professional hospital, front facade: a tall central block with a shaded side face, two lower wings with window bands, a red-cross sign and an entrance canopy on posts; white walls, pale blue glass; large scenery (a backdrop or street piece); variant lights on (warm windows).",
+ "units": 2
+}

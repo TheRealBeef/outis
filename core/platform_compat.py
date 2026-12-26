@@ -1,15 +1,4 @@
-"""Cross-platform OS compatibility helpers.
-
-Odysseus began as a Linux/macOS/Docker-only app. This module centralizes the
-small set of OS differences needed to run it *natively* on Windows so the rest
-of the codebase can stay platform-agnostic. Import from here instead of
-sprinkling ``os.name == "nt"`` checks (and POSIX-only calls) across modules.
-
-Design rules:
-  * Stdlib + ctypes only — no new third-party deps (no psutil/pywinpty).
-  * POSIX behaviour is unchanged; Windows gets a faithful equivalent or a
-    safe, documented no-op.
-"""
+"""Cross-platform OS helpers."""
 
 from __future__ import annotations
 
@@ -24,7 +13,6 @@ import platform
 
 IS_WINDOWS = os.name == "nt"
 IS_POSIX = not IS_WINDOWS
-# Allows APFEL support and ARM-native binary recommendations on Apple Silicon Macs.
 IS_APPLE_SILICON = (
     IS_POSIX
     and platform.system() == "Darwin"
@@ -36,28 +24,16 @@ IS_APPLE_SILICON = (
 )
 
 
-# ── procfs ──────────────────────────────────────────────────────────────────
-# Linux exposes one directory per pid under /proc; macOS and Windows have no
-# procfs at all. Any code that walks it must skip the walk rather than raise.
-# Kept as a module attribute so both branches stay testable on either kind of
-# host.
 PROC_ROOT = Path("/proc")
 
 
 def has_procfs() -> bool:
-    """True when the host exposes a procfs pid tree that can be scanned."""
+    """Host has a scannable procfs pid tree."""
     return PROC_ROOT.is_dir()
 
 
-# ── File permissions ────────────────────────────────────────────────────────
 def safe_chmod(path, mode: int) -> bool:
-    """``os.chmod`` that is a harmless no-op on Windows.
-
-    On POSIX we apply the mode — used to lock secret/key files down to 0o600.
-    Windows has no POSIX permission bits; files under the user profile are
-    already ACL-restricted to that user, so we skip rather than raise. Returns
-    True when the mode was actually applied.
-    """
+    """``os.chmod``; no-op on Windows. True when applied."""
     if IS_WINDOWS:
         return False
     try:
@@ -67,19 +43,11 @@ def safe_chmod(path, mode: int) -> bool:
         return False
 
 
-# ── Account home ────────────────────────────────────────────────────────────
 def service_home() -> Path:
-    """Return the account home even when a task overrides ``HOME``.
-
-    POSIX reads the passwd entry for the real uid, so a tool that rewrites
-    ``HOME`` for a sandboxed child still resolves the service account's own
-    home. Windows has no passwd database and no ``os.getuid``; ``Path.home()``
-    resolves through the user profile there and is already correct, so it is
-    both the Windows answer and the POSIX fallback.
-    """
+    """Account home even when ``HOME`` overridden."""
     if IS_WINDOWS:
         return Path.home()
-    import pwd  # POSIX-only; imported lazily so this module loads on Windows
+    import pwd
 
     try:
         return Path(pwd.getpwuid(os.getuid()).pw_dir)
@@ -87,16 +55,8 @@ def service_home() -> Path:
         return Path.home()
 
 
-# ── Process detach / liveness / teardown ────────────────────────────────────
 def detached_popen_kwargs() -> dict:
-    """Keyword args for :class:`subprocess.Popen` that fully detach a child so
-    it outlives the request/stream that launched it.
-
-    POSIX: ``start_new_session=True`` (setsid) — new session + process group.
-    Windows: ``CREATE_NEW_PROCESS_GROUP | DETACHED_PROCESS`` — the child gets
-    its own process group (so it isn't killed when the parent's console closes)
-    and is detached from any console.
-    """
+    """Popen kwargs that fully detach a child."""
     if IS_WINDOWS:
         flags = getattr(subprocess, "CREATE_NEW_PROCESS_GROUP", 0x00000200) | getattr(
             subprocess, "DETACHED_PROCESS", 0x00000008
@@ -106,14 +66,7 @@ def detached_popen_kwargs() -> dict:
 
 
 def pid_alive(pid: Optional[int]) -> bool:
-    """True if a process with ``pid`` is currently running.
-
-    POSIX uses the classic ``os.kill(pid, 0)`` probe. That is **unsafe on
-    Windows**: CPython's ``os.kill`` calls ``TerminateProcess(handle, sig)`` for
-    any signal other than CTRL_C/CTRL_BREAK, so ``os.kill(pid, 0)`` would *kill*
-    the process it is checking. We instead open the process and read its exit
-    code via the Win32 API.
-    """
+    """Process ``pid`` is running; no ``os.kill`` on Windows (kills target)."""
     if pid is None:
         return False
     try:
@@ -133,12 +86,12 @@ def pid_alive(pid: Optional[int]) -> bool:
             PROCESS_QUERY_LIMITED_INFORMATION, False, pid_int
         )
         if not handle:
-            return kernel32.GetLastError() != 87  # ERROR_INVALID_PARAMETER: PID absent
+            return kernel32.GetLastError() != 87
         try:
             code = wintypes.DWORD()
             if kernel32.GetExitCodeProcess(handle, ctypes.byref(code)):
                 return code.value == STILL_ACTIVE
-            return True  # A failed probe does not establish death.
+            return True
         finally:
             kernel32.CloseHandle(handle)
     try:
@@ -147,27 +100,12 @@ def pid_alive(pid: Optional[int]) -> bool:
     except ProcessLookupError:
         return False
     except OSError:
-        return True  # EPERM and other inspection failures are not ESRCH.
+        return True
 
 
-def kill_process_tree(pid: Optional[int], *, start_token=None, pgid=None, require_identity=False):
-    """Use the runtime's shared escalating teardown and return verified death.
-
-    Callers retaining durable PIDs must pass their recorded ``start_token``
-    with ``require_identity=True``. Native grants retain identity at spawn and
-    use containment.release directly; this entry point owns no grant record.
-    """
-    from src import process_lifecycle
-    return process_lifecycle.terminate_tree(
-        pid, pgid=pgid, start_token=start_token, require_identity=require_identity,
-    )
-
-
-# ── Shell / executable resolution ───────────────────────────────────────────
 _BASH_CACHE: Optional[str] = None
 _BASH_PROBED = False
 
-# Common Git-for-Windows install locations to probe when bash isn't on PATH.
 _WINDOWS_BASH_ROOT_ENV_VARS = (
     "ProgramFiles",
     "ProgramW6432",
@@ -183,14 +121,12 @@ _WINDOWS_BASH_RELATIVE_PATHS = (
     ("usr", "bin", "bash.exe"),
 )
 
-# Paths to add to the remote SSH probe command to find tools like nvidia-smi that may not be on PATH.
 _SSH_PATH_MEMBERS = (
     "/usr/bin",
     "/usr/local/bin",
     "/usr/local/cuda/bin",
     "/usr/lib/wsl/lib"
 )
-# Fallback locations for nvidia-smi on WSL and other Linux distros where it may not be on PATH.
 NVIDIA_PATH_CANDIDATES = (
     "/usr/bin/nvidia-smi",
     "/usr/local/bin/nvidia-smi",
@@ -200,7 +136,7 @@ NVIDIA_PATH_CANDIDATES = (
 
 
 def _ssh_path_override() -> str:
-    """Build the PATH export snippet used for remote SSH shell probes."""
+    """PATH export snippet for remote SSH probes."""
     return f"export PATH=\"$PATH:{':'.join(_SSH_PATH_MEMBERS)}\"; "
 
 
@@ -239,11 +175,7 @@ def _is_windows_bash_stub(path: str) -> bool:
 
 
 def git_bash_path(path: str | Path) -> str:
-    """Convert a path to POSIX style suitable for Git Bash on Windows.
-
-    Transforms drive letters (e.g., 'C:\\path') to POSIX '/c/path',
-    and uses forward slashes.
-    """
+    """Path to POSIX style for Git Bash (drive letter to /c/..., forward slashes)."""
     p = Path(path)
     p_str = p.as_posix()
     if IS_WINDOWS and len(p_str) >= 2 and p_str[1] == ":":
@@ -252,15 +184,8 @@ def git_bash_path(path: str | Path) -> str:
     return p_str
 
 
-
 def find_bash() -> Optional[str]:
-    """Locate a real ``bash`` interpreter, or None.
-
-    On Windows this is typically Git Bash / WSL. Many Odysseus features (the
-    agent ``bash`` tool, background jobs, Cookbook scripts) emit bash syntax, so
-    when a bash is present we use it and keep full parity with POSIX. Result is
-    cached.
-    """
+    """Real ``bash`` (Git Bash / WSL on Windows) or None. Cached."""
     global _BASH_CACHE, _BASH_PROBED
     if _BASH_PROBED:
         return _BASH_CACHE
@@ -282,12 +207,7 @@ def has_bash() -> bool:
 
 
 def which_tool(name: str) -> Optional[str]:
-    """``shutil.which`` that also tries Windows executable suffixes.
-
-    On Windows, Node/npm shims are ``npx.cmd``/``npm.cmd`` and binaries end in
-    ``.exe``; a bare ``which("npx")`` can miss them depending on PATHEXT. We try
-    the bare name first, then the common suffixes.
-    """
+    """``shutil.which`` plus Windows suffixes (``.cmd``, ``.exe``); bare name first."""
     found = shutil.which(name)
     if found:
         return found
@@ -300,14 +220,7 @@ def which_tool(name: str) -> Optional[str]:
 
 
 def run_script_argv(script_path) -> List[str]:
-    """argv to execute a shell *script file*.
-
-    Prefers bash (so existing ``.sh`` wrappers work verbatim, including on
-    Windows via Git Bash). On Windows with no bash available, falls back to
-    ``cmd.exe /c`` — simple commands still run, but bash-specific syntax won't.
-    Callers that need guaranteed bash should check :func:`has_bash` first and
-    surface a clear "install Git Bash" message.
-    """
+    """argv to run shell script file; bash preferred, else ``cmd.exe /c``."""
     bash = find_bash()
     if bash:
         return [bash, str(script_path)]
@@ -318,7 +231,7 @@ def run_script_argv(script_path) -> List[str]:
 
 
 def is_wsl() -> bool:
-    """True if running inside Windows Subsystem for Linux (WSL)."""
+    """Running inside WSL."""
     import sys
     if sys.platform.startswith("linux") or os.name == "posix":
         try:
@@ -331,12 +244,7 @@ def is_wsl() -> bool:
 
 
 def translate_path(path_str: str) -> str:
-    """Translate a path (possibly a Windows path) to the current OS format.
-
-    Particularly handles Windows paths (e.g. C:\\foo or C:/foo) when running
-    under WSL, translating them to /mnt/c/foo.
-    Also handles standard path normalization to avoid string breakages.
-    """
+    """Path (maybe Windows: C:/foo) to current OS format; under WSL /mnt/c/foo."""
     if not path_str:
         return path_str
 
@@ -358,7 +266,7 @@ def translate_path(path_str: str) -> str:
 
 
 def get_wsl_windows_user_profile() -> Optional[str]:
-    """Retrieve the Windows host User Profile path from inside WSL."""
+    """Windows host user profile path from inside WSL."""
     if not is_wsl():
         return None
     try:
@@ -389,7 +297,7 @@ def _ssh_exec_argv(
     connect_timeout: int | None = None,
     strict_host_key_checking: bool | None = None,
 ) -> list[str]:
-    """Build a consistent ssh argv for remote command execution."""
+    """Consistent ssh argv for remote commands."""
     remote_value = str(remote or "").strip()
     remote_host = remote_value.rsplit("@", 1)[-1]
     if not remote_value or remote_value.startswith("-") or not remote_host or remote_host.startswith("-"):
@@ -424,7 +332,7 @@ def run_ssh_command(
     strict_host_key_checking: bool | None = None,
     text: bool = True,
 ) -> subprocess.CompletedProcess:
-    """Run an ssh command with centralized timeout and stderr/stdout capture."""
+    """Run ssh with shared timeout and output capture."""
     return subprocess.run(
         _ssh_exec_argv(
             remote,
@@ -459,10 +367,7 @@ def run_wsl_windows_powershell(
     *,
     timeout: float = 5,
 ) -> subprocess.CompletedProcess[str]:
-    """Run a PowerShell command on the Windows host from WSL.
-
-    Raises ``RuntimeError`` when called outside WSL.
-    """
+    """PowerShell command on Windows host from WSL. Raises ``RuntimeError`` outside WSL."""
 
     if not is_wsl():
         raise RuntimeError("run_wsl_windows_powershell is only supported in WSL")

@@ -1,0 +1,278 @@
+{
+ "name": "Office building",
+ "kind": "object",
+ "colours": {
+  "wall": "#3d8bff",
+  "window": "#bfe3ff",
+  "roof": "#b8c4d2",
+  "door": "#4a4f5a",
+  "line": "#143468"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0,
+    0
+   ],
+   "shapes": [
+    {
+     "shape": "rect",
+     "x": -56,
+     "y": -168,
+     "w": 112,
+     "h": 168,
+     "r": 18,
+     "fill": "$wall"
+    },
+    {
+     "shape": "rect",
+     "x": -26,
+     "y": -192,
+     "w": 52,
+     "h": 36,
+     "r": 10,
+     "fill": "$wall"
+    },
+    {
+     "shape": "capsule",
+     "a": [
+      0,
+      -191
+     ],
+     "b": [
+      0,
+      -204
+     ],
+     "r": 3.5,
+     "r2": 3.5,
+     "fill": "$roof"
+    },
+    {
+     "shape": "circle",
+     "cx": 0,
+     "cy": -206,
+     "r": 6,
+     "fill": "$roof"
+    },
+    {
+     "shape": "rect",
+     "x": -42,
+     "y": -152.0,
+     "w": 22,
+     "h": 14.0,
+     "r": 6,
+     "fill": "$window",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -11,
+     "y": -152.0,
+     "w": 22,
+     "h": 14.0,
+     "r": 6,
+     "fill": "$window",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": 20,
+     "y": -152.0,
+     "w": 22,
+     "h": 14.0,
+     "r": 6,
+     "fill": "$window",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -42,
+     "y": -130.0,
+     "w": 22,
+     "h": 14.0,
+     "r": 6,
+     "fill": "$window",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -11,
+     "y": -130.0,
+     "w": 22,
+     "h": 14.0,
+     "r": 6,
+     "fill": "$window",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": 20,
+     "y": -130.0,
+     "w": 22,
+     "h": 14.0,
+     "r": 6,
+     "fill": "$window",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -42,
+     "y": -108.0,
+     "w": 22,
+     "h": 14.0,
+     "r": 6,
+     "fill": "$window",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -11,
+     "y": -108.0,
+     "w": 22,
+     "h": 14.0,
+     "r": 6,
+     "fill": "$window",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": 20,
+     "y": -108.0,
+     "w": 22,
+     "h": 14.0,
+     "r": 6,
+     "fill": "$window",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -42,
+     "y": -86.0,
+     "w": 22,
+     "h": 14.0,
+     "r": 6,
+     "fill": "$window",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -11,
+     "y": -86.0,
+     "w": 22,
+     "h": 14.0,
+     "r": 6,
+     "fill": "$window",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": 20,
+     "y": -86.0,
+     "w": 22,
+     "h": 14.0,
+     "r": 6,
+     "fill": "$window",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -42,
+     "y": -64.0,
+     "w": 22,
+     "h": 14.0,
+     "r": 6,
+     "fill": "$window",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -11,
+     "y": -64.0,
+     "w": 22,
+     "h": 14.0,
+     "r": 6,
+     "fill": "$window",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": 20,
+     "y": -64.0,
+     "w": 22,
+     "h": 14.0,
+     "r": 6,
+     "fill": "$window",
+     "stroke": "none"
+    },
+    {
+     "shape": "path",
+     "d": "M -15 0 L -15 -24 Q -15 -38 0 -38 Q 15 -38 15 -24 L 15 0 Z",
+     "fill": "$door",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -9,
+     "y": -30,
+     "w": 18,
+     "h": 10,
+     "r": 5,
+     "fill": "$window",
+     "stroke": "none"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  }
+ ],
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "rounded",
+  "id": "office_building",
+  "name": "office building",
+  "emoji": "1F3E2",
+  "group": "travel_places",
+  "subgroup": "place-building",
+  "tags": [
+   "office",
+   "building",
+   "tower",
+   "work",
+   "city",
+   "business"
+  ],
+  "kind": "place",
+  "template": "object_rigid",
+  "size_cm": {
+   "h": 4000,
+   "w": 2050,
+   "d": 2050
+  },
+  "drawn": "side",
+  "main": "wall",
+  "tier": 1,
+  "aliases": [
+   "office",
+   "office block",
+   "office tower"
+  ]
+ },
+ "views": {
+  "side": {}
+ },
+ "variants": {
+  "lights": {
+   "on": {
+    "colours": {
+     "window": "#ffd23f"
+    }
+   }
+  }
+ },
+ "description": "Rounded office building, front facade: a soft rounded toy tower with window tiles and a round-topped door; blue walls, light blue glass; variant lights on (warm windows).",
+ "units": 2
+}

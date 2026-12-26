@@ -1,0 +1,435 @@
+{
+ "name": "Necktie",
+ "kind": "object",
+ "colours": {
+  "tie": "#e8443a",
+  "stripe": "#ff9a8f",
+  "line": "#8a2219"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0.0,
+    -168
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -15.33,
+       -165.08
+      ],
+      [
+       -15.43,
+       -166.36
+      ],
+      [
+       -15.08,
+       -167.27
+      ],
+      [
+       -14.27,
+       -167.82
+      ],
+      [
+       -13.0,
+       -168.0
+      ],
+      [
+       13.0,
+       -168.0
+      ],
+      [
+       14.27,
+       -167.82
+      ],
+      [
+       15.08,
+       -167.27
+      ],
+      [
+       15.43,
+       -166.36
+      ],
+      [
+       15.33,
+       -165.08
+      ],
+      [
+       10.45,
+       -143.95
+      ],
+      [
+       10.13,
+       -143.1
+      ],
+      [
+       9.61,
+       -142.49
+      ],
+      [
+       8.9,
+       -142.12
+      ],
+      [
+       8.0,
+       -142.0
+      ],
+      [
+       -8.0,
+       -142.0
+      ],
+      [
+       -8.9,
+       -142.12
+      ],
+      [
+       -9.61,
+       -142.49
+      ],
+      [
+       -10.13,
+       -143.1
+      ],
+      [
+       -10.45,
+       -143.95
+      ]
+     ],
+     "fill": "$tie",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       12.84,
+       -154.32
+      ],
+      [
+       10.0,
+       -142.0
+      ],
+      [
+       1.89,
+       -142.0
+      ]
+     ],
+     "fill": "$tie.shade",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  },
+  {
+   "id": "prop",
+   "joint": [
+    0.0,
+    -142
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -8.64,
+       -149.01
+      ],
+      [
+       -8.46,
+       -149.88
+      ],
+      [
+       -8.04,
+       -150.5
+      ],
+      [
+       -7.38,
+       -150.88
+      ],
+      [
+       -6.5,
+       -151.0
+      ],
+      [
+       6.5,
+       -151.0
+      ],
+      [
+       7.38,
+       -150.88
+      ],
+      [
+       8.04,
+       -150.5
+      ],
+      [
+       8.46,
+       -149.88
+      ],
+      [
+       8.64,
+       -149.01
+      ],
+      [
+       17.79,
+       -20.99
+      ],
+      [
+       17.75,
+       -19.55
+      ],
+      [
+       17.42,
+       -18.22
+      ],
+      [
+       16.79,
+       -16.99
+      ],
+      [
+       15.88,
+       -15.88
+      ],
+      [
+       0.0,
+       -0.0
+      ],
+      [
+       -15.88,
+       -15.88
+      ],
+      [
+       -16.79,
+       -16.99
+      ],
+      [
+       -17.42,
+       -18.22
+      ],
+      [
+       -17.75,
+       -19.55
+      ],
+      [
+       -17.79,
+       -20.99
+      ]
+     ],
+     "fill": "$tie",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -9.34,
+       -106.86
+      ],
+      [
+       8.71,
+       -116.79
+      ],
+      [
+       9.33,
+       -107.13
+      ],
+      [
+       -10.01,
+       -96.49
+      ]
+     ],
+     "fill": "$stripe",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -11.74,
+       -69.54
+      ],
+      [
+       10.94,
+       -82.02
+      ],
+      [
+       11.56,
+       -72.36
+      ],
+      [
+       -12.41,
+       -59.17
+      ]
+     ],
+     "fill": "$stripe",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -14.14,
+       -32.22
+      ],
+      [
+       13.18,
+       -47.25
+      ],
+      [
+       13.8,
+       -37.59
+      ],
+      [
+       -14.81,
+       -21.85
+      ]
+     ],
+     "fill": "$stripe",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       16.55,
+       -38.25
+      ],
+      [
+       18.0,
+       -18.0
+      ],
+      [
+       0.0,
+       -0.0
+      ],
+      [
+       -0.31,
+       -0.31
+      ]
+     ],
+     "fill": "$tie.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -7.0,
+       -144
+      ],
+      [
+       7.0,
+       -144
+      ],
+      [
+       7.5,
+       -137
+      ],
+      [
+       -7.5,
+       -137
+      ]
+     ],
+     "fill": "$tie.shade",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "std": "prop",
+   "z": -1
+  },
+  {
+   "id": "wear",
+   "joint": [
+    0.0,
+    -168
+   ],
+   "shapes": [],
+   "parent": "body",
+   "z": 1
+  }
+ ],
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "simple",
+  "size_cm": {
+   "h": 48,
+   "w": 10.2
+  },
+  "id": "necktie",
+  "name": "necktie",
+  "emoji": "1F454",
+  "group": "objects",
+  "subgroup": "clothing",
+  "tags": [
+   "necktie",
+   "tie",
+   "clothing",
+   "office",
+   "business",
+   "formal",
+   "suit",
+   "wearable"
+  ],
+  "kind": "object",
+  "template": "object_rigid",
+  "drawn": "front",
+  "main": "tie",
+  "tier": 1,
+  "aliases": [
+   "tie",
+   "neck tie",
+   "business tie"
+  ],
+  "wear": {
+   "part": "spine",
+   "point": "top",
+   "fit": 0.22,
+   "self": "wear"
+  }
+ },
+ "states": {
+  "hanging": {
+   "prop": {
+    "rotate": 0
+   },
+   "body": {
+    "y": 0.0
+   }
+  },
+  "windblown": {
+   "prop": {
+    "rotate": -28
+   },
+   "body": {
+    "y": 0.197857
+   }
+  }
+ },
+ "variants": {
+  "colour": {
+   "blue": {
+    "colours": {
+     "tie": "#3d8bff",
+     "stripe": "#a8d4ff",
+     "line": "#22508f"
+    }
+   }
+  }
+ },
+ "description": "Simple red necktie seen from the front, knot on top, tip on the ground line: a cut-card tie with straight sides, a sharp point, two stripes and a straight-chord shade; colour variant blue. States hanging (rest) and windblown (the blade flies out to the right); sway (default) swings the blade from the knot. Wearable: attach {\"to\": \"<person>\"} puts it on (asset.wear: its drawing-less wear part on the spine top, 0.22 x the spine width; attach keys given override it: part hand_l, fit, behind ...); front view on a front-facing person. Standalone it keeps its own drawing.",
+ "units": 2
+}

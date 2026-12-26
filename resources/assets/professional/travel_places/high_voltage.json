@@ -1,0 +1,325 @@
+{
+ "name": "High voltage",
+ "kind": "object",
+ "colours": {
+  "bolt": "#e2b843",
+  "line": "#5c4818"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    -8.73,
+    -76.0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       3.61,
+       -150.66
+      ],
+      [
+       4.14,
+       -151.4
+      ],
+      [
+       4.86,
+       -151.85
+      ],
+      [
+       5.77,
+       -152.0
+      ],
+      [
+       36.77,
+       -152.0
+      ],
+      [
+       37.53,
+       -151.85
+      ],
+      [
+       37.82,
+       -151.4
+      ],
+      [
+       37.63,
+       -150.64
+      ],
+      [
+       10.27,
+       -93
+      ],
+      [
+       30.77,
+       -93.0
+      ],
+      [
+       31.5,
+       -92.87
+      ],
+      [
+       31.71,
+       -92.46
+      ],
+      [
+       31.38,
+       -91.79
+      ],
+      [
+       -35.26,
+       -0.65
+      ],
+      [
+       -35.49,
+       -0.37
+      ],
+      [
+       -35.57,
+       -0.41
+      ],
+      [
+       -35.48,
+       -0.76
+      ],
+      [
+       -14.73,
+       -65
+      ],
+      [
+       -37.23,
+       -65.0
+      ],
+      [
+       -37.99,
+       -65.15
+      ],
+      [
+       -38.27,
+       -65.6
+      ],
+      [
+       -38.07,
+       -66.34
+      ]
+     ],
+     "fill": "$bolt",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       21.27,
+       -152.0
+      ],
+      [
+       38.27,
+       -152
+      ],
+      [
+       10.27,
+       -93
+      ],
+      [
+       -2.23,
+       -79.0
+      ]
+     ],
+     "fill": "$bolt.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       21.27,
+       -93.0
+      ],
+      [
+       32.27,
+       -93
+      ],
+      [
+       -35.73,
+       0
+      ],
+      [
+       -35.73,
+       0.0
+      ]
+     ],
+     "fill": "$bolt.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -22.24,
+       -89.33
+      ],
+      [
+       -1.96,
+       -131.26
+      ],
+      [
+       1.41,
+       -131.76
+      ],
+      [
+       -17.3,
+       -91.21
+      ]
+     ],
+     "fill": "$bolt.light",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  },
+  {
+   "id": "glow",
+   "joint": [
+    0.0,
+    -76.0
+   ],
+   "shapes": [
+    {
+     "shape": "circle",
+     "cx": 0.0,
+     "cy": -76.0,
+     "r": 71.4,
+     "fill": "#f2d26a",
+     "opacity": 0.12,
+     "stroke": "none"
+    },
+    {
+     "shape": "circle",
+     "cx": 0.0,
+     "cy": -76.0,
+     "r": 58.8,
+     "fill": "#f2d26a",
+     "opacity": 0.18,
+     "stroke": "none"
+    },
+    {
+     "shape": "circle",
+     "cx": 0.0,
+     "cy": -76.0,
+     "r": 48.3,
+     "fill": "#f2d26a",
+     "opacity": 0.26,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": -5,
+   "swaps": {
+    "on": {
+     "shapes": [
+      {
+       "shape": "circle",
+       "cx": 0.0,
+       "cy": -76.0,
+       "r": 71.4,
+       "fill": "#f2d26a",
+       "opacity": 0.12,
+       "stroke": "none"
+      },
+      {
+       "shape": "circle",
+       "cx": 0.0,
+       "cy": -76.0,
+       "r": 58.8,
+       "fill": "#f2d26a",
+       "opacity": 0.18,
+       "stroke": "none"
+      },
+      {
+       "shape": "circle",
+       "cx": 0.0,
+       "cy": -76.0,
+       "r": 48.3,
+       "fill": "#f2d26a",
+       "opacity": 0.26,
+       "stroke": "none"
+      }
+     ]
+    },
+    "off": {
+     "shapes": []
+    }
+   }
+  }
+ ],
+ "line": {
+  "colour": "$line",
+  "width": 2
+ },
+ "asset": {
+  "style": "professional",
+  "id": "high_voltage",
+  "name": "high voltage",
+  "emoji": "26A1",
+  "group": "travel_places",
+  "subgroup": "sky & weather",
+  "tags": [
+   "high voltage",
+   "lightning",
+   "bolt",
+   "electric",
+   "electricity",
+   "zap",
+   "power",
+   "danger",
+   "thunder",
+   "weather"
+  ],
+  "kind": "prop",
+  "template": "object_rigid",
+  "size_cm": {
+   "h": 80,
+   "w": 46
+  },
+  "drawn": "side",
+  "main": "bolt",
+  "tier": 1,
+  "aliases": [
+   "lightning",
+   "lightning bolt",
+   "zap",
+   "electricity",
+   "thunderbolt"
+  ]
+ },
+ "views": {
+  "side": {}
+ },
+ "states": {
+  "on": {
+   "body": {
+    "scale": 1.0
+   },
+   "glow": {
+    "swap": "on"
+   }
+  },
+  "off": {
+   "body": {
+    "scale": 1.0
+   },
+   "glow": {
+    "swap": "off"
+   }
+  }
+ },
+ "description": "Professional high voltage: a slim sharp bolt bevelled along its ridge with a light streak. One rigid piece with a soft glow behind it (flicker by default: the glow wavers, the bolt pulses a touch); states on (glow) / off (no glow). No ground shadow: a sky / sign prop to place beside a scene.",
+ "units": 2
+}

@@ -1,0 +1,300 @@
+{
+ "name": "ZZZ",
+ "kind": "object",
+ "colours": {
+  "letter": "#3d8bff",
+  "line": "#24549a"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    -92.6,
+    -69.0
+   ],
+   "shapes": [],
+   "std": "body",
+   "z": 0
+  },
+  {
+   "id": "piece_1",
+   "joint": [
+    -75.5,
+    -19.0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -92.6,
+       -38
+      ],
+      [
+       -58.4,
+       -38
+      ],
+      [
+       -58.4,
+       -28.12
+      ],
+      [
+       -80.25,
+       -9.88
+      ],
+      [
+       -58.4,
+       -9.88
+      ],
+      [
+       -58.4,
+       0
+      ],
+      [
+       -92.6,
+       0
+      ],
+      [
+       -92.6,
+       -9.88
+      ],
+      [
+       -70.75,
+       -28.12
+      ],
+      [
+       -92.6,
+       -28.12
+      ]
+     ],
+     "fill": "$letter",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -64.52,
+       -9.88
+      ],
+      [
+       -58.4,
+       -9.88
+      ],
+      [
+       -58.4,
+       0
+      ],
+      [
+       -77.92,
+       0.0
+      ]
+     ],
+     "fill": "$letter.shade",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": 1
+  },
+  {
+   "id": "piece_2",
+   "joint": [
+    -17.1,
+    -57.0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -41.4,
+       -84
+      ],
+      [
+       7.2,
+       -84
+      ],
+      [
+       7.2,
+       -69.96
+      ],
+      [
+       -23.85,
+       -44.04
+      ],
+      [
+       7.2,
+       -44.04
+      ],
+      [
+       7.2,
+       -30
+      ],
+      [
+       -41.4,
+       -30
+      ],
+      [
+       -41.4,
+       -44.04
+      ],
+      [
+       -10.35,
+       -69.96
+      ],
+      [
+       -41.4,
+       -69.96
+      ]
+     ],
+     "fill": "$letter",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -2.51,
+       -44.04
+      ],
+      [
+       7.2,
+       -44.04
+      ],
+      [
+       7.2,
+       -30
+      ],
+      [
+       -21.66,
+       -30.0
+      ]
+     ],
+     "fill": "$letter.shade",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": 1
+  },
+  {
+   "id": "piece_3",
+   "joint": [
+    58.4,
+    -100.0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       24.2,
+       -138
+      ],
+      [
+       92.6,
+       -138
+      ],
+      [
+       92.6,
+       -118.24
+      ],
+      [
+       48.9,
+       -81.76
+      ],
+      [
+       92.6,
+       -81.76
+      ],
+      [
+       92.6,
+       -62
+      ],
+      [
+       24.2,
+       -62
+      ],
+      [
+       24.2,
+       -81.76
+      ],
+      [
+       67.9,
+       -118.24
+      ],
+      [
+       24.2,
+       -118.24
+      ]
+     ],
+     "fill": "$letter",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       77.94,
+       -81.76
+      ],
+      [
+       92.6,
+       -81.76
+      ],
+      [
+       92.6,
+       -62
+      ],
+      [
+       50.88,
+       -62.0
+      ]
+     ],
+     "fill": "$letter.shade",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": 1
+  }
+ ],
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "simple",
+  "id": "zzz",
+  "name": "ZZZ",
+  "emoji": "1F4A4",
+  "group": "smileys_emotion",
+  "subgroup": "emotion",
+  "tags": [
+   "zzz",
+   "sleep",
+   "sleeping",
+   "snore",
+   "tired",
+   "comic",
+   "effect",
+   "emotion",
+   "symbol"
+  ],
+  "kind": "prop",
+  "template": "object_rigid",
+  "size_cm": {
+   "h": 20,
+   "w": 27
+  },
+  "drawn": "side",
+  "main": "letter",
+  "tier": 1
+ },
+ "description": "Simple zzz: three crisp Z letters with a straight-chord shade, small at the lower left rising up to the right. Each letter its own piece (ripple bobs them one after another; float / pulse move the whole mark). No face. An effect beside a sleeping character: attach it to the head, point top, offset up and to the side. Nominal size: scale it in the scene.",
+ "units": 2
+}

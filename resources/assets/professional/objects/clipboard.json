@@ -1,0 +1,472 @@
+{
+ "name": "Clipboard",
+ "kind": "object",
+ "colours": {
+  "board": "#975f3c",
+  "paper": "#fbfaf6",
+  "metal": "#c4cad1",
+  "hole": "#4b5058",
+  "text": "#b4b8bd",
+  "box": "#7d828a",
+  "tick": "#4e9a58",
+  "line": "#3c2618"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0.0,
+    -76.0
+   ],
+   "shapes": [
+    {
+     "shape": "rect",
+     "x": -54.0,
+     "y": -152,
+     "w": 108,
+     "h": 152,
+     "r": 6,
+     "fill": "$board"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       49.0,
+       -146
+      ],
+      [
+       53.0,
+       -146
+      ],
+      [
+       53.0,
+       -6
+      ],
+      [
+       48.0,
+       -1
+      ],
+      [
+       -48.0,
+       -1
+      ],
+      [
+       -48.0,
+       -5
+      ],
+      [
+       49.0,
+       -5
+      ]
+     ],
+     "fill": "$board.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "ellipse",
+     "cx": -42.0,
+     "cy": -122,
+     "rx": 2.2,
+     "ry": 14,
+     "rotate": 8,
+     "fill": "$board.light",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -46.0,
+     "y": -143,
+     "w": 92,
+     "h": 135,
+     "r": 1,
+     "fill": "$paper"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -43.0,
+       -11.5
+      ],
+      [
+       45.0,
+       -11.5
+      ],
+      [
+       45.0,
+       -9
+      ],
+      [
+       -43.0,
+       -9
+      ]
+     ],
+     "fill": "$paper.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -37.0,
+     "y": -130.5,
+     "w": 9,
+     "h": 9,
+     "r": 1,
+     "fill": "$box",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -35.4,
+     "y": -128.9,
+     "w": 5.8,
+     "h": 5.8,
+     "r": 0.6,
+     "fill": "$paper",
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -35.5,
+       -126.5
+      ],
+      [
+       -33.4,
+       -123.8
+      ],
+      [
+       -28.4,
+       -131.2
+      ],
+      [
+       -30.2,
+       -132.2
+      ],
+      [
+       -33.5,
+       -126.8
+      ],
+      [
+       -34.2,
+       -127.8
+      ]
+     ],
+     "fill": "$tick",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -22.0,
+     "y": -127.8,
+     "w": 51.60000000000001,
+     "h": 3.6,
+     "r": 1,
+     "fill": "$text",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -37.0,
+     "y": -108.9,
+     "w": 9,
+     "h": 9,
+     "r": 1,
+     "fill": "$box",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -35.4,
+     "y": -107.30000000000001,
+     "w": 5.8,
+     "h": 5.8,
+     "r": 0.6,
+     "fill": "$paper",
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -35.5,
+       -104.9
+      ],
+      [
+       -33.4,
+       -102.2
+      ],
+      [
+       -28.4,
+       -109.60000000000001
+      ],
+      [
+       -30.2,
+       -110.60000000000001
+      ],
+      [
+       -33.5,
+       -105.2
+      ],
+      [
+       -34.2,
+       -106.2
+      ]
+     ],
+     "fill": "$tick",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -22.0,
+     "y": -106.2,
+     "w": 36.8,
+     "h": 3.6,
+     "r": 1,
+     "fill": "$text",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -37.0,
+     "y": -87.3,
+     "w": 9,
+     "h": 9,
+     "r": 1,
+     "fill": "$box",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -35.4,
+     "y": -85.7,
+     "w": 5.8,
+     "h": 5.8,
+     "r": 0.6,
+     "fill": "$paper",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -22.0,
+     "y": -84.6,
+     "w": 45.68,
+     "h": 3.6,
+     "r": 1,
+     "fill": "$text",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -37.0,
+     "y": -65.69999999999999,
+     "w": 9,
+     "h": 9,
+     "r": 1,
+     "fill": "$box",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -35.4,
+     "y": -64.1,
+     "w": 5.8,
+     "h": 5.8,
+     "r": 0.6,
+     "fill": "$paper",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -22.0,
+     "y": -62.999999999999986,
+     "w": 29.4,
+     "h": 3.6,
+     "r": 1,
+     "fill": "$text",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -37.0,
+     "y": -44.099999999999994,
+     "w": 9,
+     "h": 9,
+     "r": 1,
+     "fill": "$box",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -35.4,
+     "y": -42.49999999999999,
+     "w": 5.8,
+     "h": 5.8,
+     "r": 0.6,
+     "fill": "$paper",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -22.0,
+     "y": -41.39999999999999,
+     "w": 41.24,
+     "h": 3.6,
+     "r": 1,
+     "fill": "$text",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -37.0,
+     "y": -22.5,
+     "w": 9,
+     "h": 9,
+     "r": 1,
+     "fill": "$box",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -35.4,
+     "y": -20.9,
+     "w": 5.8,
+     "h": 5.8,
+     "r": 0.6,
+     "fill": "$paper",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -22.0,
+     "y": -19.8,
+     "w": 51.60000000000001,
+     "h": 3.6,
+     "r": 1,
+     "fill": "$text",
+     "stroke": "none"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  },
+  {
+   "id": "clip",
+   "joint": [
+    0.0,
+    -152
+   ],
+   "shapes": [
+    {
+     "shape": "path",
+     "d": "M -15.0 -161 Q -15.0 -163 -13.0 -163 L 13.0 -163 Q 15.0 -163 15.0 -161 L 25.0 -150.0 L 25.0 -139 Q 25.0 -137 23.0 -137 L -23.0 -137 Q -25.0 -137 -25.0 -139 L -25.0 -150.0 Z",
+     "fill": "$metal"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -24.0,
+       -142
+      ],
+      [
+       24.0,
+       -142
+      ],
+      [
+       24.0,
+       -138
+      ],
+      [
+       -24.0,
+       -138
+      ]
+     ],
+     "fill": "$metal.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "ellipse",
+     "cx": 0,
+     "cy": -155.5,
+     "rx": 6.5,
+     "ry": 3,
+     "rotate": 0,
+     "fill": "$hole",
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -20.0,
+       -147.92000000000002
+      ],
+      [
+       -2.5,
+       -147.92000000000002
+      ],
+      [
+       -3.5000000000000004,
+       -145.52
+      ],
+      [
+       -18.5,
+       -145.52
+      ]
+     ],
+     "fill": "#ffffff",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": 2
+  }
+ ],
+ "line": {
+  "colour": "$line",
+  "width": 2
+ },
+ "asset": {
+  "style": "professional",
+  "id": "clipboard",
+  "name": "clipboard",
+  "emoji": "1F4CB",
+  "group": "objects",
+  "subgroup": "office",
+  "tags": [
+   "clipboard",
+   "checklist",
+   "list",
+   "form",
+   "notes",
+   "office",
+   "survey",
+   "inspection"
+  ],
+  "kind": "object",
+  "template": "object_rigid",
+  "size_cm": {
+   "h": 34,
+   "w": 23,
+   "d": 1
+  },
+  "drawn": "front",
+  "main": "board",
+  "tier": 1,
+  "aliases": [
+   "checklist",
+   "clip board",
+   "list board"
+  ]
+ },
+ "description": "Professional clipboard, front view: clean brown board with a white sheet of text lines and tick boxes, a silver clip across the top. One rigid piece.",
+ "units": 2
+}

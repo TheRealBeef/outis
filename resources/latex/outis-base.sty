@@ -1,0 +1,313 @@
+% outis-base.sty -- shared layer of the Outis export themes (outis-*.cls).
+% Loaded by a theme class after it set \outis@colour, \outis@fonts, \outis@density, \outis@kind,
+% \outis@accenthex, \outis@inkhex and its own \outis@themeaccent / font chains.
+% Engines: XeLaTeX or LuaLaTeX (fontspec, unicode-math); pdfLaTeX gets Latin Modern / TeX Gyre.
+% No shell escape, no icon fonts (symbols are drawn with TikZ).
+\NeedsTeXFormat{LaTeX2e}[2022/11/01]
+\ProvidesPackage{outis-base}[2026/11/28 Outis export themes: shared layer]
+
+\RequirePackage{iftex}
+\RequirePackage{etoolbox}
+\RequirePackage{xcolor}
+\RequirePackage{graphicx}
+\RequirePackage{amsmath}
+\RequirePackage{amssymb}
+\RequirePackage{tikz}
+\RequirePackage[most]{tcolorbox}
+\RequirePackage{tabularray}
+\UseTblrLibrary{booktabs}
+\RequirePackage{enumitem}
+\RequirePackage{titlesec}
+\RequirePackage{fancyhdr}
+\RequirePackage{lastpage}
+\RequirePackage{fvextra}
+\RequirePackage{microtype}
+
+% ---------------------------------------------------------------------
+%  Switches
+% ---------------------------------------------------------------------
+\newif\ifoutis@report
+\newif\ifoutis@twocol
+\newif\ifoutis@compact
+\newif\ifoutis@inbox     % inside a box or table: notes stay ordinary footnotes
+\def\outis@tmp{report}\ifx\outis@kind\outis@tmp\outis@reporttrue\fi
+\def\outis@tmp{twocolumn}\ifx\outis@density\outis@tmp\outis@twocoltrue\outis@compacttrue\fi
+\def\outis@tmp{compact}\ifx\outis@density\outis@tmp\outis@compacttrue\fi
+\providecommand\outis@sansheads{0}   % class: 1 = sans headings
+\providecommand\outis@themeaccent{2F3B48}
+
+% ---------------------------------------------------------------------
+%  Fonts: each chain tries the next family when a font is missing
+% ---------------------------------------------------------------------
+\ifPDFTeX
+  \RequirePackage[T1]{fontenc}
+  \RequirePackage[utf8]{inputenc}
+  \RequirePackage{lmodern}
+  \def\outis@tmp{serif}%
+  \ifx\outis@fonts\outis@tmp
+    \IfFileExists{tgpagella.sty}{\RequirePackage{tgpagella}}{}%
+  \else
+    \IfFileExists{tgheros.sty}{\RequirePackage{tgheros}}{}%
+    \renewcommand{\familydefault}{\sfdefault}%
+  \fi
+\else
+  \RequirePackage{fontspec}
+  \RequirePackage{unicode-math}
+  \defaultfontfeatures{Ligatures=TeX}
+  % Fonts come from ./fonts/ (the export bundles the files its theme uses, so every build typesets the same);
+  % an installed copy, then the next family, only when a file is missing.
+  % \outis@F{setter}{regular}{bold}{italic}{bold italic}{fallback}
+  \newcommand\outis@F[6]{\IfFileExists{fonts/#2}%
+    {#1{#2}[Path=./fonts/,BoldFont=#3,ItalicFont=#4,BoldItalicFont=#5]}%
+    {\IfFontExistsTF{#2}{#1{#2}[BoldFont=#3,ItalicFont=#4,BoldItalicFont=#5]}{#6}}}
+  % \outis@S{setter}{regular}{bold}{installed family name}{fallback}: upright-only family, italics slanted
+  \newcommand\outis@S[5]{\IfFileExists{fonts/#2}%
+    {#1{#2}[Path=./fonts/,BoldFont=#3,ItalicFont=#2,BoldItalicFont=#3,
+      ItalicFeatures={FakeSlant=0.18},BoldItalicFeatures={FakeSlant=0.18}]}%
+    {\IfFontExistsTF{#4}{#1{#4}}{#5}}}
+  % \outis@M{maths font file}{fallback}
+  \newcommand\outis@M[2]{\IfFileExists{fonts/#1}{\setmathfont{#1}[Path=./fonts/]}%
+    {\IfFontExistsTF{#1}{\setmathfont{#1}}{#2}}}
+  \newcommand\outis@pagella[1]{\outis@F{#1}{texgyrepagella-regular.otf}{texgyrepagella-bold.otf}%
+    {texgyrepagella-italic.otf}{texgyrepagella-bolditalic.otf}{}}
+  \newcommand\outis@termes[1]{\outis@F{#1}{texgyretermes-regular.otf}{texgyretermes-bold.otf}%
+    {texgyretermes-italic.otf}{texgyretermes-bolditalic.otf}{\outis@pagella{#1}}}
+  \newcommand\outis@libertinus[1]{\outis@F{#1}{LibertinusSerif-Regular.otf}{LibertinusSerif-Semibold.otf}%
+    {LibertinusSerif-Italic.otf}{LibertinusSerif-SemiboldItalic.otf}{\outis@pagella{#1}}}
+  \newcommand\outis@garamond[1]{\outis@F{#1}{EBGaramond-Regular.otf}{EBGaramond-Bold.otf}%
+    {EBGaramond-Italic.otf}{EBGaramond-BoldItalic.otf}{\outis@pagella{#1}}}
+  \newcommand\outis@heros[1]{\outis@F{#1}{texgyreheros-regular.otf}{texgyreheros-bold.otf}%
+    {texgyreheros-italic.otf}{texgyreheros-bolditalic.otf}{}}
+  \newcommand\outis@sourcesans[1]{\outis@F{#1}{SourceSansPro-Regular.otf}{SourceSansPro-Semibold.otf}%
+    {SourceSansPro-RegularIt.otf}{SourceSansPro-SemiboldIt.otf}{\outis@heros{#1}}}
+  \newcommand\outis@worksans[1]{\outis@S{#1}{WorkSans-Regular.ttf}{WorkSans-SemiBold.ttf}{Work Sans}%
+    {\outis@sourcesans{#1}}}
+  \newcommand\outis@figtree[1]{\outis@S{#1}{Figtree-SemiBold.ttf}{Figtree-Bold.ttf}{Figtree}{\outis@worksans{#1}}}
+  \newcommand\outis@firamono{\outis@F\setmonofont{FiraMono-Regular.otf}{FiraMono-Bold.otf}{FiraMono-Oblique.otf}%
+    {FiraMono-BoldOblique.otf}{\outis@F\setmonofont{Inconsolatazi4-Regular.otf}{Inconsolatazi4-Bold.otf}%
+    {Inconsolatazi4-Regular.otf}{Inconsolatazi4-Bold.otf}{}}}
+  % class may set \outis@serifchain / \outis@sanschain to one of the families above
+  % (keep in step with src/documents/latex/themes.py THEME_FONTS / font_families)
+  \providecommand\outis@serifchain{\outis@pagella}
+  \providecommand\outis@sanschain{\outis@sourcesans}
+  \def\outis@tmp{serif}\ifx\outis@fonts\outis@tmp
+    \outis@serifchain\setmainfont \outis@sanschain\setsansfont \outis@firamono
+    \outis@M{LibertinusMath-Regular.otf}{\outis@M{latinmodern-math.otf}{}}
+  \fi
+  \def\outis@tmp{sans}\ifx\outis@fonts\outis@tmp
+    \outis@sanschain\setmainfont \outis@sanschain\setsansfont \outis@firamono
+    \outis@M{latinmodern-math.otf}{}
+  \fi
+  \def\outis@tmp{theme}\ifx\outis@fonts\outis@tmp
+    \outis@worksans\setmainfont \outis@figtree\setsansfont
+    \outis@S\setmonofont{FiraCode-Regular.ttf}{FiraCode-SemiBold.ttf}{Fira Code}{\outis@firamono}
+    \outis@M{latinmodern-math.otf}{}
+  \fi
+\fi
+\def\outis@tmp{serif}
+\ifx\outis@fonts\outis@tmp
+  \ifnum\outis@sansheads=1 \def\outis@headfamily{\sffamily}\else\def\outis@headfamily{\rmfamily}\fi
+\else
+  \def\outis@headfamily{\sffamily}
+\fi
+\newcommand\outisheadfont{\normalfont\outis@headfamily}
+
+% ---------------------------------------------------------------------
+%  Colours: neutral greys, the theme's accent, or the app theme's colours
+% ---------------------------------------------------------------------
+\def\outis@tmp{accent}
+\ifx\outis@colour\outis@tmp
+  \definecolor{outisink}{HTML}{1B1E22}
+  \definecolor{outisaccent}{HTML}{\outis@themeaccent}
+\else
+  \def\outis@tmp{app}
+  \ifx\outis@colour\outis@tmp
+    \definecolor{outisink}{HTML}{\outis@inkhex}
+    \definecolor{outisaccent}{HTML}{\outis@accenthex}
+  \else
+    \definecolor{outisink}{HTML}{1A1A1A}
+    \definecolor{outisaccent}{HTML}{3A3A3A}
+  \fi
+\fi
+\colorlet{outismuted}{outisink!62}
+\colorlet{outisrule}{outisaccent!35!white}
+\colorlet{outistint}{outisaccent!7!white}
+\colorlet{outisheading}{outisaccent!78!outisink}
+\def\outis@tmp{neutral}
+\ifx\outis@colour\outis@tmp
+  \colorlet{outisrule}{black!28}
+  \colorlet{outistint}{black!5}
+  \colorlet{outisheading}{outisink}
+  \definecolor{outiswarn}{HTML}{8A6A2E}
+  \definecolor{outisok}{HTML}{3C6B4E}
+  \definecolor{outisnote}{HTML}{465F78}
+\else
+  \definecolor{outiswarn}{HTML}{B7791F}
+  \definecolor{outisok}{HTML}{2E7D4F}
+  \definecolor{outisnote}{HTML}{2F6690}
+\fi
+\color{outisink}
+
+% ---------------------------------------------------------------------
+%  Page
+% ---------------------------------------------------------------------
+\providecommand\outis@geometry{}
+\ifdefempty{\outis@geometry}{%
+  \ifoutis@twocol
+    \PassOptionsToPackage{top=18mm,bottom=20mm,left=15mm,right=15mm,columnsep=7mm}{geometry}%
+  \else\ifoutis@compact
+    \PassOptionsToPackage{top=20mm,bottom=22mm,left=20mm,right=20mm}{geometry}%
+  \else
+    \PassOptionsToPackage{top=25mm,bottom=27mm,left=27mm,right=27mm}{geometry}%
+  \fi\fi}{\expandafter\PassOptionsToPackage\expandafter{\outis@geometry}{geometry}}
+\RequirePackage{geometry}
+\ifoutis@compact\linespread{1.04}\else\linespread{1.12}\fi
+\setlength{\emergencystretch}{2em}
+\providecommand\outis@parskip{0}
+\ifnum\outis@parskip=1
+  \setlength{\parindent}{0pt}
+  \setlength{\parskip}{\ifoutis@compact 0.45em\else 0.7em\fi plus 0.2em}
+\fi
+\setlist{itemsep=\ifoutis@compact 0.1em\else 0.25em\fi, topsep=\ifoutis@compact 0.3em\else 0.5em\fi}
+\setlist[itemize]{label=\textcolor{outisaccent}{\raisebox{0.12ex}{\tiny$\blacksquare$}}}
+\setlist[itemize,2]{label=\textcolor{outismuted}{\textendash}}
+\setlist[enumerate]{label=\textcolor{outisheading}{\arabic*.}}
+
+\RequirePackage[hyphens]{url}
+\RequirePackage[hidelinks,unicode,bookmarksnumbered]{hyperref}
+\hypersetup{colorlinks=true,linkcolor=outisheading,urlcolor=outisheading,citecolor=outisheading}
+\urlstyle{same}
+
+% ---------------------------------------------------------------------
+%  Metadata (set in main.tex)
+% ---------------------------------------------------------------------
+\newcommand\outis@subtitle{}\newcommand\outissubtitle[1]{\renewcommand\outis@subtitle{#1}}
+\newcommand\outis@kicker{}\newcommand\outiskicker[1]{\renewcommand\outis@kicker{#1}}
+\newcommand\outis@meta{}\newcommand\outismeta[1]{\renewcommand\outis@meta{#1}}
+\newcommand\outis@choice{}\newcommand\outischoice[1]{\renewcommand\outis@choice{#1}}
+\newcommand\outis@short{}\newcommand\outisshorttitle[1]{\renewcommand\outis@short{#1}}
+\newcommand\outis@contents{1}\newcommand\outiscontents[1]{\renewcommand\outis@contents{#1}}
+\newcommand\outistitle{\@title}
+\newcommand\outisdate{\@date}
+
+% ---------------------------------------------------------------------
+%  Headers and footers
+% ---------------------------------------------------------------------
+\newcommand\outispagecount{\thepage\,{\color{outismuted}/\,\pageref*{LastPage}}}
+\fancypagestyle{outis}{%
+  \fancyhf{}%
+  \fancyhead[L]{\footnotesize\color{outismuted}\outis@short}%
+  \fancyhead[R]{\footnotesize\color{outismuted}\outis@kicker}%
+  \fancyfoot[L]{\footnotesize\color{outismuted}\outis@meta}%
+  \fancyfoot[R]{\footnotesize\outispagecount}%
+  \renewcommand{\headrulewidth}{0pt}\renewcommand{\footrulewidth}{0pt}}
+\fancypagestyle{outisplain}{%
+  \fancyhf{}\fancyfoot[R]{\footnotesize\outispagecount}%
+  \renewcommand{\headrulewidth}{0pt}\renewcommand{\footrulewidth}{0pt}}
+\pagestyle{outis}
+
+% ---------------------------------------------------------------------
+%  Boxes: research lead / bottom line / uncertain / note, cards
+% ---------------------------------------------------------------------
+\tcbset{outis/base/.style={enhanced,breakable,boxrule=0pt,arc=1.2mm,outer arc=1.2mm,
+  left=3.2mm,right=3.2mm,top=2.2mm,bottom=2.2mm,before skip=0.9em,after skip=0.9em,
+  colback=outistint,colframe=outistint,coltitle=outisheading,
+  fonttitle=\outisheadfont\bfseries\small,attach title to upper={\par\smallskip},
+  borderline west={1mm}{0pt}{#1},parbox=false}}
+\colorlet{outisbox@lead}{outisaccent}
+\colorlet{outisbox@uncertain}{outiswarn}
+\colorlet{outisbox@bottomline}{outisok}
+\colorlet{outisbox@note}{outisnote}
+\colorlet{outisbox@card}{outisrule}
+\colorlet{outisbox@quote}{outisaccent}
+% \begin{outisbox}{lead|uncertain|bottomline|note|card}{title}
+\newenvironment{outisbox}[2]{\outis@inboxtrue
+  \ifstrempty{#2}{\tcolorbox[outis/base={outisbox@#1}]}%
+    {\tcolorbox[outis/base={outisbox@#1},title={#2}]}}{\endtcolorbox}
+\providecommand\outisboxhook{}
+% stat tiles and columns
+\newenvironment{outistiles}[1]{\par\smallskip\begin{tcbraster}[raster columns=#1,raster equal height,
+  raster column skip=2mm,raster row skip=2mm,raster before skip=0.5em,raster after skip=0.5em]}%
+  {\end{tcbraster}\par}
+\newcommand\outisstat[2]{\begin{tcolorbox}[enhanced,boxrule=0pt,arc=1mm,colback=white,colframe=white,
+  borderline north={0.8mm}{0pt}{outisaccent},left=1.5mm,right=1.5mm,top=1.5mm,bottom=1.5mm]
+  {\outisheadfont\bfseries\Large\color{outisheading}#1\par}\smallskip{\footnotesize\color{outismuted}#2\par}%
+  \end{tcolorbox}}
+\newenvironment{outiscols}[1]{\par\smallskip\begin{tcbraster}[raster columns=#1,raster equal height,
+  raster column skip=2mm,raster before skip=0.4em,raster after skip=0.4em]}{\end{tcbraster}\par}
+\newenvironment{outiscol}[1]{\begin{tcolorbox}[enhanced,boxrule=0pt,arc=1mm,colback=white,colframe=white,
+  borderline west={0.6mm}{0pt}{outisrule},left=2mm,right=1.5mm,top=1mm,bottom=1mm]%
+  \ifstrempty{#1}{}{{\outisheadfont\bfseries\color{outisheading}#1\par}\smallskip}}{\end{tcolorbox}}
+\newcommand\outisterm[1]{{\outisheadfont\bfseries\large\color{outisheading}#1\par}\smallskip}
+\newcommand\outisquoteby[1]{\par{\raggedleft\small\itshape\color{outismuted}#1\par}}
+\newenvironment{outisquote}{\tcolorbox[enhanced,breakable,boxrule=0pt,frame hidden,colback=white,
+  borderline west={0.6mm}{0pt}{outisbox@quote},left=3.5mm,right=0mm,top=0.5mm,bottom=0.5mm,
+  before skip=0.7em,after skip=0.7em,fontupper=\itshape\color{outisink!85}]}{\endtcolorbox}
+
+% ---------------------------------------------------------------------
+%  Code
+% ---------------------------------------------------------------------
+\DefineVerbatimEnvironment{outiscode}{Verbatim}{breaklines,breakanywhere,fontsize=\small,
+  formatcom=\color{outisink}}
+\tcolorboxenvironment{outiscode}{enhanced,breakable,boxrule=0pt,arc=1mm,colback=black!4,colframe=black!4,
+  left=2mm,right=2mm,top=1mm,bottom=1mm,before skip=0.7em,after skip=0.7em}
+\newcommand\outisinlinecode[1]{\texttt{\color{outisink!90}#1}}
+
+% ---------------------------------------------------------------------
+%  Tables (tabularray + booktabs rules); long tables break across pages
+% ---------------------------------------------------------------------
+\NewTblrEnviron{outistblr}
+\ifoutis@twocol\else\SetTblrOuter[outistblr]{long}\fi
+\SetTblrOuter[outistblr]{halign=c}
+\SetTblrInner[outistblr]{rowsep=\ifoutis@compact 1.5pt\else 2.5pt\fi,colsep=4pt,
+  cells={font=\small},row{1}={font=\outisheadfont\bfseries\small,fg=outisheading},rowhead=1}
+\DefTblrTemplate{caption}{default}{}
+\DefTblrTemplate{capcont}{default}{}
+\DefTblrTemplate{contfoot}{default}{}
+\DefTblrTemplate{conthead}{default}{}
+\newcommand\outistablezebra{\SetTblrInner[outistblr]{row{even}={bg=outistint}}}
+
+% ---------------------------------------------------------------------
+%  Images (no floats: pictures stay where the text puts them)
+% ---------------------------------------------------------------------
+% \outisimage{file}{width as a fraction of the line}{caption}
+\newcommand\outisimage[3]{\par\begingroup\centering
+  \includegraphics[width=#2\linewidth,height=0.3\textheight,keepaspectratio]{#1}\par
+  \ifstrempty{#3}{}{\smallskip{\footnotesize\color{outismuted}#3\par}}\endgroup\medskip}
+\newcommand\outisinlineimage[1]{\raisebox{-0.2ex}{\includegraphics[height=1.6ex]{#1}}}
+
+% ---------------------------------------------------------------------
+%  Small pieces
+% ---------------------------------------------------------------------
+% check boxes drawn, not glyphs
+\newcommand\outischeckbox[1]{\tikz[baseline=-0.25ex]{%
+  \draw[outisaccent,line width=0.45pt,rounded corners=0.5pt] (0,-0.08) rectangle (0.25,0.17);
+  \ifnum#1=1 \draw[outisaccent,line width=0.9pt,line cap=round,line join=round]
+    (0.045,0.05) -- (0.11,-0.02) -- (0.215,0.135);\fi}\hspace{0.45em}}
+\newcommand\outisstrike[1]{\begingroup\setbox0\hbox{#1}\rlap{\color{outisink}\rule[0.55ex]{\wd0}{0.45pt}}\box0\endgroup}
+\newcommand\outismark[1]{\colorbox{outiswarn!22}{\strut#1}}
+\newcommand\outishr{\par\smallskip\noindent{\color{outisrule}\rule{\linewidth}{0.4pt}}\par\smallskip}
+\newcommand\outispagebreak{\clearpage}
+\newcommand\outiscite[1]{\cite{#1}}
+
+% ---------------------------------------------------------------------
+%  Bibliography: \begin{outisrefs}{widest} \outisref{key}{title}{url}{detail} \end{outisrefs}
+% ---------------------------------------------------------------------
+\providecommand\outisrefsname{Sources}
+\newcommand\outisreffont{\small}
+\newenvironment{outisrefs}[1]{%
+  \renewcommand\refname{\outisrefsname}%
+  \begin{thebibliography}{#1}\outisreffont\setlength{\itemsep}{0.15em}}{\end{thebibliography}}
+\newcommand\outisref[4]{\bibitem{#1}\ifstrempty{#3}{#2}{\href{#3}{#2}}\ifstrempty{#4}{}{\ {\color{outismuted}#4}}%
+  \ifstrempty{#3}{}{\par{\footnotesize\color{outismuted}\url{#3}}}}
+
+% ---------------------------------------------------------------------
+%  Report shape: contents and the "About this report" appendix
+% ---------------------------------------------------------------------
+\newcommand\outiscontentsname{Contents}
+\renewcommand\contentsname{\outiscontentsname}
+\newcommand\outis@contentsblock{\begingroup\small\tableofcontents\endgroup}
+\newenvironment{outisabout}{\appendix\section{About this report}\small\setlength{\parindent}{0pt}\setlength{\parskip}{0.3em}}{\par}
+\setcounter{tocdepth}{2}
+
+\endinput

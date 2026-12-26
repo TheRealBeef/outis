@@ -1,0 +1,258 @@
+{
+ "name": "Hot beverage",
+ "kind": "object",
+ "colours": {
+  "mug": "#ffd23f",
+  "coffee": "#7a4424",
+  "steam": "#f4f6fa",
+  "steam_edge": "#adb7c4",
+  "line": "#5a3a10"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0,
+    0
+   ],
+   "shapes": [
+    {
+     "shape": "path",
+     "d": "M -16 -42 Q -42 -45 -41 -27 Q -40 -9 -16 -11 L -16 -18 Q -33 -18 -33 -27 Q -33 -36 -16 -35 Z",
+     "fill": "$mug"
+    },
+    {
+     "shape": "path",
+     "d": "M -24 -48 L 24 -48 L 22 -8 Q 21 0 13 0 L -13 0 Q -21 0 -22 -8 Z",
+     "fill": "$mug"
+    },
+    {
+     "shape": "ellipse",
+     "cx": 0,
+     "cy": -48,
+     "rx": 24,
+     "ry": 6,
+     "rotate": 0,
+     "fill": "$mug"
+    },
+    {
+     "shape": "ellipse",
+     "cx": 0,
+     "cy": -47.5,
+     "rx": 19,
+     "ry": 4,
+     "rotate": 0,
+     "fill": "$coffee"
+    },
+    {
+     "shape": "path",
+     "d": "M 8 -44 L 22 -44 L 21 -10 Q 20 -4 14 -4 L 8 -4 Z",
+     "fill": "$mug.shade"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  },
+  {
+   "id": "prop",
+   "joint": [
+    0,
+    -54
+   ],
+   "shapes": [
+    {
+     "shape": "line",
+     "points": [
+      [
+       -10,
+       -56
+      ],
+      [
+       -14,
+       -64
+      ],
+      [
+       -8,
+       -72
+      ],
+      [
+       -12,
+       -80
+      ]
+     ],
+     "stroke": "$steam_edge",
+     "width": 6.5,
+     "smooth": true
+    },
+    {
+     "shape": "line",
+     "points": [
+      [
+       -10,
+       -56
+      ],
+      [
+       -14,
+       -64
+      ],
+      [
+       -8,
+       -72
+      ],
+      [
+       -12,
+       -80
+      ]
+     ],
+     "stroke": "$steam",
+     "width": 3.5,
+     "smooth": true
+    },
+    {
+     "shape": "line",
+     "points": [
+      [
+       2,
+       -56
+      ],
+      [
+       -2,
+       -64
+      ],
+      [
+       4,
+       -72
+      ],
+      [
+       0,
+       -80
+      ]
+     ],
+     "stroke": "$steam_edge",
+     "width": 6.5,
+     "smooth": true
+    },
+    {
+     "shape": "line",
+     "points": [
+      [
+       2,
+       -56
+      ],
+      [
+       -2,
+       -64
+      ],
+      [
+       4,
+       -72
+      ],
+      [
+       0,
+       -80
+      ]
+     ],
+     "stroke": "$steam",
+     "width": 3.5,
+     "smooth": true
+    },
+    {
+     "shape": "line",
+     "points": [
+      [
+       14,
+       -56
+      ],
+      [
+       10,
+       -64
+      ],
+      [
+       16,
+       -72
+      ],
+      [
+       12,
+       -80
+      ]
+     ],
+     "stroke": "$steam_edge",
+     "width": 6.5,
+     "smooth": true
+    },
+    {
+     "shape": "line",
+     "points": [
+      [
+       14,
+       -56
+      ],
+      [
+       10,
+       -64
+      ],
+      [
+       16,
+       -72
+      ],
+      [
+       12,
+       -80
+      ]
+     ],
+     "stroke": "$steam",
+     "width": 3.5,
+     "smooth": true
+    }
+   ],
+   "parent": "body",
+   "std": "prop",
+   "z": 2,
+   "lag": 0.1
+  }
+ ],
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "rounded",
+  "id": "hot_beverage",
+  "name": "hot beverage",
+  "emoji": "2615",
+  "group": "food_drink",
+  "subgroup": "drink",
+  "tags": [
+   "mug",
+   "coffee",
+   "tea",
+   "cup",
+   "drink",
+   "hot",
+   "beverage"
+  ],
+  "kind": "food",
+  "template": "object_rigid",
+  "size_cm": {
+   "h": 16,
+   "w": 13,
+   "d": 8.4
+  },
+  "ground": [
+   0,
+   0
+  ],
+  "drawn": "side",
+  "main": "mug",
+  "tier": 1,
+  "aliases": [
+   "coffee",
+   "tea",
+   "mug",
+   "cup of coffee",
+   "cup of tea"
+  ]
+ },
+ "description": "Rounded (picture-book) yellow mug of hot coffee with wavering steam (prop sways).",
+ "units": 2
+}

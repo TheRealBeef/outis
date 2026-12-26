@@ -1,0 +1,85 @@
+{
+  "_comment": "Starters removed from automation_starters.json. Review for updates (src/automations/review_updates.py) flags a saved automation whose prompt was made from one and proposes the replacement starter.",
+  "retired": [
+    {
+      "id": "tasks_overdue_sweep",
+      "title": "Overdue sweep",
+      "name": "Overdue sweep",
+      "prompt": "List my overdue tasks. For each, propose a realistic new due date (spread them out, at most 3 per day) and give the reason in a few words. Do not change any task; I will apply the dates I agree with. Result only. If nothing is overdue, call set_delivery quiet.",
+      "replacement": "brief_daily",
+      "section": "Overdue tasks"
+    },
+    {
+      "id": "home_birthdays",
+      "title": "Birthday reminders with gift ideas",
+      "name": "Birthdays",
+      "prompt": "Call find_entities with action upcoming and days {days}. Report only the birthdays and anniversaries exactly {days} days from today, and today's. For each: name, date, age or years if known and 3 gift ideas from what their entity (get) says they like. If there are none, call set_delivery quiet.",
+      "replacement": "brief_daily",
+      "section": "Birthdays"
+    },
+    {
+      "id": "tasks_habits",
+      "title": "Habit streaks",
+      "name": "Habit streaks",
+      "prompt": "From my tasks in the list or tag '{habits}', work out the current streak of each habit (consecutive days completed, today included) and which ones are not done yet today. One line per habit. Result only.",
+      "replacement": "brief_daily",
+      "section": "Habit streaks"
+    },
+    {
+      "id": "wiki_page_of_day",
+      "title": "Page of the day",
+      "name": "Page of the day",
+      "prompt": "Call find_wiki search with no query, before = the date 90 days ago (YYYY-MM-DD) and limit 20: the pages not updated since, oldest first. Pick one at random, read it and give a 5-line refresher: the title, its key points and one question to think about. Result only. If there are none, call set_delivery quiet.",
+      "replacement": "brief_daily",
+      "section": "Page of the day"
+    },
+    {
+      "id": "personal_on_this_day",
+      "title": "On this day",
+      "name": "On this day",
+      "prompt": "Find wiki pages, daily notes and memories from this calendar day in earlier years. Give a short 'on this day' list, one line each with the year. Result only. If there is nothing, call set_delivery quiet.",
+      "replacement": "brief_daily",
+      "section": "On this day"
+    },
+    {
+      "id": "tasks_plan_week",
+      "title": "Plan the week",
+      "name": "Plan the week",
+      "prompt": "Plan my coming week. List my open tasks due in the next 7 days and my calendar events, one short section per day. Flag clashes and overloaded days, and suggest a day for each undated task that looks important. Result only.",
+      "replacement": "brief_weekly",
+      "section": "Plan the week"
+    },
+    {
+      "id": "tasks_done_recap",
+      "title": "Done this week",
+      "name": "Done this week",
+      "prompt": "Recap the tasks I completed in the last 7 days, grouped by list, with a one-line summary on top (how many, what stood out). Result only.",
+      "replacement": "brief_weekly",
+      "section": "Done this week"
+    },
+    {
+      "id": "personal_reading_list",
+      "title": "Reading list",
+      "name": "Reading list picks",
+      "prompt": "From the links on the wiki page '{page}', pick 3 at random. For each: the title, one line on why it is worth reading now and roughly how long it takes. Result only.",
+      "replacement": "brief_weekly",
+      "section": "Reading list"
+    },
+    {
+      "id": "home_maintenance",
+      "title": "Maintenance reminders",
+      "name": "Maintenance reminders",
+      "prompt": "Read the wiki page '{page}' (jobs with an interval or a last-done date). List what is overdue or due in the next 14 days, soonest first, one line each. Result only. If nothing is due, call set_delivery quiet.",
+      "replacement": "brief_weekly",
+      "section": "Maintenance due"
+    },
+    {
+      "id": "wiki_stale_review",
+      "title": "Review old pages",
+      "name": "Review old pages",
+      "prompt": "Call find_wiki search with no query, before = the date 6 months ago (YYYY-MM-DD) and limit 20: the pages not updated since, oldest first. Keep at most 15. For each, suggest keep, update or archive with a reason of a few words. Change nothing. Result only. If there are none, call set_delivery quiet.",
+      "replacement": "brief_weekly",
+      "section": "Old wiki pages"
+    }
+  ]
+}

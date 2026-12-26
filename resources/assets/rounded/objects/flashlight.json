@@ -1,0 +1,571 @@
+{
+ "name": "Flashlight",
+ "kind": "object",
+ "colours": {
+  "case": "#e8443a",
+  "metal": "#b8c4d2",
+  "rubber": "#555a63",
+  "lens_off": "#dceaf6",
+  "lens_on": "#fff3a6",
+  "beam": "#ffd23f",
+  "line": "#5a1410"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    -25.0,
+    -47.55
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -67.56,
+       -23.59
+      ],
+      [
+       -67.39,
+       -35.32
+      ],
+      [
+       -57.35,
+       -43.91
+      ],
+      [
+       -47.22,
+       -52.4
+      ],
+      [
+       -37.09,
+       -60.9
+      ],
+      [
+       -26.96,
+       -69.4
+      ],
+      [
+       -16.83,
+       -77.9
+      ],
+      [
+       -6.7,
+       -86.39
+      ],
+      [
+       1.97,
+       -96.31
+      ],
+      [
+       8.11,
+       -108.01
+      ],
+      [
+       14.56,
+       -119.53
+      ],
+      [
+       23.77,
+       -128.95
+      ],
+      [
+       34.63,
+       -136.15
+      ],
+      [
+       45.0,
+       -129.04
+      ],
+      [
+       53.49,
+       -118.91
+      ],
+      [
+       61.99,
+       -108.78
+      ],
+      [
+       70.47,
+       -98.64
+      ],
+      [
+       70.02,
+       -86.94
+      ],
+      [
+       59.92,
+       -78.42
+      ],
+      [
+       48.35,
+       -72.14
+      ],
+      [
+       35.7,
+       -68.29
+      ],
+      [
+       23.38,
+       -63.58
+      ],
+      [
+       12.77,
+       -55.73
+      ],
+      [
+       2.64,
+       -47.24
+      ],
+      [
+       -7.49,
+       -38.74
+      ],
+      [
+       -17.62,
+       -30.24
+      ],
+      [
+       -27.75,
+       -21.75
+      ],
+      [
+       -37.88,
+       -13.25
+      ],
+      [
+       -48.77,
+       -6.16
+      ],
+      [
+       -59.06,
+       -13.46
+      ]
+     ],
+     "fill": "$case",
+     "smooth": true
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -50.65,
+       -12.77
+      ],
+      [
+       -45.27,
+       -21.41
+      ],
+      [
+       -36.48,
+       -28.79
+      ],
+      [
+       -27.68,
+       -36.17
+      ],
+      [
+       -18.88,
+       -43.55
+      ],
+      [
+       -10.09,
+       -50.92
+      ],
+      [
+       -1.29,
+       -58.3
+      ],
+      [
+       7.51,
+       -65.68
+      ],
+      [
+       16.51,
+       -72.78
+      ],
+      [
+       27.19,
+       -76.98
+      ],
+      [
+       37.99,
+       -80.88
+      ],
+      [
+       48.37,
+       -85.66
+      ],
+      [
+       57.18,
+       -93.01
+      ],
+      [
+       66.49,
+       -94.05
+      ],
+      [
+       61.92,
+       -85.23
+      ],
+      [
+       53.01,
+       -78.0
+      ],
+      [
+       42.27,
+       -74.07
+      ],
+      [
+       31.26,
+       -70.8
+      ],
+      [
+       20.45,
+       -67.02
+      ],
+      [
+       11.48,
+       -59.88
+      ],
+      [
+       2.68,
+       -52.5
+      ],
+      [
+       -6.11,
+       -45.12
+      ],
+      [
+       -14.91,
+       -37.74
+      ],
+      [
+       -23.71,
+       -30.36
+      ],
+      [
+       -32.5,
+       -22.98
+      ],
+      [
+       -41.3,
+       -15.6
+      ]
+     ],
+     "fill": "$case.shade",
+     "smooth": true,
+     "stroke": "none"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  },
+  {
+   "id": "prop",
+   "joint": [
+    54.67,
+    -114.4
+   ],
+   "shapes": [],
+   "parent": "body",
+   "std": "prop",
+   "z": -6,
+   "swaps": {
+    "on": {
+     "shapes": [
+      {
+       "shape": "poly",
+       "points": [
+        [
+         41.16,
+         -133.61
+        ],
+        [
+         85.78,
+         -226.66
+        ],
+        [
+         131.15,
+         -178.57
+        ],
+        [
+         170.63,
+         -125.54
+        ],
+        [
+         71.24,
+         -97.76
+        ]
+       ],
+       "fill": "$beam",
+       "smooth": false,
+       "stroke": "none",
+       "opacity": 0.28
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         41.16,
+         -133.61
+        ],
+        [
+         102.75,
+         -206.44
+        ],
+        [
+         131.15,
+         -178.57
+        ],
+        [
+         153.66,
+         -145.77
+        ],
+        [
+         71.24,
+         -97.76
+        ]
+       ],
+       "fill": "$beam",
+       "smooth": false,
+       "stroke": "none",
+       "opacity": 0.42
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "tail",
+   "joint": [
+    -54.11,
+    -23.12
+   ],
+   "shapes": [
+    {
+     "shape": "capsule",
+     "a": [
+      -56.63999999999999,
+      -21.0
+     ],
+     "b": [
+      -54.10999999999999,
+      -23.12
+     ],
+     "r": 21,
+     "r2": 21,
+     "fill": "$metal"
+    }
+   ],
+   "parent": "body",
+   "z": -1
+  },
+  {
+   "id": "switch",
+   "joint": [
+    -28.91,
+    -67.76
+   ],
+   "shapes": [
+    {
+     "shape": "capsule",
+     "a": [
+      -36.04999999999999,
+      -59.16
+     ],
+     "b": [
+      -19.19999999999999,
+      -73.3
+     ],
+     "r": 8,
+     "r2": 8,
+     "fill": "$rubber"
+    }
+   ],
+   "parent": "body",
+   "z": -2
+  },
+  {
+   "id": "grip",
+   "joint": [
+    -28.68,
+    -44.46
+   ],
+   "shapes": [],
+   "parent": "body",
+   "z": 0
+  },
+  {
+   "id": "bezel",
+   "joint": [
+    54.67,
+    -114.4
+   ],
+   "shapes": [
+    {
+     "shape": "ellipse",
+     "cx": 54.67,
+     "cy": -114.39999999999999,
+     "rx": 12,
+     "ry": 33,
+     "rotate": -40.0,
+     "fill": "$metal"
+    }
+   ],
+   "parent": "body",
+   "z": 1
+  },
+  {
+   "id": "screen",
+   "joint": [
+    54.67,
+    -114.4
+   ],
+   "shapes": [
+    {
+     "shape": "ellipse",
+     "cx": 56.97000000000001,
+     "cy": -116.32,
+     "rx": 8,
+     "ry": 26,
+     "rotate": -40.0,
+     "fill": "$lens_off",
+     "stroke": "none"
+    }
+   ],
+   "parent": "bezel",
+   "std": "screen",
+   "z": 2,
+   "swaps": {
+    "on": {
+     "shapes": [
+      {
+       "shape": "ellipse",
+       "cx": 56.97000000000001,
+       "cy": -116.32,
+       "rx": 8,
+       "ry": 26,
+       "rotate": -40.0,
+       "fill": "$lens_on",
+       "stroke": "none"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "glow",
+   "joint": [
+    54.67,
+    -114.4
+   ],
+   "shapes": [],
+   "parent": "body",
+   "z": -5,
+   "swaps": {
+    "on": {
+     "shapes": [
+      {
+       "shape": "circle",
+       "cx": 54.67,
+       "cy": -114.4,
+       "r": 44.2,
+       "fill": "#ffd84a",
+       "opacity": 0.12,
+       "stroke": "none"
+      },
+      {
+       "shape": "circle",
+       "cx": 54.67,
+       "cy": -114.4,
+       "r": 36.4,
+       "fill": "#ffd84a",
+       "opacity": 0.18,
+       "stroke": "none"
+      },
+      {
+       "shape": "circle",
+       "cx": 54.67,
+       "cy": -114.4,
+       "r": 29.9,
+       "fill": "#ffd84a",
+       "opacity": 0.26,
+       "stroke": "none"
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "rounded",
+  "id": "flashlight",
+  "name": "flashlight",
+  "emoji": "1F526",
+  "group": "objects",
+  "subgroup": "light & video",
+  "tags": [
+   "flashlight",
+   "torch",
+   "light",
+   "beam",
+   "lamp",
+   "search",
+   "dark",
+   "night",
+   "holdable"
+  ],
+  "kind": "object",
+  "template": "object_rigid",
+  "drawn": "side",
+  "main": "case",
+  "tier": 1,
+  "aliases": [
+   "torch",
+   "electric torch",
+   "hand torch"
+  ],
+  "size_cm": {
+   "h": 16.4,
+   "w": 18.1
+  }
+ },
+ "states": {
+  "off": {
+   "screen": {
+    "swap": "plain"
+   },
+   "prop": {
+    "swap": "plain"
+   }
+  },
+  "on": {
+   "screen": {
+    "swap": "on"
+   },
+   "prop": {
+    "swap": "on"
+   },
+   "glow": {
+    "swap": "on"
+   }
+  }
+ },
+ "variants": {
+  "colour": {
+   "black": {
+    "colours": {
+     "case": "#5d6370",
+     "line": "#22252b"
+    }
+   }
+  }
+ },
+ "description": "Rounded red hand flashlight (torch) leaning 40 degrees, lens up on the right, tail cap on the ground: one soft chunky hull, fat round bezel, flat with a soft shade band underneath; states off (pale lens, rest) and on (warm yellow lens, a pale yellow beam cone from the lens = the prop part, and a glow; flicker wavers it); colour variant black. Holdable: the drawing-less part 'grip' on the barrel is the hand point; attach it to a person with {\"to\": <person>, \"part\": \"hand_r\", \"point\": \"centre\"} (or a scene attaches the hand to the torch's 'grip').",
+ "units": 2
+}

@@ -1,0 +1,213 @@
+{
+ "key": "professional",
+ "label": "Professional",
+ "summary": "Clean clipart for office and explainer slides: realistic proportions, a thin tidy outline in one ink, thin colour edges, one hard shade and one gloss streak, a restrained palette; no long shadow, blur or gradient.",
+ "look": "Clean stock clipart for slides and explainers: tidy vector drawings with realistic proportions (people about 1 head : 6 body, real animal silhouettes, objects at real ratios), smooth contours, a thin tidy outline in one ink per asset and thin lines where the colour changes, a restrained palette (one muted-but-clean main hue per thing with a darker shade tone and a lighter tone), one hard-edged shade and one white gloss streak on round or shiny parts, one soft ground shadow ellipse. Small oval eyes with a catchlight. Unlike simple and rounded: realistic proportions, the thinnest outline, inner colour edges, gloss, a little more detail. No long shadows, no blur, no gradients, no texture.",
+ "signature": {
+  "rule": "Tell professional from the others without a label: realistic proportions, the thinnest outline with thin colour edges inside, a hard shade plus a white gloss streak, restrained colours: it looks like stock clipart on a slide.",
+  "shape": "smooth realistic contours at real ratios; tidy curves for living things, straight edges with small rounded corners for objects; hands with a thumb, shoes with a heel",
+  "outline": "thinnest (about 1.2% of the asset's size), one ink, plus thin inner lines where the colour changes (never seams between same-colour pieces)",
+  "shading": "two tones: one hard-edged $slot.shade on the far side / underside and one $slot.light or white gloss streak at the top left of round or shiny parts",
+  "proportions": "realistic: people about 1 head : 6 body with shoulders about 2 heads wide (never lanky), animals with their real silhouette, objects at real ratios"
+ },
+ "palette": {
+  "rule": "Restrained and tidy: one clean main hue per thing (from the item's agreed colours, items table) at this style's swatch, a little muted rather than candy-bright, with its $slot.shade and $slot.light tones, plus a light face / belly colour and a dark ink. Neutrals (silver, grey, white) only where the real thing is neutral.",
+  "max_colours": 10,
+  "saturation": [
+   0.25,
+   0.8
+  ],
+  "lightness": [
+   0.33,
+   0.72
+  ],
+  "swatches": {
+   "ink": "#262b33",
+   "red": "#c94a3f",
+   "orange": "#d9843a",
+   "yellow": "#e2b843",
+   "green": "#4e9a58",
+   "blue": "#3a7cc4",
+   "navy": "#2c4c7c",
+   "purple": "#7b5ea8",
+   "brown": "#975f3c",
+   "tan": "#cf9f6e",
+   "grey": "#9b9ea3",
+   "silver": "#c4cad1",
+   "skin": "#efc6a2",
+   "cream": "#f8efdc"
+  },
+  "neutral_main": 0.25
+ },
+ "outline": {
+  "rule": "Thin tidy silhouette outline (the thinnest of the styles) in ONE ink per asset (outline_colour $line: the colour slot \"line\" = the main hue darkened, about x0.4, never a neutral near-black unless the thing is neutral; the renderer lifts an ink that would melt on the dark theme and rims very dark fills). Thin inner lines (inner_lines) edge where the colour changes; for people and animals (inner_edges colour) only there: muzzle, inner ear, belly patch, sock, hand on sleeve, never the seams between overlapping body pieces (haunch, leg segments, tail pieces), so a figure never reads as jointed panels. A crease or fold is a thin $slot.shade fill shape (stroke none), never a line shape."
+ },
+ "shading": {
+  "tones": 2,
+  "rule": "Flat, clean shading: one $slot.shade shape on the far side / underside with a clean hard edge, and one gloss: a small $slot.light (or white) elongated streak at the top left of round or shiny parts (a head, an apple, a car body, a mug, a laptop lid). Light from the top left. No gradients, no blur, no rim light. Shade strips and tone shapes inside one colour area are stroke none (plants and objects get inner lines on every stroked shape), or merge same-colour pieces into one poly."
+ },
+ "proportions": {
+  "rule": "Realistic, tidy: people about 1 head : 6 body with a clear neck, shoulders about two heads wide and a torso that tapers to the hips (never lanky or stick-limbed); animals with their real silhouette, the head and eyes only a touch bigger; objects at real ratios, simplified to clean shapes.",
+  "people": "About 1 head : 6 body (head share 0.14-0.18). A visible neck about a third of the head wide, sloped shoulders about two heads wide (front view), a torso tapering to the hips, arms reaching mid-thigh with a slight elbow bend, hands with a thumb (a mitt with a separate thumb shape), legs as long as the torso plus head, shoes with a heel and a toe longer than the shoe is tall. Limbs taper (thigh wider than the shin), never sticks.",
+  "head_share": {
+   "biped": [
+    0.13,
+    0.19
+   ],
+   "quadruped": [
+    0.2,
+    0.38
+   ],
+   "bird": [
+    0.24,
+    0.44
+   ]
+  },
+  "head_share_age": {
+   "baby": [
+    0.24,
+    0.32
+   ],
+   "child": [
+    0.2,
+    0.26
+   ]
+  },
+  "eyes": "small oval, dark with one white catchlight (smaller than simple's / rounded's dots)",
+  "limbs": "clean tapered shapes at real proportions with rounded ends (thigh wider than shin); hands mitts with a thumb; paws one rounded shape",
+  "mouth_min": {
+   "width": 0.05,
+   "line": 0.01,
+   "width_head": 0.12,
+   "line_head": 0.03,
+   "ink_lightness": 0.5
+  }
+ },
+ "corners": {
+  "rule": "Clean: smooth curves for living things, straight edges with small rounded corners for objects; sharp polys fine for tidy straight edges.",
+  "sharp_polys": true
+ },
+ "detail": {
+  "rule": "Moderate-low: the silhouette, the main colour areas, one gloss highlight, a simple face; a few clean detail shapes on objects (buttons, panel lines, a keyboard). Nothing decorative.",
+  "max_parts": 30,
+  "max_shapes": 60,
+  "min_feature": 0.012
+ },
+ "texture": {
+  "rule": "None."
+ },
+ "render": {
+  "outline": "silhouette",
+  "outline_weight": 0.012,
+  "outline_colour": "$line",
+  "outline_lift": 1,
+  "inner_lines": 0.4,
+  "shade": "tone",
+  "shade_amount": 0.22,
+  "light": 315,
+  "ground_shadow": "ellipse"
+ },
+ "do": [
+  "crisp clean edges and a thin tidy outline",
+  "realistic proportions",
+  "one restrained main hue with its shade and light tones",
+  "one small gloss streak on round / shiny parts",
+  "tidy, symmetric where the thing is"
+ ],
+ "avoid": [
+  "long shadows",
+  "blur, gradients, soft glows",
+  "more than one ground shadow",
+  "candy-bright or muddy colours",
+  "big-head cartoon proportions (that is simple / rounded)",
+  "lanky stick limbs or a tiny torso",
+  "seams or inner lines between same-colour body pieces (jointed-panel look)",
+  "a different outline colour per part"
+ ],
+ "blink": true,
+ "kinds": {
+  "living": {
+   "kinds": [
+    "character",
+    "creature"
+   ],
+   "rule": "People and animals: one smooth silhouette with the colour areas edged, never jointed panels; the renderer edges only colour changes (inner_edges colour), so draw same-colour pieces as overlapping shapes of one slot and never fake an inner line with a line shape or stroke tricks. Details drawn inside a part (ear tip, sock, nose) are stroke none or a fill in a feature slot (belly, inner, muzzle, bib).",
+   "render": {
+    "inner_edges": "colour"
+   }
+  },
+  "plants": {
+   "kinds": [
+    "plant"
+   ],
+   "rule": "Plants: stems, blades and branches are chains of same-colour pieces; the renderer edges only colour changes (inner_edges colour), so a stem or blade never shows a seam at its joints; leaves, petals and bark keep their colour edges.",
+   "render": {
+    "inner_edges": "colour"
+   }
+  }
+ },
+ "pose_gain": {
+  "biped": {
+   "jump_front": {
+    "arm_upper_r": [
+     -0.9,
+     0
+    ],
+    "arm_upper_l": [
+     0.9,
+     0
+    ]
+   },
+   "jump_three_quarter": {
+    "arm_upper_l": [
+     -1,
+     0
+    ],
+    "arm_lower_l": [
+     -1,
+     0
+    ]
+   },
+   "wave": {
+    "arm_lower_r": [
+     0.55,
+     0
+    ]
+   },
+   "wave_front": {
+    "arm_upper_r": [
+     -0.8,
+     0
+    ],
+    "arm_lower_r": [
+     -1.0,
+     0
+    ]
+   }
+  }
+ },
+ "construction": {
+  "rule": "Build each body from the real thing's contour at real ratios, not from another style's outline.",
+  "living": "body = one smooth contour poly per mass (chest, belly, haunch) traced from the real silhouette; head at its real size with a real muzzle; limbs = tapered contours with a joint bend, thigh wider than shin; hands with a thumb, heeled shoes",
+  "objects": "clean contour polys at real ratios, straight edges with small rounded corners, colour areas as separate fills (the renderer edges them), one gloss streak",
+  "reference": [
+   "fox",
+   "bird",
+   "person",
+   "laptop",
+   "automobile",
+   "rabbit"
+  ]
+ },
+ "room": {
+  "rule": "Room shell (interiors): restrained real tones, thin edge lines, clear grout / seam lines, a soft light from the top left in fine stepped bands across the back wall and floor, side walls a shade darker.",
+  "edge": 0.0025,
+  "edge_ink": 0.5,
+  "tint": 0.25,
+  "pattern": 0.32,
+  "shade": 0.13,
+  "bands": 6,
+  "soft": false,
+  "contact": 0.0
+ }
+}

@@ -1,0 +1,118 @@
+# Sandbox: a separate container for the agent's shell, Python, LaTeX and video renders.
+#   COMPOSE_FILE=docker-compose.yml:docker/sandbox.yml
+# Setup and firewall: README.md. Not with docker/host-network.yml.
+services:
+  outis:
+    networks: [default, sandbox]
+    # The app joins the agent's group, so both can change workspace files.
+    group_add: ["1500"]
+    volumes:
+      - ${OUTIS_WORKSPACE_DIR:-./workspace}:/workspace:z
+    environment:
+      - OUTIS_SHELL_SSH_TARGET=agent@sandbox
+      - OUTIS_SHELL_SSH_PORT=2222
+      - OUTIS_SHELL_SSH_KEY=/app/.ssh/sandbox_ed25519
+      - OUTIS_SHELL_WORKDIR=/workspace
+      - OUTIS_SHELL_PKG_SSH_TARGET=pyadmin@sandbox
+      - OUTIS_SHELL_PKG_SSH_KEY=/app/.ssh/sandbox_pkg_ed25519
+      - OUTIS_SANDBOX_PYENV_ROOT=/srv/outis-pyenv
+      - OUTIS_WORKSPACE_DEFAULT=/workspace
+      - OUTIS_EGRESS_PROXY=http://${SANDBOX_PROXY_IP:-172.30.99.3}:8888
+    depends_on:
+      sandbox-setup:
+        condition: service_completed_successfully
+      sandbox:
+        condition: service_started
+
+  # Runs once per start: makes missing keys and folders, then exits.
+  sandbox-setup:
+    image: ${SANDBOX_IMAGE:-outis-sandbox:local}
+    build:
+      context: docker/sandbox
+    user: "0:0"
+    network_mode: none
+    environment:
+      - PUID=${PUID:-1000}
+      - PGID=${PGID:-1000}
+    volumes:
+      - ${APP_DATA_DIR:-./data}/ssh:/keys:z
+      - ${OUTIS_WORKSPACE_DIR:-./workspace}:/workspace:z
+      - sandbox-auth:/auth
+      - sandbox-sshd:/sshd
+      - sandbox-home:/home/agent
+    entrypoint: ["/bin/bash", "/usr/local/bin/outis-sandbox-setup"]
+    restart: "no"
+
+  sandbox:
+    image: ${SANDBOX_IMAGE:-outis-sandbox:local}
+    build:
+      context: docker/sandbox
+    read_only: true
+    tmpfs:
+      - /tmp:mode=1777,size=1g
+      - /run:mode=755,size=16m
+    volumes:
+      - ${OUTIS_WORKSPACE_DIR:-./workspace}:/workspace:z
+      - sandbox-home:/home/agent
+      - sandbox-auth:/etc/ssh/authorized_keys:ro
+      - sandbox-sshd:/etc/ssh/keys
+      - sandbox-pyenv:/srv/outis-pyenv
+    environment:
+      - OUTIS_FORGE_URL=${FORGEJO_URL:-}
+    cap_drop: [ALL]
+    # sshd needs these to switch to its two users; their shells get none.
+    cap_add: [SETUID, SETGID, SYS_CHROOT, CHOWN, AUDIT_WRITE]
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: ${SANDBOX_MEM_LIMIT:-4g}
+    cpus: ${SANDBOX_CPUS:-2}
+    pids_limit: ${SANDBOX_PIDS_LIMIT:-512}
+    networks:
+      sandbox:
+        ipv4_address: ${SANDBOX_IP:-172.30.99.10}
+    depends_on:
+      sandbox-setup:
+        condition: service_completed_successfully
+      egress-proxy:
+        condition: service_started
+    restart: unless-stopped
+
+  # The sandbox's only way out: HTTPS to the hosts in the allowlist.
+  egress-proxy:
+    image: ${EGRESS_IMAGE:-outis-egress:local}
+    build:
+      context: docker/egress-proxy
+    read_only: true
+    tmpfs:
+      - /tmp:mode=1777,size=1m
+    volumes:
+      - ${EGRESS_ALLOWLIST:-./docker/egress-proxy/allowlist}:/etc/tinyproxy/allowlist:ro,z
+    environment:
+      - EGRESS_ALLOW=${SANDBOX_SUBNET:-172.30.99.0/24}
+      - FORGEJO_URL=${FORGEJO_URL:-}
+      - FORGEJO_HOST=${FORGEJO_HOST:-}
+    extra_hosts:
+      - "${FORGEJO_HOST:-forgejo.invalid}:${FORGEJO_HOST_IP:-host-gateway}"
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 128m
+    pids_limit: 64
+    networks:
+      default: {}
+      sandbox:
+        ipv4_address: ${SANDBOX_PROXY_IP:-172.30.99.3}
+    restart: unless-stopped
+
+networks:
+  sandbox:
+    internal: true
+    ipam:
+      config:
+        - subnet: ${SANDBOX_SUBNET:-172.30.99.0/24}
+
+volumes:
+  sandbox-auth:
+  sandbox-sshd:
+  sandbox-home:
+  sandbox-pyenv:

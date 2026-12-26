@@ -1,0 +1,453 @@
+{
+ "name": "Flower",
+ "kind": "plant",
+ "colours": {
+  "petal": "#ffd23f",
+  "centre": "#e0782a",
+  "stem": "#5cc46a",
+  "line": "#5a4410"
+ },
+ "parts": [
+  {
+   "id": "stem_1",
+   "joint": [
+    0,
+    0
+   ],
+   "shapes": [
+    {
+     "shape": "capsule",
+     "a": [
+      0,
+      -5.0
+     ],
+     "b": [
+      1.2,
+      -62
+     ],
+     "r": 5.0,
+     "r2": 4.6,
+     "fill": "$stem"
+    }
+   ],
+   "std": "stem_1",
+   "z": 0
+  },
+  {
+   "id": "leaf",
+   "joint": [
+    0.5,
+    -24.36
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       0.5,
+       -24.36
+      ],
+      [
+       5.64,
+       -24.11
+      ],
+      [
+       9.97,
+       -24.83
+      ],
+      [
+       13.65,
+       -26.32
+      ],
+      [
+       16.68,
+       -28.58
+      ],
+      [
+       19.13,
+       -31.54
+      ],
+      [
+       21.12,
+       -35.05
+      ],
+      [
+       22.85,
+       -38.86
+      ],
+      [
+       24.57,
+       -42.69
+      ],
+      [
+       26.55,
+       -46.21
+      ],
+      [
+       22.73,
+       -44.89
+      ],
+      [
+       18.66,
+       -43.85
+      ],
+      [
+       14.61,
+       -42.81
+      ],
+      [
+       10.81,
+       -41.46
+      ],
+      [
+       7.47,
+       -39.57
+      ],
+      [
+       4.71,
+       -36.97
+      ],
+      [
+       2.61,
+       -33.6
+      ],
+      [
+       1.15,
+       -29.47
+      ]
+     ],
+     "fill": "$stem",
+     "smooth": true
+    }
+   ],
+   "parent": "stem_1",
+   "std": "leaf",
+   "z": 1,
+   "lag": 0.15
+  },
+  {
+   "id": "stem_2",
+   "joint": [
+    1.2,
+    -58
+   ],
+   "shapes": [
+    {
+     "shape": "capsule",
+     "a": [
+      1.2,
+      -54
+     ],
+     "b": [
+      4,
+      -102
+     ],
+     "r": 4.6,
+     "r2": 4.0,
+     "fill": "$stem"
+    }
+   ],
+   "parent": "stem_1",
+   "std": "stem_2",
+   "z": 0,
+   "lag": 0.1
+  },
+  {
+   "id": "bloom",
+   "joint": [
+    4,
+    -116
+   ],
+   "shapes": [
+    {
+     "shape": "ellipse",
+     "cx": 4.0,
+     "cy": -136.16,
+     "rx": 16.560000000000002,
+     "ry": 12.24,
+     "rotate": -90.0,
+     "fill": "$petal"
+    },
+    {
+     "shape": "ellipse",
+     "cx": 18.26,
+     "cy": -130.26,
+     "rx": 16.560000000000002,
+     "ry": 12.24,
+     "rotate": -45.0,
+     "fill": "$petal"
+    },
+    {
+     "shape": "ellipse",
+     "cx": 24.16,
+     "cy": -116.0,
+     "rx": 16.560000000000002,
+     "ry": 12.24,
+     "rotate": 0.0,
+     "fill": "$petal"
+    },
+    {
+     "shape": "ellipse",
+     "cx": 18.26,
+     "cy": -101.74,
+     "rx": 16.560000000000002,
+     "ry": 12.24,
+     "rotate": 45.0,
+     "fill": "$petal"
+    },
+    {
+     "shape": "ellipse",
+     "cx": 4.0,
+     "cy": -95.84,
+     "rx": 16.560000000000002,
+     "ry": 12.24,
+     "rotate": 90.0,
+     "fill": "$petal"
+    },
+    {
+     "shape": "ellipse",
+     "cx": -10.26,
+     "cy": -101.74,
+     "rx": 16.560000000000002,
+     "ry": 12.24,
+     "rotate": 135.0,
+     "fill": "$petal"
+    },
+    {
+     "shape": "ellipse",
+     "cx": -16.16,
+     "cy": -116.0,
+     "rx": 16.560000000000002,
+     "ry": 12.24,
+     "rotate": 180.0,
+     "fill": "$petal"
+    },
+    {
+     "shape": "ellipse",
+     "cx": -10.26,
+     "cy": -130.26,
+     "rx": 16.560000000000002,
+     "ry": 12.24,
+     "rotate": 225.0,
+     "fill": "$petal"
+    },
+    {
+     "shape": "circle",
+     "cx": 4,
+     "cy": -116,
+     "r": 14,
+     "fill": "$centre"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       15.75,
+       -120.28
+      ],
+      [
+       16.29,
+       -118.29
+      ],
+      [
+       16.5,
+       -116.24
+      ],
+      [
+       16.37,
+       -114.19
+      ],
+      [
+       15.9,
+       -112.18
+      ],
+      [
+       15.12,
+       -110.28
+      ],
+      [
+       14.03,
+       -108.54
+      ],
+      [
+       12.67,
+       -106.99
+      ],
+      [
+       11.07,
+       -105.69
+      ],
+      [
+       9.28,
+       -104.67
+      ],
+      [
+       7.35,
+       -103.96
+      ],
+      [
+       5.33,
+       -103.57
+      ],
+      [
+       3.27,
+       -103.52
+      ],
+      [
+       1.24,
+       -103.81
+      ],
+      [
+       -0.73,
+       -104.43
+      ],
+      [
+       -2.56,
+       -105.36
+      ],
+      [
+       -4.22,
+       -106.58
+      ],
+      [
+       -5.65,
+       -108.06
+      ],
+      [
+       -6.83,
+       -109.75
+      ],
+      [
+       -4.86,
+       -108.71
+      ],
+      [
+       -2.9,
+       -108.1
+      ],
+      [
+       -1.02,
+       -107.86
+      ],
+      [
+       0.7,
+       -107.93
+      ],
+      [
+       2.23,
+       -108.2
+      ],
+      [
+       3.57,
+       -108.6
+      ],
+      [
+       4.74,
+       -109.06
+      ],
+      [
+       5.8,
+       -109.54
+      ],
+      [
+       6.8,
+       -110.0
+      ],
+      [
+       7.8,
+       -110.47
+      ],
+      [
+       8.84,
+       -110.97
+      ],
+      [
+       9.94,
+       -111.58
+      ],
+      [
+       11.11,
+       -112.34
+      ],
+      [
+       12.3,
+       -113.34
+      ],
+      [
+       13.46,
+       -114.62
+      ],
+      [
+       14.49,
+       -116.2
+      ],
+      [
+       15.29,
+       -118.1
+      ]
+     ],
+     "fill": "$centre.shade",
+     "smooth": true,
+     "stroke": "none"
+    }
+   ],
+   "parent": "stem_2",
+   "std": "bloom",
+   "z": 2,
+   "lag": 0.2
+  }
+ ],
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "rounded",
+  "id": "flower",
+  "name": "flower",
+  "group": "animals_nature",
+  "subgroup": "plant-flower",
+  "tags": [
+   "flower",
+   "daisy",
+   "meadow",
+   "plant",
+   "nature"
+  ],
+  "kind": "plant",
+  "template": "plant",
+  "size_cm": 35,
+  "drawn": "side",
+  "main": "petal",
+  "aliases": [
+   "daisy",
+   "meadow flower",
+   "wildflower"
+  ]
+ },
+ "views": {
+  "side": {}
+ },
+ "merge_outline": [
+  "stem_1",
+  "stem_2",
+  "leaf"
+ ],
+ "variants": {
+  "colour": {
+   "white": {
+    "colours": {
+     "petal": "#fdfbf4"
+    }
+   },
+   "pink": {
+    "colours": {
+     "petal": "#ff8fa3",
+     "line": "#5a1a28"
+    }
+   }
+  }
+ },
+ "description": "Rounded daisy-like meadow flower, side view: fat oval petals round a button centre on a pill stem; stem_1 planted at the ground, leaf on it, stem_2 and the bloom trail as it sways; colour variants white / pink (yellow default).",
+ "units": 2
+}

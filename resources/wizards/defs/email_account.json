@@ -1,0 +1,158 @@
+{
+ "_comment": "Connect an email account (kind setup). The password is a secret question (never echoed, kept out of the dialog draft); finishers.js email_account tests IMAP and SMTP (POST /api/email/accounts/test) and adds the account turned on when both answer; when the test fails nothing is saved unless the user picks 'Save it turned off'.",
+ "id": "email_account",
+ "order": 60,
+ "title": "Connect an email account",
+ "kind": "setup",
+ "area": "email",
+ "description": "Pick your provider, sign in with an app password; the connection is tested and the account turned on when it works.",
+ "runs_in": "modal",
+ "available": true,
+ "steps": [
+  {
+   "id": "provider",
+   "label": "Provider",
+   "mode": "static",
+   "questions": [
+    {
+     "id": "provider",
+     "question": "Which provider?",
+     "kind": "cards",
+     "default": "Gmail",
+     "allow_note": false,
+     "options": [
+      {
+       "label": "Gmail",
+       "description": "Needs an app password (Google account, Security, App passwords)."
+      },
+      {
+       "label": "Outlook",
+       "description": "Microsoft 365 or Outlook.com."
+      },
+      {
+       "label": "Fastmail",
+       "description": "An app password from Fastmail settings."
+      },
+      {
+       "label": "iCloud",
+       "description": "An app-specific password from appleid.apple.com."
+      },
+      {
+       "label": "Other (IMAP)",
+       "description": "Any IMAP and SMTP server; you give the addresses."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "account",
+   "label": "Sign in",
+   "mode": "static",
+   "questions": [
+    {
+     "id": "address",
+     "question": "Email address",
+     "kind": "text",
+     "line": true,
+     "allow_note": false,
+     "placeholder": "you@example.com"
+    },
+    {
+     "id": "password",
+     "question": "Password or app password (stored encrypted, never shown again)",
+     "kind": "text",
+     "secret": true,
+     "allow_note": false
+    },
+    {
+     "id": "name",
+     "question": "Name for this account",
+     "kind": "text",
+     "line": true,
+     "default": "Personal",
+     "allow_note": false
+    },
+    {
+     "id": "display_name",
+     "question": "Your name on sent mail",
+     "kind": "text",
+     "line": true,
+     "required": false,
+     "allow_note": false
+    }
+   ]
+  },
+  {
+   "id": "servers",
+   "label": "Servers",
+   "mode": "static",
+   "when": {
+    "question": "provider",
+    "is": "Other (IMAP)"
+   },
+   "questions": [
+    {
+     "id": "imap_host",
+     "question": "IMAP server (incoming, port 993)",
+     "kind": "text",
+     "line": true,
+     "allow_note": false,
+     "placeholder": "imap.example.com"
+    },
+    {
+     "id": "smtp_host",
+     "question": "SMTP server (outgoing, port 465)",
+     "kind": "text",
+     "line": true,
+     "allow_note": false,
+     "placeholder": "smtp.example.com"
+    }
+   ]
+  },
+  {
+   "id": "review",
+   "label": "Review",
+   "mode": "review"
+  }
+ ],
+ "preview": {
+  "kind": "fields",
+  "title": "Email account",
+  "fields": [
+   {
+    "label": "Provider",
+    "from": "provider"
+   },
+   {
+    "label": "Address",
+    "from": "address"
+   },
+   {
+    "label": "Password",
+    "from": "password",
+    "secret": true
+   },
+   {
+    "label": "Name",
+    "from": "name"
+   },
+   {
+    "label": "Sender name",
+    "from": "display_name"
+   },
+   {
+    "label": "IMAP",
+    "from": "imap_host"
+   },
+   {
+    "label": "SMTP",
+    "from": "smtp_host"
+   }
+  ]
+ },
+ "finish": {
+  "handler": "email_account",
+  "label": "Test and connect"
+ }
+}

@@ -1,0 +1,401 @@
+{
+ "name": "Droplet",
+ "kind": "object",
+ "colours": {
+  "water": "#4fb0f0",
+  "line": "#1d5e8e"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0.0,
+    -46.0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -39.84,
+       -69.0
+      ],
+      [
+       -46.0,
+       -46.0
+      ],
+      [
+       -39.84,
+       -23.0
+      ],
+      [
+       -23.0,
+       -6.16
+      ],
+      [
+       0.0,
+       0.0
+      ],
+      [
+       23.0,
+       -6.16
+      ],
+      [
+       39.84,
+       -23.0
+      ],
+      [
+       46.0,
+       -46.0
+      ],
+      [
+       39.84,
+       -69.0
+      ],
+      [
+       0.0,
+       -138.0
+      ]
+     ],
+     "fill": "$water",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -8.71,
+       -2.33
+      ],
+      [
+       0.0,
+       0.0
+      ],
+      [
+       23.0,
+       -6.16
+      ],
+      [
+       39.84,
+       -23.0
+      ],
+      [
+       46.0,
+       -46.0
+      ],
+      [
+       43.67,
+       -54.71
+      ]
+     ],
+     "fill": "$water.shade",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "std": "body",
+   "z": 0,
+   "swaps": {
+    "none": {
+     "shapes": []
+    }
+   }
+  },
+  {
+   "id": "splash",
+   "joint": [
+    0.0,
+    0.0
+   ],
+   "parent": "body",
+   "z": 1,
+   "shapes": [],
+   "swaps": {
+    "on": {
+     "shapes": [
+      {
+       "shape": "poly",
+       "points": [
+        [
+         66.0,
+         -13.0
+        ],
+        [
+         53.4,
+         -5.36
+        ],
+        [
+         20.4,
+         -0.64
+        ],
+        [
+         -20.4,
+         -0.64
+        ],
+        [
+         -53.4,
+         -5.36
+        ],
+        [
+         -66.0,
+         -13.0
+        ],
+        [
+         -53.4,
+         -20.64
+        ],
+        [
+         -20.4,
+         -25.36
+        ],
+        [
+         20.4,
+         -25.36
+        ],
+        [
+         53.4,
+         -20.64
+        ]
+       ],
+       "fill": "$water",
+       "smooth": false
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -40.39,
+         -68.62
+        ],
+        [
+         -46.3,
+         -76.45
+        ],
+        [
+         -56.09,
+         -77.18
+        ],
+        [
+         -63.1,
+         -70.3
+        ],
+        [
+         -62.55,
+         -60.5
+        ],
+        [
+         -54.84,
+         -54.44
+        ],
+        [
+         -36.17,
+         -49.86
+        ]
+       ],
+       "fill": "$water",
+       "smooth": false
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -6.75,
+         -95.49
+        ],
+        [
+         -7.86,
+         -106.98
+        ],
+        [
+         -17.23,
+         -113.72
+        ],
+        [
+         -28.48,
+         -111.14
+        ],
+        [
+         -33.97,
+         -100.98
+        ],
+        [
+         -29.95,
+         -90.15
+        ],
+        [
+         -14.04,
+         -74.08
+        ]
+       ],
+       "fill": "$water",
+       "smooth": false
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         30.66,
+         -86.84
+        ],
+        [
+         34.59,
+         -96.46
+        ],
+        [
+         29.96,
+         -105.76
+        ],
+        [
+         19.92,
+         -108.43
+        ],
+        [
+         11.29,
+         -102.64
+        ],
+        [
+         9.94,
+         -92.33
+        ],
+        [
+         15.87,
+         -72.86
+        ]
+       ],
+       "fill": "$water",
+       "smooth": false
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         56.03,
+         -50.99
+        ],
+        [
+         63.62,
+         -56.26
+        ],
+        [
+         64.66,
+         -65.44
+        ],
+        [
+         58.45,
+         -72.28
+        ],
+        [
+         49.22,
+         -72.13
+        ],
+        [
+         43.24,
+         -65.09
+        ],
+        [
+         38.24,
+         -47.7
+        ]
+       ],
+       "fill": "$water",
+       "smooth": false
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         64.35,
+         -12.0
+        ],
+        [
+         53.4,
+         -5.36
+        ],
+        [
+         20.4,
+         -0.64
+        ],
+        [
+         -20.4,
+         -0.64
+        ],
+        [
+         -53.4,
+         -5.36
+        ],
+        [
+         -64.35,
+         -12.0
+        ]
+       ],
+       "fill": "$water.shade",
+       "smooth": false,
+       "stroke": "none"
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "simple",
+  "size_cm": {
+   "h": 40,
+   "w": 26.7
+  },
+  "id": "droplet",
+  "name": "droplet",
+  "emoji": "1F4A7",
+  "group": "travel_places",
+  "subgroup": "sky & weather",
+  "tags": [
+   "droplet",
+   "drop",
+   "raindrop",
+   "water",
+   "rain",
+   "wet",
+   "drip",
+   "weather",
+   "liquid"
+  ],
+  "kind": "prop",
+  "template": "object_rigid",
+  "drawn": "side",
+  "main": "water",
+  "tier": 1,
+  "aliases": [
+   "water drop",
+   "drop of water",
+   "raindrop"
+  ]
+ },
+ "states": {
+  "drop": {
+   "body": {
+    "swap": "plain"
+   },
+   "splash": {
+    "swap": "plain",
+    "scale_x": 0.1,
+    "scale_y": 0.1
+   }
+  },
+  "splash": {
+   "body": {
+    "swap": "none"
+   },
+   "splash": {
+    "swap": "on",
+    "scale_x": 1.0,
+    "scale_y": 1.0
+   }
+  }
+ },
+ "description": "Simple droplet: one faceted drop with a straight-chord shade, round end down, tip up. One piece: its own motion drop drops it straight from above (float / drift move it too). States drop (rest) and splash (a flat puddle with small drops leaping out grows from the landing point: play it when the drop lands). No face, no ground shadow. Stage size h 40 cm: scale it in the scene.",
+ "units": 2
+}

@@ -1,0 +1,206 @@
+{
+ "name": "Ceiling lamp",
+ "kind": "object",
+ "colours": {
+  "shade": "#3d8bff",
+  "cord": "#555a63",
+  "bulb": "#fff3dc",
+  "line": "#24508f"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0.0,
+    0.0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -2.0,
+       -144
+      ],
+      [
+       2.0,
+       -144
+      ],
+      [
+       2.0,
+       -40
+      ],
+      [
+       -2.0,
+       -40
+      ]
+     ],
+     "fill": "$cord",
+     "smooth": false
+    },
+    {
+     "shape": "ellipse",
+     "cx": 0.0,
+     "cy": -8,
+     "rx": 16.32,
+     "ry": 9,
+     "rotate": 0,
+     "fill": "$bulb"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -48.0,
+       -4
+      ],
+      [
+       48.0,
+       -4
+      ],
+      [
+       28.799999999999997,
+       -33.0
+      ],
+      [
+       11.52,
+       -44
+      ],
+      [
+       -11.52,
+       -44
+      ],
+      [
+       -28.799999999999997,
+       -33.0
+      ]
+     ],
+     "fill": "$shade",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       7.68,
+       -42
+      ],
+      [
+       24.96,
+       -33.0
+      ],
+      [
+       44.160000000000004,
+       -6
+      ],
+      [
+       19.200000000000003,
+       -6
+      ]
+     ],
+     "fill": "$shade.shade",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  },
+  {
+   "id": "light",
+   "joint": [
+    0.0,
+    -4
+   ],
+   "shapes": [],
+   "parent": "body",
+   "z": -1
+  },
+  {
+   "id": "glow",
+   "joint": [
+    0.0,
+    6
+   ],
+   "shapes": [],
+   "parent": "light",
+   "z": -5,
+   "swaps": {
+    "on": {
+     "shapes": [
+      {
+       "shape": "circle",
+       "cx": 0.0,
+       "cy": 6,
+       "r": 65.28,
+       "fill": "#ffe27a",
+       "opacity": 0.12,
+       "stroke": "none"
+      },
+      {
+       "shape": "circle",
+       "cx": 0.0,
+       "cy": 6,
+       "r": 53.76,
+       "fill": "#ffe27a",
+       "opacity": 0.18,
+       "stroke": "none"
+      },
+      {
+       "shape": "circle",
+       "cx": 0.0,
+       "cy": 6,
+       "r": 44.16,
+       "fill": "#ffe27a",
+       "opacity": 0.26,
+       "stroke": "none"
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "units": 2,
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "simple",
+  "id": "ceiling_lamp",
+  "name": "ceiling lamp",
+  "group": "objects",
+  "subgroup": "household",
+  "tags": [
+   "ceiling lamp",
+   "pendant",
+   "lamp",
+   "light",
+   "ceiling light",
+   "fixture"
+  ],
+  "kind": "object",
+  "template": "object_rigid",
+  "size_cm": {
+   "h": 60,
+   "w": 40
+  },
+  "drawn": "front",
+  "main": "shade",
+  "tier": 2,
+  "aliases": [
+   "pendant lamp",
+   "ceiling light",
+   "hanging lamp"
+  ],
+  "shadow": "none"
+ },
+ "states": {
+  "on": {},
+  "off": {}
+ },
+ "views": {
+  "front": {}
+ },
+ "description": "Simple pendant ceiling lamp seen front-on: a dark cord from the top, a blue dome shade, a cream bulb under it; state on glows. Room fixture: the ceiling slot."
+}

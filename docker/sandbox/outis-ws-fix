@@ -1,0 +1,11 @@
+#!/bin/sh
+# outis-ws-fix [folder] [marker]: give the workspace group (1500) rw on the
+# caller's own entries under folder (default /workspace), folders rwx + setgid;
+# with marker, only entries changed since it. Outis runs the same find inline
+# after each agent command (src/sandbox/remote_shell.ws_fix_command); this
+# copy is for hand use.
+root=${1:-/workspace}; marker=${2:-}
+exec find "$root" -xdev -path /workspace/.outis -prune -o -user "$(id -u)" ! -type l \
+  ${marker:+-cnewer "$marker"} \( \
+  -type d \( ! -group 1500 -o ! -perm -2070 \) -exec chgrp 1500 {} + -exec chmod g+rwxs {} + -o \
+  ! -type d \( ! -group 1500 -o ! -perm -g+rw \) -exec chgrp 1500 {} + -exec chmod g+rwX {} + \)

@@ -1,0 +1,574 @@
+{
+ "name": "Candle",
+ "kind": "object",
+ "colours": {
+  "wax": "#fff3dc",
+  "brass": "#f0b040",
+  "wick": "#5d4037",
+  "flame": "#ff9a2e",
+  "flame_core": "#ffd23f",
+  "line": "#8a6232"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0,
+    0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -50,
+       -12
+      ],
+      [
+       50,
+       -12
+      ],
+      [
+       44,
+       0
+      ],
+      [
+       -44,
+       0
+      ]
+     ],
+     "fill": "$brass",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       38.8,
+       -22.6
+      ],
+      [
+       71.8,
+       -22.6
+      ],
+      [
+       74.8,
+       -19.6
+      ],
+      [
+       74.8,
+       -4.6000000000000005
+      ],
+      [
+       69.8,
+       -0.6000000000000005
+      ],
+      [
+       56.8,
+       -0.6000000000000005
+      ],
+      [
+       56.8,
+       -7.800000000000001
+      ],
+      [
+       64.8,
+       -7.800000000000001
+      ],
+      [
+       64.8,
+       -14.600000000000001
+      ],
+      [
+       38.8,
+       -14.600000000000001
+      ]
+     ],
+     "fill": "$brass",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -25,
+       -22
+      ],
+      [
+       25,
+       -22
+      ],
+      [
+       25,
+       -11
+      ],
+      [
+       -25,
+       -11
+      ]
+     ],
+     "fill": "$brass",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       30.0,
+       -12.0
+      ],
+      [
+       50,
+       -12
+      ],
+      [
+       44,
+       0
+      ],
+      [
+       5.0,
+       0.0
+      ]
+     ],
+     "fill": "$brass.shade",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  },
+  {
+   "id": "wax",
+   "joint": [
+    0,
+    -16
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -20,
+       -18
+      ],
+      [
+       -20,
+       -108
+      ],
+      [
+       -17,
+       -110
+      ],
+      [
+       17,
+       -110
+      ],
+      [
+       20,
+       -108
+      ],
+      [
+       20,
+       -18
+      ]
+     ],
+     "fill": "$wax",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       3.0,
+       -18.0
+      ],
+      [
+       9.42,
+       -110.0
+      ],
+      [
+       17,
+       -110
+      ],
+      [
+       20,
+       -108
+      ],
+      [
+       20,
+       -18
+      ]
+     ],
+     "fill": "$wax.shade",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": -1
+  },
+  {
+   "id": "wick",
+   "joint": [
+    0,
+    -110
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -2.6,
+       -106
+      ],
+      [
+       2.6,
+       -106
+      ],
+      [
+       2.2,
+       -119
+      ],
+      [
+       -2.2,
+       -119
+      ]
+     ],
+     "fill": "$wick",
+     "smooth": false
+    }
+   ],
+   "parent": "wax",
+   "z": -2
+  },
+  {
+   "id": "prop",
+   "joint": [
+    0,
+    -117
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       0,
+       -147
+      ],
+      [
+       7.15,
+       -136.8
+      ],
+      [
+       13,
+       -125.92
+      ],
+      [
+       10.4,
+       -115.72
+      ],
+      [
+       3.9,
+       -112
+      ],
+      [
+       -3.9,
+       -112
+      ],
+      [
+       -10.4,
+       -115.72
+      ],
+      [
+       -13,
+       -125.92
+      ],
+      [
+       -7.15,
+       -136.8
+      ]
+     ],
+     "fill": "$flame",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       0,
+       -133.7
+      ],
+      [
+       3.575,
+       -128.08999999999997
+      ],
+      [
+       6.5,
+       -122.106
+      ],
+      [
+       5.2,
+       -116.496
+      ],
+      [
+       1.95,
+       -114
+      ],
+      [
+       -1.95,
+       -114
+      ],
+      [
+       -5.2,
+       -116.496
+      ],
+      [
+       -6.5,
+       -122.106
+      ],
+      [
+       -3.575,
+       -128.08999999999997
+      ]
+     ],
+     "fill": "$flame_core",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "wax",
+   "std": "prop",
+   "z": 1,
+   "swaps": {
+    "out": {
+     "shapes": []
+    }
+   }
+  },
+  {
+   "id": "glow",
+   "joint": [
+    0,
+    -131.9
+   ],
+   "shapes": [],
+   "parent": "body",
+   "z": -5,
+   "swaps": {
+    "on": {
+     "shapes": [
+      {
+       "shape": "circle",
+       "cx": 0,
+       "cy": -131.9,
+       "r": 37.57,
+       "fill": "#ffcf3a",
+       "opacity": 0.12,
+       "stroke": "none"
+      },
+      {
+       "shape": "circle",
+       "cx": 0,
+       "cy": -131.9,
+       "r": 30.94,
+       "fill": "#ffcf3a",
+       "opacity": 0.18,
+       "stroke": "none"
+      },
+      {
+       "shape": "circle",
+       "cx": 0,
+       "cy": -131.9,
+       "r": 25.41,
+       "fill": "#ffcf3a",
+       "opacity": 0.26,
+       "stroke": "none"
+      },
+      {
+       "shape": "capsule",
+       "a": [
+        0.0,
+        -160.63
+       ],
+       "b": [
+        0.0,
+        -170.57
+       ],
+       "r": 1.55,
+       "r2": 0.93,
+       "fill": "#ffcf3a",
+       "opacity": 0.55,
+       "stroke": "none"
+      },
+      {
+       "shape": "capsule",
+       "a": [
+        20.32,
+        -152.22
+       ],
+       "b": [
+        27.35,
+        -159.25
+       ],
+       "r": 1.55,
+       "r2": 0.93,
+       "fill": "#ffcf3a",
+       "opacity": 0.55,
+       "stroke": "none"
+      },
+      {
+       "shape": "capsule",
+       "a": [
+        28.73,
+        -131.9
+       ],
+       "b": [
+        38.67,
+        -131.9
+       ],
+       "r": 1.55,
+       "r2": 0.93,
+       "fill": "#ffcf3a",
+       "opacity": 0.55,
+       "stroke": "none"
+      },
+      {
+       "shape": "capsule",
+       "a": [
+        20.32,
+        -111.58
+       ],
+       "b": [
+        27.35,
+        -104.55
+       ],
+       "r": 1.55,
+       "r2": 0.93,
+       "fill": "#ffcf3a",
+       "opacity": 0.55,
+       "stroke": "none"
+      },
+      {
+       "shape": "capsule",
+       "a": [
+        0.0,
+        -103.17
+       ],
+       "b": [
+        0.0,
+        -93.23
+       ],
+       "r": 1.55,
+       "r2": 0.93,
+       "fill": "#ffcf3a",
+       "opacity": 0.55,
+       "stroke": "none"
+      },
+      {
+       "shape": "capsule",
+       "a": [
+        -20.32,
+        -111.58
+       ],
+       "b": [
+        -27.35,
+        -104.55
+       ],
+       "r": 1.55,
+       "r2": 0.93,
+       "fill": "#ffcf3a",
+       "opacity": 0.55,
+       "stroke": "none"
+      },
+      {
+       "shape": "capsule",
+       "a": [
+        -28.73,
+        -131.9
+       ],
+       "b": [
+        -38.67,
+        -131.9
+       ],
+       "r": 1.55,
+       "r2": 0.93,
+       "fill": "#ffcf3a",
+       "opacity": 0.55,
+       "stroke": "none"
+      },
+      {
+       "shape": "capsule",
+       "a": [
+        -20.32,
+        -152.22
+       ],
+       "b": [
+        -27.35,
+        -159.25
+       ],
+       "r": 1.55,
+       "r2": 0.93,
+       "fill": "#ffcf3a",
+       "opacity": 0.55,
+       "stroke": "none"
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "simple",
+  "id": "candle",
+  "name": "candle",
+  "emoji": "1F56F FE0F",
+  "group": "objects",
+  "subgroup": "light & video",
+  "tags": [
+   "candle",
+   "candlelight",
+   "flame",
+   "light",
+   "wax",
+   "candlestick"
+  ],
+  "kind": "object",
+  "template": "object_rigid",
+  "size_cm": {
+   "h": 18,
+   "w": 15
+  },
+  "drawn": "side",
+  "main": "wax",
+  "tier": 1,
+  "aliases": [
+   "candlelight",
+   "candlestick"
+  ]
+ },
+ "views": {
+  "side": {}
+ },
+ "states": {
+  "lit": {
+   "prop": {
+    "swap": "plain"
+   },
+   "glow": {
+    "swap": "on"
+   }
+  },
+  "out": {
+   "prop": {
+    "swap": "out"
+   }
+  }
+ },
+ "description": "Simple candle, side view: a straight-sided cream wax candle in a brass dish holder with a ring handle; states lit (flame, glow) / out (wick only).",
+ "units": 2
+}

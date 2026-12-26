@@ -1,0 +1,34 @@
+{
+  "area": "web",
+  "_comment": "Web search and web_fetch (digest) through WebExplorer; live only (the internet).",
+  "scenarios": [
+    {
+      "id": "web_search_official_site",
+      "title": "Web search for a site",
+      "live_only": true,
+      "turns": [
+        {
+          "message": "Search the web for the official Python website and give me its address.",
+          "expect": {
+            "tools_any": ["web_search"],
+            "response_any": ["python.org"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "web_digest_two_pages",
+      "title": "Digest two pages",
+      "live_only": true,
+      "turns": [
+        {
+          "message": "Read https://devguide.python.org/versions/ and https://www.python.org/downloads/ together and tell me what both say about the newest Python release.",
+          "expect": {
+            "tools_any": ["web_fetch"],
+            "response_any": ["python 3."]
+          }
+        }
+      ]
+    }
+  ]
+}

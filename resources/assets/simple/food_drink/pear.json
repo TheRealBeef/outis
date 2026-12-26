@@ -1,0 +1,232 @@
+{
+ "name": "Pear",
+ "kind": "object",
+ "colours": {
+  "pear": "#a6d63a",
+  "stem": "#a8703a",
+  "leaf": "#3fae4f",
+  "line": "#5f7a22"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0,
+    0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -4.0,
+       -118.0
+      ],
+      [
+       6.59,
+       -113.51
+      ],
+      [
+       16.44,
+       -100.72
+      ],
+      [
+       26.06,
+       -81.58
+      ],
+      [
+       38.99,
+       -59.0
+      ],
+      [
+       43.24,
+       -36.42
+      ],
+      [
+       36.46,
+       -17.28
+      ],
+      [
+       23.13,
+       -4.49
+      ],
+      [
+       0.0,
+       -0.0
+      ],
+      [
+       -23.14,
+       -4.49
+      ],
+      [
+       -36.63,
+       -17.28
+      ],
+      [
+       -44.0,
+       -36.42
+      ],
+      [
+       -40.99,
+       -59.0
+      ],
+      [
+       -29.89,
+       -81.58
+      ],
+      [
+       -22.27,
+       -100.72
+      ],
+      [
+       -13.99,
+       -113.51
+      ]
+     ],
+     "fill": "$pear",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       31.78,
+       -71.6
+      ],
+      [
+       38.99,
+       -59.0
+      ],
+      [
+       43.24,
+       -36.42
+      ],
+      [
+       36.46,
+       -17.28
+      ],
+      [
+       23.13,
+       -4.49
+      ],
+      [
+       0.0,
+       -0.0
+      ],
+      [
+       -21.01,
+       -4.08
+      ]
+     ],
+     "fill": "$pear.shade",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  },
+  {
+   "id": "prop",
+   "joint": [
+    -4.0,
+    -115.0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -8.0,
+       -111.0
+      ],
+      [
+       0.0,
+       -111.0
+      ],
+      [
+       6.1,
+       -137.0
+      ],
+      [
+       1.2999999999999994,
+       -137.0
+      ]
+     ],
+     "fill": "$stem",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       0.46,
+       -124.9
+      ],
+      [
+       12.98,
+       -138.81
+      ],
+      [
+       34.7,
+       -136.02
+      ],
+      [
+       18.1,
+       -123.06
+      ]
+     ],
+     "fill": "$leaf",
+     "smooth": false
+    }
+   ],
+   "parent": "body",
+   "std": "prop",
+   "z": 2
+  }
+ ],
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "simple",
+  "size_cm": {
+   "h": 13,
+   "w": 8,
+   "d": 7
+  },
+  "id": "pear",
+  "name": "pear",
+  "emoji": "1F350",
+  "group": "food_drink",
+  "subgroup": "food-fruit",
+  "tier": 1,
+  "tags": [
+   "pear",
+   "fruit",
+   "food",
+   "green",
+   "healthy"
+  ],
+  "kind": "food",
+  "template": "object_rigid",
+  "drawn": "side",
+  "main": "pear"
+ },
+ "views": {
+  "side": {}
+ },
+ "variants": {
+  "colour": {
+   "yellow": {
+    "colours": {
+     "pear": "#ffd23f",
+     "line": "#8c6e12"
+    }
+   }
+  }
+ },
+ "description": "Simple pear, side view: a faceted bulb-and-neck body with one straight-chord shade, a quad stem and a kite leaf; the stem and leaf (prop) sway on the neck top; colour variant yellow (ripe; green-yellow default).",
+ "units": 2
+}

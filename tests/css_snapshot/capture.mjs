@@ -1,21 +1,13 @@
-// Computed-style capture for the CSS snapshot harness.
-//
-// Reads a capture job as JSON on stdin, drives headless Chromium over the
-// loopback static server, and writes the raw computed values as JSON on
-// stdout. Hashing, comparison and baseline storage live on the Python side
-// (scripts/css_snapshot.py) so there is exactly one canonicalisation.
-//
-// Determinism rules that matter here, because the digest is only useful if an
-// unchanged stylesheet always produces the same bytes:
-//   - active script elements are removed and script execution is blocked, so
-//     no app module can mutate the served shell's classes underneath us;
-//   - the theme/density classes are injected into the <html> tag *before* the
-//     first paint instead of toggled afterwards, so no CSS transition is ever
-//     mid-interpolation while getComputedStyle runs;
-//   - images, fonts and media are aborted: they cost time and change nothing
-//     in the pinned property set;
-//   - scrollbars are hidden, so a platform's scrollbar width cannot change the
-//     width that percentage and auto values resolve against.
+// Computed-style capture for the CSS snapshot harness. Reads a capture job as JSON on stdin, drives headless
+// Chromium over the loopback static server, and writes the raw computed values as JSON on stdout. Hashing,
+// comparison and baseline storage live on the Python side (scripts/dev/css_snapshot.py) so there is exactly one
+// canonicalisation. Determinism rules that matter here, because the digest is only useful if an unchanged
+// stylesheet always produces the same bytes: - active script elements are removed and script execution is blocked,
+// so no app module can mutate the served shell's classes underneath us; - the theme/density classes are injected
+// into the <html> tag *before* the first paint instead of toggled afterwards, so no CSS transition is ever
+// mid-interpolation while getComputedStyle runs; - images, fonts and media are aborted: they cost time and change
+// nothing in the pinned property set; - scrollbars are hidden, so a platform's scrollbar width cannot change the
+// width that percentage and auto values resolve against.
 
 import process from 'node:process';
 
@@ -29,10 +21,6 @@ function readStdin() {
   });
 }
 
-// Swap the first two blocks that declare `selector` at the same nesting level.
-// Used by the harness self-test: if reordering two conflicting declarations of
-// the same selector does not move the digest, the harness is not watching
-// anything worth watching.
 function swapRuleOccurrences(css, selector) {
   const blocks = [];
   let depth = 0;
@@ -55,9 +43,8 @@ function swapRuleOccurrences(css, selector) {
   }
   const matches = blocks.filter(b => b.selector === selector && b.end !== undefined);
   if (matches.length < 2) {
-    // The selector is not in this sheet, or appears once. The stylesheet is
-    // split across several files, so that is expected for most of them: the
-    // caller decides whether any sheet matched at all.
+    // The selector is not in this sheet, or appears once. The stylesheet is split across several files, so that is
+    // expected for most of them: the caller decides whether any sheet matched at all.
     return null;
   }
   const [a, b] = matches;
@@ -66,14 +53,6 @@ function swapRuleOccurrences(css, selector) {
   return css.slice(0, a.start) + textB + css.slice(a.end, b.start) + textA + css.slice(b.end);
 }
 
-// The whole measurement runs inside one page function: Playwright serialises
-// the function source, so anything it calls has to be declared inside it.
-//
-// buildBenchNode is a minimal selector-to-DOM builder for the bench page. It
-// supports descendant and child combinators over compound selectors made of a
-// tag, an id, classes and [attr=value] pairs - which is what the
-// high-redeclaration selectors in style.css are made of. Anything else is
-// reported as missing rather than silently benched as the wrong element.
 function pageMeasure(job) {
   function buildBenchNode(selector) {
     const parts = selector.split(/\s*>\s*|\s+/).filter(Boolean);
@@ -104,9 +83,6 @@ function pageMeasure(job) {
   }
 
   function readStyle(el, pseudo, properties, wantCustom, lineRelativeProperties = []) {
-    // Style/layout is flushed when querying animations. Sample CSS animations
-    // at the start, and settle transitions to their destination. WAAPI timing
-    // overrides leave animation/transition declarations in getComputedStyle.
     for (const animation of document.getAnimations()) {
       if (animation instanceof CSSTransition) animation.finish();
       else {
@@ -118,17 +94,12 @@ function pageMeasure(job) {
     const values = {};
     for (const prop of properties) {
       let value = cs.getPropertyValue(prop);
-      // Chromium on macOS serializes this alias as a quoted system-ui family;
-      // Linux preserves the alias spelling. Keep every other family and order.
       if (prop === 'font-family') {
         value = value.replace(/(^|,\s*)BlinkMacSystemFont(?=\s*(?:,|$))/g, '$1"system-ui"');
       }
       values[prop] = value;
     }
     if (lineRelativeProperties.length) {
-      // `normal` line-height uses the installed fallback font's metrics. Measure
-      // one lh with this element's font, then retain the authored line count
-      // rather than the platform's pixel height. Only inventory opt-ins use it.
       const ruler = document.createElement('div');
       ruler.style.cssText = 'all:initial;position:absolute;left:-10000px;height:1lh;';
       for (const prop of ['font-family', 'font-size', 'font-weight', 'font-style',
@@ -156,9 +127,6 @@ function pageMeasure(job) {
     return values;
   }
 
-  // Modals and menus ship hidden in the served markup. Revealing one element
-  // at a time - and putting the class back straight after - keeps each
-  // measurement independent of the others.
   function reveal(el) {
     const undo = [];
     let node = el;
@@ -185,8 +153,6 @@ function pageMeasure(job) {
     const el = document.querySelector(entry.selector);
     if (!el) { missing.push(entry.key); continue; }
     const restore = entry.unhide ? reveal(el) : null;
-    // Reading a layout property forces the style and layout pass before the
-    // computed values are read back.
     void document.body.offsetHeight;
     measured[entry.key] = readStyle(el, entry.pseudo, job.properties, !!entry.custom,
                                    entry.lineRelativeProperties || []);
@@ -210,13 +176,28 @@ function pageMeasure(job) {
   return { measured, missing };
 }
 
-// The bench page must load whatever the app shell loads. Once style.css is
-// split, the shell will pull in several ordered stylesheets and a bench that
-// kept linking style.css alone would measure a stylesheet the app no longer
-// serves on its own - and report the extraction as clean when it was not.
+// The bench page must load whatever the app shell loads.
 function stylesheetLinks(html) {
   const links = html.match(/<link\b[^>]*rel=["']stylesheet["'][^>]*>/gi) || [];
   return links.join('\n  ');
+}
+
+function captureConcurrency() {
+  const value = Number.parseInt(process.env.CSS_SNAPSHOT_CONCURRENCY || '', 10);
+  return Number.isFinite(value) && value > 0 ? value : 6;
+}
+
+async function mapLimit(items, limit, fn) {
+  const results = new Array(items.length);
+  let next = 0;
+  const worker = async () => {
+    while (next < items.length) {
+      const index = next++;
+      results[index] = await fn(items[index]);
+    }
+  };
+  await Promise.all(Array.from({ length: Math.min(limit, items.length) }, worker));
+  return results;
 }
 
 async function main() {
@@ -227,10 +208,10 @@ async function main() {
   const missing = {};
 
   try {
-    // Keep parsing separate from the page whose navigation is intercepted.
     const parser = await browser.newPage();
     await parser.route('**/*', route => route.abort());
     let swapped = 0;
+    const cssCache = new Map();
     for (const page of job.pages) {
       snapshot[page.name] = {};
       let shippedStylesheets = null;
@@ -240,7 +221,7 @@ async function main() {
         shippedStylesheets = stylesheetLinks(await source.text());
         if (!shippedStylesheets) throw new Error(`no stylesheet links found in ${page.stylesheetsFrom}`);
       }
-      for (const variant of job.variants) {
+      const measureVariant = async variant => {
         const context = await browser.newContext({
           viewport: { width: variant.width, height: variant.height },
           deviceScaleFactor: 1,
@@ -253,22 +234,27 @@ async function main() {
         });
         const tab = await context.newPage();
         const cdp = await context.newCDPSession(tab);
-        // Pin the UA standard font preference rather than overriding author
-        // CSS. macOS defaults to Times; Linux defaults to Times New Roman.
         await cdp.send('Page.setFontFamilies', { fontFamilies: { standard: 'Times New Roman' } });
 
-        // Registered first so the document/stylesheet handlers below win:
-        // Playwright matches the most recently registered route.
+        // Registered first so the document/stylesheet handlers below win: Playwright matches the most recently
+        // registered route.
         await tab.route('**/*', route => {
           const type = route.request().resourceType();
           if (type === 'image' || type === 'media' || type === 'font') return route.abort();
           return route.continue();
         });
 
+        await tab.route('**/static/**/*.css*', async route => {
+          const url = route.request().url();
+          if (!cssCache.has(url)) {
+            cssCache.set(url, route.fetch().then(async response => ({
+              status: response.status(), headers: response.headers(), body: await response.body(),
+            })));
+          }
+          await route.fulfill(await cssCache.get(url));
+        });
+
         if (job.swapRule) {
-          // The cascade is spread over several files, so find the one that
-          // actually holds two top-level blocks of the selector and rewrite
-          // only that one. Every other sheet passes through untouched.
           await tab.route('**/static/**/*.css*', async route => {
             const response = await route.fetch();
             const original = await response.text();
@@ -283,16 +269,12 @@ async function main() {
         await tab.route(`**${documentPath}`, async route => {
           const response = await route.fetch();
           let html = await response.text();
-          // Browser parsing handles HTML/SVG scripts and unusual end tags.
-          // The parsed document is inert; only the script-free shell is served.
           html = await parser.evaluate(source => {
             const doc = new DOMParser().parseFromString(source, 'text/html');
             doc.querySelectorAll('script').forEach(script => script.remove());
             const doctype = doc.doctype ? new XMLSerializer().serializeToString(doc.doctype) : '';
             return doctype + doc.documentElement.outerHTML;
           }, html);
-          // Focus states are outside this idle-state inventory. Autofocus can
-          // run after load, racing the measurement and changing outline-offset.
           html = html.replace(/(<[^>]*?)\sautofocus(?=[\s=>])(?:\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+))?/gi, '$1');
           if (shippedStylesheets !== null) {
             html = html.replace(/<link\b[^>]*rel=["']stylesheet["'][^>]*>/gi, '');
@@ -302,8 +284,6 @@ async function main() {
             .filter(Boolean).join(' ');
           html = html.replace(/<html\b([^>]*)>/i, (match, attrs) => `<html${attrs.replace(/\sclass="[^"]*"/i, '')} class="${classes}">`);
           const headers = response.headers();
-          // Also deny handlers or scripts exposed by serialization/re-parsing.
-          // Playwright evaluation still runs the CSS measurement functions.
           const scriptPolicy = "script-src 'none'";
           headers['content-security-policy'] = headers['content-security-policy']
             ? `${headers['content-security-policy']}, ${scriptPolicy}` : scriptPolicy;
@@ -320,10 +300,15 @@ async function main() {
           bench: page.bench || [],
           properties: job.properties,
         });
+        await context.close();
+        return result;
+      };
+      const results = await mapLimit(job.variants, captureConcurrency(), measureVariant);
+      job.variants.forEach((variant, index) => {
+        const result = results[index];
         snapshot[page.name][variant.name] = result.measured;
         if (result.missing.length) missing[`${page.name}/${variant.name}`] = result.missing;
-        await context.close();
-      }
+      });
     }
     if (job.swapRule && swapped === 0) {
       throw new Error(`swap-rule: no stylesheet had two top-level blocks for "${job.swapRule}"`);

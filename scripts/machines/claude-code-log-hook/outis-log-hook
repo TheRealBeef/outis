@@ -1,0 +1,242 @@
+#!/usr/bin/env python3
+"""Outis session log hook for Claude Code: posts a short session summary to Outis.
+
+Installed by the PC's owner; see README.md beside it. One script, three Claude Code hook events (stdin JSON
+from Claude Code):
+
+- SessionStart: remembers the folder's git HEAD (commits made later are listed with the summary).
+- Stop: keeps the session's last reply (``last_assistant_message``): the summary the session wrote.
+- SessionEnd: posts that reply (cut to ``max_chars``) with the folder, machine, session id and new commits.
+  Outis picks the project whose location on this machine holds the folder (or ``project`` / ``chat`` from the
+  config). Nothing is posted for a session that never replied.
+
+Config ~/.config/outis/log-hook.conf (yours, mode 0600; the hook refuses it otherwise), ``key = value``
+    lines: url = https://outis.example.lan        (Outis base URL; https) plain_http = outis.lan
+    (optional: this host may take plain http, e.g. on the LAN) token = outis_...
+
+The token goes only to ``url``: redirects are refused (never followed with the token), and plain http only
+when ``plain_http`` names that URL's host.
+Never fails the session: errors go to ~/.local/state/outis/log-hook.log; exit code is always 0.
+"""
+import json
+import os
+import re
+import socket
+import stat
+import subprocess
+import sys
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+
+CONFIG = os.path.join(os.path.expanduser("~"), ".config", "outis", "log-hook.conf")
+STATE_DIR = os.path.join(os.path.expanduser("~"), ".cache", "outis", "log-hook")
+LOG_FILE = os.path.join(os.path.expanduser("~"), ".local", "state", "outis", "log-hook.log")
+SESSION_RE = re.compile(r"[A-Za-z0-9][A-Za-z0-9._:-]{0,119}")
+MACHINE_RE = re.compile(r"[a-z0-9][a-z0-9_-]{0,31}")
+SHA_RE = re.compile(r"[0-9a-f]{40}")
+DEFAULT_MAX_CHARS = 3000
+HARD_MAX_CHARS = 8000
+MAX_COMMITS = 30
+HTTP_TIMEOUT = 10
+GIT_TIMEOUT = 5
+STATE_MAX_AGE = 14 * 86400
+
+
+def note(message):
+    try:
+        os.makedirs(os.path.dirname(LOG_FILE), mode=0o700, exist_ok=True)
+        with open(LOG_FILE, "a", encoding="utf-8") as fh:
+            fh.write(time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()) + " " + message + "\n")
+    except OSError:
+        pass
+
+
+def load_config(path=CONFIG):
+    """Dict of the config file; None when missing, not ours or readable by others."""
+    try:
+        st = os.stat(path)
+    except OSError:
+        return None
+    if st.st_uid != os.getuid() or st.st_mode & (stat.S_IRWXG | stat.S_IRWXO):
+        note(f"refused {path}: must be yours with mode 0600")
+        return None
+    out = {}
+    with open(path, encoding="utf-8") as fh:
+        for line in fh:
+            line = line.strip()
+            if not line or line.startswith("#") or "=" not in line:
+                continue
+            key, _sep, value = line.partition("=")
+            out[key.strip().lower()] = value.strip()
+    return out
+
+
+def machine_name(cfg):
+    name = (cfg.get("machine") or socket.gethostname().split(".")[0]).lower()
+    name = re.sub(r"[^a-z0-9_-]", "-", name).strip("-_")[:32]
+    return name if MACHINE_RE.fullmatch(name or "") else ""
+
+
+def state_path(session_id):
+    return os.path.join(STATE_DIR, session_id + ".json")
+
+
+def read_state(session_id):
+    try:
+        with open(state_path(session_id), encoding="utf-8") as fh:
+            data = json.load(fh)
+        return data if isinstance(data, dict) else {}
+    except (OSError, ValueError):
+        return {}
+
+
+def write_state(session_id, data):
+    os.makedirs(STATE_DIR, mode=0o700, exist_ok=True)
+    tmp = state_path(session_id) + ".tmp"
+    fd = os.open(tmp, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
+    with os.fdopen(fd, "w", encoding="utf-8") as fh:
+        json.dump(data, fh)
+    os.replace(tmp, state_path(session_id))
+
+
+def prune_state(now=None):
+    now = now or time.time()
+    try:
+        for name in os.listdir(STATE_DIR):
+            path = os.path.join(STATE_DIR, name)
+            if now - os.path.getmtime(path) > STATE_MAX_AGE:
+                os.unlink(path)
+    except OSError:
+        pass
+
+
+def git(cwd, *args):
+    try:
+        out = subprocess.run(["git", "-C", cwd, *args], capture_output=True, text=True, timeout=GIT_TIMEOUT)
+    except (OSError, subprocess.SubprocessError):
+        return ""
+    return out.stdout.strip() if out.returncode == 0 else ""
+
+
+def head(cwd):
+    sha = git(cwd, "rev-parse", "HEAD")
+    return sha if SHA_RE.fullmatch(sha) else ""
+
+
+def new_commits(cwd, start):
+    if not start:
+        return []
+    out = git(cwd, "rev-list", "--reverse", f"{start}..HEAD")
+    return [s for s in out.split() if SHA_RE.fullmatch(s)][-MAX_COMMITS:]
+
+
+def build_body(cfg, event, state):
+    text = (state.get("last") or "").strip()
+    if not text:
+        return None
+    try:
+        limit = min(int(cfg.get("max_chars") or DEFAULT_MAX_CHARS), HARD_MAX_CHARS)
+    except ValueError:
+        limit = DEFAULT_MAX_CHARS
+    if len(text) > limit:
+        text = text[:limit - 1].rstrip() + "…"
+    body = {"text": text, "machine": machine_name(cfg), "session": event.get("session_id") or ""}
+    cwd = state.get("cwd") or event.get("cwd") or ""
+    if cwd:
+        body["folder"] = cwd
+    commits = new_commits(cwd, state.get("head")) if cwd else []
+    if commits:
+        body["commits"] = commits
+    for key in ("project", "chat", "kind"):
+        if cfg.get(key):
+            body[key] = cfg[key]
+    return body
+
+
+class _NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        raise urllib.error.HTTPError(req.full_url, code, f"redirect to {newurl} refused (check url)", headers, fp)
+
+
+def url_problem(cfg):
+    """Why ``url`` may not carry the token, or ""."""
+    parts = urllib.parse.urlsplit(cfg.get("url") or "")
+    if parts.scheme == "https" and parts.hostname:
+        return ""
+    if parts.scheme == "http" and parts.hostname and \
+            parts.hostname.lower() == (cfg.get("plain_http") or "").strip().lower():
+        return ""
+    if parts.scheme == "http":
+        return f"url is plain http: use https, or set plain_http = {parts.hostname or ''} to allow this host"
+    return "url must be https://host"
+
+
+def send(cfg, body):
+    url = (cfg.get("url") or "").rstrip("/") + "/api/v1/log"
+    req = urllib.request.Request(url, data=json.dumps(body).encode(), method="POST", headers={
+        "Content-Type": "application/json", "Authorization": "Bearer " + cfg.get("token", "")})
+    opener = urllib.request.build_opener(_NoRedirect)
+    try:
+        with opener.open(req, timeout=HTTP_TIMEOUT) as resp:
+            return resp.status, resp.read(4096).decode("utf-8", "replace")
+    except urllib.error.HTTPError as exc:
+        return exc.code, (exc.read(4096) if exc.fp else b"").decode("utf-8", "replace") or str(exc.msg)
+
+
+def handle(event, cfg):
+    session_id = str(event.get("session_id") or "")
+    if not SESSION_RE.fullmatch(session_id):
+        return "no session id"
+    name = event.get("hook_event_name") or ""
+    if name == "SessionStart":
+        cwd = event.get("cwd") or os.getcwd()
+        write_state(session_id, {"cwd": cwd, "head": head(cwd), "last": ""})
+        prune_state()
+        return "started"
+    if name == "Stop":
+        state = read_state(session_id)
+        last = str(event.get("last_assistant_message") or "").strip()
+        if last:
+            state["last"] = last[:HARD_MAX_CHARS * 2]
+            state.setdefault("cwd", event.get("cwd") or "")
+            write_state(session_id, state)
+        return "kept"
+    if name == "SessionEnd":
+        state = read_state(session_id)
+        body = build_body(cfg, event, state)
+        if body is None:
+            return "nothing to post"
+        if not body["machine"] or not cfg.get("url") or not cfg.get("token"):
+            return "config lacks url, token or machine"
+        problem = url_problem(cfg)
+        if problem:
+            return "not posted: " + problem
+        status, text = send(cfg, body)
+        try:
+            os.unlink(state_path(session_id))
+        except OSError:
+            pass
+        return f"posted: {status} {text[:300]}"
+    return f"ignored event {name}"
+
+
+def main():
+    try:
+        event = json.load(sys.stdin)
+    except ValueError:
+        note("bad hook input")
+        return 0
+    cfg = load_config()
+    if cfg is None:
+        return 0
+    try:
+        note(handle(event if isinstance(event, dict) else {}, cfg))
+    except Exception as exc:  # never fail the session
+        note(f"error: {type(exc).__name__}: {exc}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -1,0 +1,197 @@
+{
+ "name": "Fridge",
+ "kind": "object",
+ "colours": {
+  "body": "#eef2f5",
+  "metal": "#b8c0c8",
+  "plinth": "#66707a",
+  "line": "#4a5662"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0.0,
+    0.0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -42.0,
+       -7
+      ],
+      [
+       42.0,
+       -7
+      ],
+      [
+       42.0,
+       0
+      ],
+      [
+       -42.0,
+       0
+      ]
+     ],
+     "fill": "$plinth",
+     "smooth": false
+    },
+    {
+     "shape": "rect",
+     "x": -46.0,
+     "y": -276,
+     "w": 92,
+     "h": 269,
+     "r": 5.52,
+     "fill": "$body.shade"
+    },
+    {
+     "shape": "rect",
+     "x": -41.0,
+     "y": -271,
+     "w": 82,
+     "h": 157.48,
+     "r": 4.92,
+     "fill": "$body"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       41.0,
+       -169.63
+      ],
+      [
+       41.0,
+       -113.52
+      ],
+      [
+       10.91,
+       -113.52
+      ]
+     ],
+     "fill": "$body.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -41.0,
+     "y": -108.52000000000001,
+     "w": 82,
+     "h": 96.52000000000001,
+     "r": 4.92,
+     "fill": "$body"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       41.0,
+       -46.34
+      ],
+      [
+       41.0,
+       -12.0
+      ],
+      [
+       11.55,
+       -12.0
+      ]
+     ],
+     "fill": "$body.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       26.5,
+       -171.52
+      ],
+      [
+       35.5,
+       -171.52
+      ],
+      [
+       35.5,
+       -123.52000000000001
+      ],
+      [
+       26.5,
+       -123.52000000000001
+      ]
+     ],
+     "fill": "$metal",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       26.5,
+       -96.52000000000001
+      ],
+      [
+       35.5,
+       -96.52000000000001
+      ],
+      [
+       35.5,
+       -60.52000000000001
+      ],
+      [
+       26.5,
+       -60.52000000000001
+      ]
+     ],
+     "fill": "$metal",
+     "smooth": false
+    }
+   ],
+   "std": "body",
+   "z": 0
+  }
+ ],
+ "units": 2,
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "simple",
+  "id": "fridge",
+  "name": "fridge",
+  "group": "objects",
+  "subgroup": "household",
+  "tags": [
+   "fridge",
+   "refrigerator",
+   "freezer",
+   "kitchen",
+   "appliance",
+   "fixture"
+  ],
+  "kind": "object",
+  "template": "object_rigid",
+  "size_cm": {
+   "h": 180,
+   "w": 60,
+   "d": 65
+  },
+  "drawn": "front",
+  "main": "body",
+  "tier": 2,
+  "aliases": [
+   "refrigerator",
+   "fridge freezer"
+  ]
+ },
+ "views": {
+  "front": {}
+ },
+ "description": "Simple fridge-freezer seen front-on: a tall white cabinet, the fridge door above the freezer door, steel handles by the gap. Room fixture: stands in a floor_back_* slot."
+}

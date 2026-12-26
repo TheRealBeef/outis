@@ -1,0 +1,911 @@
+{
+ "name": "Herb",
+ "kind": "plant",
+ "colours": {
+  "leaf": "#5cc46a",
+  "stem": "#4aa858",
+  "line": "#297032"
+ },
+ "parts": [
+  {
+   "id": "roots",
+   "joint": [
+    0,
+    0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -4.0,
+       0
+      ],
+      [
+       -4.0,
+       -14
+      ],
+      [
+       4.0,
+       -14
+      ],
+      [
+       4.0,
+       0
+      ]
+     ],
+     "fill": "$stem",
+     "smooth": false
+    }
+   ],
+   "z": 0
+  },
+  {
+   "id": "stem_1",
+   "joint": [
+    0,
+    -6
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -4.0,
+       -8
+      ],
+      [
+       -2.475,
+       -46
+      ],
+      [
+       4.475,
+       -46
+      ],
+      [
+       4.0,
+       -8
+      ]
+     ],
+     "fill": "$stem",
+     "smooth": false
+    }
+   ],
+   "parent": "roots",
+   "std": "stem_1",
+   "z": 0
+  },
+  {
+   "id": "stem_2",
+   "joint": [
+    1,
+    -40
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -2.475,
+       -41
+      ],
+      [
+       1.0499999999999998,
+       -88
+      ],
+      [
+       6.95,
+       -88
+      ],
+      [
+       4.475,
+       -41
+      ]
+     ],
+     "fill": "$stem",
+     "smooth": false
+    }
+   ],
+   "parent": "stem_1",
+   "std": "stem_2",
+   "z": 0,
+   "lag": 0.1
+  },
+  {
+   "id": "stem_3",
+   "joint": [
+    4,
+    -82
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       1.0499999999999998,
+       -83
+      ],
+      [
+       -0.5,
+       -130
+      ],
+      [
+       4.5,
+       -130
+      ],
+      [
+       6.95,
+       -83
+      ]
+     ],
+     "fill": "$stem",
+     "smooth": false
+    }
+   ],
+   "parent": "stem_2",
+   "std": "stem_3",
+   "z": 0,
+   "lag": 0.15
+  },
+  {
+   "id": "leaf_1a",
+   "joint": [
+    0,
+    -46
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       0.59,
+       -47.46
+      ],
+      [
+       -5.44,
+       -57.93
+      ],
+      [
+       -17.82,
+       -65.37
+      ],
+      [
+       -30.34,
+       -65.56
+      ],
+      [
+       -40.09,
+       -62.2
+      ],
+      [
+       -35.41,
+       -53.01
+      ],
+      [
+       -26.28,
+       -44.45
+      ],
+      [
+       -12.2,
+       -41.2
+      ],
+      [
+       -0.59,
+       -44.54
+      ]
+     ],
+     "fill": "$leaf",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       0.0,
+       -46.0
+      ],
+      [
+       -40.09,
+       -62.2
+      ],
+      [
+       -35.41,
+       -53.01
+      ],
+      [
+       -26.28,
+       -44.45
+      ],
+      [
+       -12.2,
+       -41.2
+      ],
+      [
+       -0.59,
+       -44.54
+      ]
+     ],
+     "fill": "$leaf.shade",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "stem_1",
+   "z": -1,
+   "lag": 0.2
+  },
+  {
+   "id": "leaf_1b",
+   "joint": [
+    2,
+    -46
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       2.63,
+       -44.44
+      ],
+      [
+       14.98,
+       -40.89
+      ],
+      [
+       29.95,
+       -44.35
+      ],
+      [
+       39.67,
+       -53.45
+      ],
+      [
+       44.65,
+       -63.23
+      ],
+      [
+       34.28,
+       -66.81
+      ],
+      [
+       20.96,
+       -66.6
+      ],
+      [
+       7.79,
+       -58.69
+      ],
+      [
+       1.37,
+       -47.56
+      ]
+     ],
+     "fill": "$leaf",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       2.0,
+       -46.0
+      ],
+      [
+       2.63,
+       -44.44
+      ],
+      [
+       14.98,
+       -40.89
+      ],
+      [
+       29.95,
+       -44.35
+      ],
+      [
+       39.67,
+       -53.45
+      ],
+      [
+       44.65,
+       -63.23
+      ],
+      [
+       44.65,
+       -63.23
+      ]
+     ],
+     "fill": "$leaf.shade",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "stem_1",
+   "z": 1,
+   "lag": 0.2
+  },
+  {
+   "id": "leaf_2a",
+   "joint": [
+    3,
+    -88
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       3.69,
+       -89.2
+      ],
+      [
+       -0.22,
+       -98.97
+      ],
+      [
+       -9.97,
+       -106.89
+      ],
+      [
+       -20.74,
+       -108.54
+      ],
+      [
+       -29.56,
+       -106.8
+      ],
+      [
+       -26.66,
+       -98.29
+      ],
+      [
+       -19.84,
+       -89.79
+      ],
+      [
+       -8.11,
+       -85.3
+      ],
+      [
+       2.31,
+       -86.8
+      ]
+     ],
+     "fill": "$leaf",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       3.0,
+       -88.0
+      ],
+      [
+       -29.56,
+       -106.79
+      ],
+      [
+       -26.66,
+       -98.29
+      ],
+      [
+       -19.84,
+       -89.79
+      ],
+      [
+       -8.11,
+       -85.3
+      ],
+      [
+       2.31,
+       -86.8
+      ]
+     ],
+     "fill": "$leaf.shade",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "stem_2",
+   "z": -1,
+   "lag": 0.25
+  },
+  {
+   "id": "leaf_2b",
+   "joint": [
+    5,
+    -88
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       5.74,
+       -86.73
+      ],
+      [
+       16.82,
+       -85.13
+      ],
+      [
+       29.3,
+       -89.91
+      ],
+      [
+       36.56,
+       -98.94
+      ],
+      [
+       39.64,
+       -108.0
+      ],
+      [
+       30.26,
+       -109.86
+      ],
+      [
+       18.8,
+       -108.09
+      ],
+      [
+       8.42,
+       -99.67
+      ],
+      [
+       4.26,
+       -89.27
+      ]
+     ],
+     "fill": "$leaf",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       5.0,
+       -88.0
+      ],
+      [
+       5.74,
+       -86.73
+      ],
+      [
+       16.82,
+       -85.13
+      ],
+      [
+       29.3,
+       -89.91
+      ],
+      [
+       36.56,
+       -98.94
+      ],
+      [
+       39.64,
+       -108.0
+      ]
+     ],
+     "fill": "$leaf.shade",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "stem_2",
+   "z": 1,
+   "lag": 0.25
+  },
+  {
+   "id": "leaf_3a",
+   "joint": [
+    2,
+    -122
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       2.72,
+       -122.86
+      ],
+      [
+       1.2,
+       -131.02
+      ],
+      [
+       -5.14,
+       -138.42
+      ],
+      [
+       -13.22,
+       -141.03
+      ],
+      [
+       -20.32,
+       -140.73
+      ],
+      [
+       -19.39,
+       -133.69
+      ],
+      [
+       -15.41,
+       -126.18
+      ],
+      [
+       -7.02,
+       -121.22
+      ],
+      [
+       1.28,
+       -121.14
+      ]
+     ],
+     "fill": "$leaf",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       2.0,
+       -122.0
+      ],
+      [
+       -20.32,
+       -140.73
+      ],
+      [
+       -19.39,
+       -133.69
+      ],
+      [
+       -15.41,
+       -126.18
+      ],
+      [
+       -7.02,
+       -121.22
+      ],
+      [
+       1.28,
+       -121.14
+      ]
+     ],
+     "fill": "$leaf.shade",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "stem_3",
+   "z": -1,
+   "lag": 0.3
+  },
+  {
+   "id": "leaf_3b",
+   "joint": [
+    4,
+    -122
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       4.76,
+       -121.09
+      ],
+      [
+       13.6,
+       -121.17
+      ],
+      [
+       22.52,
+       -126.45
+      ],
+      [
+       26.75,
+       -134.43
+      ],
+      [
+       27.75,
+       -141.93
+      ],
+      [
+       20.19,
+       -142.25
+      ],
+      [
+       11.6,
+       -139.47
+      ],
+      [
+       4.85,
+       -131.59
+      ],
+      [
+       3.24,
+       -122.91
+      ]
+     ],
+     "fill": "$leaf",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       4.0,
+       -122.0
+      ],
+      [
+       4.76,
+       -121.09
+      ],
+      [
+       13.6,
+       -121.17
+      ],
+      [
+       22.52,
+       -126.45
+      ],
+      [
+       26.75,
+       -134.43
+      ],
+      [
+       27.75,
+       -141.92
+      ]
+     ],
+     "fill": "$leaf.shade",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "stem_3",
+   "z": 1,
+   "lag": 0.3
+  },
+  {
+   "id": "leaf",
+   "joint": [
+    2,
+    -136
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       3.32,
+       -135.86
+      ],
+      [
+       10.34,
+       -142.64
+      ],
+      [
+       13.4,
+       -153.6
+      ],
+      [
+       10.58,
+       -163.13
+      ],
+      [
+       5.55,
+       -169.81
+      ],
+      [
+       -0.75,
+       -164.32
+      ],
+      [
+       -5.49,
+       -155.59
+      ],
+      [
+       -4.78,
+       -144.23
+      ],
+      [
+       0.68,
+       -136.14
+      ]
+     ],
+     "fill": "$leaf",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       2.0,
+       -136.0
+      ],
+      [
+       3.32,
+       -135.86
+      ],
+      [
+       10.34,
+       -142.64
+      ],
+      [
+       13.4,
+       -153.6
+      ],
+      [
+       10.58,
+       -163.13
+      ],
+      [
+       5.55,
+       -169.81
+      ],
+      [
+       5.55,
+       -169.81
+      ]
+     ],
+     "fill": "$leaf.shade",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "stem_3",
+   "std": "leaf",
+   "z": 1,
+   "lag": 0.3
+  }
+ ],
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "simple",
+  "id": "herb",
+  "name": "herb",
+  "emoji": "1F33F",
+  "group": "animals_nature",
+  "subgroup": "plant-other",
+  "tier": 1,
+  "tags": [
+   "herb",
+   "sprig",
+   "basil",
+   "mint",
+   "plant",
+   "leaves",
+   "cooking",
+   "garden",
+   "nature"
+  ],
+  "kind": "plant",
+  "template": "plant",
+  "size_cm": 15,
+  "drawn": "side",
+  "main": "leaf",
+  "aliases": [
+   "sprig",
+   "herbs",
+   "basil",
+   "mint",
+   "leafy sprig"
+  ]
+ },
+ "views": {
+  "side": {}
+ },
+ "states": {
+  "fresh": {
+   "stem_2": {
+    "rotate": 0
+   },
+   "stem_3": {
+    "rotate": 0
+   },
+   "leaf_1a": {
+    "rotate": 0
+   },
+   "leaf_1b": {
+    "rotate": 0
+   },
+   "leaf_2a": {
+    "rotate": 0
+   },
+   "leaf_2b": {
+    "rotate": 0
+   },
+   "leaf_3a": {
+    "rotate": 0
+   },
+   "leaf_3b": {
+    "rotate": 0
+   },
+   "leaf": {
+    "rotate": 0
+   }
+  },
+  "wilted": {
+   "stem_2": {
+    "rotate": 20
+   },
+   "stem_3": {
+    "rotate": 38
+   },
+   "leaf_1a": {
+    "rotate": -44
+   },
+   "leaf_1b": {
+    "rotate": 46
+   },
+   "leaf_2a": {
+    "rotate": -44
+   },
+   "leaf_2b": {
+    "rotate": 46
+   },
+   "leaf_3a": {
+    "rotate": -44
+   },
+   "leaf_3b": {
+    "rotate": 46
+   },
+   "leaf": {
+    "rotate": 34
+   }
+  },
+  "folded": {
+   "stem_2": {
+    "rotate": 0
+   },
+   "stem_3": {
+    "rotate": 0
+   },
+   "leaf_1a": {
+    "rotate": 30
+   },
+   "leaf_1b": {
+    "rotate": -30
+   },
+   "leaf_2a": {
+    "rotate": 30
+   },
+   "leaf_2b": {
+    "rotate": -30
+   },
+   "leaf_3a": {
+    "rotate": 30
+   },
+   "leaf_3b": {
+    "rotate": -30
+   },
+   "leaf": {
+    "rotate": 0
+   }
+  }
+ },
+ "merge_outline": [
+  "stem_1",
+  "stem_2",
+  "stem_3",
+  "leaf_1a",
+  "leaf_1b",
+  "leaf_2a",
+  "leaf_2b",
+  "leaf_3a",
+  "leaf_3b",
+  "leaf"
+ ],
+ "description": "Simple herb sprig, side view: tapered-quad stem, faceted leaves each cut by a straight midrib shade; the cut stem end (roots) stays planted, stem_1 -> stem_3 sway up the sprig, each with an opposite leaf pair (leaf_Na back, leaf_Nb front), the tip leaf (leaf) crowns it; states fresh / wilted (top bows, leaves hang) / folded (leaves close up along the stem).",
+ "units": 2
+}

@@ -1,0 +1,943 @@
+{
+ "name": "Window",
+ "kind": "object",
+ "colours": {
+  "frame": "#f6f4ef",
+  "glass": "#a9cbe6",
+  "room": "#505d73",
+  "metal": "#9b9ea3",
+  "line": "#3c424b"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0.0,
+    0.0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -50.25,
+       -14.75
+      ],
+      [
+       53.75,
+       -14.75
+      ],
+      [
+       53.75,
+       -156.75
+      ],
+      [
+       39.75,
+       -165.75
+      ],
+      [
+       -64.25,
+       -165.75
+      ],
+      [
+       -64.25,
+       -23.75
+      ]
+     ],
+     "fill": "$frame",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -50.25,
+       -14.75
+      ],
+      [
+       -50.25,
+       -156.75
+      ],
+      [
+       -64.25,
+       -165.75
+      ],
+      [
+       -64.25,
+       -23.75
+      ]
+     ],
+     "fill": "$frame.shade",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -50.25,
+       -156.75
+      ],
+      [
+       53.75,
+       -156.75
+      ],
+      [
+       39.75,
+       -165.75
+      ],
+      [
+       -64.25,
+       -165.75
+      ]
+     ],
+     "fill": "$frame.light",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -42.25,
+       -22.75
+      ],
+      [
+       45.75,
+       -22.75
+      ],
+      [
+       45.75,
+       -148.75
+      ],
+      [
+       -42.25,
+       -148.75
+      ]
+     ],
+     "fill": "$room",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       45.75,
+       -22.75
+      ],
+      [
+       45.75,
+       -148.75
+      ],
+      [
+       37.35,
+       -154.15
+      ],
+      [
+       37.35,
+       -28.15
+      ]
+     ],
+     "fill": "$frame.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -42.25,
+       -22.75
+      ],
+      [
+       45.75,
+       -22.75
+      ],
+      [
+       37.35,
+       -28.15
+      ],
+      [
+       -50.65,
+       -28.15
+      ]
+     ],
+     "fill": "$frame.shade",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "std": "body",
+   "z": 0,
+   "swaps": {
+    "side": {
+     "shapes": [
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -11.200000000000001,
+         -150
+        ],
+        [
+         11.200000000000001,
+         -150
+        ],
+        [
+         11.200000000000001,
+         -8
+        ],
+        [
+         -11.200000000000001,
+         -8
+        ]
+       ],
+       "fill": "$frame",
+       "smooth": false
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         4.48,
+         -150
+        ],
+        [
+         11.200000000000001,
+         -150
+        ],
+        [
+         11.200000000000001,
+         -8
+        ],
+        [
+         4.48,
+         -8
+        ]
+       ],
+       "fill": "$frame.shade",
+       "smooth": false,
+       "stroke": "none"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "sash_side",
+   "joint": [
+    -9.7,
+    -88.45
+   ],
+   "shapes": [],
+   "parent": "body",
+   "z": -1,
+   "swaps": {
+    "side": {
+     "shapes": []
+    },
+    "out": {
+     "shapes": []
+    },
+    "out@side": {
+     "shapes": [
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -9.7,
+         -142
+        ],
+        [
+         34.3,
+         -142
+        ],
+        [
+         34.3,
+         -16
+        ],
+        [
+         -9.7,
+         -16
+        ]
+       ],
+       "fill": "$frame",
+       "smooth": false
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -5.699999999999999,
+         -138
+        ],
+        [
+         30.299999999999997,
+         -138
+        ],
+        [
+         30.299999999999997,
+         -86.03999999999999
+        ],
+        [
+         -5.699999999999999,
+         -86.03999999999999
+        ]
+       ],
+       "fill": "$glass.shade",
+       "smooth": false
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -5.699999999999999,
+         -82.03999999999999
+        ],
+        [
+         30.299999999999997,
+         -82.03999999999999
+        ],
+        [
+         30.299999999999997,
+         -20
+        ],
+        [
+         -5.699999999999999,
+         -20
+        ]
+       ],
+       "fill": "$glass.shade",
+       "smooth": false
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "sill",
+   "joint": [
+    7.0,
+    -7.38
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -46.75,
+       0.0
+      ],
+      [
+       71.25,
+       0.0
+      ],
+      [
+       71.25,
+       -8.0
+      ],
+      [
+       56.55,
+       -17.45
+      ],
+      [
+       -61.45,
+       -17.45
+      ],
+      [
+       -61.45,
+       -9.45
+      ]
+     ],
+     "fill": "$frame",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -46.75,
+       0.0
+      ],
+      [
+       -46.75,
+       -8.0
+      ],
+      [
+       -61.45,
+       -17.45
+      ],
+      [
+       -61.45,
+       -9.45
+      ]
+     ],
+     "fill": "$frame.shade",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -46.75,
+       -8.0
+      ],
+      [
+       71.25,
+       -8.0
+      ],
+      [
+       56.55,
+       -17.45
+      ],
+      [
+       -61.45,
+       -17.45
+      ]
+     ],
+     "fill": "$frame.light",
+     "smooth": false
+    }
+   ],
+   "parent": "body",
+   "z": 1,
+   "swaps": {
+    "side": {
+     "shapes": [
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -13.200000000000001,
+         -8
+        ],
+        [
+         28.0,
+         -8
+        ],
+        [
+         28.0,
+         0
+        ],
+        [
+         -13.200000000000001,
+         0
+        ]
+       ],
+       "fill": "$frame",
+       "smooth": false
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -13.200000000000001,
+         -2.8
+        ],
+        [
+         28.0,
+         -2.8
+        ],
+        [
+         28.0,
+         0
+        ],
+        [
+         -13.200000000000001,
+         0
+        ]
+       ],
+       "fill": "$frame.shade",
+       "smooth": false,
+       "stroke": "none"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "sash_l",
+   "joint": [
+    -42.25,
+    -88.45
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -42.25,
+       -148.75
+      ],
+      [
+       -1.4499999999999993,
+       -148.75
+      ],
+      [
+       -1.4499999999999993,
+       -28.15
+      ],
+      [
+       -42.25,
+       -28.15
+      ]
+     ],
+     "fill": "$frame",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -37.75,
+       -144.25
+      ],
+      [
+       -5.949999999999999,
+       -144.25
+      ],
+      [
+       -5.949999999999999,
+       -95.524
+      ],
+      [
+       -37.75,
+       -95.524
+      ]
+     ],
+     "fill": "$glass",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -21.85,
+       -95.524
+      ],
+      [
+       -5.949999999999999,
+       -95.524
+      ],
+      [
+       -5.949999999999999,
+       -114.03988
+      ],
+      [
+       -21.85,
+       -95.524
+      ]
+     ],
+     "fill": "$glass.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -33.298,
+       -123.78508
+      ],
+      [
+       -21.85,
+       -140.35192
+      ],
+      [
+       -18.034,
+       -140.35192
+      ],
+      [
+       -33.298,
+       -116.96343999999999
+      ]
+     ],
+     "fill": "$glass.light",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -37.75,
+       -91.024
+      ],
+      [
+       -5.949999999999999,
+       -91.024
+      ],
+      [
+       -5.949999999999999,
+       -32.65
+      ],
+      [
+       -37.75,
+       -32.65
+      ]
+     ],
+     "fill": "$glass",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -21.85,
+       -32.65
+      ],
+      [
+       -5.949999999999999,
+       -32.65
+      ],
+      [
+       -5.949999999999999,
+       -54.832119999999996
+      ],
+      [
+       -21.85,
+       -32.65
+      ]
+     ],
+     "fill": "$glass.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -33.298,
+       -66.50692000000001
+      ],
+      [
+       -21.85,
+       -86.35408
+      ],
+      [
+       -18.034,
+       -86.35408
+      ],
+      [
+       -33.298,
+       -58.334559999999996
+      ]
+     ],
+     "fill": "$glass.light",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": 2,
+   "swaps": {
+    "side": {
+     "shapes": []
+    }
+   }
+  },
+  {
+   "id": "sash_r",
+   "joint": [
+    37.35,
+    -88.45
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -3.4499999999999993,
+       -148.75
+      ],
+      [
+       37.35,
+       -148.75
+      ],
+      [
+       37.35,
+       -28.15
+      ],
+      [
+       -3.4499999999999993,
+       -28.15
+      ]
+     ],
+     "fill": "$frame",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       1.0500000000000007,
+       -144.25
+      ],
+      [
+       32.85,
+       -144.25
+      ],
+      [
+       32.85,
+       -95.524
+      ],
+      [
+       1.0500000000000007,
+       -95.524
+      ]
+     ],
+     "fill": "$glass",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       16.950000000000003,
+       -95.524
+      ],
+      [
+       32.85,
+       -95.524
+      ],
+      [
+       32.85,
+       -114.03988
+      ],
+      [
+       16.950000000000003,
+       -95.524
+      ]
+     ],
+     "fill": "$glass.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       5.502000000000002,
+       -123.78508
+      ],
+      [
+       16.950000000000003,
+       -140.35192
+      ],
+      [
+       20.766000000000002,
+       -140.35192
+      ],
+      [
+       5.502000000000002,
+       -116.96343999999999
+      ]
+     ],
+     "fill": "$glass.light",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       1.0500000000000007,
+       -91.024
+      ],
+      [
+       32.85,
+       -91.024
+      ],
+      [
+       32.85,
+       -32.65
+      ],
+      [
+       1.0500000000000007,
+       -32.65
+      ]
+     ],
+     "fill": "$glass",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       16.950000000000003,
+       -32.65
+      ],
+      [
+       32.85,
+       -32.65
+      ],
+      [
+       32.85,
+       -54.832119999999996
+      ],
+      [
+       16.950000000000003,
+       -32.65
+      ]
+     ],
+     "fill": "$glass.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       5.502000000000002,
+       -66.50692000000001
+      ],
+      [
+       16.950000000000003,
+       -86.35408
+      ],
+      [
+       20.766000000000002,
+       -86.35408
+      ],
+      [
+       5.502000000000002,
+       -58.334559999999996
+      ]
+     ],
+     "fill": "$glass.light",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -2.999999999999999,
+     "y": -90.45,
+     "w": 3.6,
+     "h": 12,
+     "r": 1.5,
+     "fill": "$metal"
+    }
+   ],
+   "parent": "body",
+   "std": "door",
+   "z": 2,
+   "swaps": {
+    "side": {
+     "shapes": []
+    }
+   }
+  }
+ ],
+ "line": {
+  "colour": "$line",
+  "width": 2
+ },
+ "asset": {
+  "style": "professional",
+  "id": "window",
+  "name": "window",
+  "emoji": "1FA9F",
+  "group": "objects",
+  "subgroup": "household",
+  "tags": [
+   "window",
+   "casement",
+   "glass",
+   "pane",
+   "frame",
+   "home",
+   "house",
+   "view"
+  ],
+  "kind": "object",
+  "template": "object_hinged",
+  "size_cm": {
+   "h": 130
+  },
+  "drawn": "three_quarter",
+  "main": "frame",
+  "tier": 1
+ },
+ "views": {
+  "three_quarter": {},
+  "side": {
+   "body": {
+    "swap": "side"
+   },
+   "sill": {
+    "swap": "side"
+   },
+   "sash_l": {
+    "swap": "side"
+   },
+   "sash_r": {
+    "swap": "side"
+   },
+   "sash_side": {
+    "swap": "side"
+   }
+  }
+ },
+ "states": {
+  "closed": {
+   "sash_l": {
+    "scale_x": 1
+   },
+   "sash_r": {
+    "scale_x": 1
+   },
+   "sash_side": {
+    "scale_x": 1
+   }
+  },
+  "open": {
+   "sash_l": {
+    "scale_x": 0.3
+   },
+   "sash_r": {
+    "scale_x": 0.3
+   },
+   "sash_side": {
+    "scale_x": 1
+   }
+  },
+  "closed@side": {
+   "sash_l": {
+    "swap": "side",
+    "scale_x": 1
+   },
+   "sash_r": {
+    "swap": "side",
+    "scale_x": 1
+   },
+   "sash_side": {
+    "swap": "out",
+    "scale_x": 0.441
+   }
+  },
+  "open@side": {
+   "sash_l": {
+    "swap": "side",
+    "scale_x": 1
+   },
+   "sash_r": {
+    "swap": "side",
+    "scale_x": 1
+   },
+   "sash_side": {
+    "swap": "out",
+    "scale_x": 1
+   }
+  }
+ },
+ "variants": {
+  "colour": {
+   "wood": {
+    "colours": {
+     "frame": "#975f3c",
+     "line": "#3c2618"
+    }
+   }
+  }
+ },
+ "description": "Professional two-casement window on its sill, three-quarter view from the front: slim real-ratio frame with colour edges, shaded glass with gloss streaks; side view; states closed and open (both casements swing out on their outer hinges, the dark room shows); colour variant wood.",
+ "units": 2
+}

@@ -1,0 +1,311 @@
+{
+ "name": "Pencil",
+ "kind": "object",
+ "colours": {
+  "yellow": "#e2b843",
+  "wood": "#e8c79c",
+  "graphite": "#5a5f68",
+  "metal": "#c4cad1",
+  "eraser": "#e08a98",
+  "line": "#5a4618"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    -73.51,
+    0.3
+   ],
+   "shapes": [
+    {
+     "shape": "path",
+     "d": "M -72.62 -0.16 Q -73.51 0.30 -73.05 -0.59 L -59.48 -26.74 Q -59.02 -27.63 -58.31 -28.34 L 58.36 -145.00 Q 61.19 -147.83 64.02 -145.00 L 71.79 -137.23 Q 74.62 -134.40 71.79 -131.57 L -44.87 -14.90 Q -45.58 -14.19 -46.47 -13.73 Z",
+     "fill": "$yellow"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -45.82,
+       -22.91
+      ],
+      [
+       50.35,
+       -119.08
+      ],
+      [
+       54.83,
+       -114.6
+      ],
+      [
+       -41.34,
+       -18.43
+      ]
+     ],
+     "fill": "$yellow.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -54.78,
+       -31.87
+      ],
+      [
+       41.39,
+       -128.04
+      ],
+      [
+       45.87,
+       -123.56
+      ],
+      [
+       -50.3,
+       -27.39
+      ]
+     ],
+     "fill": "$yellow.light",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -43.32,
+       -40.21
+      ],
+      [
+       1.86,
+       -85.4
+      ],
+      [
+       1.86,
+       -82.57
+      ],
+      [
+       -40.49,
+       -40.21
+      ]
+     ],
+     "fill": "#ffffff",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -70.13,
+       -6.21
+      ],
+      [
+       -59.02,
+       -27.63
+      ],
+      [
+       -53.24,
+       -28.92
+      ],
+      [
+       -54.54,
+       -23.15
+      ],
+      [
+       -48.77,
+       -24.44
+      ],
+      [
+       -50.06,
+       -18.67
+      ],
+      [
+       -44.29,
+       -19.97
+      ],
+      [
+       -45.58,
+       -14.19
+      ],
+      [
+       -67.0,
+       -3.08
+      ]
+     ],
+     "fill": "$wood",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -64.65,
+       -4.98
+      ],
+      [
+       -50.06,
+       -18.67
+      ],
+      [
+       -46.01,
+       -14.62
+      ],
+      [
+       -64.63,
+       -4.95
+      ]
+     ],
+     "fill": "$wood.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "path",
+     "d": "M -72.62 -0.16 Q -73.51 0.30 -73.05 -0.59 L -69.88 -6.70 Q -69.65 -7.14 -69.30 -6.79 L -66.42 -3.91 Q -66.07 -3.56 -66.51 -3.33 Z",
+     "fill": "$graphite"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       41.39,
+       -128.04
+      ],
+      [
+       52.0,
+       -138.64
+      ],
+      [
+       65.43,
+       -125.21
+      ],
+      [
+       54.83,
+       -114.6
+      ]
+     ],
+     "fill": "$metal",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       44.36,
+       -129.87
+      ],
+      [
+       45.92,
+       -131.43
+      ],
+      [
+       58.22,
+       -119.13
+      ],
+      [
+       56.66,
+       -117.57
+      ]
+     ],
+     "fill": "$metal.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       48.07,
+       -133.59
+      ],
+      [
+       49.63,
+       -135.14
+      ],
+      [
+       61.93,
+       -122.84
+      ],
+      [
+       60.38,
+       -121.28
+      ]
+     ],
+     "fill": "$metal.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "path",
+     "d": "M 52.00 -138.64 Q 52.00 -138.64 52.00 -138.64 L 58.36 -145.00 Q 61.19 -147.83 64.02 -145.00 L 71.79 -137.23 Q 74.62 -134.40 71.79 -131.57 L 65.43 -125.21 Q 65.43 -125.21 65.43 -125.21 Z",
+     "fill": "$eraser"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       61.66,
+       -130.39
+      ],
+      [
+       68.38,
+       -137.11
+      ],
+      [
+       71.58,
+       -132.49
+      ],
+      [
+       65.57,
+       -126.48
+      ]
+     ],
+     "fill": "$eraser.shade",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  }
+ ],
+ "line": {
+  "colour": "$line",
+  "width": 2
+ },
+ "asset": {
+  "style": "professional",
+  "id": "pencil",
+  "name": "pencil",
+  "emoji": "270F FE0F",
+  "group": "objects",
+  "subgroup": "writing",
+  "tags": [
+   "pencil",
+   "write",
+   "writing",
+   "draw",
+   "edit",
+   "school",
+   "office",
+   "note"
+  ],
+  "kind": "object",
+  "template": "object_rigid",
+  "drawn": "side",
+  "main": "yellow",
+  "tier": 1,
+  "aliases": [
+   "lead pencil"
+  ],
+  "size_cm": {
+   "h": 14.2,
+   "w": 14.2,
+   "d": 0.8
+  }
+ },
+ "description": "Professional clean real-ratio hexagonal pencil at 45 degrees, point down on the ground at the left: yellow barrel, bare wood cone, graphite point, silver ferrule, pink eraser.",
+ "units": 2
+}

@@ -1,0 +1,210 @@
+{
+ "name": "Musical note",
+ "kind": "object",
+ "colours": {
+  "note": "#9b6bff",
+  "line": "#4a2a99"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    -21.045,
+    -21.99
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -4.965,
+       -6.94
+      ],
+      [
+       -22.155,
+       0.0
+      ],
+      [
+       -38.925,
+       -1.45
+      ],
+      [
+       -48.865,
+       -10.75
+      ],
+      [
+       -48.175,
+       -24.34
+      ],
+      [
+       -37.125,
+       -37.04
+      ],
+      [
+       -19.935,
+       -43.98
+      ],
+      [
+       -5.135,
+       -42.53
+      ],
+      [
+       -5.135,
+       -148.99
+      ],
+      [
+       6.865,
+       -148.99
+      ],
+      [
+       6.865,
+       -33.23
+      ],
+      [
+       6.085,
+       -19.64
+      ]
+     ],
+     "fill": "$note",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       6.715,
+       -31.97
+      ],
+      [
+       6.085,
+       -19.64
+      ],
+      [
+       -4.965,
+       -6.94
+      ],
+      [
+       -22.155,
+       0.0
+      ],
+      [
+       -38.925,
+       -1.45
+      ],
+      [
+       -44.285,
+       -6.47
+      ]
+     ],
+     "fill": "$note.shade",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  },
+  {
+   "id": "prop",
+   "joint": [
+    0.865,
+    -148.99
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       4.865,
+       -148.99
+      ],
+      [
+       14.865,
+       -148.99
+      ],
+      [
+       38.865,
+       -126.99
+      ],
+      [
+       48.865,
+       -102.99
+      ],
+      [
+       46.865,
+       -78.99
+      ],
+      [
+       34.865,
+       -100.99
+      ],
+      [
+       18.865,
+       -114.99
+      ],
+      [
+       4.865,
+       -114.99
+      ]
+     ],
+     "fill": "$note",
+     "smooth": false
+    }
+   ],
+   "parent": "body",
+   "std": "prop",
+   "z": 1
+  },
+  {
+   "id": "wear",
+   "shapes": [],
+   "parent": "body",
+   "z": 1,
+   "joint": [
+    -81.116,
+    40.227
+   ]
+  }
+ ],
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "simple",
+  "id": "musical_note",
+  "name": "musical note",
+  "emoji": "1F3B5",
+  "group": "objects",
+  "subgroup": "music",
+  "tags": [
+   "musical note",
+   "note",
+   "music",
+   "song",
+   "sing",
+   "melody",
+   "tune",
+   "effect",
+   "symbol"
+  ],
+  "kind": "prop",
+  "template": "object_rigid",
+  "size_cm": {
+   "h": 20,
+   "w": 12
+  },
+  "drawn": "side",
+  "main": "note",
+  "tier": 1,
+  "wear": {
+   "part": "head",
+   "point": "top",
+   "fit": 0.45,
+   "fit_to": "head",
+   "self": "wear"
+  }
+ },
+ "description": "Simple musical note: a crisp purple eighth note (faceted head, block stem, straight-cut flag) with a straight-chord shade. The flag is the prop part (pivot at the stem top: sway wags it); float / pulse move the whole note. No face, no ground shadow. An effect like the emotion marks, for singing or music: Attachable: attach {\"to\": \"<person>\"} floats it up beside the head (asset.wear: its drawing-less wear part on the head top, 0.45 x the head width; attach keys given override it: part hand_l, fit, behind ...); front view on a front-facing person. Standalone it keeps its own drawing. Nominal size: the fit sizes it.",
+ "units": 2
+}

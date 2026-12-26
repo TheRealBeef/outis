@@ -1,0 +1,465 @@
+{
+ "name": "Cooker",
+ "kind": "object",
+ "colours": {
+  "enamel": "#f4f6f8",
+  "glass": "#3a3f48",
+  "metal": "#9aa3ad",
+  "knob": "#5a616c",
+  "plinth": "#5a616c",
+  "ring": "#3a3f48",
+  "line": "#2f3a48"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0.0,
+    0.0
+   ],
+   "shapes": [
+    {
+     "shape": "rect",
+     "x": -42.0,
+     "y": -9,
+     "w": 84.0,
+     "h": 9,
+     "r": 3.0,
+     "fill": "$plinth"
+    },
+    {
+     "shape": "rect",
+     "x": -46.0,
+     "y": -126,
+     "w": 92,
+     "h": 117,
+     "r": 14.0,
+     "fill": "$enamel"
+    },
+    {
+     "shape": "rect",
+     "x": -43.0,
+     "y": -34.739999999999995,
+     "w": 86,
+     "h": 22.74,
+     "r": 8.4,
+     "fill": "$enamel.shade",
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -43.94,
+       -129.43
+      ],
+      [
+       -39.36,
+       -126.0
+      ],
+      [
+       -31.25,
+       -126.0
+      ],
+      [
+       -23.15,
+       -126.0
+      ],
+      [
+       -15.04,
+       -126.0
+      ],
+      [
+       -6.94,
+       -126.0
+      ],
+      [
+       1.17,
+       -126.0
+      ],
+      [
+       9.27,
+       -126.0
+      ],
+      [
+       17.38,
+       -126.0
+      ],
+      [
+       25.48,
+       -126.0
+      ],
+      [
+       33.59,
+       -126.0
+      ],
+      [
+       41.69,
+       -126.0
+      ],
+      [
+       42.74,
+       -131.44
+      ],
+      [
+       38.51,
+       -138.35
+      ],
+      [
+       31.25,
+       -141.0
+      ],
+      [
+       23.15,
+       -141.0
+      ],
+      [
+       15.04,
+       -141.0
+      ],
+      [
+       6.94,
+       -141.0
+      ],
+      [
+       -1.17,
+       -141.0
+      ],
+      [
+       -9.27,
+       -141.0
+      ],
+      [
+       -17.38,
+       -141.0
+      ],
+      [
+       -25.48,
+       -141.0
+      ],
+      [
+       -33.59,
+       -140.95
+      ],
+      [
+       -39.77,
+       -136.38
+      ]
+     ],
+     "fill": "$enamel",
+     "smooth": true
+    },
+    {
+     "shape": "ellipse",
+     "cx": -17.14,
+     "cy": -131.25,
+     "rx": 11.96,
+     "ry": 3.0,
+     "rotate": 0,
+     "fill": "$ring",
+     "stroke": "none"
+    },
+    {
+     "shape": "ellipse",
+     "cx": 17.139999999999986,
+     "cy": -131.25,
+     "rx": 11.96,
+     "ry": 3.0,
+     "rotate": 0,
+     "fill": "$ring",
+     "stroke": "none"
+    },
+    {
+     "shape": "ellipse",
+     "cx": -12.559999999999995,
+     "cy": -137.25,
+     "rx": 10.12,
+     "ry": 3.0,
+     "rotate": 0,
+     "fill": "$ring",
+     "stroke": "none"
+    },
+    {
+     "shape": "ellipse",
+     "cx": 12.56000000000001,
+     "cy": -137.25,
+     "rx": 10.12,
+     "ry": 3.0,
+     "rotate": 0,
+     "fill": "$ring",
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -42.0,
+       -122
+      ],
+      [
+       42.0,
+       -122
+      ],
+      [
+       42.0,
+       -110
+      ],
+      [
+       -42.0,
+       -110
+      ]
+     ],
+     "fill": "$enamel.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "circle",
+     "cx": -27.599999999999998,
+     "cy": -116.0,
+     "r": 4.32,
+     "fill": "$knob"
+    },
+    {
+     "shape": "circle",
+     "cx": -9.199999999999996,
+     "cy": -116.0,
+     "r": 4.32,
+     "fill": "$knob"
+    },
+    {
+     "shape": "circle",
+     "cx": 9.20000000000001,
+     "cy": -116.0,
+     "r": 4.32,
+     "fill": "$knob"
+    },
+    {
+     "shape": "circle",
+     "cx": 27.60000000000001,
+     "cy": -116.0,
+     "r": 4.32,
+     "fill": "$knob"
+    },
+    {
+     "shape": "capsule",
+     "a": [
+      -27.599999999999998,
+      -101
+     ],
+     "b": [
+      27.599999999999998,
+      -101
+     ],
+     "r": 3.0,
+     "r2": 3.0,
+     "fill": "$metal"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -33.12,
+       -90.0
+      ],
+      [
+       -27.56,
+       -95.96
+      ],
+      [
+       -18.3,
+       -96.0
+      ],
+      [
+       -9.04,
+       -96.0
+      ],
+      [
+       0.22,
+       -96.0
+      ],
+      [
+       9.49,
+       -96.0
+      ],
+      [
+       18.75,
+       -96.0
+      ],
+      [
+       28.01,
+       -95.92
+      ],
+      [
+       33.12,
+       -89.55
+      ],
+      [
+       33.12,
+       -80.29
+      ],
+      [
+       33.12,
+       -71.03
+      ],
+      [
+       33.12,
+       -61.76
+      ],
+      [
+       33.12,
+       -52.5
+      ],
+      [
+       27.56,
+       -46.54
+      ],
+      [
+       18.3,
+       -46.5
+      ],
+      [
+       9.04,
+       -46.5
+      ],
+      [
+       -0.22,
+       -46.5
+      ],
+      [
+       -9.49,
+       -46.5
+      ],
+      [
+       -18.75,
+       -46.5
+      ],
+      [
+       -28.01,
+       -46.58
+      ],
+      [
+       -33.12,
+       -52.95
+      ],
+      [
+       -33.12,
+       -62.21
+      ],
+      [
+       -33.12,
+       -71.47
+      ],
+      [
+       -33.12,
+       -80.74
+      ]
+     ],
+     "fill": "$glass",
+     "smooth": true,
+     "stroke": "none"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  },
+  {
+   "id": "light",
+   "joint": [
+    0.0,
+    -71.25
+   ],
+   "shapes": [],
+   "parent": "body",
+   "z": 1
+  },
+  {
+   "id": "glow",
+   "joint": [
+    0.0,
+    -71.25
+   ],
+   "shapes": [],
+   "parent": "light",
+   "z": -5,
+   "swaps": {
+    "on": {
+     "shapes": [
+      {
+       "shape": "circle",
+       "cx": 0.0,
+       "cy": -71.25,
+       "r": 35.34,
+       "fill": "#ffb347",
+       "opacity": 0.12,
+       "stroke": "none"
+      },
+      {
+       "shape": "circle",
+       "cx": 0.0,
+       "cy": -71.25,
+       "r": 29.11,
+       "fill": "#ffb347",
+       "opacity": 0.18,
+       "stroke": "none"
+      },
+      {
+       "shape": "circle",
+       "cx": 0.0,
+       "cy": -71.25,
+       "r": 23.91,
+       "fill": "#ffb347",
+       "opacity": 0.26,
+       "stroke": "none"
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "units": 2,
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "rounded",
+  "id": "cooker",
+  "name": "cooker",
+  "group": "objects",
+  "subgroup": "household",
+  "tags": [
+   "cooker",
+   "stove",
+   "oven",
+   "hob",
+   "range",
+   "kitchen",
+   "cook",
+   "fixture"
+  ],
+  "kind": "object",
+  "template": "object_rigid",
+  "size_cm": {
+   "h": 90,
+   "w": 60,
+   "d": 60
+  },
+  "drawn": "front",
+  "main": "enamel",
+  "tier": 2,
+  "aliases": [
+   "stove",
+   "oven",
+   "range"
+  ]
+ },
+ "states": {
+  "on": {},
+  "off": {}
+ },
+ "views": {
+  "front": {}
+ },
+ "description": "Rounded white enamel cooker seen front-on: four dark hob rings on top (a thin band), a control strip with knobs, the oven door with a dark window and a bar handle; state on lights the oven window. Room fixture: floor_back_* slot."
+}

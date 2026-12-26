@@ -1,0 +1,1108 @@
+{
+ "name": "File cabinet",
+ "kind": "object",
+ "colours": {
+  "steel": "#a3acb6",
+  "inside": "#555a63",
+  "pull": "#5a616c",
+  "card": "#fff3dc",
+  "folder": "#ffd23f",
+  "line": "#4e5763"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0.0,
+    0.0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -27.0,
+       0
+      ],
+      [
+       59.0,
+       0
+      ],
+      [
+       59.0,
+       -156
+      ],
+      [
+       27.0,
+       -178
+      ],
+      [
+       -59.0,
+       -178
+      ],
+      [
+       -59.0,
+       -22
+      ]
+     ],
+     "fill": "$steel",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -27.0,
+       0.0
+      ],
+      [
+       -27.0,
+       -156.0
+      ],
+      [
+       -59.0,
+       -178.0
+      ],
+      [
+       -59.0,
+       -22.0
+      ]
+     ],
+     "fill": "$steel.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -22.72,
+       -6.0
+      ],
+      [
+       54.72,
+       -6.0
+      ],
+      [
+       54.72,
+       -152.0
+      ],
+      [
+       -22.72,
+       -152.0
+      ]
+     ],
+     "fill": "$steel.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -21.0,
+       -9.0
+      ],
+      [
+       53.0,
+       -9.0
+      ],
+      [
+       53.0,
+       -51.67
+      ],
+      [
+       -21.0,
+       -51.67
+      ]
+     ],
+     "fill": "$steel",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -21.0,
+       -57.67
+      ],
+      [
+       53.0,
+       -57.67
+      ],
+      [
+       53.0,
+       -100.33
+      ],
+      [
+       -21.0,
+       -100.33
+      ]
+     ],
+     "fill": "$steel",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -21.0,
+       -106.33
+      ],
+      [
+       53.0,
+       -106.33
+      ],
+      [
+       53.0,
+       -149.0
+      ],
+      [
+       -21.0,
+       -149.0
+      ]
+     ],
+     "fill": "$inside",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       16.97,
+       0.0
+      ],
+      [
+       59.0,
+       0.0
+      ],
+      [
+       59.0,
+       -86.75
+      ]
+     ],
+     "fill": "$steel.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -27.0,
+       0.0
+      ],
+      [
+       59.0,
+       0.0
+      ],
+      [
+       59.0,
+       -9.0
+      ],
+      [
+       -27.0,
+       -9.0
+      ]
+     ],
+     "fill": "$steel.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       4.0,
+       -45.22
+      ],
+      [
+       28.0,
+       -45.22
+      ],
+      [
+       28.0,
+       -34.22
+      ],
+      [
+       4.0,
+       -34.22
+      ]
+     ],
+     "fill": "$pull",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       7.0,
+       -42.22
+      ],
+      [
+       25.0,
+       -42.22
+      ],
+      [
+       25.0,
+       -37.22
+      ],
+      [
+       7.0,
+       -37.22
+      ]
+     ],
+     "fill": "$card",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       1.200000000000001,
+       -30.42
+      ],
+      [
+       30.799999999999997,
+       -30.42
+      ],
+      [
+       28.799999999999997,
+       -23.42
+      ],
+      [
+       3.200000000000001,
+       -23.42
+      ]
+     ],
+     "fill": "$pull",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       4.0,
+       -93.89
+      ],
+      [
+       28.0,
+       -93.89
+      ],
+      [
+       28.0,
+       -82.89
+      ],
+      [
+       4.0,
+       -82.89
+      ]
+     ],
+     "fill": "$pull",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       7.0,
+       -90.89
+      ],
+      [
+       25.0,
+       -90.89
+      ],
+      [
+       25.0,
+       -85.89
+      ],
+      [
+       7.0,
+       -85.89
+      ]
+     ],
+     "fill": "$card",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       1.200000000000001,
+       -79.09
+      ],
+      [
+       30.799999999999997,
+       -79.09
+      ],
+      [
+       28.799999999999997,
+       -72.09
+      ],
+      [
+       3.200000000000001,
+       -72.09
+      ]
+     ],
+     "fill": "$pull",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "std": "body",
+   "z": 0,
+   "swaps": {
+    "side": {
+     "shapes": [
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -46.0,
+         -156
+        ],
+        [
+         46.0,
+         -156
+        ],
+        [
+         46.0,
+         0
+        ],
+        [
+         -46.0,
+         0
+        ]
+       ],
+       "fill": "$steel",
+       "smooth": false
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         44.0,
+         -30.419999999999998
+        ],
+        [
+         51.0,
+         -30.419999999999998
+        ],
+        [
+         52.0,
+         -23.419999999999998
+        ],
+        [
+         44.0,
+         -23.419999999999998
+        ]
+       ],
+       "fill": "$pull",
+       "smooth": false
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         44.0,
+         -79.08666666666666
+        ],
+        [
+         51.0,
+         -79.08666666666666
+        ],
+        [
+         52.0,
+         -72.08666666666666
+        ],
+        [
+         44.0,
+         -72.08666666666666
+        ]
+       ],
+       "fill": "$pull",
+       "smooth": false
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "box",
+   "joint": [
+    16.0,
+    -127.67
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -21.0,
+       -149.0
+      ],
+      [
+       53.0,
+       -149.0
+      ],
+      [
+       27.08,
+       -166.82
+      ],
+      [
+       -46.92,
+       -166.82
+      ]
+     ],
+     "fill": "$inside",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -30.52,
+       -154.64
+      ],
+      [
+       26.28,
+       -154.64
+      ],
+      [
+       26.28,
+       -163.64
+      ],
+      [
+       -30.52,
+       -163.64
+      ]
+     ],
+     "fill": "$folder",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -10.23,
+       -162.64
+      ],
+      [
+       13.85,
+       -162.64
+      ],
+      [
+       11.27,
+       -168.64
+      ],
+      [
+       -7.65,
+       -168.64
+      ]
+     ],
+     "fill": "$folder",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -24.76,
+       -150.68
+      ],
+      [
+       32.04,
+       -150.68
+      ],
+      [
+       32.04,
+       -159.68
+      ],
+      [
+       -24.76,
+       -159.68
+      ]
+     ],
+     "fill": "$folder",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -18.22,
+       -158.68
+      ],
+      [
+       5.86,
+       -158.68
+      ],
+      [
+       3.28,
+       -164.68
+      ],
+      [
+       -15.64,
+       -164.68
+      ]
+     ],
+     "fill": "$folder",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -19.0,
+       -146.72
+      ],
+      [
+       37.8,
+       -146.72
+      ],
+      [
+       37.8,
+       -155.72
+      ],
+      [
+       -19.0,
+       -155.72
+      ]
+     ],
+     "fill": "$folder",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -2.64,
+       -154.72
+      ],
+      [
+       21.44,
+       -154.72
+      ],
+      [
+       18.86,
+       -160.72
+      ],
+      [
+       -0.06,
+       -160.72
+      ]
+     ],
+     "fill": "$folder",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -21.0,
+       -108.33
+      ],
+      [
+       -21.0,
+       -149.0
+      ],
+      [
+       -46.92,
+       -166.82
+      ],
+      [
+       -46.92,
+       -126.15
+      ]
+     ],
+     "fill": "$steel.shade",
+     "smooth": false
+    }
+   ],
+   "parent": "drawer",
+   "z": 1,
+   "swaps": {
+    "side": {
+     "shapes": [
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -29.0,
+         -148.0
+        ],
+        [
+         44.0,
+         -148.0
+        ],
+        [
+         44.0,
+         -108.33333333333333
+        ],
+        [
+         -29.0,
+         -108.33333333333333
+        ]
+       ],
+       "fill": "$steel.shade",
+       "smooth": false
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "cover",
+   "joint": [
+    0.0,
+    -78.0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -27.0,
+       -156.0
+      ],
+      [
+       59.0,
+       -156.0
+      ],
+      [
+       27.0,
+       -178.0
+      ],
+      [
+       -59.0,
+       -178.0
+      ]
+     ],
+     "fill": "$steel",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -27.0,
+       -149.0
+      ],
+      [
+       59.0,
+       -149.0
+      ],
+      [
+       59.0,
+       -156.0
+      ],
+      [
+       -27.0,
+       -156.0
+      ]
+     ],
+     "fill": "$steel",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -27.86,
+       -100.33
+      ],
+      [
+       -21.86,
+       -100.33
+      ],
+      [
+       -21.86,
+       -150.0
+      ],
+      [
+       -27.86,
+       -150.0
+      ]
+     ],
+     "fill": "$steel",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -27.0,
+       0.0
+      ],
+      [
+       -27.0,
+       -156.0
+      ],
+      [
+       -59.0,
+       -178.0
+      ],
+      [
+       -59.0,
+       -22.0
+      ]
+     ],
+     "fill": "$steel.shade",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": 2,
+   "swaps": {
+    "side": {
+     "shapes": [
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -46.0,
+         -156
+        ],
+        [
+         46.0,
+         -156
+        ],
+        [
+         46.0,
+         0
+        ],
+        [
+         -46.0,
+         0
+        ]
+       ],
+       "fill": "$steel",
+       "smooth": false,
+       "stroke": "none"
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         46.0,
+         -75.2
+        ],
+        [
+         46.0,
+         0
+        ],
+        [
+         -7.77,
+         0.0
+        ]
+       ],
+       "fill": "$steel.shade",
+       "smooth": false,
+       "stroke": "none"
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -46.0,
+         -9
+        ],
+        [
+         46.0,
+         -9
+        ],
+        [
+         46.0,
+         0
+        ],
+        [
+         -46.0,
+         0
+        ]
+       ],
+       "fill": "$steel.shade",
+       "smooth": false,
+       "stroke": "none"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "drawer",
+   "joint": [
+    16.0,
+    -127.67
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -21.0,
+       -106.33
+      ],
+      [
+       53.0,
+       -106.33
+      ],
+      [
+       53.0,
+       -149.0
+      ],
+      [
+       -21.0,
+       -149.0
+      ]
+     ],
+     "fill": "$steel",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       4.0,
+       -142.55
+      ],
+      [
+       28.0,
+       -142.55
+      ],
+      [
+       28.0,
+       -131.55
+      ],
+      [
+       4.0,
+       -131.55
+      ]
+     ],
+     "fill": "$pull",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       7.0,
+       -139.55
+      ],
+      [
+       25.0,
+       -139.55
+      ],
+      [
+       25.0,
+       -134.55
+      ],
+      [
+       7.0,
+       -134.55
+      ]
+     ],
+     "fill": "$card",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": 3,
+   "swaps": {
+    "side": {
+     "shapes": [
+      {
+       "shape": "poly",
+       "points": [
+        [
+         41.0,
+         -149.0
+        ],
+        [
+         48.0,
+         -149.0
+        ],
+        [
+         48.0,
+         -106.33333333333333
+        ],
+        [
+         41.0,
+         -106.33333333333333
+        ]
+       ],
+       "fill": "$steel",
+       "smooth": false
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "handle",
+   "joint": [
+    16.0,
+    -124.25
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       1.200000000000001,
+       -127.75
+      ],
+      [
+       30.799999999999997,
+       -127.75
+      ],
+      [
+       28.799999999999997,
+       -120.75
+      ],
+      [
+       3.200000000000001,
+       -120.75
+      ]
+     ],
+     "fill": "$pull",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "drawer",
+   "std": "handle",
+   "z": 4,
+   "swaps": {
+    "side": {
+     "shapes": [
+      {
+       "shape": "poly",
+       "points": [
+        [
+         47.0,
+         -127.75333333333333
+        ],
+        [
+         54.0,
+         -127.75333333333333
+        ],
+        [
+         55.0,
+         -120.75333333333333
+        ],
+        [
+         47.0,
+         -120.75333333333333
+        ]
+       ],
+       "fill": "$pull",
+       "smooth": false
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "simple",
+  "id": "file_cabinet",
+  "name": "file cabinet",
+  "emoji": "1F5C4 FE0F",
+  "group": "objects",
+  "subgroup": "office",
+  "tags": [
+   "file cabinet",
+   "filing cabinet",
+   "cabinet",
+   "drawers",
+   "files",
+   "folders",
+   "office",
+   "archive"
+  ],
+  "kind": "object",
+  "template": "object_hinged",
+  "size_cm": {
+   "h": 102
+  },
+  "drawn": "three_quarter",
+  "main": "steel",
+  "tier": 1,
+  "aliases": [
+   "filing cabinet",
+   "file drawer"
+  ]
+ },
+ "views": {
+  "three_quarter": {},
+  "side": {
+   "body": {
+    "swap": "side"
+   },
+   "box": {
+    "swap": "side"
+   },
+   "cover": {
+    "swap": "side"
+   },
+   "drawer": {
+    "swap": "side"
+   },
+   "handle": {
+    "swap": "side"
+   }
+  }
+ },
+ "states": {
+  "closed": {
+   "drawer": {
+    "x": 0.0,
+    "y": 0.0
+   }
+  },
+  "open": {
+   "drawer": {
+    "x": 0.269663,
+    "y": 0.185393
+   }
+  },
+  "closed@side": {
+   "drawer": {
+    "x": 0.0,
+    "y": 0.0
+   }
+  },
+  "open@side": {
+   "drawer": {
+    "x": 0.775281,
+    "y": 0.0
+   }
+  }
+ },
+ "description": "Simple grey steel three-drawer file cabinet, three-quarter view from the front (left end and top showing); side view; states closed and open (the top drawer slides out towards the viewer, showing hanging manila folders inside).",
+ "units": 2
+}

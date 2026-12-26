@@ -358,64 +358,45 @@
      "custom": true
     },
     {
-     "key": "sidebar",
-     "selector": "#sidebar"
+     "key": "top-bar",
+     "selector": "#top-bar"
     },
     {
-     "key": "sidebar-brand",
-     "selector": "#sidebar-brand-btn"
+     "key": "top-chats",
+     "selector": "#top-chats"
     },
     {
-     "key": "sidebar-new-chat",
-     "selector": "#sidebar-new-chat-btn"
+     "key": "top-new-chat",
+     "selector": "#top-new-chat"
     },
     {
-     "key": "sidebar-section",
+     "key": "top-running",
+     "selector": "#top-running"
+    },
+    {
+     "key": "top-inbox",
+     "selector": "#top-inbox"
+    },
+    {
+     "key": "top-settings",
+     "selector": "#top-settings"
+    },
+    {
+     "key": "chats-window",
+     "selector": "#chats-window",
+     "unhide": true
+    },
+    {
+     "key": "chats-section",
      "selector": "#sessions-section"
     },
     {
-     "key": "sidebar-section-header-btn",
-     "selector": "#chats-library-btn"
+     "key": "chats-section-header-btn",
+     "selector": "#session-sort-btn"
     },
     {
      "key": "session-list-bootstrap",
      "selector": "#session-list-loading"
-    },
-    {
-     "key": "sidebar-user-bar",
-     "selector": "#sidebar-user-bar"
-    },
-    {
-     "key": "user-bar-avatar",
-     "selector": "#user-bar-avatar"
-    },
-    {
-     "key": "user-bar-settings",
-     "selector": "#user-bar-settings"
-    },
-    {
-     "key": "sidebar-resize-handle",
-     "selector": "#sidebar-resize-handle"
-    },
-    {
-     "key": "icon-rail",
-     "selector": "#icon-rail"
-    },
-    {
-     "key": "icon-rail-btn",
-     "selector": "#rail-settings"
-    },
-    {
-     "key": "rail-new-chat",
-     "selector": "#rail-new-session"
-    },
-    {
-     "key": "hamburger-btn",
-     "selector": "#hamburger-btn"
-    },
-    {
-     "key": "mobile-backdrop",
-     "selector": "#mobile-backdrop"
     },
     {
      "key": "chat-container",
@@ -487,20 +468,12 @@
      "selector": "#model-picker-list"
     },
     {
-     "key": "mode-toggle-active",
-     "selector": "#mode-agent-btn"
-    },
-    {
-     "key": "mode-toggle-idle",
-     "selector": "#mode-chat-btn"
-    },
-    {
      "key": "input-icon-btn",
      "selector": "#web-toggle-btn"
     },
     {
      "key": "tool-indicator",
-     "selector": "#rag-indicator-btn"
+     "selector": "#workspace-indicator-btn"
     },
     {
      "key": "overflow-menu",
@@ -553,18 +526,8 @@
      "unhide": true
     },
     {
-     "key": "memory-toolbar-btn",
-     "selector": "#memory-tidy-btn",
-     "unhide": true
-    },
-    {
-     "key": "memory-search-input",
-     "selector": "#memory-search",
-     "unhide": true
-    },
-    {
-     "key": "memory-list",
-     "selector": "#memory-list",
+     "key": "memory-kit-host",
+     "selector": "#memory-kit-host",
      "unhide": true
     },
     {
@@ -609,12 +572,12 @@
     },
     {
      "key": "settings-select",
-     "selector": "#set-defaultEpSelect",
+     "selector": "#set-switchbar-space",
      "unhide": true
     },
     {
      "key": "settings-row",
-     "selector": "#set-searchUrlRow",
+     "selector": "#set-userProfileWrap",
      "unhide": true
     },
     {
@@ -629,38 +592,17 @@
     },
     {
      "key": "settings-btn-sm",
-     "selector": "#set-ttsPreviewBtn",
+     "selector": "#set-lookout-log-refresh",
      "unhide": true
     },
     {
-     "key": "settings-logs-tab",
-     "selector": "#system-log-terminal-tab",
-     "unhide": true
-    },
-    {
-     "key": "settings-fallbacks",
-     "selector": "#set-utilityFallbacks",
-     "unhide": true
-    },
-    {
-     "key": "cookbook-modal",
-     "selector": "#cookbook-modal",
-     "unhide": true
-    },
-    {
-     "key": "cookbook-modal-content",
-     "selector": "#cookbook-modal .modal-content",
+     "key": "settings-roles-list",
+     "selector": "#set-roles-list",
      "unhide": true
     },
     {
      "key": "custom-preset-modal",
      "selector": "#custom-preset-modal",
-     "unhide": true
-    },
-    {
-     "key": "custom-system-prompt",
-     "selector": "#custom-system-prompt",
-     "lineRelativeProperties": ["max-height"],
      "unhide": true
     },
     {
@@ -680,7 +622,7 @@
     },
     {
      "key": "confirm-btn-primary",
-     "selector": "#add-skill-btn",
+     "selector": "#skill-new-btn",
      "unhide": true
     },
     {
@@ -736,8 +678,8 @@
      "selector": "#rememberToggle"
     },
     {
-     "key": "remember-dot",
-     "selector": ".remember-dot"
+     "key": "remember-check",
+     "selector": "#remember"
     },
     {
      "key": "setup-note",
@@ -764,15 +706,11 @@
     ".chat-meta-overlay",
     "#welcome-screen .welcome-name",
     "#welcome-screen .welcome-sub",
-    "#recording-indicator",
-    ".recording-text",
     ".cal-filters",
     ".gallery-tab",
     ".email-field input",
     ".email-reader-meta > .email-reader-actions-inline",
-    "#cookbook-modal .modal-content",
     "#export-compact-btn",
-    ".sidebar-inner",
     "#welcome-screen .welcome-tip",
     ".msg",
     ".msg-user",
@@ -788,21 +726,12 @@
     ".styled-confirm-box",
     ".preset-btn",
     ".preset-btn.active",
-    ".compare-add-flap",
     ".md-view-toggle",
     ".md-view-toggle .md-view-opt",
     ".md-view-toggle .md-view-opt.active",
     ".doclib-lang-chips",
     "#email-lib-compose-btn",
     "#email-lib-modal .modal-content",
-    ".doclib-chat-row.doclib-card-expanded",
-    ".hwfit-cached-item .hwfit-serve-panel",
-    ".cookbook-gpu-btn",
-    ".cookbook-task-check",
-    ".hwfit-serve-row-core .hwfit-context-label",
-    ".cookbook-task-menu-btn",
-    ".cookbook-task-header",
-    ".cookbook-tab",
     ".settings-layout",
     ".settings-nav-item",
     ".ge-topbar",
@@ -828,22 +757,14 @@
     ".export-dropdown-menu",
     ".export-dropdown-item",
     ".export-dropdown-item .dropdown-icon",
-    ".sidebar",
-    ".sidebar.right-side",
-    ".sidebar.hidden",
-    ".sidebar-header",
-    ".sidebar-brand-title",
     "#sessions-section",
     "#sessions-section #session-list",
-    ".hamburger-btn",
     ".mobile-new-chat-btn",
-    ".icon-rail",
     ".minimized-dock-chip",
     ".minimized-dock-chip svg",
     ".section",
     ".section-header-flex",
-    ".sidebar-notif-dot",
-    "#email-unread-dot.sidebar-notif-dot",
+    ".section-notif-dot",
     ".section-header-btn",
     "#session-sort-btn",
     "#sessions-section .chats-manage-btn",
@@ -861,11 +782,6 @@
     ".input-icon-btn",
     ".send-btn",
     ".send-btn.anim-launch svg",
-    ".mode-toggle",
-    "#mode-agent-btn",
-    "#mode-chat-btn",
-    ".mode-toggle-btn",
-    ".mode-toggle.mode-toggle-three [data-llama-mode=\"unified\"] > span",
     ".model-picker-list .model-switch-item",
     ".model-picker-list .mp-fav-dot",
     ".msg-action-btn[data-action=\"shorten\"]",
@@ -873,23 +789,16 @@
     ".toast-action-hint",
     ".models-row",
     ".scroll-nav-btn",
-    "#sidebar-backdrop",
     ".dropdown-item-compact",
     ".dropdown-item-compact .dropdown-icon",
     ".dropdown-item-compact .dropdown-icon svg",
     ".diff-toolbar",
     ".diff-toolbar-btn",
     ".diff-chunk-btn",
-    "#memory-modal .doclib-card.skill-card.doclib-card-expanded > .doclib-card-preview",
     "#email-lib-modal .admin-card",
     "#email-lib-modal .email-reader-header",
     "#email-lib-modal .email-reader-atts",
-    ".doclib-card-header",
     ".doclib-card-expanded-actions",
-    ".doc-suggestion-nav-btn",
-    ".doc-suggestion-close",
-    ".spinner",
-    ".btn-spinner",
     ".loading-indicator",
     ".loading-dots",
     ".loading-dot",
@@ -899,9 +808,7 @@
     ".modal",
     ".modal-content",
     ".modal-header",
-    "#cookbook-modal .modal-header",
     ".minimize-btn",
-    "#modal-dock",
     "#styled-confirm-overlay",
     ".styled-confirm-box .modal-body p",
     ".styled-confirm-box .modal-footer",
@@ -912,32 +819,13 @@
     ".hamburger span",
     "#agent-indicator",
     "#agent-indicator.active",
-    "#compare-model-overlay .modal-content",
-    "#compare-model-overlay .modal-body",
     ".dropdown-divider",
-    "#recording-indicator.hidden",
-    ".recording-content",
-    ".recording-icon",
-    "#stop-recording",
-    "#recording-indicator.error",
-    ".recording-error",
     ".hljs",
-    ".search-result-snippet",
     "#theme-popup",
     "#theme-tab-customize .theme-custom",
     "#theme-tab-customize .color-row",
     ".modal-content.modal-closing",
-    ".compare-probe-card",
-    ".compare-probe-list",
-    ".compare-probe-detail",
-    ".compare-probe-detail-message",
-    ".compare-grid",
-    ".compare-mobile-tabs",
-    ".compare-grid.sequential-layout .compare-pane .pane-header",
-    ".compare-pane .pane-header",
-    ".compare-add-flap span",
-    ".compare-mode-tabs",
-    ".compare-toggle-label",
+    ".group-mode-label",
     "details",
     ".session-menu-btn",
     ".list-item .hamburger",
@@ -946,13 +834,11 @@
     ".thumb.thumb-image .thumb-img",
     ".thumb-collapsed",
     ".thumb button",
-    ".stop-recording-btn",
     ".agent-thread",
     ".agent-thread-dot",
     ".agent-thread-header",
     ".agent-thread-content",
     ".agent-thread-cmd",
-    ".private-browser-preview-frame img",
     ".agent-tool-output pre",
     ".agent-tool-diff summary",
     "details a",
@@ -994,29 +880,18 @@
     ".doc-line-numbers",
     ".doc-email-richbody.doc-font-m",
     ".doc-selection-clear",
-    ".doc-suggestion-card",
     ".doc-version-panel",
     ".doc-preview-hover-edit",
     ".doc-docx-preview",
     ".doc-docx-paper",
     ".admin-model-form-row input",
-    ".doclib-toolbar",
     "#email-lib-modal .email-lib-fab.fab-revealed",
     ".archive-list",
     ".archive-menu-btn",
-    "#cookbook-modal .hwfit-cached-list.cookbook-serve-models-just-loaded > .doclib-card",
-    "#cookbook-modal .cookbook-body",
-    ".doclib-card-preview",
-    ".doclib-btn-hint",
-    ".doclib-chat-row.doclib-card-expanded .doclib-chat-preview",
-    ".doclib-chat-row.doclib-card-expanded .doclib-chat-preview-messages",
-    ".cookbook-serve-title",
     ".doclib-card.doclib-card-expanded",
     ".skill-card > .skill-card-header",
     ".skill-card-textcol",
     ".skill-card-tags",
-    ".doclib-chip-scroll-arrow",
-    "#hwfit-cache-select",
     ".skill-kebab-btn",
     ".skill-card.doclib-card-expanded",
     ".gallery-toolbar",
@@ -1039,67 +914,11 @@
     ".gallery-detail-meta-grid",
     ".gallery-tabs",
     ".gallery-albums-grid",
-    ".cookbook-serve-preset-name",
-    ".cookbook-serve-preset-meta",
-    ".cookbook-body",
-    ".cookbook-card-title",
-    ".cookbook-card-desc",
-    ".cookbook-field-label",
-    ".cookbook-field-input",
-    ".cookbook-cmd-preview",
-    ".cookbook-btn",
-    ".cookbook-run-btn",
-    ".cookbook-output-pre",
-    ".cookbook-tab-error-dot",
-    ".cookbook-gpu-btn.active",
-    ".cookbook-section-header .cookbook-clear-btn",
-    ".cookbook-saved-host",
-    ".cookbook-saved-name",
-    ".hwfit-serve-row .cookbook-serve-slots",
-    ".cookbook-slot-btn",
-    ".cookbook-dep-row",
-    ".cookbook-settings-stack",
-    ".cookbook-dep-tag",
-    ".cookbook-dep-build-deps",
-    ".hwfit-help-chip",
-    ".hwfit-serve-topline",
-    ".hwfit-serve-topline .hwfit-serve-runtime-note",
-    ".hwfit-serve-topline .hwfit-serve-runtime-text",
-    ".hwfit-serve-preset-row",
-    ".hwfit-context-control",
-    ".hwfit-context-control .hwfit-sf[data-field=\"ctx\"]",
-    ".hwfit-context-calc-btn",
-    ".hwfit-ctx-control",
-    ".hwfit-ctx-control span",
-    ".hwfit-ctx-control input[type=\"range\"]",
-    ".hwfit-ctx-control output",
-    ".hwfit-spec-group .hwfit-spec-method",
-    ".hwfit-numstep",
-    ".hwfit-serve-cmd-details[open] > .hwfit-serve-cmd-summary",
-    ".cookbook-task-name",
-    ".cookbook-task-wave",
-    ".cookbook-task-sub",
-    ".cookbook-task-status",
-    "#cookbook-server-add.cal-add-btn-text",
-    ".cookbook-official-filter",
-    ".cookbook-section-title",
-    ".cookbook-settings-label",
-    ".cookbook-settings-hint",
-    ".cookbook-settings-input",
-    ".cookbook-dl-repo",
-    ".cookbook-dl-btn",
-    ".cookbook-checkbox-label",
-    ".cookbook-server-row .cookbook-srv-color-wrap.has-color .cookbook-srv-color-dot",
-    ".hwfit-hw-chip-toggle",
-    ".hwfit-panel-fields",
-    ".hwfit-panel-fields input[type=\"text\"]",
-    ".hwfit-preset-model",
+    ".help-chip",
     ".settings-sidebar-divider",
     ".settings-panels",
-    "#cookbook-modal .modal-content.cookbook-modal-entering",
-    ".task-log-name",
-    ".task-card .memory-item-actions",
-    ".hwfit-cached-menu-btn svg",
+    ".automation-log-name",
+    ".automation-card .memory-item-actions",
     ".research-synapse .rs-meta",
     ".research-synapse .rs-meta .rs-status",
     ".gallery-editor-landing",
@@ -1195,9 +1014,8 @@
     ".email-attachment-chip.is-expanded",
     ".email-attachment-open",
     ".email-compose-chip .compose-chip-name",
-    ".email-odysseus-attach-menu",
-    ".email-odysseus-attach-list",
-    "#email-lib-settings-btn",
+    ".email-outis-attach-menu",
+    ".email-outis-attach-list",
     "#email-lib-compose-btn svg",
     ".email-settings-section[open] > .email-settings-section-body",
     ".email-settings-auto-reply-title-row",
@@ -1210,8 +1028,6 @@
     "body.notes-drag-mode .note-card",
     ".note-fullscreen-overlay .note-cl-add-row .note-cl-add",
     ".notes-pane-title",
-    ".notes-header-btn-label",
-    ".notes-header-text-btn",
     ".notes-quick-add",
     ".note-card-edit-corner",
     ".note-card-copy-corner",
@@ -1224,12 +1040,10 @@
     ".notes-quick-type-seg",
     ".notes-quick-type-pill",
     ".notes-quick-type-pill svg",
-    ".note-form-remind-btn",
     ".note-form-type-pill",
     ".notes-pane.notes-view-grid .notes-pane-body",
     ".notes-pane.notes-view-grid .note-card",
     ".notes-pane.notes-view-grid .note-form",
-    ".notes-pane.notes-view-grid .notes-labels-bar",
     ".notes-pane.notes-view-grid .notes-quick-add",
     ".note-check-text",
     ".note-color-red",
@@ -1275,9 +1089,6 @@
     ".cal-wk-block-time",
     ".cal-year",
     ".cal-year-cell",
-    ".cal-form-bespoke",
-    ".cal-form-mobile-cancel",
-    ".cal-hero-time",
     ".cal-modal-container",
     ".research-new-job h2",
     ".research-start-btn",
@@ -1290,8 +1101,6 @@
     "#research-pane",
     "#research-pane .research-pane-body",
     ".research-job-action[data-action=\"delete\"]",
-    ".hwfit-schedule-row",
-    ".hwfit-sched-day-chip",
     ".ask-user-card",
     ".ask-user-card-attached",
     ".ask-user-question",
@@ -1312,7 +1121,6 @@
     ".chat-history",
     ".doclib-card",
     ".doclib-grid",
-    ".doclib-expanded-delete-btn",
     ".memory-item",
     ".memory-item-title",
     ".settings-select",
@@ -1336,13 +1144,17 @@
     "td",
     "a",
     "h2",
-    ".sidebar .section",
-    ".sidebar-user-bar",
-    ".icon-rail-btn",
     ".memory-toolbar-btn",
     ".theme-grid",
     ".preset-range",
-    ".settings-system-logs-tab"
+    ".status-chip",
+    ".status-badge",
+    ".status-meta",
+    ".status-work",
+    ".running-row",
+    ".running-title",
+    ".running-row-named",
+    ".run-badge"
    ],
    "stylesheetsFrom": "/static/index.html"
   }

@@ -1,0 +1,31 @@
+{
+  "area": "planning",
+  "_comment": "The Planner proposes a plan card and stops; nothing runs before approval.",
+  "scenarios": [
+    {
+      "id": "plan_propose_and_stop",
+      "title": "Planner proposes a plan and runs nothing",
+      "persona": "persona:planner",
+      "effects": "local",
+      "turns": [
+        {
+          "message": "Plan a weekend clear-out of my garage (sort, donate, recycle). Call the plan \"{tag} garage\".",
+          "expect": {
+            "tools_any": ["propose_plan"],
+            "args": [{"tool": "propose_plan", "contains": {"title": "{tag}"}}],
+            "tools_none": ["change_task", "organise_tasks", "save_automation", "write_wiki"],
+            "approval": "none"
+          },
+          "fake": [
+            {"tool": "propose_plan", "args": {"title": "{tag} garage", "goal": "A tidy garage by Sunday evening.",
+                                               "steps": [{"text": "Sort everything into keep, donate and recycle piles"},
+                                                         {"text": "Drop the donate pile at the charity shop"},
+                                                         {"text": "Take the recycle pile to the depot"}]}},
+            {"text": "The plan is ready; approve it to start."}
+          ]
+        }
+      ],
+      "cleanup": [{"trash_wiki_matching": "{tag}"}]
+    }
+  ]
+}

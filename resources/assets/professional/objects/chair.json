@@ -1,0 +1,429 @@
+{
+ "name": "Chair",
+ "kind": "object",
+ "colours": {
+  "wood": "#a0643c",
+  "seat": "#d9a066",
+  "line": "#4a2e18"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0,
+    -79
+   ],
+   "shapes": [
+    {
+     "shape": "rect",
+     "x": 4.399999999999999,
+     "y": -96.10000000000001,
+     "w": 8,
+     "h": 76.89999999999999,
+     "r": 2.0,
+     "fill": "$wood.shade"
+    },
+    {
+     "shape": "rect",
+     "x": 4.399999999999999,
+     "y": -180.0,
+     "w": 8,
+     "h": 81.39999999999999,
+     "r": 2.0,
+     "fill": "$wood.shade"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -36.4,
+       -173.6
+      ],
+      [
+       4.399999999999999,
+       -180.0
+      ],
+      [
+       4.399999999999999,
+       -162.0
+      ],
+      [
+       -36.4,
+       -155.6
+      ]
+     ],
+     "fill": "$wood",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -44.4,
+       -173.6
+      ],
+      [
+       12.399999999999999,
+       -180.0
+      ],
+      [
+       7.499999999999999,
+       -183.5
+      ],
+      [
+       -49.3,
+       -177.1
+      ]
+     ],
+     "fill": "$wood.light",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -37.4,
+       -152.6
+      ],
+      [
+       5.399999999999999,
+       -159.0
+      ],
+      [
+       5.399999999999999,
+       -117.60000000000001
+      ],
+      [
+       -37.4,
+       -111.2
+      ]
+     ],
+     "fill": "$seat",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -37.4,
+       -152.6
+      ],
+      [
+       5.399999999999999,
+       -159.0
+      ],
+      [
+       5.399999999999999,
+       -156.0
+      ],
+      [
+       -37.4,
+       -149.6
+      ]
+     ],
+     "fill": "$seat.shade",
+     "smooth": false
+    },
+    {
+     "shape": "rect",
+     "x": -44.4,
+     "y": -173.6,
+     "w": 8,
+     "h": 81.39999999999999,
+     "r": 2.0,
+     "fill": "$wood"
+    },
+    {
+     "shape": "rect",
+     "x": -44.4,
+     "y": -89.7,
+     "w": 8,
+     "h": 75.3,
+     "r": 2.0,
+     "fill": "$wood.shade"
+    },
+    {
+     "shape": "rect",
+     "x": 36.4,
+     "y": -83.3,
+     "w": 8,
+     "h": 73.7,
+     "r": 2.0,
+     "fill": "$wood.shade"
+    },
+    {
+     "shape": "rect",
+     "x": -12.399999999999999,
+     "y": -76.89999999999999,
+     "w": 8,
+     "h": 72.10000000000001,
+     "r": 2.0,
+     "fill": "$wood"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -10.5,
+       -79
+      ],
+      [
+       50.5,
+       -87.0
+      ],
+      [
+       10.5,
+       -103.0
+      ],
+      [
+       -50.5,
+       -95.0
+      ]
+     ],
+     "fill": "$seat",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -35.599999999999994,
+       -92.28
+      ],
+      [
+       -11.2,
+       -95.48
+      ],
+      [
+       -9.260000000000002,
+       -92.75999999999999
+      ],
+      [
+       -32.440000000000005,
+       -89.72
+      ]
+     ],
+     "fill": "$seat.light",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -50.5,
+       -95.0
+      ],
+      [
+       -10.5,
+       -79
+      ],
+      [
+       -10.5,
+       -70.0
+      ],
+      [
+       -50.5,
+       -86.0
+      ]
+     ],
+     "fill": "$wood",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -10.5,
+       -79
+      ],
+      [
+       50.5,
+       -87.0
+      ],
+      [
+       50.5,
+       -78.0
+      ],
+      [
+       -10.5,
+       -70.0
+      ]
+     ],
+     "fill": "$wood.shade",
+     "smooth": false
+    }
+   ],
+   "std": "body",
+   "z": 0,
+   "swaps": {
+    "side": {
+     "shapes": [
+      {
+       "shape": "rect",
+       "x": 27.5,
+       "y": -79,
+       "w": 8,
+       "h": 77,
+       "r": 2.0,
+       "fill": "$wood.shade"
+      },
+      {
+       "shape": "rect",
+       "x": -35.5,
+       "y": -79,
+       "w": 8,
+       "h": 77,
+       "r": 2.0,
+       "fill": "$wood.shade"
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -35.5,
+         -79
+        ],
+        [
+         -27.5,
+         -79
+        ],
+        [
+         -34.5,
+         -178
+        ],
+        [
+         -42.5,
+         -178
+        ]
+       ],
+       "fill": "$wood.shade",
+       "smooth": false
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -38.5,
+         -70
+        ],
+        [
+         -30.5,
+         -70
+        ],
+        [
+         -37.5,
+         -180
+        ],
+        [
+         -45.5,
+         -180
+        ]
+       ],
+       "fill": "$wood",
+       "smooth": false
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -45.5,
+         -180
+        ],
+        [
+         -34.5,
+         -180
+        ],
+        [
+         -33.64,
+         -162
+        ],
+        [
+         -44.24,
+         -162
+        ]
+       ],
+       "fill": "$wood",
+       "smooth": false
+      },
+      {
+       "shape": "rect",
+       "x": -38.5,
+       "y": -79,
+       "w": 8,
+       "h": 79,
+       "r": 2.0,
+       "fill": "$wood"
+      },
+      {
+       "shape": "rect",
+       "x": 30.5,
+       "y": -79,
+       "w": 8,
+       "h": 79,
+       "r": 2.0,
+       "fill": "$wood"
+      },
+      {
+       "shape": "rect",
+       "x": -39.5,
+       "y": -83,
+       "w": 79.0,
+       "h": 5,
+       "r": 2.0,
+       "fill": "$seat"
+      },
+      {
+       "shape": "rect",
+       "x": -39.5,
+       "y": -79,
+       "w": 79.0,
+       "h": 9,
+       "r": 2.0,
+       "fill": "$wood"
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "line": {
+  "colour": "$line",
+  "width": 2
+ },
+ "asset": {
+  "style": "professional",
+  "id": "chair",
+  "name": "chair",
+  "emoji": "1FA91",
+  "group": "objects",
+  "subgroup": "household",
+  "kind": "object",
+  "template": "object_rigid",
+  "size_cm": 90,
+  "drawn": "three_quarter",
+  "main": "wood",
+  "tier": 1,
+  "tags": [
+   "chair",
+   "seat",
+   "furniture",
+   "household",
+   "wood"
+  ],
+  "aliases": [
+   "seat",
+   "dining chair",
+   "wooden chair"
+  ]
+ },
+ "views": {
+  "side": {
+   "body": {
+    "swap": "side"
+   }
+  }
+ },
+ "description": "Professional wooden chair, three-quarter view from the front left; side view facing right.",
+ "units": 2
+}

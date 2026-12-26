@@ -1,0 +1,1204 @@
+{
+ "_comment": "Manual areas. Each area is one hand-written page resources/manual/<page>.md; it claims the tools, settings (fnmatch patterns), slash commands, built-in actions, wizards and shortcuts it explains. tests/vault/test_manual.py fails when an item is claimed by no area, when a claim matches nothing, or when a page does not mention a tool, slash command, action or wizard it claims. Generated reference pages (Manual/Reference/) link each item back to its area.",
+ "version": 1,
+ "areas": [
+  {
+   "id": "chat",
+   "page": "Chat and personas",
+   "summary": "Chats, personas (Settings > Personas; agent or chat mode, Plan), Chat Overrides, the agent loop, attachments, prompt templates.",
+   "tools": [
+    "ask_user",
+    "suggest_persona",
+    "request_tools",
+    "use_tool"
+   ],
+   "settings": [
+    "agent_max_tool_calls",
+    "agent_max_rounds",
+    "agent_verifier_subagent",
+    "agent_stream_timeout_seconds",
+    "agent_system_prompt*",
+    "agent_prompt_*",
+    "persona_auto_switch",
+    "full_tool_descriptions",
+    "chat_tool_grants",
+    "chat_grant_groups",
+    "tool_grants_as_messages",
+    "agent_empty_final_retry"
+   ],
+   "slash": [
+    "chats",
+    "toggle",
+    "prompt",
+    "template",
+    "attach",
+    "retry",
+    "undo",
+    "messages"
+   ],
+   "actions": [
+    "chats_tidy"
+   ],
+   "wizards": [
+    "persona"
+   ],
+   "shortcuts": [
+    "switch_chat",
+    "new_session",
+    "fav_session",
+    "delete_session",
+    "cancel",
+    "incognito",
+    "focus_input",
+    "open_chats",
+    "open_running"
+   ]
+  },
+  {
+   "id": "lookout",
+   "page": "Lookout",
+   "summary": "The second model that watches a chat or window and suggests; the Lookout popup; lesson and claim-check cards; note states (withdrawn); its running spinner.",
+   "tools": [
+    "ask_lookout"
+   ],
+   "settings": [
+    "lookout_mode",
+    "lookout_every",
+    "lookout_tell_agent",
+    "lookout_endpoint_id",
+    "lookout_model"
+   ],
+   "slash": [
+    "lookout"
+   ],
+   "actions": [],
+   "wizards": [],
+   "shortcuts": [
+    "open_lookout"
+   ]
+  },
+  {
+   "id": "lookout-settings",
+   "page": "Lookout settings",
+   "summary": "Settings > Lookout: feedback types, window actions, triggers, instructions, limits, the System review and the Lookout log.",
+   "tools": [],
+   "settings": [
+    "lookout_feedback",
+    "lookout_actions_off",
+    "lookout_pane_auto",
+    "lookout_interrupt",
+    "lookout_interrupts_per_turn",
+    "lookout_first_answer",
+    "lookout_lessons",
+    "lookout_mute_new_chats",
+    "lookout_instructions",
+    "lookout_max_*",
+    "lookout_timeout_seconds",
+    "lookout_needs_you",
+    "lookout_context_tasks",
+    "lookout_thinking",
+    "lookout_effects_compact"
+   ],
+   "slash": [],
+   "actions": [],
+   "wizards": [],
+   "shortcuts": []
+  },
+  {
+   "id": "system-review",
+   "page": "System review",
+   "summary": "Lookout System Review: a weekly outside look at how you use Outis (chats, tools, models, automations, knowledge, research, content; admins also logs, hosts, all users): report in the wiki Reviews folder, memories / entities / wiki pages with Undo, setting / automation / skill cards in Lookout.",
+   "tools": [
+    "manage_review"
+   ],
+   "settings": [
+    "lookout_review_*"
+   ],
+   "slash": [],
+   "actions": [
+    "lookout_system_review"
+   ],
+   "wizards": [],
+   "shortcuts": []
+  },
+  {
+   "id": "plans",
+   "page": "Plans and checklists",
+   "summary": "Plan mode, plan cards to approve, the turn's checklist and plan, step results, plan notes and items the agent adds as it goes.",
+   "tools": [
+    "update_steps",
+    "log_plan_item",
+    "update_acceptance",
+    "report_plan_check",
+    "propose_plan",
+    "update_goal"
+   ],
+   "settings": [
+    "plan_cards_mode",
+    "plan_edits_ask",
+    "plan_outside_adds",
+    "plan_verify",
+    "goal_max_turns",
+    "goal_max_hours",
+    "goal_max_idle"
+   ],
+   "slash": [
+    "plan",
+    "goal"
+   ],
+   "actions": [],
+   "wizards": [],
+   "shortcuts": [
+    "open_plan"
+   ]
+  },
+  {
+   "id": "context",
+   "page": "Context and compaction",
+   "summary": "Context budget, compaction, recap cards, what the model saw, usage, the turn status line.",
+   "tools": [],
+   "settings": [
+    "auto_compact_*",
+    "compaction_summary_max_percent",
+    "prompt_manifest",
+    "agent_time_ledger"
+   ],
+   "slash": [
+    "usage",
+    "recap",
+    "compact"
+   ],
+   "actions": [],
+   "wizards": [],
+   "shortcuts": []
+  },
+  {
+   "id": "context-settings",
+   "page": "Context settings",
+   "summary": "Settings > Agent Tools > Context: input budget, trimming, compaction, tool results and injected knowledge, each with what it gains and costs; it shows the output caps set per model.",
+   "tools": [],
+   "settings": [
+    "agent_input_token_budget_mode",
+    "agent_input_token_budget",
+    "context_*"
+   ],
+   "slash": [],
+   "actions": [],
+   "wizards": [],
+   "shortcuts": []
+  },
+  {
+   "id": "wiki",
+   "page": "Wiki",
+   "summary": "The Wiki of linked pages: links, query tables, split view, mind map, draw pad, canvases, PDF highlights, BibTeX import, wiki MCP server, graph, export/import, tidy, bulk edit, filing, daily notes, gallery link.",
+   "tools": [
+    "find_wiki",
+    "write_wiki",
+    "organise_wiki",
+    "file_to_wiki",
+    "wiki_canvas"
+   ],
+   "settings": [
+    "long_output_to_page",
+    "vault_enrich",
+    "vault_media_folder",
+    "wiki_recall*",
+    "wiki_mcp_enabled"
+   ],
+   "slash": [
+    "daily",
+    "file",
+    "note"
+   ],
+   "actions": [
+    "notebook_file_chats",
+    "notebook_file_email",
+    "notebook_file_research",
+    "vault_enrich",
+    "wiki_tidy"
+   ],
+   "wizards": [],
+   "shortcuts": []
+  },
+  {
+   "id": "wiki-structure",
+   "page": "Wiki structure",
+   "summary": "What goes where in the wiki and how it stays findable (page kinds, summary, aliases, maps of contents, the nightly pass); Inbox and its nightly filing; folders, internal folders, folder notes; Restructure (a project lead proposes a structure, you press Start); folder rename and move.",
+   "tools": [],
+   "settings": [
+    "organise_inbox_filing"
+   ],
+   "slash": [],
+   "actions": [
+    "organise_cards"
+   ],
+   "wizards": [],
+   "shortcuts": []
+  },
+  {
+   "id": "wiki-review",
+   "page": "Wiki review",
+   "summary": "Reviewing the wiki: per-page review fields (reviewed, review_every, due, needs_more, todo), the review queue and Review view, review slices as project lead runs with read-only scoping workers and a Start gate, move section, the area's expects on its MOC.",
+   "tools": [
+    "manage_review"
+   ],
+   "settings": [],
+   "slash": [],
+   "actions": [],
+   "wizards": [],
+   "shortcuts": []
+  },
+  {
+   "id": "open-items",
+   "page": "Open items",
+   "summary": "Tasks and questions written in wiki pages with their dates, owners and tags: one list per project or for the whole wiki, ticked, answered or scheduled in place; a scheduled line becomes a Tasks item and ticking either side ticks the other.",
+   "tools": [
+    "manage_open_items"
+   ],
+   "settings": [],
+   "slash": [],
+   "actions": [],
+   "wizards": [],
+   "shortcuts": []
+  },
+  {
+   "id": "formats",
+   "page": "Formats",
+   "summary": "Writing guides for kinds of documents (weekly report, log entry, repo conventions, ...): generic ones in Formats/, a project's own version that adds to or replaces one, given to Outis before it writes that kind of document (a chat Format chip, an automation's format, a skill's format, or Outis reads one itself), refined in a chat with Outis.",
+   "tools": [],
+   "settings": [],
+   "slash": [],
+   "actions": [],
+   "wizards": [],
+   "shortcuts": []
+  },
+  {
+   "id": "timeline",
+   "page": "Timeline",
+   "summary": "Dated real-world events, changes, deadlines and goals on entities, projects, wiki pages and memories, with fuzzy dates (2027, Q3 2026, ~Jun 2024); written by you, the assistant, the chat extractor and the nightly Organise run; dated to-dos and appointments stay in Tasks and Calendar and show as roll-ups.",
+   "tools": [
+    "manage_timeline"
+   ],
+   "settings": [],
+   "slash": [],
+   "actions": [],
+   "wizards": [],
+   "shortcuts": []
+  },
+  {
+   "id": "organise",
+   "page": "Organise",
+   "summary": "Organise (Tidy): cards, clusters and persona lenses re-file, rename, merge, split, link and rewrite chats, documents, notes and wiki pages on their own; every change has its own Undo; a review jury can undo a clearly worse run; nightly Harvest feeds memories, entities, draft skills and wiki pages from chats, documents, notes, research reports and your sent mail.",
+   "tools": [],
+   "settings": [
+    "organise_*",
+    "archive_trash_days"
+   ],
+   "slash": [
+    "tidy"
+   ],
+   "actions": [
+    "organise_tidy",
+    "organise_cards"
+   ],
+   "wizards": [],
+   "shortcuts": []
+  },
+  {
+   "id": "harvest",
+   "page": "Harvest",
+   "summary": "Organise: Harvest: every night quiet chats, documents, notes, research reports, wiki pages (people and orgs only) and mail you sent give their new facts, decisions and how-tos to memories, entities, draft skills and wiki pages, each with a back link, the source's trust and its own Undo.",
+   "tools": [],
+   "settings": [],
+   "slash": [],
+   "actions": [
+    "organise_harvest"
+   ],
+   "wizards": [],
+   "shortcuts": []
+  },
+  {
+   "id": "organise_checks",
+   "page": "Organise checks",
+   "summary": "How Organise (Tidy) checks each text change before writing it: code checks, then one short model review per change (accept, reject or fix, with a reason); and how a long Library document is split into part documents with links kept and one Undo.",
+   "tools": [],
+   "settings": [],
+   "slash": [],
+   "actions": [],
+   "wizards": [],
+   "shortcuts": []
+  },
+  {
+   "id": "memory",
+   "page": "Memory",
+   "summary": "Memories: one-line atoms (fact, pref, rule, target) about you and Outis on Memory/Facts.md; the Rules page and your user page; auto-extraction, recall, dedupe, tidy, fold into wiki pages.",
+   "tools": [
+    "manage_memory"
+   ],
+   "settings": [
+    "memory_*",
+    "knowledge_*",
+    "wiki_vectors",
+    "tool_vectors"
+   ],
+   "slash": [
+    "memory"
+   ],
+   "actions": [
+    "consolidate_memory",
+    "memory_extract",
+    "memory_tidy"
+   ],
+   "wizards": [],
+   "shortcuts": [
+    "open_memory"
+   ]
+  },
+  {
+   "id": "rule-checks",
+   "page": "Rule checks",
+   "summary": "Rules on the Rules page and project pages turned into checks: tool calls that break a checked rule wait for your OK, judgement rules go to the reviewer, unclear rules ask you.",
+   "tools": [],
+   "settings": [
+    "rule_checks"
+   ],
+   "slash": [],
+   "actions": [],
+   "wizards": [],
+   "shortcuts": []
+  },
+  {
+   "id": "entities",
+   "page": "Entities",
+   "summary": "People and organisations: entity pages, @ mentions, extraction, vCard export, read-only CardDAV for phones with self-service phone passwords.",
+   "tools": [
+    "resolve_entity",
+    "find_entities",
+    "change_entity",
+    "entity_facts",
+    "link_entities"
+   ],
+   "settings": [
+    "entity_*"
+   ],
+   "slash": [],
+   "actions": [
+    "entities_tidy"
+   ],
+   "wizards": [],
+   "shortcuts": [
+    "open_entities"
+   ]
+  },
+  {
+   "id": "entity-sources",
+   "page": "Entity sources and links",
+   "summary": "Where each entity value came from (source chip, confirmed or not, Confirm / Not right, Is this right? questions), the History tab, relation dates (since / until, current only), and shared-detail links (same phone, email, address, domain) with merge suggestions.",
+   "tools": [],
+   "settings": [],
+   "slash": [],
+   "actions": [],
+   "wizards": [],
+   "shortcuts": []
+  },
+  {
+   "id": "tasks",
+   "page": "Tasks and calendar",
+   "summary": "Tasks (TickTick sync); dated tasks are the calendar's items; subscribed calendars; reminders (Settings > Notifications).",
+   "tools": [
+    "find_tasks",
+    "change_task",
+    "organise_tasks",
+    "time_calc"
+   ],
+   "settings": [],
+   "slash": [
+    "todo"
+   ],
+   "actions": [],
+   "wizards": [],
+   "shortcuts": [
+    "open_tasks"
+   ]
+  },
+  {
+   "id": "lists",
+   "page": "Lists",
+   "summary": "Lists for tasks (the calendar's items too): colour, icon, folders, sections, order, archive, delete with its tasks, smart lists, list filter and picker in Tasks and Calendar; the same lists as TickTick when connected.",
+   "tools": [],
+   "settings": [],
+   "slash": [],
+   "actions": [],
+   "wizards": [],
+   "shortcuts": []
+  },
+  {
+   "id": "ticktick",
+   "page": "TickTick sync",
+   "summary": "Two-way TickTick sync of tasks (dated ones with their times), lists, conflicts, offline changes.",
+   "tools": [],
+   "settings": [],
+   "slash": [],
+   "actions": [
+    "ticktick_sync"
+   ],
+   "wizards": [
+    "ticktick"
+   ],
+   "shortcuts": []
+  },
+  {
+   "id": "email",
+   "page": "Email",
+   "summary": "Accounts, inbox, reading, drafts and replies, rules, tags, unsubscribe, filing.",
+   "tools": [
+    "list_email_accounts",
+    "list_emails",
+    "read_email",
+    "search_emails",
+    "draft_email",
+    "draft_email_reply",
+    "send_email",
+    "reply_to_email",
+    "manage_email",
+    "unsubscribe_email",
+    "scan_email_unsubscribes",
+    "scan_spam",
+    "download_attachment"
+   ],
+   "settings": [
+    "agent_email_confirm",
+    "email_writing_style",
+    "email_translate_language",
+    "email_calendar_changes",
+    "urgent_email_prompt"
+   ],
+   "slash": [],
+   "actions": [
+    "learn_sender_signatures",
+    "email_starred_tasks"
+   ],
+   "wizards": [
+    "email_account",
+    "email_rule"
+   ],
+   "shortcuts": [
+    "open_email"
+   ]
+  },
+  {
+   "id": "email-jobs",
+   "page": "Email jobs and scheduled send",
+   "summary": "Seeded email jobs (summaries, AI replies, translation, tags, calendar items) and the scheduled-send queue: retries, restarts.",
+   "tools": [],
+   "settings": [],
+   "slash": [],
+   "actions": [],
+   "wizards": [],
+   "shortcuts": []
+  },
+  {
+   "id": "documents",
+   "page": "Documents and library",
+   "summary": "Documents, the editor, the Library (archive, folders), indexing.",
+   "tools": [
+    "create_document",
+    "edit_document",
+    "update_document",
+    "suggest_document",
+    "manage_documents"
+   ],
+   "settings": [
+    "documents_ai_tidy",
+    "document_writing_style",
+    "latex_document_theme",
+    "latex_document_variation",
+    "latex_report_theme",
+    "latex_report_variation"
+   ],
+   "slash": [],
+   "actions": [
+    "documents_tidy"
+   ],
+   "wizards": [],
+   "shortcuts": [
+    "open_library",
+    "open_archive"
+   ]
+  },
+  {
+   "id": "reference-shelf",
+   "page": "Reference shelf",
+   "summary": "PDFs kept as reference (datasheets, manuals, standards, papers): the original in Library > Documents > Reference with its text per page, a wiki card with a page map, page links from wiki pages, how the assistant reads pages and looks at diagrams.",
+   "tools": [],
+   "settings": [],
+   "slash": [],
+   "actions": [],
+   "wizards": [],
+   "shortcuts": []
+  },
+  {
+   "id": "research",
+   "page": "Research",
+   "summary": "Research runs, reports, findings, sources, topic watches.",
+   "tools": [
+    "trigger_research",
+    "manage_research"
+   ],
+   "settings": [
+    "research_*"
+   ],
+   "slash": [],
+   "actions": [],
+   "wizards": [
+    "research_project"
+   ],
+   "shortcuts": [
+    "open_research"
+   ]
+  },
+  {
+   "id": "projects",
+   "page": "Projects",
+   "summary": "Projects: chats sharing one folder of files (Projects/<id> in the shared workspace, seen by the shell too) and a project page (Goals, Progress, Rules); archived only by the user (files kept first), then deleted through the Trash.",
+   "tools": [
+    "manage_project",
+    "lead_workers"
+   ],
+   "settings": [
+    "project_*",
+    "lead_*"
+   ],
+   "slash": [
+    "project"
+   ],
+   "actions": [
+    "project_review"
+   ],
+   "wizards": [],
+   "shortcuts": [
+    "open_projects",
+    "switch_project"
+   ]
+  },
+  {
+   "id": "project-progress",
+   "page": "Project progress",
+   "summary": "Following a project lead's run at a glance: the Overview's progress bar and summary, Now, Since you last looked, compact steps and plan changes to approve; the Plan tab's Tree and Board, filters, step panel (steer or stop a worker) and outputs.",
+   "tools": [],
+   "settings": [],
+   "slash": [],
+   "actions": [],
+   "wizards": [],
+   "shortcuts": []
+  },
+  {
+   "id": "automations",
+   "page": "Automations and wizards",
+   "summary": "Scheduled and event automations, built-in actions, starters, wizards.",
+   "tools": [
+    "find_automations",
+    "save_automation",
+    "automation_settings",
+    "control_automation",
+    "overnight_queue",
+    "continue_later",
+    "set_delivery",
+    "send_user"
+   ],
+   "settings": [
+    "automation_*"
+   ],
+   "slash": [],
+   "actions": [
+    "notify",
+    "daily_brief",
+    "ssh_command",
+    "run_script",
+    "housekeeping",
+    "email_assistant",
+    "suggest_automations"
+   ],
+   "wizards": [
+    "automation"
+   ],
+   "shortcuts": [
+    "open_automations"
+   ]
+  },
+  {
+   "id": "automation-runs",
+   "page": "Automation scheduler",
+   "summary": "When automations run: model slots, chat priority, timeouts, missed runs, retries, restarts mid-run, scheduler settings, the overnight queue, folder watch.",
+   "tools": [],
+   "settings": [
+    "model_share_*",
+    "overnight_*"
+   ],
+   "slash": [],
+   "actions": [
+    "photo_read",
+    "second_pass",
+    "file_inbox",
+    "voice_memo_inbox"
+   ],
+   "wizards": [],
+   "shortcuts": []
+  },
+  {
+   "id": "wizards",
+   "page": "Wizards",
+   "summary": "Step-by-step flows: Set up connects something once (email, TickTick, tool servers, model hosts; /setup); Wizards walk you through things you do again and again (/wizard); Settings > Set up > Wizards shows, hides and presets the wizards.",
+   "tools": [],
+   "settings": [
+    "wizard_overrides"
+   ],
+   "slash": [
+    "wizard"
+   ],
+   "actions": [],
+   "wizards": [],
+   "shortcuts": []
+  },
+  {
+   "id": "studio_create",
+   "page": "Studio create",
+   "summary": "Studio Create tab: image from a prompt, charts / diagrams / cards from a form, styles, Fill with LLM.",
+   "tools": [],
+   "settings": [],
+   "slash": [],
+   "actions": [],
+   "wizards": [],
+   "shortcuts": []
+  },
+  {
+   "id": "studio_library",
+   "page": "Animation library",
+   "summary": "Studio Animation library: every reusable animation item, previews, folders / tags / collections, the item window and Send to chat.",
+   "tools": [],
+   "settings": [],
+   "slash": [],
+   "actions": [],
+   "wizards": [],
+   "shortcuts": []
+  },
+  {
+   "id": "visuals",
+   "page": "Visuals",
+   "summary": "Charts, diagrams, card methods, QR codes and barcodes, pictures with callouts, title cards and name straps, drawings and animations in chat (make_graphic, draw_custom, animate_puppets, find_visual), saved as SVG when all vector; drafts then one final; cutout animation with rigs and motions (saved per user); faces, lip sync and physics touches; Manim maths animations.",
+   "tools": [
+    "make_graphic",
+    "draw_custom",
+    "animate_puppets",
+    "find_visual"
+   ],
+   "settings": [
+    "image_visual_*",
+    "visual_*"
+   ],
+   "slash": [],
+   "actions": [],
+   "wizards": [],
+   "shortcuts": []
+  },
+  {
+   "id": "video",
+   "page": "Video timeline",
+   "summary": "Video edit lists (edit_video, render_video, find_cuts), the timeline window and project Video tab, renders in the sandbox into the Gallery Videos album.",
+   "tools": [
+    "edit_video",
+    "render_video",
+    "find_cuts"
+   ],
+   "settings": [
+    "video_render_max_minutes"
+   ],
+   "slash": [],
+   "actions": [],
+   "wizards": [],
+   "shortcuts": [
+    "open_video"
+   ]
+  },
+  {
+   "id": "cutout_studio",
+   "page": "Camera, sound and style",
+   "summary": "Camera moves and parallax, beats and sound effects (bundled CC0 set + your own), one effects catalogue (blur, depth of field, bloom, grading, hand-drawn and film finishes), Auto-rig from a picture, motion from a video.",
+   "tools": [],
+   "settings": [],
+   "slash": [],
+   "actions": [],
+   "wizards": [],
+   "shortcuts": []
+  },
+  {
+   "id": "storyboard",
+   "page": "Storyboard",
+   "summary": "Storyboards (manage_storyboard): rough panels of blocks you arrange with the agent, posable cutout characters, the storyboard window and project Storyboard tab, Send to agent, renders from a board.",
+   "tools": [
+    "manage_storyboard"
+   ],
+   "settings": [],
+   "slash": [],
+   "actions": [],
+   "wizards": [],
+   "shortcuts": [
+    "open_storyboard"
+   ]
+  },
+  {
+   "id": "web",
+   "page": "Web search and watch",
+   "summary": "Web search, page reading, YouTube, weather, page/feed/price/release watches.",
+   "tools": [
+    "web_search",
+    "web_fetch",
+    "youtube_tool",
+    "get_weather"
+   ],
+   "settings": [
+    "search_*",
+    "fetch_backend",
+    "web_fetch_render",
+    "web_digest_*",
+    "brave_api_key",
+    "google_pse_*",
+    "tavily_api_key",
+    "serper_api_key",
+    "ydc_api_key"
+   ],
+   "slash": [
+    "search"
+   ],
+   "actions": [
+    "watch_feed",
+    "watch_page",
+    "watch_price",
+    "watch_release"
+   ],
+   "wizards": [],
+   "shortcuts": []
+  },
+  {
+   "id": "web-reading",
+   "page": "Web reading notes",
+   "summary": "What web_fetch status lines, warnings and read errors mean and what to do; the search procedure.",
+   "tools": [],
+   "settings": [],
+   "slash": [],
+   "actions": [],
+   "wizards": [],
+   "shortcuts": []
+  },
+  {
+   "id": "hosts",
+   "page": "Model hosts",
+   "summary": "Hosts, models and roles (main, utility, Lookout, approval reviewer, background, vision, image, research, teacher, embeddings), a Server tab per host, setup, re-index.",
+   "tools": [
+    "manage_models"
+   ],
+   "settings": [
+    "default_*",
+    "main_model_fallbacks",
+    "utility_*",
+    "teacher_*",
+    "task_endpoint_id",
+    "task_model",
+    "first_token_timeout_seconds",
+    "reviewer_*",
+    "primary_model_host"
+   ],
+   "slash": [
+    "setup",
+    "model",
+    "models",
+    "ping",
+    "probe"
+   ],
+   "actions": [],
+   "wizards": [
+    "model_host"
+   ],
+   "shortcuts": [
+    "open_model_settings"
+   ]
+  },
+  {
+   "id": "safety",
+   "page": "Safety and approvals",
+   "summary": "Approvals and auto-review, safety labels, draft cards, Trash and undo.",
+   "tools": [],
+   "settings": [
+    "agent_approval_mode",
+    "approval_*",
+    "draft_cards_mode",
+    "pending_expiry_days",
+    "trash_keep_days",
+    "outside_sandbox_runs",
+    "outside_sandbox_approval"
+   ],
+   "slash": [],
+   "actions": [
+    "bulk_tidy"
+   ],
+   "wizards": [],
+   "shortcuts": []
+  },
+  {
+   "id": "trust",
+   "page": "Trust",
+   "summary": "Review every untrusted item (wiki, notes, documents, research, memories, entities, skills, chats, uploads, captions) by risk and origin, see hidden text, check with a model, mark trusted with Undo, here or where the item is.",
+   "tools": [],
+   "settings": [
+    "chat_uploads_trusted",
+    "source_trust",
+    "vault_after_outside",
+    "trust_triage",
+    "trust_triage_strip"
+   ],
+   "slash": [],
+   "actions": [],
+   "wizards": [],
+   "shortcuts": [
+    "open_trust"
+   ]
+  },
+  {
+   "id": "workspace",
+   "page": "Workspace",
+   "summary": "The Workspace window: browse, preview, upload (files, folders, .zip), rename, move, delete to Trash, clean up chat uploads, hand files to the Library or the agent, open a terminal in a folder.",
+   "tools": [],
+   "settings": [
+    "workspace_cleanup_days",
+    "workspace_upload_max_mb",
+    "workspace_upload_max_files"
+   ],
+   "slash": [],
+   "actions": [],
+   "wizards": [],
+   "shortcuts": [
+    "open_workspace"
+   ]
+  },
+  {
+   "id": "home",
+   "page": "Home dashboard",
+   "summary": "The start page's widgets under the Outis logo: Needs you, Today, Coming up, Saved filter, Running, Projects, New in knowledge, Mail, Automations, Recent chats, Model hosts, Weather and Quick add; Edit mode shows, hides, reorders and resizes them; per-widget privacy (counts only).",
+   "tools": [],
+   "settings": [],
+   "slash": [],
+   "actions": [],
+   "wizards": [],
+   "shortcuts": []
+  },
+  {
+   "id": "windows",
+   "page": "Windows and navigation",
+   "summary": "Panels and windows, Escape and focus on open, tab rows and tag strips with the More dropdown, fullscreen, messenger view, back, context menus, quick-add, Ctrl+K, tours.",
+   "tools": [
+    "ui_control"
+   ],
+   "settings": [],
+   "slash": [
+    "demo",
+    "tour-research",
+    "tour-library",
+    "tour-theme",
+    "tour-settings",
+    "tour-studio",
+    "tour-brain",
+    "tour-automations-1",
+    "tour-automations-2",
+    "open",
+    "shortcuts",
+    "help"
+   ],
+   "actions": [],
+   "wizards": [],
+   "shortcuts": [
+    "search",
+    "quick_add",
+    "toggle_fullscreen"
+   ]
+  },
+  {
+   "id": "decisions",
+   "page": "Inbox and decisions",
+   "summary": "The Inbox bell: Needs you, Decide later, Dismiss, Answered, decisions that close by themselves, Notifications.",
+   "tools": [],
+   "settings": [],
+   "slash": [],
+   "actions": [],
+   "wizards": [],
+   "shortcuts": []
+  },
+  {
+   "id": "dock",
+   "page": "Dock areas",
+   "summary": "Dock areas beside the chat: left / right (top / bottom optional), tab stacks and splits, edge stripes, docked / floating / over-the-chat windows, the chat itself in an area, the pinned chat.",
+   "tools": [],
+   "settings": [],
+   "slash": [],
+   "actions": [],
+   "wizards": [],
+   "shortcuts": []
+  },
+  {
+   "id": "phone",
+   "page": "Phone and push",
+   "summary": "The Outis app and its own connection, the installable web app, the share target, the phone layout, Settings > Notifications (browser, Outis app, email, webhook), Messages (what Outis sends you).",
+   "tools": [],
+   "settings": [
+    "notify_*"
+   ],
+   "slash": [],
+   "actions": [],
+   "wizards": [],
+   "shortcuts": [
+    "open_messages"
+   ]
+  },
+  {
+   "id": "data",
+   "page": "Data and backups",
+   "summary": "Settings > Data: export and import your data as a zip, backups kept on the server, Reset data for a fresh start.",
+   "tools": [],
+   "settings": [],
+   "slash": [],
+   "actions": [
+    "data_backup",
+    "system_status"
+   ],
+   "wizards": [],
+   "shortcuts": []
+  },
+  {
+   "id": "settings",
+   "page": "Settings overview",
+   "summary": "The Settings panel: tabs, sections, reset, what changed, themes, admin.",
+   "tools": [
+    "manage_settings"
+   ],
+   "settings": [
+    "app_public_url"
+   ],
+   "slash": [
+    "settings"
+   ],
+   "actions": [],
+   "wizards": [],
+   "shortcuts": [
+    "settings"
+   ]
+  },
+  {
+   "id": "themes",
+   "page": "Themes",
+   "summary": "The Theme window: ten built-in themes that differ in kind, all WCAG AA readable; colors, style, custom presets, /theme. Layout is its own choice.",
+   "tools": [],
+   "settings": [],
+   "slash": [
+    "theme"
+   ],
+   "actions": [],
+   "wizards": [],
+   "shortcuts": []
+  },
+  {
+   "id": "layouts",
+   "page": "Layouts",
+   "summary": "Settings > Appearance > Layout and Chat, apart from the colour theme: layout presets, chat column alignment, message and composer styles, headers, where windows open, saved layouts, a layout per screen size, /layout.",
+   "tools": [],
+   "settings": [],
+   "slash": [
+    "layout"
+   ],
+   "actions": [],
+   "wizards": [],
+   "shortcuts": []
+  },
+  {
+   "id": "integrations",
+   "page": "Integrations and skills",
+   "summary": "MCP servers, API integrations, webhooks, API tokens, skills.",
+   "tools": [
+    "manage_skills",
+    "manage_mcp",
+    "manage_webhooks",
+    "manage_tokens",
+    "app_api",
+    "api_call"
+   ],
+   "settings": [
+    "skill_*",
+    "trusted_mcp_servers",
+    "trusted_integrations",
+    "mcp_call_timeout_seconds",
+    "mcp_connect_timeout_seconds"
+   ],
+   "slash": [
+    "skills",
+    "reload-skills",
+    "learn",
+    "refine",
+    "mcp"
+   ],
+   "actions": [
+    "test_skills",
+    "audit_skills"
+   ],
+   "wizards": [
+    "skill",
+    "mcp_server"
+   ],
+   "shortcuts": [
+    "open_skills"
+   ]
+  },
+  {
+   "id": "vault",
+   "page": "Keys",
+   "summary": "Stored logins, API keys and SSH keys the agent uses by name, never by value; uses approved by you or the auto-reviewer; proposals, the password check, reveal with your account password.",
+   "tools": [
+    "manage_vault"
+   ],
+   "settings": [
+    "vault_secret_guard",
+    "vault_auto_store_proposals"
+   ],
+   "slash": [],
+   "actions": [],
+   "wizards": [],
+   "shortcuts": [
+    "open_vault"
+   ]
+  },
+  {
+   "id": "files",
+   "page": "Files and shell",
+   "summary": "The workspace folder, file tools, shell and Python, background jobs.",
+   "tools": [
+    "read_file",
+    "write_file",
+    "edit_file",
+    "apply_patch",
+    "glob",
+    "grep",
+    "ls",
+    "get_workspace",
+    "extract_text",
+    "extract_archive",
+    "bash",
+    "host_shell",
+    "python",
+    "manage_bg_jobs",
+    "install_packages"
+   ],
+   "settings": [
+    "tool_output_spill",
+    "file_write_guard",
+    "tool_path_extra_roots",
+    "python_packages_*"
+   ],
+   "slash": [
+    "workspace"
+   ],
+   "actions": [],
+   "wizards": [],
+   "shortcuts": []
+  },
+  {
+   "id": "machines",
+   "page": "Machines",
+   "summary": "Settings > Integrations > Machines: the PCs and servers projects live on, host-key trust, the PC-side guard and the Claude Code Start / Stop / Push buttons.",
+   "tools": [],
+   "settings": [
+    "machines"
+   ],
+   "slash": [],
+   "actions": [],
+   "wizards": [],
+   "shortcuts": []
+  },
+  {
+   "id": "forge",
+   "page": "Git forge",
+   "summary": "Agent git with your Forgejo (projects, token, commit identity, ssh remotes), its issues synced with project tasks, and Outis' own source.",
+   "tools": [
+    "find_issues",
+    "change_issue"
+   ],
+   "settings": [
+    "forge_*",
+    "outis_source_repo"
+   ],
+   "slash": [],
+   "actions": [],
+   "wizards": [],
+   "shortcuts": []
+  },
+  {
+   "id": "media",
+   "page": "Media and gallery",
+   "summary": "Image generation and editing, the Gallery, vision, speech in and out, transcription.",
+   "tools": [
+    "generate_image",
+    "edit_image",
+    "manage_gallery",
+    "inspect_media",
+    "transcribe_media",
+    "text_to_speech"
+   ],
+   "settings": [
+    "image_*",
+    "vision_*",
+    "tts_*",
+    "stt_*"
+   ],
+   "slash": [],
+   "actions": [],
+   "wizards": [],
+   "shortcuts": [
+    "tts",
+    "open_studio"
+   ]
+  },
+  {
+   "id": "agents",
+   "page": "Sub-agents and sessions",
+   "summary": "A named model, the teacher (ask_lookout escalate), chats as tools.",
+   "tools": [
+    "chat_with_model",
+    "create_session",
+    "list_sessions",
+    "manage_session",
+    "send_to_session",
+    "search_chats",
+    "read_chat"
+   ],
+   "settings": [],
+   "slash": [],
+   "actions": [],
+   "wizards": [],
+   "shortcuts": []
+  },
+  {
+   "id": "continuations",
+   "page": "Continuations and helpers",
+   "summary": "Helpers (background sub-agents), pre-armed loops and wakeups that continue a chat, plans that continue by themselves.",
+   "tools": [
+    "delegate_task",
+    "schedule_wakeup"
+   ],
+   "settings": [
+    "wakeup_*",
+    "helper_*",
+    "model_share_helpers*"
+   ],
+   "slash": [],
+   "actions": [],
+   "wizards": [],
+   "shortcuts": []
+  }
+ ]
+}

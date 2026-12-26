@@ -1,0 +1,906 @@
+{
+ "name": "Umbrella",
+ "kind": "object",
+ "colours": {
+  "canopy": "#e8443a",
+  "handle": "#c98a4b",
+  "shaft": "#b8c4d2",
+  "strap": "#fff3dc",
+  "rain": "#3d8bff",
+  "line": "#891710"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0.0,
+    -28
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -3.5,
+       -160
+      ],
+      [
+       3.5,
+       -160
+      ],
+      [
+       3.5,
+       -46.0
+      ],
+      [
+       -3.5,
+       -46.0
+      ]
+     ],
+     "fill": "$shaft",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -3,
+       -156
+      ],
+      [
+       3,
+       -156
+      ],
+      [
+       2,
+       -168
+      ],
+      [
+       -2,
+       -168
+      ]
+     ],
+     "fill": "$shaft",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -6.0,
+       -49.0
+      ],
+      [
+       -6.0,
+       -19.0
+      ],
+      [
+       0.56,
+       -5.56
+      ],
+      [
+       14.0,
+       0.0
+      ],
+      [
+       27.44,
+       -5.56
+      ],
+      [
+       33.0,
+       -19.0
+      ],
+      [
+       31.85,
+       -25.5
+      ],
+      [
+       22.46,
+       -22.08
+      ],
+      [
+       23.0,
+       -19.0
+      ],
+      [
+       20.36,
+       -12.64
+      ],
+      [
+       14.0,
+       -10.0
+      ],
+      [
+       7.64,
+       -12.64
+      ],
+      [
+       6.0,
+       -19.0
+      ],
+      [
+       6.0,
+       -49.0
+      ]
+     ],
+     "fill": "$handle",
+     "smooth": false
+    }
+   ],
+   "std": "body",
+   "z": 0,
+   "swaps": {
+    "planted": {
+     "shapes": [
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -3.5,
+         -160
+        ],
+        [
+         3.5,
+         -160
+        ],
+        [
+         3.5,
+         -10
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         -3.5,
+         -10
+        ]
+       ],
+       "fill": "$shaft",
+       "smooth": false
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -3,
+         -156
+        ],
+        [
+         3,
+         -156
+        ],
+        [
+         2,
+         -168
+        ],
+        [
+         -2,
+         -168
+        ]
+       ],
+       "fill": "$shaft",
+       "smooth": false
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "canopy",
+   "joint": [
+    0.0,
+    -100
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -88.0,
+       -100.0
+      ],
+      [
+       -76.21,
+       -129.0
+      ],
+      [
+       -44.0,
+       -150.23
+      ],
+      [
+       0.0,
+       -158.0
+      ],
+      [
+       44.0,
+       -150.23
+      ],
+      [
+       76.21,
+       -129.0
+      ],
+      [
+       88.0,
+       -100.0
+      ],
+      [
+       81.3,
+       -104.79
+      ],
+      [
+       62.23,
+       -92.22
+      ],
+      [
+       33.68,
+       -98.84
+      ],
+      [
+       0.0,
+       -89.0
+      ],
+      [
+       -33.68,
+       -98.84
+      ],
+      [
+       -62.23,
+       -92.22
+      ],
+      [
+       -81.3,
+       -104.79
+      ]
+     ],
+     "fill": "$canopy",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       74.95,
+       -129.83
+      ],
+      [
+       76.21,
+       -129.0
+      ],
+      [
+       88.0,
+       -100.0
+      ],
+      [
+       81.3,
+       -104.79
+      ],
+      [
+       62.23,
+       -92.22
+      ],
+      [
+       33.68,
+       -98.84
+      ],
+      [
+       31.44,
+       -98.19
+      ]
+     ],
+     "fill": "$canopy.shade",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "std": "lid",
+   "z": 1,
+   "swaps": {
+    "side": {
+     "shapes": [
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -88.0,
+         -100.0
+        ],
+        [
+         -76.21,
+         -129.0
+        ],
+        [
+         -44.0,
+         -150.23
+        ],
+        [
+         0.0,
+         -158.0
+        ],
+        [
+         44.0,
+         -150.23
+        ],
+        [
+         76.21,
+         -129.0
+        ],
+        [
+         88.0,
+         -100.0
+        ],
+        [
+         81.3,
+         -109.0
+        ],
+        [
+         62.23,
+         -100.0
+        ],
+        [
+         33.68,
+         -109.0
+        ],
+        [
+         0.0,
+         -100.0
+        ],
+        [
+         -33.68,
+         -109.0
+        ],
+        [
+         -62.23,
+         -100.0
+        ],
+        [
+         -81.3,
+         -109.0
+        ]
+       ],
+       "fill": "$canopy",
+       "smooth": false
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         73.3,
+         -130.92
+        ],
+        [
+         76.21,
+         -129.0
+        ],
+        [
+         88.0,
+         -100.0
+        ],
+        [
+         81.3,
+         -109.0
+        ],
+        [
+         62.23,
+         -100.0
+        ],
+        [
+         35.23,
+         -108.51
+        ]
+       ],
+       "fill": "$canopy.shade",
+       "smooth": false,
+       "stroke": "none"
+      }
+     ]
+    },
+    "furled": {
+     "shapes": [
+      {
+       "shape": "poly",
+       "points": [
+        [
+         73.67,
+         -130.4
+        ],
+        [
+         86.67,
+         -107.4
+        ],
+        [
+         60.67,
+         -79.8
+        ],
+        [
+         39.0,
+         -66.0
+        ],
+        [
+         -39.0,
+         -66.0
+        ],
+        [
+         -60.67,
+         -79.8
+        ],
+        [
+         -86.67,
+         -107.4
+        ],
+        [
+         -73.67,
+         -130.4
+        ],
+        [
+         0.0,
+         -158
+        ]
+       ],
+       "fill": "$canopy",
+       "smooth": false
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         23.89,
+         -149.05
+        ],
+        [
+         73.67,
+         -130.4
+        ],
+        [
+         86.67,
+         -107.4
+        ],
+        [
+         60.67,
+         -79.8
+        ],
+        [
+         39.0,
+         -66.0
+        ],
+        [
+         4.33,
+         -66.0
+        ]
+       ],
+       "fill": "$canopy.shade",
+       "smooth": false,
+       "stroke": "none"
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -84.93333333333334,
+         -112.0
+        ],
+        [
+         84.93333333333334,
+         -112.0
+        ],
+        [
+         81.536,
+         -105.0
+        ],
+        [
+         -81.536,
+         -105.0
+        ]
+       ],
+       "fill": "$strap",
+       "smooth": false,
+       "stroke": "none"
+      }
+     ]
+    },
+    "furled@side": {
+     "shapes": [
+      {
+       "shape": "poly",
+       "points": [
+        [
+         73.67,
+         -130.4
+        ],
+        [
+         86.67,
+         -107.4
+        ],
+        [
+         60.67,
+         -79.8
+        ],
+        [
+         39.0,
+         -66.0
+        ],
+        [
+         -39.0,
+         -66.0
+        ],
+        [
+         -60.67,
+         -79.8
+        ],
+        [
+         -86.67,
+         -107.4
+        ],
+        [
+         -73.67,
+         -130.4
+        ],
+        [
+         0.0,
+         -158
+        ]
+       ],
+       "fill": "$canopy",
+       "smooth": false
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         23.89,
+         -149.05
+        ],
+        [
+         73.67,
+         -130.4
+        ],
+        [
+         86.67,
+         -107.4
+        ],
+        [
+         60.67,
+         -79.8
+        ],
+        [
+         39.0,
+         -66.0
+        ],
+        [
+         4.33,
+         -66.0
+        ]
+       ],
+       "fill": "$canopy.shade",
+       "smooth": false,
+       "stroke": "none"
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -84.93333333333334,
+         -112.0
+        ],
+        [
+         84.93333333333334,
+         -112.0
+        ],
+        [
+         81.536,
+         -105.0
+        ],
+        [
+         -81.536,
+         -105.0
+        ]
+       ],
+       "fill": "$strap",
+       "smooth": false,
+       "stroke": "none"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "prop",
+   "joint": [
+    0.0,
+    -100
+   ],
+   "shapes": [],
+   "parent": "body",
+   "std": "prop",
+   "z": 3,
+   "swaps": {
+    "drops": {
+     "shapes": [
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -58.080000000000005,
+         -188
+        ],
+        [
+         -52.68000000000001,
+         -178.7
+        ],
+        [
+         -54.84,
+         -173
+        ],
+        [
+         -61.32000000000001,
+         -173
+        ],
+        [
+         -63.480000000000004,
+         -178.7
+        ]
+       ],
+       "fill": "$rain",
+       "smooth": false,
+       "stroke": "none"
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -17.6,
+         -204
+        ],
+        [
+         -11.48,
+         -193.46
+        ],
+        [
+         -13.928,
+         -187
+        ],
+        [
+         -21.272000000000002,
+         -187
+        ],
+        [
+         -23.720000000000002,
+         -193.46
+        ]
+       ],
+       "fill": "$rain",
+       "smooth": false,
+       "stroke": "none"
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         31.68,
+         -194
+        ],
+        [
+         37.08,
+         -184.7
+        ],
+        [
+         34.92,
+         -179
+        ],
+        [
+         28.44,
+         -179
+        ],
+        [
+         26.28,
+         -184.7
+        ]
+       ],
+       "fill": "$rain",
+       "smooth": false,
+       "stroke": "none"
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         75.67999999999999,
+         -170
+        ],
+        [
+         80.72,
+         -161.32
+        ],
+        [
+         78.704,
+         -156
+        ],
+        [
+         72.65599999999999,
+         -156
+        ],
+        [
+         70.63999999999999,
+         -161.32
+        ]
+       ],
+       "fill": "$rain",
+       "smooth": false,
+       "stroke": "none"
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -91.52000000000001,
+         -162
+        ],
+        [
+         -86.84,
+         -153.94
+        ],
+        [
+         -88.71200000000002,
+         -149
+        ],
+        [
+         -94.328,
+         -149
+        ],
+        [
+         -96.20000000000002,
+         -153.94
+        ]
+       ],
+       "fill": "$rain",
+       "smooth": false,
+       "stroke": "none"
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "simple",
+  "id": "umbrella",
+  "name": "umbrella",
+  "emoji": "2602 FE0F",
+  "group": "travel_places",
+  "subgroup": "sky & weather",
+  "tags": [
+   "umbrella",
+   "rain",
+   "weather",
+   "parasol",
+   "beach umbrella"
+  ],
+  "kind": "object",
+  "template": "object_hinged",
+  "size_cm": {
+   "h": 85
+  },
+  "drawn": "three_quarter",
+  "main": "canopy",
+  "tier": 1,
+  "aliases": [
+   "brolly",
+   "parasol",
+   "beach umbrella",
+   "umbrella with rain drops"
+  ]
+ },
+ "views": {
+  "three_quarter": {},
+  "side": {
+   "canopy": {
+    "swap": "side"
+   }
+  }
+ },
+ "states": {
+  "open": {
+   "body": {
+    "swap": "plain"
+   },
+   "canopy": {
+    "swap": "plain",
+    "scale_x": 1
+   },
+   "prop": {
+    "swap": "plain"
+   }
+  },
+  "open@side": {
+   "body": {
+    "swap": "plain"
+   },
+   "canopy": {
+    "swap": "side",
+    "scale_x": 1
+   },
+   "prop": {
+    "swap": "plain"
+   }
+  },
+  "closed": {
+   "body": {
+    "swap": "plain"
+   },
+   "canopy": {
+    "swap": "furled",
+    "scale_x": -0.15
+   },
+   "prop": {
+    "swap": "plain"
+   }
+  },
+  "closed@side": {
+   "body": {
+    "swap": "plain"
+   },
+   "canopy": {
+    "swap": "furled",
+    "scale_x": -0.15
+   },
+   "prop": {
+    "swap": "plain"
+   }
+  },
+  "rain": {
+   "body": {
+    "swap": "plain"
+   },
+   "canopy": {
+    "swap": "plain",
+    "scale_x": 1
+   },
+   "prop": {
+    "swap": "drops"
+   }
+  },
+  "rain@side": {
+   "body": {
+    "swap": "plain"
+   },
+   "canopy": {
+    "swap": "side",
+    "scale_x": 1
+   },
+   "prop": {
+    "swap": "drops"
+   }
+  },
+  "on_ground": {
+   "body": {
+    "swap": "planted"
+   },
+   "canopy": {
+    "swap": "plain",
+    "scale_x": 1
+   },
+   "prop": {
+    "swap": "plain"
+   }
+  },
+  "on_ground@side": {
+   "body": {
+    "swap": "planted"
+   },
+   "canopy": {
+    "swap": "side",
+    "scale_x": 1
+   },
+   "prop": {
+    "swap": "plain"
+   }
+  }
+ },
+ "description": "Simple red umbrella, three-quarter view and side view; states open, closed (the canopy folds round the shaft), rain (drops fall), on_ground (planted).",
+ "units": 2
+}

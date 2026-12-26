@@ -1,0 +1,291 @@
+{
+ "name": "Dashing away",
+ "kind": "object",
+ "colours": {
+  "puff": "#ffffff",
+  "line": "#2c3a50"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    -22.5,
+    -41.0
+   ],
+   "shapes": [
+    {
+     "shape": "circle",
+     "cx": -32.5,
+     "cy": -48.0,
+     "r": 40,
+     "fill": "$puff"
+    },
+    {
+     "shape": "circle",
+     "cx": -72.5,
+     "cy": -30.0,
+     "r": 28,
+     "fill": "$puff"
+    },
+    {
+     "shape": "circle",
+     "cx": 5.5,
+     "cy": -72.0,
+     "r": 26,
+     "fill": "$puff"
+    },
+    {
+     "shape": "circle",
+     "cx": 9.5,
+     "cy": -28.0,
+     "r": 28,
+     "fill": "$puff"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -0.55,
+       -36.37
+      ],
+      [
+       -1.83,
+       -33.33
+      ],
+      [
+       -3.39,
+       -30.43
+      ],
+      [
+       -5.23,
+       -27.7
+      ],
+      [
+       -7.32,
+       -25.15
+      ],
+      [
+       -9.65,
+       -22.82
+      ],
+      [
+       -12.2,
+       -20.73
+      ],
+      [
+       -14.93,
+       -18.89
+      ],
+      [
+       -17.83,
+       -17.33
+      ],
+      [
+       -20.87,
+       -16.05
+      ],
+      [
+       -24.02,
+       -15.07
+      ],
+      [
+       -27.25,
+       -14.41
+      ],
+      [
+       -30.52,
+       -14.06
+      ],
+      [
+       -33.82,
+       -14.03
+      ],
+      [
+       -37.1,
+       -14.31
+      ],
+      [
+       -40.34,
+       -14.92
+      ],
+      [
+       -43.51,
+       -15.83
+      ],
+      [
+       -46.57,
+       -17.05
+      ],
+      [
+       -49.5,
+       -18.56
+      ],
+      [
+       -45.78,
+       -18.79
+      ],
+      [
+       -42.29,
+       -19.39
+      ],
+      [
+       -39.07,
+       -20.27
+      ],
+      [
+       -36.14,
+       -21.32
+      ],
+      [
+       -33.49,
+       -22.45
+      ],
+      [
+       -31.07,
+       -23.57
+      ],
+      [
+       -28.85,
+       -24.62
+      ],
+      [
+       -26.72,
+       -25.56
+      ],
+      [
+       -24.63,
+       -26.39
+      ],
+      [
+       -22.5,
+       -27.1
+      ],
+      [
+       -20.27,
+       -27.74
+      ],
+      [
+       -17.89,
+       -28.37
+      ],
+      [
+       -15.31,
+       -29.06
+      ],
+      [
+       -12.56,
+       -29.9
+      ],
+      [
+       -9.64,
+       -30.98
+      ],
+      [
+       -6.61,
+       -32.37
+      ],
+      [
+       -3.55,
+       -34.15
+      ]
+     ],
+     "fill": "$puff.shade",
+     "smooth": true,
+     "stroke": "none"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  },
+  {
+   "id": "streaks",
+   "joint": [
+    13.5,
+    -50.0
+   ],
+   "shapes": [
+    {
+     "shape": "capsule",
+     "a": [
+      -0.5,
+      -84.0
+     ],
+     "b": [
+      81.5,
+      -84.0
+     ],
+     "r": 7.5,
+     "r2": 5.0,
+     "fill": "$puff"
+    },
+    {
+     "shape": "capsule",
+     "a": [
+      -6.5,
+      -50.0
+     ],
+     "b": [
+      95.5,
+      -50.0
+     ],
+     "r": 7.5,
+     "r2": 5.0,
+     "fill": "$puff"
+    },
+    {
+     "shape": "capsule",
+     "a": [
+      5.5,
+      -16.0
+     ],
+     "b": [
+      71.5,
+      -16.0
+     ],
+     "r": 7.5,
+     "r2": 5.0,
+     "fill": "$puff"
+    }
+   ],
+   "parent": "body",
+   "z": -1
+  }
+ ],
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "rounded",
+  "id": "dashing_away",
+  "name": "dashing away",
+  "emoji": "1F4A8",
+  "group": "smileys_emotion",
+  "subgroup": "emotion",
+  "tags": [
+   "dash",
+   "dashing",
+   "puff",
+   "air",
+   "speed",
+   "run",
+   "fast",
+   "gone",
+   "comic",
+   "effect",
+   "emotion",
+   "symbol"
+  ],
+  "kind": "prop",
+  "template": "object_rigid",
+  "size_cm": {
+   "h": 20,
+   "w": 36
+  },
+  "drawn": "side",
+  "main": "puff",
+  "tier": 1
+ },
+ "description": "Rounded dashing away: fat round puffs with pill speed streaks. One piece (drift slides it; pulse / float also suit). No face. An effect beside a character: attach it on the side the character ran from (point left, flipped for a left-facing one). Nominal size: scale it in the scene.",
+ "units": 2
+}

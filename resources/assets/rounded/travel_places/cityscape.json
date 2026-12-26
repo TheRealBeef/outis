@@ -1,0 +1,399 @@
+{
+ "name": "Cityscape",
+ "kind": "object",
+ "colours": {
+  "wall": "#3d8bff",
+  "wall2": "#9aa3ad",
+  "far": "#8fc2ff",
+  "window": "#dff1ff",
+  "trim": "#b8c4d2",
+  "street": "#5d636e",
+  "sun": "#ff7a2e",
+  "line": "#143468"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0,
+    0
+   ],
+   "shapes": [
+    {
+     "shape": "rect",
+     "x": -80,
+     "y": -120,
+     "w": 32,
+     "h": 114,
+     "r": 9,
+     "fill": "$far"
+    },
+    {
+     "shape": "rect",
+     "x": 20,
+     "y": -146,
+     "w": 30,
+     "h": 140,
+     "r": 9,
+     "fill": "$far"
+    },
+    {
+     "shape": "rect",
+     "x": 64,
+     "y": -104,
+     "w": 28,
+     "h": 98,
+     "r": 9,
+     "fill": "$far"
+    },
+    {
+     "shape": "capsule",
+     "a": [
+      -11,
+      -162
+     ],
+     "b": [
+      -11,
+      -178
+     ],
+     "r": 3.5,
+     "r2": 3.5,
+     "fill": "$trim"
+    },
+    {
+     "shape": "circle",
+     "cx": -11,
+     "cy": -180,
+     "r": 6.5,
+     "fill": "$trim"
+    },
+    {
+     "shape": "rect",
+     "x": -98,
+     "y": -82,
+     "w": 36,
+     "h": 82,
+     "r": 10,
+     "fill": "$wall2"
+    },
+    {
+     "shape": "rect",
+     "x": -68,
+     "y": -134,
+     "w": 40,
+     "h": 134,
+     "r": 10,
+     "fill": "$wall"
+    },
+    {
+     "shape": "rect",
+     "x": -32,
+     "y": -166,
+     "w": 42,
+     "h": 166,
+     "r": 10,
+     "fill": "$wall2"
+    },
+    {
+     "shape": "rect",
+     "x": 6,
+     "y": -102,
+     "w": 32,
+     "h": 102,
+     "r": 10,
+     "fill": "$wall"
+    },
+    {
+     "shape": "rect",
+     "x": 34,
+     "y": -136,
+     "w": 36,
+     "h": 136,
+     "r": 10,
+     "fill": "$wall2"
+    },
+    {
+     "shape": "rect",
+     "x": 66,
+     "y": -70,
+     "w": 32,
+     "h": 70,
+     "r": 10,
+     "fill": "$wall"
+    },
+    {
+     "shape": "rect",
+     "x": -102,
+     "y": -10,
+     "w": 204,
+     "h": 10,
+     "r": 5,
+     "fill": "$street"
+    },
+    {
+     "shape": "rect",
+     "x": -91.16,
+     "y": -70,
+     "w": 7.92,
+     "h": 50,
+     "r": 3.96,
+     "fill": "$window",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -76.75999999999999,
+     "y": -70,
+     "w": 7.92,
+     "h": 50,
+     "r": 3.96,
+     "fill": "$window",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -60.4,
+     "y": -122,
+     "w": 8.8,
+     "h": 102,
+     "r": 4.4,
+     "fill": "$window",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -44.4,
+     "y": -122,
+     "w": 8.8,
+     "h": 102,
+     "r": 4.4,
+     "fill": "$window",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -24.02,
+     "y": -154,
+     "w": 9.24,
+     "h": 134,
+     "r": 4.62,
+     "fill": "$window",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -7.2200000000000015,
+     "y": -154,
+     "w": 9.24,
+     "h": 134,
+     "r": 4.62,
+     "fill": "$window",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": 12.08,
+     "y": -90,
+     "w": 7.04,
+     "h": 70,
+     "r": 3.52,
+     "fill": "$window",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": 24.88,
+     "y": -90,
+     "w": 7.04,
+     "h": 70,
+     "r": 3.52,
+     "fill": "$window",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": 40.839999999999996,
+     "y": -124,
+     "w": 7.92,
+     "h": 104,
+     "r": 3.96,
+     "fill": "$window",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": 55.24,
+     "y": -124,
+     "w": 7.92,
+     "h": 104,
+     "r": 3.96,
+     "fill": "$window",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": 72.08,
+     "y": -58,
+     "w": 7.04,
+     "h": 38,
+     "r": 3.52,
+     "fill": "$window",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": 84.88000000000001,
+     "y": -58,
+     "w": 7.04,
+     "h": 38,
+     "r": 3.52,
+     "fill": "$window",
+     "stroke": "none"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  },
+  {
+   "id": "sky",
+   "joint": [
+    -84,
+    -98
+   ],
+   "shapes": [],
+   "parent": "body",
+   "z": -10,
+   "swaps": {
+    "dusk": {
+     "shapes": [
+      {
+       "shape": "circle",
+       "cx": -84,
+       "cy": -98,
+       "r": 26,
+       "fill": "$sun"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "glow",
+   "joint": [
+    -11,
+    -186
+   ],
+   "shapes": [],
+   "parent": "body",
+   "z": 2,
+   "swaps": {
+    "on": {
+     "shapes": [
+      {
+       "shape": "circle",
+       "cx": -11,
+       "cy": -186,
+       "r": 11.05,
+       "fill": "#ff5a4a",
+       "opacity": 0.12,
+       "stroke": "none"
+      },
+      {
+       "shape": "circle",
+       "cx": -11,
+       "cy": -186,
+       "r": 9.1,
+       "fill": "#ff5a4a",
+       "opacity": 0.18,
+       "stroke": "none"
+      },
+      {
+       "shape": "circle",
+       "cx": -11,
+       "cy": -186,
+       "r": 7.47,
+       "fill": "#ff5a4a",
+       "opacity": 0.26,
+       "stroke": "none"
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "rounded",
+  "id": "cityscape",
+  "name": "cityscape",
+  "emoji": "1F3D9 FE0F",
+  "group": "travel_places",
+  "subgroup": "place-other",
+  "tags": [
+   "city",
+   "skyline",
+   "skyscrapers",
+   "downtown",
+   "buildings",
+   "urban",
+   "backdrop",
+   "scenery"
+  ],
+  "kind": "place",
+  "template": "object_rigid",
+  "size_cm": {
+   "h": 18000,
+   "w": 19500
+  },
+  "drawn": "side",
+  "main": "wall",
+  "tier": 1,
+  "aliases": [
+   "city skyline",
+   "skyline",
+   "downtown",
+   "cityscape at dusk"
+  ]
+ },
+ "views": {
+  "side": {}
+ },
+ "states": {
+  "off": {},
+  "lights": {
+   "glow": {
+    "swap": "on"
+   }
+  }
+ },
+ "variants": {
+  "time": {
+   "dusk": {
+    "colours": {
+     "wall": "#7a5cff",
+     "wall2": "#9b6bff",
+     "far": "#ff9fb8",
+     "window": "#ffd23f",
+     "line": "#271a5c"
+    },
+    "swaps": {
+     "sky": "dusk"
+    }
+   },
+   "night": {
+    "colours": {
+     "wall": "#3a4fa8",
+     "wall2": "#4a5260",
+     "far": "#5d6fb8",
+     "window": "#ffd23f",
+     "line": "#141c48"
+    }
+   }
+  }
+ },
+ "description": "Rounded cityscape, a city skyline seen from afar: chunky soft towers with pill window strips and a ball-topped antenna; blue and grey towers, a paler back row, pale blue glass. Large scenery (real size, about 180 m tall): stands on the ground line, or serves as a backdrop / far-plane piece on a back layer. No default motion; state lights = the spire's red aircraft beacon (blinks with flicker), off = dark. Variant time: dusk (violet towers, lit windows, an orange sun setting behind; the 'cityscape at dusk' emoji) / night (deep blue towers, lit windows).",
+ "units": 2
+}

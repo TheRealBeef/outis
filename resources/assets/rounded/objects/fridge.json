@@ -1,0 +1,135 @@
+{
+ "name": "Fridge",
+ "kind": "object",
+ "colours": {
+  "body": "#f4f7fa",
+  "metal": "#b8c2cc",
+  "plinth": "#5a6470",
+  "line": "#2f3a46"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0.0,
+    0.0
+   ],
+   "shapes": [
+    {
+     "shape": "rect",
+     "x": -42.0,
+     "y": -8,
+     "w": 84.0,
+     "h": 8,
+     "r": 3.0,
+     "fill": "$plinth"
+    },
+    {
+     "shape": "rect",
+     "x": -46.0,
+     "y": -276,
+     "w": 92,
+     "h": 268,
+     "r": 14.0,
+     "fill": "$body.shade"
+    },
+    {
+     "shape": "rect",
+     "x": -40.0,
+     "y": -270,
+     "w": 80,
+     "h": 155.0,
+     "r": 12.8,
+     "fill": "$body"
+    },
+    {
+     "shape": "rect",
+     "x": -37.0,
+     "y": -149.1,
+     "w": 74,
+     "h": 31.1,
+     "r": 7.68,
+     "fill": "$body.shade",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -40.0,
+     "y": -109.0,
+     "w": 80,
+     "h": 95.0,
+     "r": 12.8,
+     "fill": "$body"
+    },
+    {
+     "shape": "rect",
+     "x": -37.0,
+     "y": -34.89999999999999,
+     "w": 74,
+     "h": 17.9,
+     "r": 7.68,
+     "fill": "$body.shade",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": 25.0,
+     "y": -173.0,
+     "w": 10.0,
+     "h": 48,
+     "r": 5.0,
+     "fill": "$metal"
+    },
+    {
+     "shape": "rect",
+     "x": 25.0,
+     "y": -97.0,
+     "w": 10.0,
+     "h": 36,
+     "r": 5.0,
+     "fill": "$metal"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  }
+ ],
+ "units": 2,
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "rounded",
+  "id": "fridge",
+  "name": "fridge",
+  "group": "objects",
+  "subgroup": "household",
+  "tags": [
+   "fridge",
+   "refrigerator",
+   "freezer",
+   "kitchen",
+   "appliance",
+   "fixture"
+  ],
+  "kind": "object",
+  "template": "object_rigid",
+  "size_cm": {
+   "h": 180,
+   "w": 60,
+   "d": 65
+  },
+  "drawn": "front",
+  "main": "body",
+  "tier": 2,
+  "aliases": [
+   "refrigerator",
+   "fridge freezer"
+  ]
+ },
+ "views": {
+  "front": {}
+ },
+ "description": "Rounded fridge-freezer seen front-on: a tall white cabinet, the fridge door above the freezer door, steel handles by the gap. Room fixture: stands in a floor_back_* slot."
+}

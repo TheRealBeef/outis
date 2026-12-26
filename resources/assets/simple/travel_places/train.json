@@ -1,0 +1,1230 @@
+{
+ "name": "Train",
+ "kind": "vehicle",
+ "colours": {
+  "body": "#3d8bff",
+  "band": "#fff3dc",
+  "roof": "#b8c4d2",
+  "window": "#bfe3ff",
+  "door": "#ffd23f",
+  "bogie": "#6b7380",
+  "tyre": "#575d68",
+  "lamp": "#ffd23f",
+  "tail": "#e8443a",
+  "line": "#255399"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0.0,
+    0.0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -193.0,
+       -24.0
+      ],
+      [
+       -194.31,
+       -24.19
+      ],
+      [
+       -195.25,
+       -24.75
+      ],
+      [
+       -195.81,
+       -25.69
+      ],
+      [
+       -196.0,
+       -27.0
+      ],
+      [
+       -196.0,
+       -124.0
+      ],
+      [
+       -195.62,
+       -126.62
+      ],
+      [
+       -194.5,
+       -128.5
+      ],
+      [
+       -192.62,
+       -129.62
+      ],
+      [
+       -190.0,
+       -130.0
+      ],
+      [
+       112.0,
+       -130.0
+      ],
+      [
+       114.95,
+       -129.81
+      ],
+      [
+       117.79,
+       -129.24
+      ],
+      [
+       120.54,
+       -128.29
+      ],
+      [
+       123.17,
+       -126.96
+      ],
+      [
+       158.83,
+       -106.04
+      ],
+      [
+       161.34,
+       -104.43
+      ],
+      [
+       163.69,
+       -102.63
+      ],
+      [
+       165.89,
+       -100.65
+      ],
+      [
+       167.94,
+       -98.48
+      ],
+      [
+       192.74,
+       -70.03
+      ],
+      [
+       195.04,
+       -66.89
+      ],
+      [
+       196.69,
+       -63.51
+      ],
+      [
+       197.67,
+       -59.88
+      ],
+      [
+       198.0,
+       -56.0
+      ],
+      [
+       198.0,
+       -27.0
+      ],
+      [
+       197.81,
+       -25.69
+      ],
+      [
+       197.25,
+       -24.75
+      ],
+      [
+       196.31,
+       -24.19
+      ],
+      [
+       195.0,
+       -24.0
+      ]
+     ],
+     "fill": "$body",
+     "smooth": false
+    },
+    {
+     "shape": "rect",
+     "x": -80,
+     "y": -140,
+     "w": 90,
+     "h": 14,
+     "r": 2,
+     "fill": "$roof"
+    },
+    {
+     "shape": "rect",
+     "x": -159.7,
+     "y": -32,
+     "w": 67.4,
+     "h": 24.2,
+     "r": 3,
+     "fill": "$bogie"
+    },
+    {
+     "shape": "rect",
+     "x": 92.3,
+     "y": -32,
+     "w": 67.4,
+     "h": 24.2,
+     "r": 3,
+     "fill": "$bogie"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -196.0,
+       -120.0
+      ],
+      [
+       -196.0,
+       -124.0
+      ],
+      [
+       -195.62,
+       -126.62
+      ],
+      [
+       -194.5,
+       -128.5
+      ],
+      [
+       -192.62,
+       -129.62
+      ],
+      [
+       -190.0,
+       -130.0
+      ],
+      [
+       112.0,
+       -130.0
+      ],
+      [
+       114.95,
+       -129.81
+      ],
+      [
+       117.79,
+       -129.24
+      ],
+      [
+       120.54,
+       -128.29
+      ],
+      [
+       123.17,
+       -126.96
+      ],
+      [
+       135.03,
+       -120.0
+      ]
+     ],
+     "fill": "$roof",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -27.08,
+       -24.0
+      ],
+      [
+       180.31,
+       -84.29
+      ],
+      [
+       192.74,
+       -70.03
+      ],
+      [
+       195.04,
+       -66.89
+      ],
+      [
+       196.69,
+       -63.51
+      ],
+      [
+       197.67,
+       -59.88
+      ],
+      [
+       198.0,
+       -56.0
+      ],
+      [
+       198.0,
+       -27.0
+      ],
+      [
+       197.81,
+       -25.69
+      ],
+      [
+       197.25,
+       -24.75
+      ],
+      [
+       196.31,
+       -24.19
+      ],
+      [
+       195.0,
+       -24.0
+      ]
+     ],
+     "fill": "$body.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -196.0,
+       -62.0
+      ],
+      [
+       -196.0,
+       -74.0
+      ],
+      [
+       189.28,
+       -74.0
+      ],
+      [
+       192.74,
+       -70.03
+      ],
+      [
+       195.04,
+       -66.89
+      ],
+      [
+       196.69,
+       -63.51
+      ],
+      [
+       197.1,
+       -62.0
+      ]
+     ],
+     "fill": "$band",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -180.0,
+     "y": -110,
+     "w": 45.0,
+     "h": 28,
+     "r": 3,
+     "fill": "$window",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -125.0,
+     "y": -110,
+     "w": 45.0,
+     "h": 28,
+     "r": 3,
+     "fill": "$window",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -28.0,
+     "y": -110,
+     "w": 35.3,
+     "h": 28,
+     "r": 3,
+     "fill": "$window",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": 17.3,
+     "y": -110,
+     "w": 35.400000000000006,
+     "h": 28,
+     "r": 3,
+     "fill": "$window",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": 62.7,
+     "y": -110,
+     "w": 35.3,
+     "h": 28,
+     "r": 3,
+     "fill": "$window",
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       104,
+       -114
+      ],
+      [
+       129.3939393939394,
+       -114
+      ],
+      [
+       171.38181818181818,
+       -82
+      ],
+      [
+       104,
+       -82
+      ]
+     ],
+     "fill": "$window",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -70,
+     "y": -114,
+     "w": 32,
+     "h": 82,
+     "r": 2,
+     "fill": "$tyre",
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       184,
+       -50
+      ],
+      [
+       195,
+       -50
+      ],
+      [
+       195,
+       -40
+      ],
+      [
+       184,
+       -40
+      ]
+     ],
+     "fill": "$lamp",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -192,
+       -51
+      ],
+      [
+       -182,
+       -51
+      ],
+      [
+       -182,
+       -39
+      ],
+      [
+       -192,
+       -39
+      ]
+     ],
+     "fill": "$tail",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "std": "body",
+   "z": 0,
+   "swaps": {
+    "front": {
+     "shapes": [
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -44.0,
+         -24.0
+        ],
+        [
+         -45.31,
+         -24.19
+        ],
+        [
+         -46.25,
+         -24.75
+        ],
+        [
+         -46.81,
+         -25.69
+        ],
+        [
+         -47.0,
+         -27.0
+        ],
+        [
+         -47.0,
+         -113.0
+        ],
+        [
+         -46.78,
+         -115.41
+        ],
+        [
+         -46.12,
+         -117.63
+        ],
+        [
+         -45.01,
+         -119.68
+        ],
+        [
+         -43.46,
+         -121.54
+        ],
+        [
+         -38.54,
+         -126.46
+        ],
+        [
+         -36.68,
+         -128.01
+        ],
+        [
+         -34.63,
+         -129.12
+        ],
+        [
+         -32.41,
+         -129.78
+        ],
+        [
+         -30.0,
+         -130.0
+        ],
+        [
+         30.0,
+         -130.0
+        ],
+        [
+         32.41,
+         -129.78
+        ],
+        [
+         34.63,
+         -129.12
+        ],
+        [
+         36.68,
+         -128.01
+        ],
+        [
+         38.54,
+         -126.46
+        ],
+        [
+         43.46,
+         -121.54
+        ],
+        [
+         45.01,
+         -119.68
+        ],
+        [
+         46.12,
+         -117.63
+        ],
+        [
+         46.78,
+         -115.41
+        ],
+        [
+         47.0,
+         -113.0
+        ],
+        [
+         47.0,
+         -27.0
+        ],
+        [
+         46.81,
+         -25.69
+        ],
+        [
+         46.25,
+         -24.75
+        ],
+        [
+         45.31,
+         -24.19
+        ],
+        [
+         44.0,
+         -24.0
+        ]
+       ],
+       "fill": "$body",
+       "smooth": false
+      },
+      {
+       "shape": "rect",
+       "x": -41,
+       "y": -30,
+       "w": 82,
+       "h": 20,
+       "r": 2,
+       "fill": "$bogie"
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -44.74,
+         -120.0
+        ],
+        [
+         -43.46,
+         -121.54
+        ],
+        [
+         -38.54,
+         -126.46
+        ],
+        [
+         -36.68,
+         -128.01
+        ],
+        [
+         -34.63,
+         -129.12
+        ],
+        [
+         -32.41,
+         -129.78
+        ],
+        [
+         -30.0,
+         -130.0
+        ],
+        [
+         30.0,
+         -130.0
+        ],
+        [
+         32.41,
+         -129.78
+        ],
+        [
+         34.63,
+         -129.12
+        ],
+        [
+         36.68,
+         -128.01
+        ],
+        [
+         38.54,
+         -126.46
+        ],
+        [
+         43.46,
+         -121.54
+        ],
+        [
+         44.74,
+         -120.0
+        ]
+       ],
+       "fill": "$roof",
+       "smooth": false,
+       "stroke": "none"
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -3.81,
+         -24.0
+        ],
+        [
+         47.0,
+         -81.17
+        ],
+        [
+         47.0,
+         -27.0
+        ],
+        [
+         46.81,
+         -25.69
+        ],
+        [
+         46.25,
+         -24.75
+        ],
+        [
+         45.31,
+         -24.19
+        ],
+        [
+         44.0,
+         -24.0
+        ]
+       ],
+       "fill": "$body.shade",
+       "smooth": false,
+       "stroke": "none"
+      },
+      {
+       "shape": "rect",
+       "x": -38,
+       "y": -114,
+       "w": 76,
+       "h": 34,
+       "r": 4,
+       "fill": "$window",
+       "stroke": "none"
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -47.0,
+         -62.0
+        ],
+        [
+         -47.0,
+         -74.0
+        ],
+        [
+         47.0,
+         -74.0
+        ],
+        [
+         47.0,
+         -62.0
+        ]
+       ],
+       "fill": "$band",
+       "smooth": false,
+       "stroke": "none"
+      },
+      {
+       "shape": "rect",
+       "x": -38,
+       "y": -50,
+       "w": 14,
+       "h": 10,
+       "r": 2,
+       "fill": "$lamp",
+       "stroke": "none"
+      },
+      {
+       "shape": "rect",
+       "x": 24,
+       "y": -50,
+       "w": 14,
+       "h": 10,
+       "r": 2,
+       "fill": "$lamp",
+       "stroke": "none"
+      },
+      {
+       "shape": "rect",
+       "x": -8,
+       "y": -44,
+       "w": 16,
+       "h": 10,
+       "r": 2,
+       "fill": "$bogie",
+       "stroke": "none"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "door",
+   "joint": [
+    -54.0,
+    -28
+   ],
+   "shapes": [
+    {
+     "shape": "rect",
+     "x": -70,
+     "y": -114,
+     "w": 32,
+     "h": 86,
+     "r": 3,
+     "fill": "$door"
+    },
+    {
+     "shape": "rect",
+     "x": -64,
+     "y": -108,
+     "w": 20,
+     "h": 22,
+     "r": 2,
+     "fill": "$window",
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "std": "door",
+   "z": 1,
+   "swaps": {
+    "front": {
+     "shapes": []
+    }
+   }
+  },
+  {
+   "id": "wheel_1",
+   "joint": [
+    -148,
+    -13
+   ],
+   "shapes": [
+    {
+     "shape": "circle",
+     "cx": -148,
+     "cy": -13,
+     "r": 13,
+     "fill": "$tyre"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -148,
+       -20.8
+      ],
+      [
+       -141.24,
+       -9.1
+      ],
+      [
+       -154.76,
+       -9.1
+      ]
+     ],
+     "fill": "$roof",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "std": "wheel_1",
+   "z": 2,
+   "swaps": {
+    "front": {
+     "shapes": [
+      {
+       "shape": "rect",
+       "x": -31,
+       "y": -14,
+       "w": 12,
+       "h": 14,
+       "r": 2,
+       "fill": "$tyre"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "wheel_2",
+   "joint": [
+    -104,
+    -13
+   ],
+   "shapes": [
+    {
+     "shape": "circle",
+     "cx": -104,
+     "cy": -13,
+     "r": 13,
+     "fill": "$tyre"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -104,
+       -20.8
+      ],
+      [
+       -97.24,
+       -9.1
+      ],
+      [
+       -110.76,
+       -9.1
+      ]
+     ],
+     "fill": "$roof",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "std": "wheel_2",
+   "z": 2,
+   "swaps": {
+    "front": {
+     "shapes": []
+    }
+   }
+  },
+  {
+   "id": "wheel_3",
+   "joint": [
+    104,
+    -13
+   ],
+   "shapes": [
+    {
+     "shape": "circle",
+     "cx": 104,
+     "cy": -13,
+     "r": 13,
+     "fill": "$tyre"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       104,
+       -20.8
+      ],
+      [
+       110.76,
+       -9.1
+      ],
+      [
+       97.24,
+       -9.1
+      ]
+     ],
+     "fill": "$roof",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "std": "wheel_3",
+   "z": 2,
+   "swaps": {
+    "front": {
+     "shapes": []
+    }
+   }
+  },
+  {
+   "id": "wheel_4",
+   "joint": [
+    148,
+    -13
+   ],
+   "shapes": [
+    {
+     "shape": "circle",
+     "cx": 148,
+     "cy": -13,
+     "r": 13,
+     "fill": "$tyre"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       148,
+       -20.8
+      ],
+      [
+       154.76,
+       -9.1
+      ],
+      [
+       141.24,
+       -9.1
+      ]
+     ],
+     "fill": "$roof",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "std": "wheel_4",
+   "z": 2,
+   "swaps": {
+    "front": {
+     "shapes": [
+      {
+       "shape": "rect",
+       "x": 19,
+       "y": -14,
+       "w": 12,
+       "h": 14,
+       "r": 2,
+       "fill": "$tyre"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "glow",
+   "joint": [
+    196,
+    -44
+   ],
+   "shapes": [],
+   "parent": "body",
+   "z": -5,
+   "swaps": {
+    "on": {
+     "shapes": [
+      {
+       "shape": "circle",
+       "cx": 196,
+       "cy": -44,
+       "r": 25.5,
+       "fill": "#ffcf3a",
+       "opacity": 0.12,
+       "stroke": "none"
+      },
+      {
+       "shape": "circle",
+       "cx": 196,
+       "cy": -44,
+       "r": 21.0,
+       "fill": "#ffcf3a",
+       "opacity": 0.18,
+       "stroke": "none"
+      },
+      {
+       "shape": "circle",
+       "cx": 196,
+       "cy": -44,
+       "r": 17.25,
+       "fill": "#ffcf3a",
+       "opacity": 0.26,
+       "stroke": "none"
+      }
+     ]
+    },
+    "on@front": {
+     "shapes": [
+      {
+       "shape": "circle",
+       "cx": -31,
+       "cy": -45,
+       "r": 25.5,
+       "fill": "#ffcf3a",
+       "opacity": 0.12,
+       "stroke": "none"
+      },
+      {
+       "shape": "circle",
+       "cx": -31,
+       "cy": -45,
+       "r": 21.0,
+       "fill": "#ffcf3a",
+       "opacity": 0.18,
+       "stroke": "none"
+      },
+      {
+       "shape": "circle",
+       "cx": -31,
+       "cy": -45,
+       "r": 17.25,
+       "fill": "#ffcf3a",
+       "opacity": 0.26,
+       "stroke": "none"
+      },
+      {
+       "shape": "circle",
+       "cx": 31,
+       "cy": -45,
+       "r": 25.5,
+       "fill": "#ffcf3a",
+       "opacity": 0.12,
+       "stroke": "none"
+      },
+      {
+       "shape": "circle",
+       "cx": 31,
+       "cy": -45,
+       "r": 21.0,
+       "fill": "#ffcf3a",
+       "opacity": 0.18,
+       "stroke": "none"
+      },
+      {
+       "shape": "circle",
+       "cx": 31,
+       "cy": -45,
+       "r": 17.25,
+       "fill": "#ffcf3a",
+       "opacity": 0.26,
+       "stroke": "none"
+      }
+     ]
+    },
+    "front": {
+     "shapes": []
+    }
+   }
+  }
+ ],
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "simple",
+  "id": "train",
+  "name": "train",
+  "emoji": "1F686",
+  "group": "travel_places",
+  "subgroup": "transport-ground",
+  "tags": [
+   "train",
+   "railway",
+   "railcar",
+   "rail",
+   "passenger train",
+   "commuter train",
+   "transport",
+   "vehicle"
+  ],
+  "kind": "vehicle",
+  "template": "vehicle_wheeled",
+  "size_cm": {
+   "h": 400,
+   "w": 1300,
+   "d": 290
+  },
+  "drawn": "side",
+  "main": "body",
+  "tier": 1,
+  "aliases": [
+   "railcar",
+   "passenger train"
+  ]
+ },
+ "views": {
+  "side": {},
+  "front": {
+   "body": {
+    "swap": "front"
+   },
+   "door": {
+    "swap": "front"
+   },
+   "wheel_1": {
+    "swap": "front",
+    "z": 2
+   },
+   "wheel_2": {
+    "swap": "front",
+    "z": 2
+   },
+   "wheel_3": {
+    "swap": "front",
+    "z": 2
+   },
+   "wheel_4": {
+    "swap": "front",
+    "z": 2
+   },
+   "glow": {
+    "swap": "front",
+    "z": 3
+   }
+  }
+ },
+ "states": {
+  "off": {
+   "door": {
+    "x": 0.0,
+    "y": 0.0
+   }
+  },
+  "on": {
+   "door": {
+    "x": 0.0,
+    "y": 0.0
+   },
+   "glow": {
+    "swap": "on"
+   }
+  },
+  "open": {
+   "door": {
+    "x": -0.514286,
+    "y": 0.0
+   }
+  },
+  "off@front": {
+   "door": {
+    "x": 0.0,
+    "y": 0.0,
+    "swap": "front"
+   },
+   "glow": {
+    "swap": "front",
+    "z": 3
+   }
+  },
+  "on@front": {
+   "door": {
+    "x": 0.0,
+    "y": 0.0,
+    "swap": "front"
+   },
+   "glow": {
+    "swap": "on@front",
+    "z": 3
+   }
+  },
+  "open@front": {
+   "door": {
+    "x": 0.0,
+    "y": 0.0,
+    "swap": "front"
+   },
+   "glow": {
+    "swap": "front",
+    "z": 3
+   }
+  }
+ },
+ "description": "Simple train (a short passenger railcar): a crisp blue card body with a faceted nose, square windows and one straight shade cut; side view facing right with the sloped nose and windscreen at the front, a row of side windows, a yellow sliding door, a cream band, a grey roof unit and two bogies with two wheels each; front view of the nose (windscreen, two headlights, coupler); rolls with spinning wheels (drive); states off / on (headlights lit and glowing) / open (the door slid back over the side, showing the doorway).",
+ "units": 2
+}

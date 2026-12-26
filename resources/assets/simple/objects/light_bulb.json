@@ -1,0 +1,584 @@
+{
+ "name": "Light bulb",
+ "kind": "object",
+ "colours": {
+  "glass": "#ffd23f",
+  "glass_off": "#eef1f5",
+  "metal": "#b8c4d2",
+  "tip": "#5d636e",
+  "line": "#8a6a12"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0,
+    0
+   ],
+   "shapes": [
+    {
+     "shape": "rect",
+     "x": -23,
+     "y": -47,
+     "w": 46,
+     "h": 37,
+     "r": 3,
+     "fill": "$metal"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -20,
+       -39.08
+      ],
+      [
+       20,
+       -36.08
+      ],
+      [
+       20,
+       -32.08
+      ],
+      [
+       -20,
+       -35.08
+      ]
+     ],
+     "fill": "$metal.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -20,
+       -29.36
+      ],
+      [
+       20,
+       -26.36
+      ],
+      [
+       20,
+       -22.36
+      ],
+      [
+       -20,
+       -25.36
+      ]
+     ],
+     "fill": "$metal.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -20,
+       -19.64
+      ],
+      [
+       20,
+       -16.64
+      ],
+      [
+       20,
+       -12.64
+      ],
+      [
+       -20,
+       -15.64
+      ]
+     ],
+     "fill": "$metal.shade",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  },
+  {
+   "id": "tip",
+   "joint": [
+    0,
+    -11
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -10,
+       -15
+      ],
+      [
+       10,
+       -15
+      ],
+      [
+       7.0,
+       0
+      ],
+      [
+       -7.0,
+       0
+      ]
+     ],
+     "fill": "$tip",
+     "smooth": false
+    }
+   ],
+   "parent": "body",
+   "z": -2
+  },
+  {
+   "id": "screen",
+   "joint": [
+    0,
+    -47
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -23,
+       -41
+      ],
+      [
+       -23,
+       -55
+      ],
+      [
+       -32.5,
+       -71.5
+      ],
+      [
+       -43.7,
+       -89.8
+      ],
+      [
+       -45.4,
+       -111.2
+      ],
+      [
+       -37.2,
+       -131.0
+      ],
+      [
+       -20.9,
+       -145.0
+      ],
+      [
+       0.0,
+       -150.0
+      ],
+      [
+       20.9,
+       -145.0
+      ],
+      [
+       37.2,
+       -131.0
+      ],
+      [
+       45.4,
+       -111.2
+      ],
+      [
+       43.7,
+       -89.8
+      ],
+      [
+       32.5,
+       -71.5
+      ],
+      [
+       23,
+       -55
+      ],
+      [
+       23,
+       -41
+      ]
+     ],
+     "fill": "$glass",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       37.2,
+       -131.0
+      ],
+      [
+       45.4,
+       -111.2
+      ],
+      [
+       43.7,
+       -89.8
+      ],
+      [
+       32.5,
+       -71.5
+      ],
+      [
+       23,
+       -55
+      ],
+      [
+       23,
+       -41
+      ],
+      [
+       2,
+       -41
+      ]
+     ],
+     "fill": "$glass.shade",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "std": "screen",
+   "z": -1,
+   "swaps": {
+    "off": {
+     "shapes": [
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -23,
+         -41
+        ],
+        [
+         -23,
+         -55
+        ],
+        [
+         -32.5,
+         -71.5
+        ],
+        [
+         -43.7,
+         -89.8
+        ],
+        [
+         -45.4,
+         -111.2
+        ],
+        [
+         -37.2,
+         -131.0
+        ],
+        [
+         -20.9,
+         -145.0
+        ],
+        [
+         0.0,
+         -150.0
+        ],
+        [
+         20.9,
+         -145.0
+        ],
+        [
+         37.2,
+         -131.0
+        ],
+        [
+         45.4,
+         -111.2
+        ],
+        [
+         43.7,
+         -89.8
+        ],
+        [
+         32.5,
+         -71.5
+        ],
+        [
+         23,
+         -55
+        ],
+        [
+         23,
+         -41
+        ]
+       ],
+       "fill": "$glass_off",
+       "smooth": false
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         37.2,
+         -131.0
+        ],
+        [
+         45.4,
+         -111.2
+        ],
+        [
+         43.7,
+         -89.8
+        ],
+        [
+         32.5,
+         -71.5
+        ],
+        [
+         23,
+         -55
+        ],
+        [
+         23,
+         -41
+        ],
+        [
+         2,
+         -41
+        ]
+       ],
+       "fill": "$glass_off.shade",
+       "smooth": false,
+       "stroke": "none"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "glow",
+   "joint": [
+    0,
+    -104
+   ],
+   "shapes": [],
+   "parent": "body",
+   "z": -5,
+   "swaps": {
+    "on": {
+     "shapes": [
+      {
+       "shape": "circle",
+       "cx": 0,
+       "cy": -104,
+       "r": 78.2,
+       "fill": "#ffcf3a",
+       "opacity": 0.12,
+       "stroke": "none"
+      },
+      {
+       "shape": "circle",
+       "cx": 0,
+       "cy": -104,
+       "r": 64.4,
+       "fill": "#ffcf3a",
+       "opacity": 0.18,
+       "stroke": "none"
+      },
+      {
+       "shape": "circle",
+       "cx": 0,
+       "cy": -104,
+       "r": 52.9,
+       "fill": "#ffcf3a",
+       "opacity": 0.26,
+       "stroke": "none"
+      },
+      {
+       "shape": "capsule",
+       "a": [
+        0.0,
+        -163.8
+       ],
+       "b": [
+        0.0,
+        -184.5
+       ],
+       "r": 3.22,
+       "r2": 1.93,
+       "fill": "#ffcf3a",
+       "opacity": 0.55,
+       "stroke": "none"
+      },
+      {
+       "shape": "capsule",
+       "a": [
+        42.28,
+        -146.28
+       ],
+       "b": [
+        56.92,
+        -160.92
+       ],
+       "r": 3.22,
+       "r2": 1.93,
+       "fill": "#ffcf3a",
+       "opacity": 0.55,
+       "stroke": "none"
+      },
+      {
+       "shape": "capsule",
+       "a": [
+        59.8,
+        -104.0
+       ],
+       "b": [
+        80.5,
+        -104.0
+       ],
+       "r": 3.22,
+       "r2": 1.93,
+       "fill": "#ffcf3a",
+       "opacity": 0.55,
+       "stroke": "none"
+      },
+      {
+       "shape": "capsule",
+       "a": [
+        42.28,
+        -61.72
+       ],
+       "b": [
+        56.92,
+        -47.08
+       ],
+       "r": 3.22,
+       "r2": 1.93,
+       "fill": "#ffcf3a",
+       "opacity": 0.55,
+       "stroke": "none"
+      },
+      {
+       "shape": "capsule",
+       "a": [
+        0.0,
+        -44.2
+       ],
+       "b": [
+        0.0,
+        -23.5
+       ],
+       "r": 3.22,
+       "r2": 1.93,
+       "fill": "#ffcf3a",
+       "opacity": 0.55,
+       "stroke": "none"
+      },
+      {
+       "shape": "capsule",
+       "a": [
+        -42.28,
+        -61.72
+       ],
+       "b": [
+        -56.92,
+        -47.08
+       ],
+       "r": 3.22,
+       "r2": 1.93,
+       "fill": "#ffcf3a",
+       "opacity": 0.55,
+       "stroke": "none"
+      },
+      {
+       "shape": "capsule",
+       "a": [
+        -59.8,
+        -104.0
+       ],
+       "b": [
+        -80.5,
+        -104.0
+       ],
+       "r": 3.22,
+       "r2": 1.93,
+       "fill": "#ffcf3a",
+       "opacity": 0.55,
+       "stroke": "none"
+      },
+      {
+       "shape": "capsule",
+       "a": [
+        -42.28,
+        -146.28
+       ],
+       "b": [
+        -56.92,
+        -160.92
+       ],
+       "r": 3.22,
+       "r2": 1.93,
+       "fill": "#ffcf3a",
+       "opacity": 0.55,
+       "stroke": "none"
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "simple",
+  "id": "light_bulb",
+  "name": "light bulb",
+  "emoji": "1F4A1",
+  "group": "objects",
+  "subgroup": "light & video",
+  "tags": [
+   "light bulb",
+   "bulb",
+   "lamp",
+   "light",
+   "idea",
+   "electric"
+  ],
+  "kind": "object",
+  "template": "object_rigid",
+  "size_cm": {
+   "h": 11,
+   "w": 6
+  },
+  "drawn": "side",
+  "main": "glass",
+  "tier": 1,
+  "aliases": [
+   "bulb",
+   "idea"
+  ]
+ },
+ "states": {
+  "on": {
+   "screen": {
+    "swap": "plain"
+   },
+   "glow": {
+    "swap": "on"
+   }
+  },
+  "off": {
+   "screen": {
+    "swap": "off"
+   }
+  }
+ },
+ "description": "Simple light bulb, side view: faceted glass globe on a silver screw base; states on (yellow glass, glow and rays) / off (pale glass).",
+ "units": 2
+}

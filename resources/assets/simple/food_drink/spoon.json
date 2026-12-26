@@ -1,0 +1,216 @@
+{
+ "name": "Spoon",
+ "kind": "object",
+ "colours": {
+  "metal": "#b8c4d2",
+  "line": "#56606e"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    4.705,
+    -84.1
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       21.125,
+       -93.27
+      ],
+      [
+       35.865,
+       -92.69
+      ],
+      [
+       51.115,
+       -100.36
+      ],
+      [
+       62.775,
+       -114.22
+      ],
+      [
+       67.735,
+       -130.56
+      ],
+      [
+       64.655,
+       -145.01
+      ],
+      [
+       54.365,
+       -153.69
+      ],
+      [
+       39.625,
+       -154.27
+      ],
+      [
+       24.385,
+       -146.6
+      ],
+      [
+       12.715,
+       -132.74
+      ],
+      [
+       7.755,
+       -116.39
+      ],
+      [
+       10.835,
+       -101.95
+      ]
+     ],
+     "fill": "$metal",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       12.895,
+       -100.21
+      ],
+      [
+       21.125,
+       -93.27
+      ],
+      [
+       35.865,
+       -92.69
+      ],
+      [
+       51.115,
+       -100.36
+      ],
+      [
+       62.775,
+       -114.22
+      ],
+      [
+       63.265,
+       -115.83
+      ]
+     ],
+     "fill": "$metal.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       14.515,
+       -105.12
+      ],
+      [
+       -67.735,
+       -14.88
+      ],
+      [
+       -67.005,
+       -6.42
+      ],
+      [
+       -59.335,
+       0.0
+      ],
+      [
+       -50.885,
+       -0.74
+      ],
+      [
+       23.705,
+       -97.41
+      ]
+     ],
+     "fill": "$metal",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       19.915,
+       -100.59
+      ],
+      [
+       -61.285,
+       -1.63
+      ],
+      [
+       -59.335,
+       0.0
+      ],
+      [
+       -50.885,
+       -0.74
+      ],
+      [
+       23.705,
+       -97.41
+      ]
+     ],
+     "fill": "$metal.shade",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  }
+ ],
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "simple",
+  "size_cm": {
+   "h": 14.5,
+   "w": 12.7
+  },
+  "id": "spoon",
+  "name": "spoon",
+  "emoji": "1F944",
+  "group": "food_drink",
+  "subgroup": "dishware",
+  "tags": [
+   "spoon",
+   "cutlery",
+   "tableware",
+   "teaspoon",
+   "tablespoon",
+   "eat",
+   "soup",
+   "stir",
+   "kitchen"
+  ],
+  "kind": "object",
+  "template": "object_rigid",
+  "drawn": "side",
+  "main": "metal",
+  "tier": 1,
+  "aliases": [
+   "teaspoon",
+   "tablespoon",
+   "soup spoon"
+  ]
+ },
+ "variants": {
+  "colour": {
+   "wood": {
+    "colours": {
+     "metal": "#c98a4b",
+     "line": "#7a4f26"
+    }
+   }
+  }
+ },
+ "description": "Simple silver table spoon seen from above, leaning 40 degrees, bowl up on the right, handle down to the lower left: 12-facet bowl, straight-sided tapered handle, one chord shade per piece; colour variant wood.",
+ "units": 2
+}

@@ -1,0 +1,231 @@
+{
+ "name": "Printer",
+ "kind": "object",
+ "colours": {
+  "case": "#c9d1dc",
+  "dark": "#4a4f5a",
+  "paper": "#ffffff",
+  "text": "#9aa3ad",
+  "screen": "#3d8bff",
+  "button": "#5cc46a",
+  "line": "#323a47"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0,
+    0
+   ],
+   "shapes": [
+    {
+     "shape": "path",
+     "d": "M -64.0 0.0 Q -84 -0 -84.0 -20.0 L -84.0 -66.0 Q -84 -86 -73.6 -86.0 L -71.1 -86.0 Q -63.12 -86 -60.1 -93.0 L -60.1 -93.0 Q -57.12 -100 -45.1 -100.0 L 45.1 -100.0 Q 57.12 -100 60.1 -93.0 L 60.1 -93.0 Q 63.12 -86 71.1 -86.0 L 73.6 -86.0 Q 84 -86 84.0 -66.0 L 84.0 -20.0 Q 84 -0 64.0 0.0 Z",
+     "fill": "$case"
+    },
+    {
+     "shape": "rect",
+     "x": -74.0,
+     "y": -18,
+     "w": 148.0,
+     "h": 12,
+     "r": 6,
+     "fill": "$case.shade",
+     "stroke": "none"
+    },
+    {
+     "shape": "capsule",
+     "a": [
+      -55.440000000000005,
+      -53
+     ],
+     "b": [
+      55.440000000000005,
+      -53
+     ],
+     "r": 4.5,
+     "r2": 4.5,
+     "fill": "$dark",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -52.08,
+     "y": -22,
+     "w": 104.16,
+     "h": 9,
+     "r": 4.5,
+     "fill": "$dark",
+     "stroke": "none"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  },
+  {
+   "id": "paper_in",
+   "joint": [
+    0,
+    -100
+   ],
+   "shapes": [
+    {
+     "shape": "rect",
+     "x": -43.68,
+     "y": -132,
+     "w": 87.36,
+     "h": 46,
+     "r": 6,
+     "fill": "$paper"
+    }
+   ],
+   "parent": "body",
+   "z": -1
+  },
+  {
+   "id": "paper",
+   "joint": [
+    0,
+    -56
+   ],
+   "shapes": [
+    {
+     "shape": "rect",
+     "x": -42.0,
+     "y": -60,
+     "w": 84.0,
+     "h": 40,
+     "r": 4,
+     "fill": "$paper",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -34.0,
+     "y": -48.0,
+     "w": 47.599999999999994,
+     "h": 4,
+     "r": 2.0,
+     "fill": "$text",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -34.0,
+     "y": -40.5,
+     "w": 37.400000000000006,
+     "h": 4,
+     "r": 2.0,
+     "fill": "$text",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -34.0,
+     "y": -33.0,
+     "w": 23.799999999999997,
+     "h": 4,
+     "r": 2.0,
+     "fill": "$text",
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": 1
+  },
+  {
+   "id": "cover",
+   "joint": [
+    0,
+    -56
+   ],
+   "shapes": [
+    {
+     "shape": "path",
+     "d": "M -80.5 -53.0 Q -82.5 -53 -82.5 -55.0 L -82.5 -68.8 Q -82.5 -84.5 -72.3 -84.5 L -70.1 -84.5 Q -62.1 -84.5 -59.1 -91.5 L -59.1 -91.5 Q -56.1 -98.5 -44.1 -98.5 L 44.1 -98.5 Q 56.1 -98.5 59.1 -91.5 L 59.1 -91.5 Q 62.1 -84.5 70.1 -84.5 L 72.3 -84.5 Q 82.5 -84.5 82.5 -68.8 L 82.5 -55.0 Q 82.5 -53 80.5 -53.0 Z",
+     "fill": "$case",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": 25.2,
+     "y": -76,
+     "w": 30.24,
+     "h": 15,
+     "r": 6,
+     "fill": "$screen",
+     "stroke": "none"
+    },
+    {
+     "shape": "circle",
+     "cx": 68.88,
+     "cy": -68.5,
+     "r": 6,
+     "fill": "$button",
+     "stroke": "none"
+    },
+    {
+     "shape": "circle",
+     "cx": -65.52,
+     "cy": -68.5,
+     "r": 4.5,
+     "fill": "$dark",
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": 2
+  }
+ ],
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "rounded",
+  "id": "printer",
+  "name": "printer",
+  "emoji": "1F5A8 FE0F",
+  "group": "objects",
+  "subgroup": "computer",
+  "tags": [
+   "printer",
+   "print",
+   "paper",
+   "office",
+   "document",
+   "computer"
+  ],
+  "kind": "object",
+  "template": "object_rigid",
+  "size_cm": {
+   "h": 36,
+   "w": 46
+  },
+  "drawn": "side",
+  "main": "case",
+  "tier": 1
+ },
+ "views": {
+  "side": {}
+ },
+ "states": {
+  "idle": {
+   "paper": {
+    "y": -0.515152
+   }
+  },
+  "printing": {
+   "paper": {
+    "y": -0.257576
+   }
+  },
+  "done": {
+   "paper": {
+    "y": 0.0
+   }
+  }
+ },
+ "description": "Rounded light grey desktop printer, soft rounded toy, seen from the front: blank sheet in the feeder, printed sheet out of the slot onto the tray, blue screen and green button; states idle (no sheet), printing (half out), done (sheet out).",
+ "units": 2
+}

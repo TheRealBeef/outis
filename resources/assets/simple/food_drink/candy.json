@@ -1,0 +1,426 @@
+{
+ "name": "Candy",
+ "kind": "object",
+ "colours": {
+  "wrapper": "#e8443a",
+  "stripe": "#fff3dc",
+  "line": "#8a2a20"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0,
+    -44
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       38,
+       -57
+      ],
+      [
+       58,
+       -54
+      ],
+      [
+       94,
+       -88
+      ],
+      [
+       82,
+       -63.8
+      ],
+      [
+       98,
+       -44
+      ],
+      [
+       82,
+       -24.2
+      ],
+      [
+       94,
+       0
+      ],
+      [
+       58,
+       -34
+      ],
+      [
+       38,
+       -31
+      ]
+     ],
+     "fill": "$wrapper",
+     "smooth": false
+    },
+    {
+     "shape": "rect",
+     "x": 47,
+     "y": -58,
+     "w": 14,
+     "h": 28,
+     "r": 2,
+     "fill": "$wrapper"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -38,
+       -57
+      ],
+      [
+       -58,
+       -54
+      ],
+      [
+       -94,
+       -88
+      ],
+      [
+       -82,
+       -63.8
+      ],
+      [
+       -98,
+       -44
+      ],
+      [
+       -82,
+       -24.2
+      ],
+      [
+       -94,
+       0
+      ],
+      [
+       -58,
+       -34
+      ],
+      [
+       -38,
+       -31
+      ]
+     ],
+     "fill": "$wrapper",
+     "smooth": false
+    },
+    {
+     "shape": "rect",
+     "x": -61,
+     "y": -58,
+     "w": 14,
+     "h": 28,
+     "r": 2,
+     "fill": "$wrapper"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       60,
+       -42
+      ],
+      [
+       82,
+       -24.2
+      ],
+      [
+       94,
+       0
+      ],
+      [
+       60,
+       -35
+      ]
+     ],
+     "fill": "$wrapper.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -60,
+       -42
+      ],
+      [
+       -82,
+       -24.2
+      ],
+      [
+       -94,
+       0
+      ],
+      [
+       -60,
+       -35
+      ]
+     ],
+     "fill": "$wrapper.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       48.0,
+       -44.0
+      ],
+      [
+       41.57,
+       -25.5
+      ],
+      [
+       24.0,
+       -11.96
+      ],
+      [
+       0.0,
+       -7.0
+      ],
+      [
+       -24.0,
+       -11.96
+      ],
+      [
+       -41.57,
+       -25.5
+      ],
+      [
+       -48.0,
+       -44.0
+      ],
+      [
+       -41.57,
+       -62.5
+      ],
+      [
+       -24.0,
+       -76.04
+      ],
+      [
+       -0.0,
+       -81.0
+      ],
+      [
+       24.0,
+       -76.04
+      ],
+      [
+       41.57,
+       -62.5
+      ]
+     ],
+     "fill": "$wrapper",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       46.45,
+       -48.45
+      ],
+      [
+       48.0,
+       -44.0
+      ],
+      [
+       41.57,
+       -25.5
+      ],
+      [
+       24.0,
+       -11.96
+      ],
+      [
+       0.0,
+       -7.0
+      ],
+      [
+       -9.29,
+       -8.92
+      ]
+     ],
+     "fill": "$wrapper.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -15.4,
+       -77.82
+      ],
+      [
+       -42.58,
+       -28.4
+      ],
+      [
+       -41.57,
+       -25.5
+      ],
+      [
+       -34.97,
+       -20.42
+      ],
+      [
+       -1.86,
+       -80.62
+      ]
+     ],
+     "fill": "$stripe",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       12.89,
+       -78.34
+      ],
+      [
+       -23.66,
+       -11.89
+      ],
+      [
+       -12.89,
+       -9.66
+      ],
+      [
+       23.66,
+       -76.11
+      ]
+     ],
+     "fill": "$stripe",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       41.57,
+       -62.5
+      ],
+      [
+       34.97,
+       -67.58
+      ],
+      [
+       1.86,
+       -7.38
+      ],
+      [
+       15.4,
+       -10.18
+      ],
+      [
+       42.58,
+       -59.6
+      ]
+     ],
+     "fill": "$stripe",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       10.38,
+       -22.87
+      ],
+      [
+       1.86,
+       -7.38
+      ],
+      [
+       15.4,
+       -10.18
+      ],
+      [
+       30.05,
+       -36.82
+      ]
+     ],
+     "fill": "$stripe.shade",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  }
+ ],
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "simple",
+  "size_cm": {
+   "h": 2.7,
+   "w": 6.0,
+   "d": 2.4
+  },
+  "id": "candy",
+  "name": "candy",
+  "emoji": "1F36C",
+  "group": "food_drink",
+  "subgroup": "food-sweet",
+  "tags": [
+   "candy",
+   "sweet",
+   "sweets",
+   "bonbon",
+   "hard candy",
+   "wrapped",
+   "treat",
+   "snack",
+   "sugar"
+  ],
+  "kind": "food",
+  "template": "object_rigid",
+  "drawn": "side",
+  "main": "wrapper",
+  "tier": 1,
+  "aliases": [
+   "sweet",
+   "bonbon"
+  ]
+ },
+ "variants": {
+  "colour": {
+   "lemon": {
+    "colours": {
+     "wrapper": "#ffd23f",
+     "line": "#8a6a1a"
+    }
+   },
+   "mint": {
+    "colours": {
+     "wrapper": "#5cc46a",
+     "line": "#2e6a36"
+    }
+   },
+   "grape": {
+    "colours": {
+     "wrapper": "#9b6bff",
+     "line": "#4e3290"
+    }
+   }
+  }
+ },
+ "description": "Simple twist-wrapped hard sweet on its side, red wrapper with white diagonal stripes and pleated fanned ends: cut-card faceted sweet with straight zigzag ends and a straight-chord shade; colour variants lemon, mint and grape.",
+ "units": 2
+}

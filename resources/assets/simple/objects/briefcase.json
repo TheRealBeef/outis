@@ -1,0 +1,871 @@
+{
+ "name": "Briefcase",
+ "kind": "object",
+ "colours": {
+  "case": "#c98a4b",
+  "strap": "#8f5a2c",
+  "gold": "#ffd23f",
+  "lining": "#6b4423",
+  "paper": "#fff3dc",
+  "line": "#6b4423"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0.0,
+    0.0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -67.0,
+       0
+      ],
+      [
+       89.0,
+       0
+      ],
+      [
+       89.0,
+       -95
+      ],
+      [
+       67.0,
+       -112
+      ],
+      [
+       -89.0,
+       -112
+      ],
+      [
+       -89.0,
+       -17
+      ]
+     ],
+     "fill": "$case",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -67.0,
+       0
+      ],
+      [
+       -67.0,
+       -95
+      ],
+      [
+       -89.0,
+       -112
+      ],
+      [
+       -89.0,
+       -17
+      ]
+     ],
+     "fill": "$case.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -1.48,
+       0.0
+      ],
+      [
+       89.0,
+       0
+      ],
+      [
+       89.0,
+       -58.9
+      ]
+     ],
+     "fill": "$case.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -67.8,
+       -100.44
+      ],
+      [
+       75.72,
+       -100.44
+      ],
+      [
+       62.96,
+       -110.3
+      ],
+      [
+       -80.56,
+       -110.3
+      ]
+     ],
+     "fill": "$lining",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -43.8,
+       -87
+      ],
+      [
+       -27.799999999999997,
+       -87
+      ],
+      [
+       -27.799999999999997,
+       -76
+      ],
+      [
+       -43.8,
+       -76
+      ]
+     ],
+     "fill": "$gold",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       49.8,
+       -87
+      ],
+      [
+       65.8,
+       -87
+      ],
+      [
+       65.8,
+       -76
+      ],
+      [
+       49.8,
+       -76
+      ]
+     ],
+     "fill": "$gold",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "std": "body",
+   "z": 0,
+   "swaps": {
+    "side": {
+     "shapes": [
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -19.0,
+         -95
+        ],
+        [
+         19.0,
+         -95
+        ],
+        [
+         19.0,
+         0
+        ],
+        [
+         -19.0,
+         0
+        ]
+       ],
+       "fill": "$case",
+       "smooth": false
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         19.0,
+         -52.25
+        ],
+        [
+         19.0,
+         0
+        ],
+        [
+         -3.8,
+         0.0
+        ]
+       ],
+       "fill": "$case.shade",
+       "smooth": false,
+       "stroke": "none"
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         12.0,
+         -87
+        ],
+        [
+         17.0,
+         -87
+        ],
+        [
+         17.0,
+         -76
+        ],
+        [
+         12.0,
+         -76
+        ]
+       ],
+       "fill": "$gold",
+       "smooth": false,
+       "stroke": "none"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "rim",
+   "joint": [
+    -11.0,
+    -112
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -85.0,
+       -122
+      ],
+      [
+       63.0,
+       -122
+      ],
+      [
+       63.0,
+       -110
+      ],
+      [
+       -85.0,
+       -110
+      ]
+     ],
+     "fill": "$case",
+     "smooth": false
+    }
+   ],
+   "parent": "body",
+   "z": -2,
+   "swaps": {
+    "side": {
+     "shapes": []
+    }
+   }
+  },
+  {
+   "id": "lid_face",
+   "joint": [
+    -11.0,
+    -112
+   ],
+   "shapes": [],
+   "parent": "body",
+   "z": -1,
+   "swaps": {
+    "face": {
+     "shapes": [
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -89.0,
+         -112
+        ],
+        [
+         67.0,
+         -112
+        ],
+        [
+         63.0,
+         -150
+        ],
+        [
+         -93.0,
+         -150
+        ]
+       ],
+       "fill": "$case",
+       "smooth": false
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -81.8,
+         -117.7
+        ],
+        [
+         58.6,
+         -117.7
+        ],
+        [
+         55.92,
+         -143.16
+        ],
+        [
+         -84.48,
+         -143.16
+        ]
+       ],
+       "fill": "$lining",
+       "smooth": false,
+       "stroke": "none"
+      }
+     ]
+    },
+    "face@side": {
+     "shapes": []
+    },
+    "shut": {
+     "shapes": []
+    },
+    "shut@side": {
+     "shapes": []
+    },
+    "side": {
+     "shapes": []
+    }
+   }
+  },
+  {
+   "id": "papers",
+   "joint": [
+    -1.1,
+    -104.35
+   ],
+   "shapes": [],
+   "parent": "body",
+   "z": 1,
+   "swaps": {
+    "out": {
+     "shapes": [
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -63.5,
+         -100.44
+        ],
+        [
+         -16.700000000000003,
+         -100.44
+        ],
+        [
+         -20.7,
+         -138.35
+        ],
+        [
+         -67.5,
+         -138.35
+        ]
+       ],
+       "fill": "$paper",
+       "smooth": false
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         14.499999999999998,
+         -100.44
+        ],
+        [
+         61.3,
+         -100.44
+        ],
+        [
+         64.3,
+         -132.35
+        ],
+        [
+         17.5,
+         -132.35
+        ]
+       ],
+       "fill": "$paper",
+       "smooth": false
+      }
+     ]
+    },
+    "out@side": {
+     "shapes": [
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -4,
+         -91
+        ],
+        [
+         4,
+         -91
+        ],
+        [
+         4,
+         -115
+        ],
+        [
+         -4,
+         -115
+        ]
+       ],
+       "fill": "$paper",
+       "smooth": false
+      }
+     ]
+    },
+    "side": {
+     "shapes": []
+    }
+   }
+  },
+  {
+   "id": "lid",
+   "joint": [
+    -11.0,
+    -112
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -67.0,
+       -92
+      ],
+      [
+       89.0,
+       -92
+      ],
+      [
+       89.0,
+       -106
+      ],
+      [
+       67.0,
+       -123
+      ],
+      [
+       -89.0,
+       -123
+      ],
+      [
+       -89.0,
+       -109
+      ]
+     ],
+     "fill": "$case",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -67.0,
+       -92
+      ],
+      [
+       -67.0,
+       -106
+      ],
+      [
+       -89.0,
+       -123
+      ],
+      [
+       -89.0,
+       -109
+      ]
+     ],
+     "fill": "$case.shade",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "std": "lid",
+   "z": 2,
+   "swaps": {
+    "down": {
+     "shapes": [
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -67.0,
+         -139.14
+        ],
+        [
+         89.0,
+         -139.14
+        ],
+        [
+         89.0,
+         -120.14
+        ],
+        [
+         67.0,
+         -97.07
+        ],
+        [
+         -89.0,
+         -97.07
+        ],
+        [
+         -89.0,
+         -116.07
+        ]
+       ],
+       "fill": "$case",
+       "smooth": false
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -67.0,
+         -139.14
+        ],
+        [
+         -67.0,
+         -120.14
+        ],
+        [
+         -89.0,
+         -97.07
+        ],
+        [
+         -89.0,
+         -116.07
+        ]
+       ],
+       "fill": "$case.shade",
+       "smooth": false,
+       "stroke": "none"
+      }
+     ]
+    },
+    "down@side": {
+     "shapes": []
+    },
+    "open": {
+     "shapes": []
+    },
+    "open@side": {
+     "shapes": []
+    },
+    "side": {
+     "shapes": []
+    }
+   }
+  },
+  {
+   "id": "handle",
+   "joint": [
+    8.36,
+    -97.04
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -21.64,
+       -94.04
+      ],
+      [
+       -21.64,
+       -134.04000000000002
+      ],
+      [
+       -17.64,
+       -138.04000000000002
+      ],
+      [
+       34.36,
+       -138.04000000000002
+      ],
+      [
+       38.36,
+       -134.04000000000002
+      ],
+      [
+       38.36,
+       -94.04
+      ],
+      [
+       31.36,
+       -94.04
+      ],
+      [
+       31.36,
+       -129.84000000000003
+      ],
+      [
+       30.16,
+       -131.04000000000002
+      ],
+      [
+       -13.440000000000001,
+       -131.04000000000002
+      ],
+      [
+       -14.64,
+       -129.84000000000003
+      ],
+      [
+       -14.64,
+       -94.04
+      ]
+     ],
+     "fill": "$strap",
+     "smooth": false
+    }
+   ],
+   "parent": "body",
+   "std": "handle",
+   "z": 3,
+   "swaps": {
+    "side": {
+     "shapes": [
+      {
+       "shape": "poly",
+       "points": [
+        [
+         7.440000000000001,
+         -92
+        ],
+        [
+         7.440000000000001,
+         -134
+        ],
+        [
+         9.440000000000001,
+         -136
+        ],
+        [
+         12.440000000000001,
+         -136
+        ],
+        [
+         14.440000000000001,
+         -134
+        ],
+        [
+         14.440000000000001,
+         -92
+        ]
+       ],
+       "fill": "$strap",
+       "smooth": false
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "hinge_side",
+   "joint": [
+    -19.0,
+    -95
+   ],
+   "shapes": [],
+   "parent": "body",
+   "z": 2
+  },
+  {
+   "id": "lid_side",
+   "joint": [
+    -19.0,
+    -95
+   ],
+   "shapes": [],
+   "parent": "hinge_side",
+   "z": 2,
+   "swaps": {
+    "side": {
+     "shapes": [
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -19.0,
+         -106
+        ],
+        [
+         19.0,
+         -106
+        ],
+        [
+         19.0,
+         -92
+        ],
+        [
+         -19.0,
+         -92
+        ]
+       ],
+       "fill": "$case",
+       "smooth": false
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "simple",
+  "id": "briefcase",
+  "name": "briefcase",
+  "emoji": "1F4BC",
+  "group": "objects",
+  "subgroup": "office",
+  "tags": [
+   "briefcase",
+   "case",
+   "attache",
+   "work",
+   "office",
+   "business",
+   "bag"
+  ],
+  "kind": "object",
+  "template": "object_hinged",
+  "size_cm": {
+   "h": 42
+  },
+  "drawn": "three_quarter",
+  "main": "case",
+  "tier": 1,
+  "aliases": [
+   "attache case",
+   "business case"
+  ]
+ },
+ "views": {
+  "three_quarter": {},
+  "side": {
+   "body": {
+    "swap": "side"
+   },
+   "rim": {
+    "swap": "side"
+   },
+   "lid_face": {
+    "swap": "side"
+   },
+   "papers": {
+    "swap": "side"
+   },
+   "lid": {
+    "swap": "side"
+   },
+   "lid_side": {
+    "swap": "side"
+   },
+   "handle": {
+    "swap": "side"
+   }
+  }
+ },
+ "states": {
+  "closed": {
+   "lid": {
+    "swap": "down",
+    "scale_y": -0.7368
+   },
+   "lid_face": {
+    "swap": "shut",
+    "scale_y": -0.7368
+   },
+   "papers": {
+    "swap": "plain"
+   },
+   "hinge_side": {
+    "rotate": 0
+   }
+  },
+  "open": {
+   "lid": {
+    "swap": "open",
+    "scale_y": 1
+   },
+   "lid_face": {
+    "swap": "face",
+    "scale_y": 1
+   },
+   "papers": {
+    "swap": "out"
+   },
+   "hinge_side": {
+    "rotate": 0
+   }
+  },
+  "closed@side": {
+   "lid": {
+    "swap": "side",
+    "scale_y": 1
+   },
+   "lid_face": {
+    "swap": "side",
+    "scale_y": 1
+   },
+   "papers": {
+    "swap": "side"
+   },
+   "hinge_side": {
+    "rotate": 0
+   }
+  },
+  "open@side": {
+   "lid": {
+    "swap": "side",
+    "scale_y": 1
+   },
+   "lid_face": {
+    "swap": "side",
+    "scale_y": 1
+   },
+   "papers": {
+    "swap": "out@side"
+   },
+   "hinge_side": {
+    "rotate": -105
+   }
+  }
+ },
+ "description": "Simple brown leather briefcase standing upright, handle on the front top edge, three-quarter view from the front; side view; states closed and open (the lid swings up and back on its back hinge, showing its lining and the papers inside).",
+ "units": 2
+}

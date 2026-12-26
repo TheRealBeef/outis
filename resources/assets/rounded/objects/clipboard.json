@@ -1,0 +1,224 @@
+{
+ "name": "Clipboard",
+ "kind": "object",
+ "colours": {
+  "board": "#c98a4b",
+  "paper": "#ffffff",
+  "metal": "#b8c4d2",
+  "hole": "#4a4f5a",
+  "text": "#9aa3ad",
+  "tick": "#5cc46a",
+  "line": "#4a2c12"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0.0,
+    -70.0
+   ],
+   "shapes": [
+    {
+     "shape": "rect",
+     "x": -58.0,
+     "y": -140,
+     "w": 116,
+     "h": 140,
+     "r": 20,
+     "fill": "$board"
+    },
+    {
+     "shape": "rect",
+     "x": -46.0,
+     "y": -126,
+     "w": 92,
+     "h": 114,
+     "r": 10,
+     "fill": "$paper",
+     "stroke": "none"
+    },
+    {
+     "shape": "ellipse",
+     "cx": -32.0,
+     "cy": -107.0,
+     "rx": 6.5,
+     "ry": 6.5,
+     "rotate": 0,
+     "fill": "$tick",
+     "stroke": "none"
+    },
+    {
+     "shape": "capsule",
+     "a": [
+      -17.0,
+      -107.0
+     ],
+     "b": [
+      29.60000000000001,
+      -107.0
+     ],
+     "r": 3.5,
+     "r2": 3.5,
+     "fill": "$text",
+     "stroke": "none"
+    },
+    {
+     "shape": "ellipse",
+     "cx": -32.0,
+     "cy": -78.66666666666667,
+     "rx": 6.5,
+     "ry": 6.5,
+     "rotate": 0,
+     "fill": "$tick",
+     "stroke": "none"
+    },
+    {
+     "shape": "capsule",
+     "a": [
+      -17.0,
+      -78.66666666666667
+     ],
+     "b": [
+      14.799999999999997,
+      -78.66666666666667
+     ],
+     "r": 3.5,
+     "r2": 3.5,
+     "fill": "$text",
+     "stroke": "none"
+    },
+    {
+     "shape": "ellipse",
+     "cx": -32.0,
+     "cy": -50.333333333333336,
+     "rx": 6.5,
+     "ry": 6.5,
+     "rotate": 0,
+     "fill": "$text",
+     "stroke": "none"
+    },
+    {
+     "shape": "capsule",
+     "a": [
+      -17.0,
+      -50.333333333333336
+     ],
+     "b": [
+      23.68,
+      -50.333333333333336
+     ],
+     "r": 3.5,
+     "r2": 3.5,
+     "fill": "$text",
+     "stroke": "none"
+    },
+    {
+     "shape": "ellipse",
+     "cx": -32.0,
+     "cy": -22.0,
+     "rx": 6.5,
+     "ry": 6.5,
+     "rotate": 0,
+     "fill": "$text",
+     "stroke": "none"
+    },
+    {
+     "shape": "capsule",
+     "a": [
+      -17.0,
+      -22.0
+     ],
+     "b": [
+      7.399999999999999,
+      -22.0
+     ],
+     "r": 3.5,
+     "r2": 3.5,
+     "fill": "$text",
+     "stroke": "none"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  },
+  {
+   "id": "clip",
+   "joint": [
+    0.0,
+    -140
+   ],
+   "shapes": [
+    {
+     "shape": "rect",
+     "x": -31.0,
+     "y": -158,
+     "w": 62,
+     "h": 40,
+     "r": 14,
+     "fill": "$metal"
+    },
+    {
+     "shape": "rect",
+     "x": -24.0,
+     "y": -131,
+     "w": 48,
+     "h": 8,
+     "r": 4,
+     "fill": "$metal.shade",
+     "stroke": "none"
+    },
+    {
+     "shape": "ellipse",
+     "cx": 0,
+     "cy": -147,
+     "rx": 9,
+     "ry": 5.5,
+     "rotate": 0,
+     "fill": "$hole",
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": 2
+  }
+ ],
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "rounded",
+  "id": "clipboard",
+  "name": "clipboard",
+  "emoji": "1F4CB",
+  "group": "objects",
+  "subgroup": "office",
+  "tags": [
+   "clipboard",
+   "checklist",
+   "list",
+   "form",
+   "notes",
+   "office",
+   "survey",
+   "inspection"
+  ],
+  "kind": "object",
+  "template": "object_rigid",
+  "size_cm": {
+   "h": 34,
+   "w": 23,
+   "d": 1
+  },
+  "drawn": "front",
+  "main": "board",
+  "tier": 1,
+  "aliases": [
+   "checklist",
+   "clip board",
+   "list board"
+  ]
+ },
+ "description": "Rounded clipboard, front view: soft rounded brown board with a white sheet of text lines and tick boxes, a silver clip across the top. One rigid piece.",
+ "units": 2
+}

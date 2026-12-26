@@ -1,0 +1,91 @@
+# Import footprint of `app` (no server run). Rerun (todo S3a):
+#   python scripts/dev/measure_import_footprint.py --out scripts/dev/baselines/import-footprint-baseline.txt
+# 2026-10-14, Python 3.14.4, 24 CPUs.
+
+RSS after import (MB): 150
+Modules loaded: 1129
+Memory traced during import (MB): 111.0
+
+Top 40 top-level packages by cumulative import time (ms):
+      667.4  app
+      155.2  core
+       82.5  fastapi
+       45.7  sqlalchemy
+       15.7  asyncio
+       13.9  bs4
+       13.8  httpx
+       11.9  httpcore
+        7.5  logging
+        6.9  site
+        6.8  pydantic
+        6.4  traceback
+        6.0  click
+        5.0  _colorize
+        4.6  pydantic_core
+        4.2  pydantic_settings
+        3.8  dotenv
+        3.4  gettext
+        3.4  soupsieve
+        3.1  charset_normalizer
+        3.0  shutil
+        2.9  dataclasses
+        2.7  h11
+        2.5  annotated_types
+        2.2  inspect
+        1.7  ssl
+        1.6  typing
+        1.4  fnmatch
+        1.4  _virtualenv
+        1.3  re
+        1.2  contextlib
+        1.1  subprocess
+        1.0  zoneinfo
+        0.9  pickle
+        0.9  pathlib
+        0.8  os
+        0.8  secrets
+        0.8  annotationlib
+        0.8  hmac
+        0.7  zipfile
+
+Top 40 packages by memory allocated during import (MB):
+       59.9  frozen
+       17.2  sqlalchemy
+       11.8  stdlib
+        5.9  pydantic
+        5.7  fastapi
+        3.3  src
+        0.9  routes
+        0.9  pydantic_core
+        0.7  string
+        0.6  core
+        0.5  starlette
+        0.4  httpx
+        0.4  charset_normalizer
+        0.4  bs4
+        0.3  httpcore
+        0.3  click
+        0.2  anyio
+        0.2  typing_inspection
+        0.2  opentelemetry
+        0.2  services
+        0.2  soupsieve
+        0.2  pydantic_settings
+        0.1  typing_extensions
+        0.1  h11
+        0.1  cryptography
+        0.1  python_multipart
+        0.1  dateutil
+        0.1  six
+        0.0  app
+        0.0  annotated_types
+        0.0  pygments
+        0.0  dotenv
+        0.0  pyotp
+        0.0  idna
+        0.0  companion
+        0.0  annotated_doc
+        0.0  certifi
+        0.0  bcrypt
+        0.0  orjson
+        0.0  lxml

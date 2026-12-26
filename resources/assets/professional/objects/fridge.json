@@ -1,0 +1,277 @@
+{
+ "name": "Fridge",
+ "kind": "object",
+ "colours": {
+  "body": "#eceff2",
+  "metal": "#c9d0d7",
+  "plinth": "#5c636b",
+  "line": "#3a4048"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0.0,
+    0.0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -42.0,
+       -6
+      ],
+      [
+       42.0,
+       -6
+      ],
+      [
+       42.0,
+       0
+      ],
+      [
+       -42.0,
+       0
+      ]
+     ],
+     "fill": "$plinth",
+     "smooth": false
+    },
+    {
+     "shape": "rect",
+     "x": -46.0,
+     "y": -276,
+     "w": 92,
+     "h": 270,
+     "r": 1.84,
+     "fill": "$body.shade"
+    },
+    {
+     "shape": "rect",
+     "x": -43.0,
+     "y": -273,
+     "w": 86,
+     "h": 161.82,
+     "r": 1.72,
+     "fill": "$body"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       36.98,
+       -266.98
+      ],
+      [
+       43.0,
+       -273
+      ],
+      [
+       43.0,
+       -111.18
+      ],
+      [
+       -43.0,
+       -111.18
+      ],
+      [
+       -36.98,
+       -117.2
+      ],
+      [
+       36.98,
+       -117.2
+      ]
+     ],
+     "fill": "$body.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -37.84,
+       -267.84
+      ],
+      [
+       -18.92,
+       -267.84
+      ],
+      [
+       -32.68,
+       -262.68
+      ],
+      [
+       -32.68,
+       -192.09
+      ],
+      [
+       -37.84,
+       -183.999
+      ]
+     ],
+     "fill": "$body.light",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -43.0,
+     "y": -108.18,
+     "w": 86,
+     "h": 99.18,
+     "r": 1.72,
+     "fill": "$body"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       36.98,
+       -102.16000000000001
+      ],
+      [
+       43.0,
+       -108.18
+      ],
+      [
+       43.0,
+       -9.0
+      ],
+      [
+       -43.0,
+       -9.0
+      ],
+      [
+       -36.98,
+       -15.02
+      ],
+      [
+       36.98,
+       -15.02
+      ]
+     ],
+     "fill": "$body.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -37.84,
+       -103.02000000000001
+      ],
+      [
+       -18.92,
+       -103.02000000000001
+      ],
+      [
+       -32.68,
+       -97.86000000000001
+      ],
+      [
+       -32.68,
+       -58.59
+      ],
+      [
+       -37.84,
+       -53.631
+      ]
+     ],
+     "fill": "$body.light",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       30.0,
+       -169.18
+      ],
+      [
+       36.0,
+       -169.18
+      ],
+      [
+       36.0,
+       -121.18
+      ],
+      [
+       30.0,
+       -121.18
+      ]
+     ],
+     "fill": "$metal",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       30.0,
+       -96.18
+      ],
+      [
+       36.0,
+       -96.18
+      ],
+      [
+       36.0,
+       -60.18000000000001
+      ],
+      [
+       30.0,
+       -60.18000000000001
+      ]
+     ],
+     "fill": "$metal",
+     "smooth": false
+    }
+   ],
+   "std": "body",
+   "z": 0
+  }
+ ],
+ "units": 2,
+ "line": {
+  "colour": "$line",
+  "width": 2
+ },
+ "asset": {
+  "style": "professional",
+  "id": "fridge",
+  "name": "fridge",
+  "group": "objects",
+  "subgroup": "household",
+  "tags": [
+   "fridge",
+   "refrigerator",
+   "freezer",
+   "kitchen",
+   "appliance",
+   "fixture"
+  ],
+  "kind": "object",
+  "template": "object_rigid",
+  "size_cm": {
+   "h": 180,
+   "w": 60,
+   "d": 65
+  },
+  "drawn": "front",
+  "main": "body",
+  "tier": 2,
+  "aliases": [
+   "refrigerator",
+   "fridge freezer"
+  ]
+ },
+ "views": {
+  "front": {}
+ },
+ "description": "Professional fridge-freezer seen front-on: a tall white cabinet, the fridge door above the freezer door, steel handles by the gap. Room fixture: stands in a floor_back_* slot."
+}

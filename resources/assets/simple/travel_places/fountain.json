@@ -1,0 +1,608 @@
+{
+ "name": "Fountain",
+ "kind": "object",
+ "colours": {
+  "stone": "#c4cad3",
+  "water": "#4aa3ff",
+  "line": "#4f5b6b"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0.0,
+    0.0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -114,
+       -36
+      ],
+      [
+       -110,
+       -2
+      ],
+      [
+       -107,
+       0
+      ],
+      [
+       107,
+       0
+      ],
+      [
+       110,
+       -2
+      ],
+      [
+       114,
+       -36
+      ],
+      [
+       110.12,
+       -38.59
+      ],
+      [
+       80.61,
+       -43.07
+      ],
+      [
+       29.51,
+       -45.66
+      ],
+      [
+       -29.51,
+       -45.66
+      ],
+      [
+       -80.61,
+       -43.07
+      ],
+      [
+       -110.12,
+       -38.59
+      ]
+     ],
+     "fill": "$stone",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       99.49,
+       -33.45
+      ],
+      [
+       72.83,
+       -30.76
+      ],
+      [
+       26.66,
+       -29.2
+      ],
+      [
+       -26.66,
+       -29.2
+      ],
+      [
+       -72.83,
+       -30.76
+      ],
+      [
+       -99.49,
+       -33.45
+      ],
+      [
+       -99.49,
+       -36.55
+      ],
+      [
+       -72.83,
+       -39.24
+      ],
+      [
+       -26.66,
+       -40.8
+      ],
+      [
+       26.66,
+       -40.8
+      ],
+      [
+       72.83,
+       -39.24
+      ],
+      [
+       99.49,
+       -36.55
+      ]
+     ],
+     "fill": "$water",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       105.81,
+       -26.0
+      ],
+      [
+       108,
+       -26
+      ],
+      [
+       109,
+       -2
+      ],
+      [
+       31.59,
+       -2.0
+      ]
+     ],
+     "fill": "$stone.shade",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  },
+  {
+   "id": "column",
+   "joint": [
+    0.0,
+    -36
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -17,
+       -33
+      ],
+      [
+       -17,
+       -42
+      ],
+      [
+       -10,
+       -48
+      ],
+      [
+       -10,
+       -94
+      ],
+      [
+       10,
+       -94
+      ],
+      [
+       10,
+       -48
+      ],
+      [
+       17,
+       -42
+      ],
+      [
+       17,
+       -33
+      ]
+     ],
+     "fill": "$stone",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       1,
+       -46
+      ],
+      [
+       10,
+       -48
+      ],
+      [
+       10,
+       -90
+      ],
+      [
+       1,
+       -90
+      ]
+     ],
+     "fill": "$stone.shade",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": 1
+  },
+  {
+   "id": "bowl",
+   "joint": [
+    0.0,
+    -92
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -58,
+       -112
+      ],
+      [
+       -58,
+       -108
+      ],
+      [
+       -14,
+       -90
+      ],
+      [
+       14,
+       -90
+      ],
+      [
+       58,
+       -108
+      ],
+      [
+       58,
+       -112
+      ],
+      [
+       55.16,
+       -114.16
+      ],
+      [
+       34.09,
+       -117.66
+      ],
+      [
+       -0.0,
+       -119.0
+      ],
+      [
+       -34.09,
+       -117.66
+      ],
+      [
+       -55.16,
+       -114.16
+      ]
+     ],
+     "fill": "$stone",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       46.6,
+       -110.39
+      ],
+      [
+       28.8,
+       -108.59
+      ],
+      [
+       0.0,
+       -107.9
+      ],
+      [
+       -28.8,
+       -108.59
+      ],
+      [
+       -46.6,
+       -110.39
+      ],
+      [
+       -46.6,
+       -112.61
+      ],
+      [
+       -28.8,
+       -114.41
+      ],
+      [
+       -0.0,
+       -115.1
+      ],
+      [
+       28.8,
+       -114.41
+      ],
+      [
+       46.6,
+       -112.61
+      ]
+     ],
+     "fill": "$water",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       50.0,
+       -107.0
+      ],
+      [
+       55,
+       -107
+      ],
+      [
+       14,
+       -92
+      ],
+      [
+       -10.0,
+       -92.0
+      ]
+     ],
+     "fill": "$stone.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -4,
+       -114
+      ],
+      [
+       -4,
+       -121
+      ],
+      [
+       0,
+       -124
+      ],
+      [
+       4,
+       -121
+      ],
+      [
+       4,
+       -114
+      ]
+     ],
+     "fill": "$stone",
+     "smooth": false
+    }
+   ],
+   "parent": "column",
+   "z": 2
+  },
+  {
+   "id": "jet",
+   "joint": [
+    0.0,
+    -124
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -4,
+       -122
+      ],
+      [
+       -6,
+       -134
+      ],
+      [
+       -24,
+       -140
+      ],
+      [
+       -20,
+       -148
+      ],
+      [
+       -11,
+       -157
+      ],
+      [
+       0,
+       -160
+      ],
+      [
+       11,
+       -157
+      ],
+      [
+       20,
+       -148
+      ],
+      [
+       24,
+       -140
+      ],
+      [
+       6,
+       -134
+      ],
+      [
+       4,
+       -122
+      ]
+     ],
+     "fill": "$water",
+     "smooth": false
+    }
+   ],
+   "parent": "bowl",
+   "z": 3,
+   "swaps": {
+    "dry": {
+     "shapes": []
+    }
+   }
+  },
+  {
+   "id": "prop",
+   "joint": [
+    0.0,
+    -102
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -60,
+       -102.0
+      ],
+      [
+       -54.5,
+       -92.65
+      ],
+      [
+       -55.38,
+       -87.55
+      ],
+      [
+       -57.8,
+       -85.0
+      ],
+      [
+       -62.2,
+       -85.0
+      ],
+      [
+       -64.62,
+       -87.55
+      ],
+      [
+       -65.5,
+       -92.65
+      ]
+     ],
+     "fill": "$water",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       60,
+       -102.0
+      ],
+      [
+       65.5,
+       -92.65
+      ],
+      [
+       64.62,
+       -87.55
+      ],
+      [
+       62.2,
+       -85.0
+      ],
+      [
+       57.8,
+       -85.0
+      ],
+      [
+       55.38,
+       -87.55
+      ],
+      [
+       54.5,
+       -92.65
+      ]
+     ],
+     "fill": "$water",
+     "smooth": false
+    }
+   ],
+   "parent": "bowl",
+   "std": "prop",
+   "z": 4,
+   "emit": {
+    "preset": "rain",
+    "copies": 2,
+    "distance": 2.71
+   },
+   "swaps": {
+    "dry": {
+     "shapes": []
+    }
+   }
+  }
+ ],
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "simple",
+  "size_cm": {
+   "h": 258,
+   "w": 368
+  },
+  "id": "fountain",
+  "name": "fountain",
+  "emoji": "26F2",
+  "group": "travel_places",
+  "subgroup": "place-other",
+  "tags": [
+   "fountain",
+   "park",
+   "plaza",
+   "water",
+   "basin",
+   "place",
+   "scenery"
+  ],
+  "kind": "place",
+  "template": "object_rigid",
+  "drawn": "side",
+  "main": "stone",
+  "tier": 1,
+  "aliases": [
+   "water fountain",
+   "park fountain"
+  ]
+ },
+ "views": {
+  "side": {}
+ },
+ "states": {
+  "on": {
+   "jet": {
+    "swap": "plain"
+   },
+   "prop": {
+    "swap": "plain"
+   }
+  },
+  "off": {
+   "jet": {
+    "swap": "dry"
+   },
+   "prop": {
+    "swap": "dry"
+   }
+  }
+ },
+ "description": "Simple fountain (a tiered park / plaza fountain, large scenery), side view a little from above: a wide grey stone pool with light blue water, a pedestal in it carrying an upper bowl, a water jet over the finial, drops falling from the bowl rim into the pool (rain emitter on the prop part, looping at rest); states on (rest: running) and off (dry jet, no drops; the pool keeps its water); no other motion; crisp cut-card blocks, faceted rims, a faceted jet crown.",
+ "units": 2
+}

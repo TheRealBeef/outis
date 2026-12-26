@@ -1,0 +1,202 @@
+{
+ "name": "Paperclip",
+ "kind": "object",
+ "colours": {
+  "metal": "#b8c4d2",
+  "line": "#465264"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0,
+    0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -30.5,
+       -125.8
+      ],
+      [
+       -30.5,
+       -15.72
+      ],
+      [
+       -14.78,
+       0.0
+      ],
+      [
+       14.78,
+       0.0
+      ],
+      [
+       30.5,
+       -15.72
+      ],
+      [
+       30.5,
+       -160.53
+      ],
+      [
+       21.03,
+       -170.0
+      ],
+      [
+       3.97,
+       -170.0
+      ],
+      [
+       -5.5,
+       -160.53
+      ],
+      [
+       -5.5,
+       -54.4
+      ],
+      [
+       5.5,
+       -54.4
+      ],
+      [
+       5.5,
+       -155.97
+      ],
+      [
+       8.53,
+       -159.0
+      ],
+      [
+       16.47,
+       -159.0
+      ],
+      [
+       19.5,
+       -155.97
+      ],
+      [
+       19.5,
+       -20.28
+      ],
+      [
+       10.22,
+       -11.0
+      ],
+      [
+       -10.22,
+       -11.0
+      ],
+      [
+       -19.5,
+       -20.28
+      ],
+      [
+       -19.5,
+       -125.8
+      ]
+     ],
+     "fill": "$metal",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -30.5,
+       -23.48
+      ],
+      [
+       -30.5,
+       -15.72
+      ],
+      [
+       -14.78,
+       0.0
+      ],
+      [
+       14.78,
+       0.0
+      ],
+      [
+       30.5,
+       -15.72
+      ],
+      [
+       30.5,
+       -81.92
+      ],
+      [
+       19.5,
+       -71.38
+      ],
+      [
+       19.5,
+       -20.28
+      ],
+      [
+       10.22,
+       -11.0
+      ],
+      [
+       -10.22,
+       -11.0
+      ],
+      [
+       -19.5,
+       -20.28
+      ],
+      [
+       -19.5,
+       -34.02
+      ]
+     ],
+     "fill": "$metal.shade",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  }
+ ],
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "simple",
+  "id": "paperclip",
+  "name": "paperclip",
+  "emoji": "1F4CE",
+  "group": "objects",
+  "subgroup": "office",
+  "tags": [
+   "paperclip",
+   "paper clip",
+   "clip",
+   "attachment",
+   "attach",
+   "office",
+   "stationery",
+   "wire"
+  ],
+  "kind": "object",
+  "template": "object_rigid",
+  "drawn": "side",
+  "main": "metal",
+  "tier": 1,
+  "aliases": [
+   "paper clip",
+   "attachment",
+   "gem clip"
+  ],
+  "size_cm": {
+   "h": 3.3,
+   "w": 1.18
+  }
+ },
+ "description": "Simple silver paperclip standing on its bend, side view: square-bent clip with chamfered corners.",
+ "units": 2
+}

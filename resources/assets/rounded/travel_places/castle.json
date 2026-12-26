@@ -1,0 +1,223 @@
+{
+ "name": "Castle",
+ "kind": "object",
+ "colours": {
+  "stone": "#c3cad3",
+  "roof": "#3d8bff",
+  "flag": "#e8443a",
+  "gate": "#c98a4b",
+  "pole": "#7a5a3a",
+  "dark": "#4a4f5a",
+  "line": "#2f3640"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0,
+    0
+   ],
+   "shapes": [
+    {
+     "shape": "rect",
+     "x": -2.5,
+     "y": -162,
+     "w": 5,
+     "h": 30,
+     "r": 2.5,
+     "fill": "$pole"
+    },
+    {
+     "shape": "path",
+     "d": "M -11.0 -50.0 Q -19 -50 -19.0 -58.0 L -19.0 -94.0 Q -19 -102 -11.0 -102.0 L 11.0 -102.0 Q 19 -102 19.0 -94.0 L 19.0 -58.0 Q 19 -50 11.0 -50.0 Z",
+     "fill": "$stone"
+    },
+    {
+     "shape": "path",
+     "d": "M -18.0 -98.0 Q -24 -98 -21.0 -103.2 L -3.0 -134.8 Q 0 -140 3.0 -134.8 L 21.0 -103.2 Q 24 -98 18.0 -98.0 Z",
+     "fill": "$roof"
+    },
+    {
+     "shape": "path",
+     "d": "M 2.0 -130.6 Q 0 -134 0.0 -130.0 L 0.0 -104.0 Q 0 -100 4.0 -100.0 L 16.0 -100.0 Q 20 -100 18.0 -103.4 Z",
+     "fill": "$roof.shade",
+     "stroke": "none"
+    },
+    {
+     "shape": "path",
+     "d": "M -51.0 0.0 Q -56 0 -56.0 -5.0 L -56.0 -55.0 Q -56 -60 -51.0 -60.0 L -48.0 -60.0 Q -43 -60 -43.0 -65.0 L -43.0 -68.0 Q -43 -73 -38.0 -73.0 L -34.0 -73.0 Q -29 -73 -29.0 -68.0 L -29.0 -65.0 Q -29 -60 -24.0 -60.0 L 24.0 -60.0 Q 29 -60 29.0 -65.0 L 29.0 -68.0 Q 29 -73 34.0 -73.0 L 38.0 -73.0 Q 43 -73 43.0 -68.0 L 43.0 -65.0 Q 43 -60 48.0 -60.0 L 51.0 -60.0 Q 56 -60 56.0 -55.0 L 56.0 -5.0 Q 56 0 51.0 0.0 Z",
+     "fill": "$stone"
+    },
+    {
+     "shape": "path",
+     "d": "M -81.0 0.0 Q -90 0 -90.0 -9.0 L -90.0 -85.0 Q -90 -94 -81.0 -94.0 L -63.0 -94.0 Q -54 -94 -54.0 -85.0 L -54.0 -9.0 Q -54 0 -63.0 0.0 Z",
+     "fill": "$stone"
+    },
+    {
+     "shape": "path",
+     "d": "M -89.0 -88.0 Q -95 -88 -92.3 -93.4 L -74.7 -128.6 Q -72 -134 -69.3 -128.6 L -51.7 -93.4 Q -49 -88 -55.0 -88.0 Z",
+     "fill": "$roof"
+    },
+    {
+     "shape": "path",
+     "d": "M -70.2 -124.4 Q -72 -128 -72.0 -124.0 L -72.0 -94.0 Q -72 -90 -68.0 -90.0 L -57.0 -90.0 Q -53 -90 -54.8 -93.6 Z",
+     "fill": "$roof.shade",
+     "stroke": "none"
+    },
+    {
+     "shape": "path",
+     "d": "M -75.5 -54 L -75.5 -68.5 A 3.5 3.5 0 0 1 -68.5 -68.5 L -68.5 -54 Z",
+     "fill": "$dark",
+     "stroke": "none"
+    },
+    {
+     "shape": "path",
+     "d": "M 63.0 0.0 Q 54 0 54.0 -9.0 L 54.0 -85.0 Q 54 -94 63.0 -94.0 L 81.0 -94.0 Q 90 -94 90.0 -85.0 L 90.0 -9.0 Q 90 0 81.0 0.0 Z",
+     "fill": "$stone"
+    },
+    {
+     "shape": "path",
+     "d": "M 55.0 -88.0 Q 49 -88 51.7 -93.4 L 69.3 -128.6 Q 72 -134 74.7 -128.6 L 92.3 -93.4 Q 95 -88 89.0 -88.0 Z",
+     "fill": "$roof"
+    },
+    {
+     "shape": "path",
+     "d": "M 73.8 -124.4 Q 72 -128 72.0 -124.0 L 72.0 -94.0 Q 72 -90 76.0 -90.0 L 87.0 -90.0 Q 91 -90 89.2 -93.6 Z",
+     "fill": "$roof.shade",
+     "stroke": "none"
+    },
+    {
+     "shape": "path",
+     "d": "M 68.5 -54 L 68.5 -68.5 A 3.5 3.5 0 0 1 75.5 -68.5 L 75.5 -54 Z",
+     "fill": "$dark",
+     "stroke": "none"
+    },
+    {
+     "shape": "circle",
+     "cx": 0,
+     "cy": -82,
+     "r": 7,
+     "fill": "$dark",
+     "stroke": "none"
+    },
+    {
+     "shape": "path",
+     "d": "M -21 0.0 L -21 -26.0 A 21.0 21.0 0 0 1 21 -26.0 L 21 0.0 Z",
+     "fill": "$stone.shade",
+     "stroke": "none"
+    },
+    {
+     "shape": "path",
+     "d": "M -16 0.0 L -16 -26.0 A 16.0 16.0 0 0 1 16 -26.0 L 16 0.0 Z",
+     "fill": "$dark",
+     "stroke": "none"
+    }
+   ],
+   "z": 0
+  },
+  {
+   "id": "gate",
+   "joint": [
+    0,
+    -42
+   ],
+   "shapes": [
+    {
+     "shape": "path",
+     "d": "M -16 0.0 L -16 -26.0 A 16.0 16.0 0 0 1 16 -26.0 L 16 0.0 Z",
+     "fill": "$gate",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -9.75,
+     "y": -39,
+     "w": 3.5,
+     "h": 39,
+     "r": 1.5,
+     "fill": "$gate.shade",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": 6.25,
+     "y": -39,
+     "w": 3.5,
+     "h": 39,
+     "r": 1.5,
+     "fill": "$gate.shade",
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": 1
+  },
+  {
+   "id": "prop",
+   "joint": [
+    1.5,
+    -153.0
+   ],
+   "shapes": [
+    {
+     "shape": "path",
+     "d": "M 2.0 -157.0 Q 2 -161 5.8 -159.8 L 24.2 -154.2 Q 28 -153 24.2 -151.8 L 5.8 -146.2 Q 2 -145 2.0 -149.0 Z",
+     "fill": "$flag"
+    }
+   ],
+   "parent": "body",
+   "std": "prop",
+   "z": 2
+  }
+ ],
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "rounded",
+  "id": "castle",
+  "name": "castle",
+  "emoji": "1F3F0",
+  "group": "travel_places",
+  "subgroup": "place-building",
+  "tags": [
+   "castle",
+   "fort",
+   "fortress",
+   "palace",
+   "keep",
+   "tower",
+   "medieval",
+   "building",
+   "place"
+  ],
+  "kind": "place",
+  "template": "object_rigid",
+  "size_cm": {
+   "h": 2600,
+   "w": 3000
+  },
+  "drawn": "side",
+  "main": "stone",
+  "tier": 1,
+  "aliases": [
+   "fortress",
+   "fort"
+  ]
+ },
+ "states": {
+  "closed": {
+   "gate": {
+    "scale_y": 1
+   }
+  },
+  "open": {
+   "gate": {
+    "scale_y": 0.14
+   }
+  }
+ },
+ "description": "Rounded castle, front: grey stone curtain wall with merlons between two round towers with blue cone roofs, a taller keep with a cone and a red pennant on its pole (the pennant is the prop part), a gate arch with a portcullis (states closed / open); large scenery, no root motion; soft rounded blobs, chunky merlons, soft cones.",
+ "units": 2
+}

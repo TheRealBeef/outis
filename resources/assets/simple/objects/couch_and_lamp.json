@@ -1,0 +1,776 @@
+{
+ "name": "Couch and lamp",
+ "kind": "object",
+ "colours": {
+  "fabric": "#3d8bff",
+  "wood": "#c98a4b",
+  "brass": "#ffd23f",
+  "lampshade": "#fff3dc",
+  "lit": "#ffd23f",
+  "line": "#1f4f99"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0.0,
+    0.0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -99.5,
+       -15
+      ],
+      [
+       40.5,
+       -15
+      ],
+      [
+       40.5,
+       -76
+      ],
+      [
+       36.5,
+       -80
+      ],
+      [
+       -95.5,
+       -80
+      ],
+      [
+       -99.5,
+       -76
+      ]
+     ],
+     "fill": "$fabric.shade",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -109.5,
+       0
+      ],
+      [
+       -101.5,
+       0
+      ],
+      [
+       -99.5,
+       -15
+      ],
+      [
+       -111.5,
+       -15
+      ]
+     ],
+     "fill": "$wood",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       42.5,
+       0
+      ],
+      [
+       50.5,
+       0
+      ],
+      [
+       52.5,
+       -15
+      ],
+      [
+       40.5,
+       -15
+      ]
+     ],
+     "fill": "$wood",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -113.5,
+       -11
+      ],
+      [
+       54.5,
+       -11
+      ],
+      [
+       54.5,
+       -38
+      ],
+      [
+       -113.5,
+       -38
+      ]
+     ],
+     "fill": "$fabric",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       10.91,
+       -11.0
+      ],
+      [
+       54.5,
+       -11
+      ],
+      [
+       54.5,
+       -38
+      ],
+      [
+       22.09,
+       -38.0
+      ]
+     ],
+     "fill": "$fabric.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -117.5,
+       -11
+      ],
+      [
+       -93.5,
+       -11
+      ],
+      [
+       -93.5,
+       -55
+      ],
+      [
+       -96.5,
+       -58
+      ],
+      [
+       -114.5,
+       -58
+      ],
+      [
+       -117.5,
+       -55
+      ]
+     ],
+     "fill": "$fabric",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -105.12,
+       -11.0
+      ],
+      [
+       -93.5,
+       -11
+      ],
+      [
+       -93.5,
+       -41.38
+      ]
+     ],
+     "fill": "$fabric.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       34.5,
+       -11
+      ],
+      [
+       58.5,
+       -11
+      ],
+      [
+       58.5,
+       -55
+      ],
+      [
+       55.5,
+       -58
+      ],
+      [
+       37.5,
+       -58
+      ],
+      [
+       34.5,
+       -55
+      ]
+     ],
+     "fill": "$fabric",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       46.88,
+       -11.0
+      ],
+      [
+       58.5,
+       -11
+      ],
+      [
+       58.5,
+       -41.38
+      ]
+     ],
+     "fill": "$fabric.shade",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  },
+  {
+   "id": "cushion",
+   "joint": [
+    -29.5,
+    -15
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -96.5,
+       -25
+      ],
+      [
+       -29.5,
+       -25
+      ],
+      [
+       -29.5,
+       -41
+      ],
+      [
+       -32.5,
+       -44
+      ],
+      [
+       -93.5,
+       -44
+      ],
+      [
+       -96.5,
+       -41
+      ]
+     ],
+     "fill": "$fabric",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -47.02,
+       -25.0
+      ],
+      [
+       -29.5,
+       -25
+      ],
+      [
+       -29.5,
+       -41
+      ],
+      [
+       -32.5,
+       -44
+      ],
+      [
+       -37.98,
+       -44.0
+      ]
+     ],
+     "fill": "$fabric.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -29.5,
+       -25
+      ],
+      [
+       37.5,
+       -25
+      ],
+      [
+       37.5,
+       -41
+      ],
+      [
+       34.5,
+       -44
+      ],
+      [
+       -26.5,
+       -44
+      ],
+      [
+       -29.5,
+       -41
+      ]
+     ],
+     "fill": "$fabric",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       19.98,
+       -25.0
+      ],
+      [
+       37.5,
+       -25
+      ],
+      [
+       37.5,
+       -41
+      ],
+      [
+       34.5,
+       -44
+      ],
+      [
+       29.02,
+       -44.0
+      ]
+     ],
+     "fill": "$fabric.shade",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": 1
+  },
+  {
+   "id": "seat",
+   "joint": [
+    -29.5,
+    -44
+   ],
+   "shapes": [],
+   "parent": "body",
+   "z": 2
+  },
+  {
+   "id": "lamp",
+   "joint": [
+    94.5,
+    0.0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       91.5,
+       -7
+      ],
+      [
+       97.5,
+       -7
+      ],
+      [
+       97.5,
+       -121
+      ],
+      [
+       91.5,
+       -121
+      ]
+     ],
+     "fill": "$brass",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       78.5,
+       0
+      ],
+      [
+       110.5,
+       0
+      ],
+      [
+       104.5,
+       -8
+      ],
+      [
+       84.5,
+       -8
+      ]
+     ],
+     "fill": "$brass",
+     "smooth": false
+    }
+   ],
+   "parent": "body",
+   "z": 0
+  },
+  {
+   "id": "lamp_shade",
+   "joint": [
+    94.5,
+    -118
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       80.5,
+       -150.0
+      ],
+      [
+       108.5,
+       -150.0
+      ],
+      [
+       117.5,
+       -118.0
+      ],
+      [
+       71.5,
+       -118.0
+      ]
+     ],
+     "fill": "$lampshade",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       111.03,
+       -141.0
+      ],
+      [
+       117.5,
+       -118.0
+      ],
+      [
+       90.78,
+       -118.0
+      ]
+     ],
+     "fill": "$lampshade.shade",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "lamp",
+   "z": 1,
+   "swaps": {
+    "lit": {
+     "shapes": [
+      {
+       "shape": "poly",
+       "points": [
+        [
+         80.5,
+         -150.0
+        ],
+        [
+         108.5,
+         -150.0
+        ],
+        [
+         117.5,
+         -118.0
+        ],
+        [
+         71.5,
+         -118.0
+        ]
+       ],
+       "fill": "$lit",
+       "smooth": false
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         111.03,
+         -141.0
+        ],
+        [
+         117.5,
+         -118.0
+        ],
+        [
+         90.78,
+         -118.0
+        ]
+       ],
+       "fill": "$lit.shade",
+       "smooth": false,
+       "stroke": "none"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "glow",
+   "joint": [
+    94.5,
+    -130.8
+   ],
+   "shapes": [],
+   "parent": "lamp",
+   "z": -5,
+   "swaps": {
+    "on": {
+     "shapes": [
+      {
+       "shape": "circle",
+       "cx": 94.5,
+       "cy": -130.8,
+       "r": 39.1,
+       "fill": "#ffcf3a",
+       "opacity": 0.12,
+       "stroke": "none"
+      },
+      {
+       "shape": "circle",
+       "cx": 94.5,
+       "cy": -130.8,
+       "r": 32.2,
+       "fill": "#ffcf3a",
+       "opacity": 0.18,
+       "stroke": "none"
+      },
+      {
+       "shape": "circle",
+       "cx": 94.5,
+       "cy": -130.8,
+       "r": 26.45,
+       "fill": "#ffcf3a",
+       "opacity": 0.26,
+       "stroke": "none"
+      },
+      {
+       "shape": "capsule",
+       "a": [
+        94.5,
+        -160.7
+       ],
+       "b": [
+        94.5,
+        -171.05
+       ],
+       "r": 1.61,
+       "r2": 0.97,
+       "fill": "#ffcf3a",
+       "opacity": 0.55,
+       "stroke": "none"
+      },
+      {
+       "shape": "capsule",
+       "a": [
+        115.64,
+        -151.94
+       ],
+       "b": [
+        122.96,
+        -159.26
+       ],
+       "r": 1.61,
+       "r2": 0.97,
+       "fill": "#ffcf3a",
+       "opacity": 0.55,
+       "stroke": "none"
+      },
+      {
+       "shape": "capsule",
+       "a": [
+        124.4,
+        -130.8
+       ],
+       "b": [
+        134.75,
+        -130.8
+       ],
+       "r": 1.61,
+       "r2": 0.97,
+       "fill": "#ffcf3a",
+       "opacity": 0.55,
+       "stroke": "none"
+      },
+      {
+       "shape": "capsule",
+       "a": [
+        115.64,
+        -109.66
+       ],
+       "b": [
+        122.96,
+        -102.34
+       ],
+       "r": 1.61,
+       "r2": 0.97,
+       "fill": "#ffcf3a",
+       "opacity": 0.55,
+       "stroke": "none"
+      },
+      {
+       "shape": "capsule",
+       "a": [
+        94.5,
+        -100.9
+       ],
+       "b": [
+        94.5,
+        -90.55
+       ],
+       "r": 1.61,
+       "r2": 0.97,
+       "fill": "#ffcf3a",
+       "opacity": 0.55,
+       "stroke": "none"
+      },
+      {
+       "shape": "capsule",
+       "a": [
+        73.36,
+        -109.66
+       ],
+       "b": [
+        66.04,
+        -102.34
+       ],
+       "r": 1.61,
+       "r2": 0.97,
+       "fill": "#ffcf3a",
+       "opacity": 0.55,
+       "stroke": "none"
+      },
+      {
+       "shape": "capsule",
+       "a": [
+        64.6,
+        -130.8
+       ],
+       "b": [
+        54.25,
+        -130.8
+       ],
+       "r": 1.61,
+       "r2": 0.97,
+       "fill": "#ffcf3a",
+       "opacity": 0.55,
+       "stroke": "none"
+      },
+      {
+       "shape": "capsule",
+       "a": [
+        73.36,
+        -151.94
+       ],
+       "b": [
+        66.04,
+        -159.26
+       ],
+       "r": 1.61,
+       "r2": 0.97,
+       "fill": "#ffcf3a",
+       "opacity": 0.55,
+       "stroke": "none"
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "simple",
+  "id": "couch_and_lamp",
+  "name": "couch and lamp",
+  "emoji": "1F6CB FE0F",
+  "group": "objects",
+  "subgroup": "household",
+  "tags": [
+   "couch",
+   "sofa",
+   "lamp",
+   "living room",
+   "furniture",
+   "household",
+   "rest",
+   "home"
+  ],
+  "kind": "object",
+  "template": "object_rigid",
+  "size_cm": {
+   "h": 160,
+   "w": 255,
+   "d": 90
+  },
+  "drawn": "side",
+  "main": "fabric",
+  "tier": 1,
+  "aliases": [
+   "couch and lamp",
+   "sofa",
+   "couch",
+   "settee"
+  ]
+ },
+ "states": {
+  "off": {
+   "lamp_shade": {
+    "swap": "plain"
+   }
+  },
+  "on": {
+   "lamp_shade": {
+    "swap": "lit"
+   },
+   "glow": {
+    "swap": "on"
+   }
+  }
+ },
+ "description": "Simple couch and lamp, front of a blue couch with a floor lamp at its right arm: cut-card blocks with small corners and one straight-chord shade per block; furniture (stands still); states off / on (the shade lights warm yellow and glows); part seat = where a sitter sits (attach).",
+ "units": 2
+}

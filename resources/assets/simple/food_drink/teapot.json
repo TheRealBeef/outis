@@ -1,0 +1,547 @@
+{
+ "name": "Teapot",
+ "kind": "object",
+ "colours": {
+  "pot": "#3d8bff",
+  "band": "#fff3dc",
+  "steam": "#adb7c4",
+  "inside": "#3a2a24",
+  "line": "#255399"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0.0,
+    -52
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -54,
+       -83
+      ],
+      [
+       -83,
+       -83
+      ],
+      [
+       -91,
+       -75
+      ],
+      [
+       -91,
+       -33
+      ],
+      [
+       -83,
+       -25
+      ],
+      [
+       -54,
+       -25
+      ],
+      [
+       -37,
+       -25
+      ],
+      [
+       -37,
+       -83
+      ]
+     ],
+     "fill": "$pot",
+     "smooth": false,
+     "holes": [
+      [
+       [
+        -52,
+        -72
+       ],
+       [
+        -76,
+        -72
+       ],
+       [
+        -80,
+        -68
+       ],
+       [
+        -80,
+        -40
+       ],
+       [
+        -76,
+        -36
+       ],
+       [
+        -52,
+        -36
+       ]
+      ]
+     ]
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       34.29,
+       -23.73
+      ],
+      [
+       76.39,
+       -42.63
+      ],
+      [
+       95.75,
+       -84.97
+      ],
+      [
+       84.25,
+       -91.03
+      ],
+      [
+       63.61,
+       -57.37
+      ],
+      [
+       25.71,
+       -48.27
+      ]
+     ],
+     "fill": "$pot",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -36,
+       -14
+      ],
+      [
+       36,
+       -14
+      ],
+      [
+       39,
+       0
+      ],
+      [
+       -39,
+       0
+      ]
+     ],
+     "fill": "$pot",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       56.02,
+       -40.61
+      ],
+      [
+       41.01,
+       -20.89
+      ],
+      [
+       15.01,
+       -9.5
+      ],
+      [
+       -15.01,
+       -9.5
+      ],
+      [
+       -41.01,
+       -20.89
+      ],
+      [
+       -56.02,
+       -40.61
+      ],
+      [
+       -56.02,
+       -63.39
+      ],
+      [
+       -41.01,
+       -83.11
+      ],
+      [
+       -15.01,
+       -94.5
+      ],
+      [
+       15.01,
+       -94.5
+      ],
+      [
+       41.01,
+       -83.11
+      ],
+      [
+       56.02,
+       -63.39
+      ]
+     ],
+     "fill": "$pot",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       56.02,
+       -40.61
+      ],
+      [
+       41.01,
+       -20.89
+      ],
+      [
+       15.01,
+       -9.5
+      ],
+      [
+       -4.19,
+       -9.5
+      ],
+      [
+       55.05,
+       -64.66
+      ],
+      [
+       56.02,
+       -63.39
+      ]
+     ],
+     "fill": "$pot.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       45.76,
+       -56.0
+      ],
+      [
+       32.87,
+       -44.0
+      ],
+      [
+       -56.02,
+       -44.0
+      ],
+      [
+       -56.02,
+       -56.0
+      ]
+     ],
+     "fill": "$band",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       45.76,
+       -56.0
+      ],
+      [
+       56.02,
+       -56.0
+      ],
+      [
+       56.02,
+       -44.0
+      ],
+      [
+       32.87,
+       -44.0
+      ]
+     ],
+     "fill": "$band.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       23.0,
+       -89.34
+      ],
+      [
+       11.5,
+       -86.74
+      ],
+      [
+       -11.5,
+       -86.74
+      ],
+      [
+       -23.0,
+       -89.34
+      ],
+      [
+       -11.5,
+       -91.94
+      ],
+      [
+       11.5,
+       -91.94
+      ]
+     ],
+     "fill": "$inside",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  },
+  {
+   "id": "lid",
+   "joint": [
+    -29,
+    -89.84
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -29,
+       -85.84
+      ],
+      [
+       -20.88,
+       -99.64
+      ],
+      [
+       -8.7,
+       -103.84
+      ],
+      [
+       8.7,
+       -103.84
+      ],
+      [
+       20.88,
+       -99.64
+      ],
+      [
+       29,
+       -85.84
+      ]
+     ],
+     "fill": "$pot",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       7.39,
+       -105.78
+      ],
+      [
+       3.06,
+       -101.45
+      ],
+      [
+       -3.06,
+       -101.45
+      ],
+      [
+       -7.39,
+       -105.78
+      ],
+      [
+       -7.39,
+       -111.9
+      ],
+      [
+       -3.06,
+       -116.23
+      ],
+      [
+       3.06,
+       -116.23
+      ],
+      [
+       7.39,
+       -111.9
+      ]
+     ],
+     "fill": "$band",
+     "smooth": false
+    }
+   ],
+   "parent": "body",
+   "z": 2
+  },
+  {
+   "id": "prop",
+   "joint": [
+    90,
+    -99
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       94.0,
+       -104.0
+      ],
+      [
+       91.36,
+       -99.62
+      ],
+      [
+       85.44,
+       -98.54
+      ],
+      [
+       80.69,
+       -101.57
+      ],
+      [
+       80.69,
+       -106.43
+      ],
+      [
+       85.44,
+       -109.46
+      ],
+      [
+       91.36,
+       -108.38
+      ]
+     ],
+     "fill": "$steam",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       100.2,
+       -112.0
+      ],
+      [
+       97.6,
+       -108.19
+      ],
+      [
+       92.4,
+       -108.19
+      ],
+      [
+       89.8,
+       -112.0
+      ],
+      [
+       92.4,
+       -115.81
+      ],
+      [
+       97.6,
+       -115.81
+      ]
+     ],
+     "fill": "$steam",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "std": "prop",
+   "z": 4,
+   "emit": {
+    "preset": "steam",
+    "copies": 3,
+    "distance": 1.4
+   }
+  }
+ ],
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "simple",
+  "size_cm": {
+   "h": 15.5,
+   "w": 25.5
+  },
+  "id": "teapot",
+  "name": "teapot",
+  "emoji": "1FAD6",
+  "group": "food_drink",
+  "subgroup": "drink",
+  "tags": [
+   "teapot",
+   "tea",
+   "pot",
+   "kettle",
+   "brew",
+   "hot",
+   "drink",
+   "kitchen"
+  ],
+  "kind": "food",
+  "template": "object_rigid",
+  "drawn": "side",
+  "main": "pot",
+  "tier": 1,
+  "aliases": [
+   "tea pot",
+   "pot of tea"
+  ]
+ },
+ "views": {
+  "side": {}
+ },
+ "states": {
+  "closed": {
+   "body": {
+    "rotate": 0,
+    "y": 0.0
+   },
+   "lid": {
+    "rotate": 0
+   }
+  },
+  "open": {
+   "body": {
+    "rotate": 0,
+    "y": 0.0
+   },
+   "lid": {
+    "rotate": -38
+   }
+  },
+  "pour": {
+   "body": {
+    "rotate": 32,
+    "y": -0.219737
+   },
+   "lid": {
+    "rotate": 0
+   }
+  }
+ },
+ "description": "Simple blue teapot with a cream band and knob, side view, spout right, steam puffing from the spout; states closed, open (lid tipped up) and pour (tilted spout down); crisp cut-card facets.",
+ "units": 2
+}

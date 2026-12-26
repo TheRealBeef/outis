@@ -1,0 +1,390 @@
+{
+ "name": "Credit card",
+ "kind": "object",
+ "colours": {
+  "card": "#3d8bff",
+  "chip": "#ffd23f",
+  "mark": "#fff3dc",
+  "dot": "#ffd23f",
+  "stripe": "#4a4f5a",
+  "sign": "#fff3dc",
+  "line": "#1f4f9e"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0,
+    0
+   ],
+   "shapes": [
+    {
+     "shape": "rect",
+     "x": -84.0,
+     "y": -106,
+     "w": 168,
+     "h": 106,
+     "r": 9,
+     "fill": "$card"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  },
+  {
+   "id": "rim",
+   "joint": [
+    0,
+    0
+   ],
+   "shapes": [
+    {
+     "shape": "rect",
+     "x": -6,
+     "y": -106,
+     "w": 12,
+     "h": 106,
+     "r": 2,
+     "fill": "$card.shade"
+    }
+   ],
+   "parent": "body",
+   "z": -1
+  },
+  {
+   "id": "face",
+   "joint": [
+    0,
+    0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       82.5,
+       -63.68
+      ],
+      [
+       82.5,
+       -9.0
+      ],
+      [
+       81.93,
+       -6.13
+      ],
+      [
+       80.3,
+       -3.7
+      ],
+      [
+       77.87,
+       -2.07
+      ],
+      [
+       75.0,
+       -1.5
+      ],
+      [
+       6.42,
+       -1.5
+      ]
+     ],
+     "fill": "$card.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -66.0,
+     "y": -84.80000000000001,
+     "w": 34,
+     "h": 26,
+     "r": 3,
+     "fill": "$chip",
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -32.0,
+       -78.8
+      ],
+      [
+       -32.0,
+       -61.8
+      ],
+      [
+       -32.88,
+       -59.68
+      ],
+      [
+       -35.0,
+       -58.8
+      ],
+      [
+       -60.0,
+       -58.8
+      ]
+     ],
+     "fill": "$chip.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -62.0,
+     "y": -74.30000000000001,
+     "w": 26,
+     "h": 5,
+     "r": 0,
+     "fill": "$chip.shade",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -66.0,
+     "y": -54.32,
+     "w": 26,
+     "h": 9,
+     "r": 1,
+     "fill": "$mark",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -32.0,
+     "y": -54.32,
+     "w": 26,
+     "h": 9,
+     "r": 1,
+     "fill": "$mark",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": 2.0,
+     "y": -54.32,
+     "w": 26,
+     "h": 9,
+     "r": 1,
+     "fill": "$mark",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": 36.0,
+     "y": -54.32,
+     "w": 26,
+     "h": 9,
+     "r": 1,
+     "fill": "$mark",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -66.0,
+     "y": -26,
+     "w": 48,
+     "h": 8,
+     "r": 1,
+     "fill": "$mark",
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       69.0,
+       -24.0
+      ],
+      [
+       65.77817459305203,
+       -16.22182540694798
+      ],
+      [
+       58.0,
+       -13.0
+      ],
+      [
+       50.22182540694798,
+       -16.22182540694798
+      ],
+      [
+       47.0,
+       -24.0
+      ],
+      [
+       50.22182540694798,
+       -31.77817459305202
+      ],
+      [
+       58.0,
+       -35.0
+      ],
+      [
+       65.77817459305201,
+       -31.778174593052025
+      ]
+     ],
+     "fill": "$dot",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": 1,
+   "swaps": {
+    "back": {
+     "shapes": [
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -82.5,
+         -63.68
+        ],
+        [
+         -82.5,
+         -9.0
+        ],
+        [
+         -81.93,
+         -6.13
+        ],
+        [
+         -80.3,
+         -3.7
+        ],
+        [
+         -77.87,
+         -2.07
+        ],
+        [
+         -75.0,
+         -1.5
+        ],
+        [
+         -6.42,
+         -1.5
+        ]
+       ],
+       "fill": "$card.shade",
+       "smooth": false,
+       "stroke": "none"
+      },
+      {
+       "shape": "rect",
+       "x": -82.5,
+       "y": -91,
+       "w": 165,
+       "h": 22,
+       "r": 0,
+       "fill": "$stripe",
+       "stroke": "none"
+      },
+      {
+       "shape": "rect",
+       "x": -19.36,
+       "y": -46.64,
+       "w": 87.36,
+       "h": 17,
+       "r": 0,
+       "fill": "$sign",
+       "stroke": "none"
+      },
+      {
+       "shape": "rect",
+       "x": -68.0,
+       "y": -46.64,
+       "w": 26,
+       "h": 17,
+       "r": 2,
+       "fill": "$dot",
+       "stroke": "none"
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "simple",
+  "id": "credit_card",
+  "name": "credit card",
+  "emoji": "1F4B3",
+  "group": "objects",
+  "subgroup": "money",
+  "tags": [
+   "credit card",
+   "card",
+   "bank card",
+   "debit card",
+   "payment",
+   "pay",
+   "money",
+   "shopping"
+  ],
+  "kind": "object",
+  "template": "object_rigid",
+  "drawn": "side",
+  "main": "card",
+  "tier": 1,
+  "size_cm": {
+   "h": 5.4,
+   "w": 8.56
+  },
+  "aliases": [
+   "debit card",
+   "bank card",
+   "payment card"
+  ]
+ },
+ "states": {
+  "front": {
+   "body": {
+    "scale_x": 1
+   },
+   "face": {
+    "swap": "plain",
+    "scale_x": 1
+   }
+  },
+  "back": {
+   "body": {
+    "scale_x": -1
+   },
+   "face": {
+    "swap": "back",
+    "scale_x": -1
+   }
+  }
+ },
+ "variants": {
+  "colour": {
+   "gold": {
+    "colours": {
+     "card": "#f0b040",
+     "chip": "#fff3dc",
+     "dot": "#fff3dc",
+     "mark": "#fff3dc",
+     "line": "#8a5a14"
+    }
+   },
+   "silver": {
+    "colours": {
+     "card": "#b8c4d2",
+     "line": "#5d6673",
+     "mark": "#ffffff"
+    }
+   }
+  }
+ },
+ "description": "Simple blue credit card standing on its long edge (crisp cut card, one chord shade): gold chip, number groups, brand dot; states front / back (turns over: magnetic stripe and signature strip); colour variants gold and silver.",
+ "units": 2
+}

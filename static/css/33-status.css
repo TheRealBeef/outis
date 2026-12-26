@@ -1,0 +1,27 @@
+.status-chip {
+  display: inline-flex; align-items: center; flex-wrap: wrap; gap: var(--space-1) var(--space-2);
+  min-width: 0; font-size: var(--text-xs); vertical-align: middle;
+}
+.status-badge { display: inline-flex; align-items: center; gap: var(--space-1); white-space: nowrap; }
+.status-badge .status-dot { margin-right: 0; }
+.status-badge .status-spin { display: inline-flex; flex-shrink: 0; }
+.status-badge[data-state="preparing"], .status-badge[data-state="queued"] { border-color: color-mix(in srgb, var(--fg) 45%, transparent); color: var(--fg); }
+.status-badge[data-state="waiting_you"] { border-color: var(--red); color: var(--red); }
+.status-badge[data-state="failed"] { border-color: color-mix(in srgb, var(--red) 50%, transparent); color: var(--red); }
+.status-badge[data-state="idle"], .status-badge[data-state="done"], .status-badge[data-state="stopped"] { opacity: 0.75; }
+.status-badge[data-state="pending"] { border-style: dashed; }
+
+.status-dot[data-state="waiting"], .status-dot[data-state="paused"], .status-dot[data-state="queued"] { background: var(--color-warning); }
+.status-dot[data-state="waiting_you"] { background: var(--red); }
+.status-dot[data-state="idle"] { background: transparent;
+  border: var(--border-width) solid color-mix(in srgb, var(--fg) 45%, transparent); box-sizing: border-box; }
+
+.status-meta, .status-progress { display: inline-flex; align-items: center; flex-wrap: wrap; gap: var(--space-1);
+  color: color-mix(in srgb, var(--fg) 65%, transparent); min-width: 0; }
+.status-elapsed { font-variant-numeric: tabular-nums; }
+.status-claim { font-style: italic; }
+.status-action { display: inline-flex; align-items: center; gap: var(--space-1); }
+.status-chip.is-compact .status-action { padding-left: var(--space-1); padding-right: var(--space-1); }
+
+.status-work { display: inline-flex; align-items: center; margin-left: var(--space-2); vertical-align: middle; }
+.status-work:empty { display: none; }

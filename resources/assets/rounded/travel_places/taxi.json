@@ -1,0 +1,580 @@
+{
+ "name": "Taxi",
+ "kind": "vehicle",
+ "colours": {
+  "body": "#ffd23f",
+  "window": "#bfe3ff",
+  "tyre": "#575d68",
+  "metal": "#d7dde4",
+  "lamp": "#fff1a8",
+  "tail": "#ff7a2e",
+  "grille": "#5a3a10",
+  "plate": "#fff3dc",
+  "check": "#4a4f5a",
+  "check_light": "#fff3dc",
+  "sign": "#fff3dc",
+  "lit": "#ffb000",
+  "line": "#5a3a10"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0.0,
+    -39.6
+   ],
+   "shapes": [
+    {
+     "shape": "path",
+     "d": "M -126 -18 Q -130 -45 -110 -47 L -66 -50 Q -50 -88 0 -88 Q 48 -88 62 -52 L 112 -49 Q 132 -46 129 -20 Q 129 -12 120 -12 L -118 -12 Q -126 -12 -126 -18 Z",
+     "fill": "$body"
+    },
+    {
+     "shape": "path",
+     "d": "M -56 -54 Q -44 -80 -6 -80 L -6 -54 Z",
+     "fill": "$window"
+    },
+    {
+     "shape": "path",
+     "d": "M 4 -80 Q 40 -80 52 -54 L 4 -54 Z",
+     "fill": "$window"
+    },
+    {
+     "shape": "rect",
+     "x": -60,
+     "y": -48,
+     "w": 120,
+     "h": 10,
+     "r": 3,
+     "fill": "$check_light",
+     "stroke": "none"
+    },
+    {
+     "shape": "path",
+     "d": "M -60.00 -48.00 L -50.00 -48.00 L -50.00 -38.00 L -60.00 -38.00 Z M -40.00 -48.00 L -30.00 -48.00 L -30.00 -38.00 L -40.00 -38.00 Z M -20.00 -48.00 L -10.00 -48.00 L -10.00 -38.00 L -20.00 -38.00 Z M 0.00 -48.00 L 10.00 -48.00 L 10.00 -38.00 L 0.00 -38.00 Z M 20.00 -48.00 L 30.00 -48.00 L 30.00 -38.00 L 20.00 -38.00 Z M 40.00 -48.00 L 50.00 -48.00 L 50.00 -38.00 L 40.00 -38.00 Z",
+     "fill": "$check",
+     "stroke": "none"
+    },
+    {
+     "shape": "path",
+     "d": "M -122 -24 L 126 -24 Q 128 -14 120 -14 L -116 -14 Q -124 -14 -122 -24 Z",
+     "fill": "$body.shade",
+     "stroke": "none"
+    },
+    {
+     "shape": "ellipse",
+     "cx": 124,
+     "cy": -36,
+     "rx": 4,
+     "ry": 5.5,
+     "rotate": 0,
+     "fill": "$lamp",
+     "stroke": "none"
+    },
+    {
+     "shape": "ellipse",
+     "cx": -123,
+     "cy": -36,
+     "rx": 3.5,
+     "ry": 5.5,
+     "rotate": 0,
+     "fill": "$tail",
+     "stroke": "none"
+    }
+   ],
+   "std": "body",
+   "z": 0,
+   "swaps": {
+    "front": {
+     "shapes": [
+      {
+       "shape": "path",
+       "d": "M -52.0 -14 Q -56.0 -48 -44.0 -52 Q -34 -88 0 -88 Q 34 -88 44.0 -52 Q 56.0 -48 52.0 -14 Z",
+       "fill": "$body"
+      },
+      {
+       "shape": "path",
+       "d": "M -33 -56 Q -27 -80 0 -80 Q 27 -80 33 -56 Z",
+       "fill": "$window"
+      },
+      {
+       "shape": "rect",
+       "x": -20,
+       "y": -46,
+       "w": 40,
+       "h": 11,
+       "r": 3,
+       "fill": "$grille",
+       "stroke": "none"
+      },
+      {
+       "shape": "ellipse",
+       "cx": -36,
+       "cy": -41,
+       "rx": 6,
+       "ry": 4.5,
+       "rotate": 0,
+       "fill": "$lamp",
+       "stroke": "none"
+      },
+      {
+       "shape": "ellipse",
+       "cx": 36,
+       "cy": -41,
+       "rx": 6,
+       "ry": 4.5,
+       "rotate": 0,
+       "fill": "$lamp",
+       "stroke": "none"
+      },
+      {
+       "shape": "path",
+       "d": "M -54.0 -27 L 54.0 -27 Q 54.0 -14 46.0 -14 L -46.0 -14 Q -54.0 -14 -54.0 -27 Z",
+       "fill": "$body.shade",
+       "stroke": "none"
+      },
+      {
+       "shape": "rect",
+       "x": -11,
+       "y": -25,
+       "w": 22,
+       "h": 8,
+       "r": 2,
+       "fill": "$plate",
+       "stroke": "none"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "sign",
+   "joint": [
+    0.0,
+    -88
+   ],
+   "shapes": [
+    {
+     "shape": "rect",
+     "x": -21,
+     "y": -105,
+     "w": 42,
+     "h": 22,
+     "r": 6,
+     "fill": "$sign"
+    }
+   ],
+   "parent": "body",
+   "z": 1,
+   "swaps": {
+    "lit": {
+     "shapes": [
+      {
+       "shape": "rect",
+       "x": -21,
+       "y": -105,
+       "w": 42,
+       "h": 22,
+       "r": 6,
+       "fill": "$lit"
+      }
+     ]
+    },
+    "front": {
+     "shapes": [
+      {
+       "shape": "rect",
+       "x": -18,
+       "y": -105,
+       "w": 36,
+       "h": 22,
+       "r": 6,
+       "fill": "$sign"
+      }
+     ]
+    },
+    "lit@front": {
+     "shapes": [
+      {
+       "shape": "rect",
+       "x": -18,
+       "y": -105,
+       "w": 36,
+       "h": 22,
+       "r": 6,
+       "fill": "$lit"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "wheel_1",
+   "joint": [
+    -80,
+    -19
+   ],
+   "shapes": [
+    {
+     "shape": "circle",
+     "cx": -80,
+     "cy": -19,
+     "r": 19,
+     "fill": "$tyre"
+    },
+    {
+     "shape": "circle",
+     "cx": -80,
+     "cy": -19,
+     "r": 9.5,
+     "fill": "$metal",
+     "stroke": "none"
+    },
+    {
+     "shape": "capsule",
+     "a": [
+      -86.46000000000001,
+      -19
+     ],
+     "b": [
+      -73.53999999999999,
+      -19
+     ],
+     "r": 3.8,
+     "r2": 3.8,
+     "fill": "$metal.shade",
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "std": "wheel_1",
+   "z": 2,
+   "swaps": {
+    "front": {
+     "shapes": [
+      {
+       "shape": "rect",
+       "x": -48.0,
+       "y": -20,
+       "w": 12,
+       "h": 20,
+       "r": 4,
+       "fill": "$tyre"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "wheel_2",
+   "joint": [
+    80,
+    -19
+   ],
+   "shapes": [
+    {
+     "shape": "circle",
+     "cx": 80,
+     "cy": -19,
+     "r": 19,
+     "fill": "$tyre"
+    },
+    {
+     "shape": "circle",
+     "cx": 80,
+     "cy": -19,
+     "r": 9.5,
+     "fill": "$metal",
+     "stroke": "none"
+    },
+    {
+     "shape": "capsule",
+     "a": [
+      73.53999999999999,
+      -19
+     ],
+     "b": [
+      86.46000000000001,
+      -19
+     ],
+     "r": 3.8,
+     "r2": 3.8,
+     "fill": "$metal.shade",
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "std": "wheel_2",
+   "z": 2,
+   "swaps": {
+    "front": {
+     "shapes": [
+      {
+       "shape": "rect",
+       "x": 36.0,
+       "y": -20,
+       "w": 12,
+       "h": 20,
+       "r": 4,
+       "fill": "$tyre"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "glow",
+   "joint": [
+    0.0,
+    -95.5
+   ],
+   "shapes": [],
+   "parent": "body",
+   "z": -2,
+   "swaps": {
+    "on": {
+     "shapes": [
+      {
+       "shape": "circle",
+       "cx": 0.0,
+       "cy": -95.5,
+       "r": 30.34,
+       "fill": "#ffe27a",
+       "opacity": 0.12,
+       "stroke": "none"
+      },
+      {
+       "shape": "circle",
+       "cx": 0.0,
+       "cy": -95.5,
+       "r": 24.99,
+       "fill": "#ffe27a",
+       "opacity": 0.18,
+       "stroke": "none"
+      },
+      {
+       "shape": "circle",
+       "cx": 0.0,
+       "cy": -95.5,
+       "r": 20.53,
+       "fill": "#ffe27a",
+       "opacity": 0.26,
+       "stroke": "none"
+      },
+      {
+       "shape": "capsule",
+       "a": [
+        0.0,
+        -118.7
+       ],
+       "b": [
+        0.0,
+        -126.74
+       ],
+       "r": 1.5,
+       "r2": 0.9,
+       "fill": "#ffe27a",
+       "opacity": 0.55,
+       "stroke": "none"
+      },
+      {
+       "shape": "capsule",
+       "a": [
+        16.41,
+        -111.91
+       ],
+       "b": [
+        22.09,
+        -117.59
+       ],
+       "r": 1.5,
+       "r2": 0.9,
+       "fill": "#ffe27a",
+       "opacity": 0.55,
+       "stroke": "none"
+      },
+      {
+       "shape": "capsule",
+       "a": [
+        23.2,
+        -95.5
+       ],
+       "b": [
+        31.24,
+        -95.5
+       ],
+       "r": 1.5,
+       "r2": 0.9,
+       "fill": "#ffe27a",
+       "opacity": 0.55,
+       "stroke": "none"
+      },
+      {
+       "shape": "capsule",
+       "a": [
+        16.41,
+        -79.09
+       ],
+       "b": [
+        22.09,
+        -73.41
+       ],
+       "r": 1.5,
+       "r2": 0.9,
+       "fill": "#ffe27a",
+       "opacity": 0.55,
+       "stroke": "none"
+      },
+      {
+       "shape": "capsule",
+       "a": [
+        0.0,
+        -72.3
+       ],
+       "b": [
+        0.0,
+        -64.26
+       ],
+       "r": 1.5,
+       "r2": 0.9,
+       "fill": "#ffe27a",
+       "opacity": 0.55,
+       "stroke": "none"
+      },
+      {
+       "shape": "capsule",
+       "a": [
+        -16.41,
+        -79.09
+       ],
+       "b": [
+        -22.09,
+        -73.41
+       ],
+       "r": 1.5,
+       "r2": 0.9,
+       "fill": "#ffe27a",
+       "opacity": 0.55,
+       "stroke": "none"
+      },
+      {
+       "shape": "capsule",
+       "a": [
+        -23.2,
+        -95.5
+       ],
+       "b": [
+        -31.24,
+        -95.5
+       ],
+       "r": 1.5,
+       "r2": 0.9,
+       "fill": "#ffe27a",
+       "opacity": 0.55,
+       "stroke": "none"
+      },
+      {
+       "shape": "capsule",
+       "a": [
+        -16.41,
+        -111.91
+       ],
+       "b": [
+        -22.09,
+        -117.59
+       ],
+       "r": 1.5,
+       "r2": 0.9,
+       "fill": "#ffe27a",
+       "opacity": 0.55,
+       "stroke": "none"
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "rounded",
+  "id": "taxi",
+  "name": "taxi",
+  "emoji": "1F695",
+  "group": "travel_places",
+  "subgroup": "transport-ground",
+  "tags": [
+   "taxi",
+   "cab",
+   "taxicab",
+   "car",
+   "vehicle",
+   "transport",
+   "road",
+   "city",
+   "for hire"
+  ],
+  "kind": "vehicle",
+  "template": "vehicle_wheeled",
+  "size_cm": {
+   "h": 165,
+   "w": 440,
+   "d": 185
+  },
+  "drawn": "side",
+  "main": "body",
+  "tier": 1,
+  "aliases": [
+   "cab",
+   "taxicab",
+   "yellow cab"
+  ]
+ },
+ "views": {
+  "front": {
+   "body": {
+    "swap": "front"
+   },
+   "sign": {
+    "swap": "front"
+   },
+   "wheel_1": {
+    "swap": "front",
+    "z": -1
+   },
+   "wheel_2": {
+    "swap": "front",
+    "z": -1
+   }
+  }
+ },
+ "states": {
+  "off": {
+   "sign": {
+    "swap": "plain"
+   }
+  },
+  "on": {
+   "sign": {
+    "swap": "lit"
+   },
+   "glow": {
+    "swap": "on"
+   }
+  },
+  "off@front": {
+   "sign": {
+    "swap": "front"
+   }
+  },
+  "on@front": {
+   "sign": {
+    "swap": "lit@front"
+   }
+  }
+ },
+ "description": "Rounded yellow bubble taxi with a black-and-white checker band and a roof sign, side view facing right; front view; drives with spinning wheels; state on lights the roof sign (for hire, with a glow), off = dark sign.",
+ "units": 2
+}

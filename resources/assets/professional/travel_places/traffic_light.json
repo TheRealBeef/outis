@@ -1,0 +1,1038 @@
+{
+ "name": "Traffic light",
+ "kind": "object",
+ "colours": {
+  "housing": "#4f5763",
+  "plate": "#6b7380",
+  "hood": "#2c3139",
+  "visor": "#5a626e",
+  "lens": "#262a31",
+  "pole": "#9b9ea3",
+  "red": "#d4473b",
+  "amber": "#e8a93a",
+  "green": "#4ea85b",
+  "line": "#262b33"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0,
+    0
+   ],
+   "shapes": [
+    {
+     "shape": "rect",
+     "x": -4.5,
+     "y": -80,
+     "w": 9.0,
+     "h": 75,
+     "r": 1,
+     "fill": "$pole"
+    },
+    {
+     "shape": "rect",
+     "x": -7.2,
+     "y": -13,
+     "w": 14.4,
+     "h": 7,
+     "r": 1.5,
+     "fill": "$pole"
+    },
+    {
+     "shape": "path",
+     "d": "M -16 0 L -12.8 -6 L 12.8 -6 L 16 0 Z",
+     "fill": "$pole"
+    },
+    {
+     "shape": "rect",
+     "x": 1.125,
+     "y": -76,
+     "w": 3.375,
+     "h": 63,
+     "r": 0.5,
+     "fill": "$pole.shade",
+     "stroke": "none"
+    }
+   ],
+   "std": "body",
+   "z": 0,
+   "swaps": {
+    "h": {
+     "shapes": [
+      {
+       "shape": "rect",
+       "x": -4.5,
+       "y": -140,
+       "w": 9.0,
+       "h": 135,
+       "r": 1,
+       "fill": "$pole"
+      },
+      {
+       "shape": "rect",
+       "x": -7.2,
+       "y": -13,
+       "w": 14.4,
+       "h": 7,
+       "r": 1.5,
+       "fill": "$pole"
+      },
+      {
+       "shape": "path",
+       "d": "M -16 0 L -12.8 -6 L 12.8 -6 L 16 0 Z",
+       "fill": "$pole"
+      },
+      {
+       "shape": "rect",
+       "x": 1.125,
+       "y": -136,
+       "w": 3.375,
+       "h": 123,
+       "r": 0.5,
+       "fill": "$pole.shade",
+       "stroke": "none"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "housing",
+   "joint": [
+    0,
+    -128.0
+   ],
+   "shapes": [
+    {
+     "shape": "rect",
+     "x": -25.5,
+     "y": -183.5,
+     "w": 51.0,
+     "h": 111.0,
+     "r": 4,
+     "fill": "$plate"
+    },
+    {
+     "shape": "rect",
+     "x": -22,
+     "y": -180,
+     "w": 44,
+     "h": 104,
+     "r": 3,
+     "fill": "$housing"
+    },
+    {
+     "shape": "rect",
+     "x": 13.2,
+     "y": -179,
+     "w": 7.800000000000001,
+     "h": 102,
+     "r": 1.5,
+     "fill": "$housing.shade",
+     "stroke": "none"
+    },
+    {
+     "shape": "ellipse",
+     "cx": 0,
+     "cy": -159.0,
+     "rx": 15.0,
+     "ry": 15.0,
+     "rotate": 0,
+     "fill": "$hood",
+     "stroke": "none"
+    },
+    {
+     "shape": "path",
+     "d": "M -16.5 -158.0 C -16.5 -177.75 16.5 -177.75 16.5 -158.0 L 13.5 -158.0 C 13.5 -173.375 -13.5 -173.375 -13.5 -158.0 Z",
+     "fill": "$visor"
+    },
+    {
+     "shape": "ellipse",
+     "cx": 0,
+     "cy": -159.0,
+     "rx": 12.5,
+     "ry": 12.5,
+     "rotate": 0,
+     "fill": "$lens",
+     "stroke": "none"
+    },
+    {
+     "shape": "ellipse",
+     "cx": 0,
+     "cy": -128.0,
+     "rx": 15.0,
+     "ry": 15.0,
+     "rotate": 0,
+     "fill": "$hood",
+     "stroke": "none"
+    },
+    {
+     "shape": "path",
+     "d": "M -16.5 -127.0 C -16.5 -146.75 16.5 -146.75 16.5 -127.0 L 13.5 -127.0 C 13.5 -142.375 -13.5 -142.375 -13.5 -127.0 Z",
+     "fill": "$visor"
+    },
+    {
+     "shape": "ellipse",
+     "cx": 0,
+     "cy": -128.0,
+     "rx": 12.5,
+     "ry": 12.5,
+     "rotate": 0,
+     "fill": "$lens",
+     "stroke": "none"
+    },
+    {
+     "shape": "ellipse",
+     "cx": 0,
+     "cy": -97.0,
+     "rx": 15.0,
+     "ry": 15.0,
+     "rotate": 0,
+     "fill": "$hood",
+     "stroke": "none"
+    },
+    {
+     "shape": "path",
+     "d": "M -16.5 -96.0 C -16.5 -115.75 16.5 -115.75 16.5 -96.0 L 13.5 -96.0 C 13.5 -111.375 -13.5 -111.375 -13.5 -96.0 Z",
+     "fill": "$visor"
+    },
+    {
+     "shape": "ellipse",
+     "cx": 0,
+     "cy": -97.0,
+     "rx": 12.5,
+     "ry": 12.5,
+     "rotate": 0,
+     "fill": "$lens",
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": 1,
+   "swaps": {
+    "h": {
+     "shapes": [
+      {
+       "shape": "rect",
+       "x": -55.5,
+       "y": -183.5,
+       "w": 111.0,
+       "h": 51.0,
+       "r": 4,
+       "fill": "$plate"
+      },
+      {
+       "shape": "rect",
+       "x": -52.0,
+       "y": -180,
+       "w": 104.0,
+       "h": 44,
+       "r": 3,
+       "fill": "$housing"
+      },
+      {
+       "shape": "rect",
+       "x": -51.0,
+       "y": -144.8,
+       "w": 102.0,
+       "h": 7.800000000000001,
+       "r": 1.5,
+       "fill": "$housing.shade",
+       "stroke": "none"
+      },
+      {
+       "shape": "ellipse",
+       "cx": -31,
+       "cy": -158,
+       "rx": 15.0,
+       "ry": 15.0,
+       "rotate": 0,
+       "fill": "$hood",
+       "stroke": "none"
+      },
+      {
+       "shape": "path",
+       "d": "M -47.5 -157 C -47.5 -176.75 -14.5 -176.75 -14.5 -157 L -17.5 -157 C -17.5 -172.375 -44.5 -172.375 -44.5 -157 Z",
+       "fill": "$visor"
+      },
+      {
+       "shape": "ellipse",
+       "cx": -31,
+       "cy": -158,
+       "rx": 12.5,
+       "ry": 12.5,
+       "rotate": 0,
+       "fill": "$lens",
+       "stroke": "none"
+      },
+      {
+       "shape": "ellipse",
+       "cx": 0,
+       "cy": -158,
+       "rx": 15.0,
+       "ry": 15.0,
+       "rotate": 0,
+       "fill": "$hood",
+       "stroke": "none"
+      },
+      {
+       "shape": "path",
+       "d": "M -16.5 -157 C -16.5 -176.75 16.5 -176.75 16.5 -157 L 13.5 -157 C 13.5 -172.375 -13.5 -172.375 -13.5 -157 Z",
+       "fill": "$visor"
+      },
+      {
+       "shape": "ellipse",
+       "cx": 0,
+       "cy": -158,
+       "rx": 12.5,
+       "ry": 12.5,
+       "rotate": 0,
+       "fill": "$lens",
+       "stroke": "none"
+      },
+      {
+       "shape": "ellipse",
+       "cx": 31,
+       "cy": -158,
+       "rx": 15.0,
+       "ry": 15.0,
+       "rotate": 0,
+       "fill": "$hood",
+       "stroke": "none"
+      },
+      {
+       "shape": "path",
+       "d": "M 14.5 -157 C 14.5 -176.75 47.5 -176.75 47.5 -157 L 44.5 -157 C 44.5 -172.375 17.5 -172.375 17.5 -157 Z",
+       "fill": "$visor"
+      },
+      {
+       "shape": "ellipse",
+       "cx": 31,
+       "cy": -158,
+       "rx": 12.5,
+       "ry": 12.5,
+       "rotate": 0,
+       "fill": "$lens",
+       "stroke": "none"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "lamp_red",
+   "joint": [
+    0,
+    -128.0
+   ],
+   "shapes": [
+    {
+     "shape": "ellipse",
+     "cx": 0,
+     "cy": -159.0,
+     "rx": 12.5,
+     "ry": 12.5,
+     "rotate": 0,
+     "fill": "$red"
+    },
+    {
+     "shape": "path",
+     "d": "M 7.75 -167.25 C 13.125 -160.25 10.0 -149.625 0.625 -147.75 C 6.875000000000001 -152.75 9.375 -159.0 7.75 -167.25 Z",
+     "fill": "$red.shade",
+     "stroke": "none"
+    },
+    {
+     "shape": "ellipse",
+     "cx": -5.25,
+     "cy": -163.5,
+     "rx": 1.625,
+     "ry": 4.0,
+     "rotate": 40,
+     "fill": "#ffffff",
+     "stroke": "none"
+    }
+   ],
+   "parent": "housing",
+   "z": 2,
+   "swaps": {
+    "h": {
+     "shapes": [
+      {
+       "shape": "ellipse",
+       "cx": -31,
+       "cy": -158,
+       "rx": 12.5,
+       "ry": 12.5,
+       "rotate": 0,
+       "fill": "$red"
+      },
+      {
+       "shape": "path",
+       "d": "M -23.25 -166.25 C -17.875 -159.25 -21.0 -148.625 -30.375 -146.75 C -24.125 -151.75 -21.625 -158 -23.25 -166.25 Z",
+       "fill": "$red.shade",
+       "stroke": "none"
+      },
+      {
+       "shape": "ellipse",
+       "cx": -36.25,
+       "cy": -162.5,
+       "rx": 1.625,
+       "ry": 4.0,
+       "rotate": 40,
+       "fill": "#ffffff",
+       "stroke": "none"
+      }
+     ]
+    },
+    "off": {
+     "shapes": []
+    },
+    "on": {
+     "shapes": [
+      {
+       "shape": "ellipse",
+       "cx": 0,
+       "cy": -159.0,
+       "rx": 12.5,
+       "ry": 12.5,
+       "rotate": 0,
+       "fill": "$red"
+      },
+      {
+       "shape": "path",
+       "d": "M 7.75 -167.25 C 13.125 -160.25 10.0 -149.625 0.625 -147.75 C 6.875000000000001 -152.75 9.375 -159.0 7.75 -167.25 Z",
+       "fill": "$red.shade",
+       "stroke": "none"
+      },
+      {
+       "shape": "ellipse",
+       "cx": -5.25,
+       "cy": -163.5,
+       "rx": 1.625,
+       "ry": 4.0,
+       "rotate": 40,
+       "fill": "#ffffff",
+       "stroke": "none"
+      }
+     ]
+    },
+    "on@h": {
+     "shapes": [
+      {
+       "shape": "ellipse",
+       "cx": -31,
+       "cy": -158,
+       "rx": 12.5,
+       "ry": 12.5,
+       "rotate": 0,
+       "fill": "$red"
+      },
+      {
+       "shape": "path",
+       "d": "M -23.25 -166.25 C -17.875 -159.25 -21.0 -148.625 -30.375 -146.75 C -24.125 -151.75 -21.625 -158 -23.25 -166.25 Z",
+       "fill": "$red.shade",
+       "stroke": "none"
+      },
+      {
+       "shape": "ellipse",
+       "cx": -36.25,
+       "cy": -162.5,
+       "rx": 1.625,
+       "ry": 4.0,
+       "rotate": 40,
+       "fill": "#ffffff",
+       "stroke": "none"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "lamp_amber",
+   "joint": [
+    0,
+    -128.0
+   ],
+   "shapes": [],
+   "parent": "housing",
+   "z": 2,
+   "swaps": {
+    "h": {
+     "shapes": []
+    },
+    "off": {
+     "shapes": []
+    },
+    "on": {
+     "shapes": [
+      {
+       "shape": "ellipse",
+       "cx": 0,
+       "cy": -128.0,
+       "rx": 12.5,
+       "ry": 12.5,
+       "rotate": 0,
+       "fill": "$amber"
+      },
+      {
+       "shape": "path",
+       "d": "M 7.75 -136.25 C 13.125 -129.25 10.0 -118.625 0.625 -116.75 C 6.875000000000001 -121.75 9.375 -128.0 7.75 -136.25 Z",
+       "fill": "$amber.shade",
+       "stroke": "none"
+      },
+      {
+       "shape": "ellipse",
+       "cx": -5.25,
+       "cy": -132.5,
+       "rx": 1.625,
+       "ry": 4.0,
+       "rotate": 40,
+       "fill": "#ffffff",
+       "stroke": "none"
+      }
+     ]
+    },
+    "on@h": {
+     "shapes": [
+      {
+       "shape": "ellipse",
+       "cx": 0,
+       "cy": -158,
+       "rx": 12.5,
+       "ry": 12.5,
+       "rotate": 0,
+       "fill": "$amber"
+      },
+      {
+       "shape": "path",
+       "d": "M 7.75 -166.25 C 13.125 -159.25 10.0 -148.625 0.625 -146.75 C 6.875000000000001 -151.75 9.375 -158 7.75 -166.25 Z",
+       "fill": "$amber.shade",
+       "stroke": "none"
+      },
+      {
+       "shape": "ellipse",
+       "cx": -5.25,
+       "cy": -162.5,
+       "rx": 1.625,
+       "ry": 4.0,
+       "rotate": 40,
+       "fill": "#ffffff",
+       "stroke": "none"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "lamp_green",
+   "joint": [
+    0,
+    -128.0
+   ],
+   "shapes": [],
+   "parent": "housing",
+   "z": 2,
+   "swaps": {
+    "h": {
+     "shapes": []
+    },
+    "off": {
+     "shapes": []
+    },
+    "on": {
+     "shapes": [
+      {
+       "shape": "ellipse",
+       "cx": 0,
+       "cy": -97.0,
+       "rx": 12.5,
+       "ry": 12.5,
+       "rotate": 0,
+       "fill": "$green"
+      },
+      {
+       "shape": "path",
+       "d": "M 7.75 -105.25 C 13.125 -98.25 10.0 -87.625 0.625 -85.75 C 6.875000000000001 -90.75 9.375 -97.0 7.75 -105.25 Z",
+       "fill": "$green.shade",
+       "stroke": "none"
+      },
+      {
+       "shape": "ellipse",
+       "cx": -5.25,
+       "cy": -101.5,
+       "rx": 1.625,
+       "ry": 4.0,
+       "rotate": 40,
+       "fill": "#ffffff",
+       "stroke": "none"
+      }
+     ]
+    },
+    "on@h": {
+     "shapes": [
+      {
+       "shape": "ellipse",
+       "cx": 31,
+       "cy": -158,
+       "rx": 12.5,
+       "ry": 12.5,
+       "rotate": 0,
+       "fill": "$green"
+      },
+      {
+       "shape": "path",
+       "d": "M 38.75 -166.25 C 44.125 -159.25 41.0 -148.625 31.625 -146.75 C 37.875 -151.75 40.375 -158 38.75 -166.25 Z",
+       "fill": "$green.shade",
+       "stroke": "none"
+      },
+      {
+       "shape": "ellipse",
+       "cx": 25.75,
+       "cy": -162.5,
+       "rx": 1.625,
+       "ry": 4.0,
+       "rotate": 40,
+       "fill": "#ffffff",
+       "stroke": "none"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "glow",
+   "joint": [
+    0,
+    -128.0
+   ],
+   "shapes": [
+    {
+     "shape": "circle",
+     "cx": 0,
+     "cy": -159.0,
+     "r": 34.0,
+     "fill": "#ff6a5a",
+     "opacity": 0.12,
+     "stroke": "none"
+    },
+    {
+     "shape": "circle",
+     "cx": 0,
+     "cy": -159.0,
+     "r": 28.0,
+     "fill": "#ff6a5a",
+     "opacity": 0.18,
+     "stroke": "none"
+    },
+    {
+     "shape": "circle",
+     "cx": 0,
+     "cy": -159.0,
+     "r": 23.0,
+     "fill": "#ff6a5a",
+     "opacity": 0.26,
+     "stroke": "none"
+    }
+   ],
+   "parent": "housing",
+   "z": -3,
+   "swaps": {
+    "h": {
+     "shapes": [
+      {
+       "shape": "circle",
+       "cx": -31,
+       "cy": -158,
+       "r": 34.0,
+       "fill": "#ff6a5a",
+       "opacity": 0.12,
+       "stroke": "none"
+      },
+      {
+       "shape": "circle",
+       "cx": -31,
+       "cy": -158,
+       "r": 28.0,
+       "fill": "#ff6a5a",
+       "opacity": 0.18,
+       "stroke": "none"
+      },
+      {
+       "shape": "circle",
+       "cx": -31,
+       "cy": -158,
+       "r": 23.0,
+       "fill": "#ff6a5a",
+       "opacity": 0.26,
+       "stroke": "none"
+      }
+     ]
+    },
+    "off": {
+     "shapes": []
+    },
+    "on": {
+     "shapes": [
+      {
+       "shape": "circle",
+       "cx": 0,
+       "cy": -159.0,
+       "r": 34.0,
+       "fill": "#ff6a5a",
+       "opacity": 0.12,
+       "stroke": "none"
+      },
+      {
+       "shape": "circle",
+       "cx": 0,
+       "cy": -159.0,
+       "r": 28.0,
+       "fill": "#ff6a5a",
+       "opacity": 0.18,
+       "stroke": "none"
+      },
+      {
+       "shape": "circle",
+       "cx": 0,
+       "cy": -159.0,
+       "r": 23.0,
+       "fill": "#ff6a5a",
+       "opacity": 0.26,
+       "stroke": "none"
+      }
+     ]
+    },
+    "on@h": {
+     "shapes": [
+      {
+       "shape": "circle",
+       "cx": -31,
+       "cy": -158,
+       "r": 34.0,
+       "fill": "#ff6a5a",
+       "opacity": 0.12,
+       "stroke": "none"
+      },
+      {
+       "shape": "circle",
+       "cx": -31,
+       "cy": -158,
+       "r": 28.0,
+       "fill": "#ff6a5a",
+       "opacity": 0.18,
+       "stroke": "none"
+      },
+      {
+       "shape": "circle",
+       "cx": -31,
+       "cy": -158,
+       "r": 23.0,
+       "fill": "#ff6a5a",
+       "opacity": 0.26,
+       "stroke": "none"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "glow_2",
+   "joint": [
+    0,
+    -128.0
+   ],
+   "shapes": [],
+   "parent": "housing",
+   "z": -3,
+   "swaps": {
+    "h": {
+     "shapes": []
+    },
+    "off": {
+     "shapes": []
+    },
+    "on": {
+     "shapes": [
+      {
+       "shape": "circle",
+       "cx": 0,
+       "cy": -128.0,
+       "r": 34.0,
+       "fill": "#ffc94a",
+       "opacity": 0.12,
+       "stroke": "none"
+      },
+      {
+       "shape": "circle",
+       "cx": 0,
+       "cy": -128.0,
+       "r": 28.0,
+       "fill": "#ffc94a",
+       "opacity": 0.18,
+       "stroke": "none"
+      },
+      {
+       "shape": "circle",
+       "cx": 0,
+       "cy": -128.0,
+       "r": 23.0,
+       "fill": "#ffc94a",
+       "opacity": 0.26,
+       "stroke": "none"
+      }
+     ]
+    },
+    "on@h": {
+     "shapes": [
+      {
+       "shape": "circle",
+       "cx": 0,
+       "cy": -158,
+       "r": 34.0,
+       "fill": "#ffc94a",
+       "opacity": 0.12,
+       "stroke": "none"
+      },
+      {
+       "shape": "circle",
+       "cx": 0,
+       "cy": -158,
+       "r": 28.0,
+       "fill": "#ffc94a",
+       "opacity": 0.18,
+       "stroke": "none"
+      },
+      {
+       "shape": "circle",
+       "cx": 0,
+       "cy": -158,
+       "r": 23.0,
+       "fill": "#ffc94a",
+       "opacity": 0.26,
+       "stroke": "none"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "glow_3",
+   "joint": [
+    0,
+    -128.0
+   ],
+   "shapes": [],
+   "parent": "housing",
+   "z": -3,
+   "swaps": {
+    "h": {
+     "shapes": []
+    },
+    "off": {
+     "shapes": []
+    },
+    "on": {
+     "shapes": [
+      {
+       "shape": "circle",
+       "cx": 0,
+       "cy": -97.0,
+       "r": 34.0,
+       "fill": "#6ee08a",
+       "opacity": 0.12,
+       "stroke": "none"
+      },
+      {
+       "shape": "circle",
+       "cx": 0,
+       "cy": -97.0,
+       "r": 28.0,
+       "fill": "#6ee08a",
+       "opacity": 0.18,
+       "stroke": "none"
+      },
+      {
+       "shape": "circle",
+       "cx": 0,
+       "cy": -97.0,
+       "r": 23.0,
+       "fill": "#6ee08a",
+       "opacity": 0.26,
+       "stroke": "none"
+      }
+     ]
+    },
+    "on@h": {
+     "shapes": [
+      {
+       "shape": "circle",
+       "cx": 31,
+       "cy": -158,
+       "r": 34.0,
+       "fill": "#6ee08a",
+       "opacity": 0.12,
+       "stroke": "none"
+      },
+      {
+       "shape": "circle",
+       "cx": 31,
+       "cy": -158,
+       "r": 28.0,
+       "fill": "#6ee08a",
+       "opacity": 0.18,
+       "stroke": "none"
+      },
+      {
+       "shape": "circle",
+       "cx": 31,
+       "cy": -158,
+       "r": 23.0,
+       "fill": "#6ee08a",
+       "opacity": 0.26,
+       "stroke": "none"
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "line": {
+  "colour": "$line",
+  "width": 2
+ },
+ "asset": {
+  "style": "professional",
+  "size_cm": {
+   "h": 360,
+   "w": 105
+  },
+  "id": "traffic_light",
+  "name": "traffic light",
+  "emoji": "1F6A5",
+  "group": "travel_places",
+  "subgroup": "transport-ground",
+  "kind": "prop",
+  "template": "object_rigid",
+  "drawn": "front",
+  "main": "housing",
+  "tier": 1,
+  "tags": [
+   "traffic light",
+   "traffic signal",
+   "stop light",
+   "signal",
+   "road",
+   "street",
+   "red",
+   "amber",
+   "green"
+  ],
+  "aliases": [
+   "traffic signal",
+   "stop light",
+   "stoplight"
+  ]
+ },
+ "states": {
+  "red": {
+   "lamp_red": {
+    "swap": "on"
+   },
+   "glow": {
+    "swap": "on"
+   },
+   "lamp_amber": {
+    "swap": "off"
+   },
+   "glow_2": {
+    "swap": "off"
+   },
+   "lamp_green": {
+    "swap": "off"
+   },
+   "glow_3": {
+    "swap": "off"
+   }
+  },
+  "amber": {
+   "lamp_red": {
+    "swap": "off"
+   },
+   "glow": {
+    "swap": "off"
+   },
+   "lamp_amber": {
+    "swap": "on"
+   },
+   "glow_2": {
+    "swap": "on"
+   },
+   "lamp_green": {
+    "swap": "off"
+   },
+   "glow_3": {
+    "swap": "off"
+   }
+  },
+  "green": {
+   "lamp_red": {
+    "swap": "off"
+   },
+   "glow": {
+    "swap": "off"
+   },
+   "lamp_amber": {
+    "swap": "off"
+   },
+   "glow_2": {
+    "swap": "off"
+   },
+   "lamp_green": {
+    "swap": "on"
+   },
+   "glow_3": {
+    "swap": "on"
+   }
+  },
+  "off": {
+   "lamp_red": {
+    "swap": "off"
+   },
+   "glow": {
+    "swap": "off"
+   },
+   "lamp_amber": {
+    "swap": "off"
+   },
+   "glow_2": {
+    "swap": "off"
+   },
+   "lamp_green": {
+    "swap": "off"
+   },
+   "glow_3": {
+    "swap": "off"
+   }
+  }
+ },
+ "variants": {
+  "orientation": {
+   "vertical": {},
+   "horizontal": {
+    "swaps": {
+     "body": "h",
+     "housing": "h",
+     "glow": "h",
+     "glow_2": "h",
+     "glow_3": "h",
+     "lamp_red": "h",
+     "lamp_amber": "h",
+     "lamp_green": "h"
+    }
+   }
+  }
+ },
+ "description": "Professional traffic light, front view: a slate signal head with a backplate edge and hood visors on a thin grey pole, glossy lenses; three lenses red (top), amber, green, red lit at rest; states red / amber / green (that lens lit and glowing, the others dark) and off; orientation vertical or horizontal (a row on a taller pole, red on the left).",
+ "units": 2
+}

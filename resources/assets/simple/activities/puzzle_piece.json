@@ -1,0 +1,475 @@
+{
+ "name": "Puzzle piece",
+ "kind": "object",
+ "colours": {
+  "card": "#5cc46a",
+  "line": "#35763f"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    -20.545,
+    -64.0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -84.545,
+       -125.0
+      ],
+      [
+       -83.795,
+       -127.25
+      ],
+      [
+       -81.545,
+       -128.0
+      ],
+      [
+       -34.065,
+       -128.0
+      ],
+      [
+       -32.565,
+       -128.5
+      ],
+      [
+       -32.065,
+       -130.0
+      ],
+      [
+       -32.065,
+       -137.13
+      ],
+      [
+       -38.755,
+       -148.09
+      ],
+      [
+       -36.735,
+       -160.76
+      ],
+      [
+       -26.965,
+       -169.09
+      ],
+      [
+       -14.125,
+       -169.09
+      ],
+      [
+       -4.355,
+       -160.76
+      ],
+      [
+       -2.335,
+       -148.09
+      ],
+      [
+       -9.025,
+       -137.13
+      ],
+      [
+       -9.025,
+       -130.0
+      ],
+      [
+       -8.525,
+       -128.5
+      ],
+      [
+       -7.025,
+       -128.0
+      ],
+      [
+       40.455,
+       -128.0
+      ],
+      [
+       42.705,
+       -127.25
+      ],
+      [
+       43.455,
+       -125.0
+      ],
+      [
+       43.455,
+       -77.52
+      ],
+      [
+       43.955,
+       -76.02
+      ],
+      [
+       45.455,
+       -75.52
+      ],
+      [
+       52.585,
+       -75.52
+      ],
+      [
+       63.545,
+       -82.21
+      ],
+      [
+       76.215,
+       -80.19
+      ],
+      [
+       84.545,
+       -70.42
+      ],
+      [
+       84.545,
+       -57.58
+      ],
+      [
+       76.215,
+       -47.81
+      ],
+      [
+       63.545,
+       -45.79
+      ],
+      [
+       52.585,
+       -52.48
+      ],
+      [
+       45.455,
+       -52.48
+      ],
+      [
+       43.955,
+       -51.98
+      ],
+      [
+       43.455,
+       -50.48
+      ],
+      [
+       43.455,
+       -3.0
+      ],
+      [
+       42.705,
+       -0.75
+      ],
+      [
+       40.455,
+       0.0
+      ],
+      [
+       -7.025,
+       0.0
+      ],
+      [
+       -8.525,
+       -0.5
+      ],
+      [
+       -9.025,
+       -2.0
+      ],
+      [
+       -9.025,
+       -9.13
+      ],
+      [
+       -2.335,
+       -20.09
+      ],
+      [
+       -4.355,
+       -32.76
+      ],
+      [
+       -14.125,
+       -41.09
+      ],
+      [
+       -26.965,
+       -41.09
+      ],
+      [
+       -36.735,
+       -32.76
+      ],
+      [
+       -38.755,
+       -20.09
+      ],
+      [
+       -32.065,
+       -9.13
+      ],
+      [
+       -32.065,
+       -2.0
+      ],
+      [
+       -32.565,
+       -0.5
+      ],
+      [
+       -34.065,
+       0.0
+      ],
+      [
+       -81.545,
+       0.0
+      ],
+      [
+       -83.795,
+       -0.75
+      ],
+      [
+       -84.545,
+       -3.0
+      ],
+      [
+       -84.545,
+       -50.48
+      ],
+      [
+       -84.045,
+       -51.98
+      ],
+      [
+       -82.545,
+       -52.48
+      ],
+      [
+       -75.415,
+       -52.48
+      ],
+      [
+       -64.455,
+       -45.79
+      ],
+      [
+       -51.785,
+       -47.81
+      ],
+      [
+       -43.455,
+       -57.58
+      ],
+      [
+       -43.455,
+       -70.42
+      ],
+      [
+       -51.785,
+       -80.19
+      ],
+      [
+       -64.455,
+       -82.21
+      ],
+      [
+       -75.415,
+       -75.52
+      ],
+      [
+       -82.545,
+       -75.52
+      ],
+      [
+       -84.045,
+       -76.02
+      ],
+      [
+       -84.545,
+       -77.52
+      ]
+     ],
+     "fill": "$card",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       58.685,
+       -79.25
+      ],
+      [
+       63.545,
+       -82.21
+      ],
+      [
+       76.215,
+       -80.19
+      ],
+      [
+       84.545,
+       -70.42
+      ],
+      [
+       84.545,
+       -57.58
+      ],
+      [
+       76.215,
+       -47.81
+      ],
+      [
+       63.545,
+       -45.79
+      ],
+      [
+       52.585,
+       -52.48
+      ],
+      [
+       45.455,
+       -52.48
+      ],
+      [
+       43.955,
+       -51.98
+      ],
+      [
+       43.455,
+       -50.48
+      ],
+      [
+       43.455,
+       -3.0
+      ],
+      [
+       42.705,
+       -0.75
+      ],
+      [
+       40.455,
+       0.0
+      ],
+      [
+       -7.025,
+       0.0
+      ],
+      [
+       -8.525,
+       -0.5
+      ],
+      [
+       -9.025,
+       -2.0
+      ],
+      [
+       -9.025,
+       -9.13
+      ],
+      [
+       -2.335,
+       -20.09
+      ],
+      [
+       -2.905,
+       -23.66
+      ]
+     ],
+     "fill": "$card.shade",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  },
+  {
+   "id": "grip",
+   "joint": [
+    -20.545,
+    -64.0
+   ],
+   "shapes": [],
+   "parent": "body",
+   "z": 1
+  }
+ ],
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "simple",
+  "size_cm": {
+   "h": 2.9,
+   "w": 2.9,
+   "d": 0.2
+  },
+  "id": "puzzle_piece",
+  "name": "puzzle piece",
+  "emoji": "1F9E9",
+  "group": "activities",
+  "subgroup": "game",
+  "tags": [
+   "puzzle piece",
+   "puzzle",
+   "jigsaw",
+   "jigsaw piece",
+   "piece",
+   "game",
+   "fit",
+   "solution",
+   "teamwork",
+   "missing piece"
+  ],
+  "kind": "object",
+  "template": "object_rigid",
+  "drawn": "side",
+  "main": "card",
+  "tier": 1,
+  "aliases": [
+   "jigsaw piece",
+   "jigsaw"
+  ],
+  "wear": {
+   "part": "hand_r",
+   "point": "centre",
+   "fit": "held",
+   "self": "grip"
+  }
+ },
+ "views": {
+  "side": {}
+ },
+ "variants": {
+  "colour": {
+   "green": {
+    "colours": {
+     "card": "#5cc46a",
+     "line": "#35763f"
+    }
+   },
+   "blue": {
+    "colours": {
+     "card": "#3d8bff",
+     "line": "#1f4f99"
+    }
+   },
+   "red": {
+    "colours": {
+     "card": "#e8443a",
+     "line": "#8c2a22"
+    }
+   },
+   "yellow": {
+    "colours": {
+     "card": "#ffd23f",
+     "line": "#8f6d14"
+    }
+   }
+  }
+ },
+ "description": "Simple jigsaw puzzle piece seen face-on, standing on its bottom edge: a crisp cut-card piece with faceted knob heads and a straight-chord shade lower right; round tabs on the top and right edges, matching sockets on the left and bottom; colours green / blue / red / yellow (param colour). Default motion float. Holdable: attach {\"to\": \"<person>\"} puts it in the hand (asset.wear: its drawing-less grip part on the hand_r centre, fit held (its real size against the holder's); attach keys given override it: part hand_l, fit, behind ...); front view on a front-facing person. Standalone it keeps its own drawing.",
+ "units": 2
+}

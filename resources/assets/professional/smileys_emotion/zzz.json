@@ -1,0 +1,404 @@
+{
+ "name": "ZZZ",
+ "kind": "object",
+ "colours": {
+  "letter": "#4a8fd8",
+  "line": "#17324f"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    -94.58,
+    -68.0
+   ],
+   "shapes": [],
+   "std": "body",
+   "z": 0
+  },
+  {
+   "id": "piece_1",
+   "joint": [
+    -76.22,
+    -18.0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -88.82,
+       -36
+      ],
+      [
+       -57.86,
+       -36
+      ],
+      [
+       -58.95,
+       -29.16
+      ],
+      [
+       -84.94,
+       -6.84
+      ],
+      [
+       -62.53,
+       -6.84
+      ],
+      [
+       -63.62,
+       0
+      ],
+      [
+       -94.58,
+       0
+      ],
+      [
+       -93.49,
+       -6.84
+      ],
+      [
+       -67.5,
+       -29.16
+      ],
+      [
+       -89.91,
+       -29.16
+      ]
+     ],
+     "fill": "$letter",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -92.89,
+       -3.08
+      ],
+      [
+       -64.33,
+       -3.08
+      ],
+      [
+       -64.82,
+       0.0
+      ],
+      [
+       -93.38,
+       0.0
+      ]
+     ],
+     "fill": "$letter.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -88.28,
+       -31.9
+      ],
+      [
+       -59.72,
+       -31.9
+      ],
+      [
+       -60.15,
+       -29.16
+      ],
+      [
+       -88.71,
+       -29.16
+      ]
+     ],
+     "fill": "$letter.shade",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": 1
+  },
+  {
+   "id": "piece_2",
+   "joint": [
+    -18.1,
+    -56.0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -36.3,
+       -82
+      ],
+      [
+       8.42,
+       -82
+      ],
+      [
+       6.84,
+       -72.12
+      ],
+      [
+       -30.69,
+       -39.88
+      ],
+      [
+       1.68,
+       -39.88
+      ],
+      [
+       0.1,
+       -30
+      ],
+      [
+       -44.62,
+       -30
+      ],
+      [
+       -43.04,
+       -39.88
+      ],
+      [
+       -5.51,
+       -72.12
+      ],
+      [
+       -37.88,
+       -72.12
+      ]
+     ],
+     "fill": "$letter",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -42.71,
+       -34.45
+      ],
+      [
+       -0.39,
+       -34.45
+      ],
+      [
+       -1.1,
+       -30.0
+      ],
+      [
+       -43.42,
+       -30.0
+      ]
+     ],
+     "fill": "$letter.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -36.05,
+       -76.07
+      ],
+      [
+       6.27,
+       -76.07
+      ],
+      [
+       5.64,
+       -72.12
+      ],
+      [
+       -36.68,
+       -72.12
+      ]
+     ],
+     "fill": "$letter.shade",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": 1
+  },
+  {
+   "id": "piece_3",
+   "joint": [
+    56.84,
+    -99.0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       30.94,
+       -136
+      ],
+      [
+       94.58,
+       -136
+      ],
+      [
+       92.33,
+       -121.94
+      ],
+      [
+       38.92,
+       -76.06
+      ],
+      [
+       84.99,
+       -76.06
+      ],
+      [
+       82.74,
+       -62
+      ],
+      [
+       19.1,
+       -62
+      ],
+      [
+       21.35,
+       -76.06
+      ],
+      [
+       74.76,
+       -121.94
+      ],
+      [
+       28.69,
+       -121.94
+      ]
+     ],
+     "fill": "$letter",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       21.31,
+       -68.33
+      ],
+      [
+       82.55,
+       -68.33
+      ],
+      [
+       81.54,
+       -62.0
+      ],
+      [
+       20.3,
+       -62.0
+      ]
+     ],
+     "fill": "$letter.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       30.79,
+       -127.56
+      ],
+      [
+       92.03,
+       -127.56
+      ],
+      [
+       91.13,
+       -121.94
+      ],
+      [
+       29.89,
+       -121.94
+      ]
+     ],
+     "fill": "$letter.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       35.89,
+       -131.5
+      ],
+      [
+       43.89,
+       -133.19
+      ],
+      [
+       68.171,
+       -133.19
+      ],
+      [
+       74.171,
+       -131.5
+      ],
+      [
+       67.631,
+       -129.81
+      ],
+      [
+       43.35,
+       -129.81
+      ]
+     ],
+     "fill": "#ffffff",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": 1
+  }
+ ],
+ "line": {
+  "colour": "$line",
+  "width": 2
+ },
+ "asset": {
+  "style": "professional",
+  "id": "zzz",
+  "name": "ZZZ",
+  "emoji": "1F4A4",
+  "group": "smileys_emotion",
+  "subgroup": "emotion",
+  "tags": [
+   "zzz",
+   "sleep",
+   "sleeping",
+   "snore",
+   "tired",
+   "comic",
+   "effect",
+   "emotion",
+   "symbol"
+  ],
+  "kind": "prop",
+  "template": "object_rigid",
+  "size_cm": {
+   "h": 20,
+   "w": 27
+  },
+  "drawn": "side",
+  "main": "letter",
+  "tier": 1
+ },
+ "description": "Professional zzz: three slim italic Z letters, shaded under the bars, with a gloss streak, small at the lower left rising up to the right. Each letter its own piece (ripple bobs them one after another; float / pulse move the whole mark). No face. An effect beside a sleeping character: attach it to the head, point top, offset up and to the side. Nominal size: scale it in the scene.",
+ "units": 2
+}

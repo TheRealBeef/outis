@@ -1,0 +1,153 @@
+{
+ "name": "Hammer",
+ "kind": "object",
+ "colours": {
+  "wood": "#c98a4b",
+  "metal": "#b8c4d2",
+  "line": "#7a4f26"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    -66.62,
+    -8.13
+   ],
+   "shapes": [
+    {
+     "shape": "path",
+     "d": "M -73.69 -15.20 Q -75.81 -17.32 -73.69 -19.44 L -39.66 -53.47 Q -38.25 -54.88 -36.80 -56.26 L 18.94 -109.25 Q 18.94 -109.25 18.94 -109.25 L 33.08 -123.39 Q 33.08 -123.39 33.08 -123.39 L 48.64 -107.83 Q 48.64 -107.83 48.64 -107.83 L 34.50 -93.69 Q 34.50 -93.69 34.50 -93.69 L -18.49 -37.95 Q -19.87 -36.50 -21.28 -35.09 L -55.31 -1.06 Q -57.43 1.06 -59.55 -1.06 Z",
+     "fill": "$wood"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -62.5,
+       -6.13
+      ],
+      [
+       43.49,
+       -112.98
+      ],
+      [
+       48.33,
+       -108.14
+      ],
+      [
+       34.19,
+       -94.0
+      ],
+      [
+       -20.23,
+       -36.87
+      ],
+      [
+       -56.73,
+       -0.37
+      ]
+     ],
+     "fill": "$wood.shade",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  },
+  {
+   "id": "head",
+   "joint": [
+    40.86,
+    -115.61
+   ],
+   "shapes": [
+    {
+     "shape": "path",
+     "d": "M 16.11 -161.57 Q 18.23 -163.69 19.29 -160.88 L 21.63 -154.64 Q 21.63 -154.64 21.63 -154.64 L 59.95 -116.32 Q 59.95 -116.32 59.95 -116.32 L 70.96 -101.95 Q 70.96 -101.95 70.96 -101.95 L 74.75 -86.67 Q 74.75 -86.67 74.75 -86.67 L 71.32 -70.48 Q 71.32 -70.48 71.32 -70.48 L 60.66 -53.38 Q 60.66 -53.38 60.66 -53.38 L 59.55 -68.32 Q 59.55 -68.32 59.55 -68.32 L 54.58 -80.83 Q 54.58 -80.83 54.58 -80.83 L 45.74 -90.93 Q 45.74 -90.93 45.74 -90.93 L 1.83 -134.84 Q 1.83 -134.84 1.83 -134.84 L -4.41 -137.18 Q -7.22 -138.24 -5.10 -140.36 Z",
+     "fill": "$metal"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       3.89,
+       -147.22
+      ],
+      [
+       71.21,
+       -70.31
+      ],
+      [
+       60.66,
+       -53.38
+      ],
+      [
+       59.56,
+       -68.32
+      ],
+      [
+       54.58,
+       -80.83
+      ],
+      [
+       45.74,
+       -90.93
+      ],
+      [
+       1.83,
+       -134.84
+      ],
+      [
+       -5.1,
+       -138.24
+      ]
+     ],
+     "fill": "$metal.shade",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": 1
+  }
+ ],
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "simple",
+  "size_cm": {
+   "h": 24.0,
+   "w": 22.1,
+   "d": 3.2
+  },
+  "id": "hammer",
+  "name": "hammer",
+  "emoji": "1F528",
+  "group": "objects",
+  "subgroup": "tool",
+  "tags": [
+   "hammer",
+   "tool",
+   "build",
+   "fix",
+   "repair",
+   "diy",
+   "nail",
+   "construction",
+   "carpentry"
+  ],
+  "kind": "object",
+  "template": "object_rigid",
+  "drawn": "side",
+  "main": "wood",
+  "tier": 1,
+  "aliases": [
+   "claw hammer"
+  ]
+ },
+ "description": "Simple claw hammer leaning at 45 degrees, grip end on the ground: cut-card tapered handle and a straight-sided head with a faceted claw, one chord shade; light-brown wooden handle, grey steel head.",
+ "units": 2
+}

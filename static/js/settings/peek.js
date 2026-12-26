@@ -1,16 +1,8 @@
-// Settings window peek (transparency) chrome.
-//
-// The Appearance panel lets the user watch the rest of the UI react to a toggle
-// without closing Settings. That is window chrome, not panel data, so it lives
-// here rather than with the Appearance panel's checkbox handling: the fade is
-// applied to the Settings window's own background via color-mix — never element
-// opacity, so controls and text stay crisp — and it has to be cleared the
-// moment the user leaves Appearance or closes the window. Mirrors the Theme
-// customizer's slider.
+// Settings window peek (background fade) for Appearance. Fade via color-mix on background, never opacity.
 
 import { byId } from './dom.js';
 
-const PEEK_OPACITY = 55; // % opacity when the Peek toggle is on
+const PEEK_OPACITY = 55;
 const TOGGLE_ID = 'settings-opacity-wrap';
 
 function _toggleEl() {
@@ -44,14 +36,13 @@ export function applySettingsPeek(modalEl, on) {
   }
 }
 
-// Show/hide the Peek toggle for the Appearance tab and apply or clear the fade.
 export function syncSettingsPeek(modalEl, active) {
   const toggle = _toggleEl();
   if (toggle) toggle.classList.toggle('hidden', !active);
   if (active) {
     applySettingsPeek(modalEl, toggle ? toggle.classList.contains('active') : false);
   } else {
-    applySettingsPeek(modalEl, false); // clear the fade off the Appearance tab
+    applySettingsPeek(modalEl, false);
   }
 }
 

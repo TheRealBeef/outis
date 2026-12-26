@@ -1,15 +1,8 @@
-// Settings modal lifecycle primitives.
-//
-// Panel-specific behavior belongs elsewhere. This module owns only the window
-// shell: dragging/docking reset, close semantics, visibility animation, and the
-// delegated link that leaves Settings for the Persona editor.
-
-import { makeWindowDraggable } from '../windowDrag.js';
-import { clearDockSide } from '../modalSnap.js';
+import { makeWindowDraggable } from '../ui/window/drag.js';
+import { raise as raiseWindow } from '../ui/window/toolWindowZOrder.js';
 
 const _dragBound = new WeakSet();
 const _closeBound = new WeakSet();
-let _promptLinkBound = false;
 
 export function bindSettingsDrag(modalEl) {
   if (!modalEl || _dragBound.has(modalEl)) return;
@@ -31,11 +24,7 @@ export function resetSettingsWindowPlacement(modalEl) {
   const content = modalEl?.querySelector('.settings-modal-content');
   if (!content) return;
 
-  const hadLeft = modalEl.classList.contains('modal-left-docked');
-  const hadRight = modalEl.classList.contains('modal-right-docked');
   modalEl.classList.remove('modal-left-docked', 'modal-right-docked');
-  if (hadLeft) clearDockSide('left', modalEl);
-  if (hadRight) clearDockSide('right', modalEl);
 
   if (content._leftDockNavObs) {
     try { content._leftDockNavObs.navObs && content._leftDockNavObs.navObs.disconnect(); } catch (_) {}
@@ -53,41 +42,6 @@ export function resetSettingsWindowPlacement(modalEl) {
     'position', 'left', 'top', 'right', 'bottom', 'margin', 'transform',
     'width', 'height', 'max-width', 'max-height', 'border-radius', 'transition',
   ].forEach(property => content.style.removeProperty(property));
-}
-
-export function bindOpenPromptModalLink({ getModal, closeSettings } = {}) {
-  if (_promptLinkBound) return;
-  _promptLinkBound = true;
-
-  document.addEventListener('click', async event => {
-    const link = event.target?.closest?.('[data-open-prompt-modal]');
-    if (!link) return;
-    event.preventDefault();
-
-    const settingsModal = typeof getModal === 'function' ? getModal() : null;
-    if (
-      settingsModal
-      && !settingsModal.classList.contains('hidden')
-      && typeof closeSettings === 'function'
-    ) {
-      closeSettings();
-    }
-
-    try {
-      const module = await import('../presets.js?v=20260908personaname1');
-      const openPrompt = module.openCustomPresetModal
-        || (module.default && module.default.openCustomPresetModal);
-      if (typeof openPrompt === 'function') openPrompt();
-    } catch (_) {
-      const modal = document.getElementById('custom-preset-modal');
-      if (modal) modal.classList.remove('hidden');
-    }
-
-    const personaTab = document.querySelector(
-      '#custom-preset-modal .preset-tab[data-chartab="character"]'
-    );
-    if (personaTab) personaTab.click();
-  });
 }
 
 export function bindSettingsClose(modalEl, options = {}) {
@@ -112,7 +66,6 @@ export function bindSettingsClose(modalEl, options = {}) {
   document.addEventListener('keydown', event => {
     if (event.key !== 'Escape' || modalEl.classList.contains('hidden')) return;
 
-    // Esc should dismiss transient popovers before the Settings window.
     const popoverOpen = modalEl.querySelector(
       '#adm-epLocalMoreMenu, #adm-epApiMoreMenu, #adm-provider-menu, #search-provider-menu, [data-popover-open="1"]'
     );
@@ -124,8 +77,6 @@ export function bindSettingsClose(modalEl, options = {}) {
       return;
     }
 
-    // Integration/account editors are nested flows. Close the editor first so
-    // an accidental Esc does not discard the entire Settings context.
     const innerForm = modalEl.querySelector('#unified-intg-form, #set-email-accounts-form');
     if (
       innerForm
@@ -147,10 +98,14 @@ export function bindSettingsClose(modalEl, options = {}) {
 
 export function showSettingsModal(modalEl) {
   if (!modalEl) return;
-  if (modalEl.classList.contains('hidden')) {
+  // Stale close animation must not hide reopened Settings.
+  if (typeof modalEl._settingsPendingClose === 'function') modalEl._settingsPendingClose();
+  const wasOpen = !modalEl.classList.contains('hidden');
+  if (!wasOpen) {
     resetSettingsWindowPlacement(modalEl);
   }
   modalEl.classList.remove('hidden');
+  if (wasOpen) raiseWindow(modalEl);
 }
 
 export function hideSettingsModal(modalEl) {
@@ -159,16 +114,20 @@ export function hideSettingsModal(modalEl) {
   const content = modalEl.querySelector('.modal-content, .settings-modal-content');
   if (content && !content.classList.contains('modal-closing')) {
     content.classList.add('modal-closing');
-    content.addEventListener('animationend', () => {
-      modalEl.classList.add('hidden');
+    let settled = false;
+    const onEnd = (event) => { if (!event || event.target === content) settle(true); };
+    function settle(hide) {
+      if (settled) return;
+      settled = true;
+      content.removeEventListener('animationend', onEnd);
+      if (modalEl._settingsPendingClose === cancel) delete modalEl._settingsPendingClose;
+      if (hide) modalEl.classList.add('hidden');
       content.classList.remove('modal-closing');
-    }, { once: true });
-    setTimeout(() => {
-      if (!modalEl.classList.contains('hidden')) {
-        modalEl.classList.add('hidden');
-        content.classList.remove('modal-closing');
-      }
-    }, 250);
+    }
+    function cancel() { settle(false); }
+    modalEl._settingsPendingClose = cancel;
+    content.addEventListener('animationend', onEnd);
+    setTimeout(() => settle(true), 250);
     return;
   }
 

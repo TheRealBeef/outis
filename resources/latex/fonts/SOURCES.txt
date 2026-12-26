@@ -1,0 +1,38 @@
+# Fonts bundled with the LaTeX export themes (scripts/dev/latex_fonts.py)
+# file	source	licence (fonts/licenses)	bytes	sha256
+EBGaramond-Bold.otf	/usr/share/texlive/texmf-dist/fonts/opentype/public/ebgaramond/EBGaramond-Bold.otf	EBGaramond-OFL.txt	417272	2ff2454afe516643b51e68dc4738af04d27658a98943e5c91f261becbbf1773c
+EBGaramond-BoldItalic.otf	/usr/share/texlive/texmf-dist/fonts/opentype/public/ebgaramond/EBGaramond-BoldItalic.otf	EBGaramond-OFL.txt	382772	8c4c419dd617d74a433dbc723f765920fa414c6d94eb9bff3a1f5a749c4fb756
+EBGaramond-Italic.otf	/usr/share/texlive/texmf-dist/fonts/opentype/public/ebgaramond/EBGaramond-Italic.otf	EBGaramond-OFL.txt	306080	31f03b4e31c5eecfce383c49f66c592e061ddda394f4bb62de42a784cb59d95a
+EBGaramond-Regular.otf	/usr/share/texlive/texmf-dist/fonts/opentype/public/ebgaramond/EBGaramond-Regular.otf	EBGaramond-OFL.txt	379308	d3e1471a4a0f836716bad35326d3c0ab5caddb74ae5c1917f99f8225abf43a7d
+Figtree-Bold.ttf	static/fonts/Figtree-Bold.woff2 (woff2 -> TTF, fontTools)	Figtree-OFL-1.1.txt	24340	62c24b8cd111c2a740f35126d64bd27ef4e452bb6e439fcc879bfff20cfd6dc0
+Figtree-SemiBold.ttf	static/fonts/Figtree-SemiBold.woff2 (woff2 -> TTF, fontTools)	Figtree-OFL-1.1.txt	24424	63ceb1a8cf5b5cca49e811a046ecdb6e5cdaec6d997eca92bd0d1e7656a007cd
+FiraCode-Regular.ttf	static/fonts/FiraCode-Regular.woff2 (woff2 -> TTF, fontTools)	FiraCode-OFL-1.1.txt	286604	d355eff48f91f096580023ef7bbb4a14676137016bfa445432ef4db2e0366557
+FiraCode-SemiBold.ttf	static/fonts/FiraCode-SemiBold.woff2 (woff2 -> TTF, fontTools)	FiraCode-OFL-1.1.txt	301248	2d0f4027933f5e551762a550ae21b7cf1939c7b62bbfc932e186984f6d1fc7f2
+FiraMono-Bold.otf	/usr/share/texlive/texmf-dist/fonts/opentype/public/fira/FiraMono-Bold.otf	FiraMono-OFL.txt	138776	8da388ec299383ce58d1b2101e487a38317500e8466fb59918bcef7269ef2987
+FiraMono-BoldOblique.otf	/usr/share/texlive/texmf-dist/fonts/opentype/public/fira/FiraMono-BoldOblique.otf	FiraMono-OFL.txt	206708	c94bede8c44425a3d40d46c9019486307ad093a96d20849476b116c7b8aa4690
+FiraMono-Oblique.otf	/usr/share/texlive/texmf-dist/fonts/opentype/public/fira/FiraMono-Oblique.otf	FiraMono-OFL.txt	201440	2a9715d76999b563050d6b48a8d7578dfbc21e815aa9a44b21792f5f1e3ad47c
+FiraMono-Regular.otf	/usr/share/texlive/texmf-dist/fonts/opentype/public/fira/FiraMono-Regular.otf	FiraMono-OFL.txt	134144	cb911751110c4d93343e426251c865c434253d4703aa10d6030cebaf0e2c61a3
+LibertinusMath-Regular.otf	/usr/share/texlive/texmf-dist/fonts/opentype/public/libertinus-fonts/LibertinusMath-Regular.otf	Libertinus-OFL.txt	588848	e81bd44acbb7119c8f00128b36fecc5d980e10d2450a226ba52402ccf4da9d32
+LibertinusSerif-Italic.otf	/usr/share/texlive/texmf-dist/fonts/opentype/public/libertinus-fonts/LibertinusSerif-Italic.otf	Libertinus-OFL.txt	332312	6b91c901e9a843f5c011a81d0ee07c4af23895c2e78d4a8a1cee094e81bedac2
+LibertinusSerif-Regular.otf	/usr/share/texlive/texmf-dist/fonts/opentype/public/libertinus-fonts/LibertinusSerif-Regular.otf	Libertinus-OFL.txt	337132	eaca0213ab907e36524aa61130ed5b8faa8c0b0f54e74bf84b7c87e85ba25df7
+LibertinusSerif-Semibold.otf	/usr/share/texlive/texmf-dist/fonts/opentype/public/libertinus-fonts/LibertinusSerif-Semibold.otf	Libertinus-OFL.txt	291640	27985deb13136c759dfc5079fb2dd1487c789096c3dce03b096a06fd137d1b9d
+LibertinusSerif-SemiboldItalic.otf	/usr/share/texlive/texmf-dist/fonts/opentype/public/libertinus-fonts/LibertinusSerif-SemiboldItalic.otf	Libertinus-OFL.txt	343148	bff1ec3eb69e0dfd51e3f3b43340bae4e894dd7faaf0cc9b4c67720113fa83ee
+SourceSansPro-Regular.otf	/usr/share/texlive/texmf-dist/fonts/opentype/adobe/sourcesanspro/SourceSansPro-Regular.otf	SourceSansPro-OFL.txt	293200	7134d229b15cdd0827376d8a24f6f531f616eb1b3fecd16e1cf8a86d0bf6bc51
+SourceSansPro-RegularIt.otf	/usr/share/texlive/texmf-dist/fonts/opentype/adobe/sourcesanspro/SourceSansPro-RegularIt.otf	SourceSansPro-OFL.txt	208408	d38e0d70cd4f4aa072457c5ae647b987f10c3cea34bff581ee358a7c2a526053
+SourceSansPro-Semibold.otf	/usr/share/texlive/texmf-dist/fonts/opentype/adobe/sourcesanspro/SourceSansPro-Semibold.otf	SourceSansPro-OFL.txt	295952	aa53ed4fc17334a0c2ee8412c1e4e728bfb732a96b119164f7354343dad8f2f2
+SourceSansPro-SemiboldIt.otf	/usr/share/texlive/texmf-dist/fonts/opentype/adobe/sourcesanspro/SourceSansPro-SemiboldIt.otf	SourceSansPro-OFL.txt	210012	cdeddc767fdb11770451c5fac8f98b7d343b7fc9604f9db5034f50f7f437047a
+WorkSans-Regular.ttf	static/fonts/WorkSans-Regular.woff2 (woff2 -> TTF, fontTools)	WorkSans-OFL-1.1.txt	48008	839691881f866255f3c84c6ecafc44f6d7f0d0b1b18d2d83c30d1f070d6fce03
+WorkSans-SemiBold.ttf	static/fonts/WorkSans-SemiBold.woff2 (woff2 -> TTF, fontTools)	WorkSans-OFL-1.1.txt	48464	c359108206d305ece629acc4b472e902959e9c1acd283a1fd65d649446447ae0
+latinmodern-math.otf	/usr/share/texmf/fonts/opentype/public/lm-math/latinmodern-math.otf	LatinModern-GUST-FONT-LICENSE.txt	733736	6075562b771f8b82f0c179e363389684f2dd09de30038269e2628e504bd7be0f
+texgyreheros-bold.otf	/usr/share/texmf/fonts/opentype/public/tex-gyre/texgyreheros-bold.otf	TeXGyre-GUST-FONT-LICENSE.txt	135204	b170162835f4efc288886dd4231406dc47e19b614cf4416836635599d44a7d60
+texgyreheros-bolditalic.otf	/usr/share/texmf/fonts/opentype/public/tex-gyre/texgyreheros-bolditalic.otf	TeXGyre-GUST-FONT-LICENSE.txt	135264	166fc6d068d9c9974281555cb3d730365537a9b676ab269bb5163f5a75496505
+texgyreheros-italic.otf	/usr/share/texmf/fonts/opentype/public/tex-gyre/texgyreheros-italic.otf	TeXGyre-GUST-FONT-LICENSE.txt	139208	6473df7fa107b3fb4be38973710afe22b0640c2ac076d5337cf126bed9aa108c
+texgyreheros-regular.otf	/usr/share/texmf/fonts/opentype/public/tex-gyre/texgyreheros-regular.otf	TeXGyre-GUST-FONT-LICENSE.txt	133600	6ae1a09d5a940367b7aaaa91ee8bd8a2c333bfe193e7096e23f931357d62081f
+texgyrepagella-bold.otf	/usr/share/texmf/fonts/opentype/public/tex-gyre/texgyrepagella-bold.otf	TeXGyre-GUST-FONT-LICENSE.txt	219564	dd4f9b69f0b24f1fb9be8634abf1fce2009e5c68a30842a3e9f5d6e535900abd
+texgyrepagella-bolditalic.otf	/usr/share/texmf/fonts/opentype/public/tex-gyre/texgyrepagella-bolditalic.otf	TeXGyre-GUST-FONT-LICENSE.txt	216296	556fd64655a92bd9f5485ae2c03f7b9cdaf745a27a91d7edb3c3abde997206d2
+texgyrepagella-italic.otf	/usr/share/texmf/fonts/opentype/public/tex-gyre/texgyrepagella-italic.otf	TeXGyre-GUST-FONT-LICENSE.txt	221936	069bb27f48eb98a741715227fc6e4b7baf3639c29fc13925f70d1ed8884ac29a
+texgyrepagella-regular.otf	/usr/share/texmf/fonts/opentype/public/tex-gyre/texgyrepagella-regular.otf	TeXGyre-GUST-FONT-LICENSE.txt	218100	44e64260716d8f2bbe412baa1ee99b7c995190ac4573177c24def0b9200438c7
+texgyretermes-bold.otf	/usr/share/texmf/fonts/opentype/public/tex-gyre/texgyretermes-bold.otf	TeXGyre-GUST-FONT-LICENSE.txt	139480	2fb3e952065fa153c7e4e64e04b98b9d79225739b6025aa3f0f0782d299ff61e
+texgyretermes-bolditalic.otf	/usr/share/texmf/fonts/opentype/public/tex-gyre/texgyretermes-bolditalic.otf	TeXGyre-GUST-FONT-LICENSE.txt	144180	1bf6af99cb0e26c12951317032d79b96ae009551e59ccf02a5b24f325ecfec87
+texgyretermes-italic.otf	/usr/share/texmf/fonts/opentype/public/tex-gyre/texgyretermes-italic.otf	TeXGyre-GUST-FONT-LICENSE.txt	141324	6dd103a1672e50568cd2f8a706ccd48443d44d7d073a59d2286f4e6f746575d6
+texgyretermes-regular.otf	/usr/share/texmf/fonts/opentype/public/tex-gyre/texgyretermes-regular.otf	TeXGyre-GUST-FONT-LICENSE.txt	140932	cc3fe7c707b81428d23d54df3eadd9228a2bf6a4d43125d94df56f5f63134659

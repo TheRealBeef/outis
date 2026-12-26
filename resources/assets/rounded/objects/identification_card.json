@@ -1,0 +1,536 @@
+{
+ "name": "Identification card",
+ "kind": "object",
+ "colours": {
+  "card": "#3d8bff",
+  "panel": "#ffffff",
+  "photo": "#bfe3ff",
+  "skin": "#ffd2a8",
+  "hair": "#a0622e",
+  "text": "#9aa3ad",
+  "name": "#4a4f5a",
+  "hole": "#1d4a8f",
+  "line": "#143468"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0,
+    0
+   ],
+   "shapes": [
+    {
+     "shape": "rect",
+     "x": -82.0,
+     "y": -108,
+     "w": 164,
+     "h": 108,
+     "r": 18,
+     "fill": "$card"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  },
+  {
+   "id": "rim",
+   "joint": [
+    0,
+    0
+   ],
+   "shapes": [
+    {
+     "shape": "rect",
+     "x": -6,
+     "y": -108,
+     "w": 12,
+     "h": 108,
+     "r": 6,
+     "fill": "$card.shade"
+    }
+   ],
+   "parent": "body",
+   "z": -1
+  },
+  {
+   "id": "face",
+   "joint": [
+    0,
+    0
+   ],
+   "shapes": [
+    {
+     "shape": "rect",
+     "x": -73.0,
+     "y": -78,
+     "w": 146,
+     "h": 69,
+     "r": 12,
+     "fill": "$panel",
+     "stroke": "none"
+    },
+    {
+     "shape": "capsule",
+     "a": [
+      -14,
+      -93
+     ],
+     "b": [
+      14,
+      -93
+     ],
+     "r": 5,
+     "r2": 5,
+     "fill": "$hole",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -65.0,
+     "y": -70,
+     "w": 43.46,
+     "h": 53,
+     "r": 6,
+     "fill": "$photo",
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -27.624399999999994,
+       -17.5
+      ],
+      [
+       -27.862091819472194,
+       -20.26100602490419
+      ],
+      [
+       -28.567945132231987,
+       -22.93812027887813
+      ],
+      [
+       -29.72051294255018,
+       -25.45
+      ],
+      [
+       -31.284775060737715,
+       -27.720322994015973
+      ],
+      [
+       -33.21320217388828,
+       -29.68010664559175
+      ],
+      [
+       -35.447199999999995,
+       -31.26980392017257
+      ],
+      [
+       -37.91888964558391,
+       -32.44111267049594
+      ],
+      [
+       -40.55317007149427,
+       -33.158443272894104
+      ],
+      [
+       -43.269999999999996,
+       -33.4
+      ],
+      [
+       -45.98682992850572,
+       -33.158443272894104
+      ],
+      [
+       -48.621110354416075,
+       -32.44111267049594
+      ],
+      [
+       -51.09279999999999,
+       -31.269803920172574
+      ],
+      [
+       -53.326797826111715,
+       -29.68010664559175
+      ],
+      [
+       -55.25522493926228,
+       -27.720322994015977
+      ],
+      [
+       -56.81948705744981,
+       -25.45
+      ],
+      [
+       -57.972054867768,
+       -22.938120278878134
+      ],
+      [
+       -58.677908180527794,
+       -20.26100602490419
+      ],
+      [
+       -58.9156,
+       -17.500000000000004
+      ]
+     ],
+     "fill": "$card",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "circle",
+     "cx": -43.269999999999996,
+     "cy": -46.68,
+     "r": 11.129999999999999,
+     "fill": "$skin",
+     "stroke": "none"
+    },
+    {
+     "shape": "ellipse",
+     "cx": -43.269999999999996,
+     "cy": -54.1,
+     "rx": 11.66,
+     "ry": 6.359999999999999,
+     "rotate": 0,
+     "fill": "$hair",
+     "stroke": "none"
+    },
+    {
+     "shape": "capsule",
+     "a": [
+      -5.539999999999999,
+      -61
+     ],
+     "b": [
+      55.0,
+      -61
+     ],
+     "r": 6,
+     "r2": 6,
+     "fill": "$name",
+     "stroke": "none"
+    },
+    {
+     "shape": "capsule",
+     "a": [
+      -5.539999999999999,
+      -43
+     ],
+     "b": [
+      54.99999999999999,
+      -43
+     ],
+     "r": 4,
+     "r2": 4,
+     "fill": "$text",
+     "stroke": "none"
+    },
+    {
+     "shape": "capsule",
+     "a": [
+      -5.539999999999999,
+      -30
+     ],
+     "b": [
+      38.04879999999999,
+      -30
+     ],
+     "r": 4,
+     "r2": 4,
+     "fill": "$text",
+     "stroke": "none"
+    },
+    {
+     "shape": "capsule",
+     "a": [
+      -5.539999999999999,
+      -17
+     ],
+     "b": [
+      46.52439999999999,
+      -17
+     ],
+     "r": 4,
+     "r2": 4,
+     "fill": "$text",
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": 1,
+   "swaps": {
+    "back": {
+     "shapes": [
+      {
+       "shape": "rect",
+       "x": -73.0,
+       "y": -94,
+       "w": 146,
+       "h": 85,
+       "r": 10,
+       "fill": "$panel",
+       "stroke": "none"
+      },
+      {
+       "shape": "rect",
+       "x": 55.0,
+       "y": -84,
+       "w": 6,
+       "h": 34,
+       "r": 0,
+       "fill": "$name",
+       "stroke": "none"
+      },
+      {
+       "shape": "rect",
+       "x": 46.0,
+       "y": -84,
+       "w": 4.5,
+       "h": 34,
+       "r": 0,
+       "fill": "$name",
+       "stroke": "none"
+      },
+      {
+       "shape": "rect",
+       "x": 33.5,
+       "y": -84,
+       "w": 8,
+       "h": 34,
+       "r": 0,
+       "fill": "$name",
+       "stroke": "none"
+      },
+      {
+       "shape": "rect",
+       "x": 24.5,
+       "y": -84,
+       "w": 4.5,
+       "h": 34,
+       "r": 0,
+       "fill": "$name",
+       "stroke": "none"
+      },
+      {
+       "shape": "rect",
+       "x": 14.0,
+       "y": -84,
+       "w": 6,
+       "h": 34,
+       "r": 0,
+       "fill": "$name",
+       "stroke": "none"
+      },
+      {
+       "shape": "rect",
+       "x": 0.5,
+       "y": -84,
+       "w": 9,
+       "h": 34,
+       "r": 0,
+       "fill": "$name",
+       "stroke": "none"
+      },
+      {
+       "shape": "rect",
+       "x": -8.5,
+       "y": -84,
+       "w": 4.5,
+       "h": 34,
+       "r": 0,
+       "fill": "$name",
+       "stroke": "none"
+      },
+      {
+       "shape": "rect",
+       "x": -19.0,
+       "y": -84,
+       "w": 6,
+       "h": 34,
+       "r": 0,
+       "fill": "$name",
+       "stroke": "none"
+      },
+      {
+       "shape": "rect",
+       "x": -28.0,
+       "y": -84,
+       "w": 4.5,
+       "h": 34,
+       "r": 0,
+       "fill": "$name",
+       "stroke": "none"
+      },
+      {
+       "shape": "rect",
+       "x": -40.5,
+       "y": -84,
+       "w": 8,
+       "h": 34,
+       "r": 0,
+       "fill": "$name",
+       "stroke": "none"
+      },
+      {
+       "shape": "rect",
+       "x": -51.0,
+       "y": -84,
+       "w": 6,
+       "h": 34,
+       "r": 0,
+       "fill": "$name",
+       "stroke": "none"
+      },
+      {
+       "shape": "rect",
+       "x": -60.0,
+       "y": -84,
+       "w": 4.5,
+       "h": 34,
+       "r": 0,
+       "fill": "$name",
+       "stroke": "none"
+      },
+      {
+       "shape": "rect",
+       "x": -70.5,
+       "y": -84,
+       "w": 6,
+       "h": 34,
+       "r": 0,
+       "fill": "$name",
+       "stroke": "none"
+      },
+      {
+       "shape": "capsule",
+       "a": [
+        59.0,
+        -40
+       ],
+       "b": [
+        -33.040000000000006,
+        -40
+       ],
+       "r": 4,
+       "r2": 4,
+       "fill": "$text",
+       "stroke": "none"
+      },
+      {
+       "shape": "capsule",
+       "a": [
+        59.0,
+        -26
+       ],
+       "b": [
+        -5.900000000000006,
+        -26
+       ],
+       "r": 4,
+       "r2": 4,
+       "fill": "$text",
+       "stroke": "none"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "grip",
+   "shapes": [],
+   "parent": "body",
+   "z": 1,
+   "joint": [
+    42.64,
+    -10.0
+   ]
+  }
+ ],
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "rounded",
+  "id": "identification_card",
+  "name": "identification card",
+  "emoji": "1FAAA",
+  "group": "objects",
+  "subgroup": "other-object",
+  "tags": [
+   "identification card",
+   "id card",
+   "id",
+   "badge",
+   "identity",
+   "pass",
+   "staff card",
+   "student card",
+   "license",
+   "photo id"
+  ],
+  "kind": "object",
+  "template": "object_rigid",
+  "drawn": "side",
+  "main": "card",
+  "tier": 1,
+  "size_cm": {
+   "h": 5.4,
+   "w": 8.56
+  },
+  "aliases": [
+   "id card",
+   "identity card",
+   "id badge",
+   "photo id"
+  ],
+  "wear": {
+   "part": "hand_r",
+   "point": "centre",
+   "fit": "held",
+   "self": "grip"
+  }
+ },
+ "states": {
+  "front": {
+   "body": {
+    "scale_x": 1
+   },
+   "face": {
+    "swap": "plain",
+    "scale_x": 1
+   }
+  },
+  "back": {
+   "body": {
+    "scale_x": -1
+   },
+   "face": {
+    "swap": "back",
+    "scale_x": -1
+   }
+  }
+ },
+ "variants": {
+  "colour": {
+   "green": {
+    "colours": {
+     "card": "#5cc46a",
+     "line": "#1f4a24",
+     "hole": "#2a6a33"
+    }
+   },
+   "red": {
+    "colours": {
+     "card": "#e8443a",
+     "line": "#5a1410",
+     "hole": "#8a2018"
+    }
+   }
+  }
+ },
+ "description": "Rounded blue identification card standing on its long edge (soft toy hull, blob portrait, pill lines): blue header band with a lanyard slot, white info panel, photo box with a head-and-shoulders portrait, name and detail lines; states front / back (turns over: barcode and lines); colour variants green and red. Holdable: attach {\"to\": \"<person>\"} puts it in the hand (asset.wear: its drawing-less grip part on the hand_r centre, fit held (its real size against the holder's); attach keys given override it: part hand_l, fit, behind ...); front view on a front-facing person. Standalone it keeps its own drawing.",
+ "units": 2
+}

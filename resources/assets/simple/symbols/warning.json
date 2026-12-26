@@ -1,0 +1,239 @@
+{
+ "name": "Warning",
+ "kind": "object",
+ "colours": {
+  "sign": "#ffd23f",
+  "mark": "#3a3022",
+  "line": "#8f6a14"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0.0,
+    -49.667
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -5.5,
+       -139.47
+      ],
+      [
+       -1.83,
+       -143.71
+      ],
+      [
+       1.83,
+       -143.71
+      ],
+      [
+       5.5,
+       -139.47
+      ],
+      [
+       80.5,
+       -9.53
+      ],
+      [
+       82.33,
+       -4.23
+      ],
+      [
+       80.5,
+       -1.06
+      ],
+      [
+       75.0,
+       0.0
+      ],
+      [
+       -75.0,
+       0.0
+      ],
+      [
+       -80.5,
+       -1.06
+      ],
+      [
+       -82.33,
+       -4.23
+      ],
+      [
+       -80.5,
+       -9.53
+      ]
+     ],
+     "fill": "$sign",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       48.23,
+       -65.45
+      ],
+      [
+       80.5,
+       -9.53
+      ],
+      [
+       82.33,
+       -4.23
+      ],
+      [
+       80.5,
+       -1.06
+      ],
+      [
+       75.0,
+       0.0
+      ],
+      [
+       18.99,
+       0.0
+      ]
+     ],
+     "fill": "$sign.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -9.83,
+       -101.81
+      ],
+      [
+       -9.33,
+       -103.68
+      ],
+      [
+       -7.5,
+       -104.3
+      ],
+      [
+       7.5,
+       -104.3
+      ],
+      [
+       9.33,
+       -103.68
+      ],
+      [
+       9.83,
+       -101.81
+      ],
+      [
+       6.67,
+       -54.64
+      ],
+      [
+       5.92,
+       -52.77
+      ],
+      [
+       4.0,
+       -52.15
+      ],
+      [
+       -4.0,
+       -52.15
+      ],
+      [
+       -5.92,
+       -52.77
+      ],
+      [
+       -6.67,
+       -54.64
+      ]
+     ],
+     "fill": "$mark",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       8.31,
+       -24.87
+      ],
+      [
+       3.44,
+       -20.0
+      ],
+      [
+       -3.44,
+       -20.0
+      ],
+      [
+       -8.31,
+       -24.87
+      ],
+      [
+       -8.31,
+       -31.75
+      ],
+      [
+       -3.44,
+       -36.62
+      ],
+      [
+       3.44,
+       -36.62
+      ],
+      [
+       8.31,
+       -31.75
+      ]
+     ],
+     "fill": "$mark",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  }
+ ],
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "simple",
+  "id": "warning",
+  "name": "warning",
+  "emoji": "26A0 FE0F",
+  "group": "symbols",
+  "subgroup": "warning",
+  "tags": [
+   "warning",
+   "caution",
+   "danger",
+   "hazard",
+   "alert",
+   "attention",
+   "sign",
+   "triangle",
+   "symbol"
+  ],
+  "kind": "prop",
+  "template": "object_rigid",
+  "size_cm": {
+   "h": 39,
+   "w": 45
+  },
+  "drawn": "side",
+  "main": "sign",
+  "tier": 1
+ },
+ "description": "Simple warning sign: a crisp yellow triangle with a block exclamation mark and a straight-chord shade. One piece (pulse throbs it; spin / float / sway move it). No face. Stands on its base; scale it in the scene, or attach it beside a character as an alert.",
+ "units": 2
+}

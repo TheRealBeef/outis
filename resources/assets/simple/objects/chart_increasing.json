@@ -1,0 +1,230 @@
+{
+ "name": "Chart increasing",
+ "kind": "object",
+ "colours": {
+  "sheet": "#ffffff",
+  "grid": "#dfe4ea",
+  "axis": "#9aa3ad",
+  "trend": "#e8443a",
+  "line": "#4f5560"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0,
+    -58.0
+   ],
+   "shapes": [
+    {
+     "shape": "rect",
+     "x": -68.0,
+     "y": -116,
+     "w": 136,
+     "h": 116,
+     "r": 6,
+     "fill": "$sheet"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       68.0,
+       -58.0
+      ],
+      [
+       68.0,
+       -6.0
+      ],
+      [
+       67.54,
+       -3.7
+      ],
+      [
+       66.24,
+       -1.76
+      ],
+      [
+       64.3,
+       -0.46
+      ],
+      [
+       62.0,
+       0.0
+      ],
+      [
+       -16.32,
+       0.0
+      ]
+     ],
+     "fill": "$sheet.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -43.0,
+     "y": -50.0,
+     "w": 95,
+     "h": 4,
+     "r": 0.5,
+     "fill": "$grid",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -43.0,
+     "y": -76.0,
+     "w": 95,
+     "h": 4,
+     "r": 0.5,
+     "fill": "$grid",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -43.0,
+     "y": -102.0,
+     "w": 95,
+     "h": 4,
+     "r": 0.5,
+     "fill": "$grid",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -52.0,
+     "y": -102,
+     "w": 6,
+     "h": 86,
+     "r": 0.8,
+     "fill": "$axis",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -52.0,
+     "y": -22,
+     "w": 106,
+     "h": 6,
+     "r": 0.8,
+     "fill": "$axis",
+     "stroke": "none"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  },
+  {
+   "id": "trend",
+   "joint": [
+    -46.0,
+    -28.240000000000002
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -41.88,
+       -23.88
+      ],
+      [
+       -18.7,
+       -45.75
+      ],
+      [
+       0.25,
+       -34.64
+      ],
+      [
+       28.95,
+       -66.27
+      ],
+      [
+       63.2,
+       -102.09
+      ],
+      [
+       71.15,
+       -94.49
+      ],
+      [
+       75.44,
+       -123.59
+      ],
+      [
+       46.57,
+       -117.99
+      ],
+      [
+       54.52,
+       -110.39
+      ],
+      [
+       20.17,
+       -74.45
+      ],
+      [
+       -2.09,
+       -49.92
+      ],
+      [
+       -20.38,
+       -60.65
+      ],
+      [
+       -50.12,
+       -32.6
+      ]
+     ],
+     "fill": "$trend",
+     "smooth": false
+    }
+   ],
+   "parent": "body",
+   "z": 1
+  }
+ ],
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "simple",
+  "id": "chart_increasing",
+  "name": "chart increasing",
+  "emoji": "1F4C8",
+  "group": "objects",
+  "subgroup": "office",
+  "tags": [
+   "chart",
+   "graph",
+   "increasing",
+   "growth",
+   "trend",
+   "up",
+   "rising",
+   "statistics",
+   "office"
+  ],
+  "kind": "object",
+  "template": "object_rigid",
+  "drawn": "side",
+  "main": "sheet",
+  "tier": 1,
+  "aliases": [
+   "chart",
+   "line chart",
+   "growth chart",
+   "trending up"
+  ],
+  "size_cm": {
+   "h": 32.0,
+   "w": 37.1,
+   "d": 2
+  }
+ },
+ "description": "Simple chart increasing: a crisp cut-card white chart card standing on its edge, grid lines and grey axes, a red zigzag trend line rising to an arrow that pokes out past the top right corner. One rigid piece.",
+ "units": 2
+}

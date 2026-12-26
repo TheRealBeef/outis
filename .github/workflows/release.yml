@@ -1,0 +1,86 @@
+name: Release
+# A v* tag makes a GitHub release with the text of that version in CHANGELOG.md,
+# then adds the signed Android app.
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions: {}
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    name: GitHub release
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Create the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          version=$(sed -n 's/^APP_VERSION = "\(.*\)"$/\1/p' src/constants.py)
+          if [ "$TAG" != "v$version" ]; then
+            echo "::error::The tag is $TAG, but APP_VERSION in src/constants.py is $version."
+            exit 1
+          fi
+          awk -v heading="### Version $TAG" '
+            /^### Version / { on = ($0 == heading); next }
+            on' CHANGELOG.md > "$RUNNER_TEMP/notes.md"
+          if ! grep -q '[^[:space:]]' "$RUNNER_TEMP/notes.md"; then
+            echo "::error::CHANGELOG.md has no text for $TAG."
+            exit 1
+          fi
+          if gh release view "$TAG" > /dev/null 2>&1; then
+            gh release edit "$TAG" --notes-file "$RUNNER_TEMP/notes.md"
+          else
+            gh release create "$TAG" --verify-tag --title "$TAG" --notes-file "$RUNNER_TEMP/notes.md"
+          fi
+
+  apk:
+    name: Signed Android app
+    needs: release
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Unit tests
+        run: |
+          export OUTIS_JAVA_HOME="$JAVA_HOME_21_X64"
+          android/build.sh test
+      - name: Build and sign
+        env:
+          KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_B64 }}
+          OUTIS_ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          OUTIS_ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          OUTIS_ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          if [ -z "$KEYSTORE_B64" ]; then
+            echo "::error::Set the ANDROID_* secrets first, see DEV.md."
+            exit 1
+          fi
+          export OUTIS_JAVA_HOME="$JAVA_HOME_21_X64"
+          export OUTIS_ANDROID_KEYSTORE="$RUNNER_TEMP/release.jks"
+          trap 'rm -f "$OUTIS_ANDROID_KEYSTORE"' EXIT
+          (umask 077; base64 -d <<< "$KEYSTORE_B64" > "$OUTIS_ANDROID_KEYSTORE")
+          android/build.sh release
+          cd android/dist
+          sha256sum ./*-release.apk > SHA256SUMS
+      - name: Add it to the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ github.ref_name }}
+        run: gh release upload "$TAG" android/dist/*-release.apk android/dist/SHA256SUMS --clobber

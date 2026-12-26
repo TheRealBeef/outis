@@ -1,0 +1,555 @@
+{
+ "name": "Baby bottle",
+ "kind": "object",
+ "colours": {
+  "bottle": "#c6e6ff",
+  "milk": "#fffdf6",
+  "collar": "#3d8bff",
+  "teat": "#f5b553",
+  "line": "#3a6590"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0,
+    -50.0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -4.05,
+       -150
+      ],
+      [
+       -8.549999999999999,
+       -146.96
+      ],
+      [
+       -9,
+       -139.36
+      ],
+      [
+       -10.35,
+       -132.9
+      ],
+      [
+       -21.16,
+       -123.4
+      ],
+      [
+       -23,
+       -112
+      ],
+      [
+       23,
+       -112
+      ],
+      [
+       21.16,
+       -123.4
+      ],
+      [
+       10.35,
+       -132.9
+      ],
+      [
+       9,
+       -139.36
+      ],
+      [
+       8.549999999999999,
+       -146.96
+      ],
+      [
+       4.05,
+       -150
+      ]
+     ],
+     "fill": "$teat",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -5.03,
+       -112.0
+      ],
+      [
+       23,
+       -112
+      ],
+      [
+       21.16,
+       -123.4
+      ],
+      [
+       10.35,
+       -132.9
+      ],
+      [
+       10.27,
+       -133.29
+      ]
+     ],
+     "fill": "$teat.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -32.0,
+       -4.0
+      ],
+      [
+       -31.56,
+       -1.78
+      ],
+      [
+       -30.22,
+       -0.44
+      ],
+      [
+       -28.0,
+       0.0
+      ],
+      [
+       28.0,
+       0.0
+      ],
+      [
+       30.22,
+       -0.44
+      ],
+      [
+       31.56,
+       -1.78
+      ],
+      [
+       32.0,
+       -4.0
+      ],
+      [
+       32.0,
+       -97.0
+      ],
+      [
+       31.67,
+       -98.67
+      ],
+      [
+       30.67,
+       -99.67
+      ],
+      [
+       29.0,
+       -100.0
+      ],
+      [
+       -29.0,
+       -100.0
+      ],
+      [
+       -30.67,
+       -99.67
+      ],
+      [
+       -31.67,
+       -98.67
+      ],
+      [
+       -32.0,
+       -97.0
+      ]
+     ],
+     "fill": "$bottle",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -32.0,
+       -95.0
+      ],
+      [
+       -33.67,
+       -95.33
+      ],
+      [
+       -34.67,
+       -96.33
+      ],
+      [
+       -35.0,
+       -98.0
+      ],
+      [
+       -35.0,
+       -114.0
+      ],
+      [
+       -34.67,
+       -115.67
+      ],
+      [
+       -33.67,
+       -116.67
+      ],
+      [
+       -32.0,
+       -117.0
+      ],
+      [
+       32.0,
+       -117.0
+      ],
+      [
+       33.67,
+       -116.67
+      ],
+      [
+       34.67,
+       -115.67
+      ],
+      [
+       35.0,
+       -114.0
+      ],
+      [
+       35.0,
+       -98.0
+      ],
+      [
+       34.67,
+       -96.33
+      ],
+      [
+       33.67,
+       -95.33
+      ],
+      [
+       32.0,
+       -95.0
+      ]
+     ],
+     "fill": "$collar",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       13.36,
+       -95.0
+      ],
+      [
+       35.0,
+       -112.0
+      ],
+      [
+       35.0,
+       -98.0
+      ],
+      [
+       34.67,
+       -96.33
+      ],
+      [
+       33.67,
+       -95.33
+      ],
+      [
+       32.0,
+       -95.0
+      ]
+     ],
+     "fill": "$collar.shade",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  },
+  {
+   "id": "milk",
+   "joint": [
+    0,
+    -50.0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -27.5,
+       -72.0
+      ],
+      [
+       -27.5,
+       -7.5
+      ],
+      [
+       -27.17,
+       -5.83
+      ],
+      [
+       -26.17,
+       -4.83
+      ],
+      [
+       -24.5,
+       -4.5
+      ],
+      [
+       24.5,
+       -4.5
+      ],
+      [
+       26.17,
+       -4.83
+      ],
+      [
+       27.17,
+       -5.83
+      ],
+      [
+       27.5,
+       -7.5
+      ],
+      [
+       27.5,
+       -72.0
+      ]
+     ],
+     "fill": "$milk",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": 1,
+   "swaps": {
+    "half": {
+     "shapes": [
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -27.5,
+         -42.0
+        ],
+        [
+         -27.5,
+         -7.5
+        ],
+        [
+         -27.17,
+         -5.83
+        ],
+        [
+         -26.17,
+         -4.83
+        ],
+        [
+         -24.5,
+         -4.5
+        ],
+        [
+         24.5,
+         -4.5
+        ],
+        [
+         26.17,
+         -4.83
+        ],
+        [
+         27.17,
+         -5.83
+        ],
+        [
+         27.5,
+         -7.5
+        ],
+        [
+         27.5,
+         -42.0
+        ]
+       ],
+       "fill": "$milk",
+       "smooth": false,
+       "stroke": "none"
+      }
+     ]
+    },
+    "empty": {
+     "shapes": []
+    }
+   }
+  },
+  {
+   "id": "glass",
+   "joint": [
+    0,
+    -50.0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -20.45,
+       -4.5
+      ],
+      [
+       24.5,
+       -4.5
+      ],
+      [
+       26.17,
+       -4.83
+      ],
+      [
+       27.17,
+       -5.83
+      ],
+      [
+       27.5,
+       -7.5
+      ],
+      [
+       27.5,
+       -60.31
+      ]
+     ],
+     "fill": "$bottle.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -24.5,
+     "y": -32.25,
+     "w": 7.8,
+     "h": 4.5,
+     "r": 0.6,
+     "fill": "$collar",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -24.5,
+     "y": -47.25,
+     "w": 13,
+     "h": 4.5,
+     "r": 0.6,
+     "fill": "$collar",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -24.5,
+     "y": -62.25,
+     "w": 7.8,
+     "h": 4.5,
+     "r": 0.6,
+     "fill": "$collar",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -24.5,
+     "y": -77.25,
+     "w": 13,
+     "h": 4.5,
+     "r": 0.6,
+     "fill": "$collar",
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": 2
+  }
+ ],
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "simple",
+  "id": "baby_bottle",
+  "name": "baby bottle",
+  "emoji": "1F37C",
+  "group": "food_drink",
+  "subgroup": "drink",
+  "tags": [
+   "baby bottle",
+   "bottle",
+   "milk",
+   "baby",
+   "feeding",
+   "formula",
+   "drink"
+  ],
+  "kind": "food",
+  "template": "object_rigid",
+  "drawn": "side",
+  "main": "bottle",
+  "tier": 1,
+  "size_cm": {
+   "h": 18,
+   "w": 7.5
+  },
+  "aliases": [
+   "feeding bottle",
+   "milk bottle"
+  ]
+ },
+ "views": {
+  "side": {}
+ },
+ "states": {
+  "full": {
+   "milk": {
+    "swap": "plain"
+   }
+  },
+  "half": {
+   "milk": {
+    "swap": "half"
+   }
+  },
+  "empty": {
+   "milk": {
+    "swap": "empty"
+   }
+  }
+ },
+ "variants": {
+  "colour": {
+   "pink": {
+    "colours": {
+     "collar": "#ff8fa3"
+    }
+   },
+   "yellow": {
+    "colours": {
+     "collar": "#ffd23f"
+    }
+   },
+   "green": {
+    "colours": {
+     "collar": "#5cc46a"
+    }
+   }
+  }
+ },
+ "description": "Simple baby bottle of milk, side view: a straight-sided bottle with a faceted teat and a chord shade; milk states full / half / empty, collar colours blue / pink / yellow / green.",
+ "units": 2
+}

@@ -1,0 +1,319 @@
+{
+ "licence": "CC0-1.0",
+ "made_by": "scripts/dev/sfx_bundle.py",
+ "sample_rate": 22050,
+ "sounds": [
+  {
+   "name": "whoosh",
+   "label": "Whoosh",
+   "tags": [
+    "motion",
+    "fast"
+   ],
+   "seconds": 0.72,
+   "sha256": "70d3bf5c31b9436fb4925546ce8f0efddb7082065c0f958550bae6b2a77365ba",
+   "licence": "CC0-1.0"
+  },
+  {
+   "name": "swish",
+   "label": "Swish",
+   "tags": [
+    "motion",
+    "short"
+   ],
+   "seconds": 0.3,
+   "sha256": "7982a2258f61580506b68746f31c962baeb74c9c4f0b9b18b55bd07e3c530479",
+   "licence": "CC0-1.0"
+  },
+  {
+   "name": "pop",
+   "label": "Pop",
+   "tags": [
+    "cartoon",
+    "appear"
+   ],
+   "seconds": 0.11,
+   "sha256": "a0e292f72b26e35941dd5e5dc011c7e8be3dac5a023a4d98316af02b44a5c0b1",
+   "licence": "CC0-1.0"
+  },
+  {
+   "name": "click",
+   "label": "Click",
+   "tags": [
+    "ui"
+   ],
+   "seconds": 0.05,
+   "sha256": "f5a92e74a67543f8e1dcdf359d4b120a444d5e449f88f130dbf33ccce9e2c7dc",
+   "licence": "CC0-1.0"
+  },
+  {
+   "name": "tick",
+   "label": "Tick",
+   "tags": [
+    "ui",
+    "clock"
+   ],
+   "seconds": 0.06,
+   "sha256": "72a06e6e39cb31df24c002b1bf817a5f674302b94acc373d762e73d0fe2b7e1f",
+   "licence": "CC0-1.0"
+  },
+  {
+   "name": "tap",
+   "label": "Tap",
+   "tags": [
+    "ui",
+    "soft"
+   ],
+   "seconds": 0.1,
+   "sha256": "546f8cac8463037ba900b962c324e4bc94cd728bb37198f08f9261cba7a3bab5",
+   "licence": "CC0-1.0"
+  },
+  {
+   "name": "thud",
+   "label": "Thud",
+   "tags": [
+    "landing",
+    "heavy"
+   ],
+   "seconds": 0.37,
+   "sha256": "24ccfc3c7413979b8751b3b62d5ef43270fbfc5882b2b0019c0f87e90e0e5885",
+   "licence": "CC0-1.0"
+  },
+  {
+   "name": "impact",
+   "label": "Impact",
+   "tags": [
+    "hit",
+    "heavy"
+   ],
+   "seconds": 0.92,
+   "sha256": "d69a631f62cbdca2c7e5c72754e3abcd991075f57a164a7d8d4e74c1bc19c338",
+   "licence": "CC0-1.0"
+  },
+  {
+   "name": "boing",
+   "label": "Boing",
+   "tags": [
+    "cartoon",
+    "bounce"
+   ],
+   "seconds": 0.62,
+   "sha256": "a07e5fcaa4546c360528a67af6f9b57e556af6ce4a629ae1e5faac4416d265af",
+   "licence": "CC0-1.0"
+  },
+  {
+   "name": "spring",
+   "label": "Spring",
+   "tags": [
+    "cartoon",
+    "bounce"
+   ],
+   "seconds": 0.52,
+   "sha256": "2323c9f5379911c18a55bc71eac7a9f771d0ddcffb853ba57e0203d622c2774d",
+   "licence": "CC0-1.0"
+  },
+  {
+   "name": "chime",
+   "label": "Chime",
+   "tags": [
+    "bell",
+    "reveal"
+   ],
+   "seconds": 1.62,
+   "sha256": "fba438f9f43b4e696aed80d6a4f3501cba0ea5b20ac673f725dbc4262805efdd",
+   "licence": "CC0-1.0"
+  },
+  {
+   "name": "ding",
+   "label": "Ding",
+   "tags": [
+    "bell",
+    "ui"
+   ],
+   "seconds": 1.02,
+   "sha256": "ebcaae23a5418872e4aa657c24fa800889be146393f877229929166d51ae854e",
+   "licence": "CC0-1.0"
+  },
+  {
+   "name": "footstep_soft",
+   "label": "Footstep (soft)",
+   "tags": [
+    "steps"
+   ],
+   "seconds": 0.18,
+   "sha256": "e84458b98713c58836ed260257521690dacdc54ad9bdad682843d3e317a38c52",
+   "licence": "CC0-1.0"
+  },
+  {
+   "name": "footstep_hard",
+   "label": "Footstep (hard)",
+   "tags": [
+    "steps"
+   ],
+   "seconds": 0.2,
+   "sha256": "c3aeddad9b0e7ab426efe9d9f9ff822a2a4638fc53e8ab52208c414e4619ea74",
+   "licence": "CC0-1.0"
+  },
+  {
+   "name": "paws",
+   "label": "Paw patter",
+   "tags": [
+    "steps",
+    "animal"
+   ],
+   "seconds": 0.62,
+   "sha256": "14635faed658d38754e5344bc86da27cc01c9edcb74b8935c5366c436a838caa",
+   "licence": "CC0-1.0"
+  },
+  {
+   "name": "rustle",
+   "label": "Rustle",
+   "tags": [
+    "grass",
+    "nature"
+   ],
+   "seconds": 0.92,
+   "sha256": "2a68354fd2278e0707d2f9b1fb972cd904730bd78760fc71c300f2e754013938",
+   "licence": "CC0-1.0"
+  },
+  {
+   "name": "dust_puff",
+   "label": "Dust puff",
+   "tags": [
+    "landing",
+    "soft"
+   ],
+   "seconds": 0.47,
+   "sha256": "fec70a3f26b5e356452ffe6431e6387da152bc2c9def97a43f837fd6a70053d5",
+   "licence": "CC0-1.0"
+  },
+  {
+   "name": "zap",
+   "label": "Zap",
+   "tags": [
+    "electric",
+    "magic"
+   ],
+   "seconds": 0.37,
+   "sha256": "60d2efc317e11728d08eaa84c2c8d3a98cc9af2c3d70ab6da3c93b9d7d14c86a",
+   "licence": "CC0-1.0"
+  },
+  {
+   "name": "rise",
+   "label": "Riser",
+   "tags": [
+    "build-up"
+   ],
+   "seconds": 1.42,
+   "sha256": "d9a6c1d24cb24668cc4567bd49c98c3143f428f725cee700ed5d663349a99e19",
+   "licence": "CC0-1.0"
+  },
+  {
+   "name": "drop",
+   "label": "Falling whistle",
+   "tags": [
+    "cartoon",
+    "fall"
+   ],
+   "seconds": 0.92,
+   "sha256": "ae4d839581093ef69cb0a298f47efc9d19890364e4e578709357f2d22637bd01",
+   "licence": "CC0-1.0"
+  },
+  {
+   "name": "slide_up",
+   "label": "Slide whistle up",
+   "tags": [
+    "cartoon",
+    "jump"
+   ],
+   "seconds": 0.62,
+   "sha256": "2a7f858db42db0b89b96c25f28f209b675d1f647ad478b17d5464a2a502a6186",
+   "licence": "CC0-1.0"
+  },
+  {
+   "name": "bubble",
+   "label": "Bubble",
+   "tags": [
+    "water",
+    "cartoon"
+   ],
+   "seconds": 0.14,
+   "sha256": "0eb10c81ae76e8ae393e4165365369fa3ca94a7697e94cb51e458ef29230dbd9",
+   "licence": "CC0-1.0"
+  },
+  {
+   "name": "squeak",
+   "label": "Squeak",
+   "tags": [
+    "cartoon",
+    "small"
+   ],
+   "seconds": 0.27,
+   "sha256": "4f6ba929db2772595827e2154053d634919e3a97a3140a71c63c3a11416f9b1c",
+   "licence": "CC0-1.0"
+  },
+  {
+   "name": "sparkle",
+   "label": "Sparkle",
+   "tags": [
+    "magic",
+    "reveal"
+   ],
+   "seconds": 1.22,
+   "sha256": "b2f187ea9b1679c08a26316a08a10d29bb191fdc107ff952e123c22742511a2a",
+   "licence": "CC0-1.0"
+  },
+  {
+   "name": "kick",
+   "label": "Kick drum",
+   "tags": [
+    "drum"
+   ],
+   "seconds": 0.42,
+   "sha256": "f6bafc8dfb9a1e4093bd8609217d76bd2d9031ad5f5173c211af5ea827c5828a",
+   "licence": "CC0-1.0"
+  },
+  {
+   "name": "snare",
+   "label": "Snare",
+   "tags": [
+    "drum"
+   ],
+   "seconds": 0.32,
+   "sha256": "db983059a965d3cceb2d472ac1a0371fb090578ec7c169ec0ac5a34fe95b204f",
+   "licence": "CC0-1.0"
+  },
+  {
+   "name": "hihat",
+   "label": "Hi-hat",
+   "tags": [
+    "drum"
+   ],
+   "seconds": 0.11,
+   "sha256": "1aa777c793ea76e780f301d3385688cfa086cd1e9c86565dd7382f85711c3b5b",
+   "licence": "CC0-1.0"
+  },
+  {
+   "name": "clap",
+   "label": "Clap",
+   "tags": [
+    "drum",
+    "hands"
+   ],
+   "seconds": 0.32,
+   "sha256": "9464e9a38894a6dccb5f80663586509c1a57a84f9ff31aa379df5784d1ab80d0",
+   "licence": "CC0-1.0"
+  },
+  {
+   "name": "wood_block",
+   "label": "Wood block",
+   "tags": [
+    "drum",
+    "knock"
+   ],
+   "seconds": 0.22,
+   "sha256": "ef0943b4fdd37d335203fef76111c6f10921625618831d9fa248be34f5611263",
+   "licence": "CC0-1.0"
+  }
+ ]
+}

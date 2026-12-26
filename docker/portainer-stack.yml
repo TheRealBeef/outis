@@ -1,0 +1,348 @@
+# One-file stack for a server with Portainer (or any single-file compose tool).
+# Images are built on the server by scripts/homebox/update.sh from the checkout in
+# $OUTIS_ROOT/src. Guide: DEV.md, "Server with Portainer".
+#
+# Stack environment
+#   Required: OUTIS_COMMIT (current), OUTIS_PUBLIC_URL (the address browsers use), TZ,
+#     WEBEXPLORER_TOKEN (openssl rand -hex 32), WAKE_TARGET_HOST, WAKE_WOL_MAC.
+#     No machine to wake: delete the wake-proxy service and leave the WAKE_ values out.
+#   Optional: OUTIS_ROOT (/srv/outis), OUTIS_ADMIN_USER, OUTIS_ADMIN_PASSWORD, SEARXNG_SECRET,
+#     WEBEXPLORER_TAG, WAKE_WOL_BROADCAST, OUTIS_TRUSTED_MCP_SERVERS,
+#     FORGEJO_URL + FORGEJO_HOST + FORGEJO_HOST_IP (the agent's git, see egress-proxy).
+services:
+  outis:
+    # Built on the server by update.sh.
+    image: outis-local:${OUTIS_COMMIT:?set OUTIS_COMMIT e.g. current}
+    pull_policy: never
+    container_name: outis
+    ports:
+      - "127.0.0.1:8020:7000"          # tailscale serve --https=22443, --http=8021 (companion)
+    volumes:
+      - ${OUTIS_ROOT:-/srv/outis}/data:/app/data
+      - ${OUTIS_ROOT:-/srv/outis}/logs:/app/logs
+      - ${OUTIS_ROOT:-/srv/outis}/data/ssh:/app/.ssh
+      - ${OUTIS_ROOT:-/srv/outis}/data/huggingface:/app/.cache/huggingface
+      - ${OUTIS_ROOT:-/srv/outis}/shell-rules:/app/shell-rules:ro   # blocked.txt, review-triggers.txt
+      - ${OUTIS_ROOT:-/srv/outis}/sandbox/workspace:/workspace
+    # Shared workspace group: the app (uid 1000) is in the sandbox agent's group outis-ws, so it can
+    # change what the agent makes and the workspace is shared both ways (app data stays out of the
+    # agent's reach). Host: mount the workspace nosuid,nodev.
+    group_add: ["1500"]
+    extra_hosts:
+      - "host.docker.internal:host-gateway"     # wake-proxy (below) 172.17.0.1:11236 -> GPU host ninfer, :11238 -> its vision control
+    networks: [default, sandbox-net, webexplorer-net]
+    environment:
+      - SEARXNG_INSTANCE=http://searxng:8080
+      # Hardened page/PDF reader (service below), internal network only.
+      - WEBEXPLORER_URL=http://webexplorer:8000
+      - WEBEXPLORER_TOKEN=${WEBEXPLORER_TOKEN:?set WEBEXPLORER_TOKEN (openssl rand -hex 32)}
+      - CHROMADB_HOST=chromadb
+      - CHROMADB_PORT=8000
+      - DATABASE_URL=sqlite:///./data/app.db
+      - AUTH_ENABLED=true
+      - LOCALHOST_BYPASS=false
+      - OUTIS_ADMIN_USER=${OUTIS_ADMIN_USER:-admin}
+      - OUTIS_ADMIN_PASSWORD=${OUTIS_ADMIN_PASSWORD:-}
+      - OUTIS_MAIL_CA_FILE=${OUTIS_MAIL_CA_FILE:-}
+      # SECURE_COOKIES / ALLOWED_ORIGINS left unset (docs): cookie Secure + HSTS follow
+      # X-Forwarded-Proto from tailscale serve; same-origin needs no CORS entry.
+      - OAUTH_REDIRECT_BASE_URL=${OUTIS_PUBLIC_URL:?set OUTIS_PUBLIC_URL (https://<outis-host>:<port>)}
+      - COMPANION_BASE_URL=${COMPANION_BASE_URL:-}
+      # Settings > Integrations > Git forge falls back to it.
+      - OUTIS_FORGE_URL=${FORGEJO_URL:-}
+      # tailscale serve reaches 127.0.0.1:8020 -> docker-proxy -> arrives from the
+      # outis_default gateway. Trust X-Forwarded-For only from there (real visitor
+      # IPs for share-link rate limits / logs). Sandbox (172.30.99.10) is not trusted.
+      - FORWARDED_ALLOW_IPS=172.26.0.1
+      # Gate serializes ALL local-model calls to 1 and cancels background runs when you chat.
+      - OUTIS_LOCAL_MODEL_GATE=0
+      # Tools automations may call without an approval card. Exact names, <mcp server
+      # name>:<tool>. No complete/delete/abandon tools.
+      - OUTIS_AUTOMATION_UNATTENDED_TOOLS=${OUTIS_AUTOMATION_UNATTENDED_TOOLS:-}
+      - OUTIS_TRUSTED_MCP_SERVERS=${OUTIS_TRUSTED_MCP_SERVERS:-ticktick}
+      - FASTEMBED_MODEL=BAAI/bge-small-en-v1.5
+      - OUTIS_INPROCESS_POLLERS=1
+      - OUTIS_INPROCESS_AUTOMATIONS=1
+      # Agent bash/python, #!bg jobs and run_script actions run in the sandbox container over
+      # SSH, never in this container.
+      - OUTIS_SHELL_SSH_TARGET=agent@sandbox
+      - OUTIS_SHELL_SSH_PORT=2222
+      - OUTIS_SHELL_SSH_KEY=/app/.ssh/sandbox_ed25519
+      - OUTIS_SHELL_WORKDIR=/workspace
+      # Package user in the sandbox: pip installs,
+      # resets and removals run as pyadmin, which owns the venvs; the agent only runs them.
+      # update.sh makes the key pair (data/ssh/sandbox_pkg_ed25519) and installs its public half.
+      - OUTIS_SHELL_PKG_SSH_TARGET=pyadmin@sandbox
+      - OUTIS_SHELL_PKG_SSH_KEY=/app/.ssh/sandbox_pkg_ed25519
+      - OUTIS_SANDBOX_PYENV_ROOT=/srv/outis-pyenv
+      # Outside-sandbox runs (src/sandbox/outside_run.py): "Run on host" exists only with a
+      # host SSH target (a dedicated, unprivileged user) and its key; each call asks.
+      # - OUTIS_HOST_SHELL_SSH_TARGET=outis-agent@host.docker.internal
+      # - OUTIS_HOST_SHELL_SSH_KEY=/app/.ssh/host_ed25519
+      # - OUTIS_HOST_SHELL_SSH_KNOWN_HOSTS=/app/.ssh/known_hosts_host Scripts calling Outis tools (ssh
+      # -R socket into the sandbox). Auto-off when more than one account exists (shared sandbox); 1
+      # forces it on.
+      - OUTIS_SCRIPT_TOOLS=${OUTIS_SCRIPT_TOOLS:-1}
+      - OUTIS_SHELL_BLOCKED_FILE=/app/shell-rules/blocked.txt
+      - OUTIS_SHELL_REVIEW_TRIGGERS_FILE=/app/shell-rules/review-triggers.txt
+      - OUTIS_WORKSPACE_DEFAULT=/workspace
+      # Upload cap uses the code default: OUTIS_CHAT_UPLOAD_MAX_BYTES=20971520 (20 MB). Set only to change.
+      - TZ=${TZ:?set TZ, e.g. Europe/London}
+      - PUID=1000
+      - PGID=1000
+    depends_on:
+      searxng:
+        condition: service_healthy
+      chromadb:
+        condition: service_started
+      sandbox:
+        condition: service_started
+      egress-proxy:
+        condition: service_started
+    healthcheck:
+      # Port 7000 inside the container. Unhealthy only if storage is damaged or the app is down.
+      test: ["CMD-SHELL", "python -c \"import json,sys,urllib.request; r=urllib.request.urlopen('http://127.0.0.1:7000/api/health', timeout=5); sys.exit(0 if json.load(r).get('storage') != 'damaged' else 1)\""]
+      interval: 15s
+      timeout: 8s
+      retries: 5
+      start_period: 120s
+    restart: unless-stopped
+    labels:
+      - wud.watch=false
+
+  sandbox:
+    # Agent shell. Holds no secrets: only /workspace and its own home.
+    # Agent user uid 1001, primary group outis-ws (1500); umask 0002 + a group fix after
+    # each command. Keep cap_drop ALL and
+    # no-new-privileges below; /workspace should be a nosuid,nodev host mount.
+    # Internal network: no route out. Internet only via egress-proxy (allowlist).
+    # Host firewall (sandbox-firewall.sh) additionally blocks LAN, tailnet and the host.
+    # Script tools need python3 here and sshd stream-local forwarding (OpenSSH default);
+    # the bridge socket goes in /tmp (tmpfs below).
+    image: outis-sandbox:${SANDBOX_TAG:-current}   # built by update.sh (docker/sandbox)
+    pull_policy: never
+    container_name: outis-sandbox
+    read_only: true
+    tmpfs:
+      - /tmp:mode=1777,size=1g
+      - /run:mode=755,size=16m
+    volumes:
+      - ${OUTIS_ROOT:-/srv/outis}/sandbox/workspace:/workspace
+      - ${OUTIS_ROOT:-/srv/outis}/sandbox/home:/home/agent
+      - ${OUTIS_ROOT:-/srv/outis}/sandbox/authorized_keys:/etc/ssh/authorized_keys:ro
+      - ${OUTIS_ROOT:-/srv/outis}/sandbox/sshd:/etc/ssh/keys          # sshd host key (root, kept across rebuilds)
+      - ${OUTIS_ROOT:-/srv/outis}/sandbox/pyenv:/srv/outis-pyenv      # package venvs, owned by pyadmin (1002)
+    environment:
+      # Written to /run/outis-sandbox.env at start (login shells read it); outis-forgejo-setup /
+      # outis-git-token default to it.
+      - OUTIS_FORGE_URL=${FORGEJO_URL:-}
+    cap_drop: [ALL]
+    # sshd runs as root to let in two users (agent, pyadmin); only what it needs to
+    # switch to them. Their shells get no caps (setuid drops them; no-new-privileges).
+    cap_add: [SETUID, SETGID, SYS_CHROOT, CHOWN, AUDIT_WRITE]
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: ${SANDBOX_MEM_LIMIT:-10g}     # shared by agent shells, renders, Manim, pip
+    cpus: ${SANDBOX_CPUS:-3}
+    pids_limit: ${SANDBOX_PIDS_LIMIT:-512}
+    networks:
+      sandbox-net:
+        ipv4_address: 172.30.99.10          # firewall rules key on this
+    restart: unless-stopped
+    labels:
+      - wud.watch=false
+
+  wake-proxy:
+    # wake-on-connect TCP proxy to the GPU host (docker/wake-proxy/README.md). Host networking:
+    # Wake-on-LAN magic packets are LAN broadcasts. Binds only the docker0 gateway, so containers
+    # reach it (host.docker.internal) and the LAN / tailnet do not.
+    image: python:3.12-slim
+    container_name: outis-wake-proxy
+    user: "65534:65534"                     # nobody: ports above 1024, no capabilities needed
+    network_mode: host
+    command: ["python", "-u", "/app/wake_proxy.py"]
+    read_only: true
+    volumes:
+      - ${OUTIS_ROOT:-/srv/outis}/src/docker/wake-proxy/wake_proxy.py:/app/wake_proxy.py:ro
+    environment:
+      - LISTEN_HOST=172.17.0.1
+      - TARGET_HOST=${WAKE_TARGET_HOST:?set WAKE_TARGET_HOST (<gpu-host-ip>, wired)}
+      # ninfer API (GPU host ninfer-proxy.socket) and ninfer vision control (ninfer-control.socket)
+      - ROUTES=11236:1236,11238:1238
+      - WOL_MAC=${WAKE_WOL_MAC:?set WAKE_WOL_MAC (network card address of the GPU machine)}
+      - WOL_BROADCAST=${WAKE_WOL_BROADCAST:-255.255.255.255}   # <lan-broadcast> (e.g. x.y.z.255) when the limited broadcast doesn't wake it
+      - WAKE_TIMEOUT_S=300
+      - RESEND_S=30
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 64m
+    pids_limit: 32
+    restart: unless-stopped
+    labels:
+      - wud.watch=false
+
+  egress-proxy:
+    # tinyproxy: HTTPS CONNECT to allowlisted hosts (:443) only, sandbox subnet only,
+    # plus FORGEJO_URL's one host:port (docker/egress-proxy/entrypoint.sh: URL rules).
+    image: outis-egress:${EGRESS_TAG:-current}   # built by update.sh (docker/egress-proxy)
+    pull_policy: never
+    container_name: outis-egress
+    read_only: true
+    tmpfs:
+      - /tmp:mode=1777,size=1m              # config + filter generated at start
+    volumes:
+      - ${OUTIS_ROOT:-/srv/outis}/egress/allowlist:/etc/tinyproxy/allowlist:ro
+    # The agent's git reaches the user's Forgejo only through this proxy. FORGEJO_URL
+    # (https://<forgejo-host>[:<port>]) adds that host:port (CONNECT) at start; unset = nothing added.
+    # Forgejo on THIS host behind tailscale serve: serve does not answer containers, so publish
+    # Forgejo also on the docker0 gateway (Forgejo stack: "<docker0-gateway-ip>:<port>:3000") and set
+    # FORGEJO_URL=http://<name>:<port>, FORGEJO_HOST=<name>, FORGEJO_HOST_IP=<docker0-gateway-ip>.
+    # Plain HTTP to exactly that host:port, never leaving the host. Never http for a forge reached
+    # over the network (the token would travel unencrypted).
+    environment:
+      - FORGEJO_URL=${FORGEJO_URL:-}
+      - FORGEJO_HOST=${FORGEJO_HOST:-}
+    # MagicDNS names may not resolve in containers, and tailscale serve listens on the
+    # tailnet IP only (not docker0 / host-gateway), so pin the name: FORGEJO_HOST = the bare
+    # host of FORGEJO_URL, FORGEJO_HOST_IP = its address (a forge on another tailnet
+    # machine: its tailnet IP; this host's own tailscale serve does not answer containers:
+    # use the http route above). FORGEJO_HOST unset = a placeholder name (no effect; the
+    # proxy uses DNS).
+    # Only the proxy gets this route; the sandbox itself stays on the internal network
+    # and sandbox-firewall still drops its LAN / tailnet / host traffic.
+    extra_hosts:
+      - "${FORGEJO_HOST:-forgejo.invalid}:${FORGEJO_HOST_IP:-host-gateway}"
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 128m
+    pids_limit: 64
+    networks:
+      default: {}
+      sandbox-net:
+        ipv4_address: 172.30.99.3
+    restart: unless-stopped
+    labels:
+      - wud.watch=false
+
+  webexplorer:
+    # Hardened web page / PDF reader for web_fetch and make_video's animation frames. No model. outis
+    # reaches it on webexplorer-net (internal). Its own egress network is limited to the public
+    # internet by webexplorer-firewall.sh (no LAN, tailnet or host).
+    image: outis-webexplorer:${WEBEXPLORER_TAG:-1}
+    pull_policy: never
+    container_name: outis-webexplorer
+    environment:
+      - WEBEXPLORER_TOKEN=${WEBEXPLORER_TOKEN:?set WEBEXPLORER_TOKEN}
+      - WEBEXPLORER_ARCHIVE=1                 # refused pages -> Wayback snapshot (labelled)
+      - WEBEXPLORER_MAX_CONCURRENCY=4
+      - WEBEXPLORER_EXTRACT_MEMORY_MB=1000    # page/PDF extraction budget inside the limit
+      - WEBEXPLORER_FRAMES_WORKERS=2          # make_video frame browsers (= cpus; ~0.75 GB each at 1080p)
+      - TZ=${TZ:?set TZ, e.g. Europe/London}
+    dns: [1.1.1.1, 9.9.9.9]                   # LAN / MagicDNS resolvers are firewalled
+    volumes:
+      - webexplorer-cache:/data               # page cache (SQLite, sanitized text only)
+    read_only: true
+    tmpfs:
+      - /tmp:size=1g                         # browser profiles + shm (frames, JS pages)
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 3g                           # + two warm frame browsers (closed after 120 s idle)
+    cpus: 2
+    pids_limit: 512                         # Chromium threads count (~85 a browser)
+    networks:
+      webexplorer-net:
+        ipv4_address: 172.30.97.10          # firewall: may only answer outis, never open connections
+      webexplorer-egress:
+        ipv4_address: 172.30.98.10
+    healthcheck:
+      test: ["CMD", "python", "-c", "import json,sys,urllib.request; r=urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=5); sys.exit(0 if json.load(r).get('status') == 'ok' else 1)"]
+      interval: 30s
+      timeout: 6s
+      retries: 3
+      start_period: 15s
+    restart: unless-stopped
+    labels:
+      - wud.watch=false
+
+  chromadb:
+    image: docker.io/chromadb/chroma:latest   # pin digest after first pull
+    container_name: outis-chromadb
+    # no host port: only outis talks to it
+    volumes:
+      - ${OUTIS_ROOT:-/srv/outis}/chroma:/data            # Chroma 1.x data dir (already correct)
+    environment:
+      - ANONYMIZED_TELEMETRY=FALSE
+    restart: unless-stopped
+    labels:
+      - wud.watch=false
+
+  searxng:
+    image: docker.io/searxng/searxng:2026.10.24-ef0ec03da@sha256:7c7cbe509429e82755104b2a95f52085a98633c95d53f44e4e905fa3a59f08c8
+    container_name: outis-searxng
+    entrypoint:
+      - /bin/sh
+      - -c
+      - |
+        set -eu
+        if [ ! -s /etc/searxng/settings.yml ] || grep -q 'odysseus-local-searxng-json-2026-05-30\|__SEARXNG_SECRET__' /etc/searxng/settings.yml; then
+          secret="$${SEARXNG_SECRET:-}"
+          if [ -z "$$secret" ]; then
+            secret="$$(python -c 'import secrets; print(secrets.token_urlsafe(48))')"
+          fi
+          sed "s|__SEARXNG_SECRET__|$$secret|g" /tmp/searxng-settings.yml.template > /etc/searxng/settings.yml
+        fi
+        /usr/local/searxng/.venv/bin/python /tmp/migrate-searxng-settings.py /etc/searxng/settings.yml || true
+        exec /usr/local/searxng/entrypoint.sh
+    # no host port: only outis talks to it
+    volumes:
+      - searxng-data:/etc/searxng
+      - ${OUTIS_ROOT:-/srv/outis}/src/config/searxng/settings.yml:/tmp/searxng-settings.yml.template:ro
+      - ${OUTIS_ROOT:-/srv/outis}/src/scripts/migrate_searxng_settings.py:/tmp/migrate-searxng-settings.py:ro
+    environment:
+      - SEARXNG_BASE_URL=http://localhost:8080/
+      - SEARXNG_SECRET=${SEARXNG_SECRET:-}
+    cap_drop: [ALL]
+    cap_add: [CHOWN, SETGID, SETUID, DAC_OVERRIDE]
+    healthcheck:
+      test: ["CMD-SHELL", "python -c \"import urllib.request; urllib.request.urlopen('http://localhost:8080/', timeout=5).read(1)\""]
+      interval: 5s
+      timeout: 6s
+      retries: 20
+      start_period: 10s
+    restart: unless-stopped
+    labels:
+      - wud.watch=false
+
+networks:
+  # Named, pinned default network; gateway 172.26.0.1 = FORWARDED_ALLOW_IPS above.
+  default:
+    name: outis_default
+    ipam:
+      config:
+        - subnet: 172.26.0.0/16
+          gateway: 172.26.0.1
+  sandbox-net:
+    name: outis-sandbox-net
+    internal: true                          # no gateway out; egress-proxy is the only exit
+    ipam:
+      config:
+        - subnet: 172.30.99.0/24
+  webexplorer-net:
+    name: outis-webexplorer-net
+    internal: true                          # outis <-> webexplorer API only
+    ipam:
+      config:
+        - subnet: 172.30.97.0/24            # webexplorer-firewall.sh WEBEXPLORER_INTERNAL_IP default 172.30.97.10
+  webexplorer-egress:
+    name: outis-webexplorer-egress
+    driver: bridge                          # internet egress; webexplorer-firewall.sh keys on this subnet
+    ipam:
+      config:
+        - subnet: 172.30.98.0/24
+
+volumes:
+  searxng-data:
+  webexplorer-cache:

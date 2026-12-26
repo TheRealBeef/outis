@@ -1,0 +1,235 @@
+{
+ "name": "Wall shelf",
+ "kind": "object",
+ "colours": {
+  "wood": "#c98a4b",
+  "jar": "#e6f0f4",
+  "lid": "#d2483f",
+  "jam": "#e8892f",
+  "bowl": "#5aa356",
+  "line": "#5a4a3c"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0.0,
+    0.0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -57.2,
+       -18
+      ],
+      [
+       -45.2,
+       -18
+      ],
+      [
+       -45.2,
+       0
+      ],
+      [
+       -57.2,
+       0
+      ]
+     ],
+     "fill": "$wood.shade",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       45.2,
+       -18
+      ],
+      [
+       57.2,
+       -18
+      ],
+      [
+       57.2,
+       0
+      ],
+      [
+       45.2,
+       0
+      ]
+     ],
+     "fill": "$wood.shade",
+     "smooth": false
+    },
+    {
+     "shape": "rect",
+     "x": -80.0,
+     "y": -28,
+     "w": 160,
+     "h": 10,
+     "r": 0.6,
+     "fill": "$wood"
+    },
+    {
+     "shape": "rect",
+     "x": -63.0,
+     "y": -62.5,
+     "w": 30,
+     "h": 34.5,
+     "r": 1.8,
+     "fill": "$jar"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -33.0,
+       -38.85
+      ],
+      [
+       -33.0,
+       -28.0
+      ],
+      [
+       -42.63,
+       -28.0
+      ]
+     ],
+     "fill": "$jar.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -59.0,
+     "y": -49.39,
+     "w": 22,
+     "h": 17.25,
+     "r": 1.03,
+     "fill": "$jam"
+    },
+    {
+     "shape": "rect",
+     "x": -65.0,
+     "y": -70.5,
+     "w": 34,
+     "h": 9,
+     "r": 0.54,
+     "fill": "$lid"
+    },
+    {
+     "shape": "rect",
+     "x": -27.8,
+     "y": -56.5,
+     "w": 30,
+     "h": 28.5,
+     "r": 1.71,
+     "fill": "$jar"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       2.2,
+       -36.92
+      ],
+      [
+       2.2,
+       -28.0
+      ],
+      [
+       -7.11,
+       -28.0
+      ]
+     ],
+     "fill": "$jar.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -23.8,
+     "y": -45.67,
+     "w": 22,
+     "h": 14.25,
+     "r": 0.85,
+     "fill": "$jar"
+    },
+    {
+     "shape": "rect",
+     "x": -29.8,
+     "y": -64.5,
+     "w": 34,
+     "h": 9,
+     "r": 0.54,
+     "fill": "$lid"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       25.0,
+       -50
+      ],
+      [
+       71.0,
+       -50
+      ],
+      [
+       62.72,
+       -28
+      ],
+      [
+       33.28,
+       -28
+      ]
+     ],
+     "fill": "$bowl",
+     "smooth": false
+    }
+   ],
+   "std": "body",
+   "z": 0
+  }
+ ],
+ "units": 2,
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "simple",
+  "id": "wall_shelf",
+  "name": "wall shelf",
+  "group": "objects",
+  "subgroup": "household",
+  "tags": [
+   "wall shelf",
+   "shelf",
+   "jars",
+   "kitchen",
+   "fixture"
+  ],
+  "kind": "object",
+  "template": "object_rigid",
+  "size_cm": {
+   "h": 40,
+   "w": 95,
+   "d": 22
+  },
+  "drawn": "front",
+  "main": "wood",
+  "tier": 2,
+  "aliases": [
+   "shelf",
+   "kitchen shelf"
+  ],
+  "shadow": "none"
+ },
+ "views": {
+  "front": {}
+ },
+ "description": "Simple wall shelf seen front-on: a wooden plank on two brackets with two jars (jam, sugar) and a green bowl. Room fixture: hangs in a wall or side wall slot."
+}

@@ -1,0 +1,154 @@
+{
+ "_comment": "New persona (kind create), answered without the model; finishes with POST /api/personas and opens it in the persona editor.",
+ "id": "persona",
+ "order": 20,
+ "title": "New persona",
+ "kind": "create",
+ "area": "personas",
+ "description": "Who the assistant is in a chat: what it is for, how it works and talks, and how it greets you.",
+ "runs_in": "modal",
+ "available": true,
+ "steps": [
+  {
+   "id": "basics",
+   "label": "Basics",
+   "mode": "static",
+   "questions": [
+    {
+     "id": "name",
+     "question": "Name",
+     "kind": "text",
+     "line": true,
+     "placeholder": "e.g. Garden helper",
+     "allow_note": false
+    },
+    {
+     "id": "description",
+     "question": "One line: what is it for?",
+     "kind": "text",
+     "line": true,
+     "required": false,
+     "allow_note": false
+    },
+    {
+     "id": "mode",
+     "question": "How should it work?",
+     "kind": "cards",
+     "allow_note": false,
+     "default": "Agent",
+     "options": [
+      {
+       "label": "Agent",
+       "description": "Uses tools: searches, reads your notes, makes changes you approve."
+      },
+      {
+       "label": "Chat",
+       "description": "Talks only, no tools."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "style",
+   "label": "Style",
+   "mode": "static",
+   "questions": [
+    {
+     "id": "tone",
+     "question": "Tone",
+     "kind": "single",
+     "allow_note": false,
+     "default": "Plain and direct",
+     "options": [
+      {
+       "label": "Plain and direct"
+      },
+      {
+       "label": "Warm and patient"
+      },
+      {
+       "label": "Brief, expert"
+      },
+      {
+       "label": "Playful"
+      }
+     ]
+    },
+    {
+     "id": "instructions",
+     "question": "Anything it should always do or avoid?",
+     "kind": "text",
+     "required": false,
+     "allow_note": false,
+     "placeholder": "e.g. metric units; ask before long answers"
+    },
+    {
+     "id": "plan",
+     "question": "Plan first before changes?",
+     "kind": "yes_no",
+     "default": "No",
+     "allow_note": false
+    }
+   ]
+  },
+  {
+   "id": "intro",
+   "label": "Intro",
+   "mode": "static",
+   "questions": [
+    {
+     "id": "intro",
+     "question": "Greeting shown when a chat starts",
+     "kind": "text",
+     "line": true,
+     "required": false,
+     "allow_note": false
+    }
+   ]
+  },
+  {
+   "id": "review",
+   "label": "Review",
+   "mode": "review"
+  }
+ ],
+ "preview": {
+  "kind": "fields",
+  "title": "Persona",
+  "fields": [
+   {
+    "label": "Name",
+    "from": "name"
+   },
+   {
+    "label": "For",
+    "from": "description"
+   },
+   {
+    "label": "Mode",
+    "from": "mode"
+   },
+   {
+    "label": "Tone",
+    "from": "tone"
+   },
+   {
+    "label": "Always",
+    "from": "instructions"
+   },
+   {
+    "label": "Plan first",
+    "from": "plan"
+   },
+   {
+    "label": "Intro",
+    "from": "intro"
+   }
+  ]
+ },
+ "finish": {
+  "handler": "persona",
+  "label": "Create persona"
+ }
+}

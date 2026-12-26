@@ -1,0 +1,720 @@
+{
+ "name": "House with garden",
+ "kind": "object",
+ "colours": {
+  "walls": "#e2b843",
+  "roof": "#c94a3f",
+  "wood": "#975f3c",
+  "glass": "#a9cbe6",
+  "frame": "#f8efdc",
+  "stone": "#9b9ea3",
+  "dark": "#3b2f28",
+  "leaf": "#4e9a58",
+  "flower": "#e07a92",
+  "line": "#5a4a1b"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0,
+    0
+   ],
+   "shapes": [
+    {
+     "shape": "rect",
+     "x": -108,
+     "y": -6,
+     "w": 230,
+     "h": 6,
+     "r": 1,
+     "fill": "$leaf"
+    },
+    {
+     "shape": "rect",
+     "x": -107,
+     "y": -3,
+     "w": 228,
+     "h": 3,
+     "r": 0,
+     "fill": "$leaf.shade",
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       60,
+       0
+      ],
+      [
+       62,
+       -40
+      ],
+      [
+       50,
+       -66
+      ],
+      [
+       54,
+       -68
+      ],
+      [
+       66,
+       -50
+      ],
+      [
+       78,
+       -70
+      ],
+      [
+       82,
+       -67
+      ],
+      [
+       70,
+       -40
+      ],
+      [
+       72,
+       0
+      ]
+     ],
+     "fill": "$wood",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       67,
+       -40
+      ],
+      [
+       70,
+       -40
+      ],
+      [
+       72,
+       -1
+      ],
+      [
+       68,
+       -1
+      ]
+     ],
+     "fill": "$wood.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "circle",
+     "cx": 65.2,
+     "cy": -78.8,
+     "r": 16,
+     "fill": "$leaf.shade"
+    },
+    {
+     "shape": "circle",
+     "cx": 64,
+     "cy": -98,
+     "r": 20,
+     "fill": "$leaf.shade"
+    },
+    {
+     "shape": "circle",
+     "cx": 61.6,
+     "cy": -100.8,
+     "r": 16.8,
+     "fill": "$leaf",
+     "stroke": "none"
+    },
+    {
+     "shape": "circle",
+     "cx": 86,
+     "cy": -84,
+     "r": 18,
+     "fill": "$leaf.shade"
+    },
+    {
+     "shape": "circle",
+     "cx": 83.84,
+     "cy": -86.52,
+     "r": 15.12,
+     "fill": "$leaf",
+     "stroke": "none"
+    },
+    {
+     "shape": "circle",
+     "cx": 42,
+     "cy": -82,
+     "r": 18,
+     "fill": "$leaf.shade"
+    },
+    {
+     "shape": "circle",
+     "cx": 39.84,
+     "cy": -84.52,
+     "r": 15.12,
+     "fill": "$leaf",
+     "stroke": "none"
+    },
+    {
+     "shape": "circle",
+     "cx": 54,
+     "cy": -66,
+     "r": 17,
+     "fill": "$leaf.shade"
+    },
+    {
+     "shape": "circle",
+     "cx": 51.96,
+     "cy": -68.38,
+     "r": 14.28,
+     "fill": "$leaf",
+     "stroke": "none"
+    },
+    {
+     "shape": "circle",
+     "cx": 80,
+     "cy": -64,
+     "r": 17,
+     "fill": "$leaf.shade"
+    },
+    {
+     "shape": "circle",
+     "cx": 77.96,
+     "cy": -66.38,
+     "r": 14.28,
+     "fill": "$leaf",
+     "stroke": "none"
+    },
+    {
+     "shape": "ellipse",
+     "cx": 58.0,
+     "cy": -106.4,
+     "rx": 7.199999999999999,
+     "ry": 2.4,
+     "rotate": -28,
+     "fill": "$leaf.light",
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -26,
+       -92.0
+      ],
+      [
+       -26,
+       -112
+      ],
+      [
+       -14,
+       -112
+      ],
+      [
+       -14,
+       -84.0
+      ]
+     ],
+     "fill": "$roof",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -18,
+       -86.0
+      ],
+      [
+       -18,
+       -112
+      ],
+      [
+       -14,
+       -112
+      ],
+      [
+       -14,
+       -86.0
+      ]
+     ],
+     "fill": "$roof.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -28,
+     "y": -116,
+     "w": 16,
+     "h": 5,
+     "r": 1,
+     "fill": "$stone"
+    },
+    {
+     "shape": "rect",
+     "x": -100,
+     "y": -66,
+     "w": 112,
+     "h": 66,
+     "r": 0,
+     "fill": "$walls"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       4,
+       -66
+      ],
+      [
+       12,
+       -66
+      ],
+      [
+       12,
+       -6
+      ],
+      [
+       4,
+       -6
+      ]
+     ],
+     "fill": "$walls.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -100,
+       -66
+      ],
+      [
+       12,
+       -66
+      ],
+      [
+       12,
+       -59
+      ],
+      [
+       -100,
+       -59
+      ]
+     ],
+     "fill": "$walls.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -102,
+     "y": -6,
+     "w": 116,
+     "h": 6,
+     "r": 0,
+     "fill": "$stone"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -110,
+       -63
+      ],
+      [
+       -44,
+       -110
+      ],
+      [
+       22,
+       -63
+      ]
+     ],
+     "fill": "$roof",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -32.8,
+       -63
+      ],
+      [
+       -44,
+       -109
+      ],
+      [
+       21,
+       -63
+      ]
+     ],
+     "fill": "$roof.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -104,
+       -64
+      ],
+      [
+       -46,
+       -104
+      ],
+      [
+       -52,
+       -97
+      ],
+      [
+       -90,
+       -64
+      ]
+     ],
+     "fill": "$roof.light",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -110,
+       -63
+      ],
+      [
+       22,
+       -63
+      ],
+      [
+       22,
+       -59
+      ],
+      [
+       -110,
+       -59
+      ]
+     ],
+     "fill": "$frame",
+     "smooth": false
+    },
+    {
+     "shape": "rect",
+     "x": -31,
+     "y": -51,
+     "w": 26,
+     "h": 26,
+     "r": 1,
+     "fill": "$frame"
+    },
+    {
+     "shape": "rect",
+     "x": -28,
+     "y": -48,
+     "w": 20,
+     "h": 20,
+     "r": 0,
+     "fill": "$glass"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -28,
+       -48
+      ],
+      [
+       -8,
+       -48
+      ],
+      [
+       -8,
+       -44
+      ],
+      [
+       -28,
+       -44
+      ]
+     ],
+     "fill": "$glass.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -19.5,
+     "y": -48,
+     "w": 3,
+     "h": 20,
+     "r": 0,
+     "fill": "$frame",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -28,
+     "y": -39.5,
+     "w": 20,
+     "h": 3,
+     "r": 0,
+     "fill": "$frame",
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -26,
+       -42
+      ],
+      [
+       -24.5,
+       -43
+      ],
+      [
+       -22,
+       -43
+      ],
+      [
+       -26,
+       -39.5
+      ]
+     ],
+     "fill": "#ffffff",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -33,
+     "y": -26,
+     "w": 30,
+     "h": 3,
+     "r": 0.5,
+     "fill": "$frame"
+    },
+    {
+     "shape": "circle",
+     "cx": -44,
+     "cy": -84,
+     "r": 7,
+     "fill": "$frame"
+    },
+    {
+     "shape": "circle",
+     "cx": -44,
+     "cy": -84,
+     "r": 4.5,
+     "fill": "$glass"
+    },
+    {
+     "shape": "rect",
+     "x": 10,
+     "y": -22,
+     "w": 104,
+     "h": 22,
+     "r": 4,
+     "fill": "$leaf"
+    },
+    {
+     "shape": "rect",
+     "x": 11,
+     "y": -6,
+     "w": 102,
+     "h": 5,
+     "r": 0,
+     "fill": "$leaf.shade",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": 14,
+     "y": -20,
+     "w": 52.0,
+     "h": 3,
+     "r": 1.4,
+     "fill": "$leaf.light",
+     "stroke": "none"
+    },
+    {
+     "shape": "circle",
+     "cx": 22,
+     "cy": -15,
+     "r": 2.4,
+     "fill": "$flower",
+     "stroke": "none"
+    },
+    {
+     "shape": "circle",
+     "cx": 40,
+     "cy": -10,
+     "r": 2.4,
+     "fill": "$flower",
+     "stroke": "none"
+    },
+    {
+     "shape": "circle",
+     "cx": 60,
+     "cy": -16,
+     "r": 2.4,
+     "fill": "$flower",
+     "stroke": "none"
+    },
+    {
+     "shape": "circle",
+     "cx": 80,
+     "cy": -11,
+     "r": 2.4,
+     "fill": "$flower",
+     "stroke": "none"
+    },
+    {
+     "shape": "circle",
+     "cx": 100,
+     "cy": -15,
+     "r": 2.4,
+     "fill": "$flower",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -88,
+     "y": -47,
+     "w": 24,
+     "h": 41,
+     "r": 0,
+     "fill": "$frame"
+    },
+    {
+     "shape": "rect",
+     "x": -86,
+     "y": -44,
+     "w": 20,
+     "h": 38,
+     "r": 0,
+     "fill": "$dark",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -91,
+     "y": -6,
+     "w": 30,
+     "h": 4,
+     "r": 0.5,
+     "fill": "$stone"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  },
+  {
+   "id": "door",
+   "joint": [
+    -86,
+    -22.0
+   ],
+   "shapes": [
+    {
+     "shape": "rect",
+     "x": -86,
+     "y": -44,
+     "w": 20,
+     "h": 38,
+     "r": 0,
+     "fill": "$wood"
+    },
+    {
+     "shape": "rect",
+     "x": -82.5,
+     "y": -40,
+     "w": 13,
+     "h": 15,
+     "r": 1,
+     "fill": "$wood.shade",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -82.5,
+     "y": -21,
+     "w": 13,
+     "h": 13,
+     "r": 1,
+     "fill": "$wood.shade",
+     "stroke": "none"
+    },
+    {
+     "shape": "circle",
+     "cx": -70,
+     "cy": -20.0,
+     "r": 1.6,
+     "fill": "$frame",
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "std": "door",
+   "z": 1
+  }
+ ],
+ "line": {
+  "colour": "$line",
+  "width": 2
+ },
+ "asset": {
+  "style": "professional",
+  "id": "house_with_garden",
+  "name": "house with garden",
+  "emoji": "1F3E1",
+  "group": "travel_places",
+  "subgroup": "place-building",
+  "tags": [
+   "house",
+   "home",
+   "garden",
+   "yard",
+   "tree",
+   "hedge",
+   "building",
+   "place"
+  ],
+  "kind": "place",
+  "template": "object_rigid",
+  "size_cm": {
+   "h": 900,
+   "w": 1700
+  },
+  "drawn": "side",
+  "main": "walls",
+  "tier": 1,
+  "aliases": [
+   "home with garden",
+   "house and garden",
+   "cottage with garden"
+  ]
+ },
+ "states": {
+  "closed": {
+   "door": {
+    "scale_x": 1
+   }
+  },
+  "open": {
+   "door": {
+    "scale_x": 0.15
+   }
+  }
+ },
+ "description": "Professional house with garden, front: yellow house with a red gabled roof and chimney, brown door (states closed / open), a leafy tree behind its right corner, a green hedge with pink flowers on a strip of lawn; large scenery (backdrop or far-plane piece); clean clipart at real ratios, eaves with fascia, leaf clumps, box hedge, gloss on the glass.",
+ "units": 2
+}

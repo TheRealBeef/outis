@@ -1,0 +1,550 @@
+{
+ "name": "Gem stone",
+ "kind": "object",
+ "colours": {
+  "gem": "#5ca2d6",
+  "facet": "#a9d3f2",
+  "deep": "#3a7cc4",
+  "glint": "#ffffff",
+  "line": "#22415c"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0,
+    -88.0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -80.0,
+       -88.5
+      ],
+      [
+       -79.88,
+       -89.45
+      ],
+      [
+       -79.52,
+       -90.29
+      ],
+      [
+       -78.91,
+       -91.03
+      ],
+      [
+       -41.09,
+       -126.97
+      ],
+      [
+       -40.32,
+       -127.54
+      ],
+      [
+       -39.45,
+       -127.89
+      ],
+      [
+       -38.5,
+       -128.0
+      ],
+      [
+       38.5,
+       -128.0
+      ],
+      [
+       39.45,
+       -127.89
+      ],
+      [
+       40.32,
+       -127.54
+      ],
+      [
+       41.09,
+       -126.97
+      ],
+      [
+       78.91,
+       -91.03
+      ],
+      [
+       79.52,
+       -90.29
+      ],
+      [
+       79.88,
+       -89.45
+      ],
+      [
+       80.0,
+       -88.5
+      ],
+      [
+       80.0,
+       -87.5
+      ],
+      [
+       79.89,
+       -86.54
+      ],
+      [
+       79.55,
+       -85.68
+      ],
+      [
+       78.98,
+       -84.9
+      ],
+      [
+       0.68,
+       -0.73
+      ],
+      [
+       0.23,
+       -0.41
+      ],
+      [
+       -0.23,
+       -0.41
+      ],
+      [
+       -0.68,
+       -0.73
+      ],
+      [
+       -78.98,
+       -84.9
+      ],
+      [
+       -79.55,
+       -85.68
+      ],
+      [
+       -79.89,
+       -86.54
+      ],
+      [
+       -80.0,
+       -87.5
+      ]
+     ],
+     "fill": "$gem",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -40.0,
+       -128
+      ],
+      [
+       40.0,
+       -128
+      ],
+      [
+       0,
+       -90
+      ]
+     ],
+     "fill": "$facet",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -80,
+       -90
+      ],
+      [
+       -40.0,
+       -128
+      ],
+      [
+       -52.800000000000004,
+       -90
+      ]
+     ],
+     "fill": "$facet",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       52.800000000000004,
+       -90
+      ],
+      [
+       40.0,
+       -128
+      ],
+      [
+       80,
+       -90
+      ]
+     ],
+     "fill": "$gem.shade",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -80,
+       -90
+      ],
+      [
+       80,
+       -90
+      ],
+      [
+       80,
+       -86
+      ],
+      [
+       -80,
+       -86
+      ]
+     ],
+     "fill": "$gem.light",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -80,
+       -86
+      ],
+      [
+       -52.800000000000004,
+       -86
+      ],
+      [
+       0,
+       0
+      ]
+     ],
+     "fill": "$facet",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       10.560000000000002,
+       -86
+      ],
+      [
+       52.800000000000004,
+       -86
+      ],
+      [
+       0,
+       0
+      ]
+     ],
+     "fill": "$gem.shade",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       52.800000000000004,
+       -86
+      ],
+      [
+       80,
+       -86
+      ],
+      [
+       0,
+       0
+      ]
+     ],
+     "fill": "$deep",
+     "smooth": false
+    },
+    {
+     "shape": "ellipse",
+     "cx": -18.0,
+     "cy": -115.84,
+     "rx": 13,
+     "ry": 3.2,
+     "rotate": -8,
+     "fill": "#ffffff",
+     "stroke": "none"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  },
+  {
+   "id": "piece_1",
+   "joint": [
+    -92,
+    -140
+   ],
+   "shapes": [],
+   "parent": "body",
+   "z": 2,
+   "swaps": {
+    "glint": {
+     "shapes": [
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -92.0,
+         -155.0
+        ],
+        [
+         -89.6665476220844,
+         -142.33345237791562
+        ],
+        [
+         -81.2,
+         -140.0
+        ],
+        [
+         -89.6665476220844,
+         -137.66654762208438
+        ],
+        [
+         -92.0,
+         -125.0
+        ],
+        [
+         -94.3334523779156,
+         -137.66654762208438
+        ],
+        [
+         -102.8,
+         -140.0
+        ],
+        [
+         -94.3334523779156,
+         -142.33345237791562
+        ]
+       ],
+       "fill": "$glint",
+       "smooth": false
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "piece_2",
+   "joint": [
+    92,
+    -132
+   ],
+   "shapes": [],
+   "parent": "body",
+   "z": 2,
+   "swaps": {
+    "glint": {
+     "shapes": [
+      {
+       "shape": "poly",
+       "points": [
+        [
+         92.0,
+         -143.0
+        ],
+        [
+         93.71119841047144,
+         -133.71119841047144
+        ],
+        [
+         99.92,
+         -132.0
+        ],
+        [
+         93.71119841047144,
+         -130.28880158952856
+        ],
+        [
+         92.0,
+         -121.0
+        ],
+        [
+         90.28880158952856,
+         -130.28880158952856
+        ],
+        [
+         84.08,
+         -132.0
+        ],
+        [
+         90.28880158952856,
+         -133.71119841047144
+        ]
+       ],
+       "fill": "$glint",
+       "smooth": false
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "piece_3",
+   "joint": [
+    -98,
+    -60
+   ],
+   "shapes": [],
+   "parent": "body",
+   "z": 2,
+   "swaps": {
+    "glint": {
+     "shapes": [
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -98.0,
+         -69.0
+        ],
+        [
+         -96.59992857325064,
+         -61.40007142674936
+        ],
+        [
+         -91.52,
+         -60.0
+        ],
+        [
+         -96.59992857325064,
+         -58.59992857325064
+        ],
+        [
+         -98.0,
+         -51.0
+        ],
+        [
+         -99.40007142674936,
+         -58.59992857325064
+        ],
+        [
+         -104.48,
+         -60.0
+        ],
+        [
+         -99.40007142674936,
+         -61.40007142674936
+        ]
+       ],
+       "fill": "$glint",
+       "smooth": false
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "line": {
+  "colour": "$line",
+  "width": 2
+ },
+ "asset": {
+  "style": "professional",
+  "size_cm": {
+   "h": 1.6,
+   "w": 2.1
+  },
+  "id": "gem_stone",
+  "name": "gem stone",
+  "emoji": "1F48E",
+  "group": "objects",
+  "subgroup": "clothing",
+  "tags": [
+   "gem",
+   "gemstone",
+   "diamond",
+   "jewel",
+   "sapphire",
+   "ruby",
+   "emerald",
+   "treasure",
+   "precious",
+   "sparkle"
+  ],
+  "kind": "object",
+  "template": "object_rigid",
+  "drawn": "side",
+  "main": "gem",
+  "tier": 1,
+  "aliases": [
+   "gem",
+   "diamond",
+   "jewel"
+  ]
+ },
+ "views": {
+  "side": {}
+ },
+ "states": {
+  "plain": {
+   "piece_1": {
+    "swap": "plain"
+   },
+   "piece_2": {
+    "swap": "plain"
+   },
+   "piece_3": {
+    "swap": "plain"
+   }
+  },
+  "sparkle": {
+   "piece_1": {
+    "swap": "glint"
+   },
+   "piece_2": {
+    "swap": "glint"
+   },
+   "piece_3": {
+    "swap": "glint"
+   }
+  }
+ },
+ "variants": {
+  "colour": {
+   "ruby": {
+    "colours": {
+     "gem": "#c94a3f",
+     "facet": "#eba59e",
+     "deep": "#9c3028",
+     "line": "#501d19"
+    }
+   },
+   "emerald": {
+    "colours": {
+     "gem": "#4e9a58",
+     "facet": "#a6d6ad",
+     "deep": "#35723e",
+     "line": "#1f3e23"
+    }
+   },
+   "amethyst": {
+    "colours": {
+     "gem": "#7b5ea8",
+     "facet": "#c4b2e0",
+     "deep": "#5a4383",
+     "line": "#312543"
+    }
+   }
+  }
+ },
+ "description": "Professional cut gem stone seen side-on, table up and the culet point on the ground: brilliant cut at real ratio with a girdle band, toned crown and pavilion facets and a white gloss on the table. States plain / sparkle (three white four-point glints, piece_1-3; ripple, the default motion, swells them in turn). Colour variants ruby, emerald, amethyst. One piece: float / pulse / shake move the whole stone. To hold it, attach it to a character's hand_r (point centre).",
+ "units": 2
+}

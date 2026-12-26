@@ -1,0 +1,349 @@
+{
+ "name": "Placard",
+ "kind": "object",
+ "colours": {
+  "board": "#f9f9f7",
+  "board_shade": "#d9dee5",
+  "board_light": "#ffffff",
+  "wood": "#975f3c",
+  "line": "#4a4f58"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0.0,
+    0.0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -64.0,
+       -175.0
+      ],
+      [
+       -63.67,
+       -176.67
+      ],
+      [
+       -62.67,
+       -177.67
+      ],
+      [
+       -61.0,
+       -178.0
+      ],
+      [
+       61.0,
+       -178.0
+      ],
+      [
+       62.67,
+       -177.67
+      ],
+      [
+       63.67,
+       -176.67
+      ],
+      [
+       64.0,
+       -175.0
+      ],
+      [
+       64.0,
+       -99.0
+      ],
+      [
+       63.67,
+       -97.33
+      ],
+      [
+       62.67,
+       -96.33
+      ],
+      [
+       61.0,
+       -96.0
+      ],
+      [
+       -61.0,
+       -96.0
+      ],
+      [
+       -62.67,
+       -96.33
+      ],
+      [
+       -63.67,
+       -97.33
+      ],
+      [
+       -64.0,
+       -99.0
+      ]
+     ],
+     "fill": "$board",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       59.0,
+       -174.0
+      ],
+      [
+       63.2,
+       -175.8
+      ],
+      [
+       63.2,
+       -97.2
+      ],
+      [
+       -61.8,
+       -97.2
+      ],
+      [
+       -60.0,
+       -101.0
+      ],
+      [
+       59.0,
+       -101.0
+      ]
+     ],
+     "fill": "$board.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -56.0,
+       -172.0
+      ],
+      [
+       -10.24,
+       -172.0
+      ],
+      [
+       -15.36,
+       -167.5
+      ],
+      [
+       -56.0,
+       -167.5
+      ]
+     ],
+     "fill": "$board.light",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  },
+  {
+   "id": "stick",
+   "joint": [
+    0.0,
+    -96.0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -5.0,
+       -126.8
+      ],
+      [
+       -4.78,
+       -127.91
+      ],
+      [
+       -4.11,
+       -128.58
+      ],
+      [
+       -3.0,
+       -128.8
+      ],
+      [
+       3.0,
+       -128.8
+      ],
+      [
+       4.11,
+       -128.58
+      ],
+      [
+       4.78,
+       -127.91
+      ],
+      [
+       5.0,
+       -126.8
+      ],
+      [
+       5.0,
+       -2.0
+      ],
+      [
+       4.78,
+       -0.89
+      ],
+      [
+       4.11,
+       -0.22
+      ],
+      [
+       3.0,
+       0.0
+      ],
+      [
+       -3.0,
+       0.0
+      ],
+      [
+       -4.11,
+       -0.22
+      ],
+      [
+       -4.78,
+       -0.89
+      ],
+      [
+       -5.0,
+       -2.0
+      ]
+     ],
+     "fill": "$wood",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       1.4,
+       -126.8
+      ],
+      [
+       4.0,
+       -126.8
+      ],
+      [
+       4.0,
+       -1.0
+      ],
+      [
+       1.4,
+       -1.0
+      ]
+     ],
+     "fill": "$wood.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -3.6,
+       -90.0
+      ],
+      [
+       -1.0,
+       -90.0
+      ],
+      [
+       -1.0,
+       -43.2
+      ],
+      [
+       -3.6,
+       -43.2
+      ]
+     ],
+     "fill": "$wood.light",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": -1
+  },
+  {
+   "id": "grip",
+   "joint": [
+    0.0,
+    -40.32
+   ],
+   "shapes": [],
+   "parent": "body",
+   "z": 1
+  },
+  {
+   "id": "text",
+   "joint": [
+    0.0,
+    -139.5
+   ],
+   "shapes": [],
+   "parent": "body",
+   "z": 2
+  }
+ ],
+ "line": {
+  "colour": "$line",
+  "width": 2
+ },
+ "asset": {
+  "style": "professional",
+  "size_cm": {
+   "h": 100,
+   "w": 72
+  },
+  "id": "placard",
+  "name": "placard",
+  "emoji": "1FAA7",
+  "group": "objects",
+  "subgroup": "other-object",
+  "tags": [
+   "placard",
+   "sign",
+   "protest",
+   "picket sign",
+   "demonstration",
+   "rally",
+   "banner",
+   "board",
+   "holdable"
+  ],
+  "kind": "object",
+  "template": "object_rigid",
+  "drawn": "side",
+  "main": "board",
+  "tier": 1,
+  "aliases": [
+   "picket sign",
+   "protest sign",
+   "sign on a stick"
+  ],
+  "wear": {
+   "part": "hand_r",
+   "point": "centre",
+   "fit": "held",
+   "self": "grip"
+  }
+ },
+ "views": {
+  "side": {}
+ },
+ "description": "Professional placard (protest / picket sign): a real-ratio foam board with a thin shaded edge, a light sheen on a slim wooden stick with a gloss streak; a blank white board for a message (text slot: the drawing-less text part at the board's centre, about 108 x 62 px of writing area: attach a text element to it). Sway (default) rocks the sign about the stick's foot. Holdable: attach {\"to\": \"<person>\"} puts it in the hand (asset.wear: its drawing-less grip part on the hand_r centre, fit held (its real size against the holder's); attach keys given override it: part hand_l, fit, behind ...); front view on a front-facing person. Standalone it keeps its own drawing.",
+ "units": 2
+}

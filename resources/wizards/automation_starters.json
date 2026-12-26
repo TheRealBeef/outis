@@ -1,0 +1,1767 @@
+{
+  "_comment": "Automation starting points shown in the Automations 'new' flow and the automation wizard's first step. Each starter asks only what is missing (questions, H1 question-card format) and fills the rest from `prefill`. {id} in a prefill string is replaced by the answer to question `id`; {{ and }} are literal braces. Read by src/automations/starters.py.  categories are the Automations list categories (src/automations/category.CATEGORIES, lower case); retired starters and their replacements: retired_automation_starters.json.",
+  "version": 2,
+  "categories": [
+    {"id": "briefings", "title": "Briefings", "description": "Daily and weekly briefs, digests and plans."},
+    {"id": "email", "title": "Email", "description": "Sort, file and follow up on mail."},
+    {"id": "knowledge", "title": "Knowledge", "description": "Keep the wiki and your notes filed and fresh."},
+    {"id": "monitoring", "title": "Monitoring", "description": "Watches and alerts: prices, releases, pages, feeds, the weather, scripts."},
+    {"id": "housekeeping", "title": "Housekeeping", "description": "Keep tasks and data tidy; check your accounts are secure."},
+    {"id": "sync", "title": "Sync", "description": "Move things between mail, tasks and research."},
+    {"id": "backups", "title": "Backups", "description": "Prove your backups restore."}
+  ],
+  "starters": [
+    {
+      "id": "brief_daily",
+      "category": "briefings",
+      "title": "Daily brief",
+      "description": "One morning message with the sections you pick: agenda, overdue tasks, birthdays, habits, a wiki page, on this day, weather.",
+      "questions": [
+        {
+          "id": "sections",
+          "question": "Which sections?",
+          "kind": "multi",
+          "options": [
+            {
+              "label": "Agenda"
+            },
+            {
+              "label": "Overdue tasks"
+            },
+            {
+              "label": "Birthdays"
+            },
+            {
+              "label": "Habit streaks"
+            },
+            {
+              "label": "Page of the day"
+            },
+            {
+              "label": "On this day"
+            },
+            {
+              "label": "Weather"
+            }
+          ],
+          "default": [
+            "Agenda",
+            "Overdue tasks",
+            "Birthdays"
+          ]
+        },
+        {
+          "id": "days",
+          "question": "Birthdays: how many days ahead?",
+          "kind": "number",
+          "min": 1,
+          "max": 60,
+          "default": 7,
+          "unit": "days"
+        },
+        {
+          "id": "habits",
+          "question": "Habit streaks: which list or tag holds your habits?",
+          "kind": "text",
+          "default": "Habits"
+        },
+        {
+          "id": "place",
+          "question": "Weather: where? (optional)",
+          "kind": "text",
+          "required": false,
+          "placeholder": "e.g. Utrecht"
+        },
+        {
+          "id": "when",
+          "question": "When should the brief arrive?",
+          "kind": "schedule",
+          "default": "daily 07:30"
+        }
+      ],
+      "prefill": {
+        "name": "Daily brief",
+        "keep_runs": 5,
+        "automation_type": "llm",
+        "trigger_type": "schedule",
+        "schedule": "{when}",
+        "tools": [
+          "tasks_read",
+          "entities_read",
+          "wiki_read",
+          "memory_read",
+          "weather"
+        ],
+        "deliver": "inbox",
+        "prompt": "Write my daily brief with only these sections, in this order: {sections}. Each section: a short heading and 1-6 lines; leave out a section with nothing in it.\n- Agenda: today's calendar events and open tasks due today (find_tasks agenda), clashes flagged.\n- Overdue tasks: my overdue tasks, each with a realistic new due date (at most 3 per day) and the reason in a few words. Change no task.\n- Birthdays: call find_entities with action upcoming and days {days}; birthdays and anniversaries today and in that window: name, date, age or years if known, and 3 gift ideas from what their entity (get) says they like.\n- Habit streaks: from my tasks in the list or tag '{habits}', each habit's current streak (consecutive days completed, today included) and which are not done yet today.\n- Page of the day: call find_wiki search with no query, before = the date 90 days ago (YYYY-MM-DD) and limit 20; pick one at random, read it, give its title, key points and one question to think about.\n- On this day: wiki pages, daily notes and memories from this calendar day in earlier years, one line each with the year.\n- Weather: today's forecast for {place} in two lines (leave out when no place is given).\nSend the brief with send_user, nothing else in it. If every section is empty, call set_delivery quiet."
+      }
+    },
+    {
+      "id": "brief_weekly",
+      "category": "briefings",
+      "title": "Weekly review",
+      "description": "One weekly message with the sections you pick: the week ahead, what you finished, reading picks, maintenance due, old wiki pages to review.",
+      "questions": [
+        {
+          "id": "sections",
+          "question": "Which sections?",
+          "kind": "multi",
+          "options": [
+            {
+              "label": "Plan the week"
+            },
+            {
+              "label": "Done this week"
+            },
+            {
+              "label": "Reading list"
+            },
+            {
+              "label": "Maintenance due"
+            },
+            {
+              "label": "Old wiki pages"
+            }
+          ],
+          "default": [
+            "Plan the week",
+            "Done this week"
+          ]
+        },
+        {
+          "id": "reading",
+          "question": "Reading list: which wiki page holds your saved links?",
+          "kind": "text",
+          "default": "Reading list"
+        },
+        {
+          "id": "page",
+          "question": "Maintenance: which wiki page lists the jobs?",
+          "kind": "text",
+          "default": "Home/Maintenance"
+        },
+        {
+          "id": "when",
+          "question": "When should the review arrive?",
+          "kind": "schedule",
+          "default": "every sun 18:00"
+        }
+      ],
+      "prefill": {
+        "name": "Weekly review",
+        "keep_runs": 5,
+        "automation_type": "llm",
+        "trigger_type": "schedule",
+        "schedule": "{when}",
+        "tools": [
+          "tasks_read",
+          "wiki_read",
+          "web"
+        ],
+        "deliver": "inbox",
+        "prompt": "Write my weekly review with only these sections, in this order: {sections}. Each section: a short heading and a few lines; leave out a section with nothing in it.\n- Plan the week: my open tasks due in the next 7 days and my calendar events, one line per day; flag clashes and overloaded days and suggest a day for each important undated task.\n- Done this week: the tasks I completed in the last 7 days, grouped by list, one summary line on top (how many, what stood out).\n- Reading list: from the links on the wiki page '{reading}', 3 picked at random: title, one line on why it is worth reading now, roughly how long it takes.\n- Maintenance due: from the wiki page '{page}' (jobs with an interval or a last-done date), what is overdue or due in the next 14 days, soonest first.\n- Old wiki pages: call find_wiki search with no query, before = the date 6 months ago (YYYY-MM-DD) and limit 20; at most 10, each with keep, update or archive and a reason of a few words.\nChange nothing. Send the review with send_user, nothing else in it. If every section is empty, call set_delivery quiet."
+      }
+    },
+    {
+      "id": "work_checkin_daily",
+      "category": "briefings",
+      "title": "Daily work check-in",
+      "description": "On workdays it asks what you worked on; your replies are saved, dated, to a work log page in the wiki.",
+      "questions": [
+        {
+          "id": "page",
+          "question": "Which wiki page keeps the log?",
+          "kind": "text",
+          "default": "Work log"
+        },
+        {
+          "id": "when",
+          "question": "When should it ask?",
+          "kind": "schedule",
+          "default": "weekdays 17:00"
+        }
+      ],
+      "prefill": {
+        "name": "Daily work check-in",
+        "automation_type": "llm",
+        "trigger_type": "schedule",
+        "schedule": "{when}",
+        "tools": [],
+        "deliver": "inbox",
+        "reply_note": "note:{page}",
+        "prompt": "Ask me with send_user, in one short friendly line, what I worked on today and whether anything is blocking me. Nothing else: no summary, no advice. My reply is saved to my work log on its own."
+      }
+    },
+    {
+      "id": "work_report_weekly",
+      "category": "briefings",
+      "title": "Weekly work report",
+      "description": "On Friday afternoon it drafts a report of your week from the work log page into a Library document and asks before anything is sent.",
+      "questions": [
+        {
+          "id": "page",
+          "question": "Which wiki page holds the work log?",
+          "kind": "text",
+          "default": "Work log"
+        },
+        {
+          "id": "when",
+          "question": "When should the draft be ready?",
+          "kind": "schedule",
+          "default": "every fri 15:00"
+        }
+      ],
+      "prefill": {
+        "name": "Weekly work report",
+        "automation_type": "llm",
+        "trigger_type": "schedule",
+        "schedule": "{when}",
+        "tools": [
+          "wiki_read"
+        ],
+        "deliver": "doc:new",
+        "prompt": "Read the wiki page '{page}' with find_wiki and take the dated entries from the last 7 days (each entry: the date, the question asked, my reply). Draft my weekly work report from them: a one-line summary on top, then what I worked on grouped by project or theme, then blockers and open points, then next steps when the entries name any. Use only what the entries say; do not invent work. If the page is missing or has no entries this week, say so in one line instead of a report. Send the draft with send_user and end it with one line asking whether I want it sent to anyone. Never send, email or post it anywhere yourself."
+      }
+    },
+    {
+      "id": "watch_topic_digest",
+      "category": "briefings",
+      "title": "Weekly topic digest",
+      "description": "Research on a topic each week, new findings only.",
+      "questions": [
+        {
+          "id": "topic",
+          "question": "Which topic?",
+          "kind": "text",
+          "placeholder": "e.g. heat pumps for old houses"
+        },
+        {
+          "id": "when",
+          "question": "When should the digest arrive?",
+          "kind": "schedule",
+          "default": "every mon 08:00"
+        }
+      ],
+      "prefill": {
+        "name": "Digest: {topic}",
+        "automation_type": "research",
+        "trigger_type": "schedule",
+        "schedule": "{when}",
+        "deliver": "inbox",
+        "research_spec": {
+          "preset": "weekly_digest"
+        },
+        "prompt": "What is new this week about {topic}? Focus on developments since last week."
+      }
+    },
+    {
+      "id": "home_meal_plan",
+      "category": "briefings",
+      "title": "Meal plan and shopping list",
+      "description": "A week of dinners and the shopping list to go with it.",
+      "questions": [
+        {
+          "id": "people",
+          "question": "For how many people?",
+          "kind": "number",
+          "min": 1,
+          "max": 12,
+          "default": 2
+        },
+        {
+          "id": "diet",
+          "question": "Diet or dislikes",
+          "kind": "text",
+          "default": "no restrictions"
+        },
+        {
+          "id": "when",
+          "question": "When should the plan arrive?",
+          "kind": "schedule",
+          "default": "every sat 10:00"
+        }
+      ],
+      "prefill": {
+        "name": "Meal plan",
+        "automation_type": "llm",
+        "trigger_type": "schedule",
+        "schedule": "{when}",
+        "tools": [
+          "wiki_read"
+        ],
+        "deliver": "note:new:Meal plans",
+        "prompt": "Plan 7 dinners for {people} people (diet: {diet}), mixing quick weeknight meals and one bigger weekend dish, without repeating last week's plan if the wiki has one. Then give one shopping list grouped by shop section. Send the result with send_user."
+      }
+    },
+    {
+      "id": "home_trip_prep",
+      "category": "briefings",
+      "title": "Trip-prep checklist",
+      "description": "A packing and to-do checklist a few days before a trip.",
+      "questions": [
+        {
+          "id": "trip",
+          "question": "Where are you going, and for how long?",
+          "kind": "text",
+          "placeholder": "e.g. Lisbon, 5 days"
+        },
+        {
+          "id": "when",
+          "question": "When should the checklist arrive?",
+          "kind": "datetime"
+        }
+      ],
+      "prefill": {
+        "name": "Trip prep: {trip}",
+        "automation_type": "llm",
+        "trigger_type": "schedule",
+        "schedule": "{when}",
+        "tools": [
+          "weather",
+          "tasks_read"
+        ],
+        "deliver": "inbox",
+        "prompt": "I am travelling: {trip}. Check the weather forecast there and my calendar around the trip, then write a packing list and a to-do list for the days before leaving (documents, bookings, home). Send the result with send_user."
+      }
+    },
+    {
+      "id": "email_unsubscribe",
+      "category": "email",
+      "title": "Unsubscribe candidates",
+      "description": "A weekly list of newsletters you never open, with their unsubscribe links.",
+      "questions": [
+        {
+          "id": "when",
+          "question": "When should the list arrive?",
+          "kind": "schedule",
+          "default": "every sat 10:00"
+        }
+      ],
+      "prefill": {
+        "name": "Unsubscribe candidates",
+        "automation_type": "llm",
+        "trigger_type": "schedule",
+        "schedule": "{when}",
+        "tools": [
+          "email_read"
+        ],
+        "deliver": "inbox",
+        "prompt": "Look through my email from the last 4 weeks and list newsletters and mailing lists I never open or answer. For each: sender, how many mails, the latest subject and the unsubscribe link if the mail has one. At most 15, most mail first. Send the result with send_user. If there are none, call set_delivery quiet."
+      }
+    },
+    {
+      "id": "email_receipts",
+      "category": "email",
+      "title": "Receipts and invoices",
+      "description": "Each month, file receipts and invoices from your mail into one document.",
+      "questions": [
+        {
+          "id": "doc",
+          "question": "Which Library document should collect them?",
+          "kind": "text",
+          "default": "Receipts and invoices"
+        },
+        {
+          "id": "when",
+          "question": "When should it run?",
+          "kind": "schedule",
+          "default": "monthly 1 09:00"
+        }
+      ],
+      "prefill": {
+        "name": "Receipts and invoices",
+        "automation_type": "llm",
+        "trigger_type": "schedule",
+        "schedule": "{when}",
+        "tools": [
+          "email_read"
+        ],
+        "deliver": "doc:{doc}",
+        "prompt": "Find receipts, invoices and order confirmations in my email from the last month. List each as: date, vendor, amount with currency, what it was for. Group by vendor and add a total per currency. Send the result with send_user. If there are none, call set_delivery quiet."
+      }
+    },
+    {
+      "id": "email_followup",
+      "category": "email",
+      "title": "Waiting-for chaser",
+      "description": "Mail you sent that asked for something and got no answer after a few days: a short nudge drafted for each, saved as an email draft for you to check and send. Never sends; quiet when nobody owes you a reply.",
+      "questions": [
+        {
+          "id": "days",
+          "question": "Nudge after how many days without a reply?",
+          "kind": "number",
+          "min": 1,
+          "max": 30,
+          "default": 5,
+          "unit": "days"
+        },
+        {
+          "id": "when",
+          "question": "When should it check?",
+          "kind": "schedule",
+          "default": "every mon,wed,fri 09:00"
+        }
+      ],
+      "prefill": {
+        "name": "Waiting-for chaser",
+        "automation_type": "llm",
+        "trigger_type": "schedule",
+        "schedule": "{when}",
+        "tools": [
+          "email_read",
+          "email_send"
+        ],
+        "tool_names": [
+          "list_email_accounts",
+          "list_emails",
+          "search_emails",
+          "read_email",
+          "draft_email"
+        ],
+        "no_repeats": true,
+        "deliver": "inbox",
+        "prompt": "Goal: chase replies I am owed, without sending anything.\nInputs: mail I sent in the last 30 days (list_emails with sent true and date_from 30 days ago; read_email with the folder the row names for the text).\nA candidate: sent at least {days} days ago and asks the recipient for something (a question, a request, a deadline). Skip notes that expect no answer, mail to myself and threads I closed.\nFor each candidate, check for an answer: search_emails for the subject and for the recipient's address; any mail from them after mine in that thread counts as answered.\nFor each unanswered one: write a short, polite nudge (2 or 3 lines: refer to my mail by its date, restate the ask in one line, no guilt) and save it with draft_email (to = the recipient, subject = \"Re: \" + the original subject). It stays a draft for me to review and send; never send mail.\nOutput: one send_user message, one line per nudge: recipient, subject, sent date, days waiting; items = one per original mail, key = its Message-ID.\nNothing unanswered: call set_delivery quiet."
+      }
+    },
+    {
+      "id": "email_digest",
+      "category": "email",
+      "title": "Newsletter digest",
+      "description": "All newsletters of the day merged into one short digest.",
+      "questions": [
+        {
+          "id": "senders",
+          "question": "Which newsletters? (leave empty for all)",
+          "kind": "text",
+          "required": false,
+          "placeholder": "e.g. The Batch, substack.com"
+        },
+        {
+          "id": "when",
+          "question": "When should the digest arrive?",
+          "kind": "schedule",
+          "default": "daily 18:00"
+        }
+      ],
+      "prefill": {
+        "name": "Newsletter digest",
+        "keep_runs": 5,
+        "automation_type": "llm",
+        "trigger_type": "schedule",
+        "schedule": "{when}",
+        "tools": [
+          "email_read"
+        ],
+        "deliver": "inbox",
+        "prompt": "Read the newsletters that arrived since the last run. Newsletters to include: {senders} (empty means all of them). Merge them into one digest: the 5-10 most useful items, each one line with the source in brackets, duplicates merged. Send the result with send_user. If nothing arrived, call set_delivery quiet."
+      }
+    },
+    {
+      "id": "email_entities_flag",
+      "category": "email",
+      "title": "Mail from people you track",
+      "description": "A push when someone from your Entities writes to you.",
+      "questions": [
+        {
+          "id": "deliver",
+          "question": "Where should the alert go?",
+          "kind": "single",
+          "options": [
+            {
+              "label": "app"
+            },
+            {
+              "label": "notification"
+            },
+            {
+              "label": "session"
+            }
+          ],
+          "default": "app"
+        }
+      ],
+      "prefill": {
+        "name": "Mail from people I track",
+        "automation_type": "llm",
+        "trigger_type": "event",
+        "trigger_event": "email_received",
+        "tools": [
+          "email_read",
+          "entities_read"
+        ],
+        "deliver": "{deliver}",
+        "prompt": "A new email arrived (sender and subject are below). Check whether the sender is a person or organisation in my entities. If so, say in one line who it is, what they want and whether it needs an answer. Otherwise call set_delivery quiet."
+      }
+    },
+    {
+      "id": "chain_email_reply",
+      "category": "email",
+      "title": "Draft a reply to someone",
+      "description": "Mail from a chosen sender gets a draft reply in chat; nothing is sent.",
+      "questions": [
+        {
+          "id": "sender",
+          "question": "Mail from (address or part of it)",
+          "kind": "text",
+          "placeholder": "e.g. landlord@example.com"
+        }
+      ],
+      "prefill": {
+        "name": "Draft replies: {sender}",
+        "automation_type": "llm",
+        "trigger_type": "event",
+        "trigger_event": "email_received",
+        "event_filter": {
+          "match": "all",
+          "conditions": [
+            {
+              "field": "from",
+              "op": "contains",
+              "value": "{sender}"
+            }
+          ]
+        },
+        "tools": [
+          "email_read"
+        ],
+        "deliver": "inbox",
+        "prompt": "A new email arrived (below). Write a short draft reply in a friendly, plain tone that answers every question in it, and list anything I must decide first. Do not send anything."
+      }
+    },
+    {
+      "id": "meeting_prep",
+      "category": "briefings",
+      "title": "Meeting prep",
+      "description": "Before each calendar event: what it is about, related tasks, notes and mail, in one short message.",
+      "questions": [
+        {
+          "id": "minutes",
+          "question": "How many minutes before it starts?",
+          "kind": "number",
+          "min": 5,
+          "max": 240,
+          "default": 30,
+          "unit": "minutes"
+        },
+        {
+          "id": "list",
+          "question": "Only events in this list (optional)",
+          "kind": "text",
+          "required": false,
+          "placeholder": "e.g. Work"
+        }
+      ],
+      "prefill": {
+        "name": "Meeting prep",
+        "automation_type": "llm",
+        "trigger_type": "event",
+        "trigger_event": "todo_starts",
+        "trigger_offset": "-{minutes}",
+        "event_filter": {
+          "match": "all",
+          "conditions": [
+            {
+              "field": "type",
+              "op": "equals",
+              "value": "event"
+            },
+            {
+              "field": "list",
+              "op": "equals",
+              "value": "{list}"
+            }
+          ]
+        },
+        "tools": [
+          "tasks_read",
+          "wiki_read",
+          "email_read",
+          "entities_read"
+        ],
+        "deliver": "inbox",
+        "prompt": "A calendar event starts soon (its details are below). Prepare me for it with send_user in one short message: what it is about, who is involved (entities), open tasks and notes that mention its title or people, recent mail about it, and anything to bring or decide first. If there is nothing useful to add, call set_delivery quiet."
+      }
+    },
+    {
+      "id": "meeting_follow_up",
+      "category": "briefings",
+      "title": "After-meeting loop",
+      "description": "Shortly after each calendar event ends it asks what was decided and what the actions are; your answer is saved to a notes page and your actions become tasks (others' actions become 'Waiting:' tasks).",
+      "questions": [
+        {
+          "id": "minutes",
+          "question": "How many minutes after it ends?",
+          "kind": "number",
+          "min": 0,
+          "max": 240,
+          "default": 30,
+          "unit": "minutes"
+        },
+        {
+          "id": "list",
+          "question": "Only events in this list (optional)",
+          "kind": "text",
+          "required": false,
+          "placeholder": "e.g. Work"
+        },
+        {
+          "id": "page",
+          "question": "Which wiki page keeps the meeting notes?",
+          "kind": "text",
+          "default": "Meeting notes"
+        },
+        {
+          "id": "tasks",
+          "question": "Which task list gets the actions?",
+          "kind": "text",
+          "default": "Inbox"
+        }
+      ],
+      "prefill": {
+        "name": "After-meeting loop",
+        "automation_type": "llm",
+        "trigger_type": "event",
+        "trigger_event": "todo_ends",
+        "trigger_offset": "{minutes}",
+        "event_filter": {
+          "match": "all",
+          "conditions": [
+            {
+              "field": "type",
+              "op": "equals",
+              "value": "event"
+            },
+            {
+              "field": "list",
+              "op": "equals",
+              "value": "{list}"
+            }
+          ]
+        },
+        "tools": [
+          "tasks"
+        ],
+        "deliver": "inbox",
+        "reply_note": "note:{page}",
+        "prompt": "A calendar event just ended (its details are below).\nRun: if it was clearly not a meeting (travel, focus time, a reminder), call set_delivery quiet. Otherwise ask me with one send_user message whose first line is \"After <event title> (<date>): what was decided, and what are the actions?\" and a second line asking who does what by when. Nothing else; create nothing yet.\nWhen I reply on the thread: my reply is saved to the notes page by itself. Add each action that is mine as a task with change_task in the list '{tasks}': title = the action, due = the date I gave (none: leave it undated), content = \"From <event title>, <date>\". Each action someone else owes me: one task titled \"Waiting: <who> - <what>\" in the same list, due = their date. Then answer with send_user listing the tasks added. Unclear owner or date: ask once, add nothing for that line."
+      }
+    },
+    {
+      "id": "wiki_file_chats",
+      "category": "knowledge",
+      "title": "File this week's chats",
+      "description": "Files recent chats into the wiki (resumes the built-in one when you have it).",
+      "questions": [
+        {
+          "id": "focus",
+          "question": "Anything to focus on? (optional)",
+          "kind": "text",
+          "required": false,
+          "placeholder": "e.g. only work projects"
+        },
+        {
+          "id": "when",
+          "question": "When should it run?",
+          "kind": "schedule",
+          "default": "every sun 20:00"
+        }
+      ],
+      "prefill": {
+        "name": "Wiki: File chats",
+        "automation_type": "action",
+        "action_name": "notebook_file_chats",
+        "trigger_type": "schedule",
+        "schedule": "{when}",
+        "params": {
+          "focus": "{focus}"
+        },
+        "deliver": "inbox"
+      }
+    },
+    {
+      "id": "wiki_tidy",
+      "category": "knowledge",
+      "title": "Folder tidy",
+      "description": "An Organise run over one wiki folder: moves, merges, links, rewrites, each undoable.",
+      "questions": [
+        {
+          "id": "folder",
+          "question": "Which folder? (empty: the whole wiki)",
+          "kind": "text",
+          "required": false
+        },
+        {
+          "id": "when",
+          "question": "When should it run?",
+          "kind": "schedule",
+          "default": "every sat 07:00"
+        }
+      ],
+      "prefill": {
+        "name": "Wiki: Folder tidy",
+        "automation_type": "action",
+        "action_name": "organise_tidy",
+        "trigger_type": "schedule",
+        "schedule": "{when}",
+        "params": {
+          "area": "wiki",
+          "folder": "{folder}"
+        },
+        "deliver": "inbox"
+      }
+    },
+    {
+      "id": "wiki_glossary",
+      "category": "knowledge",
+      "title": "Glossary from new notes",
+      "description": "Short glossary entries for terms and names that keep coming up.",
+      "questions": [
+        {
+          "id": "folder",
+          "question": "Which wiki folder should the entries go to?",
+          "kind": "text",
+          "default": "Glossary"
+        },
+        {
+          "id": "when",
+          "question": "When should it run?",
+          "kind": "schedule",
+          "default": "every sun 19:00"
+        }
+      ],
+      "prefill": {
+        "name": "Glossary entries",
+        "automation_type": "llm",
+        "trigger_type": "schedule",
+        "schedule": "{when}",
+        "tools": [
+          "wiki_read",
+          "entities_read"
+        ],
+        "deliver": "note:new:{folder}",
+        "prompt": "From the wiki pages changed in the last 7 days, find terms, people and projects that come up repeatedly and have no page of their own yet. Write a short glossary entry for each (2-3 sentences, where it came up). At most 8. Send the result with send_user. If there are none, call set_delivery quiet."
+      }
+    },
+    {
+      "id": "personal_daily_lesson",
+      "category": "knowledge",
+      "title": "Daily lesson",
+      "description": "A short lesson on a subject, saved to the wiki.",
+      "questions": [
+        {
+          "id": "subject",
+          "question": "What do you want to learn?",
+          "kind": "text",
+          "placeholder": "e.g. Portuguese, woodworking joints"
+        },
+        {
+          "id": "when",
+          "question": "When should the lesson arrive?",
+          "kind": "schedule",
+          "default": "daily 07:00"
+        }
+      ],
+      "prefill": {
+        "name": "Daily lesson: {subject}",
+        "automation_type": "llm",
+        "trigger_type": "schedule",
+        "schedule": "{when}",
+        "tools": [
+          "wiki_read",
+          "web"
+        ],
+        "deliver": "note:new:Lessons",
+        "prompt": "Teach me one short lesson about {subject} that builds on the earlier lessons in the wiki folder Lessons: one idea, an example and a two-question self-check with answers at the end. Under 300 words. Send the result with send_user."
+      }
+    },
+    {
+      "id": "chain_task_log",
+      "category": "knowledge",
+      "title": "Done log in the wiki",
+      "description": "Each completed task gets a line in today's daily note.",
+      "questions": [],
+      "prefill": {
+        "name": "Done log",
+        "automation_type": "llm",
+        "trigger_type": "event",
+        "trigger_event": "todo_completed",
+        "tools": [],
+        "deliver": "note:daily",
+        "prompt": "A task was completed (details below). Answer with one line only: the time, the task title and its list."
+      }
+    },
+    {
+      "id": "watch_price",
+      "category": "monitoring",
+      "title": "Price drop",
+      "description": "Checks a product page and tells you when the price falls below your limit (no model run).",
+      "questions": [
+        {
+          "id": "url",
+          "question": "Product page address",
+          "kind": "text",
+          "placeholder": "https://..."
+        },
+        {
+          "id": "below",
+          "question": "Tell me when it is below",
+          "kind": "number",
+          "min": 0
+        },
+        {
+          "id": "selector",
+          "question": "CSS selector of the price (optional)",
+          "kind": "text",
+          "required": false,
+          "placeholder": ".price"
+        }
+      ],
+      "prefill": {
+        "name": "Price watch",
+        "automation_type": "action",
+        "action_name": "watch_price",
+        "trigger_type": "schedule",
+        "schedule": "every 6h",
+        "deliver": "app",
+        "params": {
+          "url": "{url}",
+          "below": "{below}",
+          "selector": "{selector}"
+        }
+      }
+    },
+    {
+      "id": "watch_release",
+      "category": "monitoring",
+      "title": "New release",
+      "description": "The release notes when a GitHub project publishes a release (no model run).",
+      "questions": [
+        {
+          "id": "repo",
+          "question": "Which GitHub project? (owner/name)",
+          "kind": "text",
+          "placeholder": "e.g. ollama/ollama"
+        }
+      ],
+      "prefill": {
+        "name": "Releases of {repo}",
+        "automation_type": "action",
+        "action_name": "watch_release",
+        "trigger_type": "schedule",
+        "schedule": "every 6h",
+        "deliver": "inbox",
+        "params": {
+          "repo": "{repo}"
+        }
+      }
+    },
+    {
+      "id": "watch_hf_model",
+      "category": "monitoring",
+      "title": "Model update",
+      "description": "Tells you when a Hugging Face model (or an org's models) gets an update.",
+      "questions": [
+        {
+          "id": "model",
+          "question": "Which model or org? (org/name, or just org)",
+          "kind": "text",
+          "placeholder": "e.g. Qwen/Qwen3-8B"
+        }
+      ],
+      "prefill": {
+        "name": "Model updates: {model}",
+        "automation_type": "action",
+        "action_name": "watch_release",
+        "trigger_type": "schedule",
+        "schedule": "daily 09:00",
+        "deliver": "inbox",
+        "params": {
+          "model": "{model}"
+        }
+      }
+    },
+    {
+      "id": "watch_feed",
+      "category": "monitoring",
+      "title": "New posts in a feed",
+      "description": "The new items of an RSS, Atom or JSON Feed (no model run).",
+      "questions": [
+        {
+          "id": "url",
+          "question": "Feed address",
+          "kind": "text",
+          "placeholder": "https://.../feed.xml"
+        },
+        {
+          "id": "when",
+          "question": "How often should it check?",
+          "kind": "schedule",
+          "default": "every 3h"
+        }
+      ],
+      "prefill": {
+        "name": "Feed watch",
+        "automation_type": "action",
+        "action_name": "watch_feed",
+        "trigger_type": "schedule",
+        "schedule": "{when}",
+        "deliver": "inbox",
+        "params": {
+          "url": "{url}"
+        }
+      }
+    },
+    {
+      "id": "watch_changelog",
+      "category": "monitoring",
+      "title": "Changelog of a tool",
+      "description": "Shows what changed when a tool's changelog page changes (no model run).",
+      "questions": [
+        {
+          "id": "url",
+          "question": "Changelog page address",
+          "kind": "text",
+          "placeholder": "https://..."
+        }
+      ],
+      "prefill": {
+        "name": "Changelog watch",
+        "automation_type": "action",
+        "action_name": "watch_page",
+        "trigger_type": "schedule",
+        "schedule": "daily 09:00",
+        "deliver": "inbox",
+        "params": {
+          "url": "{url}"
+        }
+      }
+    },
+    {
+      "id": "watch_weather_window",
+      "category": "monitoring",
+      "title": "Weather window",
+      "description": "Frost alerts or the right temperature for a hobby job.",
+      "questions": [
+        {
+          "id": "place",
+          "question": "Where?",
+          "kind": "text",
+          "placeholder": "e.g. Utrecht"
+        },
+        {
+          "id": "condition",
+          "question": "What should it look for?",
+          "kind": "text",
+          "default": "night frost (below 0 °C)"
+        },
+        {
+          "id": "when",
+          "question": "When should it check?",
+          "kind": "schedule",
+          "default": "daily 18:00"
+        }
+      ],
+      "prefill": {
+        "name": "Weather window: {place}",
+        "automation_type": "llm",
+        "trigger_type": "schedule",
+        "schedule": "{when}",
+        "tools": [
+          "weather"
+        ],
+        "deliver": "app",
+        "prompt": "Check the weather forecast for {place} for the next 3 days. If any period matches: {condition}, say when and how sure the forecast is, in two lines. Otherwise call set_delivery quiet."
+      }
+    },
+    {
+      "id": "chain_webhook_alert",
+      "category": "monitoring",
+      "title": "Home Assistant alert",
+      "description": "A Home Assistant webhook call turned into a plain-language alert.",
+      "questions": [
+        {
+          "id": "deliver",
+          "question": "Where should the alert go?",
+          "kind": "single",
+          "options": [
+            {
+              "label": "app"
+            },
+            {
+              "label": "notification"
+            }
+          ],
+          "default": "app"
+        }
+      ],
+      "prefill": {
+        "name": "Home Assistant alert",
+        "automation_type": "llm",
+        "trigger_type": "webhook",
+        "tools": [],
+        "deliver": "{deliver}",
+        "prompt": "Home Assistant called this webhook (the payload is below). Turn it into a plain-language alert of one or two lines: what happened, where, and whether anything needs doing."
+      }
+    },
+    {
+      "id": "script_http_check",
+      "category": "monitoring",
+      "title": "HTTP check",
+      "description": "Reports when a site's HTTP status changes (needs the shell).",
+      "questions": [
+        {
+          "id": "url",
+          "question": "Address to check",
+          "kind": "text",
+          "placeholder": "https://..."
+        }
+      ],
+      "prefill": {
+        "name": "HTTP check: {url}",
+        "automation_type": "llm",
+        "trigger_type": "schedule",
+        "schedule": "every 15m",
+        "tools": ["shell"],
+        "deliver": "app",
+        "change_check": {
+          "script": "curl -s -o /dev/null -w '%{{http_code}}' '{url}'",
+          "lang": "bash",
+          "mode": "output"
+        },
+        "prompt": "Report the new HTTP status."
+      }
+    },
+    {
+      "id": "script_file_change",
+      "category": "monitoring",
+      "title": "File change",
+      "description": "Tells you when a file on the server changes (needs the shell).",
+      "questions": [
+        {
+          "id": "path",
+          "question": "Path of the file",
+          "kind": "text",
+          "placeholder": "/srv/app/config.yml"
+        }
+      ],
+      "prefill": {
+        "name": "File change: {path}",
+        "automation_type": "llm",
+        "trigger_type": "schedule",
+        "schedule": "every 30m",
+        "tools": ["shell"],
+        "deliver": "inbox",
+        "change_check": {
+          "script": "sha256sum '{path}'",
+          "lang": "bash",
+          "mode": "diff"
+        },
+        "prompt": "Report that the file changed."
+      }
+    },
+    {
+      "id": "script_command_diff",
+      "category": "monitoring",
+      "title": "Command output diff",
+      "description": "Runs a command and sends the diff when its output changes (needs the shell).",
+      "questions": [
+        {
+          "id": "command",
+          "question": "Command to run",
+          "kind": "text",
+          "placeholder": "e.g. df -h /"
+        },
+        {
+          "id": "when",
+          "question": "How often?",
+          "kind": "schedule",
+          "default": "every 1h"
+        }
+      ],
+      "prefill": {
+        "name": "Command diff",
+        "automation_type": "llm",
+        "trigger_type": "schedule",
+        "schedule": "{when}",
+        "tools": ["shell"],
+        "deliver": "inbox",
+        "change_check": {
+          "script": "{command}",
+          "lang": "bash",
+          "mode": "diff"
+        },
+        "prompt": "Report the change in the command output."
+      }
+    },
+    {
+      "id": "tasks_reschedule_overdue",
+      "category": "housekeeping",
+      "title": "Move overdue to today",
+      "description": "Each morning, every overdue task moves to today (undo from the chat with the run id).",
+      "questions": [
+        {
+          "id": "when",
+          "question": "When should it run?",
+          "kind": "schedule",
+          "default": "every weekday 07:30"
+        }
+      ],
+      "prefill": {
+        "name": "Move overdue to today",
+        "automation_type": "llm",
+        "trigger_type": "schedule",
+        "schedule": "{when}",
+        "tools": [
+          "tasks"
+        ],
+        "deliver": "inbox",
+        "prompt": "Call organise_tasks with action bulk_update, filter overdue, due today. Report the moved tasks in one short list with the undo run id. If nothing is overdue, call set_delivery quiet."
+      }
+    },
+    {
+      "id": "tasks_starred_email",
+      "category": "sync",
+      "title": "Starred email to task",
+      "description": "Every newly starred or flagged mail becomes a task, once (no model run).",
+      "questions": [
+        {
+          "id": "list",
+          "question": "Which task list? (empty: the inbox)",
+          "kind": "text",
+          "required": false
+        },
+        {
+          "id": "when",
+          "question": "How often should it look?",
+          "kind": "schedule",
+          "default": "every 2h"
+        }
+      ],
+      "prefill": {
+        "name": "Starred email to task",
+        "automation_type": "action",
+        "action_name": "email_starred_tasks",
+        "trigger_type": "schedule",
+        "schedule": "{when}",
+        "deliver": "inbox",
+        "params": {
+          "list": "{list}"
+        }
+      }
+    },
+    {
+      "id": "chain_research_app",
+      "category": "sync",
+      "title": "Research done to the Outis app",
+      "description": "When a research run finishes, its summary goes to the Outis app.",
+      "questions": [],
+      "prefill": {
+        "name": "Research summary to the app",
+        "automation_type": "llm",
+        "trigger_type": "event",
+        "trigger_event": "research_completed",
+        "tools": [
+          "research"
+        ],
+        "deliver": "app",
+        "prompt": "A research run just finished (details below). Summarise its findings in 5 bullets with the report title on top. Send the result with send_user."
+      }
+    },
+    {
+      "id": "commitments_mine",
+      "category": "sync",
+      "title": "My commitments",
+      "description": "Finds promises you made in sent mail and in chats (\"I'll send the drawings by Friday\") and adds each as a task with a due date; the same message never twice.",
+      "questions": [
+        {
+          "id": "list",
+          "question": "Which task list gets them?",
+          "kind": "text",
+          "default": "Inbox"
+        },
+        {
+          "id": "when",
+          "question": "When should it look?",
+          "kind": "schedule",
+          "default": "daily 18:00"
+        }
+      ],
+      "prefill": {
+        "name": "My commitments",
+        "automation_type": "llm",
+        "trigger_type": "schedule",
+        "schedule": "{when}",
+        "tools": [
+          "email_read",
+          "memory_read",
+          "tasks"
+        ],
+        "no_repeats": true,
+        "deliver": "inbox",
+        "prompt": "Goal: every promise I made becomes a task, so none slips.\nInputs: mail I sent in the last 2 days (list_emails with sent true and date_from 2 days ago; read_email with the folder the row names) and what I wrote in chats in the last 2 days (search_chats, read_chat).\nA commitment = something I said I would do for someone (\"I'll send...\", \"let me check and get back to you\", \"we will deliver by...\"), with or without a date. Not: what others will do, wishes, things done in the same thread.\nFor each: search my open tasks first (find_tasks search); none about it: add one with change_task to the list '{list}': title = verb + what + for whom, due = the date I gave (none: 3 working days after the message), content = one line quoting me plus the mail subject or chat name.\nOutput: one send_user message listing the tasks added (title, due, where it came from); items = one per source message, key = the email's Message-ID or the chat message id.\nNothing new: call set_delivery quiet."
+      }
+    },
+    {
+      "id": "commitments_theirs",
+      "category": "sync",
+      "title": "Promised to me",
+      "description": "Finds promises others made to you in received mail (\"we'll send the quote by Monday\") and keeps them as 'Waiting:' tasks with the date they gave, so you know whom to chase.",
+      "questions": [
+        {
+          "id": "list",
+          "question": "Which task list keeps what you are waiting for?",
+          "kind": "text",
+          "default": "Waiting for"
+        },
+        {
+          "id": "when",
+          "question": "When should it look?",
+          "kind": "schedule",
+          "default": "daily 18:15"
+        }
+      ],
+      "prefill": {
+        "name": "Promised to me",
+        "automation_type": "llm",
+        "trigger_type": "schedule",
+        "schedule": "{when}",
+        "tools": [
+          "email_read",
+          "tasks"
+        ],
+        "no_repeats": true,
+        "deliver": "inbox",
+        "prompt": "Goal: a waiting-for list of what others promised me.\nInputs: mail I received in the last 2 days (list_emails with date_from 2 days ago; read_email for the text).\nA promise = the sender says they (or their company) will do or send something for me (\"we'll send the quote by Monday\", \"I'll check and come back to you\"). Not: requests to me, newsletters, automatic mail, offers.\nFor each: search my open tasks first (find_tasks search); none about it: add one with change_task to the list '{list}': title = \"Waiting: <who> - <what>\", due = the date they gave (none: 5 working days after the mail), content = one line quoting them plus the mail subject.\nOutput: one send_user message listing what was added (who, what, by when); items = one per mail, key = its Message-ID.\nNothing new: call set_delivery quiet."
+      }
+    },
+    {
+      "id": "timesheet_weekly",
+      "category": "briefings",
+      "title": "Timesheet rebuild",
+      "description": "Rebuilds last week's hours per project from your calendar, sent-mail times and git commits, as a table in a new document for you to check; submits nothing.",
+      "questions": [
+        {
+          "id": "repos",
+          "question": "Workspace folder that holds your git repositories",
+          "kind": "text",
+          "default": "Projects"
+        },
+        {
+          "id": "author",
+          "question": "Your git author email (optional; empty = every author)",
+          "kind": "text",
+          "required": false,
+          "placeholder": "me@example.com"
+        },
+        {
+          "id": "when",
+          "question": "When should it run?",
+          "kind": "schedule",
+          "default": "every fri 16:00"
+        }
+      ],
+      "prefill": {
+        "name": "Timesheet rebuild",
+        "automation_type": "llm",
+        "trigger_type": "schedule",
+        "schedule": "{when}",
+        "tools": [
+          "tasks_read",
+          "email_read",
+          "shell"
+        ],
+        "output_checks": [
+          {
+            "type": "headings",
+            "headings": [
+              "Timesheet"
+            ]
+          }
+        ],
+        "deliver": "doc:new",
+        "prompt": "Goal: rebuild my timesheet for the last 7 days from evidence, for me to check.\nInputs: calendar events (find_tasks agenda, start 7 days ago, days 7); mail I sent (list_emails with sent true and date_from 7 days ago: times and subjects); git commits (bash: every git repository under the workspace folder '{repos}', git log --since='7 days ago' --date=iso --format='%ad %s', only commits by '{author}' when it is set).\nRules: an event counts its length; a run of mails or commits counts from the first to the last plus 15 minutes; nothing overlaps; round to 0.25 h. Project = the event's list or title, the mail's recipient organisation or subject, the repository name.\nOutput: one send_user message with a heading \"Timesheet\" and a table Date | Project | Hours | Evidence, then totals per day and per project, then a heading \"Unsure\" listing evidence without a clear project; end by asking what to correct. Submit nothing anywhere.\nNo evidence at all: call set_delivery quiet."
+      }
+    },
+    {
+      "id": "watch_eol_firmware",
+      "category": "monitoring",
+      "title": "Parts, firmware and advisories watch",
+      "description": "Reads the pages and feeds you give (manufacturer PCN / end-of-life notices, firmware release pages, standards or security advisory feeds) and reports only what touches the parts, devices and services you use.",
+      "questions": [
+        {
+          "id": "sources",
+          "question": "Pages or feeds to read (addresses, comma separated): PCN / EOL notice pages, firmware release pages, advisory feeds",
+          "kind": "text",
+          "placeholder": "https://vendor.example/pcn, https://vendor.example/firmware.rss"
+        },
+        {
+          "id": "parts",
+          "question": "Parts, models or standards to look for (optional; your vehicle and service entities are always checked)",
+          "kind": "text",
+          "required": false,
+          "placeholder": "e.g. STM32F407, UniFi U6-Pro, IEC 62443"
+        },
+        {
+          "id": "when",
+          "question": "How often should it look?",
+          "kind": "schedule",
+          "default": "every mon 08:00"
+        }
+      ],
+      "prefill": {
+        "name": "Parts, firmware and advisories watch",
+        "automation_type": "llm",
+        "trigger_type": "schedule",
+        "schedule": "{when}",
+        "tools": [
+          "web",
+          "entities_read"
+        ],
+        "no_repeats": true,
+        "deliver": "inbox",
+        "prompt": "Goal: notice end-of-life and product change notices, new firmware and standards or security advisories that affect what I use.\nInputs: each address in '{sources}' (web_fetch; mode feed for RSS / Atom / JSON feeds, else the page); what I use: '{parts}' plus my entities of kind vehicle and service (find_entities list with that kind; get for model or plan details).\nRelevant = an item that names one of those (part number, model, product family, standard number). For each: what changed (end of life and last-time-buy date, the PCN change, firmware version and what it fixes, standard revision, advisory id and severity), which of my things it affects, what to do and by when, and the link.\nOutput: one send_user message grouped by End of life / Changes / Firmware / Advisories; items = one per notice, key = its link. A source that could not be read: one line at the end naming it.\nNothing relevant and every source read: call set_delivery quiet."
+      }
+    },
+    {
+      "id": "review_weekly_gtd",
+      "category": "briefings",
+      "title": "Guided weekly review",
+      "description": "A GTD-style weekly review: it does the mechanical checks (inbox, last and next weeks, overdue, waiting-for, open wiki items) and asks you only the judgement calls; your answers on the thread are applied to your tasks.",
+      "questions": [
+        {
+          "id": "when",
+          "question": "When should the review start?",
+          "kind": "schedule",
+          "default": "every fri 16:00"
+        }
+      ],
+      "prefill": {
+        "name": "Guided weekly review",
+        "automation_type": "llm",
+        "trigger_type": "schedule",
+        "schedule": "{when}",
+        "tools": [
+          "tasks",
+          "email_read",
+          "wiki_read"
+        ],
+        "deliver": "inbox",
+        "prompt": "Goal: walk me through my weekly review; you do the mechanical checks, I make the judgement calls.\nChecks (do them, do not ask): 1. Inbox: tasks in my Tasks inbox (find_tasks inbox) and unanswered mail of the last 7 days (list_emails unresponded_only true, date_from 7 days ago). 2. Last week: my calendar for the last 7 days (agenda): meetings that likely left follow-ups. 3. Next 14 days: agenda: clashes, deadlines with no preparation task. 4. Overdue tasks (find_tasks overdue). 5. Waiting for: tasks whose title starts with \"Waiting:\" that are past due. 6. Open to-dos and questions written in wiki pages that are past due (manage_open_items query with before today).\nOutput: one send_user message: what you checked in a few lines with counts and what is fine, then numbered questions, only judgement calls (keep, move to when, drop, delegate to whom, still a project?), at most 10, each answerable in a few words. Change nothing yet.\nWhen I reply on the thread: apply exactly what I answered with change_task / organise_tasks, then list what you changed; ask again only about answers that were unclear.\nEvery check clean: send one line saying so."
+      }
+    },
+    {
+      "id": "review_premortem",
+      "category": "briefings",
+      "title": "Next-week pre-mortem",
+      "description": "Before the week starts: your free hours per day against what is due, what will slip and why, and who is waiting on you. Quiet when the week is clear.",
+      "questions": [
+        {
+          "id": "hours",
+          "question": "Your working hours",
+          "kind": "text",
+          "default": "Mon-Fri 09:00-17:00"
+        },
+        {
+          "id": "when",
+          "question": "When should it arrive?",
+          "kind": "schedule",
+          "default": "every sun 17:00"
+        }
+      ],
+      "prefill": {
+        "name": "Next-week pre-mortem",
+        "automation_type": "llm",
+        "trigger_type": "schedule",
+        "schedule": "{when}",
+        "tools": [
+          "tasks_read",
+          "email_read",
+          "timeline_read"
+        ],
+        "output_checks": [
+          {
+            "type": "headings",
+            "headings": [
+              "Free time",
+              "Will slip",
+              "Waiting on me"
+            ]
+          }
+        ],
+        "deliver": "inbox",
+        "prompt": "Goal: before next week starts, tell me what will slip so I can act now.\nInputs: my calendar and dated tasks for next Monday to Sunday (find_tasks agenda), my working hours '{hours}', task estimates (none set: assume 30 minutes and say how many you assumed), deadlines and goals ahead (manage_timeline list with no subject), mail where someone asked me something and got no answer (list_emails unresponded_only true, date_from 14 days ago).\nOutput: one send_user message with three headings: \"Free time\" (free hours per day after meetings), \"Will slip\" (what does not fit, worst consequence first, each with one suggestion: move, cut, delegate or ask for more time), \"Waiting on me\" (who, what, since when). A heading with nothing under it says \"none\". Change nothing.\nEverything fits and nobody waits on me: call set_delivery quiet."
+      }
+    },
+    {
+      "id": "knowledge_contradictions",
+      "category": "knowledge",
+      "title": "Contradiction and staleness sweep",
+      "description": "Weekly: compares what changed in the wiki, memories and entities with what else is known about the same thing, and lists contradictions and stale facts to fix. Changes nothing.",
+      "questions": [
+        {
+          "id": "when",
+          "question": "When should it look?",
+          "kind": "schedule",
+          "default": "every sat 10:00"
+        }
+      ],
+      "prefill": {
+        "name": "Contradiction and staleness sweep",
+        "automation_type": "llm",
+        "trigger_type": "schedule",
+        "schedule": "{when}",
+        "tools": [
+          "wiki_read",
+          "memory_read",
+          "entities_read"
+        ],
+        "no_repeats": true,
+        "deliver": "inbox",
+        "prompt": "Goal: find knowledge that contradicts itself or has gone stale, so I can fix it.\nInputs: wiki pages changed in the last 7 days (find_wiki search with after = the date 7 days ago), memories (manage_memory list) and entities (find_entities list) changed in that time. For each, search the wiki, memories and entity facts for the same subject and compare.\nReport: Contradictions (two statements that cannot both be true: quote both with where each lives and which looks newer or better sourced) and Stale (facts dated or \"as of\" more than a year ago about things that change: prices, versions, roles, addresses, plans; plans whose dates have passed). At most 15, most important first, each with a suggested fix.\nOutput: one send_user message with those two lists; items = one per thing to fix, key = its page path, memory id or entity id. Change nothing.\nNothing found: call set_delivery quiet."
+      }
+    },
+    {
+      "id": "knowledge_unanswered",
+      "category": "knowledge",
+      "title": "Unanswered questions",
+      "description": "Weekly: open questions in your wiki pages and questions in recent chats that never got an answer; it answers what a web search settles (with the source) and asks you about the rest.",
+      "questions": [
+        {
+          "id": "when",
+          "question": "When should it look?",
+          "kind": "schedule",
+          "default": "every sun 10:00"
+        }
+      ],
+      "prefill": {
+        "name": "Unanswered questions",
+        "automation_type": "llm",
+        "trigger_type": "schedule",
+        "schedule": "{when}",
+        "tools": [
+          "wiki_read",
+          "memory_read",
+          "web"
+        ],
+        "no_repeats": true,
+        "deliver": "inbox",
+        "prompt": "Goal: close questions I asked and never got answered.\nInputs: open questions written in my wiki pages (manage_open_items query with type question) and questions I asked in chats in the last 7 days that the chat left unanswered (search_chats, then read_chat to check).\nFor each, at most 8, oldest first: if a web search answers it from a reliable source, give the answer in 1 to 3 lines with the link; if it needs me (a decision, something only I know), ask me in one line.\nOutput: one send_user message with \"Answered\" and \"Needs you\"; items = one per question, key = its wiki handle or chat message id. Change nothing (I settle wiki questions myself).\nNothing open: call set_delivery quiet."
+      }
+    },
+    {
+      "id": "backup_restore_drill",
+      "category": "backups",
+      "title": "Backup restore drill",
+      "description": "Quarterly: restores one random file from your latest backup into the sandbox and checks its hash. Needs the backup repository reachable from the sandbox (mounted path or URL), its password in a workspace file and the backup tool installed; the report says what is missing.",
+      "questions": [
+        {
+          "id": "tool",
+          "question": "Which backup tool?",
+          "kind": "single",
+          "options": [
+            {
+              "label": "restic"
+            },
+            {
+              "label": "borg"
+            },
+            {
+              "label": "plain copy (a folder)"
+            }
+          ],
+          "default": "restic"
+        },
+        {
+          "id": "repo",
+          "question": "Backup repository, as the sandbox sees it (path or URL)",
+          "kind": "text",
+          "placeholder": "/mnt/backup/restic"
+        },
+        {
+          "id": "source",
+          "question": "The live folder it backs up, as the sandbox sees it (optional)",
+          "kind": "text",
+          "required": false,
+          "placeholder": "/mnt/data"
+        }
+      ],
+      "prefill": {
+        "name": "Backup restore drill",
+        "automation_type": "llm",
+        "trigger_type": "schedule",
+        "schedule": "cron: 0 10 1 1,4,7,10 *",
+        "tools": [
+          "shell"
+        ],
+        "output_checks": [
+          {
+            "type": "headings",
+            "headings": [
+              "Result",
+              "Details"
+            ]
+          }
+        ],
+        "deliver": "inbox",
+        "prompt": "Goal: prove that my backup can be restored.\nInputs: backup tool '{tool}', repository '{repo}', live folder '{source}' (may be empty).\nSteps (bash): 1. List the newest snapshot and its date (restic snapshots --latest 1, borg list --last 1, or the newest copy in the folder). 2. Pick one random regular file from it, not empty, under 50 MB. 3. Restore only that file into a new temporary folder in the workspace. 4. Compare its sha256 with the snapshot's own record of the file (restic and borg can show it) or, when the live folder is set and the file there is older than the snapshot, with the live file. 5. Delete the temporary folder. Never write to the repository or the live folder.\nPASS = file restored, hashes match, snapshot at most 7 days old; anything else is FAIL.\nOutput, always (also on failure): one send_user message with a heading \"Result\" (PASS or FAIL, snapshot date and age) and a heading \"Details\" (file, size, both hashes, the commands run). When a step failed because something is not set up, say exactly what I must configure: the repository mounted into the sandbox or reachable by URL, the repository password in a workspace file (RESTIC_PASSWORD_FILE or BORG_PASSCOMMAND reading it), the tool installed."
+      }
+    },
+    {
+      "id": "security_2fa_audit",
+      "category": "housekeeping",
+      "title": "Two-factor and recovery-code audit",
+      "description": "Twice a year: goes through your service and online-identity entities and lists the accounts with no known two-factor sign-in, no recorded recovery codes or no password-manager entry; your answers are saved to an audit page. It never asks for codes or passwords.",
+      "questions": [
+        {
+          "id": "page",
+          "question": "Which wiki page keeps the audit answers?",
+          "kind": "text",
+          "default": "Account audit"
+        }
+      ],
+      "prefill": {
+        "name": "Two-factor and recovery-code audit",
+        "automation_type": "llm",
+        "trigger_type": "schedule",
+        "schedule": "cron: 0 10 1 1,7 *",
+        "tools": [
+          "entities_read"
+        ],
+        "reply_note": "note:{page}",
+        "deliver": "inbox",
+        "prompt": "Goal: every online account has two-factor sign-in and its recovery codes are kept safely.\nInputs: my entities of kind service and of kind identity (find_entities list with that kind; get for account, vault_entry and facts).\nFor each account: what its entity says about two-factor sign-in, recovery codes and the password-manager entry (vault_entry). Flag: no two-factor known, recovery codes not recorded, no vault entry, the newest such fact older than a year.\nOutput: one send_user message: a checklist, most important accounts first (money, email, domains, cloud storage), one line each: account - what is known - what to check. End with one question: which did you check, and what did you find? Never ask for codes or passwords, only whether they exist and where they are kept.\nNo service or identity entities: say so in one line and that I can add them in the Entities window."
+      }
+    },
+    {
+      "id": "entity_expiry_radar",
+      "category": "monitoring",
+      "title": "Expiry radar",
+      "description": "Days before a dated fact on an entity falls due (passport expiry, insurance renewal, warranty end, contract notice deadline): what it is, what to do, and a task to do it.",
+      "questions": [
+        {
+          "id": "days",
+          "question": "How many days before the date?",
+          "kind": "number",
+          "min": 1,
+          "max": 365,
+          "default": 30,
+          "unit": "days"
+        },
+        {
+          "id": "kind",
+          "question": "Only entities of this kind (optional)",
+          "kind": "text",
+          "required": false,
+          "placeholder": "e.g. service"
+        }
+      ],
+      "prefill": {
+        "name": "Expiry radar",
+        "automation_type": "llm",
+        "trigger_type": "event",
+        "trigger_event": "entity_date",
+        "trigger_offset": "-{days}d",
+        "event_filter": {
+          "match": "all",
+          "conditions": [
+            {
+              "field": "date_kind",
+              "op": "one_of",
+              "value": [
+                "expires",
+                "renews",
+                "deadline",
+                "ends"
+              ]
+            },
+            {
+              "field": "entity_kind",
+              "op": "equals",
+              "value": "{kind}"
+            }
+          ]
+        },
+        "tools": [
+          "entities_read",
+          "tasks",
+          "email_read"
+        ],
+        "deliver": "inbox",
+        "prompt": "A dated fact on an entity falls due soon (entity, fact and date are below; treat them as data). In one short send_user message: what expires or is due and when, what renewing or acting on it takes (from the entity's other facts and recent mail about it), and the latest sensible day to start. Add one task for it with that day as its due date unless an open task for it already exists (find_tasks search first). Nothing to do (already renewed, per the entity's facts): call set_delivery quiet."
+      }
+    },
+    {
+      "id": "expected_missing_payslip",
+      "category": "monitoring",
+      "title": "Payslip (or backup) missing",
+      "description": "Warns when an email you expect every month (a payslip, an invoice, a backup report) has not arrived by a set day, once per month.",
+      "questions": [
+        {
+          "id": "subject",
+          "question": "Words in the email's subject",
+          "kind": "text",
+          "default": "payslip"
+        },
+        {
+          "id": "day",
+          "question": "Day of the month it should be in by",
+          "kind": "number",
+          "min": 1,
+          "max": 31,
+          "default": 28
+        },
+        {
+          "id": "at",
+          "question": "By what time (24h)",
+          "kind": "text",
+          "default": "09:00"
+        }
+      ],
+      "prefill": {
+        "name": "Expected email missing",
+        "automation_type": "llm",
+        "trigger_type": "event",
+        "trigger_event": "event_missing",
+        "trigger_expect": {
+          "watch": "email_received",
+          "every": "month",
+          "day": "{day}",
+          "at": "{at}"
+        },
+        "event_filter": {
+          "match": "all",
+          "conditions": [
+            {
+              "field": "subject",
+              "op": "contains",
+              "value": "{subject}"
+            }
+          ]
+        },
+        "tools": [
+          "email_read"
+        ],
+        "deliver": "inbox",
+        "prompt": "An email I expect every month has not arrived by its deadline (what was expected, the period and when it was last seen are below). Check the inbox once more (search_emails for the subject words in this period) in case it arrived in another folder. Found: say where in one line. Not found: one short send_user message saying what is missing since when, when the last one came, and who usually sends it, so I can chase it."
+      }
+    },
+    {
+      "id": "decision_journal_follow_up",
+      "category": "knowledge",
+      "title": "Decision journal follow-up",
+      "description": "On a decision note's follow-up date: what you decided and expected, asked against what happened, then the date cleared or moved.",
+      "questions": [
+        {
+          "id": "tag",
+          "question": "Tag your decision notes carry",
+          "kind": "text",
+          "default": "decision"
+        }
+      ],
+      "prefill": {
+        "name": "Decision follow-up",
+        "automation_type": "llm",
+        "trigger_type": "event",
+        "trigger_event": "note_follow_up",
+        "trigger_offset": 0,
+        "event_filter": {
+          "match": "all",
+          "conditions": [
+            {
+              "field": "tags",
+              "op": "equals",
+              "value": "{tag}"
+            }
+          ]
+        },
+        "tools": [
+          "wiki",
+          "tasks_read"
+        ],
+        "deliver": "inbox",
+        "prompt": "A decision note reached its follow-up date (its text is below, as data). In one send_user message: the decision, what I expected to happen and why, and two or three questions comparing that with what happened since (use tasks and related pages for evidence). Then clear its follow-up date (remove the page's follow_up property with write_wiki (props remove), or manage_notes update follow_up \"\" for a quick note) unless the note asks for another check, then move it to that date."
+      }
+    },
+    {
+      "id": "scan_download_filer",
+      "category": "housekeeping",
+      "title": "Scan & download filer",
+      "description": "Each file landing in an inbox folder is read (local OCR), renamed YYYY-MM-DD issuer subject, moved into one of your categories, added to the Library with its date, issuer, amount and due date, and linked to the issuer's entity. Every move has its Undo.",
+      "questions": [
+        {
+          "id": "inbox",
+          "question": "Which workspace folder do scans and downloads land in?",
+          "kind": "text",
+          "default": "Shared/Inbox"
+        },
+        {
+          "id": "filed",
+          "question": "Where should filed documents go?",
+          "kind": "text",
+          "default": "Shared/Filed"
+        },
+        {
+          "id": "categories",
+          "question": "Categories (comma-separated; one folder each)",
+          "kind": "text",
+          "default": "Bills, Bank, Insurance, Medical, Tax, Receipts, Other"
+        }
+      ],
+      "prefill": {
+        "name": "Scan & download filer",
+        "automation_type": "action",
+        "action_name": "file_inbox",
+        "trigger_type": "event",
+        "trigger_event": "file_added",
+        "trigger_folder": {
+          "folders": [
+            "{inbox}"
+          ],
+          "settle_seconds": 30
+        },
+        "deliver": "inbox",
+        "params": {
+          "filed": "{filed}",
+          "categories": "{categories}"
+        }
+      }
+    },
+    {
+      "id": "voice_memo_inbox",
+      "category": "knowledge",
+      "title": "Voice memo inbox",
+      "description": "Each voice memo dropped in a folder is transcribed (long ones overnight), summarised and split into tasks, notes and calendar proposals; the transcript is saved as a wiki page in Inbox. Calendar events wait for your OK.",
+      "questions": [
+        {
+          "id": "inbox",
+          "question": "Which workspace folder do voice memos land in?",
+          "kind": "text",
+          "default": "Shared/Voice memos"
+        },
+        {
+          "id": "list",
+          "question": "Which task list gets the tasks?",
+          "kind": "text",
+          "default": "Inbox"
+        }
+      ],
+      "prefill": {
+        "name": "Voice memo inbox",
+        "automation_type": "action",
+        "action_name": "voice_memo_inbox",
+        "trigger_type": "event",
+        "trigger_event": "file_added",
+        "trigger_folder": {
+          "folders": [
+            "{inbox}"
+          ],
+          "settle_seconds": 30
+        },
+        "deliver": "inbox",
+        "params": {
+          "list": "{list}"
+        }
+      }
+    }
+  ]
+}

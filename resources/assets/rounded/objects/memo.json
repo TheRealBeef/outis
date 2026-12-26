@@ -1,0 +1,442 @@
+{
+ "name": "Memo",
+ "kind": "object",
+ "colours": {
+  "paper": "#ffffff",
+  "band": "#3d8bff",
+  "text": "#9aa3ad",
+  "pencil": "#ffd23f",
+  "wood": "#ffd2a8",
+  "lead": "#4a4f5a",
+  "metal": "#b8c4d2",
+  "eraser": "#ff8fa3",
+  "line": "#143468"
+ },
+ "parts": [
+  {
+   "id": "sheets",
+   "joint": [
+    0,
+    -64.0
+   ],
+   "shapes": [
+    {
+     "shape": "rect",
+     "x": -52.5,
+     "y": -121,
+     "w": 112,
+     "h": 121,
+     "r": 18,
+     "fill": "$paper.shade"
+    }
+   ],
+   "parent": "body",
+   "z": -1
+  },
+  {
+   "id": "body",
+   "joint": [
+    0,
+    -64.0
+   ],
+   "shapes": [
+    {
+     "shape": "rect",
+     "x": -59.5,
+     "y": -128,
+     "w": 112,
+     "h": 121,
+     "r": 18,
+     "fill": "$paper"
+    },
+    {
+     "shape": "rect",
+     "x": -59.5,
+     "y": -128,
+     "w": 112,
+     "h": 62,
+     "r": 18,
+     "fill": "$band",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -59.5,
+     "y": -102,
+     "w": 112,
+     "h": 38,
+     "r": 2,
+     "fill": "$paper",
+     "stroke": "none"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  },
+  {
+   "id": "text",
+   "joint": [
+    0,
+    -64.0
+   ],
+   "shapes": [
+    {
+     "shape": "capsule",
+     "a": [
+      -41.5,
+      -82
+     ],
+     "b": [
+      20.019999999999996,
+      -82
+     ],
+     "r": 4.0,
+     "r2": 4.0,
+     "fill": "$text",
+     "stroke": "none"
+    },
+    {
+     "shape": "capsule",
+     "a": [
+      -41.5,
+      -62
+     ],
+     "b": [
+      6.579999999999998,
+      -62
+     ],
+     "r": 4.0,
+     "r2": 4.0,
+     "fill": "$text",
+     "stroke": "none"
+    },
+    {
+     "shape": "capsule",
+     "a": [
+      -41.5,
+      -42
+     ],
+     "b": [
+      14.979999999999997,
+      -42
+     ],
+     "r": 4.0,
+     "r2": 4.0,
+     "fill": "$text",
+     "stroke": "none"
+    },
+    {
+     "shape": "capsule",
+     "a": [
+      -41.5,
+      -22
+     ],
+     "b": [
+      -11.899999999999999,
+      -22
+     ],
+     "r": 4.0,
+     "r2": 4.0,
+     "fill": "$text",
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": 1,
+   "swaps": {
+    "blank": {
+     "shapes": []
+    }
+   }
+  },
+  {
+   "id": "prop",
+   "joint": [
+    -20,
+    -30
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -21.39,
+       -30.56
+      ],
+      [
+       -18.61,
+       -29.44
+      ],
+      [
+       -8.54,
+       -41.55
+      ],
+      [
+       1.44,
+       -53.69
+      ],
+      [
+       6.07,
+       -65.17
+      ],
+      [
+       10.71,
+       -76.64
+      ],
+      [
+       15.34,
+       -88.12
+      ],
+      [
+       19.98,
+       -99.59
+      ],
+      [
+       24.62,
+       -111.06
+      ],
+      [
+       29.25,
+       -122.54
+      ],
+      [
+       33.89,
+       -134.01
+      ],
+      [
+       39.22,
+       -151.14
+      ],
+      [
+       36.99,
+       -156.38
+      ],
+      [
+       32.44,
+       -159.81
+      ],
+      [
+       26.79,
+       -160.5
+      ],
+      [
+       21.55,
+       -158.27
+      ],
+      [
+       18.13,
+       -153.73
+      ],
+      [
+       13.49,
+       -142.25
+      ],
+      [
+       8.85,
+       -130.78
+      ],
+      [
+       4.22,
+       -119.31
+      ],
+      [
+       -0.42,
+       -107.83
+      ],
+      [
+       -5.05,
+       -96.36
+      ],
+      [
+       -9.69,
+       -84.88
+      ],
+      [
+       -14.33,
+       -73.41
+      ],
+      [
+       -18.96,
+       -61.94
+      ],
+      [
+       -20.22,
+       -46.27
+      ]
+     ],
+     "fill": "$pencil",
+     "smooth": true
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -21.39,
+       -30.56
+      ],
+      [
+       -18.61,
+       -29.44
+      ],
+      [
+       1.44,
+       -53.69
+      ],
+      [
+       -18.96,
+       -61.94
+      ]
+     ],
+     "fill": "$wood",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -21.39,
+       -30.56
+      ],
+      [
+       -18.61,
+       -29.44
+      ],
+      [
+       -11.58,
+       -38.46
+      ],
+      [
+       -20.18,
+       -41.93
+      ]
+     ],
+     "fill": "$lead",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       11.76,
+       -137.97
+      ],
+      [
+       16.25,
+       -149.09
+      ],
+      [
+       36.65,
+       -140.85
+      ],
+      [
+       32.15,
+       -129.72
+      ]
+     ],
+     "fill": "$metal",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       16.25,
+       -149.09
+      ],
+      [
+       36.65,
+       -140.85
+      ],
+      [
+       39.32,
+       -149.7
+      ],
+      [
+       38.45,
+       -153.9
+      ],
+      [
+       36.03,
+       -157.45
+      ],
+      [
+       32.44,
+       -159.81
+      ],
+      [
+       28.23,
+       -160.61
+      ],
+      [
+       24.03,
+       -159.73
+      ],
+      [
+       20.48,
+       -157.32
+      ]
+     ],
+     "fill": "$eraser",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "std": "prop",
+   "z": 2
+  }
+ ],
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "rounded",
+  "id": "memo",
+  "name": "memo",
+  "emoji": "1F4DD",
+  "group": "objects",
+  "subgroup": "writing",
+  "tags": [
+   "memo",
+   "note",
+   "notepad",
+   "pencil",
+   "write",
+   "writing",
+   "list",
+   "office"
+  ],
+  "kind": "object",
+  "template": "object_rigid",
+  "size_cm": {
+   "h": 18,
+   "w": 12.5
+  },
+  "drawn": "side",
+  "main": "paper",
+  "tier": 1,
+  "aliases": [
+   "note",
+   "notepad",
+   "pad and pencil"
+  ]
+ },
+ "states": {
+  "written": {
+   "text": {
+    "swap": "plain"
+   }
+  },
+  "blank": {
+   "text": {
+    "swap": "blank"
+   }
+  }
+ },
+ "description": "Rounded memo pad, soft rounded: a white sheet with a blue top strip and lines of writing, a yellow pencil leaning on it with its point on the page. States written, blank; the pencil (prop) rocks about its point.",
+ "units": 2
+}

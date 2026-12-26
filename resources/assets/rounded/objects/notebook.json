@@ -1,0 +1,519 @@
+{
+ "name": "Notebook",
+ "kind": "object",
+ "colours": {
+  "cover": "#ff7a2e",
+  "label": "#fff3dc",
+  "paper": "#ffffff",
+  "rule": "#9cc8ff",
+  "margin": "#ff8fa3",
+  "wire": "#b8c4d2",
+  "hole": "#5a2a0c",
+  "text": "#9aa3ad",
+  "line": "#5a2a0c"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    5.0,
+    -68.0
+   ],
+   "shapes": [
+    {
+     "shape": "rect",
+     "x": -51.0,
+     "y": -136,
+     "w": 118,
+     "h": 136,
+     "r": 16,
+     "fill": "$paper"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -39.0,
+       -110
+      ],
+      [
+       55.0,
+       -110
+      ],
+      [
+       55.0,
+       -106.4
+      ],
+      [
+       -39.0,
+       -106.4
+      ]
+     ],
+     "fill": "$rule",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -39.0,
+       -92
+      ],
+      [
+       55.0,
+       -92
+      ],
+      [
+       55.0,
+       -88.4
+      ],
+      [
+       -39.0,
+       -88.4
+      ]
+     ],
+     "fill": "$rule",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -39.0,
+       -74
+      ],
+      [
+       55.0,
+       -74
+      ],
+      [
+       55.0,
+       -70.4
+      ],
+      [
+       -39.0,
+       -70.4
+      ]
+     ],
+     "fill": "$rule",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -39.0,
+       -56
+      ],
+      [
+       55.0,
+       -56
+      ],
+      [
+       55.0,
+       -52.4
+      ],
+      [
+       -39.0,
+       -52.4
+      ]
+     ],
+     "fill": "$rule",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -39.0,
+       -38
+      ],
+      [
+       55.0,
+       -38
+      ],
+      [
+       55.0,
+       -34.4
+      ],
+      [
+       -39.0,
+       -34.4
+      ]
+     ],
+     "fill": "$rule",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -39.0,
+       -20
+      ],
+      [
+       55.0,
+       -20
+      ],
+      [
+       55.0,
+       -16.4
+      ],
+      [
+       -39.0,
+       -16.4
+      ]
+     ],
+     "fill": "$rule",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -21.08,
+       -128
+      ],
+      [
+       -17.479999999999997,
+       -128
+      ],
+      [
+       -17.479999999999997,
+       -12
+      ],
+      [
+       -21.08,
+       -12
+      ]
+     ],
+     "fill": "$margin",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  },
+  {
+   "id": "cover",
+   "joint": [
+    -51.0,
+    -71.0
+   ],
+   "shapes": [
+    {
+     "shape": "rect",
+     "x": -51.0,
+     "y": -136,
+     "w": 112,
+     "h": 130,
+     "r": 16,
+     "fill": "$cover"
+    },
+    {
+     "shape": "rect",
+     "x": -17.4,
+     "y": -110.0,
+     "w": 62.720000000000006,
+     "h": 28.6,
+     "r": 7,
+     "fill": "$label",
+     "stroke": "none"
+    },
+    {
+     "shape": "capsule",
+     "a": [
+      -8.399999999999999,
+      -99.70400000000001
+     ],
+     "b": [
+      32.77600000000001,
+      -99.70400000000001
+     ],
+     "r": 2.4,
+     "r2": 2.4,
+     "fill": "$text",
+     "stroke": "none"
+    },
+    {
+     "shape": "capsule",
+     "a": [
+      -8.399999999999999,
+      -90.55199999999999
+     ],
+     "b": [
+      17.09600000000001,
+      -90.55199999999999
+     ],
+     "r": 2.4,
+     "r2": 2.4,
+     "fill": "$text",
+     "stroke": "none"
+    },
+    {
+     "shape": "circle",
+     "cx": -39.0,
+     "cy": -118.0,
+     "r": 3.4,
+     "fill": "$hole",
+     "stroke": "none"
+    },
+    {
+     "shape": "circle",
+     "cx": -39.0,
+     "cy": -94.5,
+     "r": 3.4,
+     "fill": "$hole",
+     "stroke": "none"
+    },
+    {
+     "shape": "circle",
+     "cx": -39.0,
+     "cy": -71.0,
+     "r": 3.4,
+     "fill": "$hole",
+     "stroke": "none"
+    },
+    {
+     "shape": "circle",
+     "cx": -39.0,
+     "cy": -47.5,
+     "r": 3.4,
+     "fill": "$hole",
+     "stroke": "none"
+    },
+    {
+     "shape": "circle",
+     "cx": -39.0,
+     "cy": -24.0,
+     "r": 3.4,
+     "fill": "$hole",
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": 1,
+   "swaps": {
+    "inside": {
+     "shapes": [
+      {
+       "shape": "rect",
+       "x": -51.0,
+       "y": -136,
+       "w": 112,
+       "h": 130,
+       "r": 16,
+       "fill": "$cover"
+      },
+      {
+       "shape": "circle",
+       "cx": -39.0,
+       "cy": -118.0,
+       "r": 3.4,
+       "fill": "$hole",
+       "stroke": "none"
+      },
+      {
+       "shape": "circle",
+       "cx": -39.0,
+       "cy": -94.5,
+       "r": 3.4,
+       "fill": "$hole",
+       "stroke": "none"
+      },
+      {
+       "shape": "circle",
+       "cx": -39.0,
+       "cy": -71.0,
+       "r": 3.4,
+       "fill": "$hole",
+       "stroke": "none"
+      },
+      {
+       "shape": "circle",
+       "cx": -39.0,
+       "cy": -47.5,
+       "r": 3.4,
+       "fill": "$hole",
+       "stroke": "none"
+      },
+      {
+       "shape": "circle",
+       "cx": -39.0,
+       "cy": -24.0,
+       "r": 3.4,
+       "fill": "$hole",
+       "stroke": "none"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "spiral",
+   "joint": [
+    -51.0,
+    -71.0
+   ],
+   "shapes": [
+    {
+     "shape": "capsule",
+     "a": [
+      -62.0,
+      -118.0
+     ],
+     "b": [
+      -40.0,
+      -118.0
+     ],
+     "r": 5.0,
+     "r2": 5.0,
+     "fill": "$wire"
+    },
+    {
+     "shape": "capsule",
+     "a": [
+      -62.0,
+      -94.5
+     ],
+     "b": [
+      -40.0,
+      -94.5
+     ],
+     "r": 5.0,
+     "r2": 5.0,
+     "fill": "$wire"
+    },
+    {
+     "shape": "capsule",
+     "a": [
+      -62.0,
+      -71.0
+     ],
+     "b": [
+      -40.0,
+      -71.0
+     ],
+     "r": 5.0,
+     "r2": 5.0,
+     "fill": "$wire"
+    },
+    {
+     "shape": "capsule",
+     "a": [
+      -62.0,
+      -47.5
+     ],
+     "b": [
+      -40.0,
+      -47.5
+     ],
+     "r": 5.0,
+     "r2": 5.0,
+     "fill": "$wire"
+    },
+    {
+     "shape": "capsule",
+     "a": [
+      -62.0,
+      -24.0
+     ],
+     "b": [
+      -40.0,
+      -24.0
+     ],
+     "r": 5.0,
+     "r2": 5.0,
+     "fill": "$wire"
+    }
+   ],
+   "parent": "body",
+   "z": 3
+  }
+ ],
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "rounded",
+  "id": "notebook",
+  "name": "notebook",
+  "emoji": "1F4D3",
+  "group": "objects",
+  "subgroup": "book-paper",
+  "tags": [
+   "notebook",
+   "spiral notebook",
+   "exercise book",
+   "notes",
+   "school",
+   "study",
+   "writing"
+  ],
+  "kind": "object",
+  "template": "object_rigid",
+  "drawn": "side",
+  "main": "cover",
+  "tier": 1,
+  "aliases": [
+   "spiral notebook",
+   "exercise book",
+   "jotter"
+  ],
+  "size_cm": {
+   "h": 21,
+   "w": 20.7,
+   "d": 1.5
+  }
+ },
+ "states": {
+  "closed": {
+   "body": {
+    "x": 0.0,
+    "y": 0.0
+   },
+   "cover": {
+    "swap": "plain",
+    "scale_x": 1
+   }
+  },
+  "open": {
+   "body": {
+    "x": 0.705882,
+    "y": 0.0
+   },
+   "cover": {
+    "swap": "inside",
+    "scale_x": -1
+   }
+  }
+ },
+ "variants": {
+  "colour": {
+   "blue": {
+    "colours": {
+     "cover": "#3d8bff",
+     "hole": "#143468",
+     "line": "#143468"
+    }
+   },
+   "green": {
+    "colours": {
+     "cover": "#5cc46a",
+     "hole": "#1f4a24",
+     "line": "#1f4a24"
+    }
+   }
+  }
+ },
+ "description": "Rounded spiral notebook standing upright, face on (soft toy hull, chunky coils, flat): orange cover with a white name label, white pages peeking out right and bottom, silver wire coils over the left spine. States closed / open (the cover swings about the spine and the ruled first page shows); colour variants blue and green.",
+ "units": 2
+}

@@ -1,0 +1,445 @@
+{
+ "name": "Backpack",
+ "kind": "object",
+ "colours": {
+  "pack": "#e8443a",
+  "pocket": "#c93a30",
+  "strap": "#ad3027",
+  "pull": "#b8c4d2",
+  "line": "#8e2a22"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0,
+    -74.0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       0,
+       -148
+      ],
+      [
+       27.0,
+       -144
+      ],
+      [
+       45.36,
+       -126
+      ],
+      [
+       54,
+       -96
+      ],
+      [
+       54,
+       -8
+      ],
+      [
+       50.76,
+       0
+      ],
+      [
+       0,
+       0
+      ],
+      [
+       -50.76,
+       0
+      ],
+      [
+       -54,
+       -8
+      ],
+      [
+       -54,
+       -96
+      ],
+      [
+       -45.36,
+       -126
+      ],
+      [
+       -27.0,
+       -144
+      ]
+     ],
+     "fill": "$pack",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       36.19,
+       -134.99
+      ],
+      [
+       45.36,
+       -126
+      ],
+      [
+       54,
+       -96
+      ],
+      [
+       54,
+       -8
+      ],
+      [
+       50.76,
+       0
+      ],
+      [
+       17.05,
+       0.0
+      ]
+     ],
+     "fill": "$pack.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -35.93,
+       -110.66
+      ],
+      [
+       -21.5,
+       -130.7
+      ],
+      [
+       21.5,
+       -130.7
+      ],
+      [
+       35.93,
+       -110.66
+      ],
+      [
+       39.67,
+       -113.34
+      ],
+      [
+       23.86,
+       -135.3
+      ],
+      [
+       -23.86,
+       -135.3
+      ],
+      [
+       -39.67,
+       -113.34
+      ]
+     ],
+     "fill": "$line",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  },
+  {
+   "id": "wear",
+   "joint": [
+    0,
+    -97.68
+   ],
+   "shapes": [],
+   "parent": "body",
+   "z": -3
+  },
+  {
+   "id": "handle",
+   "joint": [
+    0,
+    -148
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -13.0,
+       -138.0
+      ],
+      [
+       -13.0,
+       -166.0
+      ],
+      [
+       13.0,
+       -166.0
+      ],
+      [
+       13.0,
+       -138.0
+      ],
+      [
+       21.0,
+       -138.0
+      ],
+      [
+       21.0,
+       -174.0
+      ],
+      [
+       -21.0,
+       -174.0
+      ],
+      [
+       -21.0,
+       -138.0
+      ]
+     ],
+     "fill": "$strap",
+     "smooth": false
+    }
+   ],
+   "parent": "body",
+   "z": -2
+  },
+  {
+   "id": "straps",
+   "joint": [
+    0,
+    -88.8
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -48,
+       -104
+      ],
+      [
+       -62,
+       -90
+      ],
+      [
+       -62,
+       -30
+      ],
+      [
+       -48,
+       -18
+      ]
+     ],
+     "fill": "$strap",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       48,
+       -104
+      ],
+      [
+       62,
+       -90
+      ],
+      [
+       62,
+       -30
+      ],
+      [
+       48,
+       -18
+      ]
+     ],
+     "fill": "$strap",
+     "smooth": false
+    }
+   ],
+   "parent": "body",
+   "z": -1
+  },
+  {
+   "id": "pocket",
+   "joint": [
+    0,
+    -34.0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -40,
+       -65
+      ],
+      [
+       -37,
+       -68
+      ],
+      [
+       37,
+       -68
+      ],
+      [
+       40,
+       -65
+      ],
+      [
+       40,
+       -14
+      ],
+      [
+       37,
+       -11
+      ],
+      [
+       -37,
+       -11
+      ],
+      [
+       -40,
+       -14
+      ]
+     ],
+     "fill": "$pocket",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       40.0,
+       -48.75
+      ],
+      [
+       40,
+       -14
+      ],
+      [
+       37,
+       -11
+      ],
+      [
+       6.65,
+       -11.0
+      ]
+     ],
+     "fill": "$pocket.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -34,
+       -62
+      ],
+      [
+       34,
+       -62
+      ],
+      [
+       34,
+       -57
+      ],
+      [
+       -34,
+       -57
+      ]
+     ],
+     "fill": "$line",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": 1
+  },
+  {
+   "id": "prop",
+   "joint": [
+    22.0,
+    -64
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       18.0,
+       -64
+      ],
+      [
+       26.0,
+       -64
+      ],
+      [
+       27.0,
+       -46
+      ],
+      [
+       17.0,
+       -46
+      ]
+     ],
+     "fill": "$pull",
+     "smooth": false
+    }
+   ],
+   "parent": "pocket",
+   "std": "prop",
+   "z": 2
+  }
+ ],
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "simple",
+  "size_cm": {
+   "h": 45,
+   "w": 32
+  },
+  "id": "backpack",
+  "name": "backpack",
+  "emoji": "1F392",
+  "group": "objects",
+  "subgroup": "clothing",
+  "tags": [
+   "backpack",
+   "bag",
+   "rucksack",
+   "school bag",
+   "school",
+   "pack",
+   "wearable"
+  ],
+  "kind": "object",
+  "template": "object_rigid",
+  "drawn": "side",
+  "main": "pack",
+  "tier": 1,
+  "aliases": [
+   "rucksack",
+   "school backpack"
+  ],
+  "wear": {
+   "part": "spine",
+   "point": "back",
+   "fit": 0.95,
+   "behind": true,
+   "self": "wear"
+  }
+ },
+ "description": "Simple red backpack seen face-on: a faceted cut-card pack with a squared pocket, tapered straps and a squared handle; the zip pull tab swings (sway). Wearable: attach {\"to\": \"<person>\"} puts it on (asset.wear: its drawing-less wear part on the spine top, 0.95 x the spine width, drawn behind the wearer; attach keys given override it: part hand_l, fit, behind ...); front view on a front-facing person. Standalone it keeps its own drawing.",
+ "units": 2
+}

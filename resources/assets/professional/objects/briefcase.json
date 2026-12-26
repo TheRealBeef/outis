@@ -1,0 +1,1114 @@
+{
+ "name": "Briefcase",
+ "kind": "object",
+ "colours": {
+  "case": "#975f3c",
+  "strap": "#6e4228",
+  "gold": "#e2b843",
+  "lining": "#5d4037",
+  "paper": "#f8efdc",
+  "line": "#3c2618"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0.0,
+    0.0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -70.0,
+       0
+      ],
+      [
+       90.0,
+       0
+      ],
+      [
+       90.0,
+       -102
+      ],
+      [
+       70.0,
+       -117
+      ],
+      [
+       -90.0,
+       -117
+      ],
+      [
+       -90.0,
+       -15
+      ]
+     ],
+     "fill": "$case",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -70.0,
+       0
+      ],
+      [
+       -70.0,
+       -102
+      ],
+      [
+       -90.0,
+       -117
+      ],
+      [
+       -90.0,
+       -15
+      ]
+     ],
+     "fill": "$case.shade",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -71.6,
+       -106.8
+      ],
+      [
+       78.8,
+       -106.8
+      ],
+      [
+       67.2,
+       -115.5
+      ],
+      [
+       -83.2,
+       -115.5
+      ]
+     ],
+     "fill": "$lining",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -70.0,
+       0
+      ],
+      [
+       90.0,
+       0
+      ],
+      [
+       90.0,
+       -7
+      ],
+      [
+       -70.0,
+       -7
+      ]
+     ],
+     "fill": "$case.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -62.0,
+       -63.24
+      ],
+      [
+       -54.0,
+       -63.24
+      ],
+      [
+       -28.4,
+       -81.6
+      ],
+      [
+       -36.4,
+       -81.6
+      ]
+     ],
+     "fill": "$case.light",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -45.0,
+     "y": -95,
+     "w": 14,
+     "h": 11,
+     "r": 1.5,
+     "fill": "$gold"
+    },
+    {
+     "shape": "rect",
+     "x": -41.5,
+     "y": -91,
+     "w": 7,
+     "h": 4,
+     "r": 1,
+     "fill": "$gold.shade",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": 51.0,
+     "y": -95,
+     "w": 14,
+     "h": 11,
+     "r": 1.5,
+     "fill": "$gold"
+    },
+    {
+     "shape": "rect",
+     "x": 54.5,
+     "y": -91,
+     "w": 7,
+     "h": 4,
+     "r": 1,
+     "fill": "$gold.shade",
+     "stroke": "none"
+    }
+   ],
+   "std": "body",
+   "z": 0,
+   "swaps": {
+    "side": {
+     "shapes": [
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -18.0,
+         -102
+        ],
+        [
+         18.0,
+         -102
+        ],
+        [
+         18.0,
+         0
+        ],
+        [
+         -18.0,
+         0
+        ]
+       ],
+       "fill": "$case",
+       "smooth": false
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -18.0,
+         -7
+        ],
+        [
+         18.0,
+         -7
+        ],
+        [
+         18.0,
+         0
+        ],
+        [
+         -18.0,
+         0
+        ]
+       ],
+       "fill": "$case.shade",
+       "smooth": false,
+       "stroke": "none"
+      },
+      {
+       "shape": "rect",
+       "x": 13.0,
+       "y": -95,
+       "w": 5,
+       "h": 10,
+       "r": 1,
+       "fill": "$gold"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "rim",
+   "joint": [
+    -10.0,
+    -117
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -86.5,
+       -126
+      ],
+      [
+       66.5,
+       -126
+      ],
+      [
+       66.5,
+       -115
+      ],
+      [
+       -86.5,
+       -115
+      ]
+     ],
+     "fill": "$case",
+     "smooth": false
+    }
+   ],
+   "parent": "body",
+   "z": -2,
+   "swaps": {
+    "side": {
+     "shapes": []
+    }
+   }
+  },
+  {
+   "id": "lid_face",
+   "joint": [
+    -10.0,
+    -117
+   ],
+   "shapes": [],
+   "parent": "body",
+   "z": -1,
+   "swaps": {
+    "face": {
+     "shapes": [
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -90.0,
+         -117
+        ],
+        [
+         70.0,
+         -117
+        ],
+        [
+         67.0,
+         -153
+        ],
+        [
+         -93.0,
+         -153
+        ]
+       ],
+       "fill": "$case",
+       "smooth": false
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -84.02,
+         -122.04
+        ],
+        [
+         63.18,
+         -122.04
+        ],
+        [
+         61.08,
+         -147.24
+        ],
+        [
+         -86.12,
+         -147.24
+        ]
+       ],
+       "fill": "$lining",
+       "smooth": false
+      }
+     ]
+    },
+    "face@side": {
+     "shapes": []
+    },
+    "shut": {
+     "shapes": []
+    },
+    "shut@side": {
+     "shapes": []
+    },
+    "side": {
+     "shapes": []
+    }
+   }
+  },
+  {
+   "id": "papers",
+   "joint": [
+    -1.0,
+    -110.25
+   ],
+   "shapes": [],
+   "parent": "body",
+   "z": 1,
+   "swaps": {
+    "out": {
+     "shapes": [
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -65.0,
+         -106.8
+        ],
+        [
+         -17.0,
+         -106.8
+        ],
+        [
+         -21.0,
+         -144.25
+        ],
+        [
+         -69.0,
+         -144.25
+        ]
+       ],
+       "fill": "$paper",
+       "smooth": false
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -61.8,
+         -131.1425
+        ],
+        [
+         -30.599999999999994,
+         -131.1425
+        ],
+        [
+         -30.599999999999994,
+         -129.1425
+        ],
+        [
+         -61.8,
+         -129.1425
+        ]
+       ],
+       "fill": "$paper.shade",
+       "smooth": false,
+       "stroke": "none"
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -61.8,
+         -121.78
+        ],
+        [
+         -30.599999999999994,
+         -121.78
+        ],
+        [
+         -30.599999999999994,
+         -119.78
+        ],
+        [
+         -61.8,
+         -119.78
+        ]
+       ],
+       "fill": "$paper.shade",
+       "smooth": false,
+       "stroke": "none"
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         15.0,
+         -106.8
+        ],
+        [
+         62.99999999999999,
+         -106.8
+        ],
+        [
+         66.0,
+         -138.25
+        ],
+        [
+         18.0,
+         -138.25
+        ]
+       ],
+       "fill": "$paper",
+       "smooth": false
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         25.2,
+         -127.2425
+        ],
+        [
+         56.400000000000006,
+         -127.2425
+        ],
+        [
+         56.400000000000006,
+         -125.2425
+        ],
+        [
+         25.2,
+         -125.2425
+        ]
+       ],
+       "fill": "$paper.shade",
+       "smooth": false,
+       "stroke": "none"
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         25.2,
+         -119.38
+        ],
+        [
+         56.400000000000006,
+         -119.38
+        ],
+        [
+         56.400000000000006,
+         -117.38
+        ],
+        [
+         25.2,
+         -117.38
+        ]
+       ],
+       "fill": "$paper.shade",
+       "smooth": false,
+       "stroke": "none"
+      }
+     ]
+    },
+    "out@side": {
+     "shapes": [
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -3,
+         -98
+        ],
+        [
+         3,
+         -98
+        ],
+        [
+         3,
+         -120
+        ],
+        [
+         -3,
+         -120
+        ]
+       ],
+       "fill": "$paper",
+       "smooth": false
+      }
+     ]
+    },
+    "side": {
+     "shapes": []
+    }
+   }
+  },
+  {
+   "id": "lid",
+   "joint": [
+    -10.0,
+    -117
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -72.0,
+       -100
+      ],
+      [
+       92.0,
+       -100
+      ],
+      [
+       92.0,
+       -112
+      ],
+      [
+       72.0,
+       -127
+      ],
+      [
+       -92.0,
+       -127
+      ],
+      [
+       -92.0,
+       -115
+      ]
+     ],
+     "fill": "$case",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -72.0,
+       -100
+      ],
+      [
+       -72.0,
+       -112
+      ],
+      [
+       -92.0,
+       -127
+      ],
+      [
+       -92.0,
+       -115
+      ]
+     ],
+     "fill": "$case.shade",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -72.0,
+       -112.0
+      ],
+      [
+       92.0,
+       -112.0
+      ],
+      [
+       72.0,
+       -127.0
+      ],
+      [
+       -92.0,
+       -127.0
+      ]
+     ],
+     "fill": "$case.light",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -70.0,
+       -100
+      ],
+      [
+       90.0,
+       -100
+      ],
+      [
+       90.0,
+       -103
+      ],
+      [
+       -70.0,
+       -103
+      ]
+     ],
+     "fill": "$case.shade",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "std": "lid",
+   "z": 2,
+   "swaps": {
+    "down": {
+     "shapes": [
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -72.0,
+         -141.48
+        ],
+        [
+         92.0,
+         -141.48
+        ],
+        [
+         92.0,
+         -124.2
+        ],
+        [
+         72.0,
+         -102.6
+        ],
+        [
+         -92.0,
+         -102.6
+        ],
+        [
+         -92.0,
+         -119.88
+        ]
+       ],
+       "fill": "$case",
+       "smooth": false
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -72.0,
+         -141.48
+        ],
+        [
+         -72.0,
+         -124.2
+        ],
+        [
+         -92.0,
+         -102.6
+        ],
+        [
+         -92.0,
+         -119.88
+        ]
+       ],
+       "fill": "$case.shade",
+       "smooth": false
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -72.0,
+         -124.2
+        ],
+        [
+         92.0,
+         -124.2
+        ],
+        [
+         72.0,
+         -102.6
+        ],
+        [
+         -92.0,
+         -102.6
+        ]
+       ],
+       "fill": "$case.light",
+       "smooth": false
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -70.0,
+         -141.48
+        ],
+        [
+         90.0,
+         -141.48
+        ],
+        [
+         90.0,
+         -137.16
+        ],
+        [
+         -70.0,
+         -137.16
+        ]
+       ],
+       "fill": "$case.shade",
+       "smooth": false,
+       "stroke": "none"
+      }
+     ]
+    },
+    "down@side": {
+     "shapes": []
+    },
+    "open": {
+     "shapes": []
+    },
+    "open@side": {
+     "shapes": []
+    },
+    "side": {
+     "shapes": []
+    }
+   }
+  },
+  {
+   "id": "handle",
+   "joint": [
+    7.6,
+    -103.8
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -17.4,
+       -100.8
+      ],
+      [
+       -17.4,
+       -131.8
+      ],
+      [
+       -10.399999999999999,
+       -138.8
+      ],
+      [
+       25.6,
+       -138.8
+      ],
+      [
+       32.6,
+       -131.8
+      ],
+      [
+       32.6,
+       -100.8
+      ],
+      [
+       26.6,
+       -100.8
+      ],
+      [
+       26.6,
+       -128.20000000000002
+      ],
+      [
+       22.0,
+       -132.8
+      ],
+      [
+       -6.799999999999999,
+       -132.8
+      ],
+      [
+       -11.399999999999999,
+       -128.20000000000002
+      ],
+      [
+       -11.399999999999999,
+       -100.8
+      ]
+     ],
+     "fill": "$strap",
+     "smooth": false
+    },
+    {
+     "shape": "rect",
+     "x": -19.4,
+     "y": -107.8,
+     "w": 10,
+     "h": 6,
+     "r": 1.5,
+     "fill": "$gold"
+    },
+    {
+     "shape": "rect",
+     "x": 24.6,
+     "y": -107.8,
+     "w": 10,
+     "h": 6,
+     "r": 1.5,
+     "fill": "$gold"
+    }
+   ],
+   "parent": "body",
+   "std": "handle",
+   "z": 3,
+   "swaps": {
+    "side": {
+     "shapes": [
+      {
+       "shape": "poly",
+       "points": [
+        [
+         7.68,
+         -99
+        ],
+        [
+         7.68,
+         -134
+        ],
+        [
+         10.68,
+         -137
+        ],
+        [
+         10.68,
+         -137
+        ],
+        [
+         13.68,
+         -134
+        ],
+        [
+         13.68,
+         -99
+        ]
+       ],
+       "fill": "$strap",
+       "smooth": false
+      },
+      {
+       "shape": "rect",
+       "x": 5.68,
+       "y": -106,
+       "w": 10,
+       "h": 6,
+       "r": 1.5,
+       "fill": "$gold"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "hinge_side",
+   "joint": [
+    -18.0,
+    -102
+   ],
+   "shapes": [],
+   "parent": "body",
+   "z": 2
+  },
+  {
+   "id": "lid_side",
+   "joint": [
+    -18.0,
+    -102
+   ],
+   "shapes": [],
+   "parent": "hinge_side",
+   "z": 2,
+   "swaps": {
+    "side": {
+     "shapes": [
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -18.0,
+         -112
+        ],
+        [
+         18.0,
+         -112
+        ],
+        [
+         18.0,
+         -99
+        ],
+        [
+         -18.0,
+         -99
+        ]
+       ],
+       "fill": "$case",
+       "smooth": false
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -18.0,
+         -112
+        ],
+        [
+         18.0,
+         -112
+        ],
+        [
+         18.0,
+         -109
+        ],
+        [
+         -18.0,
+         -109
+        ]
+       ],
+       "fill": "$case.light",
+       "smooth": false,
+       "stroke": "none"
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "line": {
+  "colour": "$line",
+  "width": 2
+ },
+ "asset": {
+  "style": "professional",
+  "id": "briefcase",
+  "name": "briefcase",
+  "emoji": "1F4BC",
+  "group": "objects",
+  "subgroup": "office",
+  "tags": [
+   "briefcase",
+   "case",
+   "attache",
+   "work",
+   "office",
+   "business",
+   "bag"
+  ],
+  "kind": "object",
+  "template": "object_hinged",
+  "size_cm": {
+   "h": 42
+  },
+  "drawn": "three_quarter",
+  "main": "case",
+  "tier": 1,
+  "aliases": [
+   "attache case",
+   "business case"
+  ]
+ },
+ "views": {
+  "three_quarter": {},
+  "side": {
+   "body": {
+    "swap": "side"
+   },
+   "rim": {
+    "swap": "side"
+   },
+   "lid_face": {
+    "swap": "side"
+   },
+   "papers": {
+    "swap": "side"
+   },
+   "lid": {
+    "swap": "side"
+   },
+   "lid_side": {
+    "swap": "side"
+   },
+   "handle": {
+    "swap": "side"
+   }
+  }
+ },
+ "states": {
+  "closed": {
+   "lid": {
+    "swap": "down",
+    "scale_y": -0.6944
+   },
+   "lid_face": {
+    "swap": "shut",
+    "scale_y": -0.6944
+   },
+   "papers": {
+    "swap": "plain"
+   },
+   "hinge_side": {
+    "rotate": 0
+   }
+  },
+  "open": {
+   "lid": {
+    "swap": "open",
+    "scale_y": 1
+   },
+   "lid_face": {
+    "swap": "face",
+    "scale_y": 1
+   },
+   "papers": {
+    "swap": "out"
+   },
+   "hinge_side": {
+    "rotate": 0
+   }
+  },
+  "closed@side": {
+   "lid": {
+    "swap": "side",
+    "scale_y": 1
+   },
+   "lid_face": {
+    "swap": "side",
+    "scale_y": 1
+   },
+   "papers": {
+    "swap": "side"
+   },
+   "hinge_side": {
+    "rotate": 0
+   }
+  },
+  "open@side": {
+   "lid": {
+    "swap": "side",
+    "scale_y": 1
+   },
+   "lid_face": {
+    "swap": "side",
+    "scale_y": 1
+   },
+   "papers": {
+    "swap": "out@side"
+   },
+   "hinge_side": {
+    "rotate": -105
+   }
+  }
+ },
+ "description": "Professional brown leather briefcase standing upright, handle on the front top edge, three-quarter view from the front; side view; states closed and open (the lid swings up and back on its back hinge, showing its lining and the papers inside).",
+ "units": 2
+}

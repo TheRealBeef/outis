@@ -1,0 +1,251 @@
+{
+ "name": "File folder",
+ "kind": "object",
+ "colours": {
+  "card": "#f0b040",
+  "paper": "#fffdf6",
+  "text": "#9aa3ad",
+  "line": "#5a3a10"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0.0,
+    0.0
+   ],
+   "shapes": [
+    {
+     "shape": "path",
+     "d": "M -70.3 0.0 Q -80.5 0 -86.0 -3.5 L -86.0 -3.5 Q -91.5 -7 -91.5 -17.2 L -91.5 -116.0 Q -91.5 -133 -81.2 -133.0 L -77.9 -133.0 Q -70.86 -133 -66.7 -138.6 L -61.3 -145.8 Q -55.86 -153 -46.9 -153.0 L -32.9 -153.0 Q -23.94 -153 -18.5 -145.8 L -13.1 -138.6 Q -8.94 -133 -1.9 -133.0 L 63.5 -133.0 Q 80.5 -133 80.5 -116.0 L 80.5 0.0 Q 80.5 0 80.5 0.0 Z",
+     "fill": "$card.shade"
+    },
+    {
+     "shape": "rect",
+     "x": -74.3,
+     "y": -120.4,
+     "w": 137.6,
+     "h": 98.0,
+     "r": 6,
+     "fill": "$paper",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -67.14,
+     "y": -114.1,
+     "w": 137.6,
+     "h": 91.69999999999999,
+     "r": 6,
+     "fill": "$paper",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -50.628,
+     "y": -99.428,
+     "w": 99.07199999999999,
+     "h": 5,
+     "r": 2.5,
+     "fill": "$text",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -50.628,
+     "y": -86.428,
+     "w": 99.07199999999999,
+     "h": 5,
+     "r": 2.5,
+     "fill": "$text",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -50.628,
+     "y": -73.428,
+     "w": 61.92,
+     "h": 5,
+     "r": 2.5,
+     "fill": "$text",
+     "stroke": "none"
+    }
+   ],
+   "std": "body",
+   "z": 0,
+   "swaps": {
+    "side": {
+     "shapes": [
+      {
+       "shape": "path",
+       "d": "M -15.0 -148.5 Q -15 -153 -10.5 -153.0 L -10.5 -153.0 Q -6 -153 -6.0 -148.5 L -6.0 -120.4 Q -6 -120.4 -6.0 -120.4 L 7.0 -120.4 Q 7 -120.4 7.0 -120.4 L 7.0 -9.0 Q 7 -9 7.0 -9.0 L 15.0 -9.0 Q 15 -9 15.0 -9.0 L 15.0 -4.5 Q 15 0 10.5 0.0 L -7.8 0.0 Q -15 0 -15.0 -7.2 Z",
+       "fill": "$card.shade"
+      },
+      {
+       "shape": "rect",
+       "x": -6.5,
+       "y": -119.9,
+       "w": 12.5,
+       "h": 111.4,
+       "r": 0,
+       "fill": "$paper",
+       "stroke": "none"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "lid",
+   "joint": [
+    5.5,
+    0.0
+   ],
+   "shapes": [
+    {
+     "shape": "path",
+     "d": "M -80.5 -95.0 Q -80.5 -112 -63.5 -112.0 L 74.5 -112.0 Q 91.5 -112 91.5 -95.0 L 91.5 -17.0 Q 91.5 0 74.5 0.0 L -63.5 0.0 Q -80.5 0 -80.5 -17.0 Z",
+     "fill": "$card"
+    }
+   ],
+   "parent": "body",
+   "std": "lid",
+   "z": 2,
+   "swaps": {
+    "side": {
+     "shapes": []
+    }
+   }
+  },
+  {
+   "id": "hinge_side",
+   "joint": [
+    10.5,
+    -4.5
+   ],
+   "shapes": [],
+   "parent": "body",
+   "z": 2
+  },
+  {
+   "id": "cover_side",
+   "joint": [
+    10.5,
+    -4.5
+   ],
+   "shapes": [],
+   "parent": "hinge_side",
+   "z": 2,
+   "swaps": {
+    "side": {
+     "shapes": [
+      {
+       "shape": "rect",
+       "x": 6.0,
+       "y": -112,
+       "w": 9,
+       "h": 112,
+       "r": 4.5,
+       "fill": "$card"
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "rounded",
+  "id": "file_folder",
+  "name": "file folder",
+  "emoji": "1F4C1",
+  "group": "objects",
+  "subgroup": "office",
+  "tags": [
+   "folder",
+   "file",
+   "document",
+   "office",
+   "papers",
+   "archive"
+  ],
+  "kind": "object",
+  "template": "object_hinged",
+  "size_cm": 27,
+  "drawn": "three_quarter",
+  "main": "card",
+  "tier": 1,
+  "aliases": [
+   "folder",
+   "open file folder",
+   "file"
+  ]
+ },
+ "views": {
+  "three_quarter": {},
+  "side": {
+   "body": {
+    "swap": "side"
+   },
+   "lid": {
+    "swap": "side"
+   },
+   "cover_side": {
+    "swap": "side"
+   }
+  }
+ },
+ "states": {
+  "closed": {
+   "lid": {
+    "swap": "plain",
+    "scale_y": 1
+   },
+   "hinge_side": {
+    "rotate": 0
+   }
+  },
+  "open": {
+   "lid": {
+    "swap": "plain",
+    "scale_y": 0.42
+   },
+   "hinge_side": {
+    "rotate": 0
+   }
+  },
+  "closed@side": {
+   "lid": {
+    "swap": "side",
+    "scale_y": 1
+   },
+   "hinge_side": {
+    "rotate": 0
+   }
+  },
+  "open@side": {
+   "lid": {
+    "swap": "side",
+    "scale_y": 1
+   },
+   "hinge_side": {
+    "rotate": 52
+   }
+  }
+ },
+ "variants": {
+  "colour": {
+   "blue": {
+    "colours": {
+     "card": "#3d8bff",
+     "line": "#143468"
+    }
+   }
+  }
+ },
+ "description": "Rounded chunky soft-cornered toy folder, three-quarter view standing on its spine, tab on the back cover; side view; states closed, open (the front cover tips forward, the sheets show); colour variant blue (manila default).",
+ "units": 2
+}

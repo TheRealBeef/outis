@@ -1,0 +1,27 @@
+# Wake-on-LAN proxy: wakes a sleeping GPU machine when Outis asks it for a model.
+#   COMPOSE_FILE=docker-compose.yml:docker/wake-on-lan.yml
+# Setup: docker/wake-proxy/README.md. Linux hosts only (host networking).
+services:
+  wake-proxy:
+    image: docker.io/library/python:3.12-slim
+    user: "65534:65534"
+    # Wake packets are LAN broadcasts. Listens on Docker's own gateway only, not on the LAN.
+    network_mode: host
+    command: ["python", "-u", "/app/wake_proxy.py"]
+    read_only: true
+    volumes:
+      - ./docker/wake-proxy/wake_proxy.py:/app/wake_proxy.py:ro,z
+    environment:
+      - LISTEN_HOST=${WAKE_LISTEN_HOST:-172.17.0.1}
+      - TARGET_HOST=${WAKE_TARGET_HOST:?set WAKE_TARGET_HOST (address of the GPU machine)}
+      - ROUTES=${WAKE_ROUTES:?set WAKE_ROUTES (listen port:model server port, e.g. 11434:11434)}
+      - WOL_MAC=${WAKE_WOL_MAC:?set WAKE_WOL_MAC (network card address of the GPU machine)}
+      - WOL_BROADCAST=${WAKE_WOL_BROADCAST:-255.255.255.255}
+      - WAKE_TIMEOUT_S=${WAKE_TIMEOUT_S:-300}
+      - RESEND_S=${WAKE_RESEND_S:-30}
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 64m
+    pids_limit: 32
+    restart: unless-stopped

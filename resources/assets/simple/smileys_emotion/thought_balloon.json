@@ -1,0 +1,348 @@
+{
+ "name": "Thought balloon",
+ "kind": "object",
+ "colours": {
+  "balloon": "#ffffff",
+  "line": "#45546a"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    4.875,
+    -107.0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -74.145,
+       -100.12
+      ],
+      [
+       -89.565,
+       -110.59
+      ],
+      [
+       -89.995,
+       -129.23
+      ],
+      [
+       -75.055,
+       -140.39
+      ],
+      [
+       -57.295,
+       -134.69
+      ],
+      [
+       -58.805,
+       -155.44
+      ],
+      [
+       -43.785,
+       -169.85
+      ],
+      [
+       -23.115,
+       -167.47
+      ],
+      [
+       -11.755,
+       -150.04
+      ],
+      [
+       -3.545,
+       -171.13
+      ],
+      [
+       17.725,
+       -178.85
+      ],
+      [
+       37.555,
+       -167.95
+      ],
+      [
+       42.435,
+       -145.85
+      ],
+      [
+       55.335,
+       -161.27
+      ],
+      [
+       75.395,
+       -159.89
+      ],
+      [
+       86.055,
+       -142.83
+      ],
+      [
+       78.515,
+       -124.19
+      ],
+      [
+       95.785,
+       -125.77
+      ],
+      [
+       105.835,
+       -111.63
+      ],
+      [
+       98.645,
+       -95.84
+      ],
+      [
+       81.375,
+       -94.14
+      ],
+      [
+       84.335,
+       -75.81
+      ],
+      [
+       73.655,
+       -60.62
+      ],
+      [
+       55.415,
+       -57.18
+      ],
+      [
+       39.945,
+       -67.45
+      ],
+      [
+       25.575,
+       -51.41
+      ],
+      [
+       4.875,
+       -45.45
+      ],
+      [
+       -15.825,
+       -51.41
+      ],
+      [
+       -30.195,
+       -67.45
+      ],
+      [
+       -47.785,
+       -59.16
+      ],
+      [
+       -66.485,
+       -64.52
+      ],
+      [
+       -77.005,
+       -80.88
+      ]
+     ],
+     "fill": "$balloon",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       102.215,
+       -103.69
+      ],
+      [
+       98.645,
+       -95.84
+      ],
+      [
+       86.885,
+       -94.68
+      ],
+      [
+       81.775,
+       -91.68
+      ],
+      [
+       84.335,
+       -75.81
+      ],
+      [
+       73.655,
+       -60.62
+      ],
+      [
+       55.415,
+       -57.18
+      ],
+      [
+       40.225,
+       -67.27
+      ],
+      [
+       39.285,
+       -66.72
+      ],
+      [
+       25.575,
+       -51.41
+      ],
+      [
+       4.875,
+       -45.45
+      ],
+      [
+       3.675,
+       -45.8
+      ]
+     ],
+     "fill": "$balloon.shade",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  },
+  {
+   "id": "trail",
+   "joint": [
+    -44.725,
+    -75.32
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -58.375,
+       -41.54
+      ],
+      [
+       -60.315,
+       -31.78
+      ],
+      [
+       -68.585,
+       -26.25
+      ],
+      [
+       -78.345,
+       -28.19
+      ],
+      [
+       -83.875,
+       -36.46
+      ],
+      [
+       -81.935,
+       -46.22
+      ],
+      [
+       -73.665,
+       -51.75
+      ],
+      [
+       -63.905,
+       -49.81
+      ]
+     ],
+     "fill": "$balloon",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -88.295,
+       -10.76
+      ],
+      [
+       -90.245,
+       -3.19
+      ],
+      [
+       -97.375,
+       0.0
+      ],
+      [
+       -104.315,
+       -3.59
+      ],
+      [
+       -105.835,
+       -11.25
+      ],
+      [
+       -100.805,
+       -17.22
+      ],
+      [
+       -92.995,
+       -17.0
+      ]
+     ],
+     "fill": "$balloon",
+     "smooth": false
+    }
+   ],
+   "parent": "body",
+   "std": "prop",
+   "z": -1
+  },
+  {
+   "id": "text",
+   "joint": [
+    4.875,
+    -109.0
+   ],
+   "shapes": [],
+   "parent": "body",
+   "z": 1
+  }
+ ],
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "simple",
+  "id": "thought_balloon",
+  "name": "thought balloon",
+  "emoji": "1F4AD",
+  "group": "smileys_emotion",
+  "subgroup": "emotion",
+  "tags": [
+   "thought",
+   "thinking",
+   "think",
+   "bubble",
+   "balloon",
+   "comic",
+   "effect",
+   "emotion",
+   "symbol",
+   "idea",
+   "dream"
+  ],
+  "kind": "prop",
+  "template": "object_rigid",
+  "size_cm": {
+   "h": 20,
+   "w": 25
+  },
+  "drawn": "side",
+  "main": "balloon",
+  "tier": 1,
+  "aliases": [
+   "thought bubble",
+   "thinking bubble"
+  ]
+ },
+ "description": "Simple thought balloon: a cut-card cloud of straight facets with two faceted bubbles and a straight-chord shade running down-left. Float bobs it (the trail lags a little); pulse grows it. No face. An effect beside a character: attach it to the head, point top, offset up and to the side; the drawing-less part 'text' marks the text slot, writable box [-58, -138, 67, -76] (rig px). Nominal size: scale it in the scene.",
+ "units": 2
+}

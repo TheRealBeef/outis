@@ -1,0 +1,402 @@
+{
+ "name": "Newspaper",
+ "kind": "object",
+ "colours": {
+  "paper": "#fbf8f0",
+  "sheet": "#ddd6c6",
+  "ink": "#4a4f5a",
+  "text": "#9aa3ad",
+  "photo": "#bfe3ff",
+  "hill": "#3d8bff",
+  "sun": "#ffd23f",
+  "line": "#6a5f50"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0.0,
+    -71.0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -61.0,
+       -137.0
+      ],
+      [
+       -59.53553390593274,
+       -140.53553390593274
+      ],
+      [
+       -56.0,
+       -142.0
+      ],
+      [
+       44.0,
+       -142.0
+      ],
+      [
+       47.53553390593274,
+       -140.53553390593274
+      ],
+      [
+       49.0,
+       -137.0
+      ],
+      [
+       49.0,
+       -5.0
+      ],
+      [
+       47.53553390593274,
+       -1.4644660940672627
+      ],
+      [
+       44.0,
+       0.0
+      ],
+      [
+       -56.0,
+       0.0
+      ],
+      [
+       -59.53553390593274,
+       -1.4644660940672622
+      ],
+      [
+       -61.0,
+       -4.999999999999999
+      ]
+     ],
+     "fill": "$paper",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       49.0,
+       -36.92
+      ],
+      [
+       49.0,
+       -5.0
+      ],
+      [
+       47.54,
+       -1.46
+      ],
+      [
+       44.0,
+       0.0
+      ],
+      [
+       -6.0,
+       0.0
+      ]
+     ],
+     "fill": "$paper.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -50.0,
+     "y": -131,
+     "w": 88.0,
+     "h": 16,
+     "r": 2,
+     "fill": "$ink",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -50.0,
+     "y": -107.3,
+     "w": 72.16,
+     "h": 8,
+     "r": 1,
+     "fill": "$ink",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -50.0,
+     "y": -90.5,
+     "w": 42.239999999999995,
+     "h": 38,
+     "r": 2,
+     "fill": "$photo",
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -50.0,
+       -62.0
+      ],
+      [
+       -37.328,
+       -73.4
+      ],
+      [
+       -26.768,
+       -66.94
+      ],
+      [
+       -16.208000000000006,
+       -76.06
+      ],
+      [
+       -7.760000000000005,
+       -69.22
+      ],
+      [
+       -7.760000000000005,
+       -52.5
+      ],
+      [
+       -50.0,
+       -52.5
+      ]
+     ],
+     "fill": "$hill",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -22.1216,
+     "y": -85.94,
+     "w": 9,
+     "h": 9,
+     "r": 1,
+     "fill": "$sun",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": 1.0399999999999956,
+     "y": -90.5,
+     "w": 36.96000000000001,
+     "h": 6,
+     "r": 0.8,
+     "fill": "$text",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": 1.0399999999999956,
+     "y": -79.5,
+     "w": 36.96000000000001,
+     "h": 6,
+     "r": 0.8,
+     "fill": "$text",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": 1.0399999999999956,
+     "y": -68.5,
+     "w": 36.96000000000001,
+     "h": 6,
+     "r": 0.8,
+     "fill": "$text",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -50.0,
+     "y": -45.6,
+     "w": 38.5,
+     "h": 6,
+     "r": 0.8,
+     "fill": "$text",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -0.5,
+     "y": -45.6,
+     "w": 38.5,
+     "h": 6,
+     "r": 0.8,
+     "fill": "$text",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -50.0,
+     "y": -36.06666666666667,
+     "w": 38.5,
+     "h": 6,
+     "r": 0.8,
+     "fill": "$text",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -0.5,
+     "y": -36.06666666666667,
+     "w": 21.175,
+     "h": 6,
+     "r": 0.8,
+     "fill": "$text",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -50.0,
+     "y": -26.533333333333335,
+     "w": 21.175,
+     "h": 6,
+     "r": 0.8,
+     "fill": "$text",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -0.5,
+     "y": -26.533333333333335,
+     "w": 38.5,
+     "h": 6,
+     "r": 0.8,
+     "fill": "$text",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -50.0,
+     "y": -17.0,
+     "w": 38.5,
+     "h": 6,
+     "r": 0.8,
+     "fill": "$text",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -0.5,
+     "y": -17.0,
+     "w": 38.5,
+     "h": 6,
+     "r": 0.8,
+     "fill": "$text",
+     "stroke": "none"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  },
+  {
+   "id": "back",
+   "joint": [
+    6.0,
+    -71.0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -49.0,
+       -147.0
+      ],
+      [
+       -47.53553390593274,
+       -150.53553390593274
+      ],
+      [
+       -44.0,
+       -152.0
+      ],
+      [
+       56.0,
+       -152.0
+      ],
+      [
+       59.53553390593274,
+       -150.53553390593274
+      ],
+      [
+       61.0,
+       -147.0
+      ],
+      [
+       61.0,
+       -5.0
+      ],
+      [
+       59.53553390593274,
+       -1.4644660940672627
+      ],
+      [
+       56.0,
+       0.0
+      ],
+      [
+       -44.0,
+       0.0
+      ],
+      [
+       -47.53553390593274,
+       -1.4644660940672622
+      ],
+      [
+       -49.0,
+       -4.999999999999999
+      ]
+     ],
+     "fill": "$sheet",
+     "smooth": false
+    }
+   ],
+   "parent": "body",
+   "z": -1
+  }
+ ],
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "simple",
+  "id": "newspaper",
+  "name": "newspaper",
+  "emoji": "1F4F0",
+  "group": "objects",
+  "subgroup": "book-paper",
+  "tags": [
+   "newspaper",
+   "news",
+   "paper",
+   "press",
+   "headline",
+   "daily",
+   "journal",
+   "article"
+  ],
+  "kind": "object",
+  "template": "object_rigid",
+  "size_cm": {
+   "h": 38,
+   "w": 30.5,
+   "d": 1
+  },
+  "drawn": "front",
+  "main": "paper",
+  "tier": 1,
+  "aliases": [
+   "news",
+   "paper",
+   "daily paper",
+   "press"
+  ]
+ },
+ "description": "Simple newspaper, front view: crisp cut-card folded off-white front page with a dark masthead, a headline, a blue photo and grey text columns; the inner sheets a shade darker behind it. One rigid piece.",
+ "units": 2
+}

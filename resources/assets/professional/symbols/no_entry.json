@@ -1,0 +1,268 @@
+{
+ "name": "No entry",
+ "kind": "object",
+ "colours": {
+  "sign": "#c94a3f",
+  "rim": "#f4f2ee",
+  "bar": "#f8f6f2",
+  "line": "#521d18"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0.0,
+    -72.0
+   ],
+   "shapes": [
+    {
+     "shape": "ellipse",
+     "cx": 0.0,
+     "cy": -72.0,
+     "rx": 72,
+     "ry": 72,
+     "rotate": 0,
+     "fill": "$rim"
+    },
+    {
+     "shape": "ellipse",
+     "cx": 0.0,
+     "cy": -72.0,
+     "rx": 66.96,
+     "ry": 66.96,
+     "rotate": 0,
+     "fill": "$sign"
+    },
+    {
+     "shape": "rect",
+     "x": -50.4,
+     "y": -84.24,
+     "w": 100.8,
+     "h": 24.48,
+     "r": 2.9375999999999998,
+     "fill": "$bar",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -47.4,
+     "y": -66.6352,
+     "w": 94.8,
+     "h": 5.8751999999999995,
+     "r": 2.3500799999999997,
+     "fill": "$bar.shade",
+     "stroke": "none"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  },
+  {
+   "id": "shade",
+   "joint": [
+    0.0,
+    -72.0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       59.33,
+       -99.66
+      ],
+      [
+       62.53,
+       -91.38
+      ],
+      [
+       64.57,
+       -82.74
+      ],
+      [
+       65.43,
+       -73.9
+      ],
+      [
+       65.09,
+       -65.03
+      ],
+      [
+       63.55,
+       -56.29
+      ],
+      [
+       60.84,
+       -47.83
+      ],
+      [
+       57.0,
+       -39.82
+      ],
+      [
+       52.13,
+       -32.4
+      ],
+      [
+       46.29,
+       -25.71
+      ],
+      [
+       39.6,
+       -19.87
+      ],
+      [
+       32.18,
+       -15.0
+      ],
+      [
+       24.17,
+       -11.16
+      ],
+      [
+       15.71,
+       -8.45
+      ],
+      [
+       6.97,
+       -6.91
+      ],
+      [
+       -1.9,
+       -6.57
+      ],
+      [
+       -10.74,
+       -7.43
+      ],
+      [
+       -19.38,
+       -9.47
+      ],
+      [
+       -27.66,
+       -12.67
+      ],
+      [
+       -18.92,
+       -10.96
+      ],
+      [
+       -10.23,
+       -10.47
+      ],
+      [
+       -1.77,
+       -11.07
+      ],
+      [
+       6.35,
+       -12.66
+      ],
+      [
+       14.06,
+       -15.14
+      ],
+      [
+       21.29,
+       -18.4
+      ],
+      [
+       28.02,
+       -22.36
+      ],
+      [
+       34.24,
+       -26.93
+      ],
+      [
+       39.93,
+       -32.07
+      ],
+      [
+       45.07,
+       -37.76
+      ],
+      [
+       49.64,
+       -43.98
+      ],
+      [
+       53.6,
+       -50.71
+      ],
+      [
+       56.86,
+       -57.94
+      ],
+      [
+       59.34,
+       -65.65
+      ],
+      [
+       60.93,
+       -73.77
+      ],
+      [
+       61.53,
+       -82.23
+      ],
+      [
+       61.04,
+       -90.92
+      ]
+     ],
+     "fill": "$sign.shade",
+     "smooth": true,
+     "stroke": "none"
+    },
+    {
+     "shape": "ellipse",
+     "cx": -36.828,
+     "cy": -108.828,
+     "rx": 3.6,
+     "ry": 12,
+     "rotate": 45,
+     "fill": "#ffffff",
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": 1,
+   "steady": true
+  }
+ ],
+ "line": {
+  "colour": "$line",
+  "width": 2
+ },
+ "asset": {
+  "style": "professional",
+  "id": "no_entry",
+  "name": "no entry",
+  "emoji": "26D4",
+  "group": "symbols",
+  "subgroup": "warning",
+  "tags": [
+   "no entry",
+   "forbidden",
+   "prohibited",
+   "stop",
+   "do not enter",
+   "sign",
+   "road sign",
+   "symbol"
+  ],
+  "kind": "prop",
+  "template": "object_rigid",
+  "size_cm": {
+   "h": 60,
+   "w": 60
+  },
+  "drawn": "side",
+  "main": "sign",
+  "tier": 1
+ },
+ "description": "Professional no entry sign, face-on: a road sign: thin white rim, red face, white bar, hard shade and a gloss streak. One piece (pulse throbs it; spin / float move it, the shade stays lower right). No face, no post. A scene sign or an effect beside a character: attach it to the head, point top or side.",
+ "units": 2
+}

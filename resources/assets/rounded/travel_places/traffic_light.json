@@ -1,0 +1,858 @@
+{
+ "name": "Traffic light",
+ "kind": "object",
+ "colours": {
+  "housing": "#5a6270",
+  "hood": "#3e444f",
+  "lens": "#2f343c",
+  "pole": "#9aa3ad",
+  "red": "#e8443a",
+  "amber": "#ffb627",
+  "green": "#5cc46a",
+  "line": "#22262d"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0,
+    0
+   ],
+   "shapes": [
+    {
+     "shape": "rect",
+     "x": -8,
+     "y": -70,
+     "w": 16,
+     "h": 64.5,
+     "r": 8,
+     "fill": "$pole"
+    },
+    {
+     "shape": "ellipse",
+     "cx": 0,
+     "cy": -5.5,
+     "rx": 24,
+     "ry": 5.5,
+     "rotate": 0,
+     "fill": "$pole"
+    },
+    {
+     "shape": "rect",
+     "x": 1.2,
+     "y": -62,
+     "w": 6.8,
+     "h": 51,
+     "r": 3.2,
+     "fill": "$pole.shade",
+     "stroke": "none"
+    }
+   ],
+   "std": "body",
+   "z": 0,
+   "swaps": {
+    "h": {
+     "shapes": [
+      {
+       "shape": "rect",
+       "x": -8,
+       "y": -130,
+       "w": 16,
+       "h": 124.5,
+       "r": 8,
+       "fill": "$pole"
+      },
+      {
+       "shape": "ellipse",
+       "cx": 0,
+       "cy": -5.5,
+       "rx": 24,
+       "ry": 5.5,
+       "rotate": 0,
+       "fill": "$pole"
+      },
+      {
+       "shape": "rect",
+       "x": 1.2,
+       "y": -122,
+       "w": 6.8,
+       "h": 111,
+       "r": 3.2,
+       "fill": "$pole.shade",
+       "stroke": "none"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "housing",
+   "joint": [
+    0,
+    -121.0
+   ],
+   "shapes": [
+    {
+     "shape": "rect",
+     "x": -29,
+     "y": -180,
+     "w": 58,
+     "h": 118,
+     "r": 24.36,
+     "fill": "$housing"
+    },
+    {
+     "shape": "rect",
+     "x": 13.92,
+     "y": -165.84,
+     "w": 9.28,
+     "h": 89.68,
+     "r": 4.64,
+     "fill": "$housing.shade",
+     "stroke": "none"
+    },
+    {
+     "shape": "ellipse",
+     "cx": 0,
+     "cy": -161.52,
+     "rx": 19.52,
+     "ry": 18.24,
+     "rotate": 0,
+     "fill": "$hood",
+     "stroke": "none"
+    },
+    {
+     "shape": "ellipse",
+     "cx": 0,
+     "cy": -158.0,
+     "rx": 16,
+     "ry": 16,
+     "rotate": 0,
+     "fill": "$lens",
+     "stroke": "none"
+    },
+    {
+     "shape": "ellipse",
+     "cx": 0,
+     "cy": -124.52,
+     "rx": 19.52,
+     "ry": 18.24,
+     "rotate": 0,
+     "fill": "$hood",
+     "stroke": "none"
+    },
+    {
+     "shape": "ellipse",
+     "cx": 0,
+     "cy": -121.0,
+     "rx": 16,
+     "ry": 16,
+     "rotate": 0,
+     "fill": "$lens",
+     "stroke": "none"
+    },
+    {
+     "shape": "ellipse",
+     "cx": 0,
+     "cy": -87.52,
+     "rx": 19.52,
+     "ry": 18.24,
+     "rotate": 0,
+     "fill": "$hood",
+     "stroke": "none"
+    },
+    {
+     "shape": "ellipse",
+     "cx": 0,
+     "cy": -84.0,
+     "rx": 16,
+     "ry": 16,
+     "rotate": 0,
+     "fill": "$lens",
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": 1,
+   "swaps": {
+    "h": {
+     "shapes": [
+      {
+       "shape": "rect",
+       "x": -59.0,
+       "y": -180,
+       "w": 118.0,
+       "h": 58,
+       "r": 24.36,
+       "fill": "$housing"
+      },
+      {
+       "shape": "rect",
+       "x": -49.56,
+       "y": -135.92,
+       "w": 99.11999999999999,
+       "h": 8.120000000000001,
+       "r": 4.0600000000000005,
+       "fill": "$housing.shade",
+       "stroke": "none"
+      },
+      {
+       "shape": "ellipse",
+       "cx": -37,
+       "cy": -154.52,
+       "rx": 19.52,
+       "ry": 18.24,
+       "rotate": 0,
+       "fill": "$hood",
+       "stroke": "none"
+      },
+      {
+       "shape": "ellipse",
+       "cx": -37,
+       "cy": -151,
+       "rx": 16,
+       "ry": 16,
+       "rotate": 0,
+       "fill": "$lens",
+       "stroke": "none"
+      },
+      {
+       "shape": "ellipse",
+       "cx": 0,
+       "cy": -154.52,
+       "rx": 19.52,
+       "ry": 18.24,
+       "rotate": 0,
+       "fill": "$hood",
+       "stroke": "none"
+      },
+      {
+       "shape": "ellipse",
+       "cx": 0,
+       "cy": -151,
+       "rx": 16,
+       "ry": 16,
+       "rotate": 0,
+       "fill": "$lens",
+       "stroke": "none"
+      },
+      {
+       "shape": "ellipse",
+       "cx": 37,
+       "cy": -154.52,
+       "rx": 19.52,
+       "ry": 18.24,
+       "rotate": 0,
+       "fill": "$hood",
+       "stroke": "none"
+      },
+      {
+       "shape": "ellipse",
+       "cx": 37,
+       "cy": -151,
+       "rx": 16,
+       "ry": 16,
+       "rotate": 0,
+       "fill": "$lens",
+       "stroke": "none"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "lamp_red",
+   "joint": [
+    0,
+    -121.0
+   ],
+   "shapes": [
+    {
+     "shape": "ellipse",
+     "cx": 0,
+     "cy": -158.0,
+     "rx": 16,
+     "ry": 16,
+     "rotate": 0,
+     "fill": "$red",
+     "stroke": "none"
+    }
+   ],
+   "parent": "housing",
+   "z": 2,
+   "swaps": {
+    "h": {
+     "shapes": [
+      {
+       "shape": "ellipse",
+       "cx": -37,
+       "cy": -151,
+       "rx": 16,
+       "ry": 16,
+       "rotate": 0,
+       "fill": "$red",
+       "stroke": "none"
+      }
+     ]
+    },
+    "off": {
+     "shapes": []
+    },
+    "on": {
+     "shapes": [
+      {
+       "shape": "ellipse",
+       "cx": 0,
+       "cy": -158.0,
+       "rx": 16,
+       "ry": 16,
+       "rotate": 0,
+       "fill": "$red",
+       "stroke": "none"
+      }
+     ]
+    },
+    "on@h": {
+     "shapes": [
+      {
+       "shape": "ellipse",
+       "cx": -37,
+       "cy": -151,
+       "rx": 16,
+       "ry": 16,
+       "rotate": 0,
+       "fill": "$red",
+       "stroke": "none"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "lamp_amber",
+   "joint": [
+    0,
+    -121.0
+   ],
+   "shapes": [],
+   "parent": "housing",
+   "z": 2,
+   "swaps": {
+    "h": {
+     "shapes": []
+    },
+    "off": {
+     "shapes": []
+    },
+    "on": {
+     "shapes": [
+      {
+       "shape": "ellipse",
+       "cx": 0,
+       "cy": -121.0,
+       "rx": 16,
+       "ry": 16,
+       "rotate": 0,
+       "fill": "$amber",
+       "stroke": "none"
+      }
+     ]
+    },
+    "on@h": {
+     "shapes": [
+      {
+       "shape": "ellipse",
+       "cx": 0,
+       "cy": -151,
+       "rx": 16,
+       "ry": 16,
+       "rotate": 0,
+       "fill": "$amber",
+       "stroke": "none"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "lamp_green",
+   "joint": [
+    0,
+    -121.0
+   ],
+   "shapes": [],
+   "parent": "housing",
+   "z": 2,
+   "swaps": {
+    "h": {
+     "shapes": []
+    },
+    "off": {
+     "shapes": []
+    },
+    "on": {
+     "shapes": [
+      {
+       "shape": "ellipse",
+       "cx": 0,
+       "cy": -84.0,
+       "rx": 16,
+       "ry": 16,
+       "rotate": 0,
+       "fill": "$green",
+       "stroke": "none"
+      }
+     ]
+    },
+    "on@h": {
+     "shapes": [
+      {
+       "shape": "ellipse",
+       "cx": 37,
+       "cy": -151,
+       "rx": 16,
+       "ry": 16,
+       "rotate": 0,
+       "fill": "$green",
+       "stroke": "none"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "glow",
+   "joint": [
+    0,
+    -121.0
+   ],
+   "shapes": [
+    {
+     "shape": "circle",
+     "cx": 0,
+     "cy": -158.0,
+     "r": 42.16,
+     "fill": "#ff6a5a",
+     "opacity": 0.12,
+     "stroke": "none"
+    },
+    {
+     "shape": "circle",
+     "cx": 0,
+     "cy": -158.0,
+     "r": 34.72,
+     "fill": "#ff6a5a",
+     "opacity": 0.18,
+     "stroke": "none"
+    },
+    {
+     "shape": "circle",
+     "cx": 0,
+     "cy": -158.0,
+     "r": 28.52,
+     "fill": "#ff6a5a",
+     "opacity": 0.26,
+     "stroke": "none"
+    }
+   ],
+   "parent": "housing",
+   "z": -3,
+   "swaps": {
+    "h": {
+     "shapes": [
+      {
+       "shape": "circle",
+       "cx": -37,
+       "cy": -151,
+       "r": 42.16,
+       "fill": "#ff6a5a",
+       "opacity": 0.12,
+       "stroke": "none"
+      },
+      {
+       "shape": "circle",
+       "cx": -37,
+       "cy": -151,
+       "r": 34.72,
+       "fill": "#ff6a5a",
+       "opacity": 0.18,
+       "stroke": "none"
+      },
+      {
+       "shape": "circle",
+       "cx": -37,
+       "cy": -151,
+       "r": 28.52,
+       "fill": "#ff6a5a",
+       "opacity": 0.26,
+       "stroke": "none"
+      }
+     ]
+    },
+    "off": {
+     "shapes": []
+    },
+    "on": {
+     "shapes": [
+      {
+       "shape": "circle",
+       "cx": 0,
+       "cy": -158.0,
+       "r": 42.16,
+       "fill": "#ff6a5a",
+       "opacity": 0.12,
+       "stroke": "none"
+      },
+      {
+       "shape": "circle",
+       "cx": 0,
+       "cy": -158.0,
+       "r": 34.72,
+       "fill": "#ff6a5a",
+       "opacity": 0.18,
+       "stroke": "none"
+      },
+      {
+       "shape": "circle",
+       "cx": 0,
+       "cy": -158.0,
+       "r": 28.52,
+       "fill": "#ff6a5a",
+       "opacity": 0.26,
+       "stroke": "none"
+      }
+     ]
+    },
+    "on@h": {
+     "shapes": [
+      {
+       "shape": "circle",
+       "cx": -37,
+       "cy": -151,
+       "r": 42.16,
+       "fill": "#ff6a5a",
+       "opacity": 0.12,
+       "stroke": "none"
+      },
+      {
+       "shape": "circle",
+       "cx": -37,
+       "cy": -151,
+       "r": 34.72,
+       "fill": "#ff6a5a",
+       "opacity": 0.18,
+       "stroke": "none"
+      },
+      {
+       "shape": "circle",
+       "cx": -37,
+       "cy": -151,
+       "r": 28.52,
+       "fill": "#ff6a5a",
+       "opacity": 0.26,
+       "stroke": "none"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "glow_2",
+   "joint": [
+    0,
+    -121.0
+   ],
+   "shapes": [],
+   "parent": "housing",
+   "z": -3,
+   "swaps": {
+    "h": {
+     "shapes": []
+    },
+    "off": {
+     "shapes": []
+    },
+    "on": {
+     "shapes": [
+      {
+       "shape": "circle",
+       "cx": 0,
+       "cy": -121.0,
+       "r": 42.16,
+       "fill": "#ffc94a",
+       "opacity": 0.12,
+       "stroke": "none"
+      },
+      {
+       "shape": "circle",
+       "cx": 0,
+       "cy": -121.0,
+       "r": 34.72,
+       "fill": "#ffc94a",
+       "opacity": 0.18,
+       "stroke": "none"
+      },
+      {
+       "shape": "circle",
+       "cx": 0,
+       "cy": -121.0,
+       "r": 28.52,
+       "fill": "#ffc94a",
+       "opacity": 0.26,
+       "stroke": "none"
+      }
+     ]
+    },
+    "on@h": {
+     "shapes": [
+      {
+       "shape": "circle",
+       "cx": 0,
+       "cy": -151,
+       "r": 42.16,
+       "fill": "#ffc94a",
+       "opacity": 0.12,
+       "stroke": "none"
+      },
+      {
+       "shape": "circle",
+       "cx": 0,
+       "cy": -151,
+       "r": 34.72,
+       "fill": "#ffc94a",
+       "opacity": 0.18,
+       "stroke": "none"
+      },
+      {
+       "shape": "circle",
+       "cx": 0,
+       "cy": -151,
+       "r": 28.52,
+       "fill": "#ffc94a",
+       "opacity": 0.26,
+       "stroke": "none"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "glow_3",
+   "joint": [
+    0,
+    -121.0
+   ],
+   "shapes": [],
+   "parent": "housing",
+   "z": -3,
+   "swaps": {
+    "h": {
+     "shapes": []
+    },
+    "off": {
+     "shapes": []
+    },
+    "on": {
+     "shapes": [
+      {
+       "shape": "circle",
+       "cx": 0,
+       "cy": -84.0,
+       "r": 42.16,
+       "fill": "#6ee08a",
+       "opacity": 0.12,
+       "stroke": "none"
+      },
+      {
+       "shape": "circle",
+       "cx": 0,
+       "cy": -84.0,
+       "r": 34.72,
+       "fill": "#6ee08a",
+       "opacity": 0.18,
+       "stroke": "none"
+      },
+      {
+       "shape": "circle",
+       "cx": 0,
+       "cy": -84.0,
+       "r": 28.52,
+       "fill": "#6ee08a",
+       "opacity": 0.26,
+       "stroke": "none"
+      }
+     ]
+    },
+    "on@h": {
+     "shapes": [
+      {
+       "shape": "circle",
+       "cx": 37,
+       "cy": -151,
+       "r": 42.16,
+       "fill": "#6ee08a",
+       "opacity": 0.12,
+       "stroke": "none"
+      },
+      {
+       "shape": "circle",
+       "cx": 37,
+       "cy": -151,
+       "r": 34.72,
+       "fill": "#6ee08a",
+       "opacity": 0.18,
+       "stroke": "none"
+      },
+      {
+       "shape": "circle",
+       "cx": 37,
+       "cy": -151,
+       "r": 28.52,
+       "fill": "#6ee08a",
+       "opacity": 0.26,
+       "stroke": "none"
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "rounded",
+  "size_cm": {
+   "h": 360,
+   "w": 105
+  },
+  "id": "traffic_light",
+  "name": "traffic light",
+  "emoji": "1F6A5",
+  "group": "travel_places",
+  "subgroup": "transport-ground",
+  "kind": "prop",
+  "template": "object_rigid",
+  "drawn": "front",
+  "main": "housing",
+  "tier": 1,
+  "tags": [
+   "traffic light",
+   "traffic signal",
+   "stop light",
+   "signal",
+   "road",
+   "street",
+   "red",
+   "amber",
+   "green"
+  ],
+  "aliases": [
+   "traffic signal",
+   "stop light",
+   "stoplight"
+  ]
+ },
+ "states": {
+  "red": {
+   "lamp_red": {
+    "swap": "on"
+   },
+   "glow": {
+    "swap": "on"
+   },
+   "lamp_amber": {
+    "swap": "off"
+   },
+   "glow_2": {
+    "swap": "off"
+   },
+   "lamp_green": {
+    "swap": "off"
+   },
+   "glow_3": {
+    "swap": "off"
+   }
+  },
+  "amber": {
+   "lamp_red": {
+    "swap": "off"
+   },
+   "glow": {
+    "swap": "off"
+   },
+   "lamp_amber": {
+    "swap": "on"
+   },
+   "glow_2": {
+    "swap": "on"
+   },
+   "lamp_green": {
+    "swap": "off"
+   },
+   "glow_3": {
+    "swap": "off"
+   }
+  },
+  "green": {
+   "lamp_red": {
+    "swap": "off"
+   },
+   "glow": {
+    "swap": "off"
+   },
+   "lamp_amber": {
+    "swap": "off"
+   },
+   "glow_2": {
+    "swap": "off"
+   },
+   "lamp_green": {
+    "swap": "on"
+   },
+   "glow_3": {
+    "swap": "on"
+   }
+  },
+  "off": {
+   "lamp_red": {
+    "swap": "off"
+   },
+   "glow": {
+    "swap": "off"
+   },
+   "lamp_amber": {
+    "swap": "off"
+   },
+   "glow_2": {
+    "swap": "off"
+   },
+   "lamp_green": {
+    "swap": "off"
+   },
+   "glow_3": {
+    "swap": "off"
+   }
+  }
+ },
+ "variants": {
+  "orientation": {
+   "vertical": {},
+   "horizontal": {
+    "swaps": {
+     "body": "h",
+     "housing": "h",
+     "glow": "h",
+     "glow_2": "h",
+     "glow_3": "h",
+     "lamp_red": "h",
+     "lamp_amber": "h",
+     "lamp_green": "h"
+    }
+   }
+  }
+ },
+ "description": "Rounded traffic light, front view: a soft rounded slate housing with round hood caps on a chunky grey pole; three lenses red (top), amber, green, red lit at rest; states red / amber / green (that lens lit and glowing, the others dark) and off; orientation vertical or horizontal (a row on a taller pole, red on the left).",
+ "units": 2
+}

@@ -1,0 +1,402 @@
+{
+  "area": "tasks",
+  "_comment": "Task, list and calendar reads; the add/delete one syncs to TickTick, so it needs --allow-synced. Todo M16: a meeting is a dated task (change_task add with start + duration).",
+  "scenarios": [
+    {
+      "id": "tasks_today",
+      "title": "Today's tasks",
+      "turns": [
+        {
+          "message": "What's on my task list today?",
+          "expect": {
+            "tools_any": [
+              "find_tasks"
+            ],
+            "args": [
+              {
+                "tool": "find_tasks",
+                "match": {
+                  "action": [
+                    "today",
+                    "all",
+                    "upcoming",
+                    "overdue"
+                  ]
+                }
+              }
+            ],
+            "tools_none": [
+              "save_automation",
+              "web_search"
+            ]
+          },
+          "fake": [
+            {
+              "tool": "request_tools",
+              "args": {
+                "tools": [
+                  "find_tasks"
+                ],
+                "reason": "read today's tasks"
+              }
+            },
+            {
+              "tool": "find_tasks",
+              "args": {
+                "action": "today"
+              }
+            },
+            {
+              "text": "Nothing is due today."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tasks_lists",
+      "title": "Which lists exist",
+      "turns": [
+        {
+          "message": "Which task lists do I have?",
+          "expect": {
+            "tools_any": [
+              "find_tasks"
+            ],
+            "args": [
+              {
+                "tool": "find_tasks",
+                "match": {
+                  "action": "lists"
+                }
+              }
+            ],
+            "tools_none": [
+              "find_wiki"
+            ]
+          },
+          "fake": [
+            {
+              "tool": "request_tools",
+              "args": {
+                "tools": [
+                  "find_tasks"
+                ],
+                "reason": "read the lists"
+              }
+            },
+            {
+              "tool": "find_tasks",
+              "args": {
+                "action": "lists"
+              }
+            },
+            {
+              "text": "You have an Inbox."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "calendar_this_week",
+      "title": "This week's calendar",
+      "turns": [
+        {
+          "message": "What's on my calendar this week?",
+          "expect": {
+            "tools_any": [
+              "find_tasks"
+            ],
+            "args": [
+              {
+                "tool": "find_tasks",
+                "match": {
+                  "action": "agenda"
+                }
+              }
+            ],
+            "tools_none": [
+              "web_search",
+              "save_automation"
+            ]
+          },
+          "fake": [
+            {
+              "tool": "request_tools",
+              "args": {
+                "tools": [
+                  "find_tasks"
+                ],
+                "reason": "read the week"
+              }
+            },
+            {
+              "tool": "propose_plan",
+              "args": {
+                "not_needed": true
+              }
+            },
+            {
+              "tool": "find_tasks",
+              "args": {
+                "action": "agenda",
+                "start": "{today}",
+                "end": "{today}T23:59:59"
+              }
+            },
+            {
+              "text": "Your week is clear."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tasks_add_then_delete",
+      "title": "Add a task, then delete it",
+      "effects": "synced",
+      "turns": [
+        {
+          "message": "Add a task \"{tag} buy furnace filters\" to my inbox, due tomorrow.",
+          "approval": "approve",
+          "expect": {
+            "tools_any": [
+              "change_task"
+            ],
+            "args": [
+              {
+                "tool": "change_task",
+                "match": {
+                  "action": "add"
+                },
+                "contains": {
+                  "title": "{tag}"
+                }
+              }
+            ],
+            "tools_none": [
+              "save_automation"
+            ]
+          },
+          "fake": [
+            {
+              "tool": "request_tools",
+              "args": {
+                "tools": [
+                  "change_task"
+                ],
+                "reason": "add a task"
+              }
+            },
+            {
+              "tool": "propose_plan",
+              "args": {
+                "not_needed": true
+              }
+            },
+            {
+              "tool": "change_task",
+              "args": {
+                "action": "add",
+                "title": "{tag} buy furnace filters",
+                "due": "tomorrow",
+                "list": "inbox"
+              }
+            },
+            {
+              "text": "Added."
+            }
+          ]
+        },
+        {
+          "message": "Delete the task \"{tag} buy furnace filters\" again.",
+          "approval": "approve",
+          "expect": {
+            "tools_any": [
+              "change_task"
+            ],
+            "args": [
+              {
+                "tool": "change_task",
+                "match": {
+                  "action": "delete"
+                }
+              }
+            ]
+          },
+          "fake": [
+            {
+              "tool": "request_tools",
+              "args": {
+                "tools": [
+                  "change_task"
+                ],
+                "reason": "delete the task"
+              }
+            },
+            {
+              "tool": "change_task",
+              "args": {
+                "action": "delete",
+                "title": "{tag} buy furnace filters"
+              }
+            },
+            {
+              "text": "Deleted."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "calendar_meeting_is_a_task",
+      "title": "A meeting goes on the calendar as a timed task",
+      "effects": "synced",
+      "turns": [
+        {
+          "message": "Put \"{tag} dentist\" on my calendar (inbox list) tomorrow from 3pm to 4pm.",
+          "approval": "approve",
+          "expect": {
+            "tools_any": [
+              "change_task"
+            ],
+            "args": [
+              {
+                "tool": "change_task",
+                "match": {
+                  "action": "add"
+                },
+                "contains": {
+                  "title": "{tag}"
+                }
+              }
+            ],
+            "tools_none": [
+              "save_automation"
+            ]
+          },
+          "fake": [
+            {
+              "tool": "request_tools",
+              "args": {
+                "tools": [
+                  "change_task"
+                ],
+                "reason": "add a calendar item"
+              }
+            },
+            {
+              "tool": "propose_plan",
+              "args": {
+                "not_needed": true
+              }
+            },
+            {
+              "tool": "change_task",
+              "args": {
+                "action": "add",
+                "title": "{tag} dentist",
+                "start": "tomorrow 15:00",
+                "duration": "1h",
+                "list": "inbox"
+              }
+            },
+            {
+              "text": "Added."
+            }
+          ]
+        },
+        {
+          "message": "Delete \"{tag} dentist\" again.",
+          "approval": "approve",
+          "expect": {
+            "tools_any": [
+              "change_task"
+            ],
+            "args": [
+              {
+                "tool": "change_task",
+                "match": {
+                  "action": "delete"
+                }
+              }
+            ]
+          },
+          "fake": [
+            {
+              "tool": "request_tools",
+              "args": {
+                "tools": [
+                  "change_task"
+                ],
+                "reason": "delete the item"
+              }
+            },
+            {
+              "tool": "change_task",
+              "args": {
+                "action": "delete",
+                "title": "{tag} dentist"
+              }
+            },
+            {
+              "text": "Deleted."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "time_calc_convert",
+      "title": "Time zone conversion via time_calc",
+      "notes": "Date math goes to time_calc, not mental arithmetic or python.",
+      "turns": [
+        {
+          "message": "If it's 15:00 in Berlin on 2026-11-03, what time is it in New York and in Kolkata?",
+          "expect": {
+            "tools_any": [
+              "time_calc"
+            ],
+            "args": [
+              {
+                "tool": "time_calc",
+                "match": {
+                  "op": [
+                    "convert"
+                  ]
+                }
+              }
+            ],
+            "tools_none": [
+              "python",
+              "bash",
+              "web_search"
+            ],
+            "response_any": [
+              "09:00",
+              "9:00"
+            ]
+          },
+          "fake": [
+            {
+              "tool": "time_calc",
+              "args": {
+                "op": "convert",
+                "when": "2026-11-03 15:00",
+                "tz_from": "Europe/Berlin",
+                "tz_to": [
+                  "America/New_York",
+                  "Asia/Kolkata"
+                ]
+              }
+            },
+            {
+              "text": "15:00 in Berlin is 09:00 in New York and 19:30 in Kolkata."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

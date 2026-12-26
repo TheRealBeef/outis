@@ -1,0 +1,297 @@
+{
+ "name": "House",
+ "kind": "object",
+ "colours": {
+  "walls": "#ffd23f",
+  "roof": "#e8443a",
+  "door": "#c98a4b",
+  "glass": "#bfe3ff",
+  "frame": "#fff3dc",
+  "dark": "#4a3a30",
+  "smoke": "#f4f6fa",
+  "smoke_edge": "#adb7c4",
+  "line": "#5a3a10"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0,
+    0
+   ],
+   "shapes": [
+    {
+     "shape": "path",
+     "d": "M 38.7 -102.9 Q 34 -106.634 34.0 -112.6 L 34.0 -136.0 Q 34 -142 40.0 -142.0 L 48.0 -142.0 Q 54 -142 54.0 -136.0 L 54.0 -96.5 Q 54 -90.5366 49.3 -94.3 Z",
+     "fill": "$roof"
+    },
+    {
+     "shape": "path",
+     "d": "M -66.0 -10.0 Q -66 0 -56.0 0.0 L 56.0 0.0 Q 66 0 66.0 -10.0 L 66.0 -62.0 Q 66 -72 74.0 -73.0 L 74.0 -73.0 Q 82 -74 74.2 -80.3 L 7.8 -133.7 Q 0 -140 -7.8 -133.7 L -74.2 -80.3 Q -82 -74 -74.0 -73.0 L -74.0 -73.0 Q -66 -72 -66.0 -62.0 Z",
+     "fill": "$walls"
+    },
+    {
+     "shape": "path",
+     "d": "M -75.2 -68.5 Q -83 -73 -76.1 -78.8 L -6.9 -136.2 Q 0 -142 6.9 -136.2 L 76.1 -78.8 Q 83 -73 75.2 -68.5 L 71.8 -66.5 Q 64 -62 57.0 -67.7 L 7.0 -108.3 Q 0 -114 -7.0 -108.3 L -57.0 -67.7 Q -64 -62 -71.8 -66.5 Z",
+     "fill": "$roof",
+     "stroke": "none"
+    },
+    {
+     "shape": "path",
+     "d": "M 32.0 -138.0 Q 32 -141 35.0 -141.0 L 53.0 -141.0 Q 56 -141 56.0 -138.0 L 56.0 -137.0 Q 56 -134 53.0 -134.0 L 35.0 -134.0 Q 32 -134 32.0 -137.0 Z",
+     "fill": "$roof.shade",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": 9,
+     "y": -57,
+     "w": 34,
+     "h": 34,
+     "r": 9.350000000000001,
+     "fill": "$frame",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": 13,
+     "y": -53,
+     "w": 26,
+     "h": 26,
+     "r": 6.800000000000001,
+     "fill": "$glass",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": 24,
+     "y": -53,
+     "w": 4,
+     "h": 26,
+     "r": 2,
+     "fill": "$frame",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": 13,
+     "y": -42,
+     "w": 26,
+     "h": 4,
+     "r": 2,
+     "fill": "$frame",
+     "stroke": "none"
+    },
+    {
+     "shape": "circle",
+     "cx": 0,
+     "cy": -116,
+     "r": 9,
+     "fill": "$frame",
+     "stroke": "none"
+    },
+    {
+     "shape": "circle",
+     "cx": 0,
+     "cy": -116,
+     "r": 5.5,
+     "fill": "$glass",
+     "stroke": "none"
+    },
+    {
+     "shape": "path",
+     "d": "M -48 0 L -48 -35.0 A 15.0 15.0 0 0 1 -18 -35.0 L -18 0 Z",
+     "fill": "$dark",
+     "stroke": "none"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  },
+  {
+   "id": "door",
+   "joint": [
+    -48,
+    -25.0
+   ],
+   "shapes": [
+    {
+     "shape": "path",
+     "d": "M -48 0 L -48 -35.0 A 15.0 15.0 0 0 1 -18 -35.0 L -18 0 Z",
+     "fill": "$door",
+     "stroke": "none"
+    },
+    {
+     "shape": "circle",
+     "cx": -25,
+     "cy": -22.5,
+     "r": 3,
+     "fill": "$frame",
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "std": "door",
+   "z": 1
+  },
+  {
+   "id": "prop",
+   "joint": [
+    44.0,
+    -144
+   ],
+   "shapes": [
+    {
+     "shape": "line",
+     "points": [
+      [
+       40.4,
+       -148
+      ],
+      [
+       35.4,
+       -157
+      ],
+      [
+       43.4,
+       -166
+      ],
+      [
+       38.4,
+       -175
+      ]
+     ],
+     "stroke": "$smoke_edge",
+     "width": 8.5,
+     "smooth": true
+    },
+    {
+     "shape": "line",
+     "points": [
+      [
+       40.4,
+       -148
+      ],
+      [
+       35.4,
+       -157
+      ],
+      [
+       43.4,
+       -166
+      ],
+      [
+       38.4,
+       -175
+      ]
+     ],
+     "stroke": "$smoke",
+     "width": 5,
+     "smooth": true
+    },
+    {
+     "shape": "line",
+     "points": [
+      [
+       46.4,
+       -152
+      ],
+      [
+       41.4,
+       -161
+      ],
+      [
+       49.4,
+       -170
+      ],
+      [
+       44.4,
+       -179
+      ]
+     ],
+     "stroke": "$smoke_edge",
+     "width": 8.5,
+     "smooth": true
+    },
+    {
+     "shape": "line",
+     "points": [
+      [
+       46.4,
+       -152
+      ],
+      [
+       41.4,
+       -161
+      ],
+      [
+       49.4,
+       -170
+      ],
+      [
+       44.4,
+       -179
+      ]
+     ],
+     "stroke": "$smoke",
+     "width": 5,
+     "smooth": true
+    }
+   ],
+   "parent": "body",
+   "std": "prop",
+   "z": 2,
+   "emit": {
+    "preset": "steam",
+    "copies": 3,
+    "distance": 1.4
+   }
+  }
+ ],
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "rounded",
+  "id": "house",
+  "name": "house",
+  "emoji": "1F3E0",
+  "group": "travel_places",
+  "subgroup": "place-building",
+  "tags": [
+   "house",
+   "home",
+   "building",
+   "cottage",
+   "place"
+  ],
+  "kind": "place",
+  "template": "object_rigid",
+  "size_cm": {
+   "h": 900,
+   "w": 880
+  },
+  "drawn": "side",
+  "main": "walls",
+  "tier": 1,
+  "aliases": [
+   "home",
+   "cottage"
+  ]
+ },
+ "states": {
+  "closed": {
+   "door": {
+    "scale_x": 1
+   }
+  },
+  "open": {
+   "door": {
+    "scale_x": 0.15
+   }
+  }
+ },
+ "description": "Rounded house, front: yellow walls, red gabled roof, chimney with smoke (rising puffs, emit steam), brown door (states closed / open); a soft rounded hull, round attic window, arched door.",
+ "units": 2
+}

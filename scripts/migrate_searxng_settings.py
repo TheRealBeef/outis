@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Make retained SearXNG settings inherit defaults without replacing them."""
+"""SearXNG settings migration: inherit defaults."""
 
 from __future__ import annotations
 
+import json
 import os
 import stat
 import sys
@@ -18,7 +19,7 @@ _UTF8_BOM = b"\xef\xbb\xbf"
 
 
 def _parse_root_mapping(text: str) -> tuple[MappingNode | None, dict]:
-    """Parse settings with the same safe YAML semantics SearXNG uses."""
+    """Parse with SearXNG's safe YAML semantics."""
     try:
         loaded = yaml.safe_load(text)
         node = yaml.compose(text, Loader=yaml.SafeLoader)
@@ -33,7 +34,7 @@ def _parse_root_mapping(text: str) -> tuple[MappingNode | None, dict]:
 
 
 def _flow_mapping_start(text: str) -> int:
-    """Return the root flow mapping's opening-brace character offset."""
+    """Root flow mapping's opening-brace offset."""
     try:
         for token in yaml.scan(text, Loader=yaml.SafeLoader):
             if isinstance(token, FlowMappingStartToken):
@@ -51,7 +52,7 @@ def _newline_for(contents: bytes) -> bytes:
 
 
 def _block_mapping_position(text: str, root: MappingNode | None) -> tuple[int, int]:
-    """Return a safe character offset and indent for a root block mapping key."""
+    """Safe offset and indent for root block mapping key."""
     if root is None:
         return len(text), 0
 
@@ -69,7 +70,7 @@ def _block_mapping_position(text: str, root: MappingNode | None) -> tuple[int, i
 
 
 def _add_block_default_inheritance(
-    contents: bytes, text: str, root: MappingNode | None
+    contents: bytes, text: str, root: MappingNode | None, inheritance: bytes
 ) -> bytes:
     newline = _newline_for(contents)
     character_offset, indent_width = _block_mapping_position(text, root)
@@ -81,14 +82,25 @@ def _add_block_default_inheritance(
     addition = (
         separator
         + b" " * indent_width
-        + b"use_default_settings: true"
+        + b"use_default_settings: "
+        + inheritance
         + newline
     )
     return contents[:offset] + addition + contents[offset:]
 
 
+def _default_inheritance(loaded: dict) -> bytes:
+    """``true``, or only the named engines when the file lists its own (disabled ones stay disabled there)."""
+    engines = loaded.get("engines")
+    if not isinstance(engines, list):
+        return b"true"
+    names = [e["name"] for e in engines if isinstance(e, dict) and isinstance(e.get("name"), str) and e["name"].strip()]
+    keep = {"engines": {"keep_only": list(dict.fromkeys(names))}}
+    return json.dumps(keep, ensure_ascii=False).encode("utf-8")
+
+
 def migrate_settings(path: Path) -> bool:
-    """Add the missing inheritance key atomically; return whether the file changed."""
+    """Add missing inheritance key atomically; returns whether changed."""
     source_stat = path.lstat()
     if not stat.S_ISREG(source_stat.st_mode):
         raise ValueError(f"settings path is not a regular file: {path}")
@@ -102,6 +114,7 @@ def migrate_settings(path: Path) -> bool:
     if "use_default_settings" in loaded:
         return False
 
+    inheritance = _default_inheritance(loaded)
     if root is not None and root.flow_style:
         start = _flow_mapping_start(text)
         bom_length = len(_UTF8_BOM) if contents.startswith(_UTF8_BOM) else 0
@@ -109,22 +122,19 @@ def migrate_settings(path: Path) -> bool:
         separator = b", " if root.value else b""
         updated = (
             contents[:offset]
-            + b"use_default_settings: true"
+            + b"use_default_settings: "
+            + inheritance
             + separator
             + contents[offset:]
         )
     else:
-        updated = _add_block_default_inheritance(contents, text, root)
+        updated = _add_block_default_inheritance(contents, text, root, inheritance)
     fd, temporary_name = tempfile.mkstemp(
-        prefix=f".{path.name}.odysseus-", dir=path.parent
+        prefix=f".{path.name}.outis-", dir=path.parent
     )
     temporary = Path(temporary_name)
     try:
-        # chmod before chown: the Compose cap set is `cap_drop: ALL` plus
-        # CHOWN/SETGID/SETUID/DAC_OVERRIDE, with no FOWNER. Once the temporary
-        # file belongs to searxng:searxng — which every retained settings file
-        # does, because searxng's entrypoint chowns /etc/searxng — root can no
-        # longer chmod it and the migration dies with EPERM.
+        # chmod before chown: no FOWNER cap, so root can't chmod searxng-owned file.
         os.fchmod(fd, stat.S_IMODE(source_stat.st_mode))
         os.fchown(fd, source_stat.st_uid, source_stat.st_gid)
         with os.fdopen(fd, "wb") as handle:

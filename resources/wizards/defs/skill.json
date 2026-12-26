@@ -1,0 +1,104 @@
+{
+ "_comment": "New skill (kind create). The dialog asks the facts; the model writes the skill in a chat and proposes it as a draft card (manage_skills add, propose=true).",
+ "id": "skill",
+ "order": 30,
+ "title": "New skill",
+ "kind": "create",
+ "area": "skills",
+ "description": "A skill: a reusable procedure the assistant follows. You say what it is for; the assistant writes the steps as a card you can edit and save.",
+ "runs_in": "chat",
+ "available": true,
+ "steps": [
+  {
+   "id": "purpose",
+   "label": "Purpose",
+   "mode": "static",
+   "questions": [
+    {
+     "id": "goal",
+     "question": "What should the skill do?",
+     "kind": "text",
+     "placeholder": "e.g. prepare a pull request description from a diff"
+    },
+    {
+     "id": "when",
+     "question": "When should it be used?",
+     "kind": "text",
+     "placeholder": "e.g. when I ask for a PR text"
+    },
+    {
+     "id": "category",
+     "question": "Category",
+     "kind": "dropdown",
+     "default": "general",
+     "options": [
+      {
+       "label": "general"
+      },
+      {
+       "label": "coding"
+      },
+      {
+       "label": "writing"
+      },
+      {
+       "label": "research"
+      },
+      {
+       "label": "email"
+      },
+      {
+       "label": "notes"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "know_how",
+   "label": "Know-how",
+   "mode": "static",
+   "questions": [
+    {
+     "id": "steps",
+     "question": "Steps you already know (one per line)",
+     "kind": "text",
+     "required": false
+    },
+    {
+     "id": "pitfalls",
+     "question": "Mistakes to avoid",
+     "kind": "text",
+     "required": false
+    }
+   ]
+  },
+  {
+   "id": "draft",
+   "label": "Draft",
+   "mode": "model",
+   "hint": "the assistant writes the skill and shows the card"
+  },
+  {
+   "id": "review",
+   "label": "Review",
+   "mode": "review",
+   "hint": "the skill card; the user saves it"
+  }
+ ],
+ "preview": {
+  "kind": "draft",
+  "object_type": "skills"
+ },
+ "finish": {
+  "handler": "chat",
+  "label": "Write it with the assistant",
+  "kickoff": "Help me create a new skill.\nWhat it should do: {goal}\nWhen to use it: {when}\nCategory: {category}\nSteps I know: {steps}\nMistakes to avoid: {pitfalls}"
+ },
+ "model": {
+  "tools": [
+   "manage_skills"
+  ],
+  "instructions": "## Skill wizard (the user started it)\n\nThe user wants ONE new skill (a reusable procedure you follow later); their answers are in their first message.\n- Write it: short slug `name`, one-line `description`, `when_to_use`, 3-8 concrete `procedure` steps, `pitfalls` and `verification` where useful, their chosen category.\n- Something essential unclear: ask once with ask_user `questions` (wizard_step \"draft\").\n- Then manage_skills action=add propose=true: shows it as a card (the review); nothing is saved before the user's Save. Tell them in one sentence they can edit it on the card.\n- Do not do the skill's work now."
+ }
+}

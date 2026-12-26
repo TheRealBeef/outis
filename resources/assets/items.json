@@ -1,0 +1,3976 @@
+{
+ "about": "What every style of one item agrees on. hues = the hue families the main colour may come from (ASSET_COLOUR_WORDS, or grey / black / white / silver / neutral: low saturation); each style picks its own tone inside one of them (rounded bright and saturated, simple flat, professional restrained), checked on every asset. colours = the parts' families in words, general on purpose (a generic bird may be blue or brown). drawn / views override the kind template's (assets.TEMPLATES) when the item reads better from another view. The agent that builds an item adds its row first when it is missing, then draws every style from it.",
+ "items": {
+  "person": {
+   "hues": [
+    "yellow",
+    "blue",
+    "red",
+    "green",
+    "orange",
+    "purple"
+   ],
+   "colours": "main = the shirt: any clear hue family; trousers another family (blue, grey, brown, green); dark or brown shoes; hair any natural colour; skin and hair recolour by the skin_tone / hair_colour params",
+   "plan": "upright"
+  },
+  "fox": {
+   "hues": [
+    "orange"
+   ],
+   "colours": "orange to red-orange fur, cream-white muzzle, chest and tail tip, dark brown socks on the paws only, dark ear backs",
+   "plan": "paw"
+  },
+  "dog": {
+   "hues": [
+    "orange",
+    "yellow",
+    "brown"
+   ],
+   "colours": "golden, tan or brown fur, a lighter cream muzzle and belly, dark nose; an ear patch or collar in another family is fine",
+   "plan": "paw"
+  },
+  "cat": {
+   "hues": [
+    "grey",
+    "orange",
+    "black",
+    "white",
+    "brown"
+   ],
+   "colours": "grey, ginger, black, white or brown coat (stripes a darker tone of it), pale muzzle and belly, pink nose; colour variant black = the whole coat black",
+   "plan": "paw"
+  },
+  "cow": {
+   "hues": [
+    "white",
+    "black",
+    "brown"
+   ],
+   "colours": "white coat with black (or brown) patches, a pink muzzle and udder, cream horns, dark hooves and a dark tail tuft",
+   "plan": "hoofed"
+  },
+  "rabbit": {
+   "hues": [
+    "brown",
+    "grey",
+    "white"
+   ],
+   "colours": "light brown, grey or white fur, cream belly and tail, pink inner ears and nose, dark eyes",
+   "plan": "hopping"
+  },
+  "bird": {
+   "hues": [
+    "blue",
+    "brown",
+    "red",
+    "yellow",
+    "green",
+    "black"
+   ],
+   "colours": "a generic songbird: body in one family (blue, brown, red, yellow, green; colour variant black = a blackbird), a lighter cream or buff breast, yellow-orange beak and legs, dark eye",
+   "plan": "perching"
+  },
+  "deciduous_tree": {
+   "hues": [
+    "green"
+   ],
+   "colours": "green crown in two or three tones of one green, brown trunk"
+  },
+  "hot_beverage": {
+   "hues": [
+    "yellow",
+    "red",
+    "blue",
+    "green",
+    "orange",
+    "white"
+   ],
+   "colours": "the mug in any one family (a bright glaze or white), dark brown coffee, pale blue-grey steam (about #adb7c4, never near-white: it must show on the light page)"
+  },
+  "light_bulb": {
+   "hues": [
+    "yellow",
+    "white",
+    "silver",
+    "grey"
+   ],
+   "colours": "glass warm yellow when lit (state off: pale white-grey glass), silver or grey metal screw base with darker thread bands, dark contact tip, thin dark filament inside the glass"
+  },
+  "house": {
+   "hues": [
+    "yellow",
+    "red",
+    "orange",
+    "brown",
+    "blue",
+    "white",
+    "grey"
+   ],
+   "colours": "walls in any house colour (yellow, cream, white, brick red, blue), roof red or brown tiles, wooden brown door, light blue window glass in white frames, brick chimney with grey smoke",
+   "interiors": [
+    "kitchen"
+   ]
+  },
+  "laptop": {
+   "hues": [
+    "grey",
+    "silver"
+   ],
+   "colours": "grey or silver case, dark keyboard, dark screen glass when off, light blue screen when on"
+  },
+  "automobile": {
+   "hues": [
+    "red",
+    "blue",
+    "yellow",
+    "green",
+    "orange"
+   ],
+   "colours": "body in one clear family, dark grey tyres, silver hubs and bumpers, pale blue windows"
+  },
+  "red_apple": {
+   "hues": [
+    "red"
+   ],
+   "colours": "red apple, brown stem, green leaf (colour variant green: the whole apple green)"
+  },
+  "chair": {
+   "hues": [
+    "brown",
+    "orange"
+   ],
+   "colours": "wooden frame (mid brown to orange wood), the seat a lighter wood tone or a cushion in any family",
+   "drawn": "three_quarter",
+   "views": [
+    "three_quarter",
+    "side"
+   ]
+  },
+  "outis_cow": {
+   "name": "Outis cow",
+   "kind": "creature",
+   "group": "animals_nature",
+   "subgroup": "animal-mammal",
+   "styles": [
+    "rounded"
+   ],
+   "hues": [
+    "orange"
+   ],
+   "colours": "Outis logo cow (not in the emoji catalogue): coral-orange coat (accent #e8744f), three light coral-tint spots on the body (a big one at the haunch, a small one high mid-back, a small one low mid-belly), a light coral-tint square muzzle with one dark nostril, coral ear, dark eye, coral curled tail",
+   "plan": "hoofed"
+  },
+  "outis_boat": {
+   "name": "Outis boat",
+   "kind": "vehicle",
+   "group": "travel_places",
+   "subgroup": "transport-water",
+   "styles": [
+    "rounded"
+   ],
+   "hues": [
+    "orange"
+   ],
+   "colours": "Outis logo sailboat (not in the emoji catalogue): light coral-tint triangular sail and trapezoid hull, coral-orange mast (accent #e8744f), coral-orange wave line under the hull",
+   "views": [
+    "side"
+   ]
+  },
+  "coin": {
+   "hues": [
+    "yellow",
+    "grey",
+    "orange"
+   ],
+   "colours": "gold coin: golden-yellow face and rim, the edge a darker gold, a raised emblem in a darker gold tone; colour variants silver (grey) and copper (orange-brown)"
+  },
+  "calendar": {
+   "hues": [
+    "red",
+    "white"
+   ],
+   "colours": "desk calendar: white or cream page with dark date numbers and a grid of day cells, a red header band with the month, dark grey or silver binding rings on top",
+   "drawn": "front",
+   "views": [
+    "front"
+   ]
+  },
+  "mobile_phone": {
+   "hues": [
+    "blue",
+    "grey",
+    "black",
+    "silver"
+   ],
+   "colours": "case in one family (a clear blue, or graphite / silver); dark bezel or glass round the screen; screen light sky blue when on with a few small app tiles in clear hues, dark blue-grey glass when off; small dark camera dot",
+   "drawn": "front",
+   "views": [
+    "front"
+   ]
+  },
+  "sun": {
+   "hues": [
+    "yellow",
+    "orange"
+   ],
+   "colours": "yellow disc, orange-yellow rays (a warmer tone of the disc's family)",
+   "drawn": "front",
+   "views": [
+    "front"
+   ]
+  },
+  "snowflake": {
+   "hues": [
+    "light_blue",
+    "white"
+   ],
+   "colours": "icy light blue crystal (or plain white), a white or paler centre and frost highlights"
+  },
+  "cloud_with_rain": {
+   "hues": [
+    "grey",
+    "white"
+   ],
+   "colours": "white to light-grey cloud (a darker grey underside), blue raindrops"
+  },
+  "books": {
+   "hues": [
+    "red",
+    "blue",
+    "green"
+   ],
+   "colours": "a stack of books: covers in clear different families (red, blue, green; main = the bottom book), cream page edges, gold spine bands"
+  },
+  "envelope": {
+   "hues": [
+    "white"
+   ],
+   "colours": "white to cream paper, the inside and the folds a shade darker; a red seal (wax or heart) on the flap tip; the letter inside white with grey text lines"
+  },
+  "office_building": {
+   "hues": [
+    "blue",
+    "light_blue",
+    "grey"
+   ],
+   "colours": "walls in blue, steel blue or concrete grey, a grid of pale blue glass windows (warm yellow when lit), silver roof trim and plant room, dark entrance doors"
+  },
+  "cloud": {
+   "hues": [
+    "white",
+    "grey"
+   ],
+   "colours": "white (or pale) puffs with a pale blue-grey underside shade; colour variant grey: a rain cloud"
+  },
+  "umbrella": {
+   "hues": [
+    "red",
+    "blue",
+    "purple",
+    "yellow",
+    "green",
+    "black"
+   ],
+   "colours": "canopy in one clear hue (red, blue, purple, yellow, green or black), silver shaft and tip, brown, black or yellow J handle, a strap in the canopy's colour or cream; rain drops blue"
+  },
+  "flower": {
+   "hues": [
+    "yellow",
+    "white",
+    "pink"
+   ],
+   "colours": "petals yellow, white or pink (one family per flower); centre a darker warm disc (orange-brown or golden yellow); green stem and leaf in one or two tones of one green",
+   "name": "flower",
+   "kind": "plant",
+   "group": "animals_nature",
+   "subgroup": "plant-flower",
+   "template": "plant",
+   "views": [
+    "side"
+   ]
+  },
+  "grass": {
+   "name": "grass",
+   "kind": "plant",
+   "group": "animals_nature",
+   "subgroup": "plant-other",
+   "template": "plant",
+   "hues": [
+    "green"
+   ],
+   "colours": "tuft of tapered blades in two or three tones of one green",
+   "views": [
+    "side"
+   ]
+  },
+  "pushpin": {
+   "hues": [
+    "red",
+    "blue",
+    "green",
+    "yellow",
+    "grey"
+   ],
+   "colours": "office pushpin: a plastic head in one clear hue (red, blue, green or yellow): a flat round cap on top, a narrow waist and a wider collar disc above the pin; a short silver steel needle with a sharp point below; colour variants blue, green, yellow"
+  },
+  "desktop_computer": {
+   "hues": [
+    "grey",
+    "silver",
+    "black"
+   ],
+   "colours": "monitor housing and stand silver / light grey (or graphite), dark bezel round the screen, screen sky blue when on with one or two app windows and a dark taskbar, dark blue-grey glass when off; small power light",
+   "drawn": "front",
+   "views": [
+    "front"
+   ]
+  },
+  "clipboard": {
+   "hues": [
+    "brown",
+    "silver",
+    "white"
+   ],
+   "colours": "clipboard: brown hardboard board (or tan wood), a silver metal clip with a lever across the top, a white paper sheet with grey text lines and a few dark tick boxes",
+   "drawn": "front",
+   "views": [
+    "front"
+   ]
+  },
+  "pen": {
+   "hues": [
+    "blue",
+    "black",
+    "red",
+    "silver"
+   ],
+   "colours": "a click ballpoint: barrel in blue (or black / red; main = the barrel), a darker grip band near the point, silver metal point cone, clip and push button, a dark ink ball at the tip"
+  },
+  "file_folder": {
+   "hues": [
+    "yellow",
+    "orange",
+    "blue"
+   ],
+   "colours": "manila / kraft yellow-tan card covers (the inside face a shade lighter), some folders blue; white paper sheets with grey text lines inside"
+  },
+  "printer": {
+   "hues": [
+    "white",
+    "grey",
+    "black"
+   ],
+   "colours": "light grey or white case, dark grey paper slot and output tray, white paper with grey print lines, a small blue screen and a green power button"
+  },
+  "chart_increasing": {
+   "hues": [
+    "white",
+    "red",
+    "grey"
+   ],
+   "colours": "a chart card standing on its edge: white sheet with light grey grid lines and darker grey axes, a red rising zigzag trend line ending in an arrow tip that pokes out past the top right corner"
+  },
+  "bar_chart": {
+   "hues": [
+    "blue",
+    "green",
+    "orange",
+    "red",
+    "grey"
+   ],
+   "colours": "coloured bars (blue, green, orange, red) standing on a grey base with a grey upright axis"
+  },
+  "memo": {
+   "hues": [
+    "white",
+    "blue",
+    "yellow"
+   ],
+   "colours": "white paper sheets with a blue top strip, grey-blue writing; a yellow pencil with a tan wood tip, dark graphite point, silver band and pink eraser",
+   "motion": "sway"
+  },
+  "pencil": {
+   "hues": [
+    "yellow"
+   ],
+   "colours": "yellow painted barrel, bare light wood cone, dark grey graphite point, silver metal ferrule, pink eraser",
+   "motion": "sway"
+  },
+  "scissors": {
+   "hues": [
+    "red",
+    "silver",
+    "blue",
+    "orange",
+    "black"
+   ],
+   "colours": "steel silver blades, red (or blue / orange / black) plastic finger loops, a small silver screw"
+  },
+  "telephone": {
+   "hues": [
+    "red",
+    "black",
+    "white"
+   ],
+   "colours": "body and handset in one family (a classic red, or black / ivory); cream dial face with dark finger holes and a small centre label; the cradle top in the body colour",
+   "motion": "sway"
+  },
+  "briefcase": {
+   "hues": [
+    "brown",
+    "black"
+   ],
+   "colours": "brown leather case, darker brown handle, gold latches, dark lining inside with white papers"
+  },
+  "keyboard": {
+   "hues": [
+    "grey",
+    "black",
+    "white"
+   ],
+   "colours": "grey, black or white plastic case; light grey or white keys (or dark keys on a light case)"
+  },
+  "computer_mouse": {
+   "hues": [
+    "grey",
+    "white",
+    "black",
+    "blue"
+   ],
+   "colours": "light grey or white shell and buttons, dark grey base, a blue scroll wheel, grey cord"
+  },
+  "newspaper": {
+   "hues": [
+    "white",
+    "grey"
+   ],
+   "colours": "a folded newspaper: off-white newsprint pages (the back sheet a shade darker), a bold dark masthead and headline bars, grey text columns, one blue-grey photo block",
+   "drawn": "front",
+   "views": [
+    "front"
+   ]
+  },
+  "paperclip": {
+   "hues": [
+    "silver",
+    "grey"
+   ],
+   "colours": "bent steel wire in silver grey (coated clips may be a bright colour)"
+  },
+  "credit_card": {
+   "hues": [
+    "blue",
+    "yellow",
+    "grey"
+   ],
+   "colours": "credit card: blue plastic card body (gold or silver variants), gold-yellow contact chip, light number groups, a small yellow brand dot lower right; back: a dark grey magnetic stripe, a cream signature strip and a yellow panel"
+  },
+  "key": {
+   "hues": [
+    "yellow",
+    "silver",
+    "grey"
+   ],
+   "colours": "old-style key in gold / brass (golden yellow) with a darker gold shade; a modern key may be silver grey metal; colour variant silver",
+   "motion": "sway"
+  },
+  "money_bag": {
+   "hues": [
+    "orange",
+    "brown",
+    "yellow"
+   ],
+   "colours": "money bag: a tan / burlap sack (golden or light brown cloth), tied at the neck with a darker brown cord, a ruffled top above the tie, a dollar sign on the front in a darker tone (or green)",
+   "motion": "sway"
+  },
+  "padlock": {
+   "hues": [
+    "yellow",
+    "grey"
+   ],
+   "colours": "golden brass body with a dark keyhole; silver steel shackle (U loop) on top"
+  },
+  "gear": {
+   "hues": [
+    "grey",
+    "silver"
+   ],
+   "colours": "steel grey (silver) toothed wheel with a darker hub and a round axle hole; colour variants brass (golden) and dark iron",
+   "motion": "spin"
+  },
+  "mailbox": {
+   "hues": [
+    "blue",
+    "grey",
+    "red",
+    "brown"
+   ],
+   "colours": "box blue (or grey metal), flag red, door the box colour, post brown wood, inside dark, letter white"
+  },
+  "package": {
+   "hues": [
+    "brown"
+   ],
+   "colours": "kraft brown cardboard (top a lighter tan), dark brown inside, cream packing tape, white address label with grey lines"
+  },
+  "magnifying_glass": {
+   "hues": [
+    "red",
+    "black"
+   ],
+   "colours": "red or black plastic frame and handle, silver metal ferrule, pale blue glass",
+   "motion": "sway"
+  },
+  "wrench": {
+   "hues": [
+    "silver",
+    "grey"
+   ],
+   "colours": "chrome-plated steel: silver metal all over, darker steel inside the ring and jaw"
+  },
+  "hammer": {
+   "hues": [
+    "brown",
+    "grey",
+    "silver"
+   ],
+   "colours": "claw hammer: a light-brown wooden handle, a grey / silver steel head with a round striking face on one side and a curved split claw on the other",
+   "motion": "sway"
+  },
+  "toolbox": {
+   "hues": [
+    "red",
+    "silver",
+    "grey"
+   ],
+   "colours": "red metal box and lid, silver latches, handle and hinge, dark grey inside; tools inside with silver heads and yellow handles"
+  },
+  "hamburger": {
+   "hues": [
+    "orange",
+    "brown",
+    "yellow",
+    "green",
+    "red"
+   ],
+   "colours": "golden-brown toasted bun (the main colour, top dome with pale sesame seeds, a paler cut face), dark brown patty, yellow cheese slice drooping at the corners, bright green wavy lettuce, red tomato slice"
+  },
+  "birthday_cake": {
+   "hues": [
+    "pink",
+    "white",
+    "red"
+   ],
+   "colours": "pink icing on the tier sides, cream / white frosting top and drips, red cherry or berry dots, striped blue-and-white candles, yellow-orange flames, white or silver cake board"
+  },
+  "bread": {
+   "hues": [
+    "orange",
+    "brown",
+    "yellow"
+   ],
+   "colours": "golden-brown to brown baked crust (main), pale cream crumb showing in the scored cuts on top, a little darker crust on the ends and underside"
+  },
+  "strawberry": {
+   "hues": [
+    "red"
+   ],
+   "colours": "red berry dotted with small pale yellow seeds, a green leafy cap (calyx) and a short green stem"
+  },
+  "watermelon": {
+   "hues": [
+    "red",
+    "green",
+    "white",
+    "black"
+   ],
+   "colours": "watermelon slice (half-moon wedge): bright red or pink-red flesh, a thin pale green-white band, a dark green rind (lighter green stripes on whole melons), small black teardrop seeds in the flesh; colour variant yellow (yellow flesh)"
+  },
+  "cherries": {
+   "hues": [
+    "red"
+   ],
+   "colours": "deep red cherries (two on joined stems), green stems, green leaf (colour variant yellow: blush-yellow cherries)"
+  },
+  "cheese_wedge": {
+   "hues": [
+    "yellow",
+    "orange"
+   ],
+   "colours": "pale to golden yellow paste (orange for cheddar), a darker golden or orange rind on the thick outer end, holes in a darker shade of the paste"
+  },
+  "banana": {
+   "hues": [
+    "yellow",
+    "green",
+    "brown"
+   ],
+   "colours": "yellow peel (green when unripe), green to brown stem, small dark brown tip at the blossom end"
+  },
+  "grapes": {
+   "hues": [
+    "purple",
+    "green"
+   ],
+   "colours": "purple (or green) berries, brown-green stalk, green leaf"
+  },
+  "star": {
+   "hues": [
+    "yellow"
+   ],
+   "colours": "golden yellow star (one warm yellow family), its shade a deeper golden tone"
+  },
+  "moon": {
+   "hues": [
+    "yellow",
+    "white",
+    "grey"
+   ],
+   "colours": "lit face pale yellow to cream (white-ish in muted tones), craters a darker tone of it, the unlit side of a phase blue-grey"
+  },
+  "pineapple": {
+   "hues": [
+    "yellow",
+    "orange",
+    "green"
+   ],
+   "colours": "golden-yellow to orange fruit with a darker diamond (eye) pattern, a crown of spiky green leaves",
+   "motion": "sway"
+  },
+  "pizza": {
+   "hues": [
+    "yellow",
+    "orange",
+    "brown",
+    "red"
+   ],
+   "colours": "golden-yellow melted cheese (main), golden-brown baked crust, red pepperoni rounds, a few green herb leaves"
+  },
+  "carrot": {
+   "hues": [
+    "orange",
+    "green"
+   ],
+   "colours": "orange root with faint ridges, green leafy top"
+  },
+  "doughnut": {
+   "hues": [
+    "brown",
+    "pink"
+   ],
+   "colours": "golden-brown ring of fried dough, pink (strawberry) icing over the top with small coloured sprinkles, the hole showing through; colour variants chocolate (dark brown icing) and plain glazed (thin pale cream glaze)"
+  },
+  "ice_cream": {
+   "hues": [
+    "pink",
+    "white",
+    "brown",
+    "silver",
+    "red"
+   ],
+   "colours": "scoops strawberry pink, vanilla cream and chocolate brown in a silver dish; red cherry with a green stem"
+  },
+  "rainbow": {
+   "hues": [
+    "red",
+    "orange",
+    "yellow",
+    "green",
+    "blue",
+    "purple",
+    "white"
+   ],
+   "colours": "arch of colour bands, outside in: red, orange, yellow, green, blue, purple (each style its own tones; rounded may drop to five chunkier bands); white cloud puffs at both feet with a pale blue-grey underside shade"
+  },
+  "trophy": {
+   "hues": [
+    "yellow",
+    "brown"
+   ],
+   "colours": "gold trophy cup: golden-yellow cup, handles, stem and foot, a darker gold shade; a dark brown (wood) or black plinth base with a small gold plaque; colour variants silver (grey) and bronze (orange-brown)",
+   "motion": "pulse"
+  },
+  "balloon": {
+   "hues": [
+    "red",
+    "blue",
+    "yellow",
+    "green",
+    "pink",
+    "purple",
+    "orange"
+   ],
+   "colours": "rubber balloon in one bright party colour (red by default; blue, yellow, green, pink, purple variants), the tied knot in the same colour, a thin mid-grey string",
+   "shadow": "none",
+   "motion": "float"
+  },
+  "candle": {
+   "hues": [
+    "white",
+    "red",
+    "yellow",
+    "orange"
+   ],
+   "colours": "cream / ivory wax (white or red also common), a brass / golden dish holder with a ring handle, a dark wick, an orange flame with a yellow core",
+   "motion": "flicker"
+  },
+  "basket": {
+   "hues": [
+    "brown",
+    "orange",
+    "yellow"
+   ],
+   "colours": "basket: woven wicker in golden tan / light brown (the weave a darker brown), a bent wicker handle arched over the top in the same wicker, often a red-and-white checked cloth peeking over the rim",
+   "motion": "sway"
+  },
+  "wrapped_gift": {
+   "hues": [
+    "red",
+    "green",
+    "blue",
+    "purple",
+    "yellow"
+   ],
+   "colours": "wrapping paper one bright party colour (red by default), ribbon and bow gold / yellow, a dark inside under the lid"
+  },
+  "fire": {
+   "hues": [
+    "orange",
+    "red",
+    "yellow"
+   ],
+   "colours": "orange to red-orange outer flame with licking tongues, yellow inner flame, pale yellow hot core at the base",
+   "motion": "flicker"
+  },
+  "bed": {
+   "hues": [
+    "blue",
+    "brown",
+    "white"
+   ],
+   "colours": "wooden frame and legs brown, mattress, sheet and pillow white, blanket blue"
+  },
+  "window": {
+   "hues": [
+    "white",
+    "brown",
+    "blue"
+   ],
+   "colours": "frame and sill painted white (or natural wood brown), glass panes pale sky blue, dark room seen through the open sashes, small metal handle",
+   "room": {
+    "place": "wall",
+    "mount_cm": 85
+   }
+  },
+  "bucket": {
+   "hues": [
+    "blue",
+    "red",
+    "grey",
+    "silver"
+   ],
+   "colours": "plastic or enamelled pail in blue (or red, or galvanised grey metal), darker inside, silver wire bail handle hooked into two side ears, a dark grey grip on the bail",
+   "motion": "sway"
+  },
+  "door": {
+   "hues": [
+    "brown",
+    "red",
+    "white"
+   ],
+   "colours": "wooden brown door leaf with recessed panels (or a painted red / white door), a lighter wood or cream frame, a brass knob, a dark doorway behind it when open",
+   "room": {
+    "place": "wall",
+    "mount_cm": 0,
+    "through": true
+   }
+  },
+  "shopping_cart": {
+   "hues": [
+    "silver",
+    "grey",
+    "red"
+   ],
+   "colours": "silver wire basket and frame, red plastic handle grip and basket rim, dark grey caster wheels"
+  },
+  "tear_off_calendar": {
+   "hues": [
+    "red",
+    "white"
+   ],
+   "colours": "tear-off day calendar: a thick pad of white pages with a big dark day number and a red header band with the month, on a red or brown backing board; the top page curls up from a torn perforated edge",
+   "drawn": "front",
+   "views": [
+    "front"
+   ]
+  },
+  "spiral_calendar": {
+   "hues": [
+    "white",
+    "red"
+   ],
+   "colours": "spiral wall or desk calendar: a white page with dark date numbers in a grid of day cells, a red month band at the top, a silver or grey wire spiral binding across the top edge",
+   "drawn": "front",
+   "views": [
+    "front"
+   ]
+  },
+  "astronaut": {
+   "hues": [
+    "white",
+    "grey",
+    "orange",
+    "blue"
+   ],
+   "colours": "main = the spacesuit: white (light grey shade); helmet a white shell round a dark blue-grey or gold-tinted visor; orange or blue mission patch / stripe; grey gloves, boots and life-support pack; face skin and hair recolour by the skin_tone / hair params",
+   "plan": "upright"
+  },
+  "firefighter": {
+   "hues": [
+    "yellow",
+    "brown",
+    "red",
+    "black",
+    "silver"
+   ],
+   "colours": "main = the turnout coat (shirt slot): tan / mustard yellow, matching turnout trousers, light reflective bands round coat and trouser legs, red helmet with a front shield, black or dark rubber boots, red hose with a silver nozzle",
+   "plan": "upright"
+  },
+  "child": {
+   "hues": [
+    "red",
+    "yellow",
+    "blue",
+    "green",
+    "orange",
+    "purple"
+   ],
+   "colours": "main = the tee: a bright clear hue family; a light cream stripe across the tee; shorts another family (blue, grey, green, brown); brown or dark shoes; hair any natural colour; skin and hair recolour by the skin_tone / hair_colour params",
+   "plan": "upright"
+  },
+  "baby": {
+   "hues": [
+    "light_blue",
+    "yellow",
+    "green",
+    "pink",
+    "white"
+   ],
+   "colours": "main = the romper (one-piece, top and shorts the same soft clear hue: light blue, yellow, mint green or pink); cream booties and a cream bib; a toy rattle in the hand (a bright ball on a short handle); sparse hair any natural colour; skin and hair recolour by the skin_tone / hair_colour params",
+   "plan": "upright"
+  },
+  "teacher": {
+   "hues": [
+    "green",
+    "brown",
+    "blue",
+    "grey",
+    "purple"
+   ],
+   "colours": "cardigan or jacket green (also brown, blue, grey), shirt under it, trousers grey or blue, brown shoes; a held book with a coloured cover (purple / orange) and white pages"
+  },
+  "scientist": {
+   "hues": [
+    "white",
+    "blue",
+    "grey",
+    "green"
+   ],
+   "colours": "main = the white lab coat (knee length, open front showing a blue shirt); trousers blue or grey; dark or brown shoes; a clear glass flask with green liquid held in the hand; safety goggles pushed up on the forehead (grey strap, pale lenses); skin and hair recolour by the skin_tone / hair_colour params",
+   "plan": "upright"
+  },
+  "technologist": {
+   "hues": [
+    "purple",
+    "blue",
+    "grey",
+    "silver"
+   ],
+   "colours": "main = the hoodie (purple, long sleeves, drawstrings and a front pocket); jeans blue or grey trousers; dark or brown shoes; a closed silver laptop held in the hand; skin and hair recolour by the skin_tone / hair_colour params",
+   "plan": "upright"
+  },
+  "office_worker": {
+   "hues": [
+    "blue",
+    "grey",
+    "black",
+    "brown"
+   ],
+   "colours": "main = the suit jacket: blue, navy, grey or black; trousers grey or the jacket colour; light (white / cream) shirt with a tie (red or blue); brown or black briefcase and shoes; skin and hair recolour by the skin_tone / hair_colour params",
+   "plan": "upright"
+  },
+  "cook": {
+   "hues": [
+    "white",
+    "grey",
+    "red",
+    "silver",
+    "black"
+   ],
+   "colours": "main = the white chef jacket (double-breasted, two button rows) and tall white toque; red neckerchief; trousers grey or black; frying pan dark grey metal with a brown wooden handle; dark or brown shoes; skin and hair recolour by the skin_tone / hair params",
+   "plan": "upright"
+  },
+  "health_worker": {
+   "hues": [
+    "light_blue",
+    "green",
+    "blue"
+   ],
+   "colours": "main = the scrubs top (teal blue-green, short sleeves, V neck, a chest pocket with a white ID badge); scrub trousers a deeper tone of the same teal; light grey or white shoes; a stethoscope around the neck (dark grey tubing, silver chest piece); skin and hair recolour by the skin_tone / hair_colour params",
+   "plan": "upright"
+  },
+  "older_person": {
+   "hues": [
+    "purple",
+    "green",
+    "blue",
+    "brown",
+    "red"
+   ],
+   "colours": "main = the cardigan: a soft clear family (purple by default, green, blue, brown, red); trousers grey or brown; brown shoes and walking cane; cream buttons; glasses frame in the dark ink; hair grey by default (hair / skin_tone params recolour)",
+   "plan": "upright"
+  },
+  "police_officer": {
+   "hues": [
+    "blue",
+    "black",
+    "white",
+    "yellow",
+    "silver"
+   ],
+   "colours": "main = the uniform shirt (shirt slot): blue (light blue to mid blue); navy trousers and a navy peaked cap with a black visor and band; black shoes and belt; gold or silver chest badge, cap badge and buckle; dark tie",
+   "plan": "upright"
+  },
+  "unicorn": {
+   "hues": [
+    "white",
+    "pink",
+    "purple",
+    "yellow"
+   ],
+   "colours": "white coat, a pink to purple flowing mane and tail, a golden spiral horn, a pale pink muzzle, grey-lilac hooves",
+   "plan": "hoofed"
+  },
+  "deer": {
+   "hues": [
+    "brown"
+   ],
+   "colours": "warm reddish-brown to tan coat, cream-white belly, throat patch, muzzle, inner ears and tail underside, dark brown nose and hooves, light tan antlers (a buck)",
+   "plan": "hoofed"
+  },
+  "horse": {
+   "hues": [
+    "brown",
+    "black",
+    "white",
+    "grey"
+   ],
+   "colours": "bay or chestnut brown coat (also black, grey or white), a darker mane, tail and lower legs, a lighter muzzle or white blaze, dark hooves",
+   "plan": "hoofed"
+  },
+  "ewe": {
+   "hues": [
+    "white",
+    "brown",
+    "black"
+   ],
+   "colours": "fluffy white to cream fleece over the body, a hornless light tan-grey face and legs (bare of wool), pink inner ears and nose, dark hooves, a short woolly tail",
+   "plan": "hoofed"
+  },
+  "giraffe": {
+   "hues": [
+    "yellow",
+    "orange",
+    "brown"
+   ],
+   "colours": "golden tan coat with large chestnut brown patches parted by pale cream lines, a cream belly, muzzle and lower legs, two short ossicones with dark brown knobbed tips, a short brown mane along the neck, dark brown hooves and tail tuft, dark eyes"
+  },
+  "lion": {
+   "hues": [
+    "yellow",
+    "orange",
+    "brown"
+   ],
+   "colours": "golden tawny fur, a darker brown to golden-brown mane round the head (adult male), cream muzzle, chin and belly, dark brown nose and tail tuft",
+   "plan": "paw"
+  },
+  "zebra": {
+   "hues": [
+    "white",
+    "black"
+   ],
+   "colours": "white coat with bold black stripes (stripes run round the legs too), a black upright mane striped like the coat, a black muzzle and nose, black-tipped ears, dark hooves and a black tail tuft",
+   "plan": "hoofed"
+  },
+  "camel": {
+   "hues": [
+    "brown",
+    "yellow"
+   ],
+   "colours": "sandy tan to light brown coat, one hump, a cream belly, muzzle and lower legs, darker brown hump top tuft and tail tuft, wide dark-brown padded feet (two toes), dark eyes with long lashes",
+   "plan": "hoofed"
+  },
+  "tiger": {
+   "hues": [
+    "orange",
+    "black",
+    "white"
+   ],
+   "colours": "orange coat with black stripes (body, legs, face, tail rings), white belly, muzzle, cheeks and eye spots, a black tail tip, amber eyes, pink nose; colour variant white = white coat with dark grey stripes and blue eyes",
+   "plan": "paw"
+  },
+  "pig": {
+   "hues": [
+    "pink",
+    "brown",
+    "black"
+   ],
+   "colours": "pink skin (some breeds brown or black), a lighter pink flat snout disc with two dark nostrils, pink inner ears, small dark hooves, a thin curly tail",
+   "plan": "hoofed"
+  },
+  "mouse": {
+   "hues": [
+    "grey",
+    "brown",
+    "white"
+   ],
+   "colours": "soft grey, grey-brown or white fur, a paler cream-white belly, big round pink inner ears, pink nose, paws and long thin tail, dark eyes",
+   "plan": "paw"
+  },
+  "wolf": {
+   "hues": [
+    "grey",
+    "white",
+    "brown"
+   ],
+   "colours": "grey coat with a darker grey-brown saddle and tail tip, cream-white muzzle, cheeks, throat and belly, dark nose, amber eyes",
+   "plan": "paw"
+  },
+  "gorilla": {
+   "hues": [
+    "black",
+    "grey"
+   ],
+   "colours": "black to charcoal-grey fur; a grey face, chest, palms and soles of bare dark skin; dark brown eyes",
+   "plan": "upright"
+  },
+  "goat": {
+   "hues": [
+    "brown",
+    "white",
+    "grey"
+   ],
+   "colours": "tan to brown (or white) coat, cream belly and muzzle, a darker brown beard, grey-brown horns curving back, dark hooves",
+   "plan": "hoofed"
+  },
+  "monkey": {
+   "hues": [
+    "brown"
+   ],
+   "colours": "warm brown fur; light tan / cream face mask, inner ears, palms, soles and belly; dark eyes; darker brown nose"
+  },
+  "elephant": {
+   "hues": [
+    "grey"
+   ],
+   "colours": "grey skin, pink inner ears, cream ivory tusks and toenails, a dark grey tail tuft",
+   "plan": "heavy"
+  },
+  "hamster": {
+   "hues": [
+    "orange",
+    "brown",
+    "white",
+    "grey"
+   ],
+   "colours": "golden orange-brown fur on the back and head, white belly, chest and puffy cheeks, small round ears with pink insides, pink nose and paws, a tiny stub tail, dark eyes",
+   "plan": "paw"
+  },
+  "chipmunk": {
+   "hues": [
+    "orange",
+    "brown",
+    "white",
+    "black"
+   ],
+   "colours": "orange-brown / russet fur, dark brown and cream stripes along the back and through the eye, cream-white belly and cheeks, bushy tail in the fur colour with a darker edge, small rounded ears, dark eyes, dark brown nose"
+  },
+  "hedgehog": {
+   "hues": [
+    "brown",
+    "white"
+   ],
+   "colours": "brown spines with cream tips over the back and the top of the head, a tan-cream face, belly and short legs, small round ears, a dark brown pointed nose, dark eyes, a tiny stub tail",
+   "plan": "paw"
+  },
+  "bear": {
+   "hues": [
+    "brown"
+   ],
+   "colours": "warm brown fur (darker on the legs), a lighter tan muzzle and inner ears, a dark brown nose, dark eyes",
+   "plan": "heavy"
+  },
+  "polar_bear": {
+   "hues": [
+    "white"
+   ],
+   "colours": "creamy white to ivory fur all over (a faint warm yellow tint), a black nose, lips and eyes, dark grey-black paw pads, small round white ears",
+   "plan": "heavy"
+  },
+  "panda": {
+   "hues": [
+    "white",
+    "black"
+   ],
+   "colours": "white fur on the head, body and rump; black ears, eye patches round the eyes, black legs and a black band over the shoulders; a black nose, a short white tail",
+   "plan": "heavy"
+  },
+  "bat": {
+   "hues": [
+    "brown",
+    "black",
+    "grey"
+   ],
+   "colours": "warm brown or grey-brown fur body, darker brown-black leathery wing membranes with finger bones and a scalloped trailing edge, a lighter tan chest, big pointed ears with pink insides, a small dark nose and dark eyes; colour variant black",
+   "plan": "perching"
+  },
+  "koala": {
+   "hues": [
+    "grey",
+    "white",
+    "black"
+   ],
+   "colours": "grey fur, white chest, chin and ear fluff, big black nose, dark eyes"
+  },
+  "turtle": {
+   "hues": [
+    "green",
+    "brown",
+    "yellow"
+   ],
+   "colours": "green domed shell (brown in some kinds) with lighter green scute markings, olive / yellow-green skin, a pale yellow underside rim, dark eyes",
+   "plan": "heavy"
+  },
+  "crocodile": {
+   "hues": [
+    "green",
+    "brown"
+   ],
+   "colours": "olive to bright green scaly back, head and tail with a row of darker green ridge bumps along the back and tail, a pale yellow-cream belly, throat and jaw underside, small white teeth along the jaw line, yellow-green eyes, dark nostrils",
+   "plan": "paw"
+  },
+  "kangaroo": {
+   "hues": [
+    "brown",
+    "orange",
+    "grey"
+   ],
+   "colours": "reddish brown / orange-tan fur (grey in some), cream belly, muzzle, inner ears and chest; darker brown ear tips, nose and paws; dark eyes"
+  },
+  "lizard": {
+   "hues": [
+    "green",
+    "brown"
+   ],
+   "colours": "bright green scaly body, head, legs and long tapering tail (brown in some kinds), a darker green row of spots / stripe along the back, a pale yellow-cream belly and throat, small clawed toes, dark eyes",
+   "plan": "paw"
+  },
+  "dragon": {
+   "hues": [
+    "green",
+    "yellow"
+   ],
+   "colours": "green scaly body, head, legs, long tapering tail and wing arms, a pale yellow-cream belly, throat and wing membranes, golden-yellow back spikes and tail spade, cream horns and claws, dark nostrils, dark eyes",
+   "plan": "paw"
+  },
+  "snake": {
+   "hues": [
+    "green",
+    "brown",
+    "yellow"
+   ],
+   "colours": "green scales (or brown / yellow), pale yellow-cream belly and throat, dark eyes, red forked tongue"
+  },
+  "t_rex": {
+   "hues": [
+    "green",
+    "brown"
+   ],
+   "colours": "green scaly hide (olive brown in some), cream belly, throat and underside of the jaw, white teeth, dark eyes and nostrils"
+  },
+  "frog": {
+   "hues": [
+    "green",
+    "brown"
+   ],
+   "colours": "bright green back, head and legs, pale yellow-cream throat and belly, dark eyes"
+  },
+  "sauropod": {
+   "hues": [
+    "green",
+    "grey",
+    "brown"
+   ],
+   "colours": "green scaly hide (grey-green or brown in some depictions) with a row of darker green spots along the back, a pale cream-yellow belly and throat, darker green-grey toenails, dark eyes"
+  },
+  "speedboat": {
+   "hues": [
+    "red",
+    "white",
+    "blue",
+    "yellow"
+   ],
+   "colours": "glossy fibreglass hull in one bright colour (red by default; blue, yellow or white variants) with a white or cream deck stripe and a pale light-blue tinted windshield on a thin frame, a grey or charcoal outboard motor at the stern, a small pennant flag on a short stern pole, white spray and a blue wave line at the waterline",
+   "motion": "sail"
+  },
+  "sailboat": {
+   "hues": [
+    "red",
+    "blue",
+    "yellow",
+    "green",
+    "white"
+   ],
+   "colours": "painted hull in one clear family (red by default; blue, yellow, green, white variants) with a light topside stripe, cream-white sails, a wooden brown mast and boom, a small pennant in the hull colour, a blue wave line",
+   "shadow": "none",
+   "motion": "sail"
+  },
+  "globe_with_meridians": {
+   "hues": [
+    "blue",
+    "light_blue"
+   ],
+   "colours": "deep blue sphere (an internet / world globe), light blue latitude and longitude grid lines (meridians meeting at the poles, the equator and two parallels)"
+  },
+  "canoe": {
+   "hues": [
+    "red",
+    "green",
+    "brown",
+    "orange",
+    "yellow"
+   ],
+   "colours": "hull red, green, orange or varnished wood brown; gunwale trim, seats and paddle wood brown; the water line blue",
+   "motion": "sail"
+  },
+  "world_map": {
+   "hues": [
+    "light_blue",
+    "blue",
+    "green"
+   ],
+   "colours": "a folded paper map: light blue sea panels (the folds facing away a shade darker), green continents; a pale paper edge",
+   "drawn": "front",
+   "views": [
+    "front"
+   ]
+  },
+  "ship": {
+   "hues": [
+    "blue",
+    "green",
+    "black",
+    "white",
+    "red"
+   ],
+   "colours": "ocean liner: hull in one deep family (blue by default; green, black variants) with a red boot-top band at the waterline, white / cream decks and cabins with dark window bands and pale portholes, a red funnel with a black top, a grey mast with a small yellow pennant, a light blue wave line under the hull",
+   "motion": "sail"
+  },
+  "compass": {
+   "hues": [
+    "yellow",
+    "white",
+    "red",
+    "grey"
+   ],
+   "colours": "pocket compass: golden brass round case with a brass ring (bow) on top, a cream-white dial with dark cardinal marks and an N, the needle red at the north half and dark grey at the south half on a brass centre pin; colour variant silver case",
+   "motion": "sway"
+  },
+  "eagle": {
+   "hues": [
+    "brown",
+    "white",
+    "yellow"
+   ],
+   "colours": "bald eagle: dark chocolate-brown body and wings, white head, neck and tail, a big hooked yellow beak, yellow feet with dark talons, pale yellow eye; feathered brown thighs",
+   "plan": "perching"
+  },
+  "dove": {
+   "hues": [
+    "white",
+    "grey"
+   ],
+   "colours": "a white dove of peace: white body, head and wings with pale grey shade on the far side and wing tips, a short grey-pink beak with a pale cere, coral pink legs and feet, dark eye; state branch = an olive sprig (green leaves) held in the beak",
+   "plan": "perching"
+  },
+  "parrot": {
+   "hues": [
+    "red",
+    "yellow",
+    "blue",
+    "green",
+    "white",
+    "grey"
+   ],
+   "colours": "a macaw-like parrot: body and head in one bright family (red main; colour variants green = an amazon, blue = a blue-and-yellow macaw), wings banded red to yellow to blue, long tapered tail red with blue tips, white bare face patch, big hooked beak pale grey-cream above and dark grey below, grey zygodactyl feet, pale yellow eye ring with a dark eye",
+   "plan": "perching"
+  },
+  "swan": {
+   "hues": [
+    "white",
+    "orange",
+    "black"
+   ],
+   "colours": "pure white plumage all over (a faint cream on the back), a long S-curved white neck, an orange bill with a black knob and a black base round the eye, dark eye, black legs and webbed feet; colour variant black = a black swan with a red bill",
+   "plan": "waddling"
+  },
+  "owl": {
+   "hues": [
+    "brown",
+    "white",
+    "grey"
+   ],
+   "colours": "tawny owl: warm brown body, head and wings with darker brown bars, a pale cream facial disc round two big forward-facing eyes (yellow-orange irises, dark pupils), cream breast with brown streaks, small hooked grey-horn beak, short ear tufts, feathered legs and grey talons; colour variant white = snowy owl",
+   "plan": "perching"
+  },
+  "chicken": {
+   "hues": [
+    "white",
+    "brown",
+    "red",
+    "yellow"
+   ],
+   "colours": "white feathers (brown hens too), red comb and wattle, yellow-orange beak and legs, dark eye",
+   "plan": "waddling"
+  },
+  "penguin": {
+   "hues": [
+    "black",
+    "white",
+    "orange",
+    "yellow"
+   ],
+   "colours": "black (blue-black) back, head, flippers and tail; a white belly and breast up to the throat; an orange beak and orange feet; a small yellow-orange patch behind the eye fading onto the upper breast; dark eyes",
+   "plan": "waddling"
+  },
+  "rooster": {
+   "hues": [
+    "orange",
+    "red",
+    "brown",
+    "green",
+    "black",
+    "yellow"
+   ],
+   "colours": "a farmyard rooster: rich orange-red body plumage, golden-orange neck hackles, darker red-brown wings, a big arching tail of dark glossy green-black sickle feathers, a bright red serrated comb on the crown and red wattles under the beak, yellow beak, yellow legs and feet with a small spur, dark eye",
+   "plan": "waddling"
+  },
+  "flamingo": {
+   "hues": [
+    "pink",
+    "black",
+    "white"
+   ],
+   "colours": "pink to coral-pink feathers (deeper coral on the wing coverts), black flight feathers along the wing edge, a bent beak pale pink-white at the base with a black tip, long thin pink legs with backward-bending ankles and webbed pink feet, a pale yellow eye",
+   "plan": "perching"
+  },
+  "ant": {
+   "hues": [
+    "red",
+    "brown",
+    "black"
+   ],
+   "colours": "glossy red-brown body (black in many kinds): a round head with small jaws, a slim thorax, a tiny waist node and a big oval abdomen; six thin jointed legs and two elbowed antennae in the body colour, dark eyes; colour variant black",
+   "plan": "crawling"
+  },
+  "snail": {
+   "hues": [
+    "brown",
+    "orange",
+    "yellow"
+   ],
+   "colours": "a brown / orange-brown spiral shell (golden yellow in some kinds) with a darker spiral groove, a soft tan / beige body and long foot with a pale sole edge, two eye stalks with dark eye tips and two short feelers below",
+   "template": "snake"
+  },
+  "baby_chick": {
+   "hues": [
+    "yellow",
+    "orange"
+   ],
+   "colours": "bright yellow fluffy down all over (a paler lemon breast and face), short stubby wings, a small orange beak, orange legs and feet, dark eyes; a little fluff tuft on the crown",
+   "plan": "waddling",
+   "drawn": "side",
+   "views": [
+    "side",
+    "front"
+   ]
+  },
+  "duck": {
+   "hues": [
+    "green",
+    "brown",
+    "grey",
+    "white",
+    "yellow",
+    "orange"
+   ],
+   "colours": "a mallard drake: glossy green head and neck, a thin white neck ring, chestnut-brown breast, pale grey body, grey-brown folded wing with a blue speculum patch, white-grey tail with a dark curl, yellow bill, orange legs and webbed feet, dark eye; colour variant hen = mottled brown all over with an orange-brown bill",
+   "plan": "waddling"
+  },
+  "butterfly": {
+   "hues": [
+    "orange",
+    "blue",
+    "yellow",
+    "black"
+   ],
+   "colours": "bright wings in one family (orange monarch-like, or blue / yellow) with a darker wing border and small pale spots; a slim dark brown-black body (round head, thorax, long abdomen); two thin dark antennae ending in small clubs; thin dark legs; dark eyes; colour variant blue",
+   "plan": "insect"
+  },
+  "spider": {
+   "hues": [
+    "black",
+    "brown",
+    "grey"
+   ],
+   "colours": "charcoal-black (or dark brown) round abdomen, cephalothorax and eight long jointed legs, paler grey-brown bands at the leg joints and a pale chevron / spot marking on the abdomen, a cluster of shiny dark eyes on the front, small dark fangs; colour variant brown (house spider)",
+   "plan": "crawling"
+  },
+  "honeybee": {
+   "hues": [
+    "yellow",
+    "black",
+    "brown",
+    "white"
+   ],
+   "colours": "golden-yellow abdomen with dark brown-black bands and a dark tip, fuzzy amber-brown thorax and head, dark brown legs and antennae, clear pale whitish wings with thin veins, dark eyes",
+   "plan": "insect"
+  },
+  "whale": {
+   "hues": [
+    "blue",
+    "grey",
+    "white"
+   ],
+   "colours": "blue-grey (slate blue) back, head, flippers and tail flukes; a pale cream-white throat and belly with throat grooves; dark eyes; a white water spout from the blowhole",
+   "shadow": "none"
+  },
+  "fish": {
+   "hues": [
+    "blue",
+    "silver",
+    "grey",
+    "green",
+    "orange"
+   ],
+   "colours": "a plain freshwater / sea fish: blue or blue-grey back fading to a pale silver-white belly, fins and tail a shade of the body (the far fin darker), a dark eye with a pale ring in realistic styles; colour variants orange (goldfish-like) and green",
+   "shadow": "none"
+  },
+  "octopus": {
+   "hues": [
+    "red",
+    "orange",
+    "pink",
+    "purple"
+   ],
+   "colours": "a reddish-orange / coral body (purple-pink in some kinds): a big rounded mantle (head bulb) with darker spots, eight curling arms with pale cream-pink suckers on their undersides, a pale underside, eyes with dark horizontal pupils on bumps at the base of the mantle, a short siphon tube on the side",
+   "template": "fish",
+   "shadow": "none"
+  },
+  "rose": {
+   "hues": [
+    "red",
+    "pink",
+    "white",
+    "yellow"
+   ],
+   "colours": "one deep red bloom (pink, white or yellow kinds as colour variants): a cup of outer petals rolled at the rim round a tight spiral of inner petals; green sepals under the bloom; one green stem with small thorns and serrated green leaves in one or two tones of one green"
+  },
+  "dolphin": {
+   "hues": [
+    "grey",
+    "blue",
+    "pink"
+   ],
+   "colours": "blue-grey back, sides, fins and flukes (cartoon styles a brighter blue), pale grey-white belly and throat from the beak back along the underside, dark eyes; colour variant pink (river dolphin)",
+   "shadow": "none"
+  },
+  "shark": {
+   "hues": [
+    "grey",
+    "blue",
+    "white"
+   ],
+   "colours": "slate blue-grey back, head, fins and tail; a sharp white belly and lower jaw (countershading); darker grey fin tips; small dark eyes; white teeth when the mouth opens",
+   "shadow": "none",
+   "motion": "swim"
+  },
+  "tropical_fish": {
+   "hues": [
+    "yellow",
+    "blue",
+    "orange"
+   ],
+   "colours": "bright yellow body with two blue vertical bands (one just behind the head), tall yellow back and belly fins with a blue edge, blue tail fan, pale yellow see-through side fins, dark eyes; orange / blue colour forms",
+   "shadow": "none"
+  },
+  "tulip": {
+   "hues": [
+    "red",
+    "pink",
+    "yellow",
+    "orange",
+    "purple",
+    "white"
+   ],
+   "colours": "cup of petals in one clear hue (red default; pink, yellow, orange, purple or white), green stem and long broad blue-green leaves from the base",
+   "views": [
+    "side"
+   ]
+  },
+  "sunflower": {
+   "hues": [
+    "yellow",
+    "brown",
+    "green"
+   ],
+   "colours": "petals golden yellow in a double ring; big seed disc dark brown (a lighter brown rim); thick green stem and big heart-shaped leaves in one or two tones of one green"
+  },
+  "bouquet": {
+   "hues": [
+    "purple",
+    "pink",
+    "red",
+    "yellow",
+    "green",
+    "white"
+   ],
+   "colours": "mixed flowers (a red rose, a pink and a yellow bloom with warm orange centres) and green leaves over a cone of purple or white paper wrap; pink ribbon bow; green stem ends below the wrap"
+  },
+  "crab": {
+   "hues": [
+    "red",
+    "orange",
+    "brown",
+    "blue"
+   ],
+   "colours": "red-orange shell, claws and legs (orange-red; brown or blue in some kinds), a paler cream-orange underside and inner claw, dark tips on the pincers, black eyes on two short stalks; colour variants brown (shore crab) and blue (blue crab)",
+   "plan": "crawling"
+  },
+  "blossom": {
+   "hues": [
+    "yellow",
+    "white",
+    "pink",
+    "green"
+   ],
+   "colours": "five broad rounded petals in one family (yellow default, white or pink); a golden throat round an orange centre disc; green stem and two leaves in one or two tones of one green; a green-cupped bud when closed"
+  },
+  "seedling": {
+   "hues": [
+    "green",
+    "brown"
+   ],
+   "colours": "fresh bright green stem and two rounded seed leaves (a lighter or darker tone of the same green for shade); a small mound of brown soil at the base"
+  },
+  "potted_plant": {
+   "hues": [
+    "green",
+    "orange",
+    "brown"
+   ],
+   "colours": "green leaves and leaf stalks in one green (back leaves its shade); terracotta orange-brown clay pot with a rim band"
+  },
+  "palm_tree": {
+   "hues": [
+    "green",
+    "brown"
+   ],
+   "colours": "fronds mid green in one or two tones of one green; tall curved trunk tan brown with darker ring bands; coconuts brown"
+  },
+  "evergreen_tree": {
+   "hues": [
+    "green"
+   ],
+   "colours": "dark pine green needles in stacked tiers (one green in two or three tones), brown trunk; white snow caps in the snowy state"
+  },
+  "cactus": {
+   "hues": [
+    "green",
+    "brown",
+    "pink"
+   ],
+   "colours": "fresh green ribbed column and upturned arms (a darker tone of the same green for shade and ribs); a low mound of tan / sandy brown desert ground at the base; a pink flower on the crown when it blooms"
+  },
+  "sheaf_of_rice": {
+   "hues": [
+    "yellow",
+    "brown"
+   ],
+   "colours": "golden straw stalks bundled upright and flaring at the cut base, ripe golden-yellow grain heads (ears) drooping over at the top, a tie band of brown twine or twisted straw round the waist; pale tan cut ends",
+   "views": [
+    "side"
+   ]
+  },
+  "herb": {
+   "hues": [
+    "green"
+   ],
+   "colours": "fresh mid green leaves in opposite pairs along a slim green stem, one green family (the far / under side its darker tone); a soft paler tone on the lit top of the leaves"
+  },
+  "mushroom": {
+   "hues": [
+    "red",
+    "white",
+    "brown"
+   ],
+   "colours": "toadstool: a domed cap in bright red with round white spots (brown cap variant with no spots, like a cep), a thick cream-white stalk with a little skirt ring, cream gills under the cap rim"
+  },
+  "leafless_tree": {
+   "hues": [
+    "brown",
+    "grey"
+   ],
+   "colours": "bare branching trunk and limbs in one warm grey-brown bark (a darker tone of it for shade); no leaves; thin twigs at the branch tips; white snow caps along the tops of the limbs in the snowy state"
+  },
+  "fallen_leaf": {
+   "hues": [
+    "orange",
+    "brown",
+    "red",
+    "yellow"
+   ],
+   "colours": "autumn orange to orange-brown blade (also red, golden yellow or dry brown), paler cream-tan midrib and veins, a darker brown stalk",
+   "motion": "fall",
+   "shadow": "none"
+  },
+  "maple_leaf": {
+   "hues": [
+    "red",
+    "orange",
+    "yellow",
+    "green"
+   ],
+   "colours": "one flat maple-leaf colour over the whole blade and its stalk: autumn red by default (orange, yellow or summer green variants); veins a darker or lighter tone of the same colour",
+   "motion": "fall",
+   "shadow": "none"
+  },
+  "lemon": {
+   "hues": [
+    "yellow"
+   ],
+   "colours": "bright yellow lemon (paler yellow pith tone on the lit side), a short brown-green stem nub, one green leaf"
+  },
+  "tomato": {
+   "hues": [
+    "red",
+    "green"
+   ],
+   "colours": "glossy red round fruit, slightly flattened with soft lobes, a green star-shaped leafy cap (calyx) and a short green stem on top"
+  },
+  "tangerine": {
+   "hues": [
+    "orange",
+    "green"
+   ],
+   "colours": "bright orange peel with fine dimples, a small green stem nub with one or two green leaves"
+  },
+  "pear": {
+   "hues": [
+    "green",
+    "yellow"
+   ],
+   "colours": "yellow-green pear skin (colour variant yellow: a ripe golden pear), brown stem, green leaf"
+  },
+  "glass_of_milk": {
+   "hues": [
+    "white",
+    "light_blue"
+   ],
+   "colours": "a tall clear drinking glass (pale light blue tint at the rim, the empty glass above the milk and the thick base) filled most of the way with creamy white milk, a slightly brighter cream-white milk surface; ink a deep blue-grey (the thing is neutral)"
+  },
+  "spoon": {
+   "hues": [
+    "silver",
+    "brown"
+   ],
+   "colours": "polished stainless steel, silver all over (bowl and handle); a wooden spoon variant in light brown wood"
+  },
+  "cup_with_straw": {
+   "hues": [
+    "red",
+    "white",
+    "yellow"
+   ],
+   "colours": "a red paper cup with a white band, a white plastic lid, a yellow straw (bendy, angled to the right)"
+  },
+  "beer_mug": {
+   "hues": [
+    "yellow",
+    "orange",
+    "white"
+   ],
+   "colours": "amber-gold beer filling most of the mug (yellow / orange family), a white or cream foam head heaped over the rim, clear glass in a pale tint of the beer (thick base, handle, rim band), pale fizz bubbles rising in the beer"
+  },
+  "french_fries": {
+   "hues": [
+    "red",
+    "yellow"
+   ],
+   "colours": "red paper carton (the main colour) with a curved dip in its front rim; golden yellow fries standing up out of it, a few leaning, the back ones in shade"
+  },
+  "hot_dog": {
+   "hues": [
+    "orange",
+    "brown",
+    "red",
+    "yellow"
+   ],
+   "colours": "golden-brown soft bun (the main colour) split along the top, a paler cut crumb edge, a reddish-brown sausage lying in it and poking out at both ends, a wavy yellow mustard line along the sausage (ketchup red as a variant)"
+  },
+  "kitchen_knife": {
+   "hues": [
+    "silver",
+    "grey",
+    "brown",
+    "black"
+   ],
+   "colours": "chef knife: a long stainless-steel blade (silver, main) with a straight spine and an edge curving up to the point, a brighter ground bevel along the edge, a silver bolster at the heel, a brown wooden (or black) handle with two or three silver rivets"
+  },
+  "fork_and_knife": {
+   "hues": [
+    "silver",
+    "grey"
+   ],
+   "colours": "polished stainless steel, silver all over (fork and knife alike), a darker steel tone on the shaded edges"
+  },
+  "fork_and_knife_with_plate": {
+   "hues": [
+    "white",
+    "blue",
+    "silver"
+   ],
+   "colours": "white china plate (main) with a pale well and a thin blue band round the rim, silver-grey steel fork (left) and table knife (right) beside it"
+  },
+  "baby_bottle": {
+   "hues": [
+    "white",
+    "light_blue"
+   ],
+   "colours": "clear plastic bottle that reads near-white with a faint light-blue tint, filled with white milk to about three quarters, a coloured screw collar (blue by default; colour variants pink, yellow, green), an amber-tan silicone teat, a few volume tick marks on the side"
+  },
+  "teapot": {
+   "hues": [
+    "blue",
+    "white",
+    "red",
+    "brown",
+    "green"
+   ],
+   "colours": "glazed pot body, spout, handle and lid in one family (a bright blue, red or green glaze, white porcelain or brown earthenware), a light cream band and lid knob, pale blue-grey steam (about #adb7c4, never near-white) puffing from the spout"
+  },
+  "wine_glass": {
+   "hues": [
+    "light_blue",
+    "white",
+    "red",
+    "pink",
+    "yellow"
+   ],
+   "colours": "clear glass as a pale blue-white tint (bowl, stem and foot), deep red wine filling the lower half of the bowl with a slightly lighter surface; colour variants rose (pink) and white wine (pale straw yellow)"
+  },
+  "pot_of_food": {
+   "hues": [
+    "red",
+    "orange",
+    "grey",
+    "black",
+    "brown",
+    "green"
+   ],
+   "colours": "an enamel or cast-iron cooking pot (main: a bright red enamel, or grey / black iron) with two side lug handles and a rim, a thick orange-brown stew heaped to the rim with a few chunks (orange carrot, green herb, pale potato), pale blue-grey steam (about #adb7c4, never near-white) rising off the stew"
+  },
+  "popcorn": {
+   "hues": [
+    "red",
+    "white",
+    "yellow"
+   ],
+   "colours": "a red-and-white vertically striped paper box (red the main colour) flaring wider at the top; a heaped dome of fluffy cream-white popped kernels spilling over the rim, a few with a buttery yellow tinge, the back ones in shade"
+  },
+  "sandwich": {
+   "hues": [
+    "orange",
+    "yellow",
+    "brown",
+    "green",
+    "red",
+    "pink"
+   ],
+   "colours": "toasted golden bread slices (the main colour: the cut face of the crumb, top and bottom) with a darker golden-brown crust rim, a pale yellow cheese slice drooping at the corners, a pink ham layer, a red tomato slice and a bright green wavy lettuce leaf poking out between them"
+  },
+  "ear_of_corn": {
+   "hues": [
+    "yellow",
+    "green"
+   ],
+   "colours": "golden yellow kernels on the cob, green husk leaves, pale green-tan stalk end"
+  },
+  "bowl_with_spoon": {
+   "hues": [
+    "blue",
+    "white",
+    "silver"
+   ],
+   "colours": "a glazed blue ceramic bowl (main) on a small foot ring with a light cream band round the wall, heaped above the rim with cream-white rice / porridge, a silver steel spoon standing in it with the handle leaning up to the right"
+  },
+  "green_salad": {
+   "hues": [
+    "green",
+    "white",
+    "red"
+   ],
+   "colours": "fresh green lettuce leaves (the main colour) heaped high over the rim of a white bowl, the back leaves in shade, a few red cherry tomatoes and a pale green cucumber slice with a dark green skin among them (bowl wood brown as a variant)"
+  },
+  "egg": {
+   "hues": [
+    "white",
+    "brown",
+    "yellow"
+   ],
+   "colours": "smooth white or cream shell (main; brown-shelled eggs a light tan-brown variant), when cracked open the inside shows a pale shell lining, clear-white albumen and a round yellow-orange yolk",
+   "motion": "pulse"
+  },
+  "cookie": {
+   "hues": [
+    "brown",
+    "orange"
+   ],
+   "colours": "golden-brown baked dough (main), darker brown chocolate chips, a slightly darker baked rim; bitten state shows a bite out of the edge; colour variant double chocolate (dark brown dough, cream white chips)"
+  },
+  "chocolate_bar": {
+   "hues": [
+    "brown",
+    "red",
+    "silver"
+   ],
+   "colours": "dark brown chocolate in a grid of squares; red paper wrapper with a cream band; silver foil at the torn edge"
+  },
+  "potato": {
+   "hues": [
+    "brown",
+    "red"
+   ],
+   "colours": "tan to golden-brown skin with small darker eyes (dimples) and a few freckle spots (colour variant red: a red-skinned potato)"
+  },
+  "cooking": {
+   "hues": [
+    "black",
+    "grey",
+    "white",
+    "yellow"
+   ],
+   "colours": "charcoal iron frying pan (main) with a darker cooking surface and a long handle, a fried egg in it: white egg white and a yellow-orange yolk, pale blue-grey steam (about #adb7c4) rising"
+  },
+  "broccoli": {
+   "hues": [
+    "green"
+   ],
+   "colours": "a dark green crown of tight bumpy florets in a domed cluster (main), on a thick pale green stalk that forks into short branches under the crown"
+  },
+  "candy": {
+   "hues": [
+    "red",
+    "white",
+    "yellow",
+    "green",
+    "purple"
+   ],
+   "colours": "twist-wrapped hard sweet: shiny red wrapper with white diagonal stripes, the two twisted ends fanned out in pleats; colour variants lemon (yellow), mint (green) and grape (purple)"
+  },
+  "anger_symbol": {
+   "hues": [
+    "red"
+   ],
+   "colours": "bright red popping-vein mark (four curved strokes round a gap), its shade a deeper red",
+   "motion": "pulse",
+   "shadow": "none"
+  },
+  "dizzy": {
+   "hues": [
+    "yellow",
+    "orange"
+   ],
+   "colours": "golden yellow star with a curling yellow swirl trail (one warm yellow family), its shade a deeper golden-orange tone",
+   "motion": "spin",
+   "shadow": "none"
+  },
+  "collision": {
+   "hues": [
+    "red",
+    "orange",
+    "yellow"
+   ],
+   "colours": "jagged red-orange outer burst (comic impact star), yellow inner burst, pale cream-yellow hot core",
+   "motion": "pulse",
+   "shadow": "none"
+  },
+  "speech_balloon": {
+   "hues": [
+    "white",
+    "grey"
+   ],
+   "colours": "white balloon with a pointed tail, dark grey outline, grey shade; optional charcoal typing dots",
+   "motion": "pulse",
+   "shadow": "none"
+  },
+  "red_heart": {
+   "hues": [
+    "red"
+   ],
+   "colours": "bright red love heart (two round lobes over a pointed tip), its shade a deeper red; colour variants pink, orange, yellow, green, blue, light blue, purple, brown, black, grey, white",
+   "motion": "pulse",
+   "shadow": "none"
+  },
+  "zzz": {
+   "hues": [
+    "blue"
+   ],
+   "colours": "bright blue sleep letters (three Z glyphs rising and growing up to the right), their shade a deeper blue",
+   "motion": "ripple",
+   "shadow": "none"
+  },
+  "dashing_away": {
+   "hues": [
+    "white",
+    "grey"
+   ],
+   "colours": "white puff of air (a few round puffs) with three speed streaks in the same white trailing to the side, its shade a pale blue-grey",
+   "motion": "drift",
+   "shadow": "none"
+  },
+  "sweat_droplets": {
+   "hues": [
+    "light_blue",
+    "blue"
+   ],
+   "colours": "clear sky-blue water drops flying off (teardrops, tips trailing back), a paler or white highlight, its shade a deeper blue",
+   "motion": "pulse",
+   "shadow": "none"
+  },
+  "warning": {
+   "hues": [
+    "yellow",
+    "black"
+   ],
+   "colours": "bright yellow triangular sign face with rounded corners, a black exclamation mark (bar over a dot) in the middle, a black border band just inside the edge on detailed drawings",
+   "motion": "pulse",
+   "shadow": "none"
+  },
+  "thought_balloon": {
+   "hues": [
+    "white",
+    "grey"
+   ],
+   "colours": "white cloud-shaped balloon with a scalloped (puffy) edge and two small trailing round bubbles, a pale blue-grey shade underneath, slate-grey ink",
+   "motion": "float",
+   "shadow": "none"
+  },
+  "no_entry": {
+   "hues": [
+    "red",
+    "white"
+   ],
+   "colours": "round road sign: a bright red disc with a white horizontal bar across the middle, its shade a deeper red; the bar white with a pale grey shade",
+   "motion": "pulse",
+   "shadow": "none"
+  },
+  "chequered_flag": {
+   "hues": [
+    "black",
+    "white"
+   ],
+   "colours": "black-and-white chequered cloth (squares in rows, light white and near-black), on a slim grey metal or black pole with a round knob on top; cloth flies out to the right in a wave",
+   "motion": "sway"
+  },
+  "white_flag": {
+   "hues": [
+    "white",
+    "brown"
+   ],
+   "colours": "plain white cloth (a clean white, its folds a light cool grey), a wooden brown pole with a round knob on top",
+   "motion": "sway"
+  },
+  "gem_stone": {
+   "hues": [
+    "light_blue",
+    "blue",
+    "red",
+    "green",
+    "purple"
+   ],
+   "colours": "cut gemstone (diamond / sapphire look): light blue main with paler crown facets and a deeper blue far-side shade; colour variants ruby red, emerald green, amethyst purple; white sparkle glints in the sparkle state",
+   "motion": "ripple"
+  },
+  "mirror": {
+   "hues": [
+    "brown",
+    "light_blue",
+    "white"
+   ],
+   "colours": "wooden frame, stem and base (warm brown; gold as a variant), glass pale blue with white reflection streaks"
+  },
+  "running_shoe": {
+   "hues": [
+    "blue",
+    "white",
+    "grey",
+    "orange"
+   ],
+   "colours": "blue mesh upper, white midsole and laces, grey rubber outsole, orange side stripe"
+  },
+  "billed_cap": {
+   "hues": [
+    "blue",
+    "red",
+    "black",
+    "white"
+   ],
+   "colours": "crown, bill and top button in one colour (blue for the generic cap); bill underside a darker tone of it; inner sweatband dark"
+  },
+  "top_hat": {
+   "hues": [
+    "black",
+    "red"
+   ],
+   "colours": "main = the felt / silk: a black (near-black charcoal) tall crown and curled brim, a slightly lighter top; a ribbon band round the crown base (red by default, also black or grey)"
+  },
+  "t_shirt": {
+   "hues": [
+    "red",
+    "blue",
+    "yellow",
+    "green",
+    "grey",
+    "white"
+   ],
+   "colours": "cotton tee in one plain family (red by default; blue, yellow, green, grey variants), a ribbed collar band and sleeve cuffs in cream / white (a ringer tee), the inside back of the neck in the shade tone",
+   "drawn": "front",
+   "views": [
+    "front"
+   ]
+  },
+  "crown": {
+   "hues": [
+    "yellow",
+    "silver"
+   ],
+   "colours": "a gold crown: golden-yellow band and points (a darker gold for shade and the band rims), small gold balls (pearls in a clean look) on the point tips, a red gem in the middle of the band and blue gems either side; colour variant silver"
+  },
+  "necktie": {
+   "hues": [
+    "red",
+    "blue"
+   ],
+   "colours": "a red silk tie (blue variant) with diagonal stripes in a lighter tone, the knot a shade darker at its sides; worn on a person: tip at the waist, knot at the collar",
+   "drawn": "front",
+   "views": [
+    "front"
+   ],
+   "motion": "sway"
+  },
+  "graduation_cap": {
+   "hues": [
+    "black",
+    "yellow"
+   ],
+   "colours": "main = the cap: a black (near-black charcoal) mortarboard and skull cap, a small black button on top; the tassel and its cord gold / yellow",
+   "motion": "float"
+  },
+  "handbag": {
+   "hues": [
+    "pink",
+    "purple",
+    "red",
+    "brown",
+    "black"
+   ],
+   "colours": "leather handbag in pink (or purple, red, brown, black): the bag body in the main colour, the front flap a deeper tone of it, a gold clasp and gold rings where the handle meets the bag, handle in the bag colour, dark lining inside",
+   "motion": "sway"
+  },
+  "coat": {
+   "hues": [
+    "brown",
+    "grey",
+    "blue",
+    "black",
+    "red"
+   ],
+   "colours": "a knee-length wool overcoat in camel / tan brown (also grey, navy, black or red; main = the coat cloth), a darker brown collar and lapels, dark brown buttons down the front, two flap pockets, a dark lining at the neck",
+   "drawn": "front",
+   "views": [
+    "front"
+   ]
+  },
+  "backpack": {
+   "hues": [
+    "red",
+    "blue",
+    "green",
+    "black"
+   ],
+   "colours": "red fabric pack and front pocket (a deeper red), darker red shoulder straps and grab handle, a grey zip with a silver pull tab",
+   "motion": "sway"
+  },
+  "ring": {
+   "hues": [
+    "yellow",
+    "white",
+    "light_blue"
+   ],
+   "colours": "gold band and setting (golden yellow, darker gold shade); a clear pale blue-white diamond stone (pale tint, counts as neutral white); colour variant silver band (grey), gem variant ruby (red)"
+  },
+  "couch_and_lamp": {
+   "hues": [
+    "blue",
+    "grey",
+    "brown",
+    "green",
+    "white",
+    "yellow"
+   ],
+   "colours": "couch: one upholstery fabric colour (blue by default; grey, brown, green common), seat cushions in the same fabric, short dark wooden legs brown; floor lamp beside it: cream / white fabric shade (warm yellow when lit), slim brass / golden pole on a round weighted base"
+  },
+  "dress": {
+   "hues": [
+    "blue",
+    "red",
+    "pink",
+    "purple",
+    "green",
+    "yellow",
+    "white",
+    "black"
+   ],
+   "colours": "one main fabric colour (blue by default; red, pink and others common) with a light cream / white waist sash and bow",
+   "motion": "sway"
+  },
+  "glasses": {
+   "hues": [
+    "black",
+    "light_blue",
+    "white"
+   ],
+   "colours": "glasses: a black (dark charcoal) frame: rims, bridge and temple arms; pale light-blue tinted glass lenses (lightness 0.88+, a neutral tint) with a white glint; colour variants recolour the frame",
+   "drawn": "front",
+   "views": [
+    "front",
+    "side"
+   ]
+  },
+  "bathtub": {
+   "hues": [
+    "white",
+    "silver",
+    "light_blue"
+   ],
+   "colours": "white enamel / porcelain tub (a light grey-blue shade underneath), chrome silver tap and claw feet, light blue bath water with white foam bubbles heaped over the rim"
+  },
+  "toilet": {
+   "hues": [
+    "white",
+    "silver",
+    "light_blue"
+   ],
+   "colours": "white glazed porcelain bowl, pedestal, tank and lid (main; a soft white or very light grey), a white or pale seat ring, a chrome silver flush lever, pale blue water in the bowl"
+  },
+  "soap": {
+   "hues": [
+    "pink",
+    "white",
+    "light_blue"
+   ],
+   "colours": "pink bar (also comes pale blue / green / white) with a lighter top face and a pressed oval; white lather and pale blue-white soap bubbles"
+  },
+  "flashlight": {
+   "hues": [
+    "red",
+    "black",
+    "silver",
+    "yellow"
+   ],
+   "colours": "red (or black) plastic / metal barrel, a silver metal head bezel and tail cap ring, a dark rubber push switch on the barrel, a pale glass lens that turns warm yellow when on (state on: a pale yellow light beam and glow from the lens)"
+  },
+  "television": {
+   "hues": [
+    "brown",
+    "grey",
+    "silver",
+    "black",
+    "light_blue"
+   ],
+   "colours": "retro cabinet in warm wood brown, silver / light grey control panel with dark knobs and a speaker grille, dark grey-blue glass when off, a bright picture when on (light blue sky, green hill, yellow sun), silver rabbit-ear antenna on a dark base, short dark feet",
+   "drawn": "front",
+   "views": [
+    "front"
+   ]
+  },
+  "camera": {
+   "hues": [
+    "black",
+    "grey",
+    "silver",
+    "red"
+   ],
+   "colours": "charcoal-grey or silver camera body with a dark grey leatherette band across the front, black lens barrel with deep blue-tinted glass, white flash window (warm white glow when it fires), small red or silver shutter button on top"
+  },
+  "toothbrush": {
+   "hues": [
+    "blue",
+    "white",
+    "light_blue"
+   ],
+   "colours": "toothbrush: a blue plastic handle (main) with a light blue rubber grip inlay, a slim neck and a head carrying a block of white bristles with light blue tufts; toothpaste (state) a light blue gel ribbon with a white stripe",
+   "motion": "shake"
+  },
+  "pill": {
+   "hues": [
+    "red",
+    "white",
+    "blue",
+    "yellow"
+   ],
+   "colours": "two-piece medicine capsule lying at a lean: the longer body half in a bright colour (red main; blue or yellow too) and the cap half white, rounded ends, a small step where the cap overlaps the body"
+  },
+  "syringe": {
+   "hues": [
+    "white",
+    "light_blue",
+    "red",
+    "silver"
+   ],
+   "colours": "medical syringe leaning with the needle up and right: a clear plastic barrel that reads near-white with a faint light-blue tint (main), red medicine inside, a few dark volume ticks, a white plastic plunger rod and thumb rest with a dark grey rubber stopper, a white finger flange, a thin silver steel needle on a small hub; states full / half / empty (plunger pushed in) and squirt (a drop at the needle tip)"
+  },
+  "adhesive_bandage": {
+   "hues": [
+    "brown",
+    "white",
+    "pink",
+    "blue"
+   ],
+   "colours": "adhesive bandage: tan / beige fabric strip with round ends and rows of small vent holes on both tabs, a white gauze pad in the middle; kids colour strips pink or blue"
+  },
+  "video_camera": {
+   "hues": [
+    "grey",
+    "black",
+    "silver",
+    "red",
+    "light_blue"
+   ],
+   "colours": "housing graphite or mid grey (sometimes black) with a darker hand strap on the side; top carry handle and eyepiece in the housing colour or dark rubber; lens barrel near-black with a silver ring and a blue-tinted glass front; small red record light, bright red with a glow while recording, dull dark red when off"
+  },
+  "broom": {
+   "hues": [
+    "yellow",
+    "brown",
+    "red"
+   ],
+   "colours": "straw broom: golden straw-yellow bristles flaring to a fan at the foot, two red stitched bands round the bristle neck, a brown wooden stick (varnished), a red hang cap",
+   "motion": "sway"
+  },
+  "stethoscope": {
+   "hues": [
+    "blue",
+    "black",
+    "silver"
+   ],
+   "colours": "doctor stethoscope laid out flat: a U-shaped silver steel headset (two ear tubes) with dark grey rubber ear tips at the top ends, a short silver yoke where they meet; one flexible tube in blue (main; black too) hanging down and curling round to the right; a round silver chest piece (the drum) with a blue-grey diaphragm face at the tube end",
+   "drawn": "front",
+   "views": [
+    "front"
+   ],
+   "motion": "sway"
+  },
+  "shower": {
+   "hues": [
+    "silver",
+    "grey",
+    "light_blue"
+   ],
+   "colours": "chrome or brushed steel riser pipe, gooseneck arm, shower head, floor flange and mixer lever (silver to light grey, one metal), light blue water drops falling from the head"
+  },
+  "musical_note": {
+   "hues": [
+    "purple",
+    "blue",
+    "black"
+   ],
+   "colours": "bright purple eighth note (tilted oval head, stem, one curled flag), its shade a deeper purple; a sung / played-music effect",
+   "motion": "float",
+   "shadow": "none"
+  },
+  "microphone": {
+   "hues": [
+    "black",
+    "silver",
+    "grey"
+   ],
+   "colours": "handheld dynamic microphone: a dark charcoal (black) tapered handle, a silver metal ball grille head with a darker mesh, a silver collar ring where the head meets the handle, a small switch with a red on-air light",
+   "motion": "sway"
+  },
+  "headphone": {
+   "hues": [
+    "red",
+    "black",
+    "grey",
+    "silver"
+   ],
+   "colours": "over-ear headphones: red plastic ear-cup shells and headband, black (dark charcoal) cushion pads on the cups and under the band top, silver sliders where the band meets the cups; sound arcs in the shell red while playing",
+   "drawn": "front",
+   "views": [
+    "front",
+    "side"
+   ],
+   "motion": "ripple"
+  },
+  "trumpet": {
+   "hues": [
+    "yellow",
+    "silver",
+    "white"
+   ],
+   "colours": "brass trumpet: gold-yellow brass tubing, valve casings and flared bell (main), its shade a deeper amber brass; a silver mouthpiece; cream-white pearl finger buttons on the three valves; the dark bell throat inside",
+   "motion": "ripple"
+  },
+  "radio": {
+   "hues": [
+    "red",
+    "silver",
+    "black",
+    "white"
+   ],
+   "colours": "retro portable radio: bright red case, silver chrome carry handle on top and a silver telescopic antenna with a ball tip, a dark charcoal round speaker grille, a silver control panel with a cream tuning window (warm yellow lit when on, dull grey when off) and a red needle, silver knobs; state on: cream sound arcs pulse out of the speaker side",
+   "motion": "ripple"
+  },
+  "musical_keyboard": {
+   "hues": [
+    "red",
+    "white",
+    "black",
+    "grey",
+    "light_blue"
+   ],
+   "colours": "toy-bright red case, white keys with black keys in twos and threes, a grey speaker grille and small light blue display on the panel behind the keys",
+   "motion": "ripple"
+  },
+  "battery": {
+   "hues": [
+    "green",
+    "silver",
+    "black"
+   ],
+   "colours": "green casing, silver end caps and plus terminal, dark charge window with lime level bars (one red bar when low, a yellow bolt when charging)"
+  },
+  "notebook": {
+   "hues": [
+    "orange",
+    "white",
+    "silver"
+   ],
+   "colours": "a spiral notebook: orange card cover with a white name label, white pages with light blue ruled lines and a red margin rule, silver wire coils along the left spine"
+  },
+  "electric_plug": {
+   "hues": [
+    "black",
+    "grey",
+    "white",
+    "yellow"
+   ],
+   "colours": "charcoal grey plastic housing and cord, brass prongs"
+  },
+  "receipt": {
+   "hues": [
+    "white",
+    "grey",
+    "red"
+   ],
+   "colours": "receipt: a long strip of white till paper with torn zigzag ends, grey print rows (shop header, item and price rows, a dashed rule), a darker total row; a red PAID stamp frame in the paid state"
+  },
+  "book": {
+   "hues": [
+    "red",
+    "green",
+    "blue",
+    "orange"
+   ],
+   "colours": "a hardback: the cover one solid colour (red main; variants green, blue, orange) with a darker spine and a gold title label and spine bands, cream page edges and pages, the inside cover a shade darker than the outside",
+   "drawn": "three_quarter",
+   "views": [
+    "three_quarter"
+   ]
+  },
+  "drum": {
+   "hues": [
+    "red",
+    "blue",
+    "yellow",
+    "white",
+    "brown"
+   ],
+   "colours": "toy snare drum: red (or blue) shell, gold / yellow hoops top and bottom, a cream zigzag tension cord round the shell, a white drumhead, two light wooden drumsticks with round tips",
+   "motion": "drum"
+  },
+  "violin": {
+   "hues": [
+    "brown",
+    "orange",
+    "black",
+    "white"
+   ],
+   "colours": "wooden violin: the body, neck and scroll in a warm orange-brown varnish (main), a black (charcoal) ebony fingerboard, tailpiece and pegs, a pale maple bridge, light silvery strings, dark f-holes; the bow a reddish-brown wooden stick with a black frog and white / cream horsehair",
+   "motion": "sway"
+  },
+  "dollar_banknote": {
+   "hues": [
+    "green",
+    "white"
+   ],
+   "colours": "dollar banknote: green paper (a toy green or a muted sage), a light green-white frame band, a central light oval medallion with a dark green dollar sign, a light rosette with a dark green 1 at each end; back: the same frame and one big 1 rosette",
+   "motion": "float"
+  },
+  "guitar": {
+   "hues": [
+    "orange",
+    "brown"
+   ],
+   "colours": "orange-golden wooden body, dark brown neck, head and bridge, near-black soundhole, cream strings, silver tuning pegs",
+   "motion": "strum"
+  },
+  "screwdriver": {
+   "hues": [
+    "red",
+    "yellow",
+    "silver",
+    "grey"
+   ],
+   "colours": "flat-blade screwdriver: a red (or yellow) moulded plastic handle with grip ribs and a rounded butt, a silver / grey steel shaft ending in a flat blade tip",
+   "motion": "sway"
+  },
+  "straight_ruler": {
+   "hues": [
+    "yellow"
+   ],
+   "colours": "straight ruler: a long flat strip of yellow-painted wood or plastic with dark ink tick marks along one edge (long ticks every 5, short ones between); a little lighter bevel along the measuring edge"
+  },
+  "identification_card": {
+   "hues": [
+    "blue",
+    "white",
+    "grey"
+   ],
+   "colours": "identification card: a blue card with a blue header band and a white info panel, a lanyard slot near the top edge, a photo box (pale sky backdrop, a head-and-shoulders portrait in skin, brown hair, a blue shirt), grey name and detail lines; back: a white panel with a dark barcode and grey lines",
+   "motion": "float"
+  },
+  "axe": {
+   "hues": [
+    "brown",
+    "grey",
+    "silver"
+   ],
+   "colours": "wood-chopping axe: a long light-brown wooden handle with a swelled knob at the grip end, a grey / silver steel head with a wide curved cutting edge (a bright honed strip along the edge) on one side and a short flat poll on the other",
+   "motion": "sway"
+  },
+  "megaphone": {
+   "hues": [
+    "red",
+    "white",
+    "grey"
+   ],
+   "colours": "handheld megaphone: a bright red flared cone shell, a white (cream) bell rim round the wide end with a dark grey inside of the bell, a white mouthpiece at the narrow end, a dark charcoal (grey) pistol-grip handle with a trigger under the cone; state on: the trigger pulled and sound arcs pulse out of the bell",
+   "motion": "ripple"
+  },
+  "wastebasket": {
+   "hues": [
+    "grey",
+    "silver"
+   ],
+   "colours": "grey or brushed silver metal bin and flip lid (main), a darker grey rolled rim band, foot band and lid knob, dark grey inside, white crumpled paper balls when full"
+  },
+  "microscope": {
+   "hues": [
+    "blue",
+    "white",
+    "grey",
+    "silver",
+    "black"
+   ],
+   "colours": "frame (arm, base, body tube) blue or white, silver metal objective, focus knob and lamp housing, dark grey stage and eyepiece, pale blue glass slide, warm yellow lamp light"
+  },
+  "loudspeaker": {
+   "hues": [
+    "white",
+    "grey",
+    "black",
+    "blue"
+   ],
+   "colours": "public-address horn loudspeaker on a short mount: a white (pale grey) flared horn with a dark throat inside the bell mouth, a dark charcoal round driver can on the back, a grey metal U-bracket clamp, post and base plate; state on: light blue sound arcs pulse out of the bell",
+   "motion": "ripple"
+  },
+  "placard": {
+   "hues": [
+    "white",
+    "brown"
+   ],
+   "colours": "blank white poster board (its edge and shade a light cool grey) fixed to a wooden brown stick that runs behind it",
+   "motion": "sway"
+  },
+  "magnet": {
+   "hues": [
+    "red",
+    "silver"
+   ],
+   "colours": "horseshoe magnet: a bright red U-shaped bar, silver (steel) pole tips at both ends; attract state: short yellow field marks at the poles",
+   "motion": "ripple"
+  },
+  "ladder": {
+   "hues": [
+    "brown",
+    "grey"
+   ],
+   "colours": "wooden rung ladder: light-brown wood rails and rungs, dark grey rubber feet",
+   "motion": "sway"
+  },
+  "bell": {
+   "hues": [
+    "yellow",
+    "brown",
+    "red",
+    "white"
+   ],
+   "colours": "brass / gold bell: golden yellow dome with a darker gold lip band and top loop, a bronze-brown clapper ball under the lip; state ringing: cream ring lines either side; state muted: a red slash across",
+   "motion": "shake"
+  },
+  "test_tube": {
+   "hues": [
+    "white",
+    "light_blue",
+    "green"
+   ],
+   "colours": "glass test tube leaning with the open mouth up and right: clear glass that reads near-white with a faint light-blue tint (main), a rolled lip at the mouth, a round bottom; bright green liquid filling about half, its surface level; pale near-white bubbles fizzing in the liquid and rising from the mouth when it bubbles"
+  },
+  "telescope": {
+   "hues": [
+    "blue",
+    "black",
+    "silver",
+    "white"
+   ],
+   "colours": "blue (or white) metal optical tube, a black dew shield at the front, black focuser / eyepiece and finder scope, pale blue glass, a silver metal tripod with black feet and mount head",
+   "motion": "sway"
+  },
+  "satellite_antenna": {
+   "hues": [
+    "white",
+    "grey",
+    "blue"
+   ],
+   "colours": "ground-mount dish antenna: a white dish (main) with its shell in a pale grey shade, grey steel pole / foot / mount and feed arm, a dark grey receiver head at the focus; state on: blue signal arcs beam out past the head",
+   "motion": "ripple"
+  },
+  "shovel": {
+   "hues": [
+    "brown",
+    "grey",
+    "silver"
+   ],
+   "colours": "digging shovel: a long light-brown wooden shaft ending in a D-shaped wooden hand grip, a grey / silver steel spade blade with a pointed tip, rolled foot treads on its shoulders and a tapering steel socket round the shaft; a heap of dark-brown soil on the blade when loaded",
+   "motion": "sway"
+  },
+  "artist_palette": {
+   "hues": [
+    "brown",
+    "red",
+    "yellow",
+    "blue",
+    "green",
+    "white"
+   ],
+   "colours": "artist palette: a kidney-shaped tan / light brown wooden board with a thumb hole, dabs of red, yellow, blue, green and white paint round the rim, a paintbrush with a wooden handle, a silver ferrule and paint on its bristle tip",
+   "drawn": "front",
+   "views": [
+    "front"
+   ],
+   "motion": "sway"
+  },
+  "christmas_tree": {
+   "hues": [
+    "green",
+    "yellow",
+    "red",
+    "blue",
+    "brown"
+   ],
+   "colours": "green fir needles in stacked tiers (one green in two or three tones), a golden yellow star on the tip (glows when lit), round baubles in red and blue, small warm yellow fairy-light bulbs (dull when off), a short brown trunk in a red tub / pot",
+   "motion": "flicker"
+  },
+  "sports_medal": {
+   "hues": [
+    "yellow",
+    "blue",
+    "red",
+    "grey",
+    "orange"
+   ],
+   "colours": "gold medal: a golden-yellow disc with a raised rim and an embossed star in a darker gold, hanging from a gold clasp on a blue neck ribbon with a red centre stripe (V of two straps); colour variants silver (grey) and bronze (orange-brown)",
+   "drawn": "front",
+   "views": [
+    "front"
+   ],
+   "motion": "sway"
+  },
+  "fireworks": {
+   "hues": [
+    "yellow",
+    "red",
+    "blue",
+    "orange"
+   ],
+   "colours": "a big golden-yellow spark burst (rays radiating from a bright core, spark dots at the tips), a smaller red burst beside it, falling golden embers below; rising launch trails in the launch state",
+   "drawn": "front",
+   "views": [
+    "front"
+   ],
+   "shadow": "none"
+  },
+  "ticket": {
+   "hues": [
+    "orange",
+    "red",
+    "white"
+   ],
+   "colours": "admission ticket: an orange card with scooped corners and a notch each side of the perforation, a cream inner frame band, a red star on the main part, a dashed perforation line, the stub with small cream bars",
+   "motion": "float"
+  },
+  "party_popper": {
+   "hues": [
+    "yellow",
+    "red",
+    "blue",
+    "green",
+    "pink",
+    "purple"
+   ],
+   "colours": "party popper: a golden yellow paper cone with red stripes, a darker opening at the mouth, a burst of curly paper streamers and confetti bits in red, blue, green, pink and purple",
+   "motion": "ripple"
+  },
+  "kite": {
+   "hues": [
+    "red",
+    "yellow",
+    "blue",
+    "green",
+    "orange",
+    "purple",
+    "brown"
+   ],
+   "colours": "nylon / paper sail in bright panels (red and yellow by default; blue, green variants), thin wooden cross spars, a ribbon tail with small bows in the sail colours, a thin light grey string",
+   "shadow": "none",
+   "motion": "float"
+  },
+  "file_cabinet": {
+   "hues": [
+    "grey",
+    "silver",
+    "black"
+   ],
+   "colours": "grey steel body and drawers (or beige / black), dark or chrome pull handles, white label cards in small frames, manila folders in the open drawer, dark inside"
+  },
+  "game_die": {
+   "hues": [
+    "red",
+    "white"
+   ],
+   "colours": "game die: a red cube with rounded edges and white pips (dots); the top face a lighter red, the right face a darker red; colour variant white (ivory cube with dark pips)",
+   "motion": "spin"
+  },
+  "puzzle_piece": {
+   "hues": [
+    "green",
+    "blue",
+    "red",
+    "yellow"
+   ],
+   "colours": "jigsaw puzzle piece: one flat card piece in a bright green main (blue / red / yellow colour variants), two round tabs (top, right) and two matching round sockets (left, bottom); the cut card edge shows as a darker tone of the main on the lower right",
+   "motion": "float"
+  },
+  "teddy_bear": {
+   "hues": [
+    "brown",
+    "orange",
+    "red"
+   ],
+   "colours": "plush teddy bear: golden-brown fur (head, ears, body, arms, legs), cream / light tan muzzle, inner ears, belly patch and paw pads, a dark brown nose and dark button eyes, a stitched mouth in the dark ink, a red ribbon bow at the neck",
+   "drawn": "front",
+   "views": [
+    "front"
+   ],
+   "motion": "sway"
+  },
+  "video_game": {
+   "hues": [
+    "grey",
+    "black",
+    "green",
+    "red",
+    "blue",
+    "yellow"
+   ],
+   "colours": "game controller (gamepad) seen from above: grey plastic body with two handle grips and a thin darker underside edge, dark charcoal shoulder bumpers peeking over the top edge, a dark charcoal d-pad cross on the left, two dark thumbsticks with lighter caps, four round face buttons on the right (green bottom, red right, blue left, yellow top), small pale grey start / select pills; state playing: a button and the d-pad pressed, the left stick pushed",
+   "motion": "shake"
+  },
+  "soccer_ball": {
+   "hues": [
+    "white",
+    "black"
+   ],
+   "colours": "classic football: white hexagon panels and black (charcoal) pentagon patches, thin grey seams between the panels",
+   "motion": "bounce"
+  },
+  "basketball": {
+   "hues": [
+    "orange",
+    "black"
+   ],
+   "colours": "orange pebbled leather ball with dark (black-brown) seam lines: two crossing seams and two curved side seams",
+   "motion": "bounce"
+  },
+  "tennis": {
+   "hues": [
+    "yellow",
+    "green",
+    "white"
+   ],
+   "colours": "optic yellow-green felt, white seams",
+   "motion": "bounce"
+  },
+  "student": {
+   "hues": [
+    "red",
+    "blue",
+    "black",
+    "yellow",
+    "white"
+   ],
+   "colours": "main = the top (shirt slot): a red sweater (also blue, green, purple); blue jeans or dark trousers; a dark (black / navy slate) graduation mortarboard cap with a gold tassel; a held rolled diploma in white / cream paper tied with a red ribbon; dark or brown shoes; skin and hair recolour by the skin_tone / hair params",
+   "plan": "upright"
+  },
+  "judge": {
+   "hues": [
+    "black",
+    "white",
+    "brown",
+    "grey"
+   ],
+   "colours": "main = the judicial robe (shirt slot): black (drawn a dark slate so the outline still reads), knee length, long wide sleeves; white collar bands (jabot tabs) at the throat over a white shirt V; trousers dark grey; black shoes; a brown wooden gavel held in the near hand; skin and hair recolour by the skin_tone / hair_colour params",
+   "plan": "upright"
+  },
+  "factory_worker": {
+   "hues": [
+    "blue",
+    "orange",
+    "silver"
+   ],
+   "colours": "blue boiler suit (coverall), orange ear defenders, silver steel wrench, dark grey work boots"
+  },
+  "guard": {
+   "hues": [
+    "red",
+    "black",
+    "white",
+    "yellow",
+    "blue"
+   ],
+   "colours": "main = the tunic (shirt slot): a scarlet red guardsman tunic with gold buttons and a white belt; dark navy / black trousers with a red stripe; a tall black bearskin hat (drawn a dark slate so the outline reads) with a gold chin strap; black shoes; skin and hair recolour by the skin_tone / hair_colour params",
+   "plan": "upright"
+  },
+  "singer": {
+   "hues": [
+    "purple",
+    "black",
+    "silver",
+    "grey",
+    "yellow"
+   ],
+   "colours": "main = the stage jacket (shirt slot): purple (also red, blue), with small gold sequin dots / buttons; black trousers and shoes; a handheld microphone with a dark charcoal handle and a silver ball grille held in the near hand; skin and hair recolour by the skin_tone / hair params",
+   "plan": "upright"
+  },
+  "farmer": {
+   "hues": [
+    "blue",
+    "red",
+    "yellow",
+    "brown",
+    "silver"
+   ],
+   "colours": "main = the blue denim overalls (trousers slot: legs plus a bib with straps over the shirt); a red work shirt; a golden straw hat with a wide brim and a darker band; brown work boots; a held pitchfork with a brown wooden handle and silver steel tines; skin and hair recolour by the skin_tone / hair params",
+   "plan": "upright"
+  },
+  "construction_worker": {
+   "hues": [
+    "orange",
+    "yellow",
+    "blue",
+    "brown",
+    "silver"
+   ],
+   "colours": "main = the high-visibility vest / jacket (shirt slot): safety orange with light silver reflective bands; blue work trousers (jeans); a yellow hard hat with a front brim and a ridge; brown leather work boots; a claw hammer in the near hand: light-brown wooden handle, grey / silver steel head; skin and hair recolour by the skin_tone / hair params",
+   "plan": "upright"
+  },
+  "detective": {
+   "hues": [
+    "brown",
+    "grey"
+   ],
+   "colours": "tan / camel trench coat with a belt, brown fedora hat with a dark band, grey trousers, dark shoes, a magnifying glass with a pale blue lens and a brown handle"
+  },
+  "pilot": {
+   "hues": [
+    "blue",
+    "white",
+    "yellow",
+    "black"
+   ],
+   "colours": "main = the uniform jacket (shirt slot): navy blue, matching navy trousers; white shirt V and a dark tie; gold cuff stripes, buttons and wings badge; peaked cap with a white crown, navy band with a gold braid, dark visor and a gold wings badge; black or dark shoes",
+   "plan": "upright"
+  },
+  "mechanic": {
+   "hues": [
+    "blue",
+    "red",
+    "silver",
+    "grey",
+    "brown"
+   ],
+   "colours": "main = the one-piece work coveralls (shirt slot = trousers slot): mid blue with a front zip, a chest pocket with a light name patch and a waist belt in the darker blue; red billed cap; brown or dark work shoes; a silver open-end spanner held in the hand; skin and hair recolour by the skin_tone / hair_colour params",
+   "plan": "upright"
+  },
+  "artist": {
+   "hues": [
+    "blue",
+    "red",
+    "brown",
+    "yellow",
+    "grey"
+   ],
+   "colours": "main = the painter smock (blue by default) with red and yellow paint dabs; red beret; trousers grey; brown shoes; a wooden (tan) palette with a thumb hole and red / yellow / blue paint dabs in the far hand; a paintbrush with a tan handle and a red-tipped brush in the near hand; skin and hair recolour by the skin_tone / hair_colour params",
+   "plan": "upright"
+  },
+  "waving_hand": {
+   "hues": [
+    "orange",
+    "brown",
+    "yellow"
+   ],
+   "colours": "a raised open hand, palm out, four fingers a little spread and the thumb out to the side, a short wrist below; skin tone (default a warm peach / light tan; skin_tone param recolours light to dark brown), its shade a deeper tone of the skin; a hello / goodbye gesture effect",
+   "motion": "hand_wave",
+   "shadow": "none",
+   "drawn": "front"
+  },
+  "thumbs_up": {
+   "hues": [
+    "yellow",
+    "orange",
+    "brown"
+   ],
+   "colours": "a bare hand: the emoji default cartoon yellow (each style its yellow swatch); skin_tone param light / medium_light / medium / medium_dark / dark recolours it to the person tones; fist with four curled fingers stacked on the knuckle side, the thumb straight up, a short wrist below; its shade a deeper tone, professional a paler thumbnail",
+   "motion": "float",
+   "shadow": "none",
+   "drawn": "front"
+  },
+  "index_pointing_up": {
+   "hues": [
+    "orange",
+    "brown"
+   ],
+   "colours": "main = skin: a warm peach default, recoloured by the skin_tone param (light to dark); a deeper skin tone for the creases between the curled fingers and under the thumb; a pale pink-cream thumb nail",
+   "motion": "float",
+   "drawn": "front",
+   "shadow": "none"
+  },
+  "hospital": {
+   "hues": [
+    "white",
+    "red",
+    "light_blue",
+    "grey"
+   ],
+   "colours": "white or cream walls, a red cross sign on a white panel, pale blue glass windows (warm yellow when lit), grey roof trim and entrance canopy, dark glass entrance doors"
+  },
+  "thermometer": {
+   "hues": [
+    "white",
+    "light_blue",
+    "red",
+    "grey"
+   ],
+   "colours": "upright weather thermometer: a clear glass tube that reads near-white with a faint light-blue tint (main), a round bulb at the bottom full of red liquid, a red column rising up the tube (higher when hot, lower when cold), dark grey scale ticks beside the column; states mild (rest) / hot / cold"
+  },
+  "stadium": {
+   "hues": [
+    "red",
+    "blue",
+    "green",
+    "white",
+    "grey"
+   ],
+   "colours": "outer bowl wall in a team colour (red or blue) with white or grey concrete trim, rows of seats inside in the team colour, a green pitch with white lines, grey steel floodlight masts with white lamp panels that glow warm yellow when lit (state on)"
+  },
+  "desert_island": {
+   "hues": [
+    "yellow",
+    "green",
+    "brown",
+    "blue"
+   ],
+   "colours": "golden sand mound (sand tone of yellow) with a lower-right shade; one curved palm with a tan brown trunk, mid green fronds and brown coconuts; a blue sea band round the base with light wave crests",
+   "shadow": "none",
+   "layer": "backdrop"
+  },
+  "tent": {
+   "hues": [
+    "orange",
+    "green",
+    "yellow",
+    "blue",
+    "red"
+   ],
+   "colours": "tent canvas (nylon or cotton) in a bright camping colour (orange, green, yellow, blue, red) with a darker shade on the far roof panel, a dark shadowy doorway inside, the door flap in the canvas colour (zip down the middle), grey or silver poles and metal pegs, pale guy ropes"
+  },
+  "fountain": {
+   "hues": [
+    "grey",
+    "white",
+    "light_blue"
+   ],
+   "colours": "pale grey stone basin, pedestal and upper bowl; light blue water in the pool, the jet and the drops falling from the bowl rim"
+  },
+  "beach_with_umbrella": {
+   "hues": [
+    "yellow",
+    "blue",
+    "red",
+    "white"
+   ],
+   "colours": "golden tan sand (main), turquoise to blue sea with white foam, red and white striped umbrella canopy, white or silver pole, striped towel",
+   "shadow": "none",
+   "layer": "backdrop"
+  },
+  "house_with_garden": {
+   "hues": [
+    "yellow",
+    "red",
+    "brown",
+    "green",
+    "light_blue",
+    "white",
+    "pink"
+   ],
+   "colours": "walls in a house colour (yellow or cream), red tiled roof with a brick chimney, wooden brown door, light blue window glass in white frames; garden: green lawn, a leafy green tree with a brown trunk, a clipped green hedge with pink flowers",
+   "interiors": [
+    "kitchen"
+   ]
+  },
+  "school": {
+   "hues": [
+    "red",
+    "white",
+    "grey",
+    "light_blue",
+    "yellow",
+    "brown"
+   ],
+   "colours": "red brick walls, white trim, gable and window frames, grey slate roof, light blue window glass (warm yellow when lit), white clock face with dark hands, golden bell in a white belfry, brown wooden doors"
+  },
+  "cityscape": {
+   "hues": [
+    "blue",
+    "light_blue",
+    "grey",
+    "yellow",
+    "orange",
+    "purple"
+   ],
+   "colours": "towers in blue, steel blue and concrete grey, the far towers paler and bluer, pale blue glass windows (warm yellow when lit), silver roof trim and spire; dusk (time dusk): violet-blue towers with lit yellow windows before an orange setting sun",
+   "layer": "backdrop"
+  },
+  "factory": {
+   "hues": [
+    "red",
+    "brown",
+    "grey",
+    "light_blue"
+   ],
+   "colours": "brick red or concrete grey walls, a grey sawtooth roof, pale blue glass in the roof teeth and the wall windows, a tall brick chimney stack with silver bands and grey smoke, a grey roller loading door"
+  },
+  "castle": {
+   "hues": [
+    "grey",
+    "white",
+    "blue",
+    "red",
+    "brown"
+   ],
+   "colours": "pale grey stone walls, towers and keep (warm grey or sand stone), blue (or red) cone roofs on the towers, red pennant flag on a dark pole, dark brown wooden gate with an iron portcullis grid, dark arrow-slit windows"
+  },
+  "tornado": {
+   "hues": [
+    "grey",
+    "brown"
+   ],
+   "colours": "slate-grey swirling funnel (main) in stacked bands, darker grey band undersides, lighter grey streaks; a dusty tan-brown debris cloud where it touches the ground",
+   "motion": "whirl"
+  },
+  "national_park": {
+   "hues": [
+    "green",
+    "grey",
+    "blue",
+    "white",
+    "brown"
+   ],
+   "colours": "green meadow hills in front (main), dark pine-green evergreen trees with brown trunks, grey rocky mountains behind with white snow caps, a blue river winding down the valley; season variant autumn turns the trees orange",
+   "shadow": "none",
+   "layer": "backdrop"
+  },
+  "mountain": {
+   "hues": [
+    "grey",
+    "white",
+    "green",
+    "blue"
+   ],
+   "colours": "grey or blue-grey rock (a lighter blue-grey far peak behind), a white snow cap on the summit, green foothills / a dark green tree line at the foot",
+   "layer": "backdrop"
+  },
+  "bank": {
+   "hues": [
+    "white",
+    "grey",
+    "yellow",
+    "brown"
+   ],
+   "colours": "pale stone (off-white / light grey) walls, columns and pediment, grey stone steps and back wall, a gold coin emblem with a dollar sign in the pediment, brown wooden doors, light blue windows (warm yellow when lit)"
+  },
+  "high_voltage": {
+   "hues": [
+    "yellow"
+   ],
+   "colours": "a bright yellow zig-zag lightning bolt (main), a soft pale-yellow glow behind it",
+   "motion": "flicker"
+  },
+  "water_wave": {
+   "hues": [
+    "blue",
+    "white"
+   ],
+   "colours": "bright ocean blue water (main) with a lighter blue face inside the curl and darker blue undersides, white foam on the crest lip and spray",
+   "motion": "ripple",
+   "shadow": "none"
+  },
+  "droplet": {
+   "hues": [
+    "light_blue",
+    "blue"
+   ],
+   "colours": "clear sky-blue water drop (round end down, pointed tip up), a white or paler highlight, its shade a deeper blue; a splash puddle of the same water",
+   "motion": "drop",
+   "shadow": "none"
+  },
+  "mantelpiece_clock": {
+   "hues": [
+    "brown",
+    "white",
+    "yellow",
+    "black"
+   ],
+   "colours": "mantel clock: a polished wooden case (mahogany / walnut brown) with a humped (camelback) top over a wider stepped plinth on small brass feet; a round cream-white dial in a golden brass bezel, dark hour marks, dark hour and minute hands on a brass centre pin"
+  },
+  "watch": {
+   "hues": [
+    "blue",
+    "silver",
+    "white",
+    "black"
+   ],
+   "colours": "wristwatch: a round silver case with a small crown on the right, a white dial with dark hour marks, dark hour and minute hands on a centre pin, a blue strap above and below the case; colour variants brown leather strap, black strap"
+  },
+  "alarm_clock": {
+   "hues": [
+    "red",
+    "silver"
+   ],
+   "colours": "classic twin-bell clock: red metal case on two short silver legs, white dial with dark hour marks, dark hour and minute hands about a centre cap, two silver bells on top with a silver hammer between them",
+   "motion": "shake"
+  },
+  "hourglass": {
+   "hues": [
+    "brown",
+    "white",
+    "light_blue",
+    "yellow"
+   ],
+   "colours": "wooden frame (two round end plates joined by turned posts) in warm brown, clear glass bulbs (near-white with a faint light-blue tint) pinched to a narrow neck, golden-yellow sand in the bulbs and a thin falling stream"
+  },
+  "locomotive": {
+   "hues": [
+    "red",
+    "green",
+    "black",
+    "grey"
+   ],
+   "colours": "steam tank engine: boiler, cab and tanks in one clear family (red by default; green variant) with a dark charcoal smokebox front, chimney and running boards, black-grey frame, red or yellow-trimmed wheels with silver hubs and a silver coupling rod, gold / yellow band trims and headlamp, pale blue cab window, a dark grey cowcatcher, white steam puffs from the chimney",
+   "motion": "drive"
+  },
+  "rocket": {
+   "hues": [
+    "white",
+    "silver",
+    "red"
+   ],
+   "colours": "white or silver hull, red nose cone and fins, pale blue porthole window in a grey rim, dark grey nozzle, orange flame with a yellow core",
+   "shadow": "none",
+   "motion": "flicker"
+  },
+  "helicopter": {
+   "hues": [
+    "red",
+    "yellow",
+    "blue",
+    "white",
+    "grey"
+   ],
+   "colours": "painted body in one clear family (red by default; yellow, blue, white variants), pale blue glass canopy, grey metal skids, mast and rotor blades, a light belly stripe",
+   "motion": "rotor",
+   "shadow": "none"
+  },
+  "snowman": {
+   "hues": [
+    "white",
+    "light_blue",
+    "black",
+    "orange",
+    "red",
+    "brown"
+   ],
+   "colours": "white snowballs (body, head) with a pale icy-blue shade, coal-black eyes, buttons and smile, an orange carrot nose, brown twig arms, a red scarf, a black top hat (drawn dark slate) with a red band, light blue snowflakes",
+   "drawn": "front",
+   "views": [
+    "front"
+   ],
+   "shadow": "ellipse"
+  },
+  "stopwatch": {
+   "hues": [
+    "silver",
+    "white",
+    "red",
+    "grey"
+   ],
+   "colours": "hand-held stopwatch: a silver metal case (main) with a white dial, dark grey ticks, a red sweep hand and a red start / stop button on the crown stem, a silver lap pusher at the upper right; states running (rest) / stopped / reset"
+  },
+  "tram": {
+   "hues": [
+    "yellow",
+    "white",
+    "grey"
+   ],
+   "colours": "yellow body, white roof and upper band, light blue windows, grey bogies and pantograph, dark grey wheels, warm white headlamps"
+  },
+  "train": {
+   "hues": [
+    "blue",
+    "red",
+    "green",
+    "white",
+    "grey",
+    "light_blue",
+    "yellow"
+   ],
+   "colours": "body sides in one clear family (blue, red or green) with a white or cream band under the windows, grey roof and underframe, dark grey bogies and wheels with silver hubs, pale blue windows and windscreen, doors in a contrasting light tone, warm yellow headlights that glow when lit (state on)",
+   "motion": "drive"
+  },
+  "ambulance": {
+   "hues": [
+    "white",
+    "red",
+    "blue"
+   ],
+   "colours": "white body with a red side stripe and a red cross emblem on the box, a roof light bar with red and blue beacons that glow when the lights are on (state on), pale blue windows, dark grey tyres, silver hubs and bumpers"
+  },
+  "police_car": {
+   "hues": [
+    "white",
+    "blue",
+    "red"
+   ],
+   "colours": "white body with a blue side stripe and a gold badge on the door, a roof light bar with a red and a blue beacon that glow when the lights are on (state on), pale blue windows, dark grey tyres, silver hubs and bumpers"
+  },
+  "bus": {
+   "hues": [
+    "yellow",
+    "red",
+    "blue",
+    "green",
+    "white"
+   ],
+   "colours": "yellow body (or red / blue / green / white), light blue glass, dark grey tyres, bumpers and doorway, silver hubs, white headlamps, red tail lamps"
+  },
+  "airplane": {
+   "hues": [
+    "white",
+    "blue",
+    "grey",
+    "red",
+    "green",
+    "orange"
+   ],
+   "colours": "airliner: white fuselage (main) with a livery colour (blue by default; red, green, orange variants) on the tail fin, the cheatline stripe and the engine pods, light grey / silver wings and tailplanes, a row of dark blue-grey windows and cockpit glass, charcoal tyres on silver landing gear",
+   "shadow": "none",
+   "motion": "drift"
+  },
+  "tractor": {
+   "hues": [
+    "red",
+    "green",
+    "yellow",
+    "grey",
+    "light_blue"
+   ],
+   "colours": "farm tractor: red body (or green / blue / orange) with a red hood, fenders and cab frame, light blue cab glass, a white or light grey roof, yellow (or silver) wheel rims, dark grey chunky lugged tyres (big rear, small front), a grey exhaust stack, dark grey chassis and grille",
+   "motion": "drive"
+  },
+  "motor_scooter": {
+   "hues": [
+    "red",
+    "light_blue",
+    "green",
+    "yellow",
+    "white"
+   ],
+   "colours": "body shell (leg shield, floor, side panels and fenders) in one clear family (red, or mint light blue / green / yellow / cream white), dark brown or dark grey seat, dark grey tyres, silver hubs, handlebar and trim, warm white headlamp that glows when lit (state on), red tail lamp"
+  },
+  "fire_engine": {
+   "hues": [
+    "red",
+    "white",
+    "silver",
+    "grey",
+    "light_blue",
+    "blue"
+   ],
+   "colours": "red body and cab with a white or cream side stripe and roller-shutter lockers, a silver ladder on the roof (raises in state ladder_up), a roof light bar with blue beacons that glow when the lights are on (state on), pale blue windows, dark grey tyres, silver hubs and bumpers, yellow headlights",
+   "motion": "drive"
+  },
+  "motorcycle": {
+   "hues": [
+    "red",
+    "black",
+    "blue",
+    "orange",
+    "green",
+    "silver",
+    "grey"
+   ],
+   "colours": "red fuel tank, fenders and tail (or black / blue / orange / green), silver chrome fork, exhaust and rims, dark grey tyres, engine, seat and handlebars, white headlamp that glows when on, red tail lamp",
+   "motion": "drive"
+  },
+  "taxi": {
+   "hues": [
+    "yellow",
+    "black",
+    "white"
+   ],
+   "colours": "yellow body, a black-and-white checker band along the doors, a white roof sign that lights warm yellow when the taxi is for hire (state on), pale blue windows, dark grey tyres, silver hubs and bumpers, yellow headlights, orange tail lights",
+   "motion": "drive"
+  },
+  "pickup_truck": {
+   "hues": [
+    "blue",
+    "red",
+    "white",
+    "grey",
+    "green"
+   ],
+   "colours": "painted body in one clear family (blue by default; red, white, green variants), dark grey tyres, silver hubs, bumpers and grille surround, pale blue windows, yellow headlamps, red tail lamps"
+  },
+  "delivery_truck": {
+   "hues": [
+    "orange",
+    "red",
+    "blue",
+    "white"
+   ],
+   "colours": "cab in one clear family (orange by default; colour variants red, blue), cargo box white or cream with a cab-colour stripe along its foot, dark grey chassis rail and tyres, silver hubs and bumpers, pale blue windows, yellow headlamps that glow when lit (state on)",
+   "motion": "drive"
+  },
+  "bicycle": {
+   "hues": [
+    "blue",
+    "red",
+    "green",
+    "yellow",
+    "black",
+    "silver"
+   ],
+   "colours": "painted frame (blue, red, green, yellow or black), dark grey rubber tyres, black saddle and grips, silver rims, spokes, chainring and handlebar"
+  },
+  "railway_track": {
+   "hues": [
+    "grey",
+    "brown",
+    "silver"
+   ],
+   "colours": "grey stone ballast bed, brown wooden sleepers (ties; concrete grey in the concrete variant), silver steel rails with a darker web",
+   "layer": "ground"
+  },
+  "motorway": {
+   "hues": [
+    "grey",
+    "white",
+    "silver",
+    "green"
+   ],
+   "colours": "slate-grey asphalt (main) with white lane markings (dashed between lanes, solid along the edges), a green grass verge along the near edge, a silver steel crash barrier on grey posts along the far edge",
+   "shadow": "none",
+   "layer": "ground"
+  },
+  "fuel_pump": {
+   "hues": [
+    "red",
+    "white",
+    "grey",
+    "black"
+   ],
+   "colours": "red painted cabinet (also green / blue / yellow by brand), white header sign with a red fuel drop, grey metal base and nozzle holster, dark charcoal rubber hose and nozzle grip, silver spout, a pale display screen with dark digits (lit yellow while pumping)"
+  },
+  "brain": {
+   "hues": [
+    "pink"
+   ],
+   "colours": "human brain seen from the side: soft pink cerebrum with deeper pink folds (gyri and grooves), a deeper pink cerebellum at the lower back and a short pink brain stem below",
+   "motion": "pulse"
+  },
+  "anatomical_heart": {
+   "hues": [
+    "red",
+    "blue"
+   ],
+   "colours": "human heart seen from the front: deep red muscle (the ventricles, a blunt apex low on the right), a lighter red aorta arching up from the top with branch stubs, blue veins (superior vena cava on the left, pulmonary trunk crossing in front), thin darker red coronary vessels on the surface",
+   "motion": "pulse"
+  },
+  "stop_sign": {
+   "hues": [
+    "red",
+    "white",
+    "grey"
+   ],
+   "colours": "octagonal road sign: a bright red face (its shade a deeper red) with bold white STOP letters across the middle and, on detailed drawings, a thin white border just inside the edge; a plain grey metal post under it"
+  },
+  "traffic_light": {
+   "hues": [
+    "grey",
+    "black",
+    "red",
+    "orange",
+    "yellow",
+    "green"
+   ],
+   "colours": "dark slate grey (near-black) signal housing with three round lenses in a column (horizontal orientation: in a row) under hood visors: red on top, amber (orange-yellow) in the middle, green at the bottom; a dark lens when unlit, the lit one glows (states red / amber / green, off all dark); grey metal pole and base plate",
+   "drawn": "front",
+   "views": [
+    "front"
+   ]
+  },
+  "footprints": {
+   "hues": [
+    "brown",
+    "grey"
+   ],
+   "colours": "two bare-foot prints (a left and a right) pressed into mud or sand: a dark brown print (main) with five toe dots each, the pressed hollow a darker tone; grey for prints in dust or ash",
+   "shadow": "none",
+   "layer": "ground"
+  },
+  "kitchen_counter": {
+   "name": "kitchen counter",
+   "kind": "object",
+   "group": "objects",
+   "hues": [
+    "white",
+    "brown",
+    "grey"
+   ],
+   "colours": "cupboard doors white / cream (main), worktop wood brown, sink and tap steel grey, plinth dark brown",
+   "drawn": "front",
+   "views": [
+    "front"
+   ],
+   "room": {
+    "place": "floor",
+    "clear_cm": 80
+   }
+  },
+  "wall_cupboard": {
+   "name": "wall cupboard",
+   "kind": "object",
+   "group": "objects",
+   "hues": [
+    "white"
+   ],
+   "colours": "cupboard doors white / cream (main), steel grey handles",
+   "drawn": "front",
+   "views": [
+    "front"
+   ],
+   "room": {
+    "place": "wall",
+    "mount_cm": 145
+   }
+  },
+  "cooker": {
+   "name": "cooker",
+   "kind": "object",
+   "group": "objects",
+   "hues": [
+    "white",
+    "silver",
+    "black"
+   ],
+   "colours": "white enamel body (main), dark glass oven window and hob rings, steel handle, dark knobs",
+   "drawn": "front",
+   "views": [
+    "front"
+   ],
+   "room": {
+    "place": "floor",
+    "clear_cm": 80
+   }
+  },
+  "table": {
+   "name": "table",
+   "kind": "object",
+   "group": "objects",
+   "hues": [
+    "brown"
+   ],
+   "colours": "wood brown top, apron and legs (main)",
+   "drawn": "front",
+   "views": [
+    "front"
+   ],
+   "room": {
+    "place": "floor"
+   }
+  },
+  "ceiling_lamp": {
+   "name": "ceiling lamp",
+   "kind": "object",
+   "group": "objects",
+   "hues": [
+    "blue",
+    "black",
+    "white"
+   ],
+   "colours": "dome shade blue (main), dark cord, cream bulb, warm yellow glow when on",
+   "drawn": "front",
+   "views": [
+    "front"
+   ],
+   "room": {
+    "place": "ceiling"
+   }
+  },
+  "fridge": {
+   "name": "fridge",
+   "kind": "object",
+   "group": "objects",
+   "hues": [
+    "white",
+    "grey"
+   ],
+   "colours": "white enamel doors (main), steel handles, dark grey plinth",
+   "drawn": "front",
+   "views": [
+    "front"
+   ],
+   "room": {
+    "place": "floor",
+    "clear_cm": 80
+   }
+  },
+  "wall_shelf": {
+   "name": "wall shelf",
+   "kind": "object",
+   "group": "objects",
+   "hues": [
+    "brown"
+   ],
+   "colours": "wooden plank and brackets (main), glass jars with red lids, orange jam, a green bowl",
+   "drawn": "front",
+   "views": [
+    "front"
+   ],
+   "room": {
+    "place": "wall",
+    "mount_cm": 140
+   }
+  },
+  "moose": {
+   "hues": [
+    "brown",
+    "black"
+   ],
+   "colours": "dark chocolate-brown to blackish coat, a high shoulder hump, paler greyish-tan lower legs, a long overhanging muzzle a shade lighter brown with a dark nose, a hanging dewlap (bell) under the throat, dark hooves, broad flat palmate antlers in light tan (a bull)",
+   "plan": "hoofed"
+  },
+  "water_buffalo": {
+   "hues": [
+    "grey",
+    "black"
+   ],
+   "colours": "slate-grey to near-black hide with sparse hair, a paler grey muzzle and inner ear, big grey horn-toned crescent horns sweeping back and up, dark hooves and a dark tail tuft",
+   "plan": "hoofed"
+  },
+  "orangutan": {
+   "hues": [
+    "orange",
+    "brown"
+   ],
+   "colours": "long shaggy rusty orange-red hair (reddish-brown in places), a bare dark grey-brown face, palms and soles, light amber-brown eyes",
+   "plan": "upright"
+  },
+  "ox": {
+   "hues": [
+    "brown",
+    "black",
+    "white"
+   ],
+   "colours": "reddish-brown coat (darker on the shoulders and legs), a pale cream muzzle and belly, long cream horns darkening to the tips, dark hooves and a dark tail tuft",
+   "plan": "hoofed"
+  },
+  "bison": {
+   "hues": [
+    "brown",
+    "black"
+   ],
+   "colours": "dark chocolate-brown shaggy cape over the shoulder hump, head, beard and forelegs; lighter tan-brown short coat on the hindquarters; short black horns curving up; dark hooves; a thin tail with a dark tuft",
+   "plan": "hoofed"
+  },
+  "two_hump_camel": {
+   "hues": [
+    "brown"
+   ],
+   "colours": "warm brown coat (sandy brown to mid brown), two humps (one over the shoulders, one over the hips), darker brown shaggy wool on the hump tops, a forelock, a beard down the throat and the upper forelegs, a lighter tan muzzle, dark brown tail tuft and wide dark padded feet (two toes), dark eyes with long lashes",
+   "plan": "hoofed"
+  },
+  "donkey": {
+   "hues": [
+    "grey",
+    "brown"
+   ],
+   "colours": "grey to grey-brown coat (also brown), a white or cream muzzle, belly and eye rings, a short upright dark mane, long ears with dark tips and pale insides, a dark stripe along the back, a thin tail with a dark tuft, dark hooves",
+   "plan": "hoofed"
+  },
+  "raccoon": {
+   "hues": [
+    "grey",
+    "black",
+    "white"
+   ],
+   "colours": "grey (brown-tinged) fur, black mask across the eyes, white muzzle, brows and ear rims, a grey tail with black rings and a black tip, dark grey-black paws, black nose"
+  },
+  "service_dog": {
+   "hues": [
+    "orange",
+    "yellow",
+    "brown",
+    "red"
+   ],
+   "colours": "golden, tan or brown fur, a lighter cream muzzle and belly, dark nose; a red working vest over the back with a light ID patch and a strap round the chest, red collar",
+   "plan": "paw"
+  },
+  "leopard": {
+   "hues": [
+    "yellow",
+    "orange",
+    "black",
+    "white"
+   ],
+   "colours": "golden tawny coat covered in black rosettes (broken rings round a darker golden centre) on the body, small solid black spots on the head and legs, a cream-white belly, chin and muzzle, a long tail spotted along its length with black rings near a black tip, small round ears black at the back, pale green-yellow eyes, pink-brown nose",
+   "plan": "paw"
+  },
+  "boar": {
+   "hues": [
+    "brown",
+    "grey",
+    "black"
+   ],
+   "colours": "dark grey-brown bristly coat, a darker brown-black bristle mane along the neck and shoulders, cream curved tusks, a grey-pink snout disc with dark nostrils, small dark hooves, a thin tail with a dark tuft",
+   "plan": "hoofed"
+  },
+  "pig_nose": {
+   "hues": [
+    "pink"
+   ],
+   "colours": "a pig snout seen face-on: a pink oval snout disc, wider than tall, a little deeper pink round its rim and underside, with two dark rose oval nostrils side by side",
+   "drawn": "front",
+   "views": [
+    "front"
+   ],
+   "motion": "pulse"
+  },
+  "poodle": {
+   "hues": [
+    "white",
+    "grey",
+    "black",
+    "brown",
+    "orange"
+   ],
+   "colours": "white, grey, black, chocolate or apricot curly coat in a show clip (puffy topknot, ear tufts, chest mane, ankle bracelets and tail pom-pom in the coat colour; clipped legs, muzzle and hindquarters the same colour), black nose and eyes; a pink collar is fine",
+   "plan": "paw"
+  },
+  "guide_dog": {
+   "hues": [
+    "yellow",
+    "orange",
+    "brown"
+   ],
+   "colours": "yellow to golden Labrador-type coat, a lighter cream muzzle, dark nose; a dark brown leather working harness round the chest and behind the shoulders with a rigid handle rising up and back, a white reflective strap across the chest",
+   "plan": "paw"
+  },
+  "ram": {
+   "hues": [
+    "white",
+    "brown"
+   ],
+   "colours": "thick white to cream fleece over the body, a cream to light tan face and legs bare of wool, big spiral horns in ivory to tan with darker ridges curling round from the poll past the ears, pink inner ears and nose, dark hooves, a short woolly tail",
+   "plan": "hoofed"
+  },
+  "llama": {
+   "hues": [
+    "brown",
+    "white",
+    "black",
+    "grey"
+   ],
+   "colours": "caramel brown woolly coat (also cream-white, grey, black or patched), a lighter cream muzzle, long curved banana ears with darker insides, a short tail held out, dark two-toed padded feet, dark eyes",
+   "plan": "hoofed"
+  },
+  "mammoth": {
+   "hues": [
+    "brown"
+   ],
+   "colours": "shaggy reddish-brown fur (a long fringe hanging under the belly, a hairy hump over the shoulders and a domed hairy crown), small furry ears, long curving cream ivory tusks, cream toenails, a short tail with a dark brown tuft",
+   "plan": "heavy"
+  },
+  "rhinoceros": {
+   "hues": [
+    "grey"
+   ],
+   "colours": "grey thick skin with a few deep folds at the shoulder and haunch, a paler grey underside, two cream-grey horns on the snout (the front one long and curved up, the back one short), small upright ears, small dark eyes, a thin tail with a dark tuft, broad three-toed feet with pale toenails",
+   "plan": "heavy"
+  },
+  "hippopotamus": {
+   "hues": [
+    "grey",
+    "purple",
+    "pink"
+   ],
+   "colours": "grey skin with a purple tinge, a pinkish belly, cheeks and muzzle underside, pink inside the ears and mouth, small dark nostrils high on the broad muzzle, short tail with a dark tuft",
+   "plan": "heavy"
+  },
+  "beaver": {
+   "hues": [
+    "brown",
+    "black",
+    "orange"
+   ],
+   "colours": "warm chestnut-brown fur, a slightly paler tan muzzle and chin, a flat paddle tail in dark grey-brown with a faint scale pattern, orange-yellow front incisors, small round dark-brown ears, dark brown-black nose, dark webbed hind feet, dark eyes",
+   "plan": "paw"
+  },
+  "rat": {
+   "hues": [
+    "brown",
+    "grey",
+    "black",
+    "white"
+   ],
+   "colours": "grey-brown fur (black rats dark grey-black, fancy rats white), a paler grey-cream belly, small rounded thin pink-grey ears, a pink nose and pink paws, a long thick scaly pink-grey tail about as long as the body, dark eyes",
+   "plan": "paw"
+  },
+  "otter": {
+   "hues": [
+    "brown"
+   ],
+   "colours": "rich brown fur, pale cream / tan throat, chest and muzzle, dark brown paws, near-black nose, dark eyes"
+  },
+  "skunk": {
+   "hues": [
+    "black",
+    "white"
+   ],
+   "colours": "black fur with a white stripe from the forehead over the head that splits into two white stripes down the back; a big bushy black tail with white along its top; black nose, dark eyes, black paws",
+   "plan": "paw"
+  },
+  "sloth": {
+   "hues": [
+    "brown",
+    "grey"
+   ],
+   "colours": "shaggy grey-brown fur, a pale cream face, a dark brown stripe through each eye, a dark brown nose, long pale horn-coloured claws, dark eyes"
+  },
+  "turkey": {
+   "hues": [
+    "brown",
+    "black",
+    "red",
+    "blue",
+    "white"
+   ],
+   "colours": "a wild tom turkey strutting: dark bronze-brown body plumage with a darker near-black sheen, a big upright fanned tail of brown feathers with a pale buff band at the tips, brown wings with white-barred flight feathers, a bare head and neck in blue and red skin, a red snood over the beak and a big red wattle hanging from the throat, a black beard tuft on the breast, pale grey-horn beak, pinkish-grey legs and feet, dark eye; colour variant white = a white farm turkey (red head kept)",
+   "plan": "waddling"
+  },
+  "badger": {
+   "hues": [
+    "grey",
+    "black",
+    "white"
+   ],
+   "colours": "grizzled grey back and flanks, black legs and underside, a white head with a black stripe from the nose over each eye to the ear, white-rimmed ear tips, a short grey tail, a black nose"
+  },
+  "dodo": {
+   "hues": [
+    "grey",
+    "brown",
+    "yellow",
+    "white"
+   ],
+   "colours": "blue-grey to brown-grey plumage (paler grey on the breast), a big hooked beak pale yellow-green with a darker horn-coloured hooked tip, bare pale grey skin round the eye, a small white curly tuft of tail feathers, tiny stubby grey wings, stout yellow legs and feet, a pale yellow eye",
+   "plan": "waddling"
+  },
+  "paw_prints": {
+   "hues": [
+    "brown",
+    "grey"
+   ],
+   "colours": "two animal paw prints (a left and a right, each a main pad and four toe pads) pressed into mud or snow: a brown print (main), the pressed hollow a darker tone; grey for prints in dust or ash",
+   "shadow": "none",
+   "layer": "ground"
+  },
+  "peacock": {
+   "hues": [
+    "blue",
+    "green",
+    "brown",
+    "grey"
+   ],
+   "colours": "an Indian peacock: iridescent royal-blue head, neck and breast, a small fan crest of bare-shafted plumes tipped blue-green on the crown, white face stripes round the eye, a long bronze-green train trailing behind with eye-spots (dark blue centre in a turquoise ring and a bronze-gold rim), barred buff-brown wing coverts and chestnut-rufous flight feathers, grey-brown legs and feet, pale horn-grey beak, dark eye",
+   "plan": "waddling"
+  },
+  "hatching_chick": {
+   "hues": [
+    "yellow",
+    "white",
+    "orange"
+   ],
+   "colours": "fluffy yellow chick, white / cream eggshell with a jagged cracked rim, orange beak and feet, dark eyes"
+  },
+  "feather": {
+   "hues": [
+    "blue",
+    "white",
+    "grey",
+    "brown",
+    "red"
+   ],
+   "colours": "one colour over the whole vane: a bright blue flight feather by default (white, grey, brown or red variants); a pale cream shaft down the middle and a bare pale quill at the base",
+   "motion": "fall",
+   "shadow": "none"
+  },
+  "phoenix": {
+   "hues": [
+    "red",
+    "orange",
+    "yellow"
+   ],
+   "colours": "a mythical fire bird: flame-red body and head, wings shading red to orange to golden-yellow at the flight feathers, a flickering golden-yellow flame crest on the head, a long sweeping tail of flame-shaped plumes red to orange with golden-yellow tips, a golden hooked beak, dark eye with a golden ring, golden-orange legs and feet; state ablaze = a warm golden fire glow round the whole bird",
+   "plan": "perching"
+  },
+  "goose": {
+   "hues": [
+    "grey",
+    "brown",
+    "white",
+    "orange"
+   ],
+   "colours": "grey-brown body and wings with pale feather edges, white vent and undertail, orange bill and legs, dark eye; white farmyard variant"
+  },
+  "wing": {
+   "hues": [
+    "white",
+    "grey",
+    "blue",
+    "brown"
+   ],
+   "colours": "white feathers by default (an angel or dove wing) with a pale blue-grey covert band along the arm; blue or brown bird-wing variants with a lighter band; grey shade on the trailing feathers",
+   "motion": "sway"
+  },
+  "orca": {
+   "hues": [
+    "black",
+    "white",
+    "grey"
+   ],
+   "colours": "glossy black back, sides, head, flippers, flukes and tall dorsal fin; white lower jaw, throat and belly sweeping up into a white flank patch behind the dorsal fin; a white oval eye patch above and behind the eye; a pale grey saddle patch behind the dorsal fin; dark eyes; a white water spout from the blowhole",
+   "shadow": "none"
+  },
+  "spouting_whale": {
+   "hues": [
+    "blue",
+    "light_blue",
+    "white"
+   ],
+   "colours": "bright sky-blue to mid blue back, head, flippers and raised tail flukes; a pale cream-white chin and belly; dark eyes; a smiling mouth line; a white to pale-blue water spout fanning up out of the blowhole on top of the head",
+   "shadow": "none"
+  },
+  "blowfish": {
+   "hues": [
+    "yellow",
+    "brown",
+    "white"
+   ],
+   "colours": "sandy golden-yellow body (puffed into a ball) with darker brown spots on the back, a pale cream-white belly, short pointed spines all over the puffed body in the body colour, small yellowish fins and a yellow tail fan, dark eyes, small beak-like lips; states puffed (the ball, as drawn) and deflated (a slimmer oval)",
+   "shadow": "none"
+  },
+  "jellyfish": {
+   "hues": [
+    "pink",
+    "purple",
+    "light_blue",
+    "white"
+   ],
+   "colours": "a see-through pale pink / lilac dome bell (pale blue or milky white in some kinds) with a lighter rim and a darker pink-purple frilly fringe under it; four darker pink-purple ruffled oral arms hanging from the middle; long thin pale pink trailing tentacles; four faint horseshoe marks on the dome top",
+   "template": "fish",
+   "shadow": "none"
+  },
+  "spiral_shell": {
+   "hues": [
+    "orange",
+    "pink",
+    "white"
+   ],
+   "colours": "a warm peach-orange shell with darker seams between the spiral whorls and a pink opening (lip); plain white / cream shells too"
+  },
+  "shrimp": {
+   "hues": [
+    "orange",
+    "pink",
+    "red"
+   ],
+   "colours": "a coral pink-orange shrimp: a curved, segmented body (shell bands a little darker at the joints) that tapers to a fan tail, a paler cream-pink underside, long thin antennae swept back from the head, a pointed spike (rostrum) over the eyes, small thin legs and paddle-like swimmerets under the belly, dark stalked eyes",
+   "shadow": "none"
+  },
+  "coral": {
+   "hues": [
+    "red",
+    "pink",
+    "orange",
+    "purple",
+    "white"
+   ],
+   "colours": "branching reef coral: warm coral red-pink branches with blunt rounded tips (pink, orange or purple kinds; white when bleached), its shade a deeper coral, small paler polyp dots on detailed drawings; a grey sea-floor rock at its foot"
+  },
+  "seal": {
+   "hues": [
+    "grey",
+    "brown",
+    "white"
+   ],
+   "colours": "grey (silver-grey to grey-brown) coat with darker grey spots on the back; a paler grey-white belly, throat and chin; a dark nose and big dark eyes; colour variants brown and white (a pup)"
+  },
+  "monarch_butterfly": {
+   "hues": [
+    "orange",
+    "black",
+    "white"
+   ],
+   "colours": "bright orange wings crossed by bold black veins, a wide black border on every wing edge with two rows of small white dots, a black forewing tip with a few white and pale orange spots; a slim black body (round head, thorax, long abdomen) dotted white on the head and thorax; two thin black antennae ending in small clubs; thin black legs; dark eyes",
+   "plan": "insect"
+  },
+  "squid": {
+   "hues": [
+    "pink",
+    "red",
+    "white"
+   ],
+   "colours": "a pink to reddish body (pale translucent white-pink in some kinds) dotted with small darker red-brown spots: a long pointed torpedo mantle with an arrowhead pair of fins at its tip, a short head band with one big dark eye, eight short arms and two longer tentacles ending in wider clubs, pale cream-pink suckers on the arm and club undersides",
+   "template": "fish",
+   "shadow": "none"
+  },
+  "lobster": {
+   "hues": [
+    "red",
+    "orange",
+    "brown",
+    "blue"
+   ],
+   "colours": "red-orange shell, claws, legs and long antennae (the cooked / cartoon red; live lobsters olive-brown or dark blue), a paler cream-orange underside and leg joints, dark tips on the pincers, black eyes on short stalks; colour variants brown (live) and blue",
+   "plan": "crawling"
+  },
+  "bug": {
+   "hues": [
+    "green",
+    "yellow"
+   ],
+   "colours": "caterpillar: bright green segmented body (soft round segments) with a row of yellow side spots, a paler yellow-green underside and short stubby legs in the body colour, a round green head with dark eyes and two short antennae with dark tips",
+   "template": "snake"
+  },
+  "beetle": {
+   "hues": [
+    "green",
+    "black",
+    "brown"
+   ],
+   "colours": "glossy metallic green wing cases (elytra; black or brown in many kinds) forming a big domed shell, a rounded shield (pronotum) and small head in the same colour with short jaws, six jointed legs and two clubbed antennae in the body colour, dark eyes; pale amber see-through flight wings under the cases when they open; colour variants black, brown",
+   "plan": "crawling"
+  },
+  "oyster": {
+   "hues": [
+    "grey",
+    "brown",
+    "white"
+   ],
+   "colours": "a rough grey to grey-brown outer shell with darker growth ridges along its wavy rim, a pearly white inside (nacre) with a faint lavender tint, and a white pearl in the open shell"
+  },
+  "cricket": {
+   "hues": [
+    "brown",
+    "black"
+   ],
+   "colours": "warm brown body (house cricket; dark brown to black in field crickets): a big round head with dark eyes, a saddle-shaped shield (pronotum), a long body under flat folded wings in a darker brown with fine veins, two thin tail spikes (cerci) at the back; six legs in the body colour, the hind pair with thick jumping thighs and long spiny shins, very long thin antennae; paler tan underside; colour variant black (field cricket)",
+   "plan": "crawling"
+  },
+  "lady_beetle": {
+   "hues": [
+    "red",
+    "orange",
+    "yellow",
+    "black",
+    "white"
+   ],
+   "colours": "glossy red domed wing cases (elytra; orange or yellow in some kinds) with round black spots, a black head and shield (pronotum) with white patches at its sides and on the face, six short black jointed legs and two short black clubbed antennae, dark eyes; thin pale see-through flight wings under the cases when they open; colour variants orange, yellow",
+   "plan": "crawling"
+  }
+ }
+}

@@ -1,0 +1,203 @@
+{
+ "name": "Bed",
+ "kind": "object",
+ "colours": {
+  "blanket": "#3d8bff",
+  "wood": "#c98a4b",
+  "sheet": "#fff3dc",
+  "line": "#5a3415"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0.0,
+    0.0
+   ],
+   "shapes": [
+    {
+     "shape": "rect",
+     "x": -100.0,
+     "y": -112,
+     "w": 20,
+     "h": 112,
+     "r": 10.0,
+     "fill": "$wood"
+    },
+    {
+     "shape": "rect",
+     "x": 80.0,
+     "y": -80,
+     "w": 20,
+     "h": 80,
+     "r": 10.0,
+     "fill": "$wood"
+    },
+    {
+     "shape": "rect",
+     "x": -86.0,
+     "y": -44,
+     "w": 172.0,
+     "h": 18,
+     "r": 8.1,
+     "fill": "$wood"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  },
+  {
+   "id": "mattress",
+   "joint": [
+    0.0,
+    -44
+   ],
+   "shapes": [
+    {
+     "shape": "rect",
+     "x": -86.0,
+     "y": -66,
+     "w": 172.0,
+     "h": 26,
+     "r": 9,
+     "fill": "$sheet"
+    }
+   ],
+   "parent": "body",
+   "z": -4
+  },
+  {
+   "id": "pillow",
+   "joint": [
+    -55.0,
+    -66
+   ],
+   "shapes": [
+    {
+     "shape": "ellipse",
+     "cx": -54.0,
+     "cy": -74.0,
+     "rx": 25.0,
+     "ry": 12.0,
+     "rotate": 0,
+     "fill": "$sheet"
+    }
+   ],
+   "parent": "body",
+   "z": -3
+  },
+  {
+   "id": "blanket",
+   "joint": [
+    0.0,
+    -66
+   ],
+   "shapes": [
+    {
+     "shape": "rect",
+     "x": -41.0,
+     "y": -73.0,
+     "w": 125.0,
+     "h": 32.0,
+     "r": 12,
+     "fill": "$blanket"
+    }
+   ],
+   "parent": "body",
+   "z": -2,
+   "swaps": {
+    "folded": {
+     "shapes": [
+      {
+       "shape": "rect",
+       "x": 0.0,
+       "y": -73.0,
+       "w": 84.0,
+       "h": 32.0,
+       "r": 12,
+       "fill": "$blanket"
+      },
+      {
+       "shape": "rect",
+       "x": -2.0,
+       "y": -82.0,
+       "w": 34,
+       "h": 22,
+       "r": 11,
+       "fill": "$blanket"
+      },
+      {
+       "shape": "rect",
+       "x": 1.0,
+       "y": -64.0,
+       "w": 32,
+       "h": 9,
+       "r": 4.5,
+       "fill": "$blanket.shade",
+       "stroke": "none"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "mattress_top",
+   "joint": [
+    9.5,
+    -66
+   ],
+   "shapes": [],
+   "parent": "body",
+   "z": -1
+  }
+ ],
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "rounded",
+  "id": "bed",
+  "name": "bed",
+  "emoji": "1F6CF FE0F",
+  "group": "objects",
+  "subgroup": "household",
+  "tags": [
+   "bed",
+   "sleep",
+   "bedroom",
+   "furniture",
+   "household",
+   "rest",
+   "night"
+  ],
+  "kind": "object",
+  "template": "object_rigid",
+  "size_cm": {
+   "h": 110,
+   "w": 205,
+   "d": 140
+  },
+  "drawn": "side",
+  "main": "wood",
+  "tier": 1,
+  "aliases": [
+   "bed",
+   "double bed"
+  ]
+ },
+ "states": {
+  "made": {
+   "blanket": {
+    "swap": "plain"
+   }
+  },
+  "turned_back": {
+   "blanket": {
+    "swap": "folded"
+   }
+  }
+ },
+ "description": "Rounded bed seen from the side, head on the left: chunky soft posts with round tops, a puffy pillow and a soft blanket, flat colours; states made / turned_back (blanket folded back to the foot); part mattress_top = where a sleeper lies (attach).",
+ "units": 2
+}

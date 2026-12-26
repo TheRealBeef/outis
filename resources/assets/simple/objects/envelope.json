@@ -1,0 +1,490 @@
+{
+ "name": "Envelope",
+ "kind": "object",
+ "colours": {
+  "paper": "#fbf6ea",
+  "inside": "#ddd2bd",
+  "seal": "#e8443a",
+  "letter": "#ffffff",
+  "text": "#9aa3ad",
+  "trail": "#9aa3ad",
+  "line": "#6a5f50"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0,
+    0
+   ],
+   "shapes": [
+    {
+     "shape": "rect",
+     "x": -88.0,
+     "y": -100,
+     "w": 176,
+     "h": 100,
+     "r": 5,
+     "fill": "$paper"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -84.0,
+       -97
+      ],
+      [
+       84.0,
+       -97
+      ],
+      [
+       0,
+       -48.0
+      ]
+     ],
+     "fill": "$inside",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  },
+  {
+   "id": "letter",
+   "joint": [
+    0,
+    -100
+   ],
+   "shapes": [],
+   "parent": "body",
+   "z": 1,
+   "swaps": {
+    "sheet": {
+     "shapes": [
+      {
+       "shape": "rect",
+       "x": -58.080000000000005,
+       "y": -136.0,
+       "w": 116.16000000000001,
+       "h": 95.0,
+       "r": 2,
+       "fill": "$letter"
+      },
+      {
+       "shape": "rect",
+       "x": -40.656,
+       "y": -122.0,
+       "w": 76.66560000000001,
+       "h": 4,
+       "r": 0.8,
+       "fill": "$text",
+       "stroke": "none"
+      },
+      {
+       "shape": "rect",
+       "x": -40.656,
+       "y": -111.0,
+       "w": 76.66560000000001,
+       "h": 4,
+       "r": 0.8,
+       "fill": "$text",
+       "stroke": "none"
+      },
+      {
+       "shape": "rect",
+       "x": -40.656,
+       "y": -100.0,
+       "w": 52.272,
+       "h": 4,
+       "r": 0.8,
+       "fill": "$text",
+       "stroke": "none"
+      }
+     ]
+    },
+    "sheet_in": {
+     "shapes": [
+      {
+       "shape": "rect",
+       "x": -58.080000000000005,
+       "y": -106.0,
+       "w": 116.16000000000001,
+       "h": 95.0,
+       "r": 2,
+       "fill": "$letter"
+      },
+      {
+       "shape": "rect",
+       "x": -40.656,
+       "y": -92.0,
+       "w": 76.66560000000001,
+       "h": 4,
+       "r": 0.8,
+       "fill": "$text",
+       "stroke": "none"
+      },
+      {
+       "shape": "rect",
+       "x": -40.656,
+       "y": -81.0,
+       "w": 76.66560000000001,
+       "h": 4,
+       "r": 0.8,
+       "fill": "$text",
+       "stroke": "none"
+      },
+      {
+       "shape": "rect",
+       "x": -40.656,
+       "y": -70.0,
+       "w": 52.272,
+       "h": 4,
+       "r": 0.8,
+       "fill": "$text",
+       "stroke": "none"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "trail",
+   "joint": [
+    -88.0,
+    -50.0
+   ],
+   "shapes": [],
+   "parent": "body",
+   "z": -1,
+   "swaps": {
+    "lines": {
+     "shapes": [
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -148.0,
+         -81.5
+        ],
+        [
+         -102.0,
+         -84.5
+        ],
+        [
+         -102.0,
+         -75.5
+        ],
+        [
+         -148.0,
+         -78.5
+        ]
+       ],
+       "fill": "$trail",
+       "smooth": false,
+       "stroke": "none"
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -166.0,
+         -51.5
+        ],
+        [
+         -102.0,
+         -54.5
+        ],
+        [
+         -102.0,
+         -45.5
+        ],
+        [
+         -166.0,
+         -48.5
+        ]
+       ],
+       "fill": "$trail",
+       "smooth": false,
+       "stroke": "none"
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -142.0,
+         -21.5
+        ],
+        [
+         -102.0,
+         -24.5
+        ],
+        [
+         -102.0,
+         -15.5
+        ],
+        [
+         -142.0,
+         -18.5
+        ]
+       ],
+       "fill": "$trail",
+       "smooth": false,
+       "stroke": "none"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "pocket",
+   "joint": [
+    0,
+    0
+   ],
+   "shapes": [
+    {
+     "shape": "path",
+     "d": "M -87.0 -95.0 Q -87 -99 -83.5 -97.0 L -0.9 -48.5 Q 0 -48 0.9 -48.5 L 83.5 -97.0 Q 87 -99 87.0 -95.0 L 87.0 -5.0 Q 87 -1 83.0 -1.0 L -83.0 -1.0 Q -87 -1 -87.0 -5.0 Z",
+     "fill": "$paper",
+     "stroke": "none"
+    },
+    {
+     "shape": "path",
+     "d": "M 86.2 -61.4 Q 87 -62 87.0 -61.0 L 87.0 -5.0 Q 87 -1 83.0 -1.0 L 11.6 -1.0 Q 10.56 -1 11.3 -1.6 Z",
+     "fill": "$paper.shade",
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -81.2392543441522,
+       -2.5924254736928862
+      ],
+      [
+       -9.079254344152197,
+       -41.592425473692884
+      ],
+      [
+       -10.600745655847803,
+       -44.407574526307116
+      ],
+      [
+       -82.7607456558478,
+       -5.407574526307114
+      ]
+     ],
+     "fill": "$paper.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       82.7607456558478,
+       -5.407574526307114
+      ],
+      [
+       10.600745655847803,
+       -44.407574526307116
+      ],
+      [
+       9.079254344152197,
+       -41.592425473692884
+      ],
+      [
+       81.2392543441522,
+       -2.5924254736928862
+      ]
+     ],
+     "fill": "$paper.shade",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": 2
+  },
+  {
+   "id": "flap",
+   "joint": [
+    0,
+    -100
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -84.0,
+       -95
+      ],
+      [
+       84.0,
+       -95
+      ],
+      [
+       0,
+       -35.00000000000001
+      ]
+     ],
+     "fill": "$paper.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "path",
+     "d": "M -83.7 -97.3 Q -87 -99.5 -83.0 -99.5 L 83.0 -99.5 Q 87 -99.5 83.7 -97.3 L 1.7 -43.1 Q 0 -42 -1.7 -43.1 Z",
+     "fill": "$paper"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       11.08655439013544,
+       -49.40779881161893
+      ],
+      [
+       4.592201188381078,
+       -42.91344560986457
+      ],
+      [
+       -4.592201188381077,
+       -42.91344560986457
+      ],
+      [
+       -11.08655439013544,
+       -49.40779881161893
+      ],
+      [
+       -11.086554390135442,
+       -58.59220118838108
+      ],
+      [
+       -4.592201188381074,
+       -65.08655439013545
+      ],
+      [
+       4.59220118838108,
+       -65.08655439013545
+      ],
+      [
+       11.086554390135442,
+       -58.59220118838108
+      ]
+     ],
+     "fill": "$seal",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": 4,
+   "swaps": {
+    "inside": {
+     "shapes": [
+      {
+       "shape": "path",
+       "d": "M -83.7 -97.3 Q -87 -99.5 -83.0 -99.5 L 83.0 -99.5 Q 87 -99.5 83.7 -97.3 L 1.7 -43.1 Q 0 -42 -1.7 -43.1 Z",
+       "fill": "$inside"
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "simple",
+  "id": "envelope",
+  "name": "envelope",
+  "emoji": "2709",
+  "group": "objects",
+  "subgroup": "mail",
+  "tags": [
+   "envelope",
+   "letter",
+   "mail",
+   "post",
+   "message",
+   "email"
+  ],
+  "kind": "object",
+  "template": "object_rigid",
+  "size_cm": {
+   "h": 11,
+   "w": 22
+  },
+  "drawn": "side",
+  "main": "paper",
+  "tier": 1,
+  "aliases": [
+   "letter",
+   "mail",
+   "incoming envelope",
+   "envelope with arrow"
+  ]
+ },
+ "states": {
+  "closed": {
+   "flap": {
+    "swap": "plain",
+    "scale_y": 1,
+    "z": 4
+   },
+   "letter": {
+    "swap": "plain"
+   },
+   "trail": {
+    "swap": "plain"
+   }
+  },
+  "open": {
+   "flap": {
+    "swap": "inside",
+    "scale_y": -1,
+    "z": 0.5
+   },
+   "letter": {
+    "swap": "sheet"
+   },
+   "trail": {
+    "swap": "plain"
+   }
+  },
+  "sending": {
+   "flap": {
+    "swap": "inside",
+    "scale_y": -1,
+    "z": 0.5
+   },
+   "letter": {
+    "swap": "sheet_in"
+   },
+   "trail": {
+    "swap": "plain"
+   }
+  },
+  "arriving": {
+   "flap": {
+    "swap": "plain",
+    "scale_y": 1,
+    "z": 4
+   },
+   "letter": {
+    "swap": "plain"
+   },
+   "trail": {
+    "swap": "lines"
+   }
+  }
+ },
+ "description": "Simple white envelope, crisp cut-card, flap side with a red seal; states closed, open (flap folds up, letter out), sending (letter slides in), arriving (speed lines).",
+ "units": 2
+}

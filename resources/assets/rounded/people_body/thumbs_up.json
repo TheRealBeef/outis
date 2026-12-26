@@ -1,0 +1,429 @@
+{
+ "name": "Thumbs up",
+ "kind": "object",
+ "colours": {
+  "skin": "#ffd23f",
+  "line": "#59470d"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0.0,
+    -82.5
+   ],
+   "shapes": [
+    {
+     "shape": "rect",
+     "x": -42.0,
+     "y": -30,
+     "w": 38,
+     "h": 30,
+     "r": 14,
+     "fill": "$skin"
+    },
+    {
+     "shape": "ellipse",
+     "cx": -14.0,
+     "cy": -64,
+     "rx": 36,
+     "ry": 42,
+     "rotate": 0,
+     "fill": "$skin"
+    },
+    {
+     "shape": "capsule",
+     "a": [
+      -10.0,
+      -97
+     ],
+     "b": [
+      36.0,
+      -97
+     ],
+     "r": 12,
+     "r2": 12,
+     "fill": "$skin"
+    },
+    {
+     "shape": "capsule",
+     "a": [
+      -10.0,
+      -75
+     ],
+     "b": [
+      38.0,
+      -75
+     ],
+     "r": 12,
+     "r2": 12,
+     "fill": "$skin"
+    },
+    {
+     "shape": "capsule",
+     "a": [
+      -10.0,
+      -53
+     ],
+     "b": [
+      34.0,
+      -53
+     ],
+     "r": 12,
+     "r2": 12,
+     "fill": "$skin"
+    },
+    {
+     "shape": "capsule",
+     "a": [
+      -10.0,
+      -32
+     ],
+     "b": [
+      25.0,
+      -32
+     ],
+     "r": 11,
+     "r2": 11,
+     "fill": "$skin"
+    },
+    {
+     "shape": "capsule",
+     "a": [
+      -28.0,
+      -98
+     ],
+     "b": [
+      -20.0,
+      -148
+     ],
+     "r": 18,
+     "r2": 17,
+     "fill": "$skin"
+    },
+    {
+     "shape": "capsule",
+     "a": [
+      22.0,
+      -86.0
+     ],
+     "b": [
+      39.0,
+      -86.0
+     ],
+     "r": 2.4,
+     "r2": 2.4,
+     "fill": "$skin.shade",
+     "stroke": "none"
+    },
+    {
+     "shape": "capsule",
+     "a": [
+      20.0,
+      -64.0
+     ],
+     "b": [
+      37.0,
+      -64.0
+     ],
+     "r": 2.4,
+     "r2": 2.4,
+     "fill": "$skin.shade",
+     "stroke": "none"
+    },
+    {
+     "shape": "capsule",
+     "a": [
+      10.0,
+      -42.5
+     ],
+     "b": [
+      27.0,
+      -42.5
+     ],
+     "r": 2.4,
+     "r2": 2.4,
+     "fill": "$skin.shade",
+     "stroke": "none"
+    },
+    {
+     "shape": "capsule",
+     "a": [
+      -12.0,
+      -103
+     ],
+     "b": [
+      12.0,
+      -105
+     ],
+     "r": 2.4,
+     "r2": 2.4,
+     "fill": "$skin.shade",
+     "stroke": "none"
+    }
+   ],
+   "std": "body",
+   "z": 0,
+   "swaps": {
+    "down": {
+     "shapes": [
+      {
+       "shape": "rect",
+       "x": -42.0,
+       "y": -30.0,
+       "w": 38.0,
+       "h": 30.0,
+       "r": 14,
+       "fill": "$skin"
+      },
+      {
+       "shape": "ellipse",
+       "cx": -14.0,
+       "cy": -64.0,
+       "rx": 36,
+       "ry": 42,
+       "rotate": 0,
+       "fill": "$skin"
+      },
+      {
+       "shape": "capsule",
+       "a": [
+        -10.0,
+        -97.0
+       ],
+       "b": [
+        36.0,
+        -97.0
+       ],
+       "r": 12,
+       "r2": 12,
+       "fill": "$skin"
+      },
+      {
+       "shape": "capsule",
+       "a": [
+        -10.0,
+        -75.0
+       ],
+       "b": [
+        38.0,
+        -75.0
+       ],
+       "r": 12,
+       "r2": 12,
+       "fill": "$skin"
+      },
+      {
+       "shape": "capsule",
+       "a": [
+        -10.0,
+        -53.0
+       ],
+       "b": [
+        34.0,
+        -53.0
+       ],
+       "r": 12,
+       "r2": 12,
+       "fill": "$skin"
+      },
+      {
+       "shape": "capsule",
+       "a": [
+        -10.0,
+        -32.0
+       ],
+       "b": [
+        25.0,
+        -32.0
+       ],
+       "r": 11,
+       "r2": 11,
+       "fill": "$skin"
+      },
+      {
+       "shape": "capsule",
+       "a": [
+        -28.0,
+        -98.0
+       ],
+       "b": [
+        -20.0,
+        -148.0
+       ],
+       "r": 18,
+       "r2": 17,
+       "fill": "$skin"
+      },
+      {
+       "shape": "capsule",
+       "a": [
+        22.0,
+        -86.0
+       ],
+       "b": [
+        39.0,
+        -86.0
+       ],
+       "r": 2.4,
+       "r2": 2.4,
+       "fill": "$skin.shade",
+       "stroke": "none"
+      },
+      {
+       "shape": "capsule",
+       "a": [
+        20.0,
+        -64.0
+       ],
+       "b": [
+        37.0,
+        -64.0
+       ],
+       "r": 2.4,
+       "r2": 2.4,
+       "fill": "$skin.shade",
+       "stroke": "none"
+      },
+      {
+       "shape": "capsule",
+       "a": [
+        10.0,
+        -42.5
+       ],
+       "b": [
+        27.0,
+        -42.5
+       ],
+       "r": 2.4,
+       "r2": 2.4,
+       "fill": "$skin.shade",
+       "stroke": "none"
+      },
+      {
+       "shape": "capsule",
+       "a": [
+        -12.0,
+        -103.0
+       ],
+       "b": [
+        12.0,
+        -105.0
+       ],
+       "r": 2.4,
+       "r2": 2.4,
+       "fill": "$skin.shade",
+       "stroke": "none"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "wear",
+   "shapes": [],
+   "parent": "body",
+   "z": 1,
+   "joint": [
+    -85.0,
+    19.8
+   ]
+  }
+ ],
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "rounded",
+  "size_cm": {
+   "h": 20.0,
+   "w": 12.1
+  },
+  "id": "thumbs_up",
+  "name": "thumbs up",
+  "emoji": "1F44D",
+  "group": "people_body",
+  "subgroup": "hand-fingers-closed",
+  "tags": [
+   "hand",
+   "thumbs up",
+   "thumb",
+   "like",
+   "approve",
+   "yes",
+   "ok",
+   "gesture",
+   "effect",
+   "symbol"
+  ],
+  "kind": "prop",
+  "template": "object_rigid",
+  "drawn": "front",
+  "main": "skin",
+  "tier": 1,
+  "wear": {
+   "part": "head",
+   "point": "top",
+   "fit": 0.6,
+   "fit_to": "head",
+   "self": "wear"
+  }
+ },
+ "states": {
+  "up": {
+   "body": {
+    "swap": "plain",
+    "rotate": 0
+   }
+  },
+  "down": {
+   "body": {
+    "swap": "down",
+    "rotate": 180
+   }
+  }
+ },
+ "views": {
+  "front": {},
+  "side": {},
+  "three_quarter": {}
+ },
+ "variants": {
+  "skin_tone": {
+   "default": {},
+   "light": {
+    "colours": {
+     "skin": "#f4d3b5",
+     "line": "#59310d"
+    }
+   },
+   "medium_light": {
+    "colours": {
+     "skin": "#e2b48c",
+     "line": "#513115"
+    }
+   },
+   "medium": {
+    "colours": {
+     "skin": "#c68f63",
+     "line": "#4b301b"
+    }
+   },
+   "medium_dark": {
+    "colours": {
+     "skin": "#8d5a3b",
+     "line": "#492d1c"
+    }
+   },
+   "dark": {
+    "colours": {
+     "skin": "#5a3826",
+     "line": "#2e1c12"
+    }
+   }
+  }
+ },
+ "description": "Rounded thumbs up: chunky overlapping blobs (round palm, pill fingers, a fat pill thumb) with shade creases. One piece (float bobs it; pulse / shake suit too); states up (rest) and down (thumbs down: the hand turns over). No face, no ground shadow. Effect: attach {\"to\": \"<person>\"} floats it up beside the head (asset.wear: its drawing-less wear part on the head top, 0.6 x the head width; attach keys given override it: part hand_l, fit, behind ...); front view on a front-facing person. Standalone it keeps its own drawing. Or attach it near a hand (part hand_r, point top). skin_tone variants light, medium_light, medium, medium_dark, dark (the person's tones). Drawn face-on (every view the same glyph).",
+ "units": 2
+}

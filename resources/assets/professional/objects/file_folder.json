@@ -1,0 +1,320 @@
+{
+ "name": "File folder",
+ "kind": "object",
+ "colours": {
+  "card": "#d9ad5b",
+  "paper": "#f8f6ef",
+  "text": "#9b9ea3",
+  "line": "#5a4520"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0.0,
+    0.0
+   ],
+   "shapes": [
+    {
+     "shape": "path",
+     "d": "M -87.0 0.0 Q -89.5 0 -91.7 -1.2 L -94.3 -2.8 Q -96.5 -4 -96.5 -6.5 L -96.5 -133.5 Q -96.5 -136 -94.0 -136.0 L -88.7 -136.0 Q -87.2 -136 -86.3 -137.2 L -78.4 -147.8 Q -77.45 -149 -76.0 -149.0 L -40.8 -149.0 Q -39.29 -149 -38.4 -147.8 L -30.4 -137.2 Q -29.54 -136 -28.0 -136.0 L 87.0 -136.0 Q 89.5 -136 89.5 -133.5 L 89.5 0.0 Q 89.5 0 89.5 0.0 Z",
+     "fill": "$card.shade"
+    },
+    {
+     "shape": "rect",
+     "x": -77.9,
+     "y": -122.8,
+     "w": 148.8,
+     "h": 98.8,
+     "r": 1.5,
+     "fill": "$paper"
+    },
+    {
+     "shape": "rect",
+     "x": -70.32,
+     "y": -116.19999999999999,
+     "w": 148.8,
+     "h": 92.19999999999999,
+     "r": 1.5,
+     "fill": "$paper"
+    },
+    {
+     "shape": "rect",
+     "x": -52.46399999999999,
+     "y": -101.448,
+     "w": 107.13600000000001,
+     "h": 2.6,
+     "r": 0.312,
+     "fill": "$text",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -52.46399999999999,
+     "y": -94.68799999999999,
+     "w": 107.13600000000001,
+     "h": 2.6,
+     "r": 0.312,
+     "fill": "$text",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -52.46399999999999,
+     "y": -87.928,
+     "w": 66.96000000000001,
+     "h": 2.6,
+     "r": 0.312,
+     "fill": "$text",
+     "stroke": "none"
+    }
+   ],
+   "std": "body",
+   "z": 0,
+   "swaps": {
+    "side": {
+     "shapes": [
+      {
+       "shape": "path",
+       "d": "M -8.0 -148.4 Q -8 -149 -7.4 -149.0 L -4.6 -149.0 Q -4 -149 -4.0 -148.4 L -4.0 -122.8 Q -4 -122.8 -4.0 -122.8 L 5.0 -122.8 Q 5 -122.8 5.0 -122.8 L 5.0 -4.0 Q 5 -4 5.0 -4.0 L 8.0 -4.0 Q 8 -4 8.0 -4.0 L 8.0 -1.0 Q 8 0 7.0 0.0 L -7.4 0.0 Q -8 0 -8.0 -0.6 Z",
+       "fill": "$card.shade"
+      },
+      {
+       "shape": "rect",
+       "x": -4.5,
+       "y": -122.3,
+       "w": 8.5,
+       "h": 118.8,
+       "r": 0,
+       "fill": "$paper"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "lid",
+   "joint": [
+    3.5,
+    0.0
+   ],
+   "shapes": [
+    {
+     "shape": "path",
+     "d": "M -89.5 -117.5 Q -89.5 -120 -87.0 -120.0 L 94.0 -120.0 Q 96.5 -120 96.5 -117.5 L 96.5 -2.5 Q 96.5 0 94.0 0.0 L -87.0 0.0 Q -89.5 0 -89.5 -2.5 Z",
+     "fill": "$card"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -87.5,
+       -118
+      ],
+      [
+       94.5,
+       -118
+      ],
+      [
+       94.5,
+       -114
+      ],
+      [
+       -87.5,
+       -114
+      ]
+     ],
+     "fill": "$card.light",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -79.5,
+       -106
+      ],
+      [
+       -25.5,
+       -106
+      ],
+      [
+       -31.5,
+       -101
+      ],
+      [
+       -79.5,
+       -101
+      ]
+     ],
+     "fill": "$card.light",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -86.5,
+       -13.3
+      ],
+      [
+       93.5,
+       -13.3
+      ],
+      [
+       93.5,
+       -10.7
+      ],
+      [
+       -86.5,
+       -10.7
+      ]
+     ],
+     "fill": "$card.shade",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "std": "lid",
+   "z": 2,
+   "swaps": {
+    "side": {
+     "shapes": []
+    }
+   }
+  },
+  {
+   "id": "hinge_side",
+   "joint": [
+    6.0,
+    -2.0
+   ],
+   "shapes": [],
+   "parent": "body",
+   "z": 2
+  },
+  {
+   "id": "cover_side",
+   "joint": [
+    6.0,
+    -2.0
+   ],
+   "shapes": [],
+   "parent": "hinge_side",
+   "z": 2,
+   "swaps": {
+    "side": {
+     "shapes": [
+      {
+       "shape": "rect",
+       "x": 4.0,
+       "y": -120,
+       "w": 4,
+       "h": 120,
+       "r": 0.6,
+       "fill": "$card"
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "line": {
+  "colour": "$line",
+  "width": 2
+ },
+ "asset": {
+  "style": "professional",
+  "id": "file_folder",
+  "name": "file folder",
+  "emoji": "1F4C1",
+  "group": "objects",
+  "subgroup": "office",
+  "tags": [
+   "folder",
+   "file",
+   "document",
+   "office",
+   "papers",
+   "archive"
+  ],
+  "kind": "object",
+  "template": "object_hinged",
+  "size_cm": 27,
+  "drawn": "three_quarter",
+  "main": "card",
+  "tier": 1,
+  "aliases": [
+   "folder",
+   "open file folder",
+   "file"
+  ]
+ },
+ "views": {
+  "three_quarter": {},
+  "side": {
+   "body": {
+    "swap": "side"
+   },
+   "lid": {
+    "swap": "side"
+   },
+   "cover_side": {
+    "swap": "side"
+   }
+  }
+ },
+ "states": {
+  "closed": {
+   "lid": {
+    "swap": "plain",
+    "scale_y": 1
+   },
+   "hinge_side": {
+    "rotate": 0
+   }
+  },
+  "open": {
+   "lid": {
+    "swap": "plain",
+    "scale_y": 0.42
+   },
+   "hinge_side": {
+    "rotate": 0
+   }
+  },
+  "closed@side": {
+   "lid": {
+    "swap": "side",
+    "scale_y": 1
+   },
+   "hinge_side": {
+    "rotate": 0
+   }
+  },
+  "open@side": {
+   "lid": {
+    "swap": "side",
+    "scale_y": 1
+   },
+   "hinge_side": {
+    "rotate": 52
+   }
+  }
+ },
+ "variants": {
+  "colour": {
+   "blue": {
+    "colours": {
+     "card": "#3a7cc4",
+     "line": "#1f3f66"
+    }
+   }
+  }
+ },
+ "description": "Professional clean manila folder with a lit edge and score creases, three-quarter view standing on its spine, tab on the back cover; side view; states closed, open (the front cover tips forward, the sheets show); colour variant blue (manila default).",
+ "units": 2
+}

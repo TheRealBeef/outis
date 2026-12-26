@@ -7,11 +7,11 @@
        static/index.html ships, in shell order, so the bench keeps measuring
        the real stylesheet set after style.css is split. This fallback is only
        for opening the page by hand; it is deliberately unversioned so the
-       cache-bust string has one home (tests/test_static_stylesheet_manifest.py
+       cache-bust string has one home (tests/ui/test_static_stylesheet_manifest.py
        pins the shipped ones). -->
   <link rel="stylesheet" href="/static/css/00-tokens.css">
   <link rel="stylesheet" href="/static/css/01-agent-chat.css">
-  <link rel="stylesheet" href="/static/css/02-compare.css">
+  <link rel="stylesheet" href="/static/css/02-components.css">
   <link rel="stylesheet" href="/static/css/03-agent-chat.css">
   <link rel="stylesheet" href="/static/css/04-memory.css">
   <link rel="stylesheet" href="/static/css/05-documents.css">
@@ -19,8 +19,7 @@
   <link rel="stylesheet" href="/static/css/07-documents.css">
   <link rel="stylesheet" href="/static/css/08-skills.css">
   <link rel="stylesheet" href="/static/css/09-gallery.css">
-  <link rel="stylesheet" href="/static/css/10-cookbook.css">
-  <link rel="stylesheet" href="/static/css/11-tasks.css">
+  <link rel="stylesheet" href="/static/css/11-automations.css">
   <link rel="stylesheet" href="/static/css/12-gallery.css">
   <link rel="stylesheet" href="/static/css/13-image-editor.css">
   <link rel="stylesheet" href="/static/css/14-email.css">
@@ -29,7 +28,7 @@
   <link rel="stylesheet" href="/static/css/17-research.css">
   <link rel="stylesheet" href="/static/css/documents-gallery-editor.css">
   <link rel="stylesheet" href="/static/css/email-calendar-notes-tasks.css">
-  <link rel="stylesheet" href="/static/css/cookbook-research-memory-settings.css">
+  <link rel="stylesheet" href="/static/css/research-memory-settings.css">
 </head>
 <body>
   <!-- Intentionally empty. tests/css_snapshot/capture.mjs mounts one subtree

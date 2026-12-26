@@ -1,0 +1,490 @@
+{
+ "name": "Grass",
+ "kind": "plant",
+ "colours": {
+  "leaf": "#5cc46a",
+  "line": "#297032"
+ },
+ "parts": [
+  {
+   "id": "roots",
+   "joint": [
+    0,
+    0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -15,
+       0
+      ],
+      [
+       -10,
+       -9
+      ],
+      [
+       10,
+       -9
+      ],
+      [
+       15,
+       0
+      ]
+     ],
+     "fill": "$leaf.shade",
+     "smooth": false
+    }
+   ],
+   "z": 0
+  },
+  {
+   "id": "b0_s1",
+   "joint": [
+    -9.0,
+    -0.0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -16.5,
+       0.7
+      ],
+      [
+       -30.6,
+       -38.6
+      ],
+      [
+       -29.1,
+       -43.1
+      ],
+      [
+       -24.3,
+       -42.6
+      ],
+      [
+       -1.5,
+       -0.7
+      ]
+     ],
+     "fill": "$leaf.shade",
+     "smooth": false
+    }
+   ],
+   "parent": "roots",
+   "std": "stem_1",
+   "z": 1,
+   "lag": 0.0
+  },
+  {
+   "id": "b0_s2",
+   "joint": [
+    -27.46142778009665,
+    -40.599999999999994
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -28.5,
+       -32.7
+      ],
+      [
+       -30.6,
+       -38.6
+      ],
+      [
+       -57.7,
+       -81.2
+      ],
+      [
+       -24.3,
+       -42.6
+      ],
+      [
+       -20.9,
+       -36.3
+      ]
+     ],
+     "fill": "$leaf.shade",
+     "smooth": false
+    }
+   ],
+   "parent": "b0_s1",
+   "std": "stem_2",
+   "z": 2,
+   "lag": 0.0
+  },
+  {
+   "id": "b1_s1",
+   "joint": [
+    7.2,
+    -0.0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -0.3,
+       -0.5
+      ],
+      [
+       19.6,
+       -49.1
+      ],
+      [
+       24.3,
+       -50.3
+      ],
+      [
+       26.4,
+       -46.0
+      ],
+      [
+       14.7,
+       0.5
+      ]
+     ],
+     "fill": "$leaf.shade",
+     "smooth": false
+    }
+   ],
+   "parent": "roots",
+   "std": "stem_1",
+   "z": 4,
+   "lag": 0.14
+  },
+  {
+   "id": "b1_s2",
+   "joint": [
+    23.024080954368557,
+    -47.559999999999995
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       16.6,
+       -41.8
+      ],
+      [
+       19.6,
+       -49.1
+      ],
+      [
+       49.0,
+       -95.1
+      ],
+      [
+       26.4,
+       -46.0
+      ],
+      [
+       24.6,
+       -39.0
+      ]
+     ],
+     "fill": "$leaf.shade",
+     "smooth": false
+    }
+   ],
+   "parent": "b1_s1",
+   "std": "stem_2",
+   "z": 5,
+   "lag": 0.14
+  },
+  {
+   "id": "b2_s1",
+   "joint": [
+    -1.8,
+    -0.0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -9.3,
+       0.1
+      ],
+      [
+       -9.3,
+       -38.2
+      ],
+      [
+       -4.7,
+       -42.7
+      ],
+      [
+       0.7,
+       -39.1
+      ],
+      [
+       5.7,
+       -0.1
+      ]
+     ],
+     "fill": "$leaf",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -1.8,
+       -0.0
+      ],
+      [
+       -4.3,
+       -38.7
+      ],
+      [
+       0.7,
+       -39.1
+      ],
+      [
+       5.7,
+       -0.1
+      ]
+     ],
+     "fill": "$leaf.shade",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "roots",
+   "std": "stem_1",
+   "z": 7,
+   "lag": 0.07
+  },
+  {
+   "id": "b2_s2",
+   "joint": [
+    -4.29165685791205,
+    -38.666666666666664
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -9.3,
+       -32.5
+      ],
+      [
+       -9.3,
+       -38.2
+      ],
+      [
+       -10.9,
+       -77.0
+      ],
+      [
+       -8.6,
+       -79.3
+      ],
+      [
+       -5.9,
+       -77.6
+      ],
+      [
+       0.7,
+       -39.1
+      ],
+      [
+       1.4,
+       -33.2
+      ]
+     ],
+     "fill": "$leaf",
+     "smooth": false
+    }
+   ],
+   "parent": "b2_s1",
+   "std": "stem_2",
+   "z": 8,
+   "lag": 0.07
+  },
+  {
+   "id": "b2_s3",
+   "joint": [
+    -8.375521869892967,
+    -77.33333333333333
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -10.7,
+       -71.2
+      ],
+      [
+       -10.9,
+       -77.0
+      ],
+      [
+       -13.4,
+       -116.0
+      ],
+      [
+       -5.9,
+       -77.6
+      ],
+      [
+       -4.9,
+       -71.8
+      ]
+     ],
+     "fill": "$leaf",
+     "smooth": false
+    }
+   ],
+   "parent": "b2_s2",
+   "std": "stem_3",
+   "z": 9,
+   "lag": 0.07
+  },
+  {
+   "id": "b3_s1",
+   "joint": [
+    9.0,
+    -0.0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       1.6,
+       -1.0
+      ],
+      [
+       28.2,
+       -36.2
+      ],
+      [
+       33.0,
+       -35.9
+      ],
+      [
+       33.7,
+       -31.1
+      ],
+      [
+       16.4,
+       1.0
+      ]
+     ],
+     "fill": "$leaf",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       9.0,
+       -0.0
+      ],
+      [
+       31.0,
+       -33.6
+      ],
+      [
+       33.7,
+       -31.1
+      ],
+      [
+       16.4,
+       1.0
+      ]
+     ],
+     "fill": "$leaf.shade",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "roots",
+   "std": "stem_1",
+   "z": 10,
+   "lag": 0.21
+  },
+  {
+   "id": "b3_s2",
+   "joint": [
+    30.977890214400773,
+    -33.64
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       24.2,
+       -30.9
+      ],
+      [
+       28.2,
+       -36.2
+      ],
+      [
+       67.0,
+       -67.3
+      ],
+      [
+       33.7,
+       -31.1
+      ],
+      [
+       31.1,
+       -26.3
+      ]
+     ],
+     "fill": "$leaf",
+     "smooth": false
+    }
+   ],
+   "parent": "b3_s1",
+   "std": "stem_2",
+   "z": 11,
+   "lag": 0.21
+  }
+ ],
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "simple",
+  "id": "grass",
+  "name": "grass",
+  "group": "animals_nature",
+  "subgroup": "plant-other",
+  "tags": [
+   "grass",
+   "lawn",
+   "meadow",
+   "plant",
+   "nature"
+  ],
+  "kind": "plant",
+  "template": "plant",
+  "size_cm": 30,
+  "drawn": "side",
+  "main": "leaf",
+  "tier": 1,
+  "aliases": [
+   "grass tuft",
+   "tuft of grass",
+   "tuft"
+  ]
+ },
+ "description": "Simple tuft of grass, side view: four tapered blades fanning from one still base; each blade a stem chain (stem_1 .. stem_3) that bends as it sways, a little lag per blade for a ripple.",
+ "units": 2
+}

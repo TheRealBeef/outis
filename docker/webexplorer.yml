@@ -1,0 +1,72 @@
+# WebExplorer, the hardened page/PDF reader, as its own container.
+#   COMPOSE_FILE=docker-compose.yml:docker/webexplorer.yml
+#   WEBEXPLORER_TOKEN=<openssl rand -hex 32>
+# Setup and firewall: README.md. Not with docker/host-network.yml or AUTH_ENABLED=false.
+services:
+  outis:
+    networks: [default, webexplorer]
+    environment:
+      - WEBEXPLORER_URL=${WEBEXPLORER_URL:-http://webexplorer:8000}
+      - WEBEXPLORER_TOKEN=${WEBEXPLORER_TOKEN:?set WEBEXPLORER_TOKEN}
+
+  webexplorer:
+    image: ${WEBEXPLORER_IMAGE:-outis-webexplorer:local}
+    build:
+      context: .
+      dockerfile: docker/webexplorer.Dockerfile
+    environment:
+      - WEBEXPLORER_TOKEN=${WEBEXPLORER_TOKEN:?set WEBEXPLORER_TOKEN}
+      - WEBEXPLORER_ARCHIVE=${WEBEXPLORER_ARCHIVE:-1}
+      - WEBEXPLORER_MAX_CONCURRENCY=${WEBEXPLORER_MAX_CONCURRENCY:-4}
+      # JavaScript rendering (headless Chromium, one at a time).
+      - WEBEXPLORER_RENDER=${WEBEXPLORER_RENDER:-1}
+      - WEBEXPLORER_RENDER_CONCURRENCY=${WEBEXPLORER_RENDER_CONCURRENCY:-1}
+      - WEBEXPLORER_RENDER_MEMORY_MB=${WEBEXPLORER_RENDER_MEMORY_MB:-700}
+      # make_video animation frames drawn by Chromium (frames.py); one browser per worker, ~0.75 GB
+      # each at 1080p: set workers to the CPUs given.
+      - WEBEXPLORER_FRAMES=${WEBEXPLORER_FRAMES:-1}
+      - WEBEXPLORER_FRAMES_WORKERS=${WEBEXPLORER_FRAMES_WORKERS:-2}
+    # Public resolvers: the firewall drops LAN/tailnet DNS servers for this subnet.
+    dns: ["${WEBEXPLORER_DNS1:-1.1.1.1}", "${WEBEXPLORER_DNS2:-9.9.9.9}"]
+    volumes:
+      - webexplorer-cache:/data
+    read_only: true
+    tmpfs:
+      - /tmp:size=1g            # browser profiles + shm
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    # Room for one Chromium render (capped at WEBEXPLORER_RENDER_MEMORY_MB) next to the static
+    # fetches; Chromium runs many threads (was 768m / 128). init reaps the browser's children.  + two
+    # warm frame browsers (~1.5 GB at 1080p; closed after 120 s idle)
+    mem_limit: ${WEBEXPLORER_MEM_LIMIT:-3g}
+    cpus: ${WEBEXPLORER_CPUS:-2}
+    pids_limit: 512
+    init: true
+    networks:
+      webexplorer:
+        ipv4_address: ${WEBEXPLORER_INTERNAL_IP:-172.30.97.10}
+      webexplorer-egress:
+        ipv4_address: ${WEBEXPLORER_EGRESS_IP:-172.30.98.10}
+    healthcheck:
+      test: ["CMD", "python", "-c", "import json,sys,urllib.request; r=urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=5); sys.exit(0 if json.load(r).get('status') == 'ok' else 1)"]
+      interval: 30s
+      timeout: 6s
+      retries: 3
+      start_period: 15s
+    restart: unless-stopped
+
+networks:
+  webexplorer:
+    internal: true
+    ipam:
+      config:
+        - subnet: ${WEBEXPLORER_INTERNAL_SUBNET:-172.30.97.0/24}
+  webexplorer-egress:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: ${WEBEXPLORER_EGRESS_SUBNET:-172.30.98.0/24}
+
+volumes:
+  webexplorer-cache:

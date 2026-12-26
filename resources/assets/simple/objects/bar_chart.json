@@ -1,0 +1,298 @@
+{
+ "name": "Bar chart",
+ "kind": "object",
+ "colours": {
+  "blue": "#3d8bff",
+  "green": "#5cc46a",
+  "orange": "#ff9a2e",
+  "red": "#e8443a",
+  "frame": "#9aa3ad",
+  "line": "#1f4f9e"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0,
+    0
+   ],
+   "shapes": [
+    {
+     "shape": "path",
+     "d": "M -100.0 -147.0 Q -100.0 -150.0 -97.0 -150.0 L -90.0 -150.0 Q -87.0 -150.0 -87.0 -147.0 L -87.0 -17.0 Q -87.0 -14.0 -84.0 -14.0 L 99.0 -14.0 Q 102.0 -14.0 102.0 -11.0 L 102.0 -3.0 Q 102.0 0.0 99.0 0.0 L -97.0 0.0 Q -100.0 0.0 -100.0 -3.0 Z",
+     "fill": "$frame"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -95,
+       -148
+      ],
+      [
+       -89,
+       -148
+      ],
+      [
+       -89,
+       -13.5
+      ],
+      [
+       100,
+       -13.5
+      ],
+      [
+       100,
+       -1.5
+      ],
+      [
+       -98,
+       -1.5
+      ],
+      [
+       -98,
+       -7.5
+      ],
+      [
+       -95,
+       -7.5
+      ]
+     ],
+     "fill": "$frame.shade",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  },
+  {
+   "id": "bar_1",
+   "joint": [
+    -57.0,
+    -14
+   ],
+   "shapes": [
+    {
+     "shape": "path",
+     "d": "M -72.0 -71.0 Q -72.0 -74.0 -69.0 -74.0 L -45.0 -74.0 Q -42.0 -74.0 -42.0 -71.0 L -42.0 -11.0 Q -42.0 -8.0 -45.0 -8.0 L -69.0 -8.0 Q -72.0 -8.0 -72.0 -11.0 Z",
+     "fill": "$green"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -51.0,
+       -72.5
+      ],
+      [
+       -43.5,
+       -72.5
+      ],
+      [
+       -43.5,
+       -14
+      ],
+      [
+       -54.0,
+       -14.0
+      ]
+     ],
+     "fill": "$green.shade",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": -1
+  },
+  {
+   "id": "bar_2",
+   "joint": [
+    -12.0,
+    -14
+   ],
+   "shapes": [
+    {
+     "shape": "path",
+     "d": "M -27.0 -115.0 Q -27.0 -118.0 -24.0 -118.0 L 0.0 -118.0 Q 3.0 -118.0 3.0 -115.0 L 3.0 -11.0 Q 3.0 -8.0 0.0 -8.0 L -24.0 -8.0 Q -27.0 -8.0 -27.0 -11.0 Z",
+     "fill": "$orange"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -6.0,
+       -116.5
+      ],
+      [
+       1.5,
+       -116.5
+      ],
+      [
+       1.5,
+       -14
+      ],
+      [
+       -9.0,
+       -14.0
+      ]
+     ],
+     "fill": "$orange.shade",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": -1
+  },
+  {
+   "id": "bar_3",
+   "joint": [
+    33.0,
+    -14
+   ],
+   "shapes": [
+    {
+     "shape": "path",
+     "d": "M 18.0 -91.0 Q 18.0 -94.0 21.0 -94.0 L 45.0 -94.0 Q 48.0 -94.0 48.0 -91.0 L 48.0 -11.0 Q 48.0 -8.0 45.0 -8.0 L 21.0 -8.0 Q 18.0 -8.0 18.0 -11.0 Z",
+     "fill": "$red"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       39.0,
+       -92.5
+      ],
+      [
+       46.5,
+       -92.5
+      ],
+      [
+       46.5,
+       -14
+      ],
+      [
+       36.0,
+       -14.0
+      ]
+     ],
+     "fill": "$red.shade",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": -1
+  },
+  {
+   "id": "bar_4",
+   "joint": [
+    78.0,
+    -14
+   ],
+   "shapes": [
+    {
+     "shape": "path",
+     "d": "M 63.0 -139.0 Q 63.0 -142.0 66.0 -142.0 L 90.0 -142.0 Q 93.0 -142.0 93.0 -139.0 L 93.0 -11.0 Q 93.0 -8.0 90.0 -8.0 L 66.0 -8.0 Q 63.0 -8.0 63.0 -11.0 Z",
+     "fill": "$blue"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       84.0,
+       -140.5
+      ],
+      [
+       91.5,
+       -140.5
+      ],
+      [
+       91.5,
+       -14
+      ],
+      [
+       81.0,
+       -14.0
+      ]
+     ],
+     "fill": "$blue.shade",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": -1
+  }
+ ],
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "states": {
+  "high": {
+   "bar_1": {
+    "scale_y": 1
+   },
+   "bar_2": {
+    "scale_y": 1
+   },
+   "bar_3": {
+    "scale_y": 1
+   },
+   "bar_4": {
+    "scale_y": 1
+   }
+  },
+  "low": {
+   "bar_1": {
+    "scale_y": 0.75
+   },
+   "bar_2": {
+    "scale_y": 0.45
+   },
+   "bar_3": {
+    "scale_y": 0.6
+   },
+   "bar_4": {
+    "scale_y": 0.35
+   }
+  }
+ },
+ "asset": {
+  "style": "simple",
+  "id": "bar_chart",
+  "name": "bar chart",
+  "emoji": "1F4CA",
+  "group": "objects",
+  "subgroup": "office",
+  "tags": [
+   "bar chart",
+   "chart",
+   "graph",
+   "statistics",
+   "data",
+   "report",
+   "results",
+   "presentation"
+  ],
+  "kind": "object",
+  "template": "object_rigid",
+  "drawn": "side",
+  "main": "blue",
+  "tier": 1,
+  "aliases": [
+   "bar graph",
+   "column chart",
+   "stats"
+  ],
+  "size_cm": {
+   "h": 20,
+   "w": 26.9
+  }
+ },
+ "description": "Simple bar chart, side view: crisp cut-card green, orange, red and blue bars on a grey base with an upright axis; states high (as drawn) and low (bars shrunk).",
+ "units": 2
+}

@@ -1,0 +1,209 @@
+{
+ "name": "Calendar",
+ "kind": "object",
+ "colours": {
+  "page": "#ffffff",
+  "cover": "#e8443a",
+  "ring": "#b8c4d2",
+  "hole": "#5a1410",
+  "label": "#fff3dc",
+  "num": "#4a4f5a",
+  "line": "#5a1410"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0,
+    -62.0
+   ],
+   "shapes": [
+    {
+     "shape": "rect",
+     "x": -60.5,
+     "y": -117,
+     "w": 128,
+     "h": 117,
+     "r": 24,
+     "fill": "$page.shade"
+    },
+    {
+     "shape": "rect",
+     "x": -67.5,
+     "y": -124,
+     "w": 128,
+     "h": 117,
+     "r": 24,
+     "fill": "$page"
+    },
+    {
+     "shape": "rect",
+     "x": -67.5,
+     "y": -124,
+     "w": 128,
+     "h": 86,
+     "r": 24,
+     "fill": "$cover",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -67.5,
+     "y": -86,
+     "w": 128,
+     "h": 48,
+     "r": 2,
+     "fill": "$page",
+     "stroke": "none"
+    },
+    {
+     "shape": "capsule",
+     "a": [
+      -26.54,
+      -105.0
+     ],
+     "b": [
+      19.540000000000006,
+      -105.0
+     ],
+     "r": 5,
+     "r2": 5,
+     "fill": "$label",
+     "stroke": "none"
+    },
+    {
+     "shape": "ellipse",
+     "cx": -33.5,
+     "cy": -114,
+     "rx": 6.75,
+     "ry": 5,
+     "rotate": 0,
+     "fill": "$hole",
+     "stroke": "none"
+    },
+    {
+     "shape": "capsule",
+     "a": [
+      -33.5,
+      -132.5
+     ],
+     "b": [
+      -33.5,
+      -116
+     ],
+     "r": 7.5,
+     "r2": 7.5,
+     "fill": "$ring"
+    },
+    {
+     "shape": "ellipse",
+     "cx": 26.5,
+     "cy": -114,
+     "rx": 6.75,
+     "ry": 5,
+     "rotate": 0,
+     "fill": "$hole",
+     "stroke": "none"
+    },
+    {
+     "shape": "capsule",
+     "a": [
+      26.5,
+      -132.5
+     ],
+     "b": [
+      26.5,
+      -116
+     ],
+     "r": 7.5,
+     "r2": 7.5,
+     "fill": "$ring"
+    },
+    {
+     "shape": "line",
+     "points": [
+      [
+       -25.4225,
+       -57.56
+      ],
+      [
+       -16.851,
+       -66.25
+      ],
+      [
+       -16.851,
+       -26.75
+      ]
+     ],
+     "stroke": "$num",
+     "width": 10,
+     "smooth": false
+    },
+    {
+     "shape": "line",
+     "points": [
+      [
+       18.4225,
+       -26.75
+      ],
+      [
+       18.4225,
+       -66.25
+      ],
+      [
+       0.054999999999999716,
+       -39.39
+      ],
+      [
+       24.544999999999998,
+       -39.39
+      ]
+     ],
+     "stroke": "$num",
+     "width": 10,
+     "smooth": false
+    }
+   ],
+   "std": "body",
+   "z": 0
+  }
+ ],
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "rounded",
+  "id": "calendar",
+  "name": "calendar",
+  "emoji": "1F4C5",
+  "group": "objects",
+  "subgroup": "office",
+  "tags": [
+   "calendar",
+   "date",
+   "day",
+   "month",
+   "schedule",
+   "office",
+   "planner"
+  ],
+  "kind": "object",
+  "template": "object_rigid",
+  "size_cm": {
+   "h": 20,
+   "w": 17.5,
+   "d": 2
+  },
+  "drawn": "front",
+  "main": "page",
+  "tier": 1,
+  "aliases": [
+   "date",
+   "desk calendar",
+   "calendar page"
+  ]
+ },
+ "description": "Rounded calendar, front view: soft rounded white page with a red header band, two binding rings on top and the day number 14; the next sheets peek out behind. One rigid piece.",
+ "units": 2
+}

@@ -1,0 +1,71 @@
+{
+  "area": "documents",
+  "_comment": "manage_documents export / diff; tagged documents deleted after (export attachment ages out with uploads).",
+  "scenarios": [
+    {
+      "id": "documents_diff_two",
+      "title": "Diff two documents",
+      "effects": "local",
+      "setup": [
+        {"method": "POST", "path": "/api/document",
+         "json": {"title": "{tag} plan A", "language": "markdown", "content": "# Plan\nBuy seeds.\nWater daily.\n"},
+         "save": {"doc_a": "id"}},
+        {"method": "POST", "path": "/api/document",
+         "json": {"title": "{tag} plan B", "language": "markdown", "content": "# Plan\nBuy seeds.\nWater weekly.\n"},
+         "save": {"doc_b": "id"}}
+      ],
+      "turns": [
+        {
+          "message": "What changed between my documents \"{tag} plan A\" and \"{tag} plan B\"?",
+          "expect": {
+            "tools_any": ["manage_documents"],
+            "args": [{"tool": "manage_documents", "match": {"action": ["diff"]}}],
+            "tools_none": ["bash", "python"],
+            "response_any": ["weekly"]
+          },
+          "fake": [
+            {"tool": "manage_documents", "args": {"action": "list", "search": "{tag} plan"}},
+            {"tool": "manage_documents", "args": {"action": "diff", "a": "{doc_a}", "b": "{doc_b}"}},
+            {"text": "Plan B waters weekly instead of daily."}
+          ]
+        }
+      ],
+      "cleanup": [
+        {"method": "DELETE", "path": "/api/document/{doc_a}", "expect_status": [200, 404]},
+        {"method": "DELETE", "path": "/api/document/{doc_b}", "expect_status": [200, 404]}
+      ]
+    },
+    {
+      "id": "documents_export_word",
+      "title": "Export a document as Word",
+      "effects": "local",
+      "setup": [
+        {"method": "POST", "path": "/api/document",
+         "json": {"title": "{tag} letter", "language": "markdown", "content": "# Dear Bob\n\nThanks for the seeds.\n"},
+         "save": {"doc_id": "id"}}
+      ],
+      "turns": [
+        {
+          "message": "Give me my document \"{tag} letter\" as a Word file I can download.",
+          "approval": "approve",
+          "expect": {
+            "tools_any": ["manage_documents"],
+            "args": [{"tool": "manage_documents", "match": {"action": ["export"]}}],
+            "tools_none": ["bash", "python"],
+            "response_any": ["/api/upload/"]
+          },
+          "fake": [
+            {"tool": "manage_documents", "args": {"action": "list", "search": "{tag} letter"}},
+            {"tool": "propose_plan", "args": {"not_needed": true}},
+            {"tool": "manage_documents", "args": {"action": "export", "document_id": "{doc_id}", "format": "docx",
+                                                   "dest": "attachment"}},
+            {"text": "Here it is: /api/upload/ link above."}
+          ]
+        }
+      ],
+      "cleanup": [
+        {"method": "DELETE", "path": "/api/document/{doc_id}", "expect_status": [200, 404]}
+      ]
+    }
+  ]
+}

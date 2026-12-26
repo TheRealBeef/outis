@@ -1,0 +1,647 @@
+{
+ "name": "Book",
+ "kind": "object",
+ "colours": {
+  "cover": "#e8443a",
+  "pages": "#fff3dc",
+  "gold": "#ffd23f",
+  "line": "#8e2a22"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0.0,
+    0.0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -69.0,
+       0.0
+      ],
+      [
+       97.0,
+       0.0
+      ],
+      [
+       97.0,
+       -32.0
+      ],
+      [
+       69.0,
+       -90.0
+      ],
+      [
+       -97.0,
+       -90.0
+      ],
+      [
+       -97.0,
+       -58.0
+      ]
+     ],
+     "fill": "$pages",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       97.0,
+       0
+      ],
+      [
+       97.0,
+       -8
+      ],
+      [
+       -69.0,
+       -8
+      ],
+      [
+       -97.0,
+       -66.0
+      ],
+      [
+       -97.0,
+       -58.0
+      ],
+      [
+       -69.0,
+       0
+      ]
+     ],
+     "fill": "$cover",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -91.96,
+       -47.56
+      ],
+      [
+       -91.96,
+       -79.56
+      ],
+      [
+       -97.0,
+       -90.0
+      ],
+      [
+       -97.0,
+       -58.0
+      ]
+     ],
+     "fill": "$cover",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -69.0,
+       -8.0
+      ],
+      [
+       97.0,
+       -8.0
+      ],
+      [
+       97.0,
+       -32.0
+      ],
+      [
+       -69.0,
+       -32.0
+      ]
+     ],
+     "fill": "$pages.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -89.5,
+       -84.78
+      ],
+      [
+       66.54,
+       -84.78
+      ],
+      [
+       64.02,
+       -90.0
+      ],
+      [
+       -92.02,
+       -90.0
+      ]
+     ],
+     "fill": "$pages.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       42.7,
+       -31
+      ],
+      [
+       51.7,
+       -31
+      ],
+      [
+       51.7,
+       -14
+      ],
+      [
+       47.2,
+       -18.95
+      ],
+      [
+       42.7,
+       -14
+      ]
+     ],
+     "fill": "$cover",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  },
+  {
+   "id": "spine",
+   "joint": [
+    -14.0,
+    -90
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -87.04,
+       -99
+      ],
+      [
+       52.4,
+       -99
+      ],
+      [
+       52.4,
+       -90
+      ],
+      [
+       -87.04,
+       -90
+      ]
+     ],
+     "fill": "$cover",
+     "smooth": false
+    }
+   ],
+   "parent": "body",
+   "z": -2
+  },
+  {
+   "id": "half",
+   "joint": [
+    -14.0,
+    -90
+   ],
+   "shapes": [],
+   "parent": "body",
+   "z": -1,
+   "swaps": {
+    "open": {
+     "shapes": [
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -97.0,
+         -58
+        ],
+        [
+         69.0,
+         -58
+        ],
+        [
+         69.0,
+         -90
+        ],
+        [
+         41.0,
+         -148
+        ],
+        [
+         -125.0,
+         -148
+        ],
+        [
+         -125.0,
+         -116
+        ]
+       ],
+       "fill": "$cover",
+       "smooth": false
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -91.19,
+         -90.0
+        ],
+        [
+         63.19,
+         -90.0
+        ],
+        [
+         37.43,
+         -143.36
+        ],
+        [
+         -116.95,
+         -143.36
+        ]
+       ],
+       "fill": "$pages",
+       "smooth": false,
+       "stroke": "none"
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -97.0,
+         -66.0
+        ],
+        [
+         -97.0,
+         -90.0
+        ],
+        [
+         -122.76,
+         -143.36
+        ],
+        [
+         -122.76,
+         -119.36
+        ]
+       ],
+       "fill": "$pages",
+       "smooth": false,
+       "stroke": "none"
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -91.19,
+         -90.0
+        ],
+        [
+         63.19,
+         -90.0
+        ],
+        [
+         60.95,
+         -94.64
+        ],
+        [
+         -93.43,
+         -94.64
+        ]
+       ],
+       "fill": "$pages.shade",
+       "smooth": false,
+       "stroke": "none"
+      }
+     ]
+    },
+    "shut": {
+     "shapes": []
+    }
+   }
+  },
+  {
+   "id": "lid",
+   "joint": [
+    -14.0,
+    -90
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -69.0,
+       -30.0
+      ],
+      [
+       97.0,
+       -30.0
+      ],
+      [
+       97.0,
+       -40.0
+      ],
+      [
+       69.0,
+       -98.0
+      ],
+      [
+       -97.0,
+       -98.0
+      ],
+      [
+       -97.0,
+       -88.0
+      ]
+     ],
+     "fill": "$cover",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       33.92,
+       -40.0
+      ],
+      [
+       97.0,
+       -40
+      ],
+      [
+       79.64,
+       -75.96
+      ]
+     ],
+     "fill": "$cover.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -69.0,
+       -30.0
+      ],
+      [
+       97.0,
+       -30.0
+      ],
+      [
+       97.0,
+       -40.0
+      ],
+      [
+       -69.0,
+       -40.0
+      ]
+     ],
+     "fill": "$cover.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -27.6,
+       -57.4
+      ],
+      [
+       38.8,
+       -57.4
+      ],
+      [
+       28.72,
+       -78.28
+      ],
+      [
+       -37.68,
+       -78.28
+      ]
+     ],
+     "fill": "$gold",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "std": "lid",
+   "z": 2,
+   "swaps": {
+    "down": {
+     "shapes": [
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -69.0,
+         -150.0
+        ],
+        [
+         97.0,
+         -150.0
+        ],
+        [
+         97.0,
+         -140.0
+        ],
+        [
+         69.0,
+         -82.0
+        ],
+        [
+         -97.0,
+         -82.0
+        ],
+        [
+         -97.0,
+         -92.0
+        ]
+       ],
+       "fill": "$cover",
+       "smooth": false
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         33.92,
+         -140.0
+        ],
+        [
+         97.0,
+         -140.0
+        ],
+        [
+         79.64,
+         -104.04
+        ]
+       ],
+       "fill": "$cover.shade",
+       "smooth": false,
+       "stroke": "none"
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -69.0,
+         -150.0
+        ],
+        [
+         97.0,
+         -150.0
+        ],
+        [
+         97.0,
+         -140.0
+        ],
+        [
+         -69.0,
+         -140.0
+        ]
+       ],
+       "fill": "$cover.shade",
+       "smooth": false,
+       "stroke": "none"
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -27.6,
+         -122.6
+        ],
+        [
+         38.8,
+         -122.6
+        ],
+        [
+         28.72,
+         -101.72
+        ],
+        [
+         -37.68,
+         -101.72
+        ]
+       ],
+       "fill": "$gold",
+       "smooth": false,
+       "stroke": "none"
+      }
+     ]
+    },
+    "open": {
+     "shapes": []
+    }
+   }
+  }
+ ],
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "simple",
+  "id": "book",
+  "name": "book",
+  "emoji": "1F4D5",
+  "group": "objects",
+  "subgroup": "book-paper",
+  "tags": [
+   "book",
+   "closed book",
+   "hardback",
+   "reading",
+   "read",
+   "study",
+   "school",
+   "library",
+   "novel"
+  ],
+  "kind": "object",
+  "template": "object_hinged",
+  "size_cm": {
+   "h": 13
+  },
+  "drawn": "three_quarter",
+  "main": "cover",
+  "tier": 1,
+  "aliases": [
+   "closed book",
+   "red book",
+   "hardback",
+   "open book"
+  ]
+ },
+ "views": {
+  "three_quarter": {}
+ },
+ "states": {
+  "closed": {
+   "lid": {
+    "swap": "down",
+    "scale_y": -1.0
+   },
+   "half": {
+    "swap": "shut",
+    "scale_y": -1.0
+   }
+  },
+  "open": {
+   "lid": {
+    "swap": "open",
+    "scale_y": 1
+   },
+   "half": {
+    "swap": "open",
+    "scale_y": 1
+   }
+  }
+ },
+ "variants": {
+  "colour": {
+   "green": {
+    "colours": {
+     "cover": "#5cc46a",
+     "line": "#2f6e38"
+    }
+   },
+   "blue": {
+    "colours": {
+     "cover": "#3d8bff",
+     "line": "#25549a"
+    }
+   },
+   "orange": {
+    "colours": {
+     "cover": "#ff9a2e",
+     "line": "#94521a"
+    }
+   }
+  }
+ },
+ "description": "Simple closed hardback book lying flat, cover up, spine at the back, three-quarter view from the front: a crisp cut-card book with straight-chord shade; red cover, cream pages, gold label, bookmark ribbon; states closed and open (the cover swings back over the spine and lies flat: two page spreads); colour variants green, blue, orange.",
+ "units": 2
+}

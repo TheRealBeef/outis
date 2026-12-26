@@ -1,0 +1,888 @@
+{
+ "name": "Wrapped gift",
+ "kind": "object",
+ "colours": {
+  "paper": "#e8443a",
+  "ribbon": "#ffd23f",
+  "inside": "#8a2a22",
+  "line": "#8a2620"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0.0,
+    0.0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -74.8,
+       0.0
+      ],
+      [
+       41.2,
+       0.0
+      ],
+      [
+       74.8,
+       -30.8
+      ],
+      [
+       74.8,
+       -110.8
+      ],
+      [
+       -41.2,
+       -110.8
+      ],
+      [
+       -74.8,
+       -80.0
+      ]
+     ],
+     "fill": "$paper",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       41.2,
+       0.0
+      ],
+      [
+       74.8,
+       -30.8
+      ],
+      [
+       74.8,
+       -110.8
+      ],
+      [
+       41.2,
+       -80.0
+      ]
+     ],
+     "fill": "$paper.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -22.6,
+       0.0
+      ],
+      [
+       41.2,
+       0.0
+      ],
+      [
+       41.2,
+       -56.0
+      ]
+     ],
+     "fill": "$paper.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -25.8,
+       0.0
+      ],
+      [
+       -7.8,
+       0.0
+      ],
+      [
+       -7.8,
+       -80.0
+      ],
+      [
+       -25.8,
+       -80.0
+      ]
+     ],
+     "fill": "$ribbon",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       52.6,
+       -10.45
+      ],
+      [
+       63.4,
+       -20.35
+      ],
+      [
+       63.4,
+       -100.35
+      ],
+      [
+       52.6,
+       -90.45
+      ]
+     ],
+     "fill": "$ribbon.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -65.15,
+       -82.46
+      ],
+      [
+       36.93,
+       -82.46
+      ],
+      [
+       65.15,
+       -108.34
+      ],
+      [
+       -36.93,
+       -108.34
+      ]
+     ],
+     "fill": "$inside",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "std": "body",
+   "z": 0,
+   "swaps": {
+    "side": {
+     "shapes": [
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -54.0,
+         -95.4
+        ],
+        [
+         54.0,
+         -95.4
+        ],
+        [
+         54.0,
+         0.0
+        ],
+        [
+         -54.0,
+         0.0
+        ]
+       ],
+       "fill": "$paper",
+       "smooth": false
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         54.0,
+         -66.78
+        ],
+        [
+         54.0,
+         0.0
+        ],
+        [
+         -5.4,
+         0.0
+        ]
+       ],
+       "fill": "$paper.shade",
+       "smooth": false,
+       "stroke": "none"
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -9.0,
+         -94.4
+        ],
+        [
+         9.0,
+         -94.4
+        ],
+        [
+         9.0,
+         -1.0
+        ],
+        [
+         -9.0,
+         -1.0
+        ]
+       ],
+       "fill": "$ribbon",
+       "smooth": false,
+       "stroke": "none"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "lid",
+   "joint": [
+    -81.2,
+    -55.8
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -81.2,
+       -55.8
+      ],
+      [
+       42.8,
+       -55.8
+      ],
+      [
+       81.2,
+       -91.0
+      ],
+      [
+       81.2,
+       -115.0
+      ],
+      [
+       -42.8,
+       -115.0
+      ],
+      [
+       -81.2,
+       -79.8
+      ]
+     ],
+     "fill": "$paper",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       42.8,
+       -55.8
+      ],
+      [
+       81.2,
+       -91.0
+      ],
+      [
+       81.2,
+       -115.0
+      ],
+      [
+       42.8,
+       -79.8
+      ]
+     ],
+     "fill": "$paper.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -28.2,
+       -55.8
+      ],
+      [
+       -10.2,
+       -55.8
+      ],
+      [
+       -10.2,
+       -79.8
+      ],
+      [
+       -28.2,
+       -79.8
+      ]
+     ],
+     "fill": "$ribbon",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       56.6,
+       -68.45
+      ],
+      [
+       67.4,
+       -78.35
+      ],
+      [
+       67.4,
+       -102.35
+      ],
+      [
+       56.6,
+       -92.45
+      ]
+     ],
+     "fill": "$ribbon.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -28.2,
+       -79.8
+      ],
+      [
+       -10.2,
+       -79.8
+      ],
+      [
+       28.2,
+       -115.0
+      ],
+      [
+       10.2,
+       -115.0
+      ]
+     ],
+     "fill": "$ribbon",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -67.4,
+       -92.45
+      ],
+      [
+       56.6,
+       -92.45
+      ],
+      [
+       67.4,
+       -102.35
+      ],
+      [
+       -56.6,
+       -102.35
+      ]
+     ],
+     "fill": "$ribbon",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "std": "lid",
+   "z": 2,
+   "swaps": {
+    "side": {
+     "shapes": []
+    }
+   }
+  },
+  {
+   "id": "bow",
+   "joint": [
+    -0.0,
+    -97.4
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -3.0,
+       -100.4
+      ],
+      [
+       -20.900000000000002,
+       -126.96000000000001
+      ],
+      [
+       -38.0,
+       -116.4
+      ],
+      [
+       -36.0,
+       -105.76
+      ],
+      [
+       -19.0,
+       -99.4
+      ],
+      [
+       -3.0,
+       -96.4
+      ]
+     ],
+     "fill": "$ribbon",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -20.900000000000002,
+       -116.4
+      ],
+      [
+       -33.0,
+       -114.12
+      ],
+      [
+       -32.0,
+       -108.80000000000001
+      ],
+      [
+       -19.0,
+       -107.28
+      ]
+     ],
+     "fill": "$ribbon.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       3.0,
+       -100.4
+      ],
+      [
+       20.900000000000002,
+       -126.96000000000001
+      ],
+      [
+       38.0,
+       -116.4
+      ],
+      [
+       36.0,
+       -105.76
+      ],
+      [
+       19.0,
+       -99.4
+      ],
+      [
+       3.0,
+       -96.4
+      ]
+     ],
+     "fill": "$ribbon",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       20.900000000000002,
+       -116.4
+      ],
+      [
+       33.0,
+       -114.12
+      ],
+      [
+       32.0,
+       -108.80000000000001
+      ],
+      [
+       19.0,
+       -107.28
+      ]
+     ],
+     "fill": "$ribbon.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -7.0,
+       -109.4
+      ],
+      [
+       7.0,
+       -109.4
+      ],
+      [
+       7.0,
+       -95.4
+      ],
+      [
+       -7.0,
+       -95.4
+      ]
+     ],
+     "fill": "$ribbon",
+     "smooth": false
+    }
+   ],
+   "parent": "lid",
+   "z": 3,
+   "swaps": {
+    "side": {
+     "shapes": []
+    }
+   }
+  },
+  {
+   "id": "hinge_side",
+   "joint": [
+    -58.0,
+    -73.4
+   ],
+   "shapes": [],
+   "parent": "body",
+   "z": 2,
+   "swaps": {
+    "side": {
+     "shapes": []
+    }
+   }
+  },
+  {
+   "id": "lid_side",
+   "joint": [
+    -58.0,
+    -73.4
+   ],
+   "shapes": [],
+   "parent": "hinge_side",
+   "z": 2,
+   "swaps": {
+    "side": {
+     "shapes": [
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -58.0,
+         -97.4
+        ],
+        [
+         58.0,
+         -97.4
+        ],
+        [
+         58.0,
+         -73.4
+        ],
+        [
+         -58.0,
+         -73.4
+        ]
+       ],
+       "fill": "$paper",
+       "smooth": false
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -9.0,
+         -96.4
+        ],
+        [
+         9.0,
+         -96.4
+        ],
+        [
+         9.0,
+         -74.4
+        ],
+        [
+         -9.0,
+         -74.4
+        ]
+       ],
+       "fill": "$ribbon",
+       "smooth": false,
+       "stroke": "none"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "bow_side",
+   "joint": [
+    0.0,
+    -97.4
+   ],
+   "shapes": [],
+   "parent": "lid_side",
+   "z": 3,
+   "swaps": {
+    "side": {
+     "shapes": [
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -3.0,
+         -100.4
+        ],
+        [
+         -17.765,
+         -123.426
+        ],
+        [
+         -32.3,
+         -113.55000000000001
+        ],
+        [
+         -30.299999999999997,
+         -104.506
+        ],
+        [
+         -16.15,
+         -99.4
+        ],
+        [
+         -3.0,
+         -96.4
+        ]
+       ],
+       "fill": "$ribbon",
+       "smooth": false
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -17.765,
+         -113.55000000000001
+        ],
+        [
+         -27.299999999999997,
+         -111.61200000000001
+        ],
+        [
+         -26.299999999999997,
+         -107.09
+        ],
+        [
+         -16.15,
+         -105.798
+        ]
+       ],
+       "fill": "$ribbon.shade",
+       "smooth": false,
+       "stroke": "none"
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         3.0,
+         -100.4
+        ],
+        [
+         17.765,
+         -123.426
+        ],
+        [
+         32.3,
+         -113.55000000000001
+        ],
+        [
+         30.299999999999997,
+         -104.506
+        ],
+        [
+         16.15,
+         -99.4
+        ],
+        [
+         3.0,
+         -96.4
+        ]
+       ],
+       "fill": "$ribbon",
+       "smooth": false
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         17.765,
+         -113.55000000000001
+        ],
+        [
+         27.299999999999997,
+         -111.61200000000001
+        ],
+        [
+         26.299999999999997,
+         -107.09
+        ],
+        [
+         16.15,
+         -105.798
+        ]
+       ],
+       "fill": "$ribbon.shade",
+       "smooth": false,
+       "stroke": "none"
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -7.0,
+         -109.4
+        ],
+        [
+         7.0,
+         -109.4
+        ],
+        [
+         7.0,
+         -95.4
+        ],
+        [
+         -7.0,
+         -95.4
+        ]
+       ],
+       "fill": "$ribbon",
+       "smooth": false
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "simple",
+  "id": "wrapped_gift",
+  "name": "wrapped gift",
+  "emoji": "1F381",
+  "group": "activities",
+  "subgroup": "event",
+  "tags": [
+   "wrapped gift",
+   "gift",
+   "present",
+   "box",
+   "ribbon",
+   "bow",
+   "birthday",
+   "christmas",
+   "party"
+  ],
+  "kind": "prop",
+  "template": "object_hinged",
+  "size_cm": {
+   "h": 30
+  },
+  "drawn": "three_quarter",
+  "main": "paper",
+  "tier": 1,
+  "aliases": [
+   "present",
+   "gift box"
+  ]
+ },
+ "views": {
+  "three_quarter": {},
+  "side": {
+   "body": {
+    "swap": "side"
+   },
+   "lid": {
+    "swap": "side"
+   },
+   "bow": {
+    "swap": "side"
+   },
+   "lid_side": {
+    "swap": "side"
+   },
+   "bow_side": {
+    "swap": "side"
+   }
+  }
+ },
+ "states": {
+  "closed": {
+   "lid": {
+    "rotate": 0,
+    "y": 0.0
+   },
+   "hinge_side": {
+    "rotate": 0,
+    "y": 0.0
+   }
+  },
+  "open": {
+   "lid": {
+    "rotate": -24,
+    "y": -0.15753
+   },
+   "hinge_side": {
+    "rotate": 0,
+    "y": 0.0
+   }
+  },
+  "closed@side": {
+   "lid": {
+    "rotate": 0,
+    "y": 0.0,
+    "swap": "side"
+   },
+   "hinge_side": {
+    "rotate": 0,
+    "y": 0.0
+   }
+  },
+  "open@side": {
+   "lid": {
+    "rotate": 0,
+    "y": 0.0,
+    "swap": "side"
+   },
+   "hinge_side": {
+    "rotate": -24,
+    "y": -0.15753
+   }
+  }
+ },
+ "description": "Simple wrapped gift: a red box with a gold ribbon cross and a bow on its lid, three-quarter view from a little above; side view; states closed and open (the lid pops up and tips back, the dark inside shows).",
+ "units": 2
+}

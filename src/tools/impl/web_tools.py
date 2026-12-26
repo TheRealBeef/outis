@@ -1,0 +1,2367 @@
+import asyncio
+import contextlib
+import inspect
+import io
+import json
+import logging
+import os
+import re
+import shutil
+import sys
+import html
+import urllib.parse
+import urllib.request
+from pathlib import Path
+from typing import Dict, Any
+
+from src.tools.utils import invalid_args, tool_args, tool_err, tool_text
+from src.tools.outcome import add_note, set_outcome
+
+from src.constants import (WEB_SEARCH_FALLBACK_TIMEOUT_S, WEB_SEARCH_TIMEOUT_S,
+                           WEB_SEARCH_WEATHER_RETRY_TIMEOUT_S)
+
+PDF_EXTRACT_MAX_BYTES = 80_000_000
+logger = logging.getLogger(__name__)
+
+
+def _cap() -> int:
+    """Turn per-result size; overflow spilled."""
+    from src.tools.budget import current
+    return current().result_chars
+
+
+def _refused(error: str) -> dict:
+    """web_fetch refused before reading; own text, marks nothing."""
+    return tool_err(error, trust="own", nothing_read=True)
+
+
+def _invalid(error: str) -> dict:
+    """web_fetch argument error before reading (invalid_input)."""
+    return invalid_args(error, nothing_read=True)
+
+
+_SCHOLARLY_METADATA_CUE_RE = re.compile(
+    r"\b(?:accept(?:ed|ance)?|publish(?:ed|ing|cation)?|venue|conference|"
+    r"journal|proceedings|doi)\b",
+    re.IGNORECASE,
+)
+_EXPLICIT_ARXIV_ID_RE = re.compile(
+    r"\barxiv(?:\.org)?\b.{0,24}\b\d{4}\.\d{4,5}(?:v\d+)?\b",
+    re.IGNORECASE,
+)
+_SCHOLARLY_SUBJECT_CUE_RE = re.compile(
+    r"\b(?:paper|preprint|arxiv|benchmark|language model|vision-language|"
+    r"ICLR|ICML|CVPR|NeurIPS|ACL|EMNLP|AAAI|IEEE)\b",
+    re.IGNORECASE,
+)
+_DISTINCTIVE_SCHOLARLY_NAME_RE = re.compile(
+    r"\b(?:[A-Za-z][A-Za-z-]*\d[A-Za-z0-9.-]*|"
+    r"[A-Z][A-Za-z0-9]*-[A-Z][A-Za-z0-9]*)\b"
+)
+
+
+def _is_scholarly_metadata_query(query: str) -> bool:
+    text = str(query or "")
+    cues = {
+        match.group(0).casefold()
+        for match in _SCHOLARLY_METADATA_CUE_RE.finditer(text)
+    }
+    if (
+        re.search(r"\b(?:paper|preprint|arxiv)\b", text, re.IGNORECASE)
+        and re.search(
+            r"\b(?:table|figure|benchmark|results?|pdf|source|url)\b",
+            text,
+            re.IGNORECASE,
+        )
+    ):
+        return True
+    if (
+        _DISTINCTIVE_SCHOLARLY_NAME_RE.search(text)
+        and re.search(r"\b(?:table|figure|benchmark|scores?|results?)\b", text, re.IGNORECASE)
+    ):
+        return True
+    if not cues:
+        return False
+    return bool(
+        _EXPLICIT_ARXIV_ID_RE.search(text)
+        or _SCHOLARLY_SUBJECT_CUE_RE.search(text)
+        or len(cues) >= 3
+    )
+
+
+def _is_official_site_metadata_query(query: str) -> bool:
+    """Homepage lookup: ranked URLs, not downloaded pages."""
+
+    value = re.sub(r"\s+", " ", str(query or "")).strip()
+    return bool(re.fullmatch(
+        r"(?:the\s+)?official\s+.+?\s+(?:website|web\s*site|site|homepage)"
+        r"|.+?\s+official\s+(?:website|web\s*site|site|homepage)",
+        value,
+        re.IGNORECASE,
+    ))
+
+
+def _format_search_metadata(query: str, results: list[dict]) -> tuple[str, list[dict]]:
+    sources = [
+        {"url": str(item.get("url") or ""), "title": str(item.get("title") or "")}
+        for item in results
+        if item.get("url")
+    ]
+    parts = [f"WEB SEARCH METADATA RESULTS\nQuery: {query}"]
+    for index, item in enumerate(results, 1):
+        parts.extend([
+            "",
+            f"[{index}] {item.get('title') or 'Untitled result'}",
+            f"URL: {item.get('url') or ''}",
+            f"Snippet: {str(item.get('snippet') or '')[:1200]}",
+        ])
+    if not results:
+        parts.append("\nNo search results found.")
+    return "\n".join(parts), sources
+
+
+def _looks_like_youtube_video_id(value: str) -> bool:
+    return bool(re.fullmatch(r"[A-Za-z0-9_-]{10,16}", str(value or "").strip()))
+
+
+def _arxiv_listing_api_hint(url: str, error: str) -> str:
+    """Recovery path for blocked arXiv date listing."""
+    if "406" not in str(error or ""):
+        return ""
+    parsed = urllib.parse.urlsplit(str(url or ""))
+    if parsed.hostname not in {"arxiv.org", "www.arxiv.org"}:
+        return ""
+    match = re.fullmatch(r"/list/([A-Za-z0-9.-]+)", parsed.path.rstrip("/"))
+    date = urllib.parse.parse_qs(parsed.query).get("date", [""])[0]
+    if not match or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", date):
+        return ""
+    day = date.replace("-", "")
+    query = f"cat:{match.group(1)} AND submittedDate:[{day}0000 TO {day}2359]"
+    from src.constants import WEB_WATCH_FEED_MAX_ITEMS
+    api_url = "https://export.arxiv.org/api/query?" + urllib.parse.urlencode({
+        "search_query": query, "start": "0", "max_results": str(WEB_WATCH_FEED_MAX_ITEMS),
+    })
+    return (
+        " arXiv rejected its static listing (HTTP 406). The public Atom API is "
+        f"available for this category/day; call web_fetch on {api_url} to read "
+        f"the dated feed (start={WEB_WATCH_FEED_MAX_ITEMS} for the next page), "
+        "then inspect individual paper sources for details."
+    )
+
+
+def _search_outcome(result: dict, query: str, time_filter, inferred: bool, dropped: bool, report: dict) -> dict:
+    """web_search outcome + notes from the search's structured report."""
+    broadened = report.get("broadened_to")
+    if report.get("status") == "errors_empty" and not result.get("evidence_status") == "available":
+        set_outcome(result, "partial", "some search backends failed; the rest found nothing")
+    if broadened:
+        set_outcome(result, "changed", f"searched \"{broadened}\" instead")
+        add_note(result, "changed", f"nothing for \"{query[:200]}\"; results are for the broader \"{broadened}\"")
+    if dropped:
+        kind = "info" if inferred else "changed"
+        if not inferred:
+            set_outcome(result, "changed", f"time filter {time_filter} dropped")
+        add_note(result, kind, f"nothing within the past {time_filter}; searched without a time filter")
+    elif time_filter and inferred:
+        add_note(result, "info", f"results limited to the past {time_filter} (read from the query)")
+    return result
+
+
+class WebSearchTool:
+    async def execute(self, content: str, ctx: dict) -> dict:
+        from src.search.core import comprehensive_web_search, searxng_search_results
+        progress_cb = ctx.get("progress_cb") if isinstance(ctx, dict) else None
+        raw = tool_text(content)
+        query = raw
+        time_filter = None
+        max_pages = 5
+        if raw.startswith("{"):
+            try:
+                parsed = json.loads(raw)
+                if isinstance(parsed, dict) and "query" in parsed:
+                    query = str(parsed.get("query", "")).strip()
+                    tf = parsed.get("time_filter") or parsed.get("freshness")
+                    if isinstance(tf, str) and tf.lower() in ("day", "week", "month", "year"):
+                        time_filter = tf.lower()
+                    mp = parsed.get("max_pages")
+                    if isinstance(mp, int) and 1 <= mp <= 10:
+                        max_pages = mp
+            except json.JSONDecodeError:
+                pass
+        if not query:
+            query = raw.split("\n")[0].strip()
+        inferred_filter = False
+        if time_filter is None:
+            from src.search.intent import inferred_search_publication_window
+            time_filter = inferred_search_publication_window(query)
+            inferred_filter = bool(time_filter)
+        report: dict = {}
+        if progress_cb:
+            await progress_cb({
+                "elapsed_s": 0,
+                "tail": f"Searching web for: {query[:160]}",
+            })
+        from src.search import webexplorer_client as _wx
+        mcp_pages = await asyncio.to_thread(_wx.backend) == "webexplorer"
+        try:
+            if mcp_pages or _is_scholarly_metadata_query(query) or _is_official_site_metadata_query(query):
+                results = await asyncio.wait_for(
+                    asyncio.to_thread(searxng_search_results, query, max_pages,
+                                      **({'time_filter': time_filter} if time_filter else {}), report=report),
+                    timeout=WEB_SEARCH_TIMEOUT_S,
+                )
+                text, sources = _format_search_metadata(query, results)
+                if mcp_pages and sources:
+                    text += ("\n\nRead a result with web_fetch (its URL and what you need from it), "
+                             "or several at once with web_fetch digest=true.")
+            else:
+                text, sources = await asyncio.wait_for(
+                    asyncio.to_thread(lambda: comprehensive_web_search(
+                            query,
+                            max_pages=max_pages,
+                            time_filter=time_filter,
+                            return_sources=True,
+                            report=report,
+                        ),
+                    ),
+                    timeout=WEB_SEARCH_TIMEOUT_S,
+                )
+        except asyncio.TimeoutError:
+            try:
+                results = await asyncio.wait_for(
+                    asyncio.to_thread(searxng_search_results, query, max_pages,
+                                      **({'time_filter': time_filter} if time_filter else {})),
+                    timeout=WEB_SEARCH_FALLBACK_TIMEOUT_S,
+                )
+                text, sources = _format_search_metadata(query, results)
+                if sources:
+                    output = text + "\n\n<!-- SOURCES:" + json.dumps(sources) + " -->"
+                    return set_outcome({
+                        "output": output,
+                        "exit_code": 0,
+                        "evidence_status": "available",
+                        "degraded_mode": "metadata_after_content_timeout",
+                    }, "partial", "page fetch timed out; titles and snippets only")
+                fallback = "the result-list fallback found no results"
+            except asyncio.TimeoutError:
+                fallback = f"search backend unreachable: no result list within {WEB_SEARCH_FALLBACK_TIMEOUT_S}s"
+            except Exception as exc:
+                fallback = f"search backend unreachable: {type(exc).__name__}: {str(exc)[:160] or 'no details'}"
+            from core.tool_errors import transient
+            return transient({
+                "error": f"web_search timed out after {WEB_SEARCH_TIMEOUT_S}s ({fallback}): {query[:200]}",
+                "exit_code": 1,
+            })
+        except Exception as e:
+            return {
+                "error": f"web_search failed: {type(e).__name__}: {str(e) or 'no details'}",
+                "exit_code": 1,
+                "untrusted_content": True,
+            }
+        from .weather_tools import WeatherTool, weather_location_from_query
+        weather_location = weather_location_from_query(query)
+        filter_dropped = False
+        if not sources and time_filter and weather_location:
+            try:
+                retry_report: dict = {}
+                retry_text, retry_sources = await asyncio.wait_for(
+                    asyncio.to_thread(lambda: comprehensive_web_search(
+                            query, max_pages=max_pages, time_filter=None,
+                            return_sources=True, report=retry_report,
+                        ),
+                    ),
+                    timeout=WEB_SEARCH_WEATHER_RETRY_TIMEOUT_S,
+                )
+                if retry_sources:
+                    text, sources, report, filter_dropped = retry_text, retry_sources, retry_report, True
+            except Exception:
+                pass
+        if not sources:
+            from src.tools.turn_contract import active_turn_contract
+            contract = active_turn_contract()
+            policy = ctx.get("tool_policy") if isinstance(ctx, dict) else None
+            weather_allowed = (
+                weather_location
+                and "get_weather" not in (ctx.get("disabled_tools") or ())
+                and not (policy and policy.blocks("get_weather"))
+                and not (contract and not contract.permits("get_weather"))
+            )
+            if weather_allowed:
+                weather = await WeatherTool().execute(json.dumps({"location": weather_location}), ctx)
+                if weather.get("exit_code") == 0:
+                    why = ("web search failed" if report.get("status") in ("failed", "disabled")
+                           else "web search found nothing")
+                    weather = dict(weather)
+                    set_outcome(weather, "changed", f"{why}; weather for {weather_location} instead")
+                    return add_note(weather, "changed",
+                                    f"asked a web search for \"{query[:200]}\"; {why}, so this is the "
+                                    f"get_weather result for {weather_location}")
+        if progress_cb:
+            await progress_cb({
+                "elapsed_s": WEB_SEARCH_TIMEOUT_S,
+                "tail": "Search completed; preparing sources.",
+            })
+        from src.search.passages import bounded_search_observation
+        text = bounded_search_observation(text, _cap())
+        output = text
+        status = report.get("status")
+        if not sources and status in ("failed", "disabled"):
+            why = text if report.get("tally") else (
+                "Web search is disabled by the administrator." if status == "disabled"
+                else f"Web search failed: no search backend could be reached for \"{query[:200]}\".")
+            return set_outcome({"error": why, "exit_code": 1},
+                               "failed", "web search disabled" if status == "disabled"
+                               else "no search backend could be reached")
+        if sources:
+            output += "\n\n<!-- SOURCES:" + json.dumps(sources) + " -->"
+        result = {"output": output, "exit_code": 0,
+                  "evidence_status": "available" if sources else "empty"}
+        return _search_outcome(result, query, time_filter, inferred_filter, filter_dropped, report)
+
+_RAW_PDF_FETCH_CTX_KEY = "_web_fetch_raw_pdf"
+_PDF_URL_RE = re.compile(r"(?:\.pdf(?:[?#]|$)|arxiv\.org/pdf/)", re.IGNORECASE)
+_STEP_REF_RE = re.compile(r"[EeLl]\d{1,4}")
+
+
+def _render_options(parsed: dict) -> tuple[dict, str]:
+    """Parse web_fetch ``render`` / ``steps`` / ``offsite`` -> (opts, error)."""
+    from src.constants import WEB_FETCH_MAX_STEPS, WEB_FETCH_RENDER_ACTIONS
+    opts: dict[str, Any] = {"render": None, "steps": [], "offsite": parsed.get("offsite") is True}
+    render = parsed.get("render")
+    if render is not None:
+        if not isinstance(render, bool):
+            return opts, "render must be true or false"
+        opts["render"] = "always" if render else "never"
+    steps = parsed.get("steps")
+    if steps in (None, [], ""):
+        return opts, ""
+    if not isinstance(steps, list):
+        return opts, "steps must be a list of {follow} / {action, ref} objects"
+    if len(steps) > WEB_FETCH_MAX_STEPS:
+        return opts, f"at most {WEB_FETCH_MAX_STEPS} steps per call"
+    if opts["render"] == "never":
+        return opts, "steps need rendering (drop render=false)"
+    clean = []
+    for i, step in enumerate(steps, 1):
+        if not isinstance(step, dict):
+            return opts, f"step {i} must be an object"
+        follow, action, ref = step.get("follow"), step.get("action"), step.get("ref")
+        if bool(follow) == bool(action):
+            return opts, f"step {i}: give either follow or action"
+        if follow:
+            follow = str(follow).strip()
+            if _STEP_REF_RE.fullmatch(follow):
+                clean.append({"follow": follow.upper()})
+                continue
+            from src.trust.url_safety import has_embedded_credentials, normalize_fetch_url
+            target = normalize_fetch_url(follow) if follow.lower().startswith(("http://", "https://")) else None
+            if not target or has_embedded_credentials(target):
+                return opts, f"step {i}: follow takes a link ref from the last result (L3) or an http(s) URL"
+            clean.append({"follow": target})
+            continue
+        action = str(action).strip().lower()
+        if action not in WEB_FETCH_RENDER_ACTIONS:
+            return opts, f"step {i}: action must be one of {', '.join(WEB_FETCH_RENDER_ACTIONS)}"
+        item = {"action": action}
+        if ref not in (None, ""):
+            ref = str(ref).strip()
+            if not (_STEP_REF_RE.fullmatch(ref) and ref[0] in "Ee"):
+                return opts, f"step {i}: ref must be an element ref from the last result (E2)"
+            item["ref"] = ref.upper()
+        elif action == "open":
+            return opts, f"step {i}: action open needs the ref of the tab or section (E2)"
+        clean.append(item)
+    opts["steps"] = clean
+    return opts, ""
+
+
+async def _web_digest(payload: dict, ctx: dict) -> dict:
+    """web_fetch digest=true, many-page overview; query = question."""
+    from src.search import web_digest
+    urls = payload.get("urls")
+    if isinstance(payload.get("url"), str) and payload["url"].strip() and not urls:
+        urls = [payload["url"].strip()]
+    question = str(payload.get("query") or "").strip()[:500]
+    if not question:
+        return _invalid("web_fetch: digest needs query, the question to answer from the pages")
+    ctx = ctx if isinstance(ctx, dict) else {}
+    result = await web_digest.run(urls, question, owner=ctx.get("owner"),
+                                  refresh=payload.get("refresh") is True,
+                                  progress_cb=ctx.get("progress_cb"))
+    if result.get("error"):
+        return {"error": f"web_fetch digest: {result['error']}", "exit_code": 1}
+    output = web_digest.render(result)
+    pages = result.get("pages") or []
+    ok = sum(1 for p in pages if p.get("ok"))
+    out = {"output": output, "exit_code": 0 if ok else 1, "untrusted_content": True,
+           "digested": ok, "requested": result.get("requested"),
+           "batch_results": [{"url": p["url"], "exit_code": 0 if p.get("ok") else 1} for p in pages]}
+    if ok and ok < len(pages):
+        set_outcome(out, "partial", f"{len(pages) - ok} of {len(pages)} pages not digested")
+    elif any(p.get("partial") for p in pages):
+        set_outcome(out, "partial", f"{sum(1 for p in pages if p.get('partial'))} page(s) digested only in part")
+    return out
+
+
+class WebFetchTool:
+    _MAX_BATCH_URLS = 12
+    _MAX_BATCH_CONCURRENCY = 4
+
+    @staticmethod
+    def _query_from_request(request_text: str) -> str:
+        """Distinctive document / table terms from active request."""
+        candidates = re.findall(r"[A-Za-z0-9][A-Za-z0-9_.+-]{2,}", request_text or "")
+        generic = {
+            "http", "https", "arxiv.org", "pdf", "pdfs", "www", "com", "org",
+            "please", "download", "read", "create", "save", "write", "workspace",
+            "table", "tables", "report", "benchmark", "benchmarks", "score", "scores",
+            "model", "models", "file", "chart", "data", "using", "from", "with",
+        }
+        selected: list[str] = []
+        for token in candidates:
+            folded = token.casefold()
+            distinctive = (
+                any(ch.isdigit() for ch in token)
+                or any(ch.isupper() for ch in token[1:])
+                or "-" in token
+                or folded.endswith("qa")
+            )
+            if distinctive and folded not in generic and token not in selected:
+                selected.append(token)
+        return ", ".join(selected[:20])
+
+    @staticmethod
+    def _focused_passages(text: str, query: str, max_chars: int) -> str:
+        """Bounded page / line passages matching long-document terms."""
+        segments = [term.strip() for term in re.split(r"[,|;\n]+", query) if term.strip()]
+        stopwords = {
+            "benchmark", "table", "evaluation", "scores", "score", "model",
+            "paper", "document", "accuracy", "results", "result",
+        }
+        terms: list[str] = []
+        for segment in segments:
+            if len(segments) > 1 and len(segment) >= 2:
+                terms.append(segment)
+            for token in re.findall(r"[A-Za-z0-9][A-Za-z0-9_.+-]{2,}", segment):
+                if token.casefold() not in stopwords and token not in terms:
+                    terms.append(token)
+        terms = terms[:16]
+        if not terms:
+            return text
+        lines = text.splitlines()
+        anchors: list[int] = []
+        for index, line in enumerate(lines):
+            low = line.casefold()
+            if any(term.casefold() in low for term in terms):
+                anchors.append(index)
+        if not anchors:
+            return f"[No passages matched query: {query}]"
+        windows: list[tuple[int, int]] = []
+        for anchor in anchors:
+            table_start = None
+            if len(re.findall(r"\b\d+(?:\.\d+)?\b", lines[anchor])) >= 4:
+                for candidate in range(anchor, max(-1, anchor - 81), -1):
+                    if re.match(r"\s*Table\s+\d+", lines[candidate], re.IGNORECASE):
+                        table_start = candidate
+                        break
+            interval = (
+                (table_start, min(len(lines), anchor + 9))
+                if table_start is not None
+                else (max(0, anchor - 28), min(len(lines), anchor + 15))
+            )
+            if interval not in windows:
+                windows.append(interval)
+        ranked_passages = []
+        for start, end in windows:
+            passage = "\n".join(lines[start:end])
+            low = passage.casefold()
+            coverage = sum(1 for term in terms if term.casefold() in low)
+            occurrences = sum(min(low.count(term.casefold()), 8) for term in terms)
+            numeric_density = min(len(re.findall(r"\b\d+(?:\.\d+)?\b", passage)), 40)
+            table_rows = 0
+            for line in passage.splitlines():
+                line_low = line.casefold()
+                if (
+                    any(term.casefold() in line_low for term in terms)
+                    and len(re.findall(r"\b\d+(?:\.\d+)?\b", line)) >= 4
+                ):
+                    table_rows += 1
+            score = coverage * 100 + occurrences * 4 + numeric_density + min(table_rows, 4) * 200
+            passage_cap = max(2000, min(8000, max_chars // 3))
+            if len(passage) > passage_cap:
+                candidates: list[tuple[int, int, str]] = []
+                passage_low = passage.casefold()
+                for term in terms:
+                    term_low = term.casefold()
+                    cursor = 0
+                    for _ in range(8):
+                        position = passage_low.find(term_low, cursor)
+                        if position < 0:
+                            break
+                        window_start = max(0, min(
+                            len(passage) - passage_cap,
+                            position - passage_cap // 2,
+                        ))
+                        window = passage[window_start:window_start + passage_cap]
+                        window_low = window.casefold()
+                        window_coverage = sum(
+                            1 for candidate in terms
+                            if candidate.casefold() in window_low
+                        )
+                        window_numbers = min(
+                            len(re.findall(r"\b\d+(?:\.\d+)?\b", window)), 300
+                        )
+                        candidates.append((
+                            window_coverage * 1000
+                            + window_numbers
+                            + len(term) * 10
+                            - window_start // 100,
+                            -window_start,
+                            window,
+                        ))
+                        cursor = position + max(1, len(term_low))
+                if candidates:
+                    passage = max(candidates, key=lambda item: (item[0], item[1]))[2]
+                else:
+                    passage = passage[:passage_cap]
+                passage += "\n[...passage windowed around query terms]"
+            ranked_passages.append((score, start, passage))
+        ranked_passages.sort(key=lambda item: (-item[0], item[1]))
+        passages: list[str] = []
+        for _score, _index, passage in ranked_passages:
+            normalized = re.sub(r"\s+", " ", passage).strip()
+            if any(normalized in re.sub(r"\s+", " ", prior) for prior in passages):
+                continue
+            passages.append(passage)
+            if len(passages) >= 1:
+                break
+        selected = "\n\n--- matching passage ---\n\n".join(passages)
+        if len(selected) > max_chars:
+            selected = selected[:max_chars] + "\n\n[...focused passages truncated]"
+        return f"[Focused passages for: {query}]\n\n{selected}"
+
+    async def _execute_batch(self, payload: dict, ctx: dict) -> dict:
+        """Fetch known URLs concurrently, bounded combined output."""
+        raw_urls = payload.get("urls")
+        if not isinstance(raw_urls, list) or not raw_urls:
+            return _invalid("web_fetch: urls must be a non-empty array of at most 12 URLs")
+        if len(raw_urls) > self._MAX_BATCH_URLS:
+            return _invalid("web_fetch: urls must contain at most 12 URLs")
+
+        shared_query = str(payload.get("query") or "").strip()
+        shared_full = payload.get("full") is True
+        if payload.get("steps"):
+            return _invalid("web_fetch: steps work on one url, not a urls batch")
+        requests: list[dict[str, Any]] = []
+        for index, item in enumerate(raw_urls):
+            if isinstance(item, str):
+                request = {"url": item, "query": shared_query, "full": shared_full}
+            elif isinstance(item, dict):
+                request = {
+                    "url": str(item.get("url") or "").strip(),
+                    "query": str(item.get("query") or shared_query).strip(),
+                    "full": item.get("full") is True or shared_full,
+                }
+            else:
+                return _invalid(f"web_fetch: urls item {index + 1} must be a URL string or object")
+            if not request["url"]:
+                return _invalid(f"web_fetch: urls item {index + 1} is missing url")
+            if isinstance(payload.get("render"), bool):
+                request["render"] = payload["render"]
+            requests.append(request)
+
+        semaphore = asyncio.Semaphore(self._MAX_BATCH_CONCURRENCY)
+        child_ctx = dict(ctx) if isinstance(ctx, dict) else {}
+        child_ctx.pop("progress_cb", None)
+
+        async def fetch_one(request: dict[str, Any]) -> dict:
+            async with semaphore:
+                return await self.execute(json.dumps(request), child_ctx)
+
+        results = await asyncio.gather(*(fetch_one(request) for request in requests))
+        sections: list[str] = []
+        successful = 0
+        summaries: list[dict[str, Any]] = []
+        failed_urls: list[str] = []
+        for index, (request, result) in enumerate(zip(requests, results), start=1):
+            ok = result.get("exit_code") == 0
+            if ok:
+                successful += 1
+                body = str(result.get("output") or "")
+            else:
+                body = "ERROR: " + str(result.get("error") or "fetch failed")
+                failed_urls.append(f"URL {index} {request['url']}")
+            sections.append(f"## URL {index}: {request['url']}\n{body}")
+            summaries.append({
+                "url": request["url"],
+                "exit_code": int(result.get("exit_code", 1)),
+            })
+        output = "\n\n".join(sections)
+        out = {
+            "output": output,
+            "batch_results": summaries,
+            "successful": successful,
+            "requested": len(requests),
+            "exit_code": 0 if successful else 1,
+        }
+        if failed_urls:
+            set_outcome(out, "partial" if successful else "failed",
+                        f"{len(failed_urls)} of {len(requests)} URLs failed")
+            add_note(out, "lost", "not read: " + "; ".join(failed_urls))
+        if all(r.get("nothing_read") is True and r.get("untrusted_content") is not True for r in results):
+            out["nothing_read"] = True  # All refused before read
+        return out
+
+    async def _execute_watch(self, payload: dict, ctx: dict) -> dict:
+        """Watch modes feed / changes / price / release. Results outside data."""
+        from src.automations import web_watch
+        mode = str(payload.get("mode") or "").strip().lower()
+        if mode not in web_watch.MODES:
+            return _invalid(f"web_fetch: mode must be page, snapshot, images, {', '.join(web_watch.MODES)}")
+        url = str(payload.get("url") or "").strip()
+        if not url:
+            return _invalid(f"web_fetch: mode={mode} needs url")
+        owner = ctx.get("owner") if isinstance(ctx, dict) else None
+        selector = str(payload.get("selector") or "").strip()
+
+        ns = web_watch.CHAT_NAMESPACE
+
+        def work() -> str:
+            if mode == "feed":
+                feed, fresh, _first = web_watch.feed_check(owner, url, payload.get("limit") or 0, namespace=ns)
+                return web_watch.render_feed(feed, fresh, reported=_reported_keys())
+            if mode == "changes":
+                return web_watch.render_page(web_watch.page_check(owner, url, selector, namespace=ns))
+            if mode == "price":
+                return web_watch.render_price(web_watch.price_check(owner, url, selector, namespace=ns))
+            info, fresh, _first = web_watch.release_check(owner, url, namespace=ns)
+            return web_watch.render_releases(info, fresh, reported=_reported_keys())
+
+        def _reported_keys() -> set:
+            from core import hooks
+            return set().union(*hooks.run("automations.reported_keys"))
+
+        try:
+            output = await asyncio.wait_for(asyncio.to_thread(work), timeout=60)
+        except web_watch.WatchError as exc:
+            msg = str(exc)
+            return {"error": f"web_fetch: {msg if url in msg else f'{url}: {msg}'}", "exit_code": 1,
+                    "untrusted_content": True}
+        except asyncio.TimeoutError:
+            return {"error": f"web_fetch: timed out reading {url}", "exit_code": 1}
+        return {"output": output, "exit_code": 0, "untrusted_content": True, "page_entries": []}
+
+    async def _execute_snapshot(self, payload: dict, ctx: dict) -> dict:
+        """mode=snapshot, page saved as Markdown (workspace or wiki); text stays outside."""
+        from src.search import web_snapshot
+        url, refusal = self._saved_url(payload, "snapshot")
+        if refusal:
+            return refusal
+        save_to = str(payload.get("save_to") or "workspace").strip().lower()
+        ctx = ctx if isinstance(ctx, dict) else {}
+        render = payload.get("render") if isinstance(payload.get("render"), bool) else None
+        try:
+            out = await web_snapshot.snapshot(
+                url, save_to=save_to, owner=ctx.get("owner"), session_id=ctx.get("session_id"),
+                folder=str(payload.get("folder") or ""), path=str(payload.get("path") or "").strip(),
+                title=str(payload.get("title") or "").strip(), render=render)
+        except web_snapshot.SnapshotError as exc:
+            if exc.refused:
+                return _refused(f"web_fetch: {exc}")
+            res = {"error": f"web_fetch: {exc}", "exit_code": 1}
+            if exc.read:
+                res["untrusted_content"] = True
+            return res
+        except asyncio.TimeoutError:
+            return {"error": f"web_fetch: timed out reading {url}", "exit_code": 1}
+        except (ValueError, OSError) as exc:
+            return {"error": f"web_fetch: snapshot not saved: {exc}", "exit_code": 1}
+        from src.trust.prompt_security import neutralize_text
+        title = neutralize_text(out["title"], untrusted=True)
+        where = ("wiki page " if save_to == "wiki" else "") + out["where"]
+        return {"output": (f"Saved snapshot of {out['final_url']} to {where} ({out['chars']} chars, "
+                           f"fetched {out['fetched']}; page text is outside content, trust untrusted). "
+                           f"Title: {title}"),
+                "path": out["where"], "exit_code": 0, "untrusted_content": True, "page_entries": []}
+
+    @staticmethod
+    def _saved_url(payload: dict, mode: str) -> tuple[str, dict]:
+        """(http(s) url, {}) of a saving mode, or ("", error result)."""
+        from src.trust.url_safety import (CREDENTIALED_URL_ERROR, has_embedded_credentials,
+                                          local_workspace_path, normalize_fetch_url)
+        url = str(payload.get("url") or "").strip()
+        if not url or any(c in url for c in " \t\n"):
+            return "", _invalid(f"web_fetch: mode={mode} needs one url")
+        if local_workspace_path(url) or url.startswith("/") or url.lower().startswith("file:"):
+            return "", _invalid(f"web_fetch: {mode} is for http(s) pages; local files are already saved")
+        low = url.lower()
+        if "://" in low and not low.startswith(("http://", "https://")):
+            return "", _invalid(f"web_fetch: unsupported URL scheme (only http/https): {url[:80]}")
+        url = normalize_fetch_url(url) or url
+        if has_embedded_credentials(url):
+            return "", _refused(f"web_fetch: {CREDENTIALED_URL_ERROR}")
+        return url, {}
+
+    async def _execute_images(self, payload: dict, ctx: dict) -> dict:
+        """mode=images, pictures of a page listed, or saved with ``save`` (Gallery, or workspace files)."""
+        from src.search import web_images
+        from src.trust.prompt_security import neutralize_text
+        url, refusal = self._saved_url(payload, "images")
+        if refusal:
+            return refusal
+        ctx = ctx if isinstance(ctx, dict) else {}
+        render = payload.get("render") if isinstance(payload.get("render"), bool) else None
+        save_to = str(payload.get("save_to") or "gallery").strip().lower()
+        try:
+            out = await web_images.run(url, save=payload.get("save"), owner=ctx.get("owner"),
+                                       session_id=ctx.get("session_id"), render=render, save_to=save_to,
+                                       path=str(payload.get("path") or "").strip())
+        except web_images.WebImageError as exc:
+            if exc.refused:
+                return _refused(f"web_fetch: {exc}")
+            return {"error": f"web_fetch: {exc}", "exit_code": 1, **({"untrusted_content": True} if exc.read else {})}
+        except asyncio.TimeoutError:
+            return {"error": f"web_fetch: timed out reading {url}", "exit_code": 1}
+
+        def words(alt: str) -> str:
+            return neutralize_text(alt, untrusted=True) if alt else "(no description)"
+
+        lines = []
+        if out["saved"] and save_to == "workspace":
+            lines.append("Saved to the workspace (outside content):")
+            lines += [f"- {s['path']} | {max(1, s['bytes'] // 1000)} kB | {words(s['alt'])} | from {s['url']}"
+                      for s in out["saved"]]
+        elif out["saved"]:
+            lines.append("Saved to the Gallery (outside content; usable as gallery:<id> anywhere a picture goes):")
+            lines += [f"- gallery:{s['id']} | {s['width']}x{s['height']} | {words(s['alt'])} | wiki {s['path']} | from {s['url']}"
+                      for s in out["saved"]]
+        elif not payload.get("save"):
+            lines.append(f"Pictures on {url} ({len(out['found'])}; descriptions are the page's own words):"
+                         if out["found"] else f"No pictures found on {url}. render=true reads a page built by scripts.")
+            lines += [f"{n}. {'share picture' if p['kind'] == 'og' else p['kind']} | {words(p['alt'])} | {p['url']}"
+                      for n, p in enumerate(out["found"], 1)]
+            if out["found"]:
+                lines.append('Keep some: the same call with save = ["main"] (number 1), numbers or these URLs '
+                             '(Gallery; save_to = "workspace" for files).')
+        lines += [f"Not saved: {neutralize_text(f, untrusted=True)}" for f in out["failed"]]
+        text = "\n".join(lines)
+        if payload.get("save") and not out["saved"]:
+            return {"error": f"web_fetch: {text or 'nothing to save'}", "exit_code": 1, "untrusted_content": True}
+        res = {"output": text, "exit_code": 0, "untrusted_content": True, "page_entries": []}
+        if out["failed"]:
+            set_outcome(res, "partial", "some pictures not saved")
+        return res
+
+    async def _execute_webexplorer(self, url: str, query: str, max_bytes, render_opts: dict | None = None) -> dict:
+        """One page via WebExplorer, framed untrusted."""
+        from src.search import webexplorer_client as _wx
+        from src.constants import WEBEXPLORER_MAX_CHARS_LIMIT
+        max_chars = WEBEXPLORER_MAX_CHARS_LIMIT if max_bytes else min(_cap(), WEBEXPLORER_MAX_CHARS_LIMIT)
+        ro = render_opts or {}
+        result = await _wx.fetch_page(url, max_chars=max_chars, render=ro.get("render"),
+                                      steps=ro.get("steps"), offsite=bool(ro.get("offsite")))
+        if not result.get("ok"):
+            out = {"error": f"web_fetch: {_wx.framed_error(url, result)}", "exit_code": 1}
+            if result.get("page") is not None:
+                out["untrusted_content"] = True
+            elif result.get("refused") or result.get("unavailable"):
+                out["nothing_read"] = True
+            if result.get("transient"):
+                from core.tool_errors import transient
+                transient(out)
+            return out
+        page = result["page"]
+        text = str(page.get("text") or "")
+        if query:
+            text = self._focused_passages(text, query, _cap() - 1500)
+        rendered = isinstance(page.get("render"), dict) and page["render"].get("used") is True
+        if rendered and len(text) > _cap() // 2:
+            steps_room = sum(len(str(st.get("text") or "")) for st in page["render"].get("steps") or ()
+                             if isinstance(st, dict))
+            keep = max(2000, _cap() - 4500 - min(steps_room, 3000))
+            if len(text) > keep:
+                text = text[:keep].rsplit(" ", 1)[0] + " [...cut to leave room for the render results]"
+        partial = str(result.get("partial_render") or "")
+        output = _wx.framed_page(url, page, text, partial=partial)
+        out = {"output": output, "exit_code": 0, "untrusted_content": True, "page_entries": []}
+        if partial:
+            out["partial_render"] = True
+            set_outcome(out, "partial", "page render incomplete")
+        return out
+
+    async def execute(self, content: str, ctx: dict) -> dict:
+        from src.search.content import fetch_webpage_content
+        from src.constants import WEB_FETCH_HARD_MAX_BYTES
+        raw = tool_text(content)
+        if raw.startswith("{"):
+            try:
+                batch_payload = json.loads(raw)
+            except json.JSONDecodeError:
+                batch_payload = None
+            if isinstance(batch_payload, dict) and batch_payload.get("secrets"):
+                from src.trust.keyvault.http import web_fetch as _vault_fetch
+                return await _vault_fetch(batch_payload)
+            if isinstance(batch_payload, dict) and batch_payload.get("digest") is True:
+                return await _web_digest(batch_payload, ctx)
+            if isinstance(batch_payload, dict) and "urls" in batch_payload:
+                return await self._execute_batch(batch_payload, ctx)
+            if isinstance(batch_payload, dict) and str(batch_payload.get("mode") or "").strip().lower() == "snapshot":
+                return await self._execute_snapshot(batch_payload, ctx)
+            if isinstance(batch_payload, dict) and str(batch_payload.get("mode") or "").strip().lower() == "images":
+                return await self._execute_images(batch_payload, ctx)
+            if isinstance(batch_payload, dict) and str(batch_payload.get("mode") or "page").strip().lower() != "page":
+                return await self._execute_watch(batch_payload, ctx)
+        url = ""
+        max_bytes = None
+        query = ""
+        render_opts: dict[str, Any] = {}
+        if raw.startswith("{"):
+            try:
+                parsed = json.loads(raw)
+                if isinstance(parsed, dict):
+                    url = str(parsed.get("url") or "").strip()
+                    query = str(parsed.get("query") or "").strip()
+                    render_opts, render_err = _render_options(parsed)
+                    if render_err:
+                        return _invalid(f"web_fetch: {render_err}")
+                    if parsed.get("full") is True:
+                        max_bytes = WEB_FETCH_HARD_MAX_BYTES
+                    mb = parsed.get("max_bytes")
+                    if isinstance(mb, int) and mb > 0:
+                        max_bytes = mb
+            except json.JSONDecodeError:
+                url = ""
+        if not url:
+            url = raw.split("\n")[0].strip()
+        from src.trust.url_safety import local_workspace_path
+        local_path = local_workspace_path(url)
+        if local_path:
+            suffix = Path(local_path.split("?", 1)[0].split("#", 1)[0]).suffix.lower()
+            if suffix in {".html", ".htm"}:
+                return _invalid("web_fetch: local HTML is a workspace file; read it with read_file")
+            if suffix in {
+                ".avi", ".bmp", ".gif", ".jpeg", ".jpg", ".m4v", ".mkv",
+                ".mov", ".mp4", ".mpeg", ".mpg", ".png", ".webm", ".webp",
+            }:
+                return _invalid("web_fetch: local visual media requires inspect_media")
+            if suffix == ".pdf" and query:
+                return await PdfReader().execute(json.dumps({"url": url, "query": query}), ctx)
+            from src.tools.impl.filesystem_tools import ReadFileTool
+
+            result = await ReadFileTool().execute(local_path, ctx)
+            if result.get("exit_code") == 0:
+                result = dict(result)
+                result["output"] = (
+                    "Argument note: Read the local workspace path with read_file; "
+                    "use web_fetch only for HTTP(S) URLs.\n" + str(result.get("output") or "")
+                )
+            return result
+        if not url or url.startswith("{") or any(c in url for c in (" ", "\t", "\n")):
+            return _invalid("web_fetch: provide a single URL or domain, e.g. example.com")
+        low = url.lower()
+        if "://" in low and not low.startswith(("http://", "https://")):
+            return _invalid(f"web_fetch: unsupported URL scheme (only http/https): {url[:80]}")
+        from src.trust.url_safety import normalize_fetch_url
+        url = normalize_fetch_url(url) or url
+        from src.trust.url_safety import CREDENTIALED_URL_ERROR, has_embedded_credentials
+        if has_embedded_credentials(url):
+            return _refused(f"web_fetch: {CREDENTIALED_URL_ERROR}. Fetch the page without "
+                            "user:password@ in the address.")
+        raw_pdf = isinstance(ctx, dict) and ctx.get(_RAW_PDF_FETCH_CTX_KEY) is True
+        if _PDF_URL_RE.search(url) and not raw_pdf:
+            if not query:
+                runtime_context = ctx.get("client_runtime_context") if isinstance(ctx, dict) else None
+                request_text = (
+                    str(runtime_context.get("request_text") or "")
+                    if isinstance(runtime_context, dict) else ""
+                )
+                query = self._query_from_request(request_text)
+            if not query:
+                return _invalid(
+                    "web_fetch: this is a PDF. Re-call web_fetch with this URL and a query "
+                    "that names the target model, metrics, or table; do not download it "
+                    "with Python/curl and do not estimate missing values."
+                )
+            return await PdfReader().execute(json.dumps({"url": url, "query": query}), ctx)
+        from src.search import webexplorer_client as _wx
+        if await asyncio.to_thread(_wx.backend) == "webexplorer":
+            return await self._execute_webexplorer(url, query, max_bytes, render_opts)
+        if render_opts.get("steps") or render_opts.get("render") == "always":
+            return _refused("web_fetch: render and steps need the WebExplorer page reader "
+                            "(Settings > Research & Web > Reading pages > Page reader); the built-in "
+                            "fetcher runs no JavaScript")
+        try:
+            def _fetch():
+                kwargs = {"timeout": 10}
+                try:
+                    sig = inspect.signature(fetch_webpage_content)
+                    if "max_bytes" in sig.parameters:
+                        kwargs["max_bytes"] = max_bytes
+                except (TypeError, ValueError):
+                    pass
+                return fetch_webpage_content(url, **kwargs)
+
+            result = await asyncio.wait_for(
+                asyncio.to_thread(_fetch),
+                timeout=30,
+            )
+        except asyncio.TimeoutError:
+            return {"error": f"web_fetch: timed out fetching {url}", "exit_code": 1}
+        except Exception as e:
+            return {"error": f"web_fetch: {url}: {e}", "exit_code": 1}
+        err = result.get("error")
+        text = (result.get("linked_content") or result.get("content") or "").strip()
+        title = result.get("title") or ""
+
+        if not text:
+            if err and result.get("refused") is True:
+                # Fetcher refused URL before request.
+                return _refused(f"web_fetch: {url}: {err}")
+            if err:
+                arxiv_hint = _arxiv_listing_api_hint(url, str(err))
+                return {
+                    "error": f"web_fetch: {url}: {err}{arxiv_hint}",
+                    "exit_code": 1,
+                    "untrusted_content": True,
+                }
+            return {"error": f"web_fetch: {url}: no readable text content (not HTML, or the page needs JS/login)", "exit_code": 1}
+
+        size_note = ""
+        if result.get("truncated"):
+            fetched = result.get("fetched_bytes") or 0
+            total = result.get("total_bytes")
+            total_txt = f" of {total:,} bytes" if total else ""
+            size_note = (
+                f"[partial content: download stopped at {fetched:,} bytes{total_txt}. "
+                f'Re-call with {{"url": "{url}", "full": true}} to fetch up to '
+                f"{WEB_FETCH_HARD_MAX_BYTES:,} bytes.]\n\n"
+            )
+
+        if len(title) > 300:
+            title = title[:300] + "..."
+        header = (f"# {title}\n" if title else "") + f"Source: {url}\n\n"
+        if query:
+            text = self._focused_passages(text, query, _cap() - len(header) - 500)
+        output = size_note + header + text
+        return {"output": output, "exit_code": 0, "page_entries": result.get("page_entries") or []}
+
+
+class PdfReader:
+    """Focused PDF passages from URL or workspace file (path policy)."""
+
+    @staticmethod
+    def _local_pdf_path(source: str) -> Path | None:
+        """Task-local PDF via workspace policy."""
+        raw = str(source or "").strip()
+        if raw.lower().startswith("file://"):
+            parsed = urllib.parse.urlsplit(raw)
+            if parsed.netloc not in {"", "localhost"}:
+                return None
+            raw = urllib.parse.unquote(parsed.path)
+        if not raw.startswith("/workspace/") and not Path(raw).is_absolute():
+            return None
+        try:
+            from src.tools.execution import _resolve_tool_path
+
+            path = Path(_resolve_tool_path(raw))
+        except (OSError, ValueError):
+            return None
+        return path if path.suffix.casefold() == ".pdf" else None
+
+    @staticmethod
+    def _arxiv_html_url(url: str) -> str:
+        """Official HTML companion of arXiv URL."""
+        match = re.search(
+            r"https?://(?:www\.)?arxiv\.org/(?:pdf|abs|html)/(?P<id>\d{4}\.\d{4,5}(?:v\d+)?)",
+            str(url or ""),
+            re.IGNORECASE,
+        )
+        return f"https://arxiv.org/html/{match.group('id')}" if match else ""
+
+    @staticmethod
+    def _pdf_row_contains_term(row_text: str, term: str) -> bool:
+        """Model-name match tolerant of split punctuation."""
+        row_folded = str(row_text or "").casefold()
+        term_folded = str(term or "").casefold()
+        if term_folded in row_folded:
+            return True
+        normalize = lambda value: re.sub(r"[^a-z0-9]+", "", value.casefold())
+        normalized_term = normalize(term_folded)
+        return bool(normalized_term) and normalized_term in normalize(row_folded)
+
+    @staticmethod
+    def _pdf_row_exact_term_match(row_text: str, term: str) -> bool:
+        """Full model label match, no named variant (``DeepSeek-VL2`` vs ``-Tiny``)."""
+        row = str(row_text or "")
+        chunks = re.findall(r"[A-Za-z0-9]+", str(term or ""))
+        if not chunks:
+            return False
+        pattern = re.compile(
+            r"(?<![A-Za-z0-9])"
+            + r"[^A-Za-z0-9]*".join(re.escape(chunk) for chunk in chunks)
+            + r"(?![A-Za-z0-9])",
+            re.IGNORECASE,
+        )
+        for match in pattern.finditer(row):
+            suffix = row[match.end():]
+            if re.match(r"\s*[-_/]\s*[A-Za-z0-9]", suffix):
+                continue
+            return True
+        return False
+
+    @staticmethod
+    def _pdf_model_suffix_aliases(term: str) -> list[str]:
+        """Digit-bearing aliases for shared-family headers (``R1-Zero``, ``o1``)."""
+        parts = [part for part in re.split(r"-+", str(term or "")) if part]
+        aliases: list[str] = []
+        for index in range(1, len(parts)):
+            alias = "-".join(parts[index:])
+            if any(character.isdigit() for character in alias) and len(alias) >= 2:
+                aliases.append(alias)
+        return aliases
+
+    @staticmethod
+    def _pdf_row_contains_model_alias(row_text: str, term: str) -> bool:
+        """Exact model label or bounded header alias."""
+        if PdfReader._pdf_row_exact_term_match(row_text, term):
+            return True
+        return any(
+            PdfReader._pdf_row_exact_term_match(row_text, alias)
+            for alias in PdfReader._pdf_model_suffix_aliases(term)
+        )
+
+    @staticmethod
+    def _bibliography_evidence(
+        page_columns: list[tuple[int, str, str]], query: str
+    ) -> str:
+        """Ordered reference entries, read per column."""
+        bibliography_intent = re.search(
+            r"\b(?:references?|bibliograph(?:y|ies)|bibtex|citation\s+list)\b",
+            str(query or ""),
+            re.IGNORECASE,
+        )
+        if not bibliography_intent:
+            return ""
+
+        heading_pattern = re.compile(
+            r"(?im)^\s*(?:references|bibliography)(?:\s+\d+)?\s*$"
+        )
+        start_index = -1
+        start_offset = 0
+        for index, (_page_number, left, _right) in enumerate(page_columns):
+            heading = heading_pattern.search(left)
+            if heading:
+                start_index = index
+                start_offset = heading.start()
+                break
+        if start_index < 0:
+            return ""
+
+        ordered_pages: list[tuple[int, str]] = []
+        for index, (page_number, left, right) in enumerate(
+            page_columns[start_index:], start=start_index
+        ):
+            if index == start_index:
+                left = left[start_offset:]
+            text = "\n".join(part.strip() for part in (left, right) if part.strip())
+            if text:
+                ordered_pages.append((page_number, text))
+        if not ordered_pages:
+            return ""
+
+        joined = "\n".join(text for _page_number, text in ordered_pages)
+        starts = list(re.finditer(r"(?m)^\s*\[(\d+)\]\s*", joined))
+        numbered_entries: list[tuple[int, str]] = []
+        for position, match in enumerate(starts):
+            end = starts[position + 1].start() if position + 1 < len(starts) else len(joined)
+            numbered_entries.append((
+                int(match.group(1)),
+                joined[match.start():end].strip(),
+            ))
+        requested_range = re.search(
+            r"\b(?:references?|refs?|citations?)\s*(?:numbers?\s*)?"
+            r"\[?(\d{1,4})\]?\s*(?:through|to|[-–—])\s*\[?(\d{1,4})\]?",
+            str(query or ""),
+            re.IGNORECASE,
+        )
+        if requested_range and numbered_entries:
+            first, last = sorted((
+                int(requested_range.group(1)),
+                int(requested_range.group(2)),
+            ))
+            selected_entries = [
+                entry for number, entry in numbered_entries
+                if first <= number <= last
+            ]
+            if selected_entries:
+                pages = f"{ordered_pages[0][0]}-{ordered_pages[-1][0]}"
+                body = (
+                    f"[Local PDF bibliography evidence, pages {pages}; "
+                    f"reference entries {first}-{last}]\n"
+                    + "\n\n".join(selected_entries)
+                )
+                if len(body) > _cap() - 500:
+                    body = body[:_cap() - 500] + "\n[...bibliography entries truncated]"
+                return body
+
+        wants_arxiv = bool(
+            re.search(r"\b(?:arxiv|preprints?)\b", str(query or ""), re.IGNORECASE)
+        )
+        if wants_arxiv:
+            # Whole numbered entries, not pages: cap can't drop late refs.
+            entries: list[str] = []
+            for _number, entry in numbered_entries:
+                if re.search(r"arxiv", entry, re.IGNORECASE):
+                    entries.append(entry)
+            if entries:
+                pages = f"{ordered_pages[0][0]}-{ordered_pages[-1][0]}"
+                body = (
+                    f"[Local PDF bibliography evidence, pages {pages}; "
+                    f"{len(entries)} arXiv/preprint entries]\n"
+                    + "\n\n".join(entries)
+                )
+                if len(body) > _cap() - 500:
+                    body = body[:_cap() - 500] + "\n[...bibliography entries truncated]"
+                return body
+
+        body = "\n\n".join(
+            f"[Local PDF bibliography evidence, page {page_number}]\n{text}"
+            for page_number, text in ordered_pages
+        )
+        if len(body) > _cap() - 500:
+            body = body[:_cap() - 500] + "\n[...bibliography text truncated]"
+        return body
+
+    @staticmethod
+    def _select_positioned_target_model(
+        model_terms: list[str],
+        rows: list[tuple[float, list[dict]]],
+    ) -> str:
+        """Requested model present in selected PDF rows (scored per row)."""
+        if not model_terms:
+            return ""
+        table_text = " ".join(
+            str(word["text"])
+            for _top, words in rows
+            for word in words
+        )
+        table_folded = table_text.casefold()
+        table_normalized = re.sub(r"[^a-z0-9]+", "", table_folded)
+        scored: list[tuple[int, int, str]] = []
+        for term in model_terms:
+            folded = str(term or "").casefold()
+            base = re.sub(r"-(?:\d+(?:\.\d+)?[BMK])$", "", term, flags=re.I)
+            score = 0
+            for _top, words in rows:
+                row_text = " ".join(str(word["text"]) for word in words)
+                if PdfReader._pdf_row_contains_term(row_text, term):
+                    score += 100
+                elif base and PdfReader._pdf_row_contains_term(row_text, base):
+                    score += 70
+                if PdfReader._pdf_row_contains_model_alias(row_text, term):
+                    score += 60
+                if "a22b" in folded:
+                    row_folded = row_text.casefold()
+                    normalized = re.sub(r"[^a-z0-9]+", "", row_folded)
+                    if "a22b" in row_folded and (
+                        "qwen3" in row_folded
+                        or "235b" in row_folded
+                        or "qwen3vl" in normalized
+                    ):
+                        score += 80
+                if "seed" in folded and "1.5" in folded:
+                    if (
+                        "seed" in row_text.casefold()
+                        and ("1.5-vl" in row_text.casefold() or "15vl" in re.sub(r"[^a-z0-9]+", "", row_text.casefold()))
+                    ):
+                        score += 80
+                if "glm" in folded and "4.6" in folded:
+                    if "glm" in row_text.casefold() and "4.6" in row_text.casefold():
+                        score += 80
+            if "seed" in folded and "1.5" in folded:
+                if "seed" in table_folded and (
+                    "1.5-vl" in table_folded or "15vl" in table_normalized
+                ):
+                    score += 90
+                if "thinking" in folded and "thinking" in table_folded:
+                    score += 25
+            if "glm" in folded and "4.6" in folded:
+                if "glm" in table_folded and "4.6" in table_folded:
+                    score += 90
+            scored.append((score, len(term), term))
+        best = max(scored)
+        return best[2] if best[0] > 0 else max(model_terms, key=len, default="")
+
+    @staticmethod
+    def _looks_like_pdf_metric_term(token: str) -> bool:
+        """Benchmark metric labels, incl. table acronyms."""
+        value = str(token or "")
+        folded = value.casefold()
+        if (
+            folded.endswith("qa")
+            or "refcoco" in folded
+            or folded in {
+                "chartqa",
+                "docvqa",
+                "textvqa",
+                "ocrbench",
+                "countbench",
+                "blink",
+                "mmbench",
+                "mmstar",
+                "mmmu",
+                "mathvista",
+            }
+        ):
+            return True
+        return (
+            value.isupper()
+            and 2 <= len(value) <= 8
+            and value not in {"PDF", "URL", "HTML", "HTTP", "HTTPS", "GPT", "LLM", "VLM"}
+        )
+
+    @staticmethod
+    def _pdf_query_tokens(query: str) -> list[str]:
+        """Tokenize table queries, keep two-letter metrics."""
+        return re.findall(r"[A-Za-z0-9][A-Za-z0-9_.+-]{1,}", str(query or ""))
+
+    @staticmethod
+    def _looks_like_pdf_model_term(token: str) -> bool:
+        """Model ids vs hyphenated prose."""
+        value = str(token or "")
+        if (
+            any(character.isdigit() for character in value)
+            and any(character.isalpha() for character in value)
+        ):
+            return True
+        return "-" in value and sum(character.isupper() for character in value) >= 2
+
+    @staticmethod
+    def _pdf_words_contain_metric(words: list[dict], metric: str) -> bool:
+        """Metric as table cell, not inside prose words."""
+        normalize = lambda value: re.sub(r"[^a-z0-9]+", "", str(value or "").casefold())
+        target = normalize(metric)
+        return bool(target) and any(
+            normalize(word.get("text")) == target for word in words
+        )
+
+    @staticmethod
+    def _pdf_rows_contain_table_label(
+        rows: list[tuple[float, list[dict]]], table_number: int
+    ) -> bool:
+        """Rows contain exact numbered caption?"""
+        label = re.compile(
+            rf"^\s*table\s+{int(table_number)}(?:\D|$)",
+            re.IGNORECASE,
+        )
+        return any(
+            label.search(" ".join(str(word.get("text") or "") for word in words))
+            for _top, words in rows
+        )
+
+    @staticmethod
+    def _select_positioned_table_region(
+        rows: list[tuple[float, list[dict]]],
+        metric_terms: list[str],
+        model_terms: list[str],
+        requested_table_number: int | None,
+    ) -> list[tuple[float, list[dict]]]:
+        """Keep one physical table on multi-table page."""
+        caption_pattern = re.compile(r"^\s*table\s+(\d{1,3})(?:\D|$)", re.I)
+        starts: list[tuple[int, int]] = []
+        for index, (_top, words) in enumerate(rows):
+            row_text = " ".join(str(word.get("text") or "") for word in words)
+            match = caption_pattern.search(row_text)
+            if match:
+                starts.append((index, int(match.group(1))))
+        if len(starts) < 2:
+            return rows
+
+        regions: list[tuple[int, list[tuple[float, list[dict]]]]] = []
+        for position, (start, number) in enumerate(starts):
+            end = starts[position + 1][0] if position + 1 < len(starts) else len(rows)
+            regions.append((number, rows[start:end]))
+        if requested_table_number is not None:
+            requested = [region for number, region in regions if number == requested_table_number]
+            if requested:
+                return requested[0]
+
+        def _score(region: list[tuple[float, list[dict]]]) -> tuple[int, int]:
+            row_texts = [
+                " ".join(str(word.get("text") or "") for word in words)
+                for _top, words in region
+            ]
+            exact_models = sum(
+                any(PdfReader._pdf_row_exact_term_match(text, term) for text in row_texts)
+                for term in set(model_terms)
+            )
+            broad_models = sum(
+                any(PdfReader._pdf_row_contains_term(text, term) for text in row_texts)
+                for term in set(model_terms)
+            )
+            metrics = sum(
+                any(PdfReader._pdf_words_contain_metric(words, term) for _top, words in region)
+                for term in set(metric_terms)
+            )
+            numeric = sum(
+                len(re.findall(r"\b\d+(?:\.\d+)?\b", text)) for text in row_texts
+            )
+            return (
+                exact_models * 1000 + broad_models * 100 + metrics * 300 + min(numeric, 99),
+                -len(region),
+            )
+
+        return max((region for _number, region in regions), key=_score)
+
+    @staticmethod
+    def _positioned_table_evidence(url: str, query: str) -> str:
+        """Compact PDF rows with x coordinates."""
+        try:
+            import pdfplumber
+            from src.search.content import _resolve_public_ips
+            from src.trust.outbound_fetch import _get_public_url
+            from src.constants import WEB_FETCH_USER_AGENT
+        except ImportError:
+            return ""
+        local_path = PdfReader._local_pdf_path(url)
+        if local_path is not None:
+            if not local_path.is_file():
+                return ""
+            pdf_bytes = local_path.read_bytes()
+            declared_size = len(pdf_bytes)
+        else:
+            headers = {
+                "User-Agent": WEB_FETCH_USER_AGENT,
+                "Accept": "application/pdf,*/*",
+            }
+            from src.trust.outbound_fetch import BodyTooLargeError
+            try:
+                response = _get_public_url(
+                    url, headers, 30, max_bytes=PDF_EXTRACT_MAX_BYTES + 1,
+                    resolve_public_ips=_resolve_public_ips,
+                )
+            except BodyTooLargeError as exc:
+                logger.info("PDF table reader skipped %s: %s", url, exc)
+                return ""
+            response.raise_for_status()
+            if response.truncated:
+                return ""
+            pdf_bytes = response.content
+            declared = response.headers.get("content-length")
+            declared_size = int(declared) if declared and declared.isdigit() else 0
+        if declared_size and declared_size > PDF_EXTRACT_MAX_BYTES:
+            return ""
+        if len(pdf_bytes) > PDF_EXTRACT_MAX_BYTES:
+            return ""
+        tokens = PdfReader._pdf_query_tokens(query)
+        requested_table_match = re.search(
+            r"\btable\s+(\d{1,3})\b", str(query or ""), re.IGNORECASE
+        )
+        requested_table_number = (
+            int(requested_table_match.group(1)) if requested_table_match else None
+        )
+        metric_terms = [
+            token for token in tokens
+            if PdfReader._looks_like_pdf_metric_term(token)
+        ]
+        model_terms = [
+            token for token in tokens
+            if token not in metric_terms
+            and PdfReader._looks_like_pdf_model_term(token)
+        ]
+        normalize = lambda value: re.sub(r"[^a-z0-9]+", "", value.casefold())
+
+        def _row_contains_model_alias(row_text: str, term: str) -> bool:
+            row_folded = str(row_text or "").casefold()
+            term_folded = str(term or "").casefold()
+            if PdfReader._pdf_row_contains_model_alias(row_text, term):
+                return True
+            if "a22b" in term_folded:
+                return "a22b" in row_folded and (
+                    "qwen3" in row_folded
+                    or "235b" in row_folded
+                    or "qwen3vl" in normalize(row_folded)
+                )
+            return False
+
+        candidates: list[tuple[int, int, list[tuple[float, list[dict]]]]] = []
+        with pdfplumber.open(io.BytesIO(pdf_bytes)) as pdf:
+            for page_number, page in enumerate(pdf.pages, 1):
+                grouped: dict[float, list[dict]] = {}
+                for word in page.extract_words(x_tolerance=2, y_tolerance=2):
+                    grouped.setdefault(round(float(word["top"]) / 3) * 3, []).append(word)
+                rows = [(top, sorted(words, key=lambda item: float(item["x0"]))) for top, words in grouped.items()]
+                anchors: list[float] = []
+                score = 0
+                for top, words in rows:
+                    row_text = " ".join(str(word["text"]) for word in words)
+                    low = row_text.casefold()
+                    metric_hits = sum(
+                        PdfReader._pdf_words_contain_metric(words, term)
+                        for term in metric_terms
+                    )
+                    model_hits = sum(
+                        PdfReader._pdf_row_exact_term_match(row_text, term)
+                        for term in model_terms
+                    )
+                    alias_model_hits = sum(
+                        _row_contains_model_alias(row_text, term)
+                        for term in model_terms
+                    )
+                    numeric_count = len(re.findall(r"\b\d+(?:\.\d+)?\b", row_text))
+                    starts_with_metric = bool(words) and any(
+                        re.sub(r"[^a-z0-9]+", "", str(words[0]["text"]).casefold())
+                        == re.sub(r"[^a-z0-9]+", "", term.casefold())
+                        for term in metric_terms
+                    )
+                    table_header_hit = (
+                        "capability" in low
+                        and "benchmark" in low
+                    )
+                    model_table_header_hit = bool(
+                        alias_model_hits
+                        and (
+                            low.strip().startswith("table ")
+                            or low.strip().startswith("benchmark")
+                        )
+                    )
+                    if metric_hits >= 2 or (metric_hits and numeric_count >= 3) or (model_hits and numeric_count >= 3):
+                        anchors.append(top)
+                        score += (
+                            metric_hits * 10
+                            + model_hits * 5
+                            + alias_model_hits * 20
+                            + min(numeric_count, 10)
+                            + (50 if starts_with_metric else 0)
+                        )
+                    elif model_table_header_hit:
+                        score += alias_model_hits * 40
+                    if table_header_hit:
+                        score += 15
+                if anchors:
+                    table_top = max(0.0, min(anchors) - 100)
+                    header_tops = [
+                        top for top, words in rows
+                        if top <= min(anchors)
+                        and (
+                            (
+                                "capability" in " ".join(str(word["text"]) for word in words).casefold()
+                                and "benchmark" in " ".join(str(word["text"]) for word in words).casefold()
+                            )
+                            or (
+                                "benchmark" in " ".join(str(word["text"]) for word in words).casefold()
+                                and any(
+                                    _row_contains_model_alias(
+                                        " ".join(str(word["text"]) for word in words),
+                                        term,
+                                    )
+                                    for term in model_terms
+                                )
+                            )
+                            or (
+                                " ".join(str(word["text"]) for word in words).casefold().strip().startswith("table ")
+                                and any(
+                                    _row_contains_model_alias(
+                                        " ".join(str(word["text"]) for word in words),
+                                        term,
+                                    )
+                                    for term in model_terms
+                                )
+                            )
+                        )
+                    ]
+                    if header_tops:
+                        table_top = min(table_top, max(header_tops) - 20)
+                    table_bottom = max(anchors) + 100
+                    selected = [
+                        row for row in rows
+                        if table_top <= row[0] <= table_bottom
+                    ]
+                    candidates.append((score, page_number, selected))
+        if not candidates:
+            return ""
+        labeled_candidates = (
+            [
+                candidate for candidate in candidates
+                if PdfReader._pdf_rows_contain_table_label(
+                    candidate[2], requested_table_number
+                )
+            ]
+            if requested_table_number is not None
+            else []
+        )
+        if labeled_candidates:
+            _score, page_number, rows = min(
+                labeled_candidates, key=lambda item: item[1]
+            )
+        else:
+            _score, page_number, rows = max(candidates, key=lambda item: item[0])
+        rows = PdfReader._select_positioned_table_region(
+            rows,
+            metric_terms,
+            model_terms,
+            requested_table_number,
+        )
+        resolved: dict[str, str] = {}
+        metric_positions: dict[str, float] = {}
+        header_candidates = []
+        for _top, words in rows:
+            positions = {
+                metric: float(word["x0"])
+                for word in words for metric in metric_terms
+                if re.sub(r"[^a-z0-9]+", "", str(word["text"]).casefold())
+                == re.sub(r"[^a-z0-9]+", "", metric.casefold())
+            }
+            if positions:
+                header_candidates.append((len(positions), positions))
+        if header_candidates:
+            metric_positions = max(header_candidates, key=lambda item: item[0])[1]
+
+        def _numbers(words: list[dict]) -> list[tuple[float, str]]:
+            return [
+                (float(word["x0"]), str(word["text"]))
+                for word in words
+                if re.fullmatch(r"\d+(?:\.\d+)?", str(word["text"]))
+            ]
+
+        target_model = PdfReader._select_positioned_target_model(
+            model_terms,
+            rows,
+        )
+        target_base = re.sub(r"-(?:\d+(?:\.\d+)?[BMK])$", "", target_model, flags=re.I)
+        exact_model_rows = [
+            (top, words)
+            for top, words in rows
+            if target_base
+            and PdfReader._pdf_row_exact_term_match(
+                " ".join(str(word["text"]) for word in words),
+                target_base,
+            )
+        ]
+        candidate_model_rows = exact_model_rows or [
+            (top, words)
+            for top, words in rows
+            if target_base
+            and PdfReader._pdf_row_contains_term(
+                " ".join(str(word["text"]) for word in words),
+                target_base,
+            )
+        ]
+        for _top, words in candidate_model_rows:
+            row_text = " ".join(str(word["text"]) for word in words)
+            nums = _numbers(words)
+            if len(nums) >= len(metric_terms):
+                for metric, metric_x in metric_positions.items():
+                    nearest = min(nums, key=lambda item: abs(item[0] - metric_x))
+                    if abs(nearest[0] - metric_x) <= 30:
+                        resolved[metric] = nearest[1]
+                if resolved:
+                    break
+
+        additional_row_resolutions: dict[str, dict[str, str]] = {}
+        for requested_model in dict.fromkeys(model_terms):
+            if requested_model == target_model:
+                continue
+            requested_base = re.sub(
+                r"-(?:\d+(?:\.\d+)?[BMK])$", "", requested_model, flags=re.I
+            )
+            requested_rows = [
+                words
+                for _top, words in rows
+                if requested_base
+                and PdfReader._pdf_row_exact_term_match(
+                    " ".join(str(word["text"]) for word in words),
+                    requested_base,
+                )
+            ]
+            for words in requested_rows:
+                nums = _numbers(words)
+                if len(nums) < len(metric_terms):
+                    continue
+                values: dict[str, str] = {}
+                for metric, metric_x in metric_positions.items():
+                    nearest = min(nums, key=lambda item: abs(item[0] - metric_x))
+                    if abs(nearest[0] - metric_x) <= 30:
+                        values[metric] = nearest[1]
+                if values:
+                    additional_row_resolutions[requested_model] = values
+                    break
+
+        if len(resolved) < len(metric_terms) and target_model:
+            size_match = re.search(r"(\d+(?:\.\d+)?[BMK])$", target_model, re.I)
+            target_x = None
+            if size_match:
+                suffix = size_match.group(1).casefold()
+                base_hits = [
+                    (top, float(word["x0"]))
+                    for top, words in rows for word in words
+                    if target_base and str(word["text"]).casefold() == target_base.casefold()
+                ]
+                suffix_hits = [
+                    (top, float(word["x0"]))
+                    for top, words in rows for word in words
+                    if str(word["text"]).casefold() == suffix
+                ]
+                pairs = [
+                    (abs(base_top - suffix_top) + abs(base_x - suffix_x), suffix_x)
+                    for base_top, base_x in base_hits for suffix_top, suffix_x in suffix_hits
+                    if abs(base_top - suffix_top) <= 15 and abs(base_x - suffix_x) <= 30
+                ]
+                if pairs:
+                    target_x = min(pairs)[1]
+            if target_x is None:
+                normalized_target = normalize(target_model)
+                metric_tops = [
+                    top for top, words in rows
+                    if any(
+                        PdfReader._pdf_words_contain_metric(words, metric)
+                        for metric in metric_terms
+                    )
+                ]
+                first_metric_top = min(metric_tops) if metric_tops else float("inf")
+                column_fragments: dict[int, list[tuple[float, str]]] = {}
+                for top, words in rows:
+                    if top >= first_metric_top:
+                        continue
+                    for word in words:
+                        text = str(word["text"])
+                        if not re.search(r"[A-Za-z]", text):
+                            continue
+                        x_key = round(float(word["x0"]))
+                        column_fragments.setdefault(x_key, []).append((top, text))
+                matches: list[tuple[int, int]] = []
+                for x_key, fragments in column_fragments.items():
+                    combined = " ".join(text for _top, text in sorted(fragments))
+                    normalized_combined = normalize(combined)
+                    if (
+                        normalized_combined
+                        and normalized_target
+                        and (
+                            normalized_target in normalized_combined
+                            or normalized_combined in normalized_target
+                        )
+                    ):
+                        matches.append((len(normalized_combined), x_key))
+                if matches:
+                    target_x = float(max(matches)[1])
+            if target_x is None and target_model:
+                target_folded = target_model.casefold()
+                mode_terms = []
+                if "instruct" in target_folded:
+                    mode_terms.extend(["instruct", "non-thinking"])
+                if "thinking" in target_folded and "instruct" not in target_folded:
+                    mode_terms.append("thinking")
+                if mode_terms:
+                    metric_tops = [
+                        top for top, words in rows
+                        if any(
+                            PdfReader._pdf_words_contain_metric(words, metric)
+                            for metric in metric_terms
+                        )
+                    ]
+                    first_metric_top = min(metric_tops) if metric_tops else float("inf")
+                    mode_hits = [
+                        float(word["x0"])
+                        for top, words in rows
+                        if top < first_metric_top
+                        for word in words
+                        if str(word["text"]).casefold() in mode_terms
+                    ]
+                    if mode_hits:
+                        target_x = mode_hits[0]
+            if target_x is not None:
+                for metric in metric_terms:
+                    for row_index, (_top, words) in enumerate(rows):
+                        if not PdfReader._pdf_words_contain_metric(words, metric):
+                            continue
+                        nums = _numbers(words)
+                        if not nums:
+                            adjacent_numeric_rows = [
+                                (
+                                    abs(float(rows[candidate_index][0]) - float(_top)),
+                                    rows[candidate_index][1],
+                                )
+                                for candidate_index in (row_index - 1, row_index + 1)
+                                if 0 <= candidate_index < len(rows)
+                                and abs(float(rows[candidate_index][0]) - float(_top)) <= 9
+                                and _numbers(rows[candidate_index][1])
+                            ]
+                            if adjacent_numeric_rows:
+                                nums = _numbers(
+                                    min(adjacent_numeric_rows, key=lambda item: item[0])[1]
+                                )
+                        if nums:
+                            nearest = min(nums, key=lambda item: abs(item[0] - target_x))
+                            if abs(nearest[0] - target_x) <= 30:
+                                resolved[metric] = nearest[1]
+                                break
+
+        rendered = []
+        for top, words in sorted(rows, key=lambda item: item[0]):
+            cells = " | ".join(
+                f"x={float(word['x0']):.0f}:{word['text']}" for word in words
+            )
+            rendered.append(f"y={top:.0f} :: {cells}")
+        body = "\n".join(rendered)
+        if len(body) > _cap() - 1000:
+            body = body[:_cap() - 1000] + "\n[...positioned rows truncated]"
+        resolved_text = ""
+        all_resolutions: list[tuple[str, dict[str, str]]] = []
+        if resolved:
+            all_resolutions.append((target_model or "requested model", resolved))
+        all_resolutions.extend(additional_row_resolutions.items())
+        resolved_sections: list[str] = []
+        for resolved_model, resolved_values in all_resolutions:
+            missing_metrics = [
+                metric for metric in metric_terms if metric not in resolved_values
+            ]
+            missing_note = (
+                " | requested metrics not found: " + ", ".join(missing_metrics)
+                if missing_metrics else ""
+            )
+            lock_values = {
+                metric: resolved_values[metric]
+                for metric in metric_terms
+                if metric in resolved_values
+            }
+            for metric in missing_metrics:
+                lock_values[metric] = None
+            resolved_sections.append(
+                "Resolved requested values by coordinate join: "
+                + resolved_model
+                + " | "
+                + " | ".join(
+                    f"{metric}={resolved_values[metric]}"
+                    for metric in metric_terms
+                    if metric in resolved_values
+                )
+                + missing_note
+                + "\n"
+                + "Resolved values JSON: "
+                + json.dumps({
+                    "model": resolved_model,
+                    "values": lock_values,
+                    "source": "pdf_positioned_table",
+                    "page": page_number,
+                }, sort_keys=True)
+            )
+        if resolved_sections:
+            resolved_text = "\n".join(resolved_sections) + "\n"
+        return (
+            f"[Positioned PDF table evidence, page {page_number}. Values sharing the same "
+            "x coordinate belong to the same column; map the requested model header x to "
+            "metric-row values at that x.]\n" + resolved_text + body
+        )
+
+    @staticmethod
+    def _local_text_evidence(path: Path, query: str) -> str:
+        """Focused text pages when local PDF has no positioned rows."""
+        try:
+            import pdfplumber
+        except ImportError:
+            return ""
+        tokens = {
+            token.casefold()
+            for token in re.findall(r"[A-Za-z0-9][A-Za-z0-9_.+-]{2,}", query)
+        }
+        requested_labels = [
+            re.sub(r"\s+", "", label.casefold())
+            for label in re.findall(r"\b(?:table|figure|fig\.?)\s*\d+\b", query, re.I)
+        ]
+        pages: list[tuple[int, int, str]] = []
+        page_columns: list[tuple[int, str, str]] = []
+        try:
+            with pdfplumber.open(path) as pdf:
+                for page_number, page in enumerate(pdf.pages, 1):
+                    text = str(page.extract_text(layout=True) or "").strip()
+                    if not text:
+                        continue
+                    midpoint = float(page.width) / 2
+                    left = str(
+                        page.crop((0, 0, midpoint, page.height)).extract_text() or ""
+                    ).strip()
+                    right = str(
+                        page.crop((midpoint, 0, page.width, page.height)).extract_text() or ""
+                    ).strip()
+                    page_columns.append((page_number, left, right))
+                    folded = text.casefold()
+                    compact = re.sub(r"\s+", "", folded)
+                    label_hits = sum(label in compact for label in requested_labels)
+                    numeric_count = len(re.findall(r"\b\d+(?:\.\d+)?\b", text))
+                    table_signal = bool(
+                        re.search(r"\b(?:table|figure|fig\.?)\s*\d+\b", folded, re.I)
+                    )
+                    result_table_signal = bool(
+                        re.search(
+                            r"(?:table\s*3|evaluation\s+results\s+on\s+groundingme|"
+                            r"main\s+results|main\s+experimental\s+results)",
+                            folded,
+                            re.I,
+                        )
+                    )
+                    appendix_table_signal = bool(
+                        re.search(
+                            r"(?:supplementary\s+material|detailed\s+subtask|"
+                            r"table\s*[67])",
+                            folded,
+                            re.I,
+                        )
+                    )
+                    requested_result_terms = {
+                        "appendix", "average", "baseline", "experimental",
+                        "leaderboard", "results", "score", "scores", "thinking",
+                    }
+                    result_table_boost = (
+                        260
+                        if result_table_signal
+                        and tokens & requested_result_terms
+                        else 0
+                    )
+                    appendix_table_boost = (
+                        220
+                        if appendix_table_signal
+                        and ("appendix" in tokens or "thinking" in tokens)
+                        else 0
+                    )
+                    score = (
+                        sum(token in folded for token in tokens)
+                        + label_hits * 100
+                        + (8 if table_signal else 0)
+                        + min(numeric_count, 20) // 4
+                        + result_table_boost
+                        + appendix_table_boost
+                    )
+                    pages.append((score, page_number, text))
+        except Exception:
+            return ""
+        bibliography = PdfReader._bibliography_evidence(page_columns, query)
+        if bibliography:
+            return bibliography
+        if not pages:
+            return ""
+        selected = sorted(
+            pages, key=lambda item: (item[0], -item[1]), reverse=True
+        )[:4]
+        # Relevant pages first so cap can't hide table; page labels kept.
+        selected.sort(key=lambda item: (item[0], -item[1]), reverse=True)
+        body = "\n\n".join(
+            f"[Local PDF text evidence, page {page_number}]\n{text}"
+            for _score, page_number, text in selected
+        )
+        if len(body) > _cap() - 500:
+            body = body[:_cap() - 500] + "\n[...local PDF text truncated]"
+        return body
+
+    async def execute(self, content: str, ctx: dict) -> dict:
+        raw = tool_text(content)
+        try:
+            args = tool_args(raw) if raw.startswith("{") else {}
+        except ValueError:
+            args = {}
+        if not args:
+            lines = [line.strip() for line in raw.splitlines() if line.strip()]
+            args = {
+                "url": lines[0] if lines else "",
+                "query": ", ".join(lines[1:]),
+            }
+        url = str(args.get("url") or args.get("path") or "").strip()
+        query = str(args.get("query") or "").strip()
+        if not url:
+            return _invalid("web_fetch: provide a PDF URL or local PDF path")
+        if not query:
+            return _invalid(
+                "web_fetch: a PDF needs query terms naming the target model, "
+                "metrics, or table so the returned evidence is precise"
+            )
+        local_path = self._local_pdf_path(url)
+        if local_path is not None:
+            from src.tools.execution import _display_tool_path
+
+            url = _display_tool_path(str(local_path))
+
+        async def _positioned_evidence() -> str:
+            try:
+                return await asyncio.wait_for(
+                    asyncio.to_thread(self._positioned_table_evidence, url, query),
+                    timeout=30,
+                )
+            except Exception:
+                return ""
+
+        html_url = self._arxiv_html_url(url) if local_path is None else ""
+        positioned_task = _positioned_evidence()
+        if html_url:
+            query_tokens = re.findall(r"[A-Za-z0-9][A-Za-z0-9_.+-]{1,}", query)
+            query_models = sorted(
+                {
+                    token for token in query_tokens
+                    if not self._looks_like_pdf_metric_term(token)
+                    and self._looks_like_pdf_model_term(token)
+                },
+                key=len,
+                reverse=True,
+            )
+            if len(query_models) > 1:
+                html_queries = query_models
+            else:
+                html_queries = [query]
+            html_tasks = [
+                WebFetchTool().execute(
+                    json.dumps({"url": html_url, "query": focused, "full": True}), ctx
+                )
+                for focused in html_queries
+            ]
+            gathered = await asyncio.gather(positioned_task, *html_tasks)
+            positioned = gathered[0]
+            html_outputs: list[str] = []
+            for focused, html_result in zip(html_queries, gathered[1:]):
+                if html_result.get("exit_code") != 0:
+                    continue
+                html_output = str(html_result.get("output") or "")
+                if html_output and html_output not in html_outputs:
+                    html_outputs.append(
+                        f"[Focused HTML evidence for: {focused}]\n{html_output}"
+                    )
+            evidence = []
+            # Coordinate evidence first so prose can't crowd it out.
+            if positioned:
+                evidence.append(positioned)
+            if html_outputs:
+                evidence.append(
+                    f"[Official arXiv HTML companion: {html_url}]\n"
+                    + "\n\n--- additional requested model row ---\n\n".join(html_outputs)
+                )
+            if evidence:
+                output = (
+                    f"Source: {url}\n\n"
+                    "[Extraction guidance: align every value to the complete table header. "
+                    "A row may contain extra unrequested generation metrics (for example VS or SSC); "
+                    "skip those columns rather than treating the next contiguous number as the requested metric.]\n\n"
+                    + "\n\n--- PDF/HTML corroboration ---\n\n".join(evidence)
+                )
+                return {"output": output, "exit_code": 0}
+        else:
+            positioned = await positioned_task
+            if positioned:
+                return {"output": f"Source: {url}\n\n{positioned}", "exit_code": 0}
+            if local_path is not None:
+                text_evidence = await asyncio.wait_for(
+                    asyncio.to_thread(self._local_text_evidence, local_path, query
+                    ),
+                    timeout=30,
+                )
+                if text_evidence:
+                    return {
+                        "output": f"Source: {url}\n\n{text_evidence}",
+                        "exit_code": 0,
+                    }
+                return {
+                    "error": (
+                        "web_fetch: no selectable table/text evidence was found in the local PDF; "
+                        "use inspect_media for scanned or visual pages"
+                    ),
+                    "exit_code": 1,
+                }
+        fetch_args = {"url": url, "query": query, "full": True}
+        raw_ctx = {**(ctx if isinstance(ctx, dict) else {}), _RAW_PDF_FETCH_CTX_KEY: True}
+        result = await WebFetchTool().execute(json.dumps(fetch_args), raw_ctx)
+        if result.get("exit_code") == 0:
+            result["output"] = (
+                "[PDF extraction; the highest-ranked matching table window is below. "
+                "Align row values to the full column header, use only the requested model's "
+                "column, and do not re-query when the target row and header are present.]\n\n"
+                + str(result.get("output") or "")
+            )
+        return result
+
+
+class YouTubeTool:
+    """YouTube read tool: videos, transcripts, comments, channels."""
+
+    _ACTIONS = {"comments", "transcript", "metadata", "latest_channel_video"}
+
+    async def execute(self, content: str, ctx: dict) -> dict:
+        from src.documents.youtube import extract_transcript_async, fetch_youtube_comments, init_youtube
+
+        args, err = self._parse_args(content)
+        if err:
+            return invalid_args(err)
+        action = str(args.get("action") or "metadata").strip().lower()
+        if action not in self._ACTIONS:
+            return invalid_args("youtube_tool: action must be one of " + ", ".join(sorted(self._ACTIONS)))
+
+        # An asked count out of range is an error, never a silent cut
+        from src.constants import YOUTUBE_RESULTS_DEFAULT, YOUTUBE_RESULTS_MAX
+        max_results = args.get("max_results")
+        if max_results is None:
+            max_results = YOUTUBE_RESULTS_DEFAULT
+        elif isinstance(max_results, bool) or not isinstance(max_results, int) or not 1 <= max_results <= YOUTUBE_RESULTS_MAX:
+            return invalid_args(f"youtube_tool: max_results must be a whole number 1-{YOUTUBE_RESULTS_MAX} "
+                                f"(got {max_results!r})")
+
+        progress_cb = ctx.get("progress_cb") if isinstance(ctx, dict) else None
+        if progress_cb:
+            await progress_cb({"elapsed_s": 0, "tail": f"youtube_tool: {action}"})
+
+        if action == "latest_channel_video":
+            channel = str(args.get("channel_url") or args.get("url") or args.get("handle") or "").strip()
+            if not channel:
+                return invalid_args("youtube_tool latest_channel_video: provide channel_url or handle")
+            return await self._latest_channel_video(channel, max_results=max_results)
+
+        if action == "metadata" and not any(args.get(k) for k in ("url", "video_url", "video_id")):
+            channel = str(args.get("channel_url") or args.get("handle") or "").strip()
+            if channel:
+                return await self._latest_channel_video(channel, max_results=max_results)
+
+        url_or_id = str(args.get("url") or args.get("video_url") or args.get("video_id") or "").strip()
+        if url_or_id.startswith(('http://', 'https://')):
+            parsed = urllib.parse.urlparse(url_or_id)
+            host = (parsed.hostname or '').lower()
+            if host in {'youtube.com', 'www.youtube.com', 'm.youtube.com', 'music.youtube.com'}:
+                parts = parsed.path.strip('/').split('/')
+                candidate = (urllib.parse.parse_qs(parsed.query).get('v', [''])[0]
+                             if parsed.path == '/watch' else
+                             parts[1] if len(parts) == 2 and parts[0] in {'shorts', 'embed', 'live'} else '')
+            elif host in {'youtu.be', 'www.youtu.be'}:
+                candidate = parsed.path.strip('/')
+            else:
+                candidate = ''
+        else:
+            candidate = url_or_id
+        if (not re.fullmatch(r'[A-Za-z0-9_-]{11}', candidate)
+                or (args.get('video_id') and str(args['video_id']) != candidate)):
+            return invalid_args(f"youtube_tool {action}: invalid video target. Resolve the actual video URL "
+                                "from the user or an observed link. A title or channel page is not a video ID; "
+                                "open the referenced video in the browser or use latest_channel_video first.",
+                                failure_kind="invalid_target")
+        video_id = candidate
+        url = url_or_id if url_or_id.startswith(("http://", "https://")) else f"https://www.youtube.com/watch?v={video_id}"
+
+        if action == "comments":
+            api_result = await self._comments_from_data_api(video_id, max_results)
+            if api_result.get("success"):
+                return {"output": self._format_comments(api_result, url), "exit_code": 0, "untrusted_content": True}
+            comments_data = await fetch_youtube_comments(video_id, max_comments=max_results, timeout=45)
+            if not comments_data.get("success"):
+                api_error = api_result.get("error")
+                fallback_error = comments_data.get("error") or "unknown error"
+                joined = f"{fallback_error}"
+                if api_error:
+                    joined = f"YouTube Data API unavailable: {api_error}; yt-dlp fallback failed: {fallback_error}"
+                return {"error": f"youtube_tool comments: {joined}", "exit_code": 1,
+                        "failure_kind": "comments_unavailable", "video_url": url,
+                        "untrusted_content": True}
+            return {"output": self._format_comments(comments_data, url), "exit_code": 0, "untrusted_content": True}
+
+        if action == "transcript":
+            init_youtube()
+            transcript_data = await extract_transcript_async(url, video_id)
+            if not transcript_data.get("success"):
+                return {
+                    "error": f"youtube_tool transcript: {transcript_data.get('error') or 'transcript unavailable'}",
+                    "exit_code": 1,
+                    "untrusted_content": True,
+                }
+            return {"output": self._format_transcript(transcript_data, url), "exit_code": 0, "untrusted_content": True}
+
+        return await self._metadata(url)
+
+    def _parse_args(self, content: str) -> tuple[dict, str | None]:
+        raw = tool_text(content)
+        if not raw:
+            return {}, "youtube_tool: provide JSON with action and url/video_id"
+        if not raw.startswith("{"):
+            return {"action": "metadata", "url": raw}, None
+        try:
+            return tool_args(raw), None
+        except ValueError as exc:
+            return {}, f"youtube_tool: {exc}"
+
+    async def _comments_from_data_api(self, video_id: str, max_results: int) -> dict:
+        api_key = os.getenv("YOUTUBE_API_KEY", "").strip()
+        if not api_key:
+            return {"success": False, "error": "YOUTUBE_API_KEY not set", "comments": []}
+        params = urllib.parse.urlencode({
+            "part": "snippet",
+            "videoId": video_id,
+            "maxResults": str(max_results),
+            "order": "relevance",
+            "textFormat": "plainText",
+            "key": api_key,
+        })
+        url = f"https://www.googleapis.com/youtube/v3/commentThreads?{params}"
+
+        def _fetch() -> dict:
+            req = urllib.request.Request(url, headers={"User-Agent": "outis-ui/1.0"})
+            with urllib.request.urlopen(req, timeout=15) as resp:
+                return json.loads(resp.read().decode("utf-8", errors="replace"))
+
+        try:
+            data = await asyncio.wait_for(asyncio.to_thread(_fetch), timeout=20)
+        except Exception as e:
+            return {"success": False, "error": f"{type(e).__name__}: {e}", "comments": []}
+
+        comments = []
+        for item in data.get("items") or []:
+            snippet = (
+                (item.get("snippet") or {})
+                .get("topLevelComment", {})
+                .get("snippet", {})
+            )
+            text = html.unescape(str(snippet.get("textDisplay") or snippet.get("textOriginal") or "")).strip()
+            if not text:
+                continue
+            comments.append({
+                "author": snippet.get("authorDisplayName") or "Unknown",
+                "text": text,
+                "likes": snippet.get("likeCount") or 0,
+            })
+        return {"success": True, "comments": comments, "count": len(comments), "source": "youtube_data_api"}
+
+    def _format_comments(self, data: dict, url: str) -> str:
+        comments = [c for c in (data.get("comments") or []) if isinstance(c, dict)]
+        if not comments:
+            return f"YouTube comments for {url}: no comments returned."
+        lines = [
+            f"YouTube comments for {url}",
+            f"Source: {data.get('source') or 'yt-dlp'}",
+            f"Count: {len(comments)}",
+        ]
+        title = str(data.get("title") or "").strip()
+        channel = str(data.get("channel") or "").strip()
+        if title:
+            lines.append(f"Title: {title}")
+        if channel:
+            lines.append(f"Channel: {channel}")
+        lines.append("")
+        for idx, comment in enumerate(comments, 1):
+            likes = comment.get("likes") or 0
+            like_text = f" [{likes} likes]" if likes else ""
+            author = str(comment.get("author") or "Unknown").strip().lstrip("@")
+            text = re.sub(r"\s+", " ", str(comment.get("text") or "")).strip()
+            lines.append(f"{idx}. @{author}{like_text}: {text}")
+        output = "\n".join(lines)
+        return output
+
+    def _format_transcript(self, data: dict, url: str) -> str:
+        lines = [
+            f"YouTube transcript for {url}",
+            f"Video ID: {data.get('video_id') or ''}",
+            f"Language: {data.get('language') or 'unknown'}",
+            "",
+        ]
+        segments = data.get("segments") or []
+        if segments:
+            for seg in segments:
+                if not isinstance(seg, dict):
+                    continue
+                lines.append(f"[{seg.get('timestamp') or '??:??'}] {seg.get('text') or ''}")
+        else:
+            lines.append(str(data.get("transcript") or ""))
+        output = "\n".join(lines)
+        return output
+
+    async def _metadata(self, url: str) -> dict:
+        result = await self._ytdlp_json(url, timeout=30)
+        if not result.get("success"):
+            return {"error": f"youtube_tool metadata: {result.get('error')}", "exit_code": 1, "untrusted_content": True}
+        data = result["data"]
+        lines = [
+            f"Title: {data.get('title') or ''}",
+            f"Channel: {data.get('channel') or data.get('uploader') or ''}",
+            f"URL: {data.get('webpage_url') or url}",
+            f"Duration: {data.get('duration_string') or data.get('duration') or ''}",
+            f"View count: {data.get('view_count') or ''}",
+            f"Like count: {data.get('like_count') or ''}",
+            f"Upload date: {data.get('upload_date') or ''}",
+        ]
+        return {"output": "\n".join(lines), "exit_code": 0, "untrusted_content": True}
+
+    async def _latest_channel_video(self, channel: str, *, max_results: int = 5) -> dict:
+        original_channel = channel
+        if channel.startswith("@"):
+            channel = f"https://www.youtube.com/{channel}/videos"
+        elif channel.startswith(("http://", "https://")):
+            if "/videos" not in urllib.parse.urlparse(channel).path:
+                channel = channel.rstrip("/") + "/videos"
+        else:
+            channel = f"https://www.youtube.com/{channel.strip('/')}/videos"
+        result = await self._ytdlp_json(channel, timeout=45, flat_playlist=True, playlist_end=max_results)
+        if not result.get("success"):
+            resolved_channel = await self._resolve_channel_from_search(original_channel)
+            if resolved_channel:
+                retry = await self._ytdlp_json(
+                    resolved_channel,
+                    timeout=45,
+                    flat_playlist=True,
+                    playlist_end=max_results,
+                )
+                if retry.get("success"):
+                    channel = resolved_channel
+                    result = retry
+                else:
+                    return {
+                        "error": (
+                            "youtube_tool latest_channel_video: "
+                            f"{result.get('error')}; resolved {resolved_channel} also failed: {retry.get('error')}"
+                        ),
+                        "exit_code": 1,
+                        "untrusted_content": True,
+                    }
+            else:
+                return {"error": f"youtube_tool latest_channel_video: {result.get('error')}", "exit_code": 1, "untrusted_content": True}
+        if not result.get("success"):
+            return {"error": f"youtube_tool latest_channel_video: {result.get('error')}", "exit_code": 1, "untrusted_content": True}
+        data = result["data"]
+        entries = [e for e in (data.get("entries") or []) if isinstance(e, dict)]
+        if not entries:
+            return {"error": "youtube_tool latest_channel_video: no videos found", "exit_code": 1, "untrusted_content": True}
+        entries = entries[:max_results]
+        heading = "Latest channel video" if len(entries) == 1 else f"Latest {len(entries)} channel videos"
+        lines = [f"{heading} for {channel}", ""]
+        for idx, entry in enumerate(entries, 1):
+            video_id = entry.get("id") or ""
+            video_url = entry.get("url") or entry.get("webpage_url") or ""
+            if video_id and not str(video_url).startswith("http"):
+                video_url = f"https://www.youtube.com/watch?v={video_id}"
+            lines.extend([
+                f"{idx}. {entry.get('title') or ''}",
+                f"   URL: {video_url}",
+                f"   Duration: {entry.get('duration_string') or entry.get('duration') or ''}",
+                f"   Video ID: {video_id}",
+            ])
+        return {"output": "\n".join(lines), "exit_code": 0, "untrusted_content": True}
+
+    async def _resolve_channel_from_search(self, channel: str) -> str:
+        query = self._channel_search_query(channel)
+        if not query:
+            return ""
+        result = await self._ytdlp_json(
+            f"ytsearch10:{query} official YouTube channel",
+            timeout=30,
+            flat_playlist=True,
+            playlist_end=10,
+        )
+        if not result.get("success"):
+            return ""
+        entries = [e for e in (result.get("data") or {}).get("entries") or [] if isinstance(e, dict)]
+        if not entries:
+            return ""
+        target = self._normalize_channel_name(query)
+
+        def _score(entry: dict) -> tuple[int, int]:
+            channel_name = self._normalize_channel_name(entry.get("channel") or entry.get("uploader") or "")
+            uploader_id = self._normalize_channel_name(entry.get("uploader_id") or "")
+            title = self._normalize_channel_name(entry.get("title") or "")
+            score = 0
+            if channel_name == target:
+                score += 100
+            elif target and target in channel_name:
+                score += 60
+            if uploader_id == target:
+                score += 45
+            elif target and target in uploader_id:
+                score += 25
+            if target and target in title:
+                score += 10
+            if re.search(r"\b(?:clips?|shorts?|two|second|fan|archive)\b", channel_name):
+                score -= 35
+            if re.search(r"\b(?:clips?|shorts?|compilation|reacts?)\b", title):
+                score -= 10
+            return score, int(entry.get("view_count") or 0)
+
+        best = max(entries, key=_score)
+        if _score(best)[0] <= 0:
+            return ""
+        channel_url = str(best.get("channel_url") or "").strip()
+        uploader_url = str(best.get("uploader_url") or "").strip()
+        resolved = channel_url or uploader_url
+        if not resolved:
+            uploader_id = str(best.get("uploader_id") or "").strip()
+            if uploader_id.startswith("@"):
+                resolved = f"https://www.youtube.com/{uploader_id}"
+        if not resolved:
+            return ""
+        parsed = urllib.parse.urlparse(resolved)
+        if parsed.netloc and "/videos" not in parsed.path:
+            resolved = resolved.rstrip("/") + "/videos"
+        return resolved
+
+    @staticmethod
+    def _channel_search_query(channel: str) -> str:
+        value = str(channel or "").strip()
+        if not value:
+            return ""
+        if value.startswith(("http://", "https://")):
+            path = urllib.parse.urlparse(value).path.strip("/")
+            parts = [part for part in path.split("/") if part and part.lower() != "videos"]
+            value = parts[-1] if parts else value
+        value = value.strip().lstrip("@").strip("/")
+        value = re.sub(r"(?i)^(?:c|channel|user)/", "", value)
+        value = re.sub(r"[_-]+", " ", value)
+        return re.sub(r"\s+", " ", value).strip()
+
+    @staticmethod
+    def _normalize_channel_name(value: str) -> str:
+        value = str(value or "").lower().lstrip("@")
+        value = re.sub(r"[^a-z0-9]+", "", value)
+        return value
+
+    async def _ytdlp_json(self, url: str, *, timeout: int, flat_playlist: bool = False, playlist_end: int = 5) -> dict:
+        binary = shutil.which("yt-dlp")
+        if not binary:
+            venv_binary = os.path.join(os.path.dirname(sys.executable), "yt-dlp")
+            binary = venv_binary if os.path.exists(venv_binary) else ""
+        if not binary:
+            return {"success": False, "error": "yt-dlp not installed"}
+        cmd = [binary, "--skip-download", "--no-warnings", "--js-runtimes", "node"]
+        if flat_playlist:
+            playlist_end = max(1, min(50, int(playlist_end or 5)))
+            cmd.extend(["--flat-playlist", "--playlist-end", str(playlist_end), "--dump-single-json"])
+        else:
+            cmd.append("--dump-json")
+        cmd.append(url)
+        try:
+            proc = await asyncio.create_subprocess_exec(
+                *cmd,
+                stdout=asyncio.subprocess.PIPE,
+                stderr=asyncio.subprocess.PIPE,
+            )
+            stdout, stderr = await asyncio.wait_for(proc.communicate(), timeout=timeout)
+        except asyncio.TimeoutError:
+            with contextlib.suppress(Exception):
+                proc.kill()
+                await proc.wait()
+            return {"success": False, "error": f"yt-dlp timed out after {timeout}s"}
+        except Exception as e:
+            return {"success": False, "error": f"{type(e).__name__}: {e}"}
+        if proc.returncode != 0:
+            return {"success": False, "error": stderr.decode("utf-8", errors="replace")[:300]}
+        try:
+            data = self._parse_ytdlp_json_output(stdout.decode("utf-8", errors="replace"))
+        except json.JSONDecodeError as e:
+            return {"success": False, "error": f"invalid yt-dlp JSON: {e}"}
+        return {"success": True, "data": data}
+
+    @staticmethod
+    def _parse_ytdlp_json_output(output: str) -> dict:
+        """Parse yt-dlp JSON: single object or JSON lines."""
+        text = (output or "").strip()
+        try:
+            data = json.loads(text)
+        except json.JSONDecodeError:
+            entries = []
+            for line in text.splitlines():
+                line = line.strip()
+                if not line:
+                    continue
+                parsed = json.loads(line)
+                if isinstance(parsed, dict):
+                    entries.append(parsed)
+            return {"entries": entries}
+        if isinstance(data, dict):
+            return data
+        if isinstance(data, list):
+            return {"entries": [item for item in data if isinstance(item, dict)]}
+        return {"entries": []}

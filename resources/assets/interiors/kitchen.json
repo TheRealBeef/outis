@@ -1,0 +1,22 @@
+{
+ "id": "kitchen",
+ "name": "Kitchen",
+ "about": "a home kitchen: one counter run along the back wall (cooker, sink counter under the window, fridge), a wall cupboard over the cooker, the door in the left wall, a shelf on the right wall over a table with a chair, the lamp over the table",
+ "size": "kitchen",
+ "walls": {"material": "tiles", "colour": "light_blue"},
+ "floor": {"material": "boards", "colour": "brown"},
+ "ceiling": {"colour": "white"},
+ "slots": {
+  "wall_left": {"item": "wall_cupboard", "shift_cm": [41, 0]},
+  "wall_centre": {"item": "window", "mount_cm": 120},
+  "side_left": {"item": "door"},
+  "side_right": {"item": "wall_shelf"},
+  "ceiling": {"item": "ceiling_lamp", "state": "on"},
+  "floor_back_left": {"item": "cooker", "shift_cm": [41, 0]},
+  "floor_back_centre": {"item": "kitchen_counter"},
+  "floor_back_right": {"item": "fridge", "shift_cm": [-36, 0]},
+  "floor_middle_centre": {"item": "chair", "shift_cm": [30, 60]},
+  "floor_middle_right": {"item": "table", "shift_cm": [-15, 60]},
+  "floor_front_left": {"item": "potted_plant"}
+ }
+}

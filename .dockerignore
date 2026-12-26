@@ -1,10 +1,9 @@
 venv/
 .venv/
 node_modules/
-services/node_modules/
-__pycache__/
-*.pyc
-*.pyo
+**/__pycache__/
+**/*.pyc
+**/*.pyo
 *.egg-info/
 dist/
 build/
@@ -20,18 +19,22 @@ secrets.env~
 .secrets.env.swo
 **/#secrets.env#
 !secrets.env.example
+/config/
 /data/
 /logs/
 .git/
 .claude/
 .playwright-mcp/
+test-results/
+playwright-report/
+*.ses
 .pytest_cache/
 .vscode/
 .idea/
 dev-docs/
 docs/
-website/
-assets/branding/
+docker/portainer-stack.yml
+assets/
 *.md
 *.db
 *.sqlite
@@ -44,6 +47,8 @@ compound.config.json
 search_analytics.json
 **/search_analytics.json
 tests/
+android/
+referencematerial/
 api/
 *.log
 *.error.log
@@ -53,6 +58,6 @@ timetree*.png
 *_calendar_view.png
 .gitignore
 
-# Include distribution notices despite the general documentation exclusion.
-!ACKNOWLEDGMENTS.md
-!services/hwfit/data/README.md
+# Distribution notices (ACKNOWLEDGMENTS.md, provenance) despite the documentation exclusion.
+!licenses/**
+/workspace/

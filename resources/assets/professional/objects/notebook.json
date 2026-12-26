@@ -1,0 +1,1095 @@
+{
+ "name": "Notebook",
+ "kind": "object",
+ "colours": {
+  "cover": "#d9843a",
+  "label": "#f8efdc",
+  "paper": "#fbfaf6",
+  "rule": "#a9c6e6",
+  "margin": "#d77a72",
+  "wire": "#c4cad1",
+  "hole": "#4a2c14",
+  "text": "#7d8796",
+  "line": "#573517"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    2.6,
+    -74.0
+   ],
+   "shapes": [
+    {
+     "shape": "rect",
+     "x": -49.4,
+     "y": -148,
+     "w": 107,
+     "h": 148,
+     "r": 3,
+     "fill": "$paper"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -37.4,
+       -126
+      ],
+      [
+       48.6,
+       -126
+      ],
+      [
+       48.6,
+       -124.0
+      ],
+      [
+       -37.4,
+       -124.0
+      ]
+     ],
+     "fill": "$rule",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -37.4,
+       -116
+      ],
+      [
+       48.6,
+       -116
+      ],
+      [
+       48.6,
+       -114.0
+      ],
+      [
+       -37.4,
+       -114.0
+      ]
+     ],
+     "fill": "$rule",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -37.4,
+       -106
+      ],
+      [
+       48.6,
+       -106
+      ],
+      [
+       48.6,
+       -104.0
+      ],
+      [
+       -37.4,
+       -104.0
+      ]
+     ],
+     "fill": "$rule",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -37.4,
+       -96
+      ],
+      [
+       48.6,
+       -96
+      ],
+      [
+       48.6,
+       -94.0
+      ],
+      [
+       -37.4,
+       -94.0
+      ]
+     ],
+     "fill": "$rule",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -37.4,
+       -86
+      ],
+      [
+       48.6,
+       -86
+      ],
+      [
+       48.6,
+       -84.0
+      ],
+      [
+       -37.4,
+       -84.0
+      ]
+     ],
+     "fill": "$rule",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -37.4,
+       -76
+      ],
+      [
+       48.6,
+       -76
+      ],
+      [
+       48.6,
+       -74.0
+      ],
+      [
+       -37.4,
+       -74.0
+      ]
+     ],
+     "fill": "$rule",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -37.4,
+       -66
+      ],
+      [
+       48.6,
+       -66
+      ],
+      [
+       48.6,
+       -64.0
+      ],
+      [
+       -37.4,
+       -64.0
+      ]
+     ],
+     "fill": "$rule",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -37.4,
+       -56
+      ],
+      [
+       48.6,
+       -56
+      ],
+      [
+       48.6,
+       -54.0
+      ],
+      [
+       -37.4,
+       -54.0
+      ]
+     ],
+     "fill": "$rule",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -37.4,
+       -46
+      ],
+      [
+       48.6,
+       -46
+      ],
+      [
+       48.6,
+       -44.0
+      ],
+      [
+       -37.4,
+       -44.0
+      ]
+     ],
+     "fill": "$rule",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -37.4,
+       -36
+      ],
+      [
+       48.6,
+       -36
+      ],
+      [
+       48.6,
+       -34.0
+      ],
+      [
+       -37.4,
+       -34.0
+      ]
+     ],
+     "fill": "$rule",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -37.4,
+       -26
+      ],
+      [
+       48.6,
+       -26
+      ],
+      [
+       48.6,
+       -24.0
+      ],
+      [
+       -37.4,
+       -24.0
+      ]
+     ],
+     "fill": "$rule",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -37.4,
+       -16
+      ],
+      [
+       48.6,
+       -16
+      ],
+      [
+       48.6,
+       -14.0
+      ],
+      [
+       -37.4,
+       -14.0
+      ]
+     ],
+     "fill": "$rule",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -20.759999999999998,
+       -140
+      ],
+      [
+       -18.759999999999998,
+       -140
+      ],
+      [
+       -18.759999999999998,
+       -9
+      ],
+      [
+       -20.759999999999998,
+       -9
+      ]
+     ],
+     "fill": "$margin",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  },
+  {
+   "id": "cover",
+   "joint": [
+    -49.4,
+    -75.5
+   ],
+   "shapes": [
+    {
+     "shape": "rect",
+     "x": -49.4,
+     "y": -148,
+     "w": 104,
+     "h": 145,
+     "r": 3,
+     "fill": "$cover"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       48.6,
+       -142
+      ],
+      [
+       53.800000000000004,
+       -145
+      ],
+      [
+       53.800000000000004,
+       -6
+      ],
+      [
+       51.6,
+       -3.8
+      ],
+      [
+       -34.4,
+       -3.8
+      ],
+      [
+       -30.4,
+       -9.0
+      ],
+      [
+       48.6,
+       -9.0
+      ]
+     ],
+     "fill": "$cover.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -34.4,
+       -144
+      ],
+      [
+       15.080000000000005,
+       -144
+      ],
+      [
+       13.0,
+       -140.5
+      ],
+      [
+       -32.4,
+       -140.5
+      ]
+     ],
+     "fill": "$cover.light",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -18.2,
+     "y": -124.8,
+     "w": 56.160000000000004,
+     "h": 24.650000000000002,
+     "r": 2,
+     "fill": "$label"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -12.2,
+       -116.43299999999999
+      ],
+      [
+       28.235200000000003,
+       -116.43299999999999
+      ],
+      [
+       28.235200000000003,
+       -114.43299999999999
+      ],
+      [
+       -12.2,
+       -114.43299999999999
+      ]
+     ],
+     "fill": "$text",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -12.2,
+       -108.545
+      ],
+      [
+       12.5104,
+       -108.545
+      ],
+      [
+       12.5104,
+       -106.545
+      ],
+      [
+       -12.2,
+       -106.545
+      ]
+     ],
+     "fill": "$text",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "circle",
+     "cx": -41.96,
+     "cy": -137.0,
+     "r": 1.6,
+     "fill": "$hole",
+     "stroke": "none"
+    },
+    {
+     "shape": "circle",
+     "cx": -41.96,
+     "cy": -124.7,
+     "r": 1.6,
+     "fill": "$hole",
+     "stroke": "none"
+    },
+    {
+     "shape": "circle",
+     "cx": -41.96,
+     "cy": -112.4,
+     "r": 1.6,
+     "fill": "$hole",
+     "stroke": "none"
+    },
+    {
+     "shape": "circle",
+     "cx": -41.96,
+     "cy": -100.1,
+     "r": 1.6,
+     "fill": "$hole",
+     "stroke": "none"
+    },
+    {
+     "shape": "circle",
+     "cx": -41.96,
+     "cy": -87.8,
+     "r": 1.6,
+     "fill": "$hole",
+     "stroke": "none"
+    },
+    {
+     "shape": "circle",
+     "cx": -41.96,
+     "cy": -75.5,
+     "r": 1.6,
+     "fill": "$hole",
+     "stroke": "none"
+    },
+    {
+     "shape": "circle",
+     "cx": -41.96,
+     "cy": -63.19999999999999,
+     "r": 1.6,
+     "fill": "$hole",
+     "stroke": "none"
+    },
+    {
+     "shape": "circle",
+     "cx": -41.96,
+     "cy": -50.89999999999999,
+     "r": 1.6,
+     "fill": "$hole",
+     "stroke": "none"
+    },
+    {
+     "shape": "circle",
+     "cx": -41.96,
+     "cy": -38.599999999999994,
+     "r": 1.6,
+     "fill": "$hole",
+     "stroke": "none"
+    },
+    {
+     "shape": "circle",
+     "cx": -41.96,
+     "cy": -26.299999999999997,
+     "r": 1.6,
+     "fill": "$hole",
+     "stroke": "none"
+    },
+    {
+     "shape": "circle",
+     "cx": -41.96,
+     "cy": -14.0,
+     "r": 1.6,
+     "fill": "$hole",
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": 1,
+   "swaps": {
+    "inside": {
+     "shapes": [
+      {
+       "shape": "rect",
+       "x": -49.4,
+       "y": -148,
+       "w": 104,
+       "h": 145,
+       "r": 3,
+       "fill": "$cover"
+      },
+      {
+       "shape": "rect",
+       "x": -34.4,
+       "y": -142,
+       "w": 83,
+       "h": 133,
+       "r": 2,
+       "fill": "$cover.light",
+       "stroke": "none"
+      },
+      {
+       "shape": "circle",
+       "cx": -41.96,
+       "cy": -137.0,
+       "r": 1.6,
+       "fill": "$hole",
+       "stroke": "none"
+      },
+      {
+       "shape": "circle",
+       "cx": -41.96,
+       "cy": -124.7,
+       "r": 1.6,
+       "fill": "$hole",
+       "stroke": "none"
+      },
+      {
+       "shape": "circle",
+       "cx": -41.96,
+       "cy": -112.4,
+       "r": 1.6,
+       "fill": "$hole",
+       "stroke": "none"
+      },
+      {
+       "shape": "circle",
+       "cx": -41.96,
+       "cy": -100.1,
+       "r": 1.6,
+       "fill": "$hole",
+       "stroke": "none"
+      },
+      {
+       "shape": "circle",
+       "cx": -41.96,
+       "cy": -87.8,
+       "r": 1.6,
+       "fill": "$hole",
+       "stroke": "none"
+      },
+      {
+       "shape": "circle",
+       "cx": -41.96,
+       "cy": -75.5,
+       "r": 1.6,
+       "fill": "$hole",
+       "stroke": "none"
+      },
+      {
+       "shape": "circle",
+       "cx": -41.96,
+       "cy": -63.19999999999999,
+       "r": 1.6,
+       "fill": "$hole",
+       "stroke": "none"
+      },
+      {
+       "shape": "circle",
+       "cx": -41.96,
+       "cy": -50.89999999999999,
+       "r": 1.6,
+       "fill": "$hole",
+       "stroke": "none"
+      },
+      {
+       "shape": "circle",
+       "cx": -41.96,
+       "cy": -38.599999999999994,
+       "r": 1.6,
+       "fill": "$hole",
+       "stroke": "none"
+      },
+      {
+       "shape": "circle",
+       "cx": -41.96,
+       "cy": -26.299999999999997,
+       "r": 1.6,
+       "fill": "$hole",
+       "stroke": "none"
+      },
+      {
+       "shape": "circle",
+       "cx": -41.96,
+       "cy": -14.0,
+       "r": 1.6,
+       "fill": "$hole",
+       "stroke": "none"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "spiral",
+   "joint": [
+    -49.4,
+    -75.5
+   ],
+   "shapes": [
+    {
+     "shape": "capsule",
+     "a": [
+      -55.4,
+      -137.0
+     ],
+     "b": [
+      -42.4,
+      -137.0
+     ],
+     "r": 2.2,
+     "r2": 2.2,
+     "fill": "$wire"
+    },
+    {
+     "shape": "capsule",
+     "a": [
+      -54.4,
+      -136.01
+     ],
+     "b": [
+      -43.4,
+      -136.01
+     ],
+     "r": 0.9900000000000001,
+     "r2": 0.9900000000000001,
+     "fill": "$wire.shade",
+     "stroke": "none"
+    },
+    {
+     "shape": "capsule",
+     "a": [
+      -55.4,
+      -124.7
+     ],
+     "b": [
+      -42.4,
+      -124.7
+     ],
+     "r": 2.2,
+     "r2": 2.2,
+     "fill": "$wire"
+    },
+    {
+     "shape": "capsule",
+     "a": [
+      -54.4,
+      -123.71000000000001
+     ],
+     "b": [
+      -43.4,
+      -123.71000000000001
+     ],
+     "r": 0.9900000000000001,
+     "r2": 0.9900000000000001,
+     "fill": "$wire.shade",
+     "stroke": "none"
+    },
+    {
+     "shape": "capsule",
+     "a": [
+      -55.4,
+      -112.4
+     ],
+     "b": [
+      -42.4,
+      -112.4
+     ],
+     "r": 2.2,
+     "r2": 2.2,
+     "fill": "$wire"
+    },
+    {
+     "shape": "capsule",
+     "a": [
+      -54.4,
+      -111.41000000000001
+     ],
+     "b": [
+      -43.4,
+      -111.41000000000001
+     ],
+     "r": 0.9900000000000001,
+     "r2": 0.9900000000000001,
+     "fill": "$wire.shade",
+     "stroke": "none"
+    },
+    {
+     "shape": "capsule",
+     "a": [
+      -55.4,
+      -100.1
+     ],
+     "b": [
+      -42.4,
+      -100.1
+     ],
+     "r": 2.2,
+     "r2": 2.2,
+     "fill": "$wire"
+    },
+    {
+     "shape": "capsule",
+     "a": [
+      -54.4,
+      -99.11
+     ],
+     "b": [
+      -43.4,
+      -99.11
+     ],
+     "r": 0.9900000000000001,
+     "r2": 0.9900000000000001,
+     "fill": "$wire.shade",
+     "stroke": "none"
+    },
+    {
+     "shape": "capsule",
+     "a": [
+      -55.4,
+      -87.8
+     ],
+     "b": [
+      -42.4,
+      -87.8
+     ],
+     "r": 2.2,
+     "r2": 2.2,
+     "fill": "$wire"
+    },
+    {
+     "shape": "capsule",
+     "a": [
+      -54.4,
+      -86.81
+     ],
+     "b": [
+      -43.4,
+      -86.81
+     ],
+     "r": 0.9900000000000001,
+     "r2": 0.9900000000000001,
+     "fill": "$wire.shade",
+     "stroke": "none"
+    },
+    {
+     "shape": "capsule",
+     "a": [
+      -55.4,
+      -75.5
+     ],
+     "b": [
+      -42.4,
+      -75.5
+     ],
+     "r": 2.2,
+     "r2": 2.2,
+     "fill": "$wire"
+    },
+    {
+     "shape": "capsule",
+     "a": [
+      -54.4,
+      -74.51
+     ],
+     "b": [
+      -43.4,
+      -74.51
+     ],
+     "r": 0.9900000000000001,
+     "r2": 0.9900000000000001,
+     "fill": "$wire.shade",
+     "stroke": "none"
+    },
+    {
+     "shape": "capsule",
+     "a": [
+      -55.4,
+      -63.19999999999999
+     ],
+     "b": [
+      -42.4,
+      -63.19999999999999
+     ],
+     "r": 2.2,
+     "r2": 2.2,
+     "fill": "$wire"
+    },
+    {
+     "shape": "capsule",
+     "a": [
+      -54.4,
+      -62.20999999999999
+     ],
+     "b": [
+      -43.4,
+      -62.20999999999999
+     ],
+     "r": 0.9900000000000001,
+     "r2": 0.9900000000000001,
+     "fill": "$wire.shade",
+     "stroke": "none"
+    },
+    {
+     "shape": "capsule",
+     "a": [
+      -55.4,
+      -50.89999999999999
+     ],
+     "b": [
+      -42.4,
+      -50.89999999999999
+     ],
+     "r": 2.2,
+     "r2": 2.2,
+     "fill": "$wire"
+    },
+    {
+     "shape": "capsule",
+     "a": [
+      -54.4,
+      -49.90999999999999
+     ],
+     "b": [
+      -43.4,
+      -49.90999999999999
+     ],
+     "r": 0.9900000000000001,
+     "r2": 0.9900000000000001,
+     "fill": "$wire.shade",
+     "stroke": "none"
+    },
+    {
+     "shape": "capsule",
+     "a": [
+      -55.4,
+      -38.599999999999994
+     ],
+     "b": [
+      -42.4,
+      -38.599999999999994
+     ],
+     "r": 2.2,
+     "r2": 2.2,
+     "fill": "$wire"
+    },
+    {
+     "shape": "capsule",
+     "a": [
+      -54.4,
+      -37.60999999999999
+     ],
+     "b": [
+      -43.4,
+      -37.60999999999999
+     ],
+     "r": 0.9900000000000001,
+     "r2": 0.9900000000000001,
+     "fill": "$wire.shade",
+     "stroke": "none"
+    },
+    {
+     "shape": "capsule",
+     "a": [
+      -55.4,
+      -26.299999999999997
+     ],
+     "b": [
+      -42.4,
+      -26.299999999999997
+     ],
+     "r": 2.2,
+     "r2": 2.2,
+     "fill": "$wire"
+    },
+    {
+     "shape": "capsule",
+     "a": [
+      -54.4,
+      -25.31
+     ],
+     "b": [
+      -43.4,
+      -25.31
+     ],
+     "r": 0.9900000000000001,
+     "r2": 0.9900000000000001,
+     "fill": "$wire.shade",
+     "stroke": "none"
+    },
+    {
+     "shape": "capsule",
+     "a": [
+      -55.4,
+      -14.0
+     ],
+     "b": [
+      -42.4,
+      -14.0
+     ],
+     "r": 2.2,
+     "r2": 2.2,
+     "fill": "$wire"
+    },
+    {
+     "shape": "capsule",
+     "a": [
+      -54.4,
+      -13.01
+     ],
+     "b": [
+      -43.4,
+      -13.01
+     ],
+     "r": 0.9900000000000001,
+     "r2": 0.9900000000000001,
+     "fill": "$wire.shade",
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": 3
+  }
+ ],
+ "line": {
+  "colour": "$line",
+  "width": 2
+ },
+ "asset": {
+  "style": "professional",
+  "id": "notebook",
+  "name": "notebook",
+  "emoji": "1F4D3",
+  "group": "objects",
+  "subgroup": "book-paper",
+  "tags": [
+   "notebook",
+   "spiral notebook",
+   "exercise book",
+   "notes",
+   "school",
+   "study",
+   "writing"
+  ],
+  "kind": "object",
+  "template": "object_rigid",
+  "drawn": "side",
+  "main": "cover",
+  "tier": 1,
+  "aliases": [
+   "spiral notebook",
+   "exercise book",
+   "jotter"
+  ],
+  "size_cm": {
+   "h": 21,
+   "w": 16.3,
+   "d": 1.5
+  }
+ },
+ "states": {
+  "closed": {
+   "body": {
+    "x": 0.0,
+    "y": 0.0
+   },
+   "cover": {
+    "swap": "plain",
+    "scale_x": 1
+   }
+  },
+  "open": {
+   "body": {
+    "x": 0.647297,
+    "y": 0.0
+   },
+   "cover": {
+    "swap": "inside",
+    "scale_x": -1
+   }
+  }
+ },
+ "variants": {
+  "colour": {
+   "blue": {
+    "colours": {
+     "cover": "#3a7cc4",
+     "hole": "#17324e",
+     "line": "#17324e"
+    }
+   },
+   "green": {
+    "colours": {
+     "cover": "#4e9a58",
+     "hole": "#1f3e23",
+     "line": "#1f3e23"
+    }
+   }
+  }
+ },
+ "description": "Professional spiral notebook standing upright, face on (real A5 ratio, thin coils, edge shade and gloss streak): orange cover with a white name label, white pages peeking out right and bottom, silver wire coils over the left spine. States closed / open (the cover swings about the spine and the ruled first page shows); colour variants blue and green.",
+ "units": 2
+}

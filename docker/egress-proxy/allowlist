@@ -1,0 +1,17 @@
+# One ERE per line, matched against the hostname. Anchor both ends. HTTPS (:443) only: the proxy turns
+# each line into a host:443 URL rule at start (entrypoint.sh).
+^pypi\.org$
+^files\.pythonhosted\.org$
+^download\.pytorch\.org$
+# Node
+^registry\.npmjs\.org$
+# GitHub (clone, API for gh / release lookups / pip git+https, release downloads, raw files, LFS)
+^github\.com$
+^api\.github\.com$
+^codeload\.github\.com$
+^objects\.githubusercontent\.com$
+^release-assets\.githubusercontent\.com$
+^raw\.githubusercontent\.com$
+^media\.githubusercontent\.com$
+# Your git forge (Forgejo) is not listed here: the proxy adds the host and port of the
+# stack env FORGEJO_URL at every start (docker/egress-proxy/entrypoint.sh). Unset = none.

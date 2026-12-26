@@ -5,7 +5,7 @@ __pycache__/
 *.egg-info/
 dist/
 build/
-!static/js/editor/build/
+!static/js/gallery/editor/build/
 venv/
 .venv/
 *.egg
@@ -14,8 +14,6 @@ venv/
 .env
 .env.bak.*
 !.env.example
-# Local uv lockfile (optional, per-platform — see "Faster installs with uv" in README)
-requirements.lock
 
 # SOPS workflow — encrypted `secrets.env` is intentionally committable,
 # but every variant (plaintext, manual decrypt copy, editor backup)
@@ -25,22 +23,21 @@ secrets.env.*
 !secrets.env.example
 
 # Data — all user data stays local
-data/
-# Per-worktree runtime state written by `odysseus dev` (its own data dir,
+/data/
+# Per-worktree runtime state written by `outis dev` (its own data dir,
 # logs and stop handle) — disposable, and never shared between checkouts.
-.odysseus-dev/
-!services/hwfit/data/
-!services/hwfit/data/hf_models.json
+.outis-dev/
 logs/
 *.log
 *.db
+*.db-shm
+*.db-wal
 *.sqlite
 *.sqlite3
+*.pid
 
 # Node
 node_modules/
-services/node_modules/
-services/data/
 
 # IDE / Editor
 .aider*
@@ -53,6 +50,13 @@ services/data/
 
 # Test capture artifacts (browser session dumps may contain personal content)
 .playwright-mcp/
+# Playwright e2e output (tests/gallery/e2e/playwright.config.js) and the '<db>.ses' session markers an
+# outside dev tool drops in its working directory.
+test-results/
+playwright-report/
+*.ses
+tmp_pytest_probe/
+/1/
 
 # OS
 .DS_Store
@@ -60,6 +64,7 @@ Thumbs.db
 
 # Build artifacts
 *.cache
+android/.build.lock
 cache/
 output.txt.txt
 
@@ -75,51 +80,36 @@ output.txt.txt
 
 # …except shipped static assets
 !static/icons/*.png
+# LaTeX theme thumbnails (scripts/dev/latex_thumbnails.py)
+!static/img/latex/*.png
+# Manual page pictures (installed into Manual/Attachments/)
+!resources/manual/Attachments/**/*.webp
 
-# …except shipped demo assets in docs/ that the README links to.
-!docs/*.jpg
-!docs/*.jpeg
-!docs/*.png
-!docs/*.gif
-!docs/*.webp
-# …and curated docs/ subfolder assets (e.g. accessibility before/after shots).
-!docs/**/*.png
-!docs/**/*.jpg
-!docs/**/*.gif
-!docs/**/*.webp
 
-# …except shipped website and branding media.
-!website/**/*.jpg
-!website/**/*.jpeg
-!website/**/*.png
-!website/**/*.gif
-!website/**/*.bmp
-!website/**/*.webp
-!website/**/*.tiff
-!website/**/*.pdf
+# …except shipped branding media.
 !assets/branding/**/*.jpg
 !assets/branding/**/*.jpeg
 !assets/branding/**/*.png
 !assets/branding/**/*.gif
 !assets/branding/**/*.bmp
 !assets/branding/**/*.webp
+!assets/demo/*.webp
 !assets/branding/**/*.tiff
 !assets/branding/**/*.pdf
 
 # Reports and temp files
 reports/
-tasks/
-scripts/compound/*.json
+/tasks/
 research_data/
 **/search_analytics.json
-
-# Internal dev/review notes — not for public repo
-dev-docs/
-# Windows-port working docs (local only, not for public repo)
-docs/windows-port/
 
 # Local config
 compound.config.json
 *.error.log
 _scratch/
-/odysseus/
+/outis/
+/workspace/
+
+# Local working notes
+/docs/
+/referencematerial/

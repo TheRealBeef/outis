@@ -1,0 +1,633 @@
+{
+ "name": "RailwayTrack",
+ "kind": "object",
+ "colours": {
+  "ballast": "#9b9ea3",
+  "wood": "#975f3c",
+  "steel": "#d6dce3",
+  "line": "#3a3f47"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0,
+    0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -120,
+       0
+      ],
+      [
+       120,
+       0
+      ],
+      [
+       114,
+       -10
+      ],
+      [
+       104,
+       -56
+      ],
+      [
+       -104,
+       -56
+      ],
+      [
+       -114,
+       -10
+      ]
+     ],
+     "fill": "$ballast",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -120,
+       0
+      ],
+      [
+       120,
+       0
+      ],
+      [
+       114,
+       -10
+      ],
+      [
+       -114,
+       -10
+      ]
+     ],
+     "fill": "$ballast.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -99.0,
+       -53
+      ],
+      [
+       -86.0,
+       -53
+      ],
+      [
+       -86.0,
+       -13
+      ],
+      [
+       -99.0,
+       -13
+      ]
+     ],
+     "fill": "$wood",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -99.0,
+       -16
+      ],
+      [
+       -86.0,
+       -16
+      ],
+      [
+       -86.0,
+       -13
+      ],
+      [
+       -99.0,
+       -13
+      ]
+     ],
+     "fill": "$wood.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -72.57,
+       -53
+      ],
+      [
+       -59.56999999999999,
+       -53
+      ],
+      [
+       -59.56999999999999,
+       -13
+      ],
+      [
+       -72.57,
+       -13
+      ]
+     ],
+     "fill": "$wood",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -72.57,
+       -16
+      ],
+      [
+       -59.56999999999999,
+       -16
+      ],
+      [
+       -59.56999999999999,
+       -13
+      ],
+      [
+       -72.57,
+       -13
+      ]
+     ],
+     "fill": "$wood.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -46.14,
+       -53
+      ],
+      [
+       -33.14,
+       -53
+      ],
+      [
+       -33.14,
+       -13
+      ],
+      [
+       -46.14,
+       -13
+      ]
+     ],
+     "fill": "$wood",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -46.14,
+       -16
+      ],
+      [
+       -33.14,
+       -16
+      ],
+      [
+       -33.14,
+       -13
+      ],
+      [
+       -46.14,
+       -13
+      ]
+     ],
+     "fill": "$wood.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -19.71,
+       -53
+      ],
+      [
+       -6.710000000000001,
+       -53
+      ],
+      [
+       -6.710000000000001,
+       -13
+      ],
+      [
+       -19.71,
+       -13
+      ]
+     ],
+     "fill": "$wood",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -19.71,
+       -16
+      ],
+      [
+       -6.710000000000001,
+       -16
+      ],
+      [
+       -6.710000000000001,
+       -13
+      ],
+      [
+       -19.71,
+       -13
+      ]
+     ],
+     "fill": "$wood.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       6.710000000000001,
+       -53
+      ],
+      [
+       19.71,
+       -53
+      ],
+      [
+       19.71,
+       -13
+      ],
+      [
+       6.710000000000001,
+       -13
+      ]
+     ],
+     "fill": "$wood",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       6.710000000000001,
+       -16
+      ],
+      [
+       19.71,
+       -16
+      ],
+      [
+       19.71,
+       -13
+      ],
+      [
+       6.710000000000001,
+       -13
+      ]
+     ],
+     "fill": "$wood.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       33.14,
+       -53
+      ],
+      [
+       46.14,
+       -53
+      ],
+      [
+       46.14,
+       -13
+      ],
+      [
+       33.14,
+       -13
+      ]
+     ],
+     "fill": "$wood",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       33.14,
+       -16
+      ],
+      [
+       46.14,
+       -16
+      ],
+      [
+       46.14,
+       -13
+      ],
+      [
+       33.14,
+       -13
+      ]
+     ],
+     "fill": "$wood.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       59.56999999999999,
+       -53
+      ],
+      [
+       72.57,
+       -53
+      ],
+      [
+       72.57,
+       -13
+      ],
+      [
+       59.56999999999999,
+       -13
+      ]
+     ],
+     "fill": "$wood",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       59.56999999999999,
+       -16
+      ],
+      [
+       72.57,
+       -16
+      ],
+      [
+       72.57,
+       -13
+      ],
+      [
+       59.56999999999999,
+       -13
+      ]
+     ],
+     "fill": "$wood.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       86.0,
+       -53
+      ],
+      [
+       99.0,
+       -53
+      ],
+      [
+       99.0,
+       -13
+      ],
+      [
+       86.0,
+       -13
+      ]
+     ],
+     "fill": "$wood",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       86.0,
+       -16
+      ],
+      [
+       99.0,
+       -16
+      ],
+      [
+       99.0,
+       -13
+      ],
+      [
+       86.0,
+       -13
+      ]
+     ],
+     "fill": "$wood.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -106,
+       -41
+      ],
+      [
+       106,
+       -41
+      ],
+      [
+       106,
+       -38
+      ],
+      [
+       -106,
+       -38
+      ]
+     ],
+     "fill": "$steel.shade",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -106,
+       -45
+      ],
+      [
+       106,
+       -45
+      ],
+      [
+       106,
+       -41
+      ],
+      [
+       -106,
+       -41
+      ]
+     ],
+     "fill": "$steel",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -106,
+       -22
+      ],
+      [
+       106,
+       -22
+      ],
+      [
+       106,
+       -18
+      ],
+      [
+       -106,
+       -18
+      ]
+     ],
+     "fill": "$steel.shade",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -106,
+       -27
+      ],
+      [
+       106,
+       -27
+      ],
+      [
+       106,
+       -22
+      ],
+      [
+       -106,
+       -22
+      ]
+     ],
+     "fill": "$steel",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -100,
+       -26.2
+      ],
+      [
+       -36,
+       -26.2
+      ],
+      [
+       -40,
+       -23.2
+      ],
+      [
+       -100,
+       -23.2
+      ]
+     ],
+     "fill": "$steel.light",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  },
+  {
+   "id": "deck",
+   "joint": [
+    0,
+    -27
+   ],
+   "shapes": [],
+   "parent": "body",
+   "z": 2
+  }
+ ],
+ "line": {
+  "colour": "$line",
+  "width": 2
+ },
+ "asset": {
+  "style": "professional",
+  "id": "railway_track",
+  "name": "railway track",
+  "emoji": "1F6E4 FE0F",
+  "group": "travel_places",
+  "subgroup": "transport-ground",
+  "tags": [
+   "railway",
+   "railroad",
+   "track",
+   "rails",
+   "sleepers",
+   "ties",
+   "train track",
+   "ground strip",
+   "scenery"
+  ],
+  "kind": "place",
+  "template": "object_rigid",
+  "size_cm": {
+   "h": 100,
+   "w": 430,
+   "d": 300
+  },
+  "drawn": "side",
+  "main": "ballast",
+  "tier": 1,
+  "aliases": [
+   "railroad track",
+   "train track",
+   "rail track",
+   "railway line"
+  ]
+ },
+ "views": {
+  "side": {}
+ },
+ "variants": {
+  "sleepers": {
+   "concrete": {
+    "colours": {
+     "wood": "#d0d4d9"
+    }
+   }
+  }
+ },
+ "description": "Professional railway track, a straight 4 m stretch seen from the side and a little above: a real-ratio ballast bed with a shaded slope, sleepers with end faces and steel rails with a dark web and a gloss streak; grey stone ballast, brown wooden sleepers, silver steel rails. A ground strip for scenery: tile it along the ground line or lay it on a ground layer under a train; the part deck is the near rail's top (attach {\"to\": <train>, \"part\": \"deck\"} stands the train on it). No default motion, no states. Variant sleepers: concrete (pale grey sleepers).",
+ "units": 2
+}

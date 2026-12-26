@@ -1,0 +1,737 @@
+{
+ "name": "Identification card",
+ "kind": "object",
+ "colours": {
+  "card": "#3d8bff",
+  "panel": "#ffffff",
+  "photo": "#bfe3ff",
+  "skin": "#ffd2a8",
+  "hair": "#a0643a",
+  "text": "#9aa3ad",
+  "name": "#4a4f5a",
+  "hole": "#24508f",
+  "line": "#1f4f9e"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0,
+    0
+   ],
+   "shapes": [
+    {
+     "shape": "rect",
+     "x": -84.0,
+     "y": -106,
+     "w": 168,
+     "h": 106,
+     "r": 9,
+     "fill": "$card"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  },
+  {
+   "id": "rim",
+   "joint": [
+    0,
+    0
+   ],
+   "shapes": [
+    {
+     "shape": "rect",
+     "x": -6,
+     "y": -106,
+     "w": 12,
+     "h": 106,
+     "r": 2,
+     "fill": "$card.shade"
+    }
+   ],
+   "parent": "body",
+   "z": -1
+  },
+  {
+   "id": "face",
+   "joint": [
+    0,
+    0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       82.5,
+       -67.59
+      ],
+      [
+       82.5,
+       -9.0
+      ],
+      [
+       81.93,
+       -6.13
+      ],
+      [
+       80.3,
+       -3.7
+      ],
+      [
+       77.87,
+       -2.07
+      ],
+      [
+       75.0,
+       -1.5
+      ],
+      [
+       12.72,
+       -1.5
+      ]
+     ],
+     "fill": "$card.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       76.0,
+       -11.0
+      ],
+      [
+       75.12,
+       -8.88
+      ],
+      [
+       73.0,
+       -8.0
+      ],
+      [
+       -73.0,
+       -8.0
+      ],
+      [
+       -75.12,
+       -8.88
+      ],
+      [
+       -76.0,
+       -11.0
+      ],
+      [
+       -76.0,
+       -75.0
+      ],
+      [
+       -75.12,
+       -77.12
+      ],
+      [
+       -73.0,
+       -78.0
+      ],
+      [
+       73.0,
+       -78.0
+      ],
+      [
+       75.12,
+       -77.12
+      ],
+      [
+       76.0,
+       -75.0
+      ]
+     ],
+     "fill": "$panel",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       76.0,
+       -59.81
+      ],
+      [
+       76.0,
+       -11.0
+      ],
+      [
+       75.12,
+       -8.88
+      ],
+      [
+       73.0,
+       -8.0
+      ],
+      [
+       1.44,
+       -8.0
+      ]
+     ],
+     "fill": "$panel.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -15,
+     "y": -96,
+     "w": 30,
+     "h": 8,
+     "r": 1.2,
+     "fill": "$hole",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -68.0,
+     "y": -70,
+     "w": 44.279999999999994,
+     "h": 54,
+     "r": 2,
+     "fill": "$photo",
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -64.0,
+       -16
+      ],
+      [
+       -62.0,
+       -28
+      ],
+      [
+       -51.86,
+       -35
+      ],
+      [
+       -39.86,
+       -35
+      ],
+      [
+       -29.720000000000006,
+       -28
+      ],
+      [
+       -27.720000000000006,
+       -16
+      ]
+     ],
+     "fill": "$card",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -35.8821010488781,
+       -41.77638044489359
+      ],
+      [
+       -41.72701893045703,
+       -35.463869132788346
+      ],
+      [
+       -49.99298106954297,
+       -35.463869132788346
+      ],
+      [
+       -55.8378989511219,
+       -41.77638044489358
+      ],
+      [
+       -55.8378989511219,
+       -50.7036195551064
+      ],
+      [
+       -49.992981069542964,
+       -57.01613086721164
+      ],
+      [
+       -41.72701893045703,
+       -57.01613086721164
+      ],
+      [
+       -35.8821010488781,
+       -50.7036195551064
+      ]
+     ],
+     "fill": "$skin",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -57.2,
+       -47.85999999999999
+      ],
+      [
+       -54.5,
+       -57.03999999999999
+      ],
+      [
+       -45.86,
+       -60.279999999999994
+      ],
+      [
+       -37.22,
+       -57.03999999999999
+      ],
+      [
+       -34.519999999999996,
+       -47.85999999999999
+      ],
+      [
+       -41.54,
+       -52.72
+      ],
+      [
+       -50.18,
+       -52.72
+      ]
+     ],
+     "fill": "$hair",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -12.720000000000006,
+     "y": -67,
+     "w": 78.72,
+     "h": 11,
+     "r": 1.5,
+     "fill": "$name",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -12.720000000000006,
+     "y": -48,
+     "w": 78.72,
+     "h": 7,
+     "r": 1,
+     "fill": "$text",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -12.720000000000006,
+     "y": -35,
+     "w": 55.104,
+     "h": 7,
+     "r": 1,
+     "fill": "$text",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -12.720000000000006,
+     "y": -22,
+     "w": 66.91199999999999,
+     "h": 7,
+     "r": 1,
+     "fill": "$text",
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": 1,
+   "swaps": {
+    "back": {
+     "shapes": [
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -82.5,
+         -67.59
+        ],
+        [
+         -82.5,
+         -9.0
+        ],
+        [
+         -81.93,
+         -6.13
+        ],
+        [
+         -80.3,
+         -3.7
+        ],
+        [
+         -77.87,
+         -2.07
+        ],
+        [
+         -75.0,
+         -1.5
+        ],
+        [
+         -12.72,
+         -1.5
+        ]
+       ],
+       "fill": "$card.shade",
+       "smooth": false,
+       "stroke": "none"
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -76.0,
+         -11.0
+        ],
+        [
+         -75.12,
+         -8.88
+        ],
+        [
+         -73.0,
+         -8.0
+        ],
+        [
+         73.0,
+         -8.0
+        ],
+        [
+         75.12,
+         -8.88
+        ],
+        [
+         76.0,
+         -11.0
+        ],
+        [
+         76.0,
+         -91.0
+        ],
+        [
+         75.12,
+         -93.12
+        ],
+        [
+         73.0,
+         -94.0
+        ],
+        [
+         -73.0,
+         -94.0
+        ],
+        [
+         -75.12,
+         -93.12
+        ],
+        [
+         -76.0,
+         -91.0
+        ]
+       ],
+       "fill": "$panel",
+       "smooth": false,
+       "stroke": "none"
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -76.0,
+         -71.65
+        ],
+        [
+         -76.0,
+         -11.0
+        ],
+        [
+         -75.12,
+         -8.88
+        ],
+        [
+         -73.0,
+         -8.0
+        ],
+        [
+         -1.18,
+         -8.0
+        ]
+       ],
+       "fill": "$panel.shade",
+       "smooth": false,
+       "stroke": "none"
+      },
+      {
+       "shape": "rect",
+       "x": 58.0,
+       "y": -84,
+       "w": 6,
+       "h": 34,
+       "r": 0,
+       "fill": "$name",
+       "stroke": "none"
+      },
+      {
+       "shape": "rect",
+       "x": 49.5,
+       "y": -84,
+       "w": 4,
+       "h": 34,
+       "r": 0,
+       "fill": "$name",
+       "stroke": "none"
+      },
+      {
+       "shape": "rect",
+       "x": 37.0,
+       "y": -84,
+       "w": 8,
+       "h": 34,
+       "r": 0,
+       "fill": "$name",
+       "stroke": "none"
+      },
+      {
+       "shape": "rect",
+       "x": 28.5,
+       "y": -84,
+       "w": 4,
+       "h": 34,
+       "r": 0,
+       "fill": "$name",
+       "stroke": "none"
+      },
+      {
+       "shape": "rect",
+       "x": 18.0,
+       "y": -84,
+       "w": 6,
+       "h": 34,
+       "r": 0,
+       "fill": "$name",
+       "stroke": "none"
+      },
+      {
+       "shape": "rect",
+       "x": 4.5,
+       "y": -84,
+       "w": 9,
+       "h": 34,
+       "r": 0,
+       "fill": "$name",
+       "stroke": "none"
+      },
+      {
+       "shape": "rect",
+       "x": -4.0,
+       "y": -84,
+       "w": 4,
+       "h": 34,
+       "r": 0,
+       "fill": "$name",
+       "stroke": "none"
+      },
+      {
+       "shape": "rect",
+       "x": -14.5,
+       "y": -84,
+       "w": 6,
+       "h": 34,
+       "r": 0,
+       "fill": "$name",
+       "stroke": "none"
+      },
+      {
+       "shape": "rect",
+       "x": -23.0,
+       "y": -84,
+       "w": 4,
+       "h": 34,
+       "r": 0,
+       "fill": "$name",
+       "stroke": "none"
+      },
+      {
+       "shape": "rect",
+       "x": -35.5,
+       "y": -84,
+       "w": 8,
+       "h": 34,
+       "r": 0,
+       "fill": "$name",
+       "stroke": "none"
+      },
+      {
+       "shape": "rect",
+       "x": -46.0,
+       "y": -84,
+       "w": 6,
+       "h": 34,
+       "r": 0,
+       "fill": "$name",
+       "stroke": "none"
+      },
+      {
+       "shape": "rect",
+       "x": -54.5,
+       "y": -84,
+       "w": 4,
+       "h": 34,
+       "r": 0,
+       "fill": "$name",
+       "stroke": "none"
+      },
+      {
+       "shape": "rect",
+       "x": -65.0,
+       "y": -84,
+       "w": 6,
+       "h": 34,
+       "r": 0,
+       "fill": "$name",
+       "stroke": "none"
+      },
+      {
+       "shape": "rect",
+       "x": -73.5,
+       "y": -84,
+       "w": 4,
+       "h": 34,
+       "r": 0,
+       "fill": "$name",
+       "stroke": "none"
+      },
+      {
+       "shape": "rect",
+       "x": -35.84,
+       "y": -44,
+       "w": 99.84,
+       "h": 7,
+       "r": 1,
+       "fill": "$text",
+       "stroke": "none"
+      },
+      {
+       "shape": "rect",
+       "x": -6.400000000000006,
+       "y": -31,
+       "w": 70.4,
+       "h": 7,
+       "r": 1,
+       "fill": "$text",
+       "stroke": "none"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "grip",
+   "shapes": [],
+   "parent": "body",
+   "z": 1,
+   "joint": [
+    43.68,
+    -10.0
+   ]
+  }
+ ],
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "simple",
+  "id": "identification_card",
+  "name": "identification card",
+  "emoji": "1FAAA",
+  "group": "objects",
+  "subgroup": "other-object",
+  "tags": [
+   "identification card",
+   "id card",
+   "id",
+   "badge",
+   "identity",
+   "pass",
+   "staff card",
+   "student card",
+   "license",
+   "photo id"
+  ],
+  "kind": "object",
+  "template": "object_rigid",
+  "drawn": "side",
+  "main": "card",
+  "tier": 1,
+  "size_cm": {
+   "h": 5.4,
+   "w": 8.56
+  },
+  "aliases": [
+   "id card",
+   "identity card",
+   "id badge",
+   "photo id"
+  ],
+  "wear": {
+   "part": "hand_r",
+   "point": "centre",
+   "fit": "held",
+   "self": "grip"
+  }
+ },
+ "states": {
+  "front": {
+   "body": {
+    "scale_x": 1
+   },
+   "face": {
+    "swap": "plain",
+    "scale_x": 1
+   }
+  },
+  "back": {
+   "body": {
+    "scale_x": -1
+   },
+   "face": {
+    "swap": "back",
+    "scale_x": -1
+   }
+  }
+ },
+ "variants": {
+  "colour": {
+   "green": {
+    "colours": {
+     "card": "#5cc46a",
+     "line": "#2f7a3a",
+     "hole": "#2f7a3a"
+    }
+   },
+   "red": {
+    "colours": {
+     "card": "#e8443a",
+     "line": "#8e2a22",
+     "hole": "#8e2a22"
+    }
+   }
+  }
+ },
+ "description": "Simple blue identification card standing on its long edge (crisp cut card, faceted portrait, chord shades): blue header band with a lanyard slot, white info panel, photo box with a head-and-shoulders portrait, name and detail lines; states front / back (turns over: barcode and lines); colour variants green and red. Holdable: attach {\"to\": \"<person>\"} puts it in the hand (asset.wear: its drawing-less grip part on the hand_r centre, fit held (its real size against the holder's); attach keys given override it: part hand_l, fit, behind ...); front view on a front-facing person. Standalone it keeps its own drawing.",
+ "units": 2
+}

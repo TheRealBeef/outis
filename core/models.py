@@ -1,119 +1,103 @@
-# core/models.py
-"""
-Pure data models — no database logic, no side effects.
+"""Pure data models; persistence via SessionManager."""
 
-These are simple datacontainers. All persistence is handled by SessionManager.
-"""
-
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from typing import Dict, List, Any, Optional, TYPE_CHECKING
 
-from src.tool_approval_scopes import (
-    CHAT_SESSION_APPROVAL_CONTEXT_MARKER,
-    CHAT_SESSION_APPROVAL_DECISION,
-    CHAT_SESSION_APPROVAL_SIGNATURE_FIELD,
-    verify_chat_session_grant,
-)
+from core import hooks
 
 if TYPE_CHECKING:
     from .session_manager import SessionManager
 
-# Module-level session manager singleton (single source of truth)
 _SESSION_MANAGER_INSTANCE: Optional["SessionManager"] = None
 
 
 def set_session_manager_instance(manager: "SessionManager"):
-    """Set the global SessionManager singleton."""
     global _SESSION_MANAGER_INSTANCE
     _SESSION_MANAGER_INSTANCE = manager
 
 
 def get_session_manager_instance() -> Optional["SessionManager"]:
-    """Get the global SessionManager singleton."""
     return _SESSION_MANAGER_INSTANCE
 
 
-# Keep legacy name for backward compatibility
 set_session_manager = set_session_manager_instance
 get_session_manager = get_session_manager_instance
 
 
-def _history_grants_chat_session_approval(
-    history: List["ChatMessage"],
-    session_id: str,
-) -> bool:
-    """Return whether this exact chat has a resolved session-scope grant."""
-
-    expected_session = str(session_id or "")
-    if not expected_session:
-        return False
-    for message in reversed(history or []):
-        metadata = getattr(message, "metadata", None)
-        if not isinstance(metadata, dict):
-            continue
-        tool_events = metadata.get("tool_events")
-        if not isinstance(tool_events, list):
-            continue
-        for event in reversed(tool_events):
-            ask_user = event.get("ask_user") if isinstance(event, dict) else None
-            if not isinstance(ask_user, dict):
-                continue
-            if (
-                ask_user.get("kind") == "tool_approval"
-                and ask_user.get("resolved") == CHAT_SESSION_APPROVAL_DECISION
-                and str(ask_user.get("session_id") or "") == expected_session
-                # Shape proves nothing here: routes that accept a
-                # caller-supplied metadata blob write into this same history.
-                and verify_chat_session_grant(
-                    ask_user.get(CHAT_SESSION_APPROVAL_SIGNATURE_FIELD),
-                    expected_session,
-                    ask_user.get("approval_id"),
-                    CHAT_SESSION_APPROVAL_DECISION,
-                )
-            ):
-                return True
-    return False
-
-
 @dataclass
 class ChatMessage:
-    """A single chat message."""
+    """One chat message."""
     role: str
     content: str
     metadata: Optional[Dict[str, Any]] = None
 
     def to_dict(self) -> Dict[str, Any]:
-        """Convert to dict for API responses."""
         result = {"role": self.role, "content": self.content}
         if self.metadata:
             result["metadata"] = self.metadata
         return result
 
     def get(self, key: str, default=None):
-        """Dict-like access for compatibility."""
+        """Dict-like access."""
         return getattr(self, key, default)
+
+
+class _EndpointHeaders:
+    """``Session.headers``: the stored public headers plus the bound endpoint's auth, resolved on first read (hook
+    ``session.endpoint_auth``) and held in memory only; never persisted."""
+
+    def __set_name__(self, owner, name):
+        self._slot = "_" + name
+
+    def __get__(self, obj, objtype=None):
+        if obj is None:
+            return self
+        value = obj.__dict__.get(self._slot)
+        if value is None:
+            value = obj.__dict__[self._slot] = {}
+        bound = (obj.__dict__.get("endpoint_id"), obj.__dict__.get("endpoint_url"))
+        if obj.__dict__.get("_auth_for", bound) != bound or not obj.__dict__.get("_auth_resolved"):
+            from core.secret_storage import secret_header
+            if obj.__dict__.get("_auth_for", bound) != bound and obj.__dict__.get("_auth_auto"):
+                for k in [k for k in value if secret_header(k)]:
+                    del value[k]
+            obj.__dict__.update(_auth_resolved=True, _auth_for=bound)
+            if not any(secret_header(k) for k in value):
+                for found in hooks.run("session.endpoint_auth", obj):
+                    if isinstance(found, dict) and found:
+                        value.update({k: v for k, v in found.items() if secret_header(k)})
+                        obj.__dict__["_auth_auto"] = True
+                        break
+        return value
+
+    def __set__(self, obj, value):
+        obj.__dict__[self._slot] = dict(value) if isinstance(value, dict) else {}
+        obj.__dict__.update(_auth_resolved=False, _auth_auto=False)
+        obj.__dict__.pop("_auth_for", None)
+
+
+def row_headers(row) -> Dict[str, str]:
+    """Call headers of a stored session row (``core.database.Session``): its public headers plus the bound
+    endpoint's auth, resolved now."""
+    from core.secret_storage import public_headers, secret_header
+    out = public_headers(getattr(row, "headers", None))
+    for found in hooks.run("session.endpoint_auth", row):
+        if isinstance(found, dict) and found:
+            out.update({k: v for k, v in found.items() if secret_header(k)})
+            break
+    return out
 
 
 @dataclass
 class Session:
-    """A chat session — pure data container.
-
-    ``.history`` is the authoritative mutable message list. Callers may
-    read, append, pop, or reassign it directly — these changes take
-    effect immediately. ``_history`` remains a compatibility alias that
-    always resolves to the authoritative ``history`` list.
-
-    Each session gets its own unique history list at construction time
-    (the dataclass default is never shared between instances).
-    """
+    """Chat session data. ``.history`` authoritative; ``_history`` aliases it."""
 
     id: str
     name: str
     endpoint_url: str
     model: str
-    rag: bool = False
     archived: bool = False
-    headers: Optional[Dict[str, str]] = None
+    headers: Optional[Dict[str, str]] = field(default=_EndpointHeaders(), repr=False)
     history: List[ChatMessage] = None
     owner: Optional[str] = None
     is_important: bool = False
@@ -121,25 +105,18 @@ class Session:
     memory_extraction_enabled: bool = True
     memory_injection_enabled: bool = True
     skill_injection_enabled: bool = True
-    thinking_mode: str = "off"
+    thinking_mode: str = ""
     temperature_override: Optional[float] = None
-    max_tokens_override: Optional[int] = None
     cwd: Optional[str] = None
-    # Registered ModelEndpoint id this session is bound to (None = legacy /
-    # URL-matched). Lets two endpoints that share a provider URL but not
-    # credentials stay distinguishable.
     endpoint_id: Optional[str] = None
 
     def __post_init__(self):
-        if self.headers is None:
-            self.headers = {}
-        # Ensure each session gets its OWN list (not the shared dataclass default)
         if self.history is None:
             self.history = []
 
     @property
     def _history(self) -> List[ChatMessage]:
-        """Compatibility alias for callers that still reference ``_history``."""
+        """Alias for ``history``."""
         return self.history
 
     @_history.setter
@@ -147,74 +124,32 @@ class Session:
         self.history = messages
 
     def add_message(self, message: ChatMessage):
-        """
-        Add a message to this session.
-
-        Appends to the authoritative history list and increments
-        message_count. Delegates to SessionManager for persistence
-        if available.
-        """
+        """Append message, bump message_count; persist via SessionManager if set."""
         self.history.append(message)
         self.message_count = len(self.history)
 
-        # Delegate to session manager for persistence
         if _SESSION_MANAGER_INSTANCE:
-            _SESSION_MANAGER_INSTANCE._persist_message(self.id, message)
+            if _SESSION_MANAGER_INSTANCE._persist_message(self.id, message) is False:
+                # Never keep (show) a row the DB does not have
+                from core.session_manager import drop_unsaved
+                drop_unsaved(self, message)
 
     def get_context_messages(self) -> List[Dict[str, Any]]:
-        """Get messages in format for LLM API.
-
-        Slash-command / setup replies are persisted to history so they render
-        in the transcript, but they are UI chatter (e.g. ``/setup ...`` and its
-        status lines) the user never meant as conversation. They carry
-        ``metadata.source == "slash"``; exclude them here so they never reach
-        the model. Display/history-load paths use the raw ``history`` and are
-        unaffected.
-        """
+        """Messages in LLM API format; slash replies and compaction marker rows excluded. Registered transforms
+        (event ``context_messages``, src/chat/context_messages.py) add stop lines, trails, grants."""
         messages = [
             msg.to_dict()
             for msg in self.history
-            if (msg.metadata or {}).get("source") != "slash"
+            if (msg.metadata or {}).get("source") != "slash" and not (msg.metadata or {}).get("compaction_event")
         ]
-        from src.background_tool_jobs import background_result_context
-        messages = [part for message in messages for part in (
-            *background_result_context(message.get('metadata')), message,
-        )]
-        # Resume an interrupted thinking-only response from its actual model
-        # reasoning channel. Restrict this to the latest assistant message so
-        # old traces do not accumulate in context or cause reasoning loops.
-        for index in range(len(messages) - 1, -1, -1):
-            message = messages[index]
-            if message.get("role") != "assistant":
-                continue
-            metadata = message.get("metadata") or {}
-            thinking = str(metadata.get("thinking") or "").strip()
-            if metadata.get("stopped") and thinking:
-                resumed = dict(message)
-                resumed["reasoning_content"] = thinking
-                messages[index] = resumed
-            break
-        if not _history_grants_chat_session_approval(self.history, self.id):
-            return messages
-
-        # Keep the grant close to the latest user request so route-neutral
-        # compaction/trimming preserves it. Copy the metadata instead of
-        # mutating the durable transcript object.
-        for index in range(len(messages) - 1, -1, -1):
-            if messages[index].get("role") != "user":
-                continue
-            message = dict(messages[index])
-            metadata = dict(message.get("metadata") or {})
-            metadata[CHAT_SESSION_APPROVAL_CONTEXT_MARKER] = True
-            message["metadata"] = metadata
-            messages[index] = message
-            break
+        for transform in hooks.callbacks("context_messages"):
+            messages = transform(self, messages)
         return messages
 
     def get(self, key: str, default=None):
-        """Dict-like access for compatibility."""
+        """Dict-like access."""
         return getattr(self, key, default)
 
     def __getitem__(self, key: str):
-        """Allow session['field'] syntax."""
+        """session['field'] access."""
         return getattr(self, key)

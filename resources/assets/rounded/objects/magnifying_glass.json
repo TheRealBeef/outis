@@ -1,0 +1,288 @@
+{
+ "name": "Magnifying glass",
+ "kind": "object",
+ "colours": {
+  "frame": "#e8443a",
+  "glass": "#bfe3ff",
+  "metal": "#b8c4d2",
+  "line": "#5a1410"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    28.96,
+    -96.61
+   ],
+   "shapes": [
+    {
+     "shape": "circle",
+     "cx": 28.96,
+     "cy": -96.61,
+     "r": 50,
+     "fill": "$frame"
+    },
+    {
+     "shape": "circle",
+     "cx": 28.96,
+     "cy": -96.61,
+     "r": 38,
+     "fill": "$glass",
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       62.49,
+       -112.25
+      ],
+      [
+       64.41,
+       -107.22
+      ],
+      [
+       65.57,
+       -101.97
+      ],
+      [
+       65.96,
+       -96.61
+      ],
+      [
+       65.57,
+       -91.25
+      ],
+      [
+       64.41,
+       -86.0
+      ],
+      [
+       62.49,
+       -80.97
+      ],
+      [
+       59.87,
+       -76.28
+      ],
+      [
+       56.6,
+       -72.01
+      ],
+      [
+       52.74,
+       -68.27
+      ],
+      [
+       48.38,
+       -65.12
+      ],
+      [
+       43.61,
+       -62.64
+      ],
+      [
+       38.54,
+       -60.87
+      ],
+      [
+       33.26,
+       -59.86
+      ],
+      [
+       27.88,
+       -59.63
+      ],
+      [
+       22.54,
+       -60.17
+      ],
+      [
+       17.32,
+       -61.49
+      ],
+      [
+       12.35,
+       -63.55
+      ],
+      [
+       7.74,
+       -66.3
+      ],
+      [
+       13.36,
+       -65.57
+      ],
+      [
+       18.72,
+       -65.71
+      ],
+      [
+       23.67,
+       -66.57
+      ],
+      [
+       28.12,
+       -67.98
+      ],
+      [
+       32.1,
+       -69.75
+      ],
+      [
+       35.63,
+       -71.74
+      ],
+      [
+       38.77,
+       -73.86
+      ],
+      [
+       41.66,
+       -76.02
+      ],
+      [
+       44.38,
+       -78.23
+      ],
+      [
+       47.04,
+       -80.52
+      ],
+      [
+       49.66,
+       -82.99
+      ],
+      [
+       52.29,
+       -85.73
+      ],
+      [
+       54.87,
+       -88.86
+      ],
+      [
+       57.3,
+       -92.46
+      ],
+      [
+       59.46,
+       -96.61
+      ],
+      [
+       61.17,
+       -101.33
+      ],
+      [
+       62.25,
+       -106.57
+      ]
+     ],
+     "fill": "$glass.shade",
+     "smooth": true,
+     "stroke": "none"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  },
+  {
+   "id": "ferrule",
+   "joint": [
+    -4.98,
+    -62.67
+   ],
+   "shapes": [
+    {
+     "shape": "capsule",
+     "a": [
+      -0.74,
+      -66.91
+     ],
+     "b": [
+      -16.29,
+      -51.36
+     ],
+     "r": 13.0,
+     "r2": 13.0,
+     "fill": "$metal"
+    }
+   ],
+   "parent": "body",
+   "z": -1
+  },
+  {
+   "id": "handle",
+   "joint": [
+    -16.29,
+    -51.36
+   ],
+   "shapes": [
+    {
+     "shape": "capsule",
+     "a": [
+      -13.47,
+      -54.18
+     ],
+     "b": [
+      -51.65,
+      -16.0
+     ],
+     "r": 14.0,
+     "r2": 16.0,
+     "fill": "$frame"
+    }
+   ],
+   "parent": "body",
+   "z": -2
+  }
+ ],
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "rounded",
+  "size_cm": {
+   "h": 20.4,
+   "w": 21.9
+  },
+  "id": "magnifying_glass",
+  "name": "magnifying glass",
+  "emoji": "1F50D",
+  "group": "objects",
+  "subgroup": "light & video",
+  "tags": [
+   "magnifying glass",
+   "magnifier",
+   "search",
+   "find",
+   "zoom",
+   "lens",
+   "inspect",
+   "detective"
+  ],
+  "kind": "object",
+  "template": "object_rigid",
+  "drawn": "side",
+  "main": "frame",
+  "tier": 1,
+  "aliases": [
+   "magnifier",
+   "hand lens",
+   "search"
+  ]
+ },
+ "variants": {
+  "colour": {
+   "black": {
+    "colours": {
+     "frame": "#5d6370",
+     "line": "#22252b"
+    }
+   }
+  }
+ },
+ "description": "Rounded red hand magnifier tilted 45 degrees, lens up on the right, handle down to the lower left: chunky round rim, fat pill handle, flat glass with a soft shade crescent; colour variant black.",
+ "units": 2
+}

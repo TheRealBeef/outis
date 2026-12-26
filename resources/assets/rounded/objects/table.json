@@ -1,0 +1,215 @@
+{
+ "name": "Table",
+ "kind": "object",
+ "colours": {
+  "wood": "#c98a4b",
+  "line": "#3a2c22"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0.0,
+    0.0
+   ],
+   "shapes": [
+    {
+     "shape": "rect",
+     "x": -68.8,
+     "y": -88,
+     "w": 13,
+     "h": 75.9,
+     "r": 2.08,
+     "fill": "$wood.shade"
+    },
+    {
+     "shape": "rect",
+     "x": 55.8,
+     "y": -88,
+     "w": 13,
+     "h": 75.9,
+     "r": 2.08,
+     "fill": "$wood.shade"
+    },
+    {
+     "shape": "rect",
+     "x": -82.0,
+     "y": -88,
+     "w": 13,
+     "h": 88,
+     "r": 2.08,
+     "fill": "$wood"
+    },
+    {
+     "shape": "rect",
+     "x": 69.0,
+     "y": -88,
+     "w": 13,
+     "h": 88,
+     "r": 2.08,
+     "fill": "$wood"
+    },
+    {
+     "shape": "rect",
+     "x": -82.0,
+     "y": -88,
+     "w": 164,
+     "h": 10,
+     "r": 1.6,
+     "fill": "$wood.shade"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -85.94,
+       -103.43
+      ],
+      [
+       -74.03,
+       -100.0
+      ],
+      [
+       -58.59,
+       -100.0
+      ],
+      [
+       -43.15,
+       -100.0
+      ],
+      [
+       -27.72,
+       -100.0
+      ],
+      [
+       -12.28,
+       -100.0
+      ],
+      [
+       3.15,
+       -100.0
+      ],
+      [
+       18.59,
+       -100.0
+      ],
+      [
+       34.02,
+       -100.0
+      ],
+      [
+       49.46,
+       -100.0
+      ],
+      [
+       64.89,
+       -100.0
+      ],
+      [
+       80.33,
+       -100.0
+      ],
+      [
+       82.7,
+       -108.83
+      ],
+      [
+       73.92,
+       -121.32
+      ],
+      [
+       58.59,
+       -122.0
+      ],
+      [
+       43.15,
+       -122.0
+      ],
+      [
+       27.72,
+       -122.0
+      ],
+      [
+       12.28,
+       -122.0
+      ],
+      [
+       -3.15,
+       -122.0
+      ],
+      [
+       -18.59,
+       -122.0
+      ],
+      [
+       -34.02,
+       -122.0
+      ],
+      [
+       -49.46,
+       -122.0
+      ],
+      [
+       -64.89,
+       -122.0
+      ],
+      [
+       -78.0,
+       -116.67
+      ]
+     ],
+     "fill": "$wood",
+     "smooth": true
+    },
+    {
+     "shape": "rect",
+     "x": -88.0,
+     "y": -100,
+     "w": 176,
+     "h": 12,
+     "r": 1.92,
+     "fill": "$wood"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  }
+ ],
+ "units": 2,
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "rounded",
+  "id": "table",
+  "name": "table",
+  "group": "objects",
+  "subgroup": "household",
+  "tags": [
+   "table",
+   "dining table",
+   "kitchen table",
+   "furniture",
+   "desk"
+  ],
+  "kind": "object",
+  "template": "object_rigid",
+  "size_cm": {
+   "h": 75,
+   "w": 120,
+   "d": 80
+  },
+  "drawn": "front",
+  "main": "wood",
+  "tier": 2,
+  "aliases": [
+   "dining table",
+   "kitchen table"
+  ]
+ },
+ "views": {
+  "front": {}
+ },
+ "description": "Rounded wooden table seen front-on: the top a band seen from above, an apron, four legs (the back two set in). Room furniture: floor_* slots."
+}

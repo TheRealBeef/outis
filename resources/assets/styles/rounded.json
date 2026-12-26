@@ -1,0 +1,263 @@
+{
+ "key": "rounded",
+ "label": "Rounded",
+ "summary": "Friendliest picture-book (the first pilot's look): chunky blob bodies, pill limbs, big round heads, dot eyes with a catchlight, bright saturated flat colours, the far side in one shade tone, the thickest deep outline.",
+ "look": "Picture-book cartoon for young children, the friendliest of the styles: a squeezy toy. Each thing is a few chunky, overlapping blobs that read from across the room: an egg / bean body, a big round head, short pill legs set apart with round feet, a big round signature feature (fox brush, rabbit ears, mug handle). Bright, saturated flat colours (a blue bird, a yellow mug, a red car); depth only from the far-side parts in one shade tone. One thick deep outline round the whole silhouette.",
+ "signature": {
+  "rule": "Tell rounded from the others without a label: chunky overlapping blobs and pills (a squeezy toy), the thickest deep outline, the brightest saturated colours, flat fills with only the far side shaded, big round heads with catchlight dot eyes.",
+  "shape": "overlapping blobs: ellipse / egg bodies, a circle head, capsule (pill) limbs set apart with oval feet, round paws and mitten hands; smooth polys only for ears, beaks, tails and leaves (soft tips); objects as one soft rounded hull",
+  "outline": "thickest (about 3.4% of the asset's size), one deep ink: the main hue darkened to lightness about 0.2 (about x0.35), continuous round the silhouette, no inner lines",
+  "shading": "flat: the far legs / wing / ear and the tail root in the $slot.shade tone; one soft shade area on the lower right only on big round objects (apple, mug wall, tree crown); no gloss; one white catchlight per eye",
+  "proportions": "big round heads (animals about a third of the height, people 1 head : 1.5-2 body), short chunky pill limbs, round tummies"
+ },
+ "palette": {
+  "rule": "Bright, saturated, flat: the toy-box palette. Pick the main colour from the item's hue families (items table), and inside them the brightest, most toy-like tone (saturation 0.75-1 for a coloured main: blue #3d8bff, yellow #ffd23f, orange #ff7a2e, red #e8443a, green #5cc46a, golden #f0b040); when the item allows a bright family, prefer it (a generic bird blue, a mug yellow, a shirt yellow or red). Natural browns / greys / greens keep their family at saturation 0.45 or more. Neutral things (a laptop, a grey cat) keep their neutral. One main colour plus one light cream colour (#fff3dc: belly, muzzle, breast, tail tip on living things; objects may take a second toy hue instead) and the ink. Outline = the main hue darkened to lightness about 0.2 (fox #5a2410, bird #143468, mug #5a3a10, car #5a1410, tree #1f4a24): never pure black or navy unless the thing is neutral. Very dark small fills (eyes, nose, tyres) stay stroke none or at #4a4f5a / #5d4037 or lighter (dark rim).",
+  "max_colours": 10,
+  "saturation": [
+   0.45,
+   1.0
+  ],
+  "lightness": [
+   0.4,
+   0.78
+  ],
+  "swatches": {
+   "ink": "#2b2118",
+   "cream": "#fff3dc",
+   "fur_brown": "#c98a4b",
+   "golden": "#f0b040",
+   "grey": "#9aa3ad",
+   "pink": "#ff8fa3",
+   "red": "#e8443a",
+   "orange": "#ff7a2e",
+   "yellow": "#ffd23f",
+   "green": "#5cc46a",
+   "blue": "#3d8bff",
+   "sky": "#bfe3ff",
+   "purple": "#9b6bff",
+   "skin": "#ffd2a8",
+   "silver": "#b8c4d2",
+   "charcoal": "#4a4f5a"
+  },
+  "neutral_main": 0.25
+ },
+ "outline": {
+  "rule": "Thick silhouette outline only (no lines inside the body), one deep ink for the whole figure. Details (eyes, nose, inner ear, belly patch, socks) sit on top without their own outline: stroke none."
+ },
+ "shading": {
+  "tones": 1,
+  "rule": "One shadow tone, used for depth, not for modelling: the far-side parts ($slot.shade: far legs, far wing, far ear, back of the tail) and nothing else on living things; fronts stay flat. Big round objects get one soft shade area on the lower right (light from the top left, 315 degrees): a crescent inside an apple, a band down the right of a mug wall, the lower lobes of a tree crown. No highlights except one white catchlight dot in each eye."
+ },
+ "proportions": {
+  "rule": "Exaggerated cute proportions: a big round head, an egg / bean body, short pill legs set apart (a clear gap between them), oval feet. Big heads need long enough arms: set the shoulder out and down so a raised forearm (wave, jump) clears the face. Animals keep their one signature feature big and round (fox brush, rabbit ears, cat tail curling up). A haunch or shoulder is a bump on the body outline, not a disc: list the near thigh / upper arm in merge_outline so it blends into the body.",
+  "people": "About 1 head : 1.5-2 body (head share 0.33-0.45). A big round head with a nose bump and an ear, a short neck stub hidden under the head (the neck joint is still there), a bean torso, pill arms reaching the hips ending in round mitten hands, short pill legs, oval shoes pointing forward; a blush cheek and a small smile line.",
+  "head_share": {
+   "biped": [
+    0.32,
+    0.48
+   ],
+   "quadruped": [
+    0.28,
+    0.5
+   ],
+   "bird": [
+    0.3,
+    0.55
+   ]
+  },
+  "head_share_age": {
+   "baby": [
+    0.42,
+    0.52
+   ],
+   "child": [
+    0.39,
+    0.48
+   ]
+  },
+  "eyes": "dot: a solid dark oval about 1/6 of the head height (stroke none), one white catchlight up and towards the facing side; people only get a soft pink blush cheek, animals none",
+  "limbs": "short and thick pills (capsules): width at least 40% of the length; no elbows or knees shown; quadruped legs long enough that a stride shows (knee to ground at least 0.25 of the figure height); dark socks on the paw only",
+  "mouth_min": {
+   "width": 0.045,
+   "line": 0.011,
+   "width_head": 0.12,
+   "line_head": 0.03,
+   "ink_lightness": 0.5
+  }
+ },
+ "corners": {
+  "rule": "Everything round: ellipses, circles and capsules first; smooth polys / rounded paths for ears, beaks, tails, leaves (soft tips); objects get big soft corners (a laptop like a toy). A box-like solid is one rounded hull of its whole outline with its faces laid on as stroke-none shapes (no doubled rings); feed smooth polys evenly spaced points.",
+  "sharp_polys": false
+ },
+ "detail": {
+  "rule": "Minimal: the silhouette, eyes, nose / mouth, one belly or face patch. No fur, folds, seams or texture.",
+  "max_parts": 24,
+  "max_shapes": 45,
+  "min_feature": 0.025,
+  "min_gap": 3,
+  "size_tolerance": 0.2
+ },
+ "texture": {
+  "rule": "None."
+ },
+ "render": {
+  "outline": "silhouette",
+  "outline_weight": 0.034,
+  "outline_colour": "$line",
+  "outline_lift": 1.2,
+  "inner_lines": 0,
+  "shade": "tone",
+  "shade_amount": 0.2,
+  "light": 315,
+  "ground_shadow": "ellipse"
+ },
+ "do": [
+  "read as the thing from the silhouette alone",
+  "keep the outline continuous round the body",
+  "build from blobs: ellipse bodies, circle heads, pill limbs, oval feet",
+  "bright saturated main colour (the family's toy tone)",
+  "flat fills; the far side in the shade tone",
+  "one catchlight per eye",
+  "eyes with a closed drawing (blink) in every view",
+  "front views at the real width (a car is narrower than it is long)",
+  "outline readable on both the light page and the dark theme"
+ ],
+ "avoid": [
+  "straight sides and sharp corners (that is simple)",
+  "tracing another style's outline and rounding it",
+  "thin limbs",
+  "realistic anatomy",
+  "dull or muted colours when the item allows a bright one",
+  "modelling shade on living bodies (only the far side is shaded)",
+  "blush on animals",
+  "gloss highlights (that is professional)",
+  "black outline on a dark-hued asset (use its dark tone)"
+ ],
+ "pose_gain": {
+  "biped": {
+   "wave": {
+    "arm_upper_r": [
+     1.0,
+     20
+    ],
+    "arm_lower_r": [
+     0.7,
+     34
+    ],
+    "arm_upper_l": [
+     1.0,
+     32
+    ]
+   },
+   "jump": {
+    "arm_upper_l": [
+     0.4,
+     0
+    ],
+    "arm_upper_r": [
+     0.4,
+     0
+    ]
+   },
+   "wave_front": {
+    "arm_upper_r": [
+     -0.8,
+     0
+    ],
+    "arm_lower_r": [
+     -1.0,
+     0
+    ]
+   },
+   "wave_three_quarter": {
+    "arm_upper_r": [
+     1.0,
+     20
+    ],
+    "arm_lower_r": [
+     0.5,
+     30
+    ],
+    "arm_upper_l": [
+     1.0,
+     32
+    ]
+   },
+   "jump_front": {
+    "arm_upper_r": [
+     -0.9,
+     0
+    ],
+    "arm_upper_l": [
+     0.9,
+     0
+    ]
+   },
+   "jump_three_quarter": {
+    "arm_upper_r": [
+     0.7,
+     0
+    ],
+    "arm_upper_l": [
+     -0.7,
+     0
+    ],
+    "arm_lower_l": [
+     -1,
+     0
+    ]
+   },
+   "walk": {
+    "leg_upper_l": [
+     1.45,
+     0
+    ],
+    "leg_upper_r": [
+     1.45,
+     0
+    ],
+    "leg_lower_l": [
+     1.2,
+     0
+    ],
+    "leg_lower_r": [
+     1.2,
+     0
+    ],
+    "arm_upper_l": [
+     1.8,
+     0
+    ],
+    "arm_upper_r": [
+     1.8,
+     0
+    ]
+   }
+  }
+ },
+ "blink": true,
+ "construction": {
+  "rule": "Build each body from rounded primitives, not from another style's outline: blobs overlap at every joint and the outline unites them.",
+  "living": "body = one or two overlapping ellipses (hips + chest, an egg / bean in all); head = one big circle / ellipse set on the front of the body, plus a separate rounded muzzle or snout blob; ears = soft rounded paths; limbs = capsules (pills) with an oval foot / paw ellipse at the bottom, set apart so a gap shows; tail = 2-3 capsules tapering to a round tip (a fox brush swells, a cat tail curls up); a bird = one ball body plus a circle head and a leaf-shaped wing",
+  "objects": "one soft hull per solid (rounded path or rrect with big radii) with stroke-none faces laid on; round parts as ellipses (mug rim, wheels); handles as a closed C blob; plants as a few big overlapping circles on a tapered trunk",
+  "reference": [
+   "fox",
+   "bird",
+   "person",
+   "hot_beverage",
+   "automobile",
+   "rabbit"
+  ]
+ },
+ "room": {
+  "rule": "Room shell (interiors): soft pastel walls and floor (the set's colours mixed well towards white), thick deep-ink room edges with round caps, faint pattern lines, side walls one soft shade darker; no hard bands, no gloss.",
+  "edge": 0.009,
+  "edge_ink": 0.65,
+  "tint": 0.45,
+  "pattern": 0.2,
+  "shade": 0.1,
+  "bands": 0,
+  "soft": true,
+  "contact": 0.0
+ }
+}

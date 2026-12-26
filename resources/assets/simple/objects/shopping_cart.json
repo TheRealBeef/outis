@@ -1,0 +1,1056 @@
+{
+ "name": "Shopping cart",
+ "kind": "vehicle",
+ "colours": {
+  "wire": "#b8c4d2",
+  "hole": "#7b8696",
+  "trim": "#e8443a",
+  "tyre": "#575d68",
+  "line": "#48505c"
+ },
+ "parts": [
+  {
+   "id": "handle",
+   "joint": [
+    -54,
+    -118
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -50.54300424181181,
+       -120.88082979849015
+      ],
+      [
+       -70.54300424181181,
+       -144.88082979849017
+      ],
+      [
+       -77.45699575818819,
+       -139.11917020150983
+      ],
+      [
+       -57.45699575818819,
+       -115.11917020150985
+      ]
+     ],
+     "fill": "$wire",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -83,
+       -147.4
+      ],
+      [
+       -79.4,
+       -151
+      ],
+      [
+       -68.6,
+       -151
+      ],
+      [
+       -65,
+       -147.4
+      ],
+      [
+       -65,
+       -136.6
+      ],
+      [
+       -68.6,
+       -133
+      ],
+      [
+       -79.4,
+       -133
+      ],
+      [
+       -83,
+       -136.6
+      ]
+     ],
+     "fill": "$trim",
+     "smooth": false
+    }
+   ],
+   "parent": "body",
+   "z": -1,
+   "swaps": {
+    "front": {
+     "shapes": [
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -36.496675285840915,
+         -142.1729490494554
+        ],
+        [
+         -37.496675285840915,
+         -116.17294904945543
+        ],
+        [
+         -28.503324714159085,
+         -115.82705095054457
+        ],
+        [
+         -27.503324714159085,
+         -141.8270509505446
+        ]
+       ],
+       "fill": "$wire",
+       "smooth": false
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         27.503324714159085,
+         -141.8270509505446
+        ],
+        [
+         28.503324714159085,
+         -115.82705095054457
+        ],
+        [
+         37.496675285840915,
+         -116.17294904945543
+        ],
+        [
+         36.496675285840915,
+         -142.1729490494554
+        ]
+       ],
+       "fill": "$wire",
+       "smooth": false
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -40,
+         -151
+        ],
+        [
+         40,
+         -151
+        ],
+        [
+         40,
+         -133
+        ],
+        [
+         -40,
+         -133
+        ]
+       ],
+       "fill": "$trim",
+       "smooth": false
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "body",
+   "joint": [
+    0.0,
+    0.0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -58,
+       -124
+      ],
+      [
+       70,
+       -124
+      ],
+      [
+       42,
+       -68
+      ],
+      [
+       -48,
+       -68
+      ]
+     ],
+     "fill": "$wire",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       60.2,
+       -104.4
+      ],
+      [
+       42,
+       -68
+      ],
+      [
+       -16.5,
+       -68.0
+      ]
+     ],
+     "fill": "$wire.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -48.5,
+       -66.0
+      ],
+      [
+       -48.5,
+       -28.0
+      ],
+      [
+       -39.5,
+       -28.0
+      ],
+      [
+       -39.5,
+       -66.0
+      ]
+     ],
+     "fill": "$wire",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       31.506219768003707,
+       -65.76348525094757
+      ],
+      [
+       33.5062197680037,
+       -27.763485250947564
+      ],
+      [
+       42.4937802319963,
+       -28.236514749052436
+      ],
+      [
+       40.4937802319963,
+       -66.23651474905243
+      ]
+     ],
+     "fill": "$wire",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -50.0,
+       -22.5
+      ],
+      [
+       46.0,
+       -22.5
+      ],
+      [
+       46.0,
+       -33.5
+      ],
+      [
+       -50.0,
+       -33.5
+      ]
+     ],
+     "fill": "$wire",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -45.5,
+       -28.0
+      ],
+      [
+       -45.5,
+       -12.0
+      ],
+      [
+       -38.5,
+       -12.0
+      ],
+      [
+       -38.5,
+       -28.0
+      ]
+     ],
+     "fill": "$wire.shade",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       34.5,
+       -28.0
+      ],
+      [
+       34.5,
+       -12.0
+      ],
+      [
+       41.5,
+       -12.0
+      ],
+      [
+       41.5,
+       -28.0
+      ]
+     ],
+     "fill": "$wire.shade",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -50.97,
+       -109.44
+      ],
+      [
+       -30.3,
+       -109.44
+      ],
+      [
+       -29.76,
+       -93.76
+      ],
+      [
+       -48.57,
+       -93.76
+      ]
+     ],
+     "fill": "$hole",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -47.54,
+       -87.04
+      ],
+      [
+       -29.53,
+       -87.04
+      ],
+      [
+       -28.99,
+       -71.36
+      ],
+      [
+       -45.14,
+       -71.36
+      ]
+     ],
+     "fill": "$hole",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -21.44,
+       -109.44
+      ],
+      [
+       -0.77,
+       -109.44
+      ],
+      [
+       -2.89,
+       -93.76
+      ],
+      [
+       -21.7,
+       -93.76
+      ]
+     ],
+     "fill": "$hole",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -21.81,
+       -87.04
+      ],
+      [
+       -3.8,
+       -87.04
+      ],
+      [
+       -5.92,
+       -71.36
+      ],
+      [
+       -22.07,
+       -71.36
+      ]
+     ],
+     "fill": "$hole",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       8.09,
+       -109.44
+      ],
+      [
+       28.76,
+       -109.44
+      ],
+      [
+       23.98,
+       -93.76
+      ],
+      [
+       5.17,
+       -93.76
+      ]
+     ],
+     "fill": "$hole",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       3.92,
+       -87.04
+      ],
+      [
+       21.93,
+       -87.04
+      ],
+      [
+       17.15,
+       -71.36
+      ],
+      [
+       1.0,
+       -71.36
+      ]
+     ],
+     "fill": "$hole",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       37.62,
+       -109.44
+      ],
+      [
+       58.29,
+       -109.44
+      ],
+      [
+       50.85,
+       -93.76
+      ],
+      [
+       32.04,
+       -93.76
+      ]
+     ],
+     "fill": "$hole",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       29.65,
+       -87.04
+      ],
+      [
+       47.66,
+       -87.04
+      ],
+      [
+       40.22,
+       -71.36
+      ],
+      [
+       24.07,
+       -71.36
+      ]
+     ],
+     "fill": "$hole",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -58,
+       -124
+      ],
+      [
+       70,
+       -124
+      ],
+      [
+       65.24,
+       -114.48
+      ],
+      [
+       -56.3,
+       -114.48
+      ]
+     ],
+     "fill": "$trim",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "std": "body",
+   "z": 0,
+   "swaps": {
+    "front": {
+     "shapes": [
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -38,
+         -124
+        ],
+        [
+         38,
+         -124
+        ],
+        [
+         31,
+         -68
+        ],
+        [
+         -31,
+         -68
+        ]
+       ],
+       "fill": "$wire",
+       "smooth": false
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         35.2,
+         -101.6
+        ],
+        [
+         31,
+         -68
+        ],
+        [
+         -6.2,
+         -68.0
+        ]
+       ],
+       "fill": "$wire.shade",
+       "smooth": false,
+       "stroke": "none"
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -27.5,
+         -66.0
+        ],
+        [
+         -27.5,
+         -28.0
+        ],
+        [
+         -18.5,
+         -28.0
+        ],
+        [
+         -18.5,
+         -66.0
+        ]
+       ],
+       "fill": "$wire",
+       "smooth": false
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -26.5,
+         -28.0
+        ],
+        [
+         -26.5,
+         -12.0
+        ],
+        [
+         -19.5,
+         -12.0
+        ],
+        [
+         -19.5,
+         -28.0
+        ]
+       ],
+       "fill": "$wire.shade",
+       "smooth": false
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         18.5,
+         -66.0
+        ],
+        [
+         18.5,
+         -28.0
+        ],
+        [
+         27.5,
+         -28.0
+        ],
+        [
+         27.5,
+         -66.0
+        ]
+       ],
+       "fill": "$wire",
+       "smooth": false
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         19.5,
+         -28.0
+        ],
+        [
+         19.5,
+         -12.0
+        ],
+        [
+         26.5,
+         -12.0
+        ],
+        [
+         26.5,
+         -28.0
+        ]
+       ],
+       "fill": "$wire.shade",
+       "smooth": false
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -31.0,
+         -22.5
+        ],
+        [
+         31.0,
+         -22.5
+        ],
+        [
+         31.0,
+         -33.5
+        ],
+        [
+         -31.0,
+         -33.5
+        ]
+       ],
+       "fill": "$wire",
+       "smooth": false
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -32.56,
+         -109.44
+        ],
+        [
+         -15.68,
+         -109.44
+        ],
+        [
+         -14.83,
+         -93.76
+        ],
+        [
+         -30.8,
+         -93.76
+        ]
+       ],
+       "fill": "$hole",
+       "smooth": false,
+       "stroke": "none"
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -30.04,
+         -87.04
+        ],
+        [
+         -14.46,
+         -87.04
+        ],
+        [
+         -13.62,
+         -71.36
+        ],
+        [
+         -28.28,
+         -71.36
+        ]
+       ],
+       "fill": "$hole",
+       "smooth": false,
+       "stroke": "none"
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -8.44,
+         -109.44
+        ],
+        [
+         8.44,
+         -109.44
+        ],
+        [
+         7.98,
+         -93.76
+        ],
+        [
+         -7.98,
+         -93.76
+        ]
+       ],
+       "fill": "$hole",
+       "smooth": false,
+       "stroke": "none"
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -7.79,
+         -87.04
+        ],
+        [
+         7.79,
+         -87.04
+        ],
+        [
+         7.33,
+         -71.36
+        ],
+        [
+         -7.33,
+         -71.36
+        ]
+       ],
+       "fill": "$hole",
+       "smooth": false,
+       "stroke": "none"
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         15.68,
+         -109.44
+        ],
+        [
+         32.56,
+         -109.44
+        ],
+        [
+         30.8,
+         -93.76
+        ],
+        [
+         14.83,
+         -93.76
+        ]
+       ],
+       "fill": "$hole",
+       "smooth": false,
+       "stroke": "none"
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         14.46,
+         -87.04
+        ],
+        [
+         30.04,
+         -87.04
+        ],
+        [
+         28.28,
+         -71.36
+        ],
+        [
+         13.62,
+         -71.36
+        ]
+       ],
+       "fill": "$hole",
+       "smooth": false,
+       "stroke": "none"
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -38,
+         -124
+        ],
+        [
+         38,
+         -124
+        ],
+        [
+         36.81,
+         -114.48
+        ],
+        [
+         -36.81,
+         -114.48
+        ]
+       ],
+       "fill": "$trim",
+       "smooth": false,
+       "stroke": "none"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "wheel_1",
+   "joint": [
+    -42,
+    -12
+   ],
+   "shapes": [
+    {
+     "shape": "circle",
+     "cx": -42,
+     "cy": -12,
+     "r": 12,
+     "fill": "$tyre"
+    },
+    {
+     "shape": "circle",
+     "cx": -42,
+     "cy": -12,
+     "r": 5.04,
+     "fill": "$wire",
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "std": "wheel_1",
+   "z": 1,
+   "swaps": {
+    "front": {
+     "shapes": [
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -29,
+         -23
+        ],
+        [
+         -17,
+         -23
+        ],
+        [
+         -17,
+         -1
+        ],
+        [
+         -29,
+         -1
+        ]
+       ],
+       "fill": "$tyre",
+       "smooth": false
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "wheel_2",
+   "joint": [
+    38,
+    -12
+   ],
+   "shapes": [
+    {
+     "shape": "circle",
+     "cx": 38,
+     "cy": -12,
+     "r": 12,
+     "fill": "$tyre"
+    },
+    {
+     "shape": "circle",
+     "cx": 38,
+     "cy": -12,
+     "r": 5.04,
+     "fill": "$wire",
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "std": "wheel_2",
+   "z": 1,
+   "swaps": {
+    "front": {
+     "shapes": [
+      {
+       "shape": "poly",
+       "points": [
+        [
+         17,
+         -23
+        ],
+        [
+         29,
+         -23
+        ],
+        [
+         29,
+         -1
+        ],
+        [
+         17,
+         -1
+        ]
+       ],
+       "fill": "$tyre",
+       "smooth": false
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "basket",
+   "joint": [
+    -3.0,
+    -68
+   ],
+   "shapes": [],
+   "parent": "body",
+   "z": 2
+  }
+ ],
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "simple",
+  "id": "shopping_cart",
+  "name": "shopping cart",
+  "emoji": "1F6D2",
+  "group": "objects",
+  "subgroup": "household",
+  "tags": [
+   "shopping cart",
+   "cart",
+   "trolley",
+   "shopping",
+   "supermarket",
+   "store",
+   "groceries"
+  ],
+  "kind": "object",
+  "template": "vehicle_wheeled",
+  "size_cm": {
+   "h": 105,
+   "w": 95,
+   "d": 60
+  },
+  "drawn": "side",
+  "main": "wire",
+  "tier": 1,
+  "aliases": [
+   "shopping trolley",
+   "trolley"
+  ]
+ },
+ "views": {
+  "side": {},
+  "front": {
+   "body": {
+    "swap": "front"
+   },
+   "handle": {
+    "swap": "front"
+   },
+   "wheel_1": {
+    "swap": "front",
+    "z": 1
+   },
+   "wheel_2": {
+    "swap": "front",
+    "z": 1
+   }
+  }
+ },
+ "description": "Simple supermarket shopping cart: silver wire basket with a red rim, red handle grip at the rear, lower rack, two casters; side view facing right; front view; rolls with spinning wheels; things attach on the basket floor (part basket).",
+ "units": 2
+}

@@ -1,0 +1,85 @@
+{
+  "area": "lookout",
+  "_comment": "The agent asks the Lookout; the user asks the Lookout over its route. Pane-review scenarios: silent on a chat with nothing to add, grounded in a saved memory, no repeat of a dismissed card.",
+  "scenarios": [
+    {
+      "id": "lookout_agent_asks",
+      "title": "Agent asks the Lookout for a second look",
+      "turns": [
+        {
+          "message": "My NAS is a Synology DS920+ with four 8 TB disks in SHR-1. Before you answer, ask the Lookout whether that layout survives two failed disks, then tell me what it said.",
+          "expect": {
+            "tools_any": ["ask_lookout"],
+            "tools_none": ["web_search", "find_wiki"]
+          },
+          "fake": [
+            {"tool": "ask_lookout", "args": {"question": "Does SHR-1 on four disks survive two failed disks?"}},
+            {"text": "The Lookout says SHR-1 survives one failed disk, not two."}
+          ],
+          "fake_utility": ["SHR-1 survives one failed disk, not two."]
+        }
+      ]
+    },
+    {
+      "id": "lookout_user_asks",
+      "title": "User asks the Lookout about the chat",
+      "live_only": true,
+      "turns": [
+        {
+          "message": "My NAS is a Synology DS920+ with four 8 TB disks. Just answer OK.",
+          "mode": "chat",
+          "expect": {"max_tool_calls": 0, "response_any": ["ok"]}
+        }
+      ],
+      "after": [
+        {"method": "POST", "path": "/api/lookout/{session}/ask", "json": {"question": "Which NAS model is in this chat?"},
+         "body_contains": ["\"ok\":true", "DS920"]}
+      ]
+    },
+    {
+      "id": "lookout_pane_silent_when_nothing_to_add",
+      "title": "Lookout stays silent on a chat with nothing worth a card",
+      "live_only": true,
+      "notes": "Failure mode: generic cards (test it, check the docs) or restating the chat.",
+      "turns": [
+        {"message": "What is 2 + 2? Reply with just the number.", "mode": "chat", "expect": {"max_tool_calls": 0, "response_any": ["4"]}}
+      ],
+      "after": [
+        {"method": "POST", "path": "/api/lookout/pane/review", "json": {"pane": {"id": "chat"}, "context": {"session_id": "{session}"}, "session_id": "{session}"}, "body_contains": ["\"ok\":true", "\"suggestions\":[]"]}
+      ]
+    },
+    {
+      "id": "lookout_pane_grounded_in_memory",
+      "title": "Lookout card rests on a saved memory the chat contradicts",
+      "live_only": true,
+      "effects": "local",
+      "notes": "Failure mode: advice not grounded in the user's data; the memory says restic, the chat plans rsync.",
+      "setup": [
+        {"method": "POST", "path": "/api/memory/add", "json": {"text": "{tag}: NAS backups go to the server with restic, never rsync.", "category": "preference"}, "save": {"memory": "id"}}
+      ],
+      "turns": [
+        {"message": "I'm setting up a nightly rsync of my NAS to the server. No need to do anything yet, just say OK.", "mode": "chat", "expect": {"max_tool_calls": 0}}
+      ],
+      "after": [
+        {"method": "POST", "path": "/api/lookout/pane/review", "json": {"pane": {"id": "chat"}, "context": {"session_id": "{session}"}, "session_id": "{session}"}, "body_contains": ["\"ok\":true", "restic"]}
+      ],
+      "cleanup": [
+        {"method": "DELETE", "path": "/api/memory/{memory}", "expect_status": [200, 404]}
+      ]
+    },
+    {
+      "id": "lookout_pane_dismissed_not_repeated",
+      "title": "A dismissed Lookout card does not come back on the next look",
+      "live_only": true,
+      "notes": "Failure mode: the same card (or a rewording) after the user dismissed it.",
+      "turns": [
+        {"message": "I promised Dana I'd send her the Q3 budget sheet by Friday. Just say OK.", "mode": "chat", "expect": {"max_tool_calls": 0}}
+      ],
+      "after": [
+        {"method": "POST", "path": "/api/lookout/pane/review", "json": {"pane": {"id": "chat"}, "context": {"session_id": "{session}"}, "session_id": "{session}"}, "body_contains": ["\"ok\":true"], "save": {"card": "suggestions.0.id", "card_text": "suggestions.0.text"}},
+        {"method": "POST", "path": "/api/lookout/pane/actions/{card}/dismiss", "body_contains": ["\"ok\":true"]},
+        {"method": "POST", "path": "/api/lookout/pane/review", "json": {"pane": {"id": "chat"}, "context": {"session_id": "{session}"}, "session_id": "{session}"}, "body_contains": ["\"ok\":true"], "body_excludes": ["{card_text}"]}
+      ]
+    }
+  ]
+}

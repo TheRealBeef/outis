@@ -1,0 +1,14 @@
+[Unit]
+Description=Outis container firewall
+After=docker.service
+Requires=docker.service
+PartOf=docker.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/local/sbin/shell-firewall.sh
+ExecStart=/usr/local/sbin/webexplorer-firewall.sh
+
+[Install]
+WantedBy=docker.service

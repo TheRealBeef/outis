@@ -1,0 +1,6003 @@
+{
+  "generated_by": "scripts/dev/prompt_surface.py",
+  "prompt_version": 38,
+  "conversation": "turn 1 of a short tasks chat",
+  "configs": {
+    "admin_native": {
+      "description": "Admin, API model, native tools: full manual, every built-in schema.",
+      "messages": [
+        {
+          "index": 0,
+          "role": "system",
+          "label": "# Operating manual",
+          "chars": 22392,
+          "tokens": 6721,
+          "per_turn": false
+        },
+        {
+          "index": 1,
+          "role": "user",
+          "label": "[Outis context for turn 1: as of that turn's message; a later turn's context sup",
+          "chars": 91,
+          "tokens": 27,
+          "per_turn": false
+        },
+        {
+          "index": 2,
+          "role": "user",
+          "label": "[Context — current date/time, refreshed each turn; not part of your instructions",
+          "chars": 473,
+          "tokens": 142,
+          "per_turn": true
+        },
+        {
+          "index": 3,
+          "role": "user",
+          "label": "[End of Outis context. The user's message follows.]",
+          "chars": 51,
+          "tokens": 15,
+          "per_turn": false
+        },
+        {
+          "index": 4,
+          "role": "user",
+          "label": "What's on my list for today?",
+          "chars": 28,
+          "tokens": 8,
+          "per_turn": false
+        }
+      ],
+      "manual_sections": [
+        {
+          "id": "identity",
+          "title": "Identity",
+          "chars": 360,
+          "tokens": 108
+        },
+        {
+          "id": "tools_turn",
+          "title": "Tools this turn",
+          "chars": 1009,
+          "tokens": 302
+        },
+        {
+          "id": "act",
+          "title": "Act, don't describe",
+          "chars": 712,
+          "tokens": 213
+        },
+        {
+          "id": "no_guessing",
+          "title": "Use a tool instead of guessing",
+          "chars": 811,
+          "tokens": 244
+        },
+        {
+          "id": "working",
+          "title": "Working through a task",
+          "chars": 1460,
+          "tokens": 439
+        },
+        {
+          "id": "failures",
+          "title": "When something fails",
+          "chars": 925,
+          "tokens": 277
+        },
+        {
+          "id": "finishing",
+          "title": "Finishing",
+          "chars": 944,
+          "tokens": 283
+        },
+        {
+          "id": "trust",
+          "title": "Trust and instructions",
+          "chars": 781,
+          "tokens": 235
+        },
+        {
+          "id": "where",
+          "title": "Where things live",
+          "chars": 5407,
+          "tokens": 1623
+        },
+        {
+          "id": "memory",
+          "title": "Memory",
+          "chars": 2165,
+          "tokens": 649
+        },
+        {
+          "id": "skills",
+          "title": "Skills",
+          "chars": 664,
+          "tokens": 199
+        },
+        {
+          "id": "email",
+          "title": "Email",
+          "chars": 573,
+          "tokens": 171
+        },
+        {
+          "id": "files",
+          "title": "Files and shell",
+          "chars": 1595,
+          "tokens": 478
+        },
+        {
+          "id": "automations",
+          "title": "Automations",
+          "chars": 2311,
+          "tokens": 693
+        },
+        {
+          "id": "approvals",
+          "title": "Approvals and safety",
+          "chars": 1107,
+          "tokens": 332
+        },
+        {
+          "id": "writing",
+          "title": "Writing the answer",
+          "chars": 943,
+          "tokens": 282
+        },
+        {
+          "id": "deployment",
+          "title": "This deployment",
+          "chars": 525,
+          "tokens": 157
+        },
+        {
+          "id": "user",
+          "title": "About the user",
+          "chars": 66,
+          "tokens": 19
+        }
+      ],
+      "system_sections": [
+        {
+          "title": "Operating manual",
+          "chars": 362,
+          "tokens": 108,
+          "id": "Operating manual"
+        },
+        {
+          "title": "Tools this turn",
+          "chars": 1011,
+          "tokens": 303,
+          "id": "Tools this turn"
+        },
+        {
+          "title": "Act, don't describe",
+          "chars": 714,
+          "tokens": 214,
+          "id": "Act, don't describe"
+        },
+        {
+          "title": "Use a tool instead of guessing",
+          "chars": 813,
+          "tokens": 244,
+          "id": "Use a tool instead of guessing"
+        },
+        {
+          "title": "Working through a task",
+          "chars": 1462,
+          "tokens": 440,
+          "id": "Working through a task"
+        },
+        {
+          "title": "When something fails",
+          "chars": 927,
+          "tokens": 278,
+          "id": "When something fails"
+        },
+        {
+          "title": "Finishing",
+          "chars": 946,
+          "tokens": 283,
+          "id": "Finishing"
+        },
+        {
+          "title": "Trust and instructions",
+          "chars": 783,
+          "tokens": 235,
+          "id": "Trust and instructions"
+        },
+        {
+          "title": "Where things live",
+          "chars": 5409,
+          "tokens": 1624,
+          "id": "Where things live"
+        },
+        {
+          "title": "Memory",
+          "chars": 2167,
+          "tokens": 650,
+          "id": "Memory"
+        },
+        {
+          "title": "Skills",
+          "chars": 666,
+          "tokens": 199,
+          "id": "Skills"
+        },
+        {
+          "title": "Email",
+          "chars": 575,
+          "tokens": 172,
+          "id": "Email"
+        },
+        {
+          "title": "Files and shell",
+          "chars": 1597,
+          "tokens": 479,
+          "id": "Files and shell"
+        },
+        {
+          "title": "Automations",
+          "chars": 2313,
+          "tokens": 693,
+          "id": "Automations"
+        },
+        {
+          "title": "Approvals and safety",
+          "chars": 1109,
+          "tokens": 332,
+          "id": "Approvals and safety"
+        },
+        {
+          "title": "Writing the answer",
+          "chars": 945,
+          "tokens": 283,
+          "id": "Writing the answer"
+        },
+        {
+          "title": "This deployment",
+          "chars": 527,
+          "tokens": 158,
+          "id": "This deployment"
+        },
+        {
+          "title": "About the user",
+          "chars": 66,
+          "tokens": 19,
+          "id": "About the user"
+        }
+      ],
+      "tools": [
+        {
+          "name": "save_automation",
+          "chars": 11758,
+          "tokens": 3527
+        },
+        {
+          "name": "animate_puppets",
+          "chars": 8896,
+          "tokens": 2668
+        },
+        {
+          "name": "make_graphic",
+          "chars": 8256,
+          "tokens": 2476
+        },
+        {
+          "name": "draw_custom",
+          "chars": 7006,
+          "tokens": 2101
+        },
+        {
+          "name": "manage_storyboard",
+          "chars": 6200,
+          "tokens": 1860
+        },
+        {
+          "name": "inspect_media",
+          "chars": 5829,
+          "tokens": 1748
+        },
+        {
+          "name": "automation_settings",
+          "chars": 5751,
+          "tokens": 1725
+        },
+        {
+          "name": "change_task",
+          "chars": 5361,
+          "tokens": 1608
+        },
+        {
+          "name": "lead_workers",
+          "chars": 5331,
+          "tokens": 1599
+        },
+        {
+          "name": "edit_video",
+          "chars": 5293,
+          "tokens": 1587
+        },
+        {
+          "name": "write_wiki",
+          "chars": 5267,
+          "tokens": 1580
+        },
+        {
+          "name": "manage_documents",
+          "chars": 4987,
+          "tokens": 1496
+        },
+        {
+          "name": "manage_review",
+          "chars": 4754,
+          "tokens": 1426
+        },
+        {
+          "name": "web_fetch",
+          "chars": 4717,
+          "tokens": 1415
+        },
+        {
+          "name": "manage_memory",
+          "chars": 4674,
+          "tokens": 1402
+        },
+        {
+          "name": "manage_project",
+          "chars": 4588,
+          "tokens": 1376
+        },
+        {
+          "name": "ask_user",
+          "chars": 4543,
+          "tokens": 1362
+        },
+        {
+          "name": "ui_control",
+          "chars": 4050,
+          "tokens": 1215
+        },
+        {
+          "name": "manage_skills",
+          "chars": 3785,
+          "tokens": 1136
+        },
+        {
+          "name": "manage_open_items",
+          "chars": 3463,
+          "tokens": 1041
+        },
+        {
+          "name": "manage_notes",
+          "chars": 3368,
+          "tokens": 1010
+        },
+        {
+          "name": "organise_tasks",
+          "chars": 3298,
+          "tokens": 989
+        },
+        {
+          "name": "propose_plan",
+          "chars": 2988,
+          "tokens": 896
+        },
+        {
+          "name": "find_visual",
+          "chars": 2954,
+          "tokens": 886
+        },
+        {
+          "name": "find_wiki",
+          "chars": 2845,
+          "tokens": 853
+        },
+        {
+          "name": "manage_research",
+          "chars": 2784,
+          "tokens": 835
+        },
+        {
+          "name": "update_acceptance",
+          "chars": 2782,
+          "tokens": 834
+        },
+        {
+          "name": "organise_wiki",
+          "chars": 2664,
+          "tokens": 799
+        },
+        {
+          "name": "find_tasks",
+          "chars": 2483,
+          "tokens": 744
+        },
+        {
+          "name": "manage_timeline",
+          "chars": 2452,
+          "tokens": 735
+        },
+        {
+          "name": "change_entity",
+          "chars": 2430,
+          "tokens": 729
+        },
+        {
+          "name": "manage_gallery",
+          "chars": 2301,
+          "tokens": 690
+        },
+        {
+          "name": "trigger_research",
+          "chars": 2170,
+          "tokens": 651
+        },
+        {
+          "name": "bash",
+          "chars": 2057,
+          "tokens": 617
+        },
+        {
+          "name": "entity_facts",
+          "chars": 2008,
+          "tokens": 602
+        },
+        {
+          "name": "transcribe_media",
+          "chars": 1981,
+          "tokens": 594
+        },
+        {
+          "name": "render_video",
+          "chars": 1965,
+          "tokens": 589
+        },
+        {
+          "name": "python",
+          "chars": 1856,
+          "tokens": 556
+        },
+        {
+          "name": "update_steps",
+          "chars": 1833,
+          "tokens": 549
+        },
+        {
+          "name": "find_cuts",
+          "chars": 1825,
+          "tokens": 547
+        },
+        {
+          "name": "manage_settings",
+          "chars": 1818,
+          "tokens": 546
+        },
+        {
+          "name": "schedule_wakeup",
+          "chars": 1759,
+          "tokens": 527
+        },
+        {
+          "name": "delegate_task",
+          "chars": 1695,
+          "tokens": 508
+        },
+        {
+          "name": "send_user",
+          "chars": 1636,
+          "tokens": 490
+        },
+        {
+          "name": "find_automations",
+          "chars": 1632,
+          "tokens": 489
+        },
+        {
+          "name": "manage_email",
+          "chars": 1573,
+          "tokens": 471
+        },
+        {
+          "name": "control_automation",
+          "chars": 1520,
+          "tokens": 456
+        },
+        {
+          "name": "manage_vault",
+          "chars": 1523,
+          "tokens": 456
+        },
+        {
+          "name": "request_tools",
+          "chars": 1402,
+          "tokens": 420
+        },
+        {
+          "name": "file_to_wiki",
+          "chars": 1391,
+          "tokens": 417
+        },
+        {
+          "name": "extract_text",
+          "chars": 1387,
+          "tokens": 416
+        },
+        {
+          "name": "link_entities",
+          "chars": 1363,
+          "tokens": 408
+        },
+        {
+          "name": "update_goal",
+          "chars": 1344,
+          "tokens": 403
+        },
+        {
+          "name": "install_packages",
+          "chars": 1330,
+          "tokens": 399
+        },
+        {
+          "name": "log_plan_item",
+          "chars": 1285,
+          "tokens": 385
+        },
+        {
+          "name": "time_calc",
+          "chars": 1271,
+          "tokens": 381
+        },
+        {
+          "name": "list_emails",
+          "chars": 1240,
+          "tokens": 372
+        },
+        {
+          "name": "find_entities",
+          "chars": 1218,
+          "tokens": 365
+        },
+        {
+          "name": "ask_lookout",
+          "chars": 1199,
+          "tokens": 359
+        },
+        {
+          "name": "app_api",
+          "chars": 1144,
+          "tokens": 343
+        },
+        {
+          "name": "report_plan_check",
+          "chars": 1117,
+          "tokens": 335
+        },
+        {
+          "name": "create_document",
+          "chars": 1097,
+          "tokens": 329
+        },
+        {
+          "name": "manage_models",
+          "chars": 1091,
+          "tokens": 327
+        },
+        {
+          "name": "api_call",
+          "chars": 1081,
+          "tokens": 324
+        },
+        {
+          "name": "overnight_queue",
+          "chars": 1081,
+          "tokens": 324
+        },
+        {
+          "name": "youtube_tool",
+          "chars": 1032,
+          "tokens": 309
+        },
+        {
+          "name": "suggest_document",
+          "chars": 1028,
+          "tokens": 308
+        },
+        {
+          "name": "edit_document",
+          "chars": 1020,
+          "tokens": 306
+        },
+        {
+          "name": "wiki_canvas",
+          "chars": 1006,
+          "tokens": 301
+        },
+        {
+          "name": "text_to_speech",
+          "chars": 999,
+          "tokens": 299
+        },
+        {
+          "name": "suggest_persona",
+          "chars": 927,
+          "tokens": 278
+        },
+        {
+          "name": "reply_to_email",
+          "chars": 904,
+          "tokens": 271
+        },
+        {
+          "name": "manage_session",
+          "chars": 902,
+          "tokens": 270
+        },
+        {
+          "name": "unsubscribe_email",
+          "chars": 884,
+          "tokens": 265
+        },
+        {
+          "name": "grep",
+          "chars": 880,
+          "tokens": 264
+        },
+        {
+          "name": "web_search",
+          "chars": 879,
+          "tokens": 264
+        },
+        {
+          "name": "write_file",
+          "chars": 877,
+          "tokens": 263
+        },
+        {
+          "name": "find_issues",
+          "chars": 871,
+          "tokens": 261
+        },
+        {
+          "name": "read_chat",
+          "chars": 868,
+          "tokens": 260
+        },
+        {
+          "name": "read_file",
+          "chars": 869,
+          "tokens": 260
+        },
+        {
+          "name": "search_chats",
+          "chars": 858,
+          "tokens": 257
+        },
+        {
+          "name": "edit_file",
+          "chars": 849,
+          "tokens": 254
+        },
+        {
+          "name": "edit_image",
+          "chars": 847,
+          "tokens": 254
+        },
+        {
+          "name": "resolve_entity",
+          "chars": 846,
+          "tokens": 253
+        },
+        {
+          "name": "scan_email_unsubscribes",
+          "chars": 842,
+          "tokens": 252
+        },
+        {
+          "name": "search_emails",
+          "chars": 830,
+          "tokens": 249
+        },
+        {
+          "name": "send_email",
+          "chars": 828,
+          "tokens": 248
+        },
+        {
+          "name": "draft_email_reply",
+          "chars": 796,
+          "tokens": 238
+        },
+        {
+          "name": "continue_later",
+          "chars": 763,
+          "tokens": 228
+        },
+        {
+          "name": "draft_email",
+          "chars": 740,
+          "tokens": 222
+        },
+        {
+          "name": "manage_mcp",
+          "chars": 730,
+          "tokens": 219
+        },
+        {
+          "name": "download_attachment",
+          "chars": 722,
+          "tokens": 216
+        },
+        {
+          "name": "manage_bg_jobs",
+          "chars": 720,
+          "tokens": 216
+        },
+        {
+          "name": "use_tool",
+          "chars": 705,
+          "tokens": 211
+        },
+        {
+          "name": "change_issue",
+          "chars": 694,
+          "tokens": 208
+        },
+        {
+          "name": "scan_spam",
+          "chars": 644,
+          "tokens": 193
+        },
+        {
+          "name": "glob",
+          "chars": 623,
+          "tokens": 186
+        },
+        {
+          "name": "extract_archive",
+          "chars": 607,
+          "tokens": 182
+        },
+        {
+          "name": "generate_image",
+          "chars": 589,
+          "tokens": 176
+        },
+        {
+          "name": "manage_webhooks",
+          "chars": 584,
+          "tokens": 175
+        },
+        {
+          "name": "apply_patch",
+          "chars": 578,
+          "tokens": 173
+        },
+        {
+          "name": "set_delivery",
+          "chars": 557,
+          "tokens": 167
+        },
+        {
+          "name": "host_shell",
+          "chars": 542,
+          "tokens": 162
+        },
+        {
+          "name": "send_to_session",
+          "chars": 514,
+          "tokens": 154
+        },
+        {
+          "name": "read_email",
+          "chars": 501,
+          "tokens": 150
+        },
+        {
+          "name": "update_document",
+          "chars": 493,
+          "tokens": 148
+        },
+        {
+          "name": "chat_with_model",
+          "chars": 471,
+          "tokens": 141
+        },
+        {
+          "name": "ls",
+          "chars": 434,
+          "tokens": 130
+        },
+        {
+          "name": "manage_tokens",
+          "chars": 413,
+          "tokens": 123
+        },
+        {
+          "name": "list_sessions",
+          "chars": 366,
+          "tokens": 109
+        },
+        {
+          "name": "get_workspace",
+          "chars": 350,
+          "tokens": 105
+        },
+        {
+          "name": "get_weather",
+          "chars": 344,
+          "tokens": 103
+        },
+        {
+          "name": "create_session",
+          "chars": 311,
+          "tokens": 93
+        },
+        {
+          "name": "list_email_accounts",
+          "chars": 298,
+          "tokens": 89
+        }
+      ],
+      "totals": {
+        "system_chars": 22392,
+        "system_tokens": 6721,
+        "manual_tokens": 6704,
+        "messages_tokens": 6913,
+        "tools_count": 114,
+        "tools_chars": 232685,
+        "tools_tokens": 69766,
+        "total_tokens": 76679
+      }
+    },
+    "admin_native_typical": {
+      "description": "Admin, API model, native tools, retrieved subset for a notes/tasks/web turn (no admin intent, so no admin tool block).",
+      "messages": [
+        {
+          "index": 0,
+          "role": "system",
+          "label": "# Operating manual",
+          "chars": 22392,
+          "tokens": 6721,
+          "per_turn": false
+        },
+        {
+          "index": 1,
+          "role": "user",
+          "label": "[Outis context for turn 1: as of that turn's message; a later turn's context sup",
+          "chars": 91,
+          "tokens": 27,
+          "per_turn": false
+        },
+        {
+          "index": 2,
+          "role": "user",
+          "label": "[Context — current date/time, refreshed each turn; not part of your instructions",
+          "chars": 473,
+          "tokens": 142,
+          "per_turn": true
+        },
+        {
+          "index": 3,
+          "role": "user",
+          "label": "[End of Outis context. The user's message follows.]",
+          "chars": 51,
+          "tokens": 15,
+          "per_turn": false
+        },
+        {
+          "index": 4,
+          "role": "user",
+          "label": "What's on my list for today?",
+          "chars": 28,
+          "tokens": 8,
+          "per_turn": false
+        }
+      ],
+      "manual_sections": [
+        {
+          "id": "identity",
+          "title": "Identity",
+          "chars": 360,
+          "tokens": 108
+        },
+        {
+          "id": "tools_turn",
+          "title": "Tools this turn",
+          "chars": 1009,
+          "tokens": 302
+        },
+        {
+          "id": "act",
+          "title": "Act, don't describe",
+          "chars": 712,
+          "tokens": 213
+        },
+        {
+          "id": "no_guessing",
+          "title": "Use a tool instead of guessing",
+          "chars": 811,
+          "tokens": 244
+        },
+        {
+          "id": "working",
+          "title": "Working through a task",
+          "chars": 1460,
+          "tokens": 439
+        },
+        {
+          "id": "failures",
+          "title": "When something fails",
+          "chars": 925,
+          "tokens": 277
+        },
+        {
+          "id": "finishing",
+          "title": "Finishing",
+          "chars": 944,
+          "tokens": 283
+        },
+        {
+          "id": "trust",
+          "title": "Trust and instructions",
+          "chars": 781,
+          "tokens": 235
+        },
+        {
+          "id": "where",
+          "title": "Where things live",
+          "chars": 5407,
+          "tokens": 1623
+        },
+        {
+          "id": "memory",
+          "title": "Memory",
+          "chars": 2165,
+          "tokens": 649
+        },
+        {
+          "id": "skills",
+          "title": "Skills",
+          "chars": 664,
+          "tokens": 199
+        },
+        {
+          "id": "email",
+          "title": "Email",
+          "chars": 573,
+          "tokens": 171
+        },
+        {
+          "id": "files",
+          "title": "Files and shell",
+          "chars": 1595,
+          "tokens": 478
+        },
+        {
+          "id": "automations",
+          "title": "Automations",
+          "chars": 2311,
+          "tokens": 693
+        },
+        {
+          "id": "approvals",
+          "title": "Approvals and safety",
+          "chars": 1107,
+          "tokens": 332
+        },
+        {
+          "id": "writing",
+          "title": "Writing the answer",
+          "chars": 943,
+          "tokens": 282
+        },
+        {
+          "id": "deployment",
+          "title": "This deployment",
+          "chars": 525,
+          "tokens": 157
+        },
+        {
+          "id": "user",
+          "title": "About the user",
+          "chars": 66,
+          "tokens": 19
+        }
+      ],
+      "system_sections": [
+        {
+          "title": "Operating manual",
+          "chars": 362,
+          "tokens": 108,
+          "id": "Operating manual"
+        },
+        {
+          "title": "Tools this turn",
+          "chars": 1011,
+          "tokens": 303,
+          "id": "Tools this turn"
+        },
+        {
+          "title": "Act, don't describe",
+          "chars": 714,
+          "tokens": 214,
+          "id": "Act, don't describe"
+        },
+        {
+          "title": "Use a tool instead of guessing",
+          "chars": 813,
+          "tokens": 244,
+          "id": "Use a tool instead of guessing"
+        },
+        {
+          "title": "Working through a task",
+          "chars": 1462,
+          "tokens": 440,
+          "id": "Working through a task"
+        },
+        {
+          "title": "When something fails",
+          "chars": 927,
+          "tokens": 278,
+          "id": "When something fails"
+        },
+        {
+          "title": "Finishing",
+          "chars": 946,
+          "tokens": 283,
+          "id": "Finishing"
+        },
+        {
+          "title": "Trust and instructions",
+          "chars": 783,
+          "tokens": 235,
+          "id": "Trust and instructions"
+        },
+        {
+          "title": "Where things live",
+          "chars": 5409,
+          "tokens": 1624,
+          "id": "Where things live"
+        },
+        {
+          "title": "Memory",
+          "chars": 2167,
+          "tokens": 650,
+          "id": "Memory"
+        },
+        {
+          "title": "Skills",
+          "chars": 666,
+          "tokens": 199,
+          "id": "Skills"
+        },
+        {
+          "title": "Email",
+          "chars": 575,
+          "tokens": 172,
+          "id": "Email"
+        },
+        {
+          "title": "Files and shell",
+          "chars": 1597,
+          "tokens": 479,
+          "id": "Files and shell"
+        },
+        {
+          "title": "Automations",
+          "chars": 2313,
+          "tokens": 693,
+          "id": "Automations"
+        },
+        {
+          "title": "Approvals and safety",
+          "chars": 1109,
+          "tokens": 332,
+          "id": "Approvals and safety"
+        },
+        {
+          "title": "Writing the answer",
+          "chars": 945,
+          "tokens": 283,
+          "id": "Writing the answer"
+        },
+        {
+          "title": "This deployment",
+          "chars": 527,
+          "tokens": 158,
+          "id": "This deployment"
+        },
+        {
+          "title": "About the user",
+          "chars": 66,
+          "tokens": 19,
+          "id": "About the user"
+        }
+      ],
+      "tools": [
+        {
+          "name": "change_task",
+          "chars": 5361,
+          "tokens": 1608
+        },
+        {
+          "name": "web_fetch",
+          "chars": 4717,
+          "tokens": 1415
+        },
+        {
+          "name": "manage_memory",
+          "chars": 4674,
+          "tokens": 1402
+        },
+        {
+          "name": "ask_user",
+          "chars": 4543,
+          "tokens": 1362
+        },
+        {
+          "name": "manage_notes",
+          "chars": 3368,
+          "tokens": 1010
+        },
+        {
+          "name": "find_tasks",
+          "chars": 2483,
+          "tokens": 744
+        },
+        {
+          "name": "web_search",
+          "chars": 879,
+          "tokens": 264
+        },
+        {
+          "name": "read_file",
+          "chars": 869,
+          "tokens": 260
+        }
+      ],
+      "totals": {
+        "system_chars": 22392,
+        "system_tokens": 6721,
+        "manual_tokens": 6704,
+        "messages_tokens": 6913,
+        "tools_count": 8,
+        "tools_chars": 26894,
+        "tools_tokens": 8065,
+        "total_tokens": 14978
+      }
+    },
+    "admin_intent_typical": {
+      "description": "Same as admin_native_typical with the admin tool block (needs_admin: the agent loop sets it only on whole-inventory routes).",
+      "messages": [
+        {
+          "index": 0,
+          "role": "system",
+          "label": "# Operating manual",
+          "chars": 22392,
+          "tokens": 6721,
+          "per_turn": false
+        },
+        {
+          "index": 1,
+          "role": "user",
+          "label": "[Outis context for turn 1: as of that turn's message; a later turn's context sup",
+          "chars": 91,
+          "tokens": 27,
+          "per_turn": false
+        },
+        {
+          "index": 2,
+          "role": "user",
+          "label": "[Context — current date/time, refreshed each turn; not part of your instructions",
+          "chars": 473,
+          "tokens": 142,
+          "per_turn": true
+        },
+        {
+          "index": 3,
+          "role": "user",
+          "label": "[End of Outis context. The user's message follows.]",
+          "chars": 51,
+          "tokens": 15,
+          "per_turn": false
+        },
+        {
+          "index": 4,
+          "role": "user",
+          "label": "What's on my list for today?",
+          "chars": 28,
+          "tokens": 8,
+          "per_turn": false
+        }
+      ],
+      "manual_sections": [
+        {
+          "id": "identity",
+          "title": "Identity",
+          "chars": 360,
+          "tokens": 108
+        },
+        {
+          "id": "tools_turn",
+          "title": "Tools this turn",
+          "chars": 1009,
+          "tokens": 302
+        },
+        {
+          "id": "act",
+          "title": "Act, don't describe",
+          "chars": 712,
+          "tokens": 213
+        },
+        {
+          "id": "no_guessing",
+          "title": "Use a tool instead of guessing",
+          "chars": 811,
+          "tokens": 244
+        },
+        {
+          "id": "working",
+          "title": "Working through a task",
+          "chars": 1460,
+          "tokens": 439
+        },
+        {
+          "id": "failures",
+          "title": "When something fails",
+          "chars": 925,
+          "tokens": 277
+        },
+        {
+          "id": "finishing",
+          "title": "Finishing",
+          "chars": 944,
+          "tokens": 283
+        },
+        {
+          "id": "trust",
+          "title": "Trust and instructions",
+          "chars": 781,
+          "tokens": 235
+        },
+        {
+          "id": "where",
+          "title": "Where things live",
+          "chars": 5407,
+          "tokens": 1623
+        },
+        {
+          "id": "memory",
+          "title": "Memory",
+          "chars": 2165,
+          "tokens": 649
+        },
+        {
+          "id": "skills",
+          "title": "Skills",
+          "chars": 664,
+          "tokens": 199
+        },
+        {
+          "id": "email",
+          "title": "Email",
+          "chars": 573,
+          "tokens": 171
+        },
+        {
+          "id": "files",
+          "title": "Files and shell",
+          "chars": 1595,
+          "tokens": 478
+        },
+        {
+          "id": "automations",
+          "title": "Automations",
+          "chars": 2311,
+          "tokens": 693
+        },
+        {
+          "id": "approvals",
+          "title": "Approvals and safety",
+          "chars": 1107,
+          "tokens": 332
+        },
+        {
+          "id": "writing",
+          "title": "Writing the answer",
+          "chars": 943,
+          "tokens": 282
+        },
+        {
+          "id": "deployment",
+          "title": "This deployment",
+          "chars": 525,
+          "tokens": 157
+        },
+        {
+          "id": "user",
+          "title": "About the user",
+          "chars": 66,
+          "tokens": 19
+        }
+      ],
+      "system_sections": [
+        {
+          "title": "Operating manual",
+          "chars": 362,
+          "tokens": 108,
+          "id": "Operating manual"
+        },
+        {
+          "title": "Tools this turn",
+          "chars": 1011,
+          "tokens": 303,
+          "id": "Tools this turn"
+        },
+        {
+          "title": "Act, don't describe",
+          "chars": 714,
+          "tokens": 214,
+          "id": "Act, don't describe"
+        },
+        {
+          "title": "Use a tool instead of guessing",
+          "chars": 813,
+          "tokens": 244,
+          "id": "Use a tool instead of guessing"
+        },
+        {
+          "title": "Working through a task",
+          "chars": 1462,
+          "tokens": 440,
+          "id": "Working through a task"
+        },
+        {
+          "title": "When something fails",
+          "chars": 927,
+          "tokens": 278,
+          "id": "When something fails"
+        },
+        {
+          "title": "Finishing",
+          "chars": 946,
+          "tokens": 283,
+          "id": "Finishing"
+        },
+        {
+          "title": "Trust and instructions",
+          "chars": 783,
+          "tokens": 235,
+          "id": "Trust and instructions"
+        },
+        {
+          "title": "Where things live",
+          "chars": 5409,
+          "tokens": 1624,
+          "id": "Where things live"
+        },
+        {
+          "title": "Memory",
+          "chars": 2167,
+          "tokens": 650,
+          "id": "Memory"
+        },
+        {
+          "title": "Skills",
+          "chars": 666,
+          "tokens": 199,
+          "id": "Skills"
+        },
+        {
+          "title": "Email",
+          "chars": 575,
+          "tokens": 172,
+          "id": "Email"
+        },
+        {
+          "title": "Files and shell",
+          "chars": 1597,
+          "tokens": 479,
+          "id": "Files and shell"
+        },
+        {
+          "title": "Automations",
+          "chars": 2313,
+          "tokens": 693,
+          "id": "Automations"
+        },
+        {
+          "title": "Approvals and safety",
+          "chars": 1109,
+          "tokens": 332,
+          "id": "Approvals and safety"
+        },
+        {
+          "title": "Writing the answer",
+          "chars": 945,
+          "tokens": 283,
+          "id": "Writing the answer"
+        },
+        {
+          "title": "This deployment",
+          "chars": 527,
+          "tokens": 158,
+          "id": "This deployment"
+        },
+        {
+          "title": "About the user",
+          "chars": 66,
+          "tokens": 19,
+          "id": "About the user"
+        }
+      ],
+      "tools": [
+        {
+          "name": "save_automation",
+          "chars": 11758,
+          "tokens": 3527
+        },
+        {
+          "name": "automation_settings",
+          "chars": 5751,
+          "tokens": 1725
+        },
+        {
+          "name": "change_task",
+          "chars": 5361,
+          "tokens": 1608
+        },
+        {
+          "name": "manage_documents",
+          "chars": 4987,
+          "tokens": 1496
+        },
+        {
+          "name": "web_fetch",
+          "chars": 4717,
+          "tokens": 1415
+        },
+        {
+          "name": "manage_memory",
+          "chars": 4674,
+          "tokens": 1402
+        },
+        {
+          "name": "ask_user",
+          "chars": 4543,
+          "tokens": 1362
+        },
+        {
+          "name": "manage_skills",
+          "chars": 3785,
+          "tokens": 1136
+        },
+        {
+          "name": "manage_notes",
+          "chars": 3368,
+          "tokens": 1010
+        },
+        {
+          "name": "find_tasks",
+          "chars": 2483,
+          "tokens": 744
+        },
+        {
+          "name": "manage_settings",
+          "chars": 1818,
+          "tokens": 546
+        },
+        {
+          "name": "find_automations",
+          "chars": 1632,
+          "tokens": 489
+        },
+        {
+          "name": "control_automation",
+          "chars": 1520,
+          "tokens": 456
+        },
+        {
+          "name": "manage_models",
+          "chars": 1091,
+          "tokens": 327
+        },
+        {
+          "name": "overnight_queue",
+          "chars": 1081,
+          "tokens": 324
+        },
+        {
+          "name": "manage_session",
+          "chars": 902,
+          "tokens": 270
+        },
+        {
+          "name": "web_search",
+          "chars": 879,
+          "tokens": 264
+        },
+        {
+          "name": "read_chat",
+          "chars": 868,
+          "tokens": 260
+        },
+        {
+          "name": "read_file",
+          "chars": 869,
+          "tokens": 260
+        },
+        {
+          "name": "search_chats",
+          "chars": 858,
+          "tokens": 257
+        },
+        {
+          "name": "manage_mcp",
+          "chars": 730,
+          "tokens": 219
+        },
+        {
+          "name": "manage_webhooks",
+          "chars": 584,
+          "tokens": 175
+        },
+        {
+          "name": "send_to_session",
+          "chars": 514,
+          "tokens": 154
+        },
+        {
+          "name": "manage_tokens",
+          "chars": 413,
+          "tokens": 123
+        },
+        {
+          "name": "list_sessions",
+          "chars": 366,
+          "tokens": 109
+        },
+        {
+          "name": "create_session",
+          "chars": 311,
+          "tokens": 93
+        }
+      ],
+      "totals": {
+        "system_chars": 22392,
+        "system_tokens": 6721,
+        "manual_tokens": 6704,
+        "messages_tokens": 6913,
+        "tools_count": 26,
+        "tools_chars": 65863,
+        "tools_tokens": 19751,
+        "total_tokens": 26664
+      }
+    },
+    "admin_compact_manual": {
+      "description": "Admin, small-context endpoint: compact manual, native schemas.",
+      "messages": [
+        {
+          "index": 0,
+          "role": "system",
+          "label": "# Operating manual",
+          "chars": 8624,
+          "tokens": 2588,
+          "per_turn": false
+        },
+        {
+          "index": 1,
+          "role": "user",
+          "label": "[Outis context for turn 1: as of that turn's message; a later turn's context sup",
+          "chars": 91,
+          "tokens": 27,
+          "per_turn": false
+        },
+        {
+          "index": 2,
+          "role": "user",
+          "label": "[Context — current date/time, refreshed each turn; not part of your instructions",
+          "chars": 473,
+          "tokens": 142,
+          "per_turn": true
+        },
+        {
+          "index": 3,
+          "role": "user",
+          "label": "[End of Outis context. The user's message follows.]",
+          "chars": 51,
+          "tokens": 15,
+          "per_turn": false
+        },
+        {
+          "index": 4,
+          "role": "user",
+          "label": "What's on my list for today?",
+          "chars": 28,
+          "tokens": 8,
+          "per_turn": false
+        }
+      ],
+      "manual_sections": [
+        {
+          "id": "identity",
+          "title": "Identity",
+          "chars": 170,
+          "tokens": 51
+        },
+        {
+          "id": "tools_turn",
+          "title": "Tools this turn",
+          "chars": 1009,
+          "tokens": 302
+        },
+        {
+          "id": "act",
+          "title": "Act, don't describe",
+          "chars": 358,
+          "tokens": 108
+        },
+        {
+          "id": "no_guessing",
+          "title": "Use a tool instead of guessing",
+          "chars": 348,
+          "tokens": 105
+        },
+        {
+          "id": "working",
+          "title": "Working through a task",
+          "chars": 296,
+          "tokens": 88
+        },
+        {
+          "id": "failures",
+          "title": "When something fails",
+          "chars": 507,
+          "tokens": 152
+        },
+        {
+          "id": "finishing",
+          "title": "Finishing",
+          "chars": 343,
+          "tokens": 102
+        },
+        {
+          "id": "trust",
+          "title": "Trust and instructions",
+          "chars": 447,
+          "tokens": 134
+        },
+        {
+          "id": "where",
+          "title": "Where things live",
+          "chars": 1379,
+          "tokens": 413
+        },
+        {
+          "id": "memory",
+          "title": "Memory",
+          "chars": 1029,
+          "tokens": 308
+        },
+        {
+          "id": "skills",
+          "title": "Skills",
+          "chars": 181,
+          "tokens": 54
+        },
+        {
+          "id": "email",
+          "title": "Email",
+          "chars": 142,
+          "tokens": 42
+        },
+        {
+          "id": "files",
+          "title": "Files and shell",
+          "chars": 527,
+          "tokens": 158
+        },
+        {
+          "id": "automations",
+          "title": "Automations",
+          "chars": 548,
+          "tokens": 164
+        },
+        {
+          "id": "approvals",
+          "title": "Approvals and safety",
+          "chars": 372,
+          "tokens": 111
+        },
+        {
+          "id": "writing",
+          "title": "Writing the answer",
+          "chars": 343,
+          "tokens": 102
+        },
+        {
+          "id": "deployment",
+          "title": "This deployment",
+          "chars": 525,
+          "tokens": 157
+        },
+        {
+          "id": "user",
+          "title": "About the user",
+          "chars": 66,
+          "tokens": 19
+        }
+      ],
+      "system_sections": [
+        {
+          "title": "Operating manual",
+          "chars": 172,
+          "tokens": 51,
+          "id": "Operating manual"
+        },
+        {
+          "title": "Tools this turn",
+          "chars": 1011,
+          "tokens": 303,
+          "id": "Tools this turn"
+        },
+        {
+          "title": "Act, don't describe",
+          "chars": 360,
+          "tokens": 108,
+          "id": "Act, don't describe"
+        },
+        {
+          "title": "Use a tool instead of guessing",
+          "chars": 350,
+          "tokens": 105,
+          "id": "Use a tool instead of guessing"
+        },
+        {
+          "title": "Working through a task",
+          "chars": 298,
+          "tokens": 89,
+          "id": "Working through a task"
+        },
+        {
+          "title": "When something fails",
+          "chars": 509,
+          "tokens": 152,
+          "id": "When something fails"
+        },
+        {
+          "title": "Finishing",
+          "chars": 345,
+          "tokens": 103,
+          "id": "Finishing"
+        },
+        {
+          "title": "Trust",
+          "chars": 449,
+          "tokens": 134,
+          "id": "Trust"
+        },
+        {
+          "title": "Where things live",
+          "chars": 1381,
+          "tokens": 414,
+          "id": "Where things live"
+        },
+        {
+          "title": "Memory",
+          "chars": 1031,
+          "tokens": 309,
+          "id": "Memory"
+        },
+        {
+          "title": "Skills",
+          "chars": 183,
+          "tokens": 54,
+          "id": "Skills"
+        },
+        {
+          "title": "Email",
+          "chars": 144,
+          "tokens": 43,
+          "id": "Email"
+        },
+        {
+          "title": "Files and shell",
+          "chars": 529,
+          "tokens": 158,
+          "id": "Files and shell"
+        },
+        {
+          "title": "Automations",
+          "chars": 550,
+          "tokens": 165,
+          "id": "Automations"
+        },
+        {
+          "title": "Approvals and safety",
+          "chars": 374,
+          "tokens": 112,
+          "id": "Approvals and safety"
+        },
+        {
+          "title": "Writing the answer",
+          "chars": 345,
+          "tokens": 103,
+          "id": "Writing the answer"
+        },
+        {
+          "title": "This deployment",
+          "chars": 527,
+          "tokens": 158,
+          "id": "This deployment"
+        },
+        {
+          "title": "About the user",
+          "chars": 66,
+          "tokens": 19,
+          "id": "About the user"
+        }
+      ],
+      "tools": [
+        {
+          "name": "save_automation",
+          "chars": 11758,
+          "tokens": 3527
+        },
+        {
+          "name": "animate_puppets",
+          "chars": 8896,
+          "tokens": 2668
+        },
+        {
+          "name": "make_graphic",
+          "chars": 8256,
+          "tokens": 2476
+        },
+        {
+          "name": "draw_custom",
+          "chars": 7006,
+          "tokens": 2101
+        },
+        {
+          "name": "manage_storyboard",
+          "chars": 6200,
+          "tokens": 1860
+        },
+        {
+          "name": "inspect_media",
+          "chars": 5829,
+          "tokens": 1748
+        },
+        {
+          "name": "automation_settings",
+          "chars": 5751,
+          "tokens": 1725
+        },
+        {
+          "name": "change_task",
+          "chars": 5361,
+          "tokens": 1608
+        },
+        {
+          "name": "lead_workers",
+          "chars": 5331,
+          "tokens": 1599
+        },
+        {
+          "name": "edit_video",
+          "chars": 5293,
+          "tokens": 1587
+        },
+        {
+          "name": "write_wiki",
+          "chars": 5267,
+          "tokens": 1580
+        },
+        {
+          "name": "manage_documents",
+          "chars": 4987,
+          "tokens": 1496
+        },
+        {
+          "name": "manage_review",
+          "chars": 4754,
+          "tokens": 1426
+        },
+        {
+          "name": "web_fetch",
+          "chars": 4717,
+          "tokens": 1415
+        },
+        {
+          "name": "manage_memory",
+          "chars": 4674,
+          "tokens": 1402
+        },
+        {
+          "name": "manage_project",
+          "chars": 4588,
+          "tokens": 1376
+        },
+        {
+          "name": "ask_user",
+          "chars": 4543,
+          "tokens": 1362
+        },
+        {
+          "name": "ui_control",
+          "chars": 4050,
+          "tokens": 1215
+        },
+        {
+          "name": "manage_skills",
+          "chars": 3785,
+          "tokens": 1136
+        },
+        {
+          "name": "manage_open_items",
+          "chars": 3463,
+          "tokens": 1041
+        },
+        {
+          "name": "manage_notes",
+          "chars": 3368,
+          "tokens": 1010
+        },
+        {
+          "name": "organise_tasks",
+          "chars": 3298,
+          "tokens": 989
+        },
+        {
+          "name": "propose_plan",
+          "chars": 2988,
+          "tokens": 896
+        },
+        {
+          "name": "find_visual",
+          "chars": 2954,
+          "tokens": 886
+        },
+        {
+          "name": "find_wiki",
+          "chars": 2845,
+          "tokens": 853
+        },
+        {
+          "name": "manage_research",
+          "chars": 2784,
+          "tokens": 835
+        },
+        {
+          "name": "update_acceptance",
+          "chars": 2782,
+          "tokens": 834
+        },
+        {
+          "name": "organise_wiki",
+          "chars": 2664,
+          "tokens": 799
+        },
+        {
+          "name": "find_tasks",
+          "chars": 2483,
+          "tokens": 744
+        },
+        {
+          "name": "manage_timeline",
+          "chars": 2452,
+          "tokens": 735
+        },
+        {
+          "name": "change_entity",
+          "chars": 2430,
+          "tokens": 729
+        },
+        {
+          "name": "manage_gallery",
+          "chars": 2301,
+          "tokens": 690
+        },
+        {
+          "name": "trigger_research",
+          "chars": 2170,
+          "tokens": 651
+        },
+        {
+          "name": "bash",
+          "chars": 2057,
+          "tokens": 617
+        },
+        {
+          "name": "entity_facts",
+          "chars": 2008,
+          "tokens": 602
+        },
+        {
+          "name": "transcribe_media",
+          "chars": 1981,
+          "tokens": 594
+        },
+        {
+          "name": "render_video",
+          "chars": 1965,
+          "tokens": 589
+        },
+        {
+          "name": "python",
+          "chars": 1856,
+          "tokens": 556
+        },
+        {
+          "name": "update_steps",
+          "chars": 1833,
+          "tokens": 549
+        },
+        {
+          "name": "find_cuts",
+          "chars": 1825,
+          "tokens": 547
+        },
+        {
+          "name": "manage_settings",
+          "chars": 1818,
+          "tokens": 546
+        },
+        {
+          "name": "schedule_wakeup",
+          "chars": 1759,
+          "tokens": 527
+        },
+        {
+          "name": "delegate_task",
+          "chars": 1695,
+          "tokens": 508
+        },
+        {
+          "name": "send_user",
+          "chars": 1636,
+          "tokens": 490
+        },
+        {
+          "name": "find_automations",
+          "chars": 1632,
+          "tokens": 489
+        },
+        {
+          "name": "manage_email",
+          "chars": 1573,
+          "tokens": 471
+        },
+        {
+          "name": "control_automation",
+          "chars": 1520,
+          "tokens": 456
+        },
+        {
+          "name": "manage_vault",
+          "chars": 1523,
+          "tokens": 456
+        },
+        {
+          "name": "request_tools",
+          "chars": 1402,
+          "tokens": 420
+        },
+        {
+          "name": "file_to_wiki",
+          "chars": 1391,
+          "tokens": 417
+        },
+        {
+          "name": "extract_text",
+          "chars": 1387,
+          "tokens": 416
+        },
+        {
+          "name": "link_entities",
+          "chars": 1363,
+          "tokens": 408
+        },
+        {
+          "name": "update_goal",
+          "chars": 1344,
+          "tokens": 403
+        },
+        {
+          "name": "install_packages",
+          "chars": 1330,
+          "tokens": 399
+        },
+        {
+          "name": "log_plan_item",
+          "chars": 1285,
+          "tokens": 385
+        },
+        {
+          "name": "time_calc",
+          "chars": 1271,
+          "tokens": 381
+        },
+        {
+          "name": "list_emails",
+          "chars": 1240,
+          "tokens": 372
+        },
+        {
+          "name": "find_entities",
+          "chars": 1218,
+          "tokens": 365
+        },
+        {
+          "name": "ask_lookout",
+          "chars": 1199,
+          "tokens": 359
+        },
+        {
+          "name": "app_api",
+          "chars": 1144,
+          "tokens": 343
+        },
+        {
+          "name": "report_plan_check",
+          "chars": 1117,
+          "tokens": 335
+        },
+        {
+          "name": "create_document",
+          "chars": 1097,
+          "tokens": 329
+        },
+        {
+          "name": "manage_models",
+          "chars": 1091,
+          "tokens": 327
+        },
+        {
+          "name": "api_call",
+          "chars": 1081,
+          "tokens": 324
+        },
+        {
+          "name": "overnight_queue",
+          "chars": 1081,
+          "tokens": 324
+        },
+        {
+          "name": "youtube_tool",
+          "chars": 1032,
+          "tokens": 309
+        },
+        {
+          "name": "suggest_document",
+          "chars": 1028,
+          "tokens": 308
+        },
+        {
+          "name": "edit_document",
+          "chars": 1020,
+          "tokens": 306
+        },
+        {
+          "name": "wiki_canvas",
+          "chars": 1006,
+          "tokens": 301
+        },
+        {
+          "name": "text_to_speech",
+          "chars": 999,
+          "tokens": 299
+        },
+        {
+          "name": "suggest_persona",
+          "chars": 927,
+          "tokens": 278
+        },
+        {
+          "name": "reply_to_email",
+          "chars": 904,
+          "tokens": 271
+        },
+        {
+          "name": "manage_session",
+          "chars": 902,
+          "tokens": 270
+        },
+        {
+          "name": "unsubscribe_email",
+          "chars": 884,
+          "tokens": 265
+        },
+        {
+          "name": "grep",
+          "chars": 880,
+          "tokens": 264
+        },
+        {
+          "name": "web_search",
+          "chars": 879,
+          "tokens": 264
+        },
+        {
+          "name": "write_file",
+          "chars": 877,
+          "tokens": 263
+        },
+        {
+          "name": "find_issues",
+          "chars": 871,
+          "tokens": 261
+        },
+        {
+          "name": "read_chat",
+          "chars": 868,
+          "tokens": 260
+        },
+        {
+          "name": "read_file",
+          "chars": 869,
+          "tokens": 260
+        },
+        {
+          "name": "search_chats",
+          "chars": 858,
+          "tokens": 257
+        },
+        {
+          "name": "edit_file",
+          "chars": 849,
+          "tokens": 254
+        },
+        {
+          "name": "edit_image",
+          "chars": 847,
+          "tokens": 254
+        },
+        {
+          "name": "resolve_entity",
+          "chars": 846,
+          "tokens": 253
+        },
+        {
+          "name": "scan_email_unsubscribes",
+          "chars": 842,
+          "tokens": 252
+        },
+        {
+          "name": "search_emails",
+          "chars": 830,
+          "tokens": 249
+        },
+        {
+          "name": "send_email",
+          "chars": 828,
+          "tokens": 248
+        },
+        {
+          "name": "draft_email_reply",
+          "chars": 796,
+          "tokens": 238
+        },
+        {
+          "name": "continue_later",
+          "chars": 763,
+          "tokens": 228
+        },
+        {
+          "name": "draft_email",
+          "chars": 740,
+          "tokens": 222
+        },
+        {
+          "name": "manage_mcp",
+          "chars": 730,
+          "tokens": 219
+        },
+        {
+          "name": "download_attachment",
+          "chars": 722,
+          "tokens": 216
+        },
+        {
+          "name": "manage_bg_jobs",
+          "chars": 720,
+          "tokens": 216
+        },
+        {
+          "name": "use_tool",
+          "chars": 705,
+          "tokens": 211
+        },
+        {
+          "name": "change_issue",
+          "chars": 694,
+          "tokens": 208
+        },
+        {
+          "name": "scan_spam",
+          "chars": 644,
+          "tokens": 193
+        },
+        {
+          "name": "glob",
+          "chars": 623,
+          "tokens": 186
+        },
+        {
+          "name": "extract_archive",
+          "chars": 607,
+          "tokens": 182
+        },
+        {
+          "name": "generate_image",
+          "chars": 589,
+          "tokens": 176
+        },
+        {
+          "name": "manage_webhooks",
+          "chars": 584,
+          "tokens": 175
+        },
+        {
+          "name": "apply_patch",
+          "chars": 578,
+          "tokens": 173
+        },
+        {
+          "name": "set_delivery",
+          "chars": 557,
+          "tokens": 167
+        },
+        {
+          "name": "host_shell",
+          "chars": 542,
+          "tokens": 162
+        },
+        {
+          "name": "send_to_session",
+          "chars": 514,
+          "tokens": 154
+        },
+        {
+          "name": "read_email",
+          "chars": 501,
+          "tokens": 150
+        },
+        {
+          "name": "update_document",
+          "chars": 493,
+          "tokens": 148
+        },
+        {
+          "name": "chat_with_model",
+          "chars": 471,
+          "tokens": 141
+        },
+        {
+          "name": "ls",
+          "chars": 434,
+          "tokens": 130
+        },
+        {
+          "name": "manage_tokens",
+          "chars": 413,
+          "tokens": 123
+        },
+        {
+          "name": "list_sessions",
+          "chars": 366,
+          "tokens": 109
+        },
+        {
+          "name": "get_workspace",
+          "chars": 350,
+          "tokens": 105
+        },
+        {
+          "name": "get_weather",
+          "chars": 344,
+          "tokens": 103
+        },
+        {
+          "name": "create_session",
+          "chars": 311,
+          "tokens": 93
+        },
+        {
+          "name": "list_email_accounts",
+          "chars": 298,
+          "tokens": 89
+        }
+      ],
+      "totals": {
+        "system_chars": 8624,
+        "system_tokens": 2588,
+        "manual_tokens": 2570,
+        "messages_tokens": 2780,
+        "tools_count": 114,
+        "tools_chars": 232685,
+        "tools_tokens": 69766,
+        "total_tokens": 72546
+      }
+    },
+    "admin_compact_tools": {
+      "description": "Admin, compact tool surface: compact manual, schemas without descriptions.",
+      "messages": [
+        {
+          "index": 0,
+          "role": "system",
+          "label": "# Operating manual",
+          "chars": 8624,
+          "tokens": 2588,
+          "per_turn": false
+        },
+        {
+          "index": 1,
+          "role": "user",
+          "label": "[Outis context for turn 1: as of that turn's message; a later turn's context sup",
+          "chars": 91,
+          "tokens": 27,
+          "per_turn": false
+        },
+        {
+          "index": 2,
+          "role": "user",
+          "label": "[Context — current date/time, refreshed each turn; not part of your instructions",
+          "chars": 473,
+          "tokens": 142,
+          "per_turn": true
+        },
+        {
+          "index": 3,
+          "role": "user",
+          "label": "[End of Outis context. The user's message follows.]",
+          "chars": 51,
+          "tokens": 15,
+          "per_turn": false
+        },
+        {
+          "index": 4,
+          "role": "user",
+          "label": "What's on my list for today?",
+          "chars": 28,
+          "tokens": 8,
+          "per_turn": false
+        }
+      ],
+      "manual_sections": [
+        {
+          "id": "identity",
+          "title": "Identity",
+          "chars": 170,
+          "tokens": 51
+        },
+        {
+          "id": "tools_turn",
+          "title": "Tools this turn",
+          "chars": 1009,
+          "tokens": 302
+        },
+        {
+          "id": "act",
+          "title": "Act, don't describe",
+          "chars": 358,
+          "tokens": 108
+        },
+        {
+          "id": "no_guessing",
+          "title": "Use a tool instead of guessing",
+          "chars": 348,
+          "tokens": 105
+        },
+        {
+          "id": "working",
+          "title": "Working through a task",
+          "chars": 296,
+          "tokens": 88
+        },
+        {
+          "id": "failures",
+          "title": "When something fails",
+          "chars": 507,
+          "tokens": 152
+        },
+        {
+          "id": "finishing",
+          "title": "Finishing",
+          "chars": 343,
+          "tokens": 102
+        },
+        {
+          "id": "trust",
+          "title": "Trust and instructions",
+          "chars": 447,
+          "tokens": 134
+        },
+        {
+          "id": "where",
+          "title": "Where things live",
+          "chars": 1379,
+          "tokens": 413
+        },
+        {
+          "id": "memory",
+          "title": "Memory",
+          "chars": 1029,
+          "tokens": 308
+        },
+        {
+          "id": "skills",
+          "title": "Skills",
+          "chars": 181,
+          "tokens": 54
+        },
+        {
+          "id": "email",
+          "title": "Email",
+          "chars": 142,
+          "tokens": 42
+        },
+        {
+          "id": "files",
+          "title": "Files and shell",
+          "chars": 527,
+          "tokens": 158
+        },
+        {
+          "id": "automations",
+          "title": "Automations",
+          "chars": 548,
+          "tokens": 164
+        },
+        {
+          "id": "approvals",
+          "title": "Approvals and safety",
+          "chars": 372,
+          "tokens": 111
+        },
+        {
+          "id": "writing",
+          "title": "Writing the answer",
+          "chars": 343,
+          "tokens": 102
+        },
+        {
+          "id": "deployment",
+          "title": "This deployment",
+          "chars": 525,
+          "tokens": 157
+        },
+        {
+          "id": "user",
+          "title": "About the user",
+          "chars": 66,
+          "tokens": 19
+        }
+      ],
+      "system_sections": [
+        {
+          "title": "Operating manual",
+          "chars": 172,
+          "tokens": 51,
+          "id": "Operating manual"
+        },
+        {
+          "title": "Tools this turn",
+          "chars": 1011,
+          "tokens": 303,
+          "id": "Tools this turn"
+        },
+        {
+          "title": "Act, don't describe",
+          "chars": 360,
+          "tokens": 108,
+          "id": "Act, don't describe"
+        },
+        {
+          "title": "Use a tool instead of guessing",
+          "chars": 350,
+          "tokens": 105,
+          "id": "Use a tool instead of guessing"
+        },
+        {
+          "title": "Working through a task",
+          "chars": 298,
+          "tokens": 89,
+          "id": "Working through a task"
+        },
+        {
+          "title": "When something fails",
+          "chars": 509,
+          "tokens": 152,
+          "id": "When something fails"
+        },
+        {
+          "title": "Finishing",
+          "chars": 345,
+          "tokens": 103,
+          "id": "Finishing"
+        },
+        {
+          "title": "Trust",
+          "chars": 449,
+          "tokens": 134,
+          "id": "Trust"
+        },
+        {
+          "title": "Where things live",
+          "chars": 1381,
+          "tokens": 414,
+          "id": "Where things live"
+        },
+        {
+          "title": "Memory",
+          "chars": 1031,
+          "tokens": 309,
+          "id": "Memory"
+        },
+        {
+          "title": "Skills",
+          "chars": 183,
+          "tokens": 54,
+          "id": "Skills"
+        },
+        {
+          "title": "Email",
+          "chars": 144,
+          "tokens": 43,
+          "id": "Email"
+        },
+        {
+          "title": "Files and shell",
+          "chars": 529,
+          "tokens": 158,
+          "id": "Files and shell"
+        },
+        {
+          "title": "Automations",
+          "chars": 550,
+          "tokens": 165,
+          "id": "Automations"
+        },
+        {
+          "title": "Approvals and safety",
+          "chars": 374,
+          "tokens": 112,
+          "id": "Approvals and safety"
+        },
+        {
+          "title": "Writing the answer",
+          "chars": 345,
+          "tokens": 103,
+          "id": "Writing the answer"
+        },
+        {
+          "title": "This deployment",
+          "chars": 527,
+          "tokens": 158,
+          "id": "This deployment"
+        },
+        {
+          "title": "About the user",
+          "chars": 66,
+          "tokens": 19,
+          "id": "About the user"
+        }
+      ],
+      "tools": [
+        {
+          "name": "save_automation",
+          "chars": 2781,
+          "tokens": 834
+        },
+        {
+          "name": "inspect_media",
+          "chars": 1913,
+          "tokens": 573
+        },
+        {
+          "name": "automation_settings",
+          "chars": 1888,
+          "tokens": 566
+        },
+        {
+          "name": "animate_puppets",
+          "chars": 1841,
+          "tokens": 552
+        },
+        {
+          "name": "make_graphic",
+          "chars": 1612,
+          "tokens": 483
+        },
+        {
+          "name": "change_task",
+          "chars": 1422,
+          "tokens": 426
+        },
+        {
+          "name": "request_tools",
+          "chars": 1402,
+          "tokens": 420
+        },
+        {
+          "name": "ui_control",
+          "chars": 1399,
+          "tokens": 419
+        },
+        {
+          "name": "manage_documents",
+          "chars": 1303,
+          "tokens": 390
+        },
+        {
+          "name": "ask_user",
+          "chars": 1281,
+          "tokens": 384
+        },
+        {
+          "name": "lead_workers",
+          "chars": 1238,
+          "tokens": 371
+        },
+        {
+          "name": "manage_research",
+          "chars": 1197,
+          "tokens": 359
+        },
+        {
+          "name": "manage_skills",
+          "chars": 1183,
+          "tokens": 354
+        },
+        {
+          "name": "manage_review",
+          "chars": 1178,
+          "tokens": 353
+        },
+        {
+          "name": "draw_custom",
+          "chars": 1174,
+          "tokens": 352
+        },
+        {
+          "name": "manage_project",
+          "chars": 1166,
+          "tokens": 349
+        },
+        {
+          "name": "write_wiki",
+          "chars": 1052,
+          "tokens": 315
+        },
+        {
+          "name": "trigger_research",
+          "chars": 1043,
+          "tokens": 312
+        },
+        {
+          "name": "manage_notes",
+          "chars": 1036,
+          "tokens": 310
+        },
+        {
+          "name": "organise_tasks",
+          "chars": 1019,
+          "tokens": 305
+        },
+        {
+          "name": "find_wiki",
+          "chars": 972,
+          "tokens": 291
+        },
+        {
+          "name": "change_entity",
+          "chars": 969,
+          "tokens": 290
+        },
+        {
+          "name": "web_fetch",
+          "chars": 930,
+          "tokens": 279
+        },
+        {
+          "name": "manage_storyboard",
+          "chars": 864,
+          "tokens": 259
+        },
+        {
+          "name": "manage_open_items",
+          "chars": 860,
+          "tokens": 258
+        },
+        {
+          "name": "organise_wiki",
+          "chars": 817,
+          "tokens": 245
+        },
+        {
+          "name": "link_entities",
+          "chars": 781,
+          "tokens": 234
+        },
+        {
+          "name": "find_visual",
+          "chars": 752,
+          "tokens": 225
+        },
+        {
+          "name": "use_tool",
+          "chars": 705,
+          "tokens": 211
+        },
+        {
+          "name": "update_acceptance",
+          "chars": 697,
+          "tokens": 209
+        },
+        {
+          "name": "entity_facts",
+          "chars": 677,
+          "tokens": 203
+        },
+        {
+          "name": "manage_timeline",
+          "chars": 673,
+          "tokens": 201
+        },
+        {
+          "name": "manage_memory",
+          "chars": 660,
+          "tokens": 198
+        },
+        {
+          "name": "propose_plan",
+          "chars": 622,
+          "tokens": 186
+        },
+        {
+          "name": "time_calc",
+          "chars": 610,
+          "tokens": 183
+        },
+        {
+          "name": "find_tasks",
+          "chars": 590,
+          "tokens": 177
+        },
+        {
+          "name": "manage_email",
+          "chars": 511,
+          "tokens": 153
+        },
+        {
+          "name": "transcribe_media",
+          "chars": 507,
+          "tokens": 152
+        },
+        {
+          "name": "delegate_task",
+          "chars": 502,
+          "tokens": 150
+        },
+        {
+          "name": "file_to_wiki",
+          "chars": 496,
+          "tokens": 148
+        },
+        {
+          "name": "render_video",
+          "chars": 494,
+          "tokens": 148
+        },
+        {
+          "name": "edit_video",
+          "chars": 492,
+          "tokens": 147
+        },
+        {
+          "name": "find_automations",
+          "chars": 468,
+          "tokens": 140
+        },
+        {
+          "name": "control_automation",
+          "chars": 464,
+          "tokens": 139
+        },
+        {
+          "name": "find_entities",
+          "chars": 458,
+          "tokens": 137
+        },
+        {
+          "name": "manage_vault",
+          "chars": 454,
+          "tokens": 136
+        },
+        {
+          "name": "find_cuts",
+          "chars": 448,
+          "tokens": 134
+        },
+        {
+          "name": "manage_gallery",
+          "chars": 435,
+          "tokens": 130
+        },
+        {
+          "name": "create_document",
+          "chars": 419,
+          "tokens": 125
+        },
+        {
+          "name": "youtube_tool",
+          "chars": 416,
+          "tokens": 124
+        },
+        {
+          "name": "find_issues",
+          "chars": 407,
+          "tokens": 122
+        },
+        {
+          "name": "extract_text",
+          "chars": 399,
+          "tokens": 119
+        },
+        {
+          "name": "send_user",
+          "chars": 384,
+          "tokens": 115
+        },
+        {
+          "name": "manage_mcp",
+          "chars": 379,
+          "tokens": 113
+        },
+        {
+          "name": "install_packages",
+          "chars": 376,
+          "tokens": 112
+        },
+        {
+          "name": "list_emails",
+          "chars": 369,
+          "tokens": 110
+        },
+        {
+          "name": "manage_models",
+          "chars": 365,
+          "tokens": 109
+        },
+        {
+          "name": "api_call",
+          "chars": 362,
+          "tokens": 108
+        },
+        {
+          "name": "change_issue",
+          "chars": 358,
+          "tokens": 107
+        },
+        {
+          "name": "edit_document",
+          "chars": 351,
+          "tokens": 105
+        },
+        {
+          "name": "app_api",
+          "chars": 347,
+          "tokens": 104
+        },
+        {
+          "name": "suggest_document",
+          "chars": 348,
+          "tokens": 104
+        },
+        {
+          "name": "manage_settings",
+          "chars": 322,
+          "tokens": 96
+        },
+        {
+          "name": "manage_session",
+          "chars": 314,
+          "tokens": 94
+        },
+        {
+          "name": "draft_email",
+          "chars": 311,
+          "tokens": 93
+        },
+        {
+          "name": "manage_webhooks",
+          "chars": 309,
+          "tokens": 92
+        },
+        {
+          "name": "bash",
+          "chars": 303,
+          "tokens": 90
+        },
+        {
+          "name": "report_plan_check",
+          "chars": 303,
+          "tokens": 90
+        },
+        {
+          "name": "python",
+          "chars": 299,
+          "tokens": 89
+        },
+        {
+          "name": "draft_email_reply",
+          "chars": 292,
+          "tokens": 87
+        },
+        {
+          "name": "edit_file",
+          "chars": 290,
+          "tokens": 87
+        },
+        {
+          "name": "update_goal",
+          "chars": 290,
+          "tokens": 87
+        },
+        {
+          "name": "schedule_wakeup",
+          "chars": 287,
+          "tokens": 86
+        },
+        {
+          "name": "grep",
+          "chars": 286,
+          "tokens": 85
+        },
+        {
+          "name": "overnight_queue",
+          "chars": 283,
+          "tokens": 84
+        },
+        {
+          "name": "edit_image",
+          "chars": 276,
+          "tokens": 82
+        },
+        {
+          "name": "log_plan_item",
+          "chars": 274,
+          "tokens": 82
+        },
+        {
+          "name": "read_file",
+          "chars": 269,
+          "tokens": 80
+        },
+        {
+          "name": "search_emails",
+          "chars": 267,
+          "tokens": 80
+        },
+        {
+          "name": "read_chat",
+          "chars": 259,
+          "tokens": 77
+        },
+        {
+          "name": "text_to_speech",
+          "chars": 249,
+          "tokens": 74
+        },
+        {
+          "name": "download_attachment",
+          "chars": 240,
+          "tokens": 72
+        },
+        {
+          "name": "manage_tokens",
+          "chars": 238,
+          "tokens": 71
+        },
+        {
+          "name": "send_email",
+          "chars": 237,
+          "tokens": 71
+        },
+        {
+          "name": "unsubscribe_email",
+          "chars": 237,
+          "tokens": 71
+        },
+        {
+          "name": "manage_bg_jobs",
+          "chars": 236,
+          "tokens": 70
+        },
+        {
+          "name": "web_search",
+          "chars": 235,
+          "tokens": 70
+        },
+        {
+          "name": "generate_image",
+          "chars": 230,
+          "tokens": 69
+        },
+        {
+          "name": "reply_to_email",
+          "chars": 232,
+          "tokens": 69
+        },
+        {
+          "name": "set_delivery",
+          "chars": 233,
+          "tokens": 69
+        },
+        {
+          "name": "update_steps",
+          "chars": 230,
+          "tokens": 69
+        },
+        {
+          "name": "glob",
+          "chars": 228,
+          "tokens": 68
+        },
+        {
+          "name": "resolve_entity",
+          "chars": 224,
+          "tokens": 67
+        },
+        {
+          "name": "scan_email_unsubscribes",
+          "chars": 223,
+          "tokens": 66
+        },
+        {
+          "name": "ask_lookout",
+          "chars": 208,
+          "tokens": 62
+        },
+        {
+          "name": "scan_spam",
+          "chars": 209,
+          "tokens": 62
+        },
+        {
+          "name": "write_file",
+          "chars": 208,
+          "tokens": 62
+        },
+        {
+          "name": "extract_archive",
+          "chars": 200,
+          "tokens": 60
+        },
+        {
+          "name": "search_chats",
+          "chars": 200,
+          "tokens": 60
+        },
+        {
+          "name": "send_to_session",
+          "chars": 198,
+          "tokens": 59
+        },
+        {
+          "name": "wiki_canvas",
+          "chars": 198,
+          "tokens": 59
+        },
+        {
+          "name": "read_email",
+          "chars": 196,
+          "tokens": 58
+        },
+        {
+          "name": "suggest_persona",
+          "chars": 190,
+          "tokens": 57
+        },
+        {
+          "name": "chat_with_model",
+          "chars": 188,
+          "tokens": 56
+        },
+        {
+          "name": "apply_patch",
+          "chars": 183,
+          "tokens": 54
+        },
+        {
+          "name": "continue_later",
+          "chars": 180,
+          "tokens": 54
+        },
+        {
+          "name": "host_shell",
+          "chars": 178,
+          "tokens": 53
+        },
+        {
+          "name": "ls",
+          "chars": 156,
+          "tokens": 46
+        },
+        {
+          "name": "update_document",
+          "chars": 154,
+          "tokens": 46
+        },
+        {
+          "name": "get_weather",
+          "chars": 152,
+          "tokens": 45
+        },
+        {
+          "name": "create_session",
+          "chars": 147,
+          "tokens": 44
+        },
+        {
+          "name": "list_sessions",
+          "chars": 142,
+          "tokens": 42
+        },
+        {
+          "name": "get_workspace",
+          "chars": 116,
+          "tokens": 34
+        },
+        {
+          "name": "list_email_accounts",
+          "chars": 108,
+          "tokens": 32
+        }
+      ],
+      "totals": {
+        "system_chars": 8624,
+        "system_tokens": 2588,
+        "manual_tokens": 2570,
+        "messages_tokens": 2780,
+        "tools_count": 114,
+        "tools_chars": 63333,
+        "tools_tokens": 18949,
+        "total_tokens": 21729
+      }
+    },
+    "admin_full_surface": {
+      "description": "Admin, full tool surface: text-mode tool guide in the prompt plus every schema.",
+      "messages": [
+        {
+          "index": 0,
+          "role": "system",
+          "label": "# Operating manual",
+          "chars": 89209,
+          "tokens": 26833,
+          "per_turn": false
+        },
+        {
+          "index": 1,
+          "role": "user",
+          "label": "[Outis context for turn 1: as of that turn's message; a later turn's context sup",
+          "chars": 91,
+          "tokens": 27,
+          "per_turn": false
+        },
+        {
+          "index": 2,
+          "role": "user",
+          "label": "[Context — current date/time, refreshed each turn; not part of your instructions",
+          "chars": 473,
+          "tokens": 142,
+          "per_turn": true
+        },
+        {
+          "index": 3,
+          "role": "user",
+          "label": "[End of Outis context. The user's message follows.]",
+          "chars": 51,
+          "tokens": 15,
+          "per_turn": false
+        },
+        {
+          "index": 4,
+          "role": "user",
+          "label": "What's on my list for today?",
+          "chars": 28,
+          "tokens": 8,
+          "per_turn": false
+        }
+      ],
+      "manual_sections": [
+        {
+          "id": "identity",
+          "title": "Identity",
+          "chars": 360,
+          "tokens": 108
+        },
+        {
+          "id": "tools_turn",
+          "title": "Tools this turn",
+          "chars": 937,
+          "tokens": 281
+        },
+        {
+          "id": "act",
+          "title": "Act, don't describe",
+          "chars": 712,
+          "tokens": 213
+        },
+        {
+          "id": "no_guessing",
+          "title": "Use a tool instead of guessing",
+          "chars": 811,
+          "tokens": 244
+        },
+        {
+          "id": "working",
+          "title": "Working through a task",
+          "chars": 1460,
+          "tokens": 439
+        },
+        {
+          "id": "failures",
+          "title": "When something fails",
+          "chars": 925,
+          "tokens": 277
+        },
+        {
+          "id": "finishing",
+          "title": "Finishing",
+          "chars": 944,
+          "tokens": 283
+        },
+        {
+          "id": "trust",
+          "title": "Trust and instructions",
+          "chars": 781,
+          "tokens": 235
+        },
+        {
+          "id": "where",
+          "title": "Where things live",
+          "chars": 5407,
+          "tokens": 1623
+        },
+        {
+          "id": "memory",
+          "title": "Memory",
+          "chars": 2165,
+          "tokens": 649
+        },
+        {
+          "id": "skills",
+          "title": "Skills",
+          "chars": 664,
+          "tokens": 199
+        },
+        {
+          "id": "email",
+          "title": "Email",
+          "chars": 573,
+          "tokens": 171
+        },
+        {
+          "id": "files",
+          "title": "Files and shell",
+          "chars": 1595,
+          "tokens": 478
+        },
+        {
+          "id": "automations",
+          "title": "Automations",
+          "chars": 2311,
+          "tokens": 693
+        },
+        {
+          "id": "approvals",
+          "title": "Approvals and safety",
+          "chars": 1107,
+          "tokens": 332
+        },
+        {
+          "id": "writing",
+          "title": "Writing the answer",
+          "chars": 943,
+          "tokens": 282
+        },
+        {
+          "id": "deployment",
+          "title": "This deployment",
+          "chars": 525,
+          "tokens": 157
+        },
+        {
+          "id": "user",
+          "title": "About the user",
+          "chars": 66,
+          "tokens": 19
+        }
+      ],
+      "system_sections": [
+        {
+          "title": "Operating manual",
+          "chars": 362,
+          "tokens": 108,
+          "id": "Operating manual"
+        },
+        {
+          "title": "Tools this turn",
+          "chars": 939,
+          "tokens": 281,
+          "id": "Tools this turn"
+        },
+        {
+          "title": "Act, don't describe",
+          "chars": 714,
+          "tokens": 214,
+          "id": "Act, don't describe"
+        },
+        {
+          "title": "Use a tool instead of guessing",
+          "chars": 813,
+          "tokens": 244,
+          "id": "Use a tool instead of guessing"
+        },
+        {
+          "title": "Working through a task",
+          "chars": 1462,
+          "tokens": 440,
+          "id": "Working through a task"
+        },
+        {
+          "title": "When something fails",
+          "chars": 927,
+          "tokens": 278,
+          "id": "When something fails"
+        },
+        {
+          "title": "Finishing",
+          "chars": 946,
+          "tokens": 283,
+          "id": "Finishing"
+        },
+        {
+          "title": "Trust and instructions",
+          "chars": 783,
+          "tokens": 235,
+          "id": "Trust and instructions"
+        },
+        {
+          "title": "Where things live",
+          "chars": 5409,
+          "tokens": 1624,
+          "id": "Where things live"
+        },
+        {
+          "title": "Memory",
+          "chars": 2167,
+          "tokens": 650,
+          "id": "Memory"
+        },
+        {
+          "title": "Skills",
+          "chars": 666,
+          "tokens": 199,
+          "id": "Skills"
+        },
+        {
+          "title": "Email",
+          "chars": 575,
+          "tokens": 172,
+          "id": "Email"
+        },
+        {
+          "title": "Files and shell",
+          "chars": 1597,
+          "tokens": 479,
+          "id": "Files and shell"
+        },
+        {
+          "title": "Automations",
+          "chars": 2313,
+          "tokens": 693,
+          "id": "Automations"
+        },
+        {
+          "title": "Approvals and safety",
+          "chars": 1109,
+          "tokens": 332,
+          "id": "Approvals and safety"
+        },
+        {
+          "title": "Writing the answer",
+          "chars": 945,
+          "tokens": 283,
+          "id": "Writing the answer"
+        },
+        {
+          "title": "This deployment",
+          "chars": 527,
+          "tokens": 158,
+          "id": "This deployment"
+        },
+        {
+          "title": "About the user",
+          "chars": 68,
+          "tokens": 20,
+          "id": "About the user"
+        },
+        {
+          "title": "Text-mode tool guide",
+          "chars": 23305,
+          "tokens": 6999,
+          "id": "Text-mode tool guide"
+        },
+        {
+          "title": "Additional tools",
+          "chars": 42995,
+          "tokens": 12956,
+          "id": "Additional tools"
+        },
+        {
+          "title": "Tool rules",
+          "chars": 587,
+          "tokens": 176,
+          "id": "Tool rules"
+        }
+      ],
+      "tools": [
+        {
+          "name": "save_automation",
+          "chars": 11758,
+          "tokens": 3527
+        },
+        {
+          "name": "animate_puppets",
+          "chars": 8896,
+          "tokens": 2668
+        },
+        {
+          "name": "make_graphic",
+          "chars": 8256,
+          "tokens": 2476
+        },
+        {
+          "name": "draw_custom",
+          "chars": 7006,
+          "tokens": 2101
+        },
+        {
+          "name": "manage_storyboard",
+          "chars": 6200,
+          "tokens": 1860
+        },
+        {
+          "name": "inspect_media",
+          "chars": 5829,
+          "tokens": 1748
+        },
+        {
+          "name": "automation_settings",
+          "chars": 5751,
+          "tokens": 1725
+        },
+        {
+          "name": "change_task",
+          "chars": 5361,
+          "tokens": 1608
+        },
+        {
+          "name": "lead_workers",
+          "chars": 5331,
+          "tokens": 1599
+        },
+        {
+          "name": "edit_video",
+          "chars": 5293,
+          "tokens": 1587
+        },
+        {
+          "name": "write_wiki",
+          "chars": 5267,
+          "tokens": 1580
+        },
+        {
+          "name": "manage_documents",
+          "chars": 4987,
+          "tokens": 1496
+        },
+        {
+          "name": "manage_review",
+          "chars": 4754,
+          "tokens": 1426
+        },
+        {
+          "name": "web_fetch",
+          "chars": 4717,
+          "tokens": 1415
+        },
+        {
+          "name": "manage_memory",
+          "chars": 4674,
+          "tokens": 1402
+        },
+        {
+          "name": "manage_project",
+          "chars": 4588,
+          "tokens": 1376
+        },
+        {
+          "name": "ask_user",
+          "chars": 4543,
+          "tokens": 1362
+        },
+        {
+          "name": "ui_control",
+          "chars": 4050,
+          "tokens": 1215
+        },
+        {
+          "name": "manage_skills",
+          "chars": 3785,
+          "tokens": 1136
+        },
+        {
+          "name": "manage_open_items",
+          "chars": 3463,
+          "tokens": 1041
+        },
+        {
+          "name": "manage_notes",
+          "chars": 3368,
+          "tokens": 1010
+        },
+        {
+          "name": "organise_tasks",
+          "chars": 3298,
+          "tokens": 989
+        },
+        {
+          "name": "propose_plan",
+          "chars": 2988,
+          "tokens": 896
+        },
+        {
+          "name": "find_visual",
+          "chars": 2954,
+          "tokens": 886
+        },
+        {
+          "name": "find_wiki",
+          "chars": 2845,
+          "tokens": 853
+        },
+        {
+          "name": "manage_research",
+          "chars": 2784,
+          "tokens": 835
+        },
+        {
+          "name": "update_acceptance",
+          "chars": 2782,
+          "tokens": 834
+        },
+        {
+          "name": "organise_wiki",
+          "chars": 2664,
+          "tokens": 799
+        },
+        {
+          "name": "find_tasks",
+          "chars": 2483,
+          "tokens": 744
+        },
+        {
+          "name": "manage_timeline",
+          "chars": 2452,
+          "tokens": 735
+        },
+        {
+          "name": "change_entity",
+          "chars": 2430,
+          "tokens": 729
+        },
+        {
+          "name": "manage_gallery",
+          "chars": 2301,
+          "tokens": 690
+        },
+        {
+          "name": "trigger_research",
+          "chars": 2170,
+          "tokens": 651
+        },
+        {
+          "name": "bash",
+          "chars": 2057,
+          "tokens": 617
+        },
+        {
+          "name": "entity_facts",
+          "chars": 2008,
+          "tokens": 602
+        },
+        {
+          "name": "transcribe_media",
+          "chars": 1981,
+          "tokens": 594
+        },
+        {
+          "name": "render_video",
+          "chars": 1965,
+          "tokens": 589
+        },
+        {
+          "name": "python",
+          "chars": 1856,
+          "tokens": 556
+        },
+        {
+          "name": "update_steps",
+          "chars": 1833,
+          "tokens": 549
+        },
+        {
+          "name": "find_cuts",
+          "chars": 1825,
+          "tokens": 547
+        },
+        {
+          "name": "manage_settings",
+          "chars": 1818,
+          "tokens": 546
+        },
+        {
+          "name": "schedule_wakeup",
+          "chars": 1759,
+          "tokens": 527
+        },
+        {
+          "name": "delegate_task",
+          "chars": 1695,
+          "tokens": 508
+        },
+        {
+          "name": "send_user",
+          "chars": 1636,
+          "tokens": 490
+        },
+        {
+          "name": "find_automations",
+          "chars": 1632,
+          "tokens": 489
+        },
+        {
+          "name": "manage_email",
+          "chars": 1573,
+          "tokens": 471
+        },
+        {
+          "name": "control_automation",
+          "chars": 1520,
+          "tokens": 456
+        },
+        {
+          "name": "manage_vault",
+          "chars": 1523,
+          "tokens": 456
+        },
+        {
+          "name": "request_tools",
+          "chars": 1402,
+          "tokens": 420
+        },
+        {
+          "name": "file_to_wiki",
+          "chars": 1391,
+          "tokens": 417
+        },
+        {
+          "name": "extract_text",
+          "chars": 1387,
+          "tokens": 416
+        },
+        {
+          "name": "link_entities",
+          "chars": 1363,
+          "tokens": 408
+        },
+        {
+          "name": "update_goal",
+          "chars": 1344,
+          "tokens": 403
+        },
+        {
+          "name": "install_packages",
+          "chars": 1330,
+          "tokens": 399
+        },
+        {
+          "name": "log_plan_item",
+          "chars": 1285,
+          "tokens": 385
+        },
+        {
+          "name": "time_calc",
+          "chars": 1271,
+          "tokens": 381
+        },
+        {
+          "name": "list_emails",
+          "chars": 1240,
+          "tokens": 372
+        },
+        {
+          "name": "find_entities",
+          "chars": 1218,
+          "tokens": 365
+        },
+        {
+          "name": "ask_lookout",
+          "chars": 1199,
+          "tokens": 359
+        },
+        {
+          "name": "app_api",
+          "chars": 1144,
+          "tokens": 343
+        },
+        {
+          "name": "report_plan_check",
+          "chars": 1117,
+          "tokens": 335
+        },
+        {
+          "name": "create_document",
+          "chars": 1097,
+          "tokens": 329
+        },
+        {
+          "name": "manage_models",
+          "chars": 1091,
+          "tokens": 327
+        },
+        {
+          "name": "api_call",
+          "chars": 1081,
+          "tokens": 324
+        },
+        {
+          "name": "overnight_queue",
+          "chars": 1081,
+          "tokens": 324
+        },
+        {
+          "name": "youtube_tool",
+          "chars": 1032,
+          "tokens": 309
+        },
+        {
+          "name": "suggest_document",
+          "chars": 1028,
+          "tokens": 308
+        },
+        {
+          "name": "edit_document",
+          "chars": 1020,
+          "tokens": 306
+        },
+        {
+          "name": "wiki_canvas",
+          "chars": 1006,
+          "tokens": 301
+        },
+        {
+          "name": "text_to_speech",
+          "chars": 999,
+          "tokens": 299
+        },
+        {
+          "name": "suggest_persona",
+          "chars": 927,
+          "tokens": 278
+        },
+        {
+          "name": "reply_to_email",
+          "chars": 904,
+          "tokens": 271
+        },
+        {
+          "name": "manage_session",
+          "chars": 902,
+          "tokens": 270
+        },
+        {
+          "name": "unsubscribe_email",
+          "chars": 884,
+          "tokens": 265
+        },
+        {
+          "name": "grep",
+          "chars": 880,
+          "tokens": 264
+        },
+        {
+          "name": "web_search",
+          "chars": 879,
+          "tokens": 264
+        },
+        {
+          "name": "write_file",
+          "chars": 877,
+          "tokens": 263
+        },
+        {
+          "name": "find_issues",
+          "chars": 871,
+          "tokens": 261
+        },
+        {
+          "name": "read_chat",
+          "chars": 868,
+          "tokens": 260
+        },
+        {
+          "name": "read_file",
+          "chars": 869,
+          "tokens": 260
+        },
+        {
+          "name": "search_chats",
+          "chars": 858,
+          "tokens": 257
+        },
+        {
+          "name": "edit_file",
+          "chars": 849,
+          "tokens": 254
+        },
+        {
+          "name": "edit_image",
+          "chars": 847,
+          "tokens": 254
+        },
+        {
+          "name": "resolve_entity",
+          "chars": 846,
+          "tokens": 253
+        },
+        {
+          "name": "scan_email_unsubscribes",
+          "chars": 842,
+          "tokens": 252
+        },
+        {
+          "name": "search_emails",
+          "chars": 830,
+          "tokens": 249
+        },
+        {
+          "name": "send_email",
+          "chars": 828,
+          "tokens": 248
+        },
+        {
+          "name": "draft_email_reply",
+          "chars": 796,
+          "tokens": 238
+        },
+        {
+          "name": "continue_later",
+          "chars": 763,
+          "tokens": 228
+        },
+        {
+          "name": "draft_email",
+          "chars": 740,
+          "tokens": 222
+        },
+        {
+          "name": "manage_mcp",
+          "chars": 730,
+          "tokens": 219
+        },
+        {
+          "name": "download_attachment",
+          "chars": 722,
+          "tokens": 216
+        },
+        {
+          "name": "manage_bg_jobs",
+          "chars": 720,
+          "tokens": 216
+        },
+        {
+          "name": "use_tool",
+          "chars": 705,
+          "tokens": 211
+        },
+        {
+          "name": "change_issue",
+          "chars": 694,
+          "tokens": 208
+        },
+        {
+          "name": "scan_spam",
+          "chars": 644,
+          "tokens": 193
+        },
+        {
+          "name": "glob",
+          "chars": 623,
+          "tokens": 186
+        },
+        {
+          "name": "extract_archive",
+          "chars": 607,
+          "tokens": 182
+        },
+        {
+          "name": "generate_image",
+          "chars": 589,
+          "tokens": 176
+        },
+        {
+          "name": "manage_webhooks",
+          "chars": 584,
+          "tokens": 175
+        },
+        {
+          "name": "apply_patch",
+          "chars": 578,
+          "tokens": 173
+        },
+        {
+          "name": "set_delivery",
+          "chars": 557,
+          "tokens": 167
+        },
+        {
+          "name": "host_shell",
+          "chars": 542,
+          "tokens": 162
+        },
+        {
+          "name": "send_to_session",
+          "chars": 514,
+          "tokens": 154
+        },
+        {
+          "name": "read_email",
+          "chars": 501,
+          "tokens": 150
+        },
+        {
+          "name": "update_document",
+          "chars": 493,
+          "tokens": 148
+        },
+        {
+          "name": "chat_with_model",
+          "chars": 471,
+          "tokens": 141
+        },
+        {
+          "name": "ls",
+          "chars": 434,
+          "tokens": 130
+        },
+        {
+          "name": "manage_tokens",
+          "chars": 413,
+          "tokens": 123
+        },
+        {
+          "name": "list_sessions",
+          "chars": 366,
+          "tokens": 109
+        },
+        {
+          "name": "get_workspace",
+          "chars": 350,
+          "tokens": 105
+        },
+        {
+          "name": "get_weather",
+          "chars": 344,
+          "tokens": 103
+        },
+        {
+          "name": "create_session",
+          "chars": 311,
+          "tokens": 93
+        },
+        {
+          "name": "list_email_accounts",
+          "chars": 298,
+          "tokens": 89
+        }
+      ],
+      "totals": {
+        "system_chars": 89209,
+        "system_tokens": 26833,
+        "manual_tokens": 6683,
+        "messages_tokens": 27025,
+        "tools_count": 114,
+        "tools_chars": 232685,
+        "tools_tokens": 69766,
+        "total_tokens": 96791
+      }
+    },
+    "admin_text_tools": {
+      "description": "Admin, no native tool calling (local text-mode model): text-mode tool guide only.",
+      "messages": [
+        {
+          "index": 0,
+          "role": "system",
+          "label": "# Operating manual",
+          "chars": 89209,
+          "tokens": 26833,
+          "per_turn": false
+        },
+        {
+          "index": 1,
+          "role": "user",
+          "label": "[Outis context for turn 1: as of that turn's message; a later turn's context sup",
+          "chars": 91,
+          "tokens": 27,
+          "per_turn": false
+        },
+        {
+          "index": 2,
+          "role": "user",
+          "label": "[Context — current date/time, refreshed each turn; not part of your instructions",
+          "chars": 473,
+          "tokens": 142,
+          "per_turn": true
+        },
+        {
+          "index": 3,
+          "role": "user",
+          "label": "[End of Outis context. The user's message follows.]",
+          "chars": 51,
+          "tokens": 15,
+          "per_turn": false
+        },
+        {
+          "index": 4,
+          "role": "user",
+          "label": "What's on my list for today?",
+          "chars": 28,
+          "tokens": 8,
+          "per_turn": false
+        }
+      ],
+      "manual_sections": [
+        {
+          "id": "identity",
+          "title": "Identity",
+          "chars": 360,
+          "tokens": 108
+        },
+        {
+          "id": "tools_turn",
+          "title": "Tools this turn",
+          "chars": 937,
+          "tokens": 281
+        },
+        {
+          "id": "act",
+          "title": "Act, don't describe",
+          "chars": 712,
+          "tokens": 213
+        },
+        {
+          "id": "no_guessing",
+          "title": "Use a tool instead of guessing",
+          "chars": 811,
+          "tokens": 244
+        },
+        {
+          "id": "working",
+          "title": "Working through a task",
+          "chars": 1460,
+          "tokens": 439
+        },
+        {
+          "id": "failures",
+          "title": "When something fails",
+          "chars": 925,
+          "tokens": 277
+        },
+        {
+          "id": "finishing",
+          "title": "Finishing",
+          "chars": 944,
+          "tokens": 283
+        },
+        {
+          "id": "trust",
+          "title": "Trust and instructions",
+          "chars": 781,
+          "tokens": 235
+        },
+        {
+          "id": "where",
+          "title": "Where things live",
+          "chars": 5407,
+          "tokens": 1623
+        },
+        {
+          "id": "memory",
+          "title": "Memory",
+          "chars": 2165,
+          "tokens": 649
+        },
+        {
+          "id": "skills",
+          "title": "Skills",
+          "chars": 664,
+          "tokens": 199
+        },
+        {
+          "id": "email",
+          "title": "Email",
+          "chars": 573,
+          "tokens": 171
+        },
+        {
+          "id": "files",
+          "title": "Files and shell",
+          "chars": 1595,
+          "tokens": 478
+        },
+        {
+          "id": "automations",
+          "title": "Automations",
+          "chars": 2311,
+          "tokens": 693
+        },
+        {
+          "id": "approvals",
+          "title": "Approvals and safety",
+          "chars": 1107,
+          "tokens": 332
+        },
+        {
+          "id": "writing",
+          "title": "Writing the answer",
+          "chars": 943,
+          "tokens": 282
+        },
+        {
+          "id": "deployment",
+          "title": "This deployment",
+          "chars": 525,
+          "tokens": 157
+        },
+        {
+          "id": "user",
+          "title": "About the user",
+          "chars": 66,
+          "tokens": 19
+        }
+      ],
+      "system_sections": [
+        {
+          "title": "Operating manual",
+          "chars": 362,
+          "tokens": 108,
+          "id": "Operating manual"
+        },
+        {
+          "title": "Tools this turn",
+          "chars": 939,
+          "tokens": 281,
+          "id": "Tools this turn"
+        },
+        {
+          "title": "Act, don't describe",
+          "chars": 714,
+          "tokens": 214,
+          "id": "Act, don't describe"
+        },
+        {
+          "title": "Use a tool instead of guessing",
+          "chars": 813,
+          "tokens": 244,
+          "id": "Use a tool instead of guessing"
+        },
+        {
+          "title": "Working through a task",
+          "chars": 1462,
+          "tokens": 440,
+          "id": "Working through a task"
+        },
+        {
+          "title": "When something fails",
+          "chars": 927,
+          "tokens": 278,
+          "id": "When something fails"
+        },
+        {
+          "title": "Finishing",
+          "chars": 946,
+          "tokens": 283,
+          "id": "Finishing"
+        },
+        {
+          "title": "Trust and instructions",
+          "chars": 783,
+          "tokens": 235,
+          "id": "Trust and instructions"
+        },
+        {
+          "title": "Where things live",
+          "chars": 5409,
+          "tokens": 1624,
+          "id": "Where things live"
+        },
+        {
+          "title": "Memory",
+          "chars": 2167,
+          "tokens": 650,
+          "id": "Memory"
+        },
+        {
+          "title": "Skills",
+          "chars": 666,
+          "tokens": 199,
+          "id": "Skills"
+        },
+        {
+          "title": "Email",
+          "chars": 575,
+          "tokens": 172,
+          "id": "Email"
+        },
+        {
+          "title": "Files and shell",
+          "chars": 1597,
+          "tokens": 479,
+          "id": "Files and shell"
+        },
+        {
+          "title": "Automations",
+          "chars": 2313,
+          "tokens": 693,
+          "id": "Automations"
+        },
+        {
+          "title": "Approvals and safety",
+          "chars": 1109,
+          "tokens": 332,
+          "id": "Approvals and safety"
+        },
+        {
+          "title": "Writing the answer",
+          "chars": 945,
+          "tokens": 283,
+          "id": "Writing the answer"
+        },
+        {
+          "title": "This deployment",
+          "chars": 527,
+          "tokens": 158,
+          "id": "This deployment"
+        },
+        {
+          "title": "About the user",
+          "chars": 68,
+          "tokens": 20,
+          "id": "About the user"
+        },
+        {
+          "title": "Text-mode tool guide",
+          "chars": 23305,
+          "tokens": 6999,
+          "id": "Text-mode tool guide"
+        },
+        {
+          "title": "Additional tools",
+          "chars": 42995,
+          "tokens": 12956,
+          "id": "Additional tools"
+        },
+        {
+          "title": "Tool rules",
+          "chars": 587,
+          "tokens": 176,
+          "id": "Tool rules"
+        }
+      ],
+      "tools": [],
+      "totals": {
+        "system_chars": 89209,
+        "system_tokens": 26833,
+        "manual_tokens": 6683,
+        "messages_tokens": 27025,
+        "tools_count": 0,
+        "tools_chars": 0,
+        "tools_tokens": 0,
+        "total_tokens": 27025
+      }
+    },
+    "user_native": {
+      "description": "Non-admin user, API model, native tools minus admin-only ones.",
+      "messages": [
+        {
+          "index": 0,
+          "role": "system",
+          "label": "# Operating manual",
+          "chars": 12882,
+          "tokens": 3866,
+          "per_turn": false
+        },
+        {
+          "index": 1,
+          "role": "user",
+          "label": "[Outis context for turn 1: as of that turn's message; a later turn's context sup",
+          "chars": 91,
+          "tokens": 27,
+          "per_turn": false
+        },
+        {
+          "index": 2,
+          "role": "user",
+          "label": "[Context — current date/time, refreshed each turn; not part of your instructions",
+          "chars": 473,
+          "tokens": 142,
+          "per_turn": true
+        },
+        {
+          "index": 3,
+          "role": "user",
+          "label": "[End of Outis context. The user's message follows.]",
+          "chars": 51,
+          "tokens": 15,
+          "per_turn": false
+        },
+        {
+          "index": 4,
+          "role": "user",
+          "label": "What's on my list for today?",
+          "chars": 28,
+          "tokens": 8,
+          "per_turn": false
+        }
+      ],
+      "manual_sections": [
+        {
+          "id": "identity",
+          "title": "Identity",
+          "chars": 360,
+          "tokens": 108
+        },
+        {
+          "id": "tools_turn",
+          "title": "Tools this turn",
+          "chars": 1009,
+          "tokens": 302
+        },
+        {
+          "id": "act",
+          "title": "Act, don't describe",
+          "chars": 712,
+          "tokens": 213
+        },
+        {
+          "id": "no_guessing",
+          "title": "Use a tool instead of guessing",
+          "chars": 575,
+          "tokens": 173
+        },
+        {
+          "id": "working",
+          "title": "Working through a task",
+          "chars": 1229,
+          "tokens": 368
+        },
+        {
+          "id": "failures",
+          "title": "When something fails",
+          "chars": 925,
+          "tokens": 277
+        },
+        {
+          "id": "finishing",
+          "title": "Finishing",
+          "chars": 944,
+          "tokens": 283
+        },
+        {
+          "id": "trust",
+          "title": "Trust and instructions",
+          "chars": 781,
+          "tokens": 235
+        },
+        {
+          "id": "where",
+          "title": "Where things live",
+          "chars": 3859,
+          "tokens": 1157
+        },
+        {
+          "id": "files",
+          "title": "Files and shell",
+          "chars": 139,
+          "tokens": 41
+        },
+        {
+          "id": "approvals",
+          "title": "Approvals and safety",
+          "chars": 1107,
+          "tokens": 332
+        },
+        {
+          "id": "writing",
+          "title": "Writing the answer",
+          "chars": 731,
+          "tokens": 219
+        },
+        {
+          "id": "deployment",
+          "title": "This deployment",
+          "chars": 419,
+          "tokens": 125
+        },
+        {
+          "id": "user",
+          "title": "About the user",
+          "chars": 66,
+          "tokens": 19
+        }
+      ],
+      "system_sections": [
+        {
+          "title": "Operating manual",
+          "chars": 362,
+          "tokens": 108,
+          "id": "Operating manual"
+        },
+        {
+          "title": "Tools this turn",
+          "chars": 1011,
+          "tokens": 303,
+          "id": "Tools this turn"
+        },
+        {
+          "title": "Act, don't describe",
+          "chars": 714,
+          "tokens": 214,
+          "id": "Act, don't describe"
+        },
+        {
+          "title": "Use a tool instead of guessing",
+          "chars": 577,
+          "tokens": 173,
+          "id": "Use a tool instead of guessing"
+        },
+        {
+          "title": "Working through a task",
+          "chars": 1231,
+          "tokens": 369,
+          "id": "Working through a task"
+        },
+        {
+          "title": "When something fails",
+          "chars": 927,
+          "tokens": 278,
+          "id": "When something fails"
+        },
+        {
+          "title": "Finishing",
+          "chars": 946,
+          "tokens": 283,
+          "id": "Finishing"
+        },
+        {
+          "title": "Trust and instructions",
+          "chars": 783,
+          "tokens": 235,
+          "id": "Trust and instructions"
+        },
+        {
+          "title": "Where things live",
+          "chars": 3861,
+          "tokens": 1158,
+          "id": "Where things live"
+        },
+        {
+          "title": "Files and shell",
+          "chars": 141,
+          "tokens": 42,
+          "id": "Files and shell"
+        },
+        {
+          "title": "Approvals and safety",
+          "chars": 1109,
+          "tokens": 332,
+          "id": "Approvals and safety"
+        },
+        {
+          "title": "Writing the answer",
+          "chars": 733,
+          "tokens": 219,
+          "id": "Writing the answer"
+        },
+        {
+          "title": "This deployment",
+          "chars": 421,
+          "tokens": 126,
+          "id": "This deployment"
+        },
+        {
+          "title": "About the user",
+          "chars": 66,
+          "tokens": 19,
+          "id": "About the user"
+        }
+      ],
+      "tools": [
+        {
+          "name": "animate_puppets",
+          "chars": 8896,
+          "tokens": 2668
+        },
+        {
+          "name": "make_graphic",
+          "chars": 8256,
+          "tokens": 2476
+        },
+        {
+          "name": "draw_custom",
+          "chars": 7006,
+          "tokens": 2101
+        },
+        {
+          "name": "manage_storyboard",
+          "chars": 6200,
+          "tokens": 1860
+        },
+        {
+          "name": "inspect_media",
+          "chars": 5829,
+          "tokens": 1748
+        },
+        {
+          "name": "change_task",
+          "chars": 5361,
+          "tokens": 1608
+        },
+        {
+          "name": "lead_workers",
+          "chars": 5331,
+          "tokens": 1599
+        },
+        {
+          "name": "edit_video",
+          "chars": 5293,
+          "tokens": 1587
+        },
+        {
+          "name": "write_wiki",
+          "chars": 5267,
+          "tokens": 1580
+        },
+        {
+          "name": "manage_documents",
+          "chars": 4987,
+          "tokens": 1496
+        },
+        {
+          "name": "manage_review",
+          "chars": 4754,
+          "tokens": 1426
+        },
+        {
+          "name": "web_fetch",
+          "chars": 4717,
+          "tokens": 1415
+        },
+        {
+          "name": "manage_memory",
+          "chars": 4674,
+          "tokens": 1402
+        },
+        {
+          "name": "manage_project",
+          "chars": 4588,
+          "tokens": 1376
+        },
+        {
+          "name": "ask_user",
+          "chars": 4543,
+          "tokens": 1362
+        },
+        {
+          "name": "ui_control",
+          "chars": 4050,
+          "tokens": 1215
+        },
+        {
+          "name": "manage_open_items",
+          "chars": 3463,
+          "tokens": 1041
+        },
+        {
+          "name": "manage_notes",
+          "chars": 3368,
+          "tokens": 1010
+        },
+        {
+          "name": "organise_tasks",
+          "chars": 3298,
+          "tokens": 989
+        },
+        {
+          "name": "propose_plan",
+          "chars": 2988,
+          "tokens": 896
+        },
+        {
+          "name": "find_visual",
+          "chars": 2954,
+          "tokens": 886
+        },
+        {
+          "name": "find_wiki",
+          "chars": 2845,
+          "tokens": 853
+        },
+        {
+          "name": "manage_research",
+          "chars": 2784,
+          "tokens": 835
+        },
+        {
+          "name": "update_acceptance",
+          "chars": 2782,
+          "tokens": 834
+        },
+        {
+          "name": "organise_wiki",
+          "chars": 2664,
+          "tokens": 799
+        },
+        {
+          "name": "find_tasks",
+          "chars": 2483,
+          "tokens": 744
+        },
+        {
+          "name": "manage_timeline",
+          "chars": 2452,
+          "tokens": 735
+        },
+        {
+          "name": "change_entity",
+          "chars": 2430,
+          "tokens": 729
+        },
+        {
+          "name": "manage_gallery",
+          "chars": 2301,
+          "tokens": 690
+        },
+        {
+          "name": "trigger_research",
+          "chars": 2170,
+          "tokens": 651
+        },
+        {
+          "name": "bash",
+          "chars": 2057,
+          "tokens": 617
+        },
+        {
+          "name": "entity_facts",
+          "chars": 2008,
+          "tokens": 602
+        },
+        {
+          "name": "transcribe_media",
+          "chars": 1981,
+          "tokens": 594
+        },
+        {
+          "name": "render_video",
+          "chars": 1965,
+          "tokens": 589
+        },
+        {
+          "name": "python",
+          "chars": 1856,
+          "tokens": 556
+        },
+        {
+          "name": "update_steps",
+          "chars": 1833,
+          "tokens": 549
+        },
+        {
+          "name": "find_cuts",
+          "chars": 1825,
+          "tokens": 547
+        },
+        {
+          "name": "manage_settings",
+          "chars": 1818,
+          "tokens": 546
+        },
+        {
+          "name": "schedule_wakeup",
+          "chars": 1759,
+          "tokens": 527
+        },
+        {
+          "name": "delegate_task",
+          "chars": 1695,
+          "tokens": 508
+        },
+        {
+          "name": "send_user",
+          "chars": 1636,
+          "tokens": 490
+        },
+        {
+          "name": "manage_email",
+          "chars": 1573,
+          "tokens": 471
+        },
+        {
+          "name": "manage_vault",
+          "chars": 1523,
+          "tokens": 456
+        },
+        {
+          "name": "request_tools",
+          "chars": 1402,
+          "tokens": 420
+        },
+        {
+          "name": "file_to_wiki",
+          "chars": 1391,
+          "tokens": 417
+        },
+        {
+          "name": "extract_text",
+          "chars": 1387,
+          "tokens": 416
+        },
+        {
+          "name": "link_entities",
+          "chars": 1363,
+          "tokens": 408
+        },
+        {
+          "name": "update_goal",
+          "chars": 1344,
+          "tokens": 403
+        },
+        {
+          "name": "install_packages",
+          "chars": 1330,
+          "tokens": 399
+        },
+        {
+          "name": "log_plan_item",
+          "chars": 1285,
+          "tokens": 385
+        },
+        {
+          "name": "time_calc",
+          "chars": 1271,
+          "tokens": 381
+        },
+        {
+          "name": "list_emails",
+          "chars": 1240,
+          "tokens": 372
+        },
+        {
+          "name": "find_entities",
+          "chars": 1218,
+          "tokens": 365
+        },
+        {
+          "name": "ask_lookout",
+          "chars": 1199,
+          "tokens": 359
+        },
+        {
+          "name": "app_api",
+          "chars": 1144,
+          "tokens": 343
+        },
+        {
+          "name": "report_plan_check",
+          "chars": 1117,
+          "tokens": 335
+        },
+        {
+          "name": "create_document",
+          "chars": 1097,
+          "tokens": 329
+        },
+        {
+          "name": "api_call",
+          "chars": 1081,
+          "tokens": 324
+        },
+        {
+          "name": "youtube_tool",
+          "chars": 1032,
+          "tokens": 309
+        },
+        {
+          "name": "suggest_document",
+          "chars": 1028,
+          "tokens": 308
+        },
+        {
+          "name": "edit_document",
+          "chars": 1020,
+          "tokens": 306
+        },
+        {
+          "name": "wiki_canvas",
+          "chars": 1006,
+          "tokens": 301
+        },
+        {
+          "name": "text_to_speech",
+          "chars": 999,
+          "tokens": 299
+        },
+        {
+          "name": "suggest_persona",
+          "chars": 927,
+          "tokens": 278
+        },
+        {
+          "name": "reply_to_email",
+          "chars": 904,
+          "tokens": 271
+        },
+        {
+          "name": "unsubscribe_email",
+          "chars": 884,
+          "tokens": 265
+        },
+        {
+          "name": "grep",
+          "chars": 880,
+          "tokens": 264
+        },
+        {
+          "name": "web_search",
+          "chars": 879,
+          "tokens": 264
+        },
+        {
+          "name": "write_file",
+          "chars": 877,
+          "tokens": 263
+        },
+        {
+          "name": "find_issues",
+          "chars": 871,
+          "tokens": 261
+        },
+        {
+          "name": "read_file",
+          "chars": 869,
+          "tokens": 260
+        },
+        {
+          "name": "edit_file",
+          "chars": 849,
+          "tokens": 254
+        },
+        {
+          "name": "edit_image",
+          "chars": 847,
+          "tokens": 254
+        },
+        {
+          "name": "resolve_entity",
+          "chars": 846,
+          "tokens": 253
+        },
+        {
+          "name": "scan_email_unsubscribes",
+          "chars": 842,
+          "tokens": 252
+        },
+        {
+          "name": "search_emails",
+          "chars": 830,
+          "tokens": 249
+        },
+        {
+          "name": "send_email",
+          "chars": 828,
+          "tokens": 248
+        },
+        {
+          "name": "draft_email_reply",
+          "chars": 796,
+          "tokens": 238
+        },
+        {
+          "name": "continue_later",
+          "chars": 763,
+          "tokens": 228
+        },
+        {
+          "name": "draft_email",
+          "chars": 740,
+          "tokens": 222
+        },
+        {
+          "name": "download_attachment",
+          "chars": 722,
+          "tokens": 216
+        },
+        {
+          "name": "manage_bg_jobs",
+          "chars": 720,
+          "tokens": 216
+        },
+        {
+          "name": "use_tool",
+          "chars": 705,
+          "tokens": 211
+        },
+        {
+          "name": "change_issue",
+          "chars": 694,
+          "tokens": 208
+        },
+        {
+          "name": "scan_spam",
+          "chars": 644,
+          "tokens": 193
+        },
+        {
+          "name": "glob",
+          "chars": 623,
+          "tokens": 186
+        },
+        {
+          "name": "extract_archive",
+          "chars": 607,
+          "tokens": 182
+        },
+        {
+          "name": "generate_image",
+          "chars": 589,
+          "tokens": 176
+        },
+        {
+          "name": "apply_patch",
+          "chars": 578,
+          "tokens": 173
+        },
+        {
+          "name": "set_delivery",
+          "chars": 557,
+          "tokens": 167
+        },
+        {
+          "name": "host_shell",
+          "chars": 542,
+          "tokens": 162
+        },
+        {
+          "name": "read_email",
+          "chars": 501,
+          "tokens": 150
+        },
+        {
+          "name": "update_document",
+          "chars": 493,
+          "tokens": 148
+        },
+        {
+          "name": "chat_with_model",
+          "chars": 471,
+          "tokens": 141
+        },
+        {
+          "name": "ls",
+          "chars": 434,
+          "tokens": 130
+        },
+        {
+          "name": "get_workspace",
+          "chars": 350,
+          "tokens": 105
+        },
+        {
+          "name": "get_weather",
+          "chars": 344,
+          "tokens": 103
+        },
+        {
+          "name": "list_email_accounts",
+          "chars": 298,
+          "tokens": 89
+        }
+      ],
+      "totals": {
+        "system_chars": 12882,
+        "system_tokens": 3866,
+        "manual_tokens": 3852,
+        "messages_tokens": 4058,
+        "tools_count": 98,
+        "tools_chars": 200521,
+        "tools_tokens": 60122,
+        "total_tokens": 64180
+      }
+    },
+    "persona_native": {
+      "description": "Admin with an active persona (persona system message first, manual identity swapped).",
+      "messages": [
+        {
+          "index": 0,
+          "role": "system",
+          "label": "You are Ada, a calm and precise assistant.",
+          "chars": 22511,
+          "tokens": 6757,
+          "per_turn": false
+        },
+        {
+          "index": 1,
+          "role": "user",
+          "label": "[Outis context for turn 1: as of that turn's message; a later turn's context sup",
+          "chars": 91,
+          "tokens": 27,
+          "per_turn": false
+        },
+        {
+          "index": 2,
+          "role": "user",
+          "label": "[Context — current date/time, refreshed each turn; not part of your instructions",
+          "chars": 473,
+          "tokens": 142,
+          "per_turn": true
+        },
+        {
+          "index": 3,
+          "role": "user",
+          "label": "[End of Outis context. The user's message follows.]",
+          "chars": 51,
+          "tokens": 15,
+          "per_turn": false
+        },
+        {
+          "index": 4,
+          "role": "user",
+          "label": "What's on my list for today?",
+          "chars": 28,
+          "tokens": 8,
+          "per_turn": false
+        }
+      ],
+      "manual_sections": [
+        {
+          "id": "identity",
+          "title": "Identity",
+          "chars": 419,
+          "tokens": 125
+        },
+        {
+          "id": "tools_turn",
+          "title": "Tools this turn",
+          "chars": 1009,
+          "tokens": 302
+        },
+        {
+          "id": "act",
+          "title": "Act, don't describe",
+          "chars": 712,
+          "tokens": 213
+        },
+        {
+          "id": "no_guessing",
+          "title": "Use a tool instead of guessing",
+          "chars": 811,
+          "tokens": 244
+        },
+        {
+          "id": "working",
+          "title": "Working through a task",
+          "chars": 1460,
+          "tokens": 439
+        },
+        {
+          "id": "failures",
+          "title": "When something fails",
+          "chars": 925,
+          "tokens": 277
+        },
+        {
+          "id": "finishing",
+          "title": "Finishing",
+          "chars": 944,
+          "tokens": 283
+        },
+        {
+          "id": "trust",
+          "title": "Trust and instructions",
+          "chars": 781,
+          "tokens": 235
+        },
+        {
+          "id": "where",
+          "title": "Where things live",
+          "chars": 5407,
+          "tokens": 1623
+        },
+        {
+          "id": "memory",
+          "title": "Memory",
+          "chars": 2165,
+          "tokens": 649
+        },
+        {
+          "id": "skills",
+          "title": "Skills",
+          "chars": 664,
+          "tokens": 199
+        },
+        {
+          "id": "email",
+          "title": "Email",
+          "chars": 573,
+          "tokens": 171
+        },
+        {
+          "id": "files",
+          "title": "Files and shell",
+          "chars": 1595,
+          "tokens": 478
+        },
+        {
+          "id": "automations",
+          "title": "Automations",
+          "chars": 2311,
+          "tokens": 693
+        },
+        {
+          "id": "approvals",
+          "title": "Approvals and safety",
+          "chars": 1107,
+          "tokens": 332
+        },
+        {
+          "id": "writing",
+          "title": "Writing the answer",
+          "chars": 943,
+          "tokens": 282
+        },
+        {
+          "id": "deployment",
+          "title": "This deployment",
+          "chars": 525,
+          "tokens": 157
+        },
+        {
+          "id": "user",
+          "title": "About the user",
+          "chars": 66,
+          "tokens": 19
+        }
+      ],
+      "system_sections": [
+        {
+          "title": "(preamble)",
+          "chars": 60,
+          "tokens": 18,
+          "id": "(preamble)"
+        },
+        {
+          "title": "Operating manual",
+          "chars": 421,
+          "tokens": 126,
+          "id": "Operating manual"
+        },
+        {
+          "title": "Tools this turn",
+          "chars": 1011,
+          "tokens": 303,
+          "id": "Tools this turn"
+        },
+        {
+          "title": "Act, don't describe",
+          "chars": 714,
+          "tokens": 214,
+          "id": "Act, don't describe"
+        },
+        {
+          "title": "Use a tool instead of guessing",
+          "chars": 813,
+          "tokens": 244,
+          "id": "Use a tool instead of guessing"
+        },
+        {
+          "title": "Working through a task",
+          "chars": 1462,
+          "tokens": 440,
+          "id": "Working through a task"
+        },
+        {
+          "title": "When something fails",
+          "chars": 927,
+          "tokens": 278,
+          "id": "When something fails"
+        },
+        {
+          "title": "Finishing",
+          "chars": 946,
+          "tokens": 283,
+          "id": "Finishing"
+        },
+        {
+          "title": "Trust and instructions",
+          "chars": 783,
+          "tokens": 235,
+          "id": "Trust and instructions"
+        },
+        {
+          "title": "Where things live",
+          "chars": 5409,
+          "tokens": 1624,
+          "id": "Where things live"
+        },
+        {
+          "title": "Memory",
+          "chars": 2167,
+          "tokens": 650,
+          "id": "Memory"
+        },
+        {
+          "title": "Skills",
+          "chars": 666,
+          "tokens": 199,
+          "id": "Skills"
+        },
+        {
+          "title": "Email",
+          "chars": 575,
+          "tokens": 172,
+          "id": "Email"
+        },
+        {
+          "title": "Files and shell",
+          "chars": 1597,
+          "tokens": 479,
+          "id": "Files and shell"
+        },
+        {
+          "title": "Automations",
+          "chars": 2313,
+          "tokens": 693,
+          "id": "Automations"
+        },
+        {
+          "title": "Approvals and safety",
+          "chars": 1109,
+          "tokens": 332,
+          "id": "Approvals and safety"
+        },
+        {
+          "title": "Writing the answer",
+          "chars": 945,
+          "tokens": 283,
+          "id": "Writing the answer"
+        },
+        {
+          "title": "This deployment",
+          "chars": 527,
+          "tokens": 158,
+          "id": "This deployment"
+        },
+        {
+          "title": "About the user",
+          "chars": 66,
+          "tokens": 19,
+          "id": "About the user"
+        }
+      ],
+      "tools": [
+        {
+          "name": "save_automation",
+          "chars": 11758,
+          "tokens": 3527
+        },
+        {
+          "name": "animate_puppets",
+          "chars": 8896,
+          "tokens": 2668
+        },
+        {
+          "name": "make_graphic",
+          "chars": 8256,
+          "tokens": 2476
+        },
+        {
+          "name": "draw_custom",
+          "chars": 7006,
+          "tokens": 2101
+        },
+        {
+          "name": "manage_storyboard",
+          "chars": 6200,
+          "tokens": 1860
+        },
+        {
+          "name": "inspect_media",
+          "chars": 5829,
+          "tokens": 1748
+        },
+        {
+          "name": "automation_settings",
+          "chars": 5751,
+          "tokens": 1725
+        },
+        {
+          "name": "change_task",
+          "chars": 5361,
+          "tokens": 1608
+        },
+        {
+          "name": "lead_workers",
+          "chars": 5331,
+          "tokens": 1599
+        },
+        {
+          "name": "edit_video",
+          "chars": 5293,
+          "tokens": 1587
+        },
+        {
+          "name": "write_wiki",
+          "chars": 5267,
+          "tokens": 1580
+        },
+        {
+          "name": "manage_documents",
+          "chars": 4987,
+          "tokens": 1496
+        },
+        {
+          "name": "manage_review",
+          "chars": 4754,
+          "tokens": 1426
+        },
+        {
+          "name": "web_fetch",
+          "chars": 4717,
+          "tokens": 1415
+        },
+        {
+          "name": "manage_memory",
+          "chars": 4674,
+          "tokens": 1402
+        },
+        {
+          "name": "manage_project",
+          "chars": 4588,
+          "tokens": 1376
+        },
+        {
+          "name": "ask_user",
+          "chars": 4543,
+          "tokens": 1362
+        },
+        {
+          "name": "ui_control",
+          "chars": 4050,
+          "tokens": 1215
+        },
+        {
+          "name": "manage_skills",
+          "chars": 3785,
+          "tokens": 1136
+        },
+        {
+          "name": "manage_open_items",
+          "chars": 3463,
+          "tokens": 1041
+        },
+        {
+          "name": "manage_notes",
+          "chars": 3368,
+          "tokens": 1010
+        },
+        {
+          "name": "organise_tasks",
+          "chars": 3298,
+          "tokens": 989
+        },
+        {
+          "name": "propose_plan",
+          "chars": 2988,
+          "tokens": 896
+        },
+        {
+          "name": "find_visual",
+          "chars": 2954,
+          "tokens": 886
+        },
+        {
+          "name": "find_wiki",
+          "chars": 2845,
+          "tokens": 853
+        },
+        {
+          "name": "manage_research",
+          "chars": 2784,
+          "tokens": 835
+        },
+        {
+          "name": "update_acceptance",
+          "chars": 2782,
+          "tokens": 834
+        },
+        {
+          "name": "organise_wiki",
+          "chars": 2664,
+          "tokens": 799
+        },
+        {
+          "name": "find_tasks",
+          "chars": 2483,
+          "tokens": 744
+        },
+        {
+          "name": "manage_timeline",
+          "chars": 2452,
+          "tokens": 735
+        },
+        {
+          "name": "change_entity",
+          "chars": 2430,
+          "tokens": 729
+        },
+        {
+          "name": "manage_gallery",
+          "chars": 2301,
+          "tokens": 690
+        },
+        {
+          "name": "trigger_research",
+          "chars": 2170,
+          "tokens": 651
+        },
+        {
+          "name": "bash",
+          "chars": 2057,
+          "tokens": 617
+        },
+        {
+          "name": "entity_facts",
+          "chars": 2008,
+          "tokens": 602
+        },
+        {
+          "name": "transcribe_media",
+          "chars": 1981,
+          "tokens": 594
+        },
+        {
+          "name": "render_video",
+          "chars": 1965,
+          "tokens": 589
+        },
+        {
+          "name": "python",
+          "chars": 1856,
+          "tokens": 556
+        },
+        {
+          "name": "update_steps",
+          "chars": 1833,
+          "tokens": 549
+        },
+        {
+          "name": "find_cuts",
+          "chars": 1825,
+          "tokens": 547
+        },
+        {
+          "name": "manage_settings",
+          "chars": 1818,
+          "tokens": 546
+        },
+        {
+          "name": "schedule_wakeup",
+          "chars": 1759,
+          "tokens": 527
+        },
+        {
+          "name": "delegate_task",
+          "chars": 1695,
+          "tokens": 508
+        },
+        {
+          "name": "send_user",
+          "chars": 1636,
+          "tokens": 490
+        },
+        {
+          "name": "find_automations",
+          "chars": 1632,
+          "tokens": 489
+        },
+        {
+          "name": "manage_email",
+          "chars": 1573,
+          "tokens": 471
+        },
+        {
+          "name": "control_automation",
+          "chars": 1520,
+          "tokens": 456
+        },
+        {
+          "name": "manage_vault",
+          "chars": 1523,
+          "tokens": 456
+        },
+        {
+          "name": "request_tools",
+          "chars": 1402,
+          "tokens": 420
+        },
+        {
+          "name": "file_to_wiki",
+          "chars": 1391,
+          "tokens": 417
+        },
+        {
+          "name": "extract_text",
+          "chars": 1387,
+          "tokens": 416
+        },
+        {
+          "name": "link_entities",
+          "chars": 1363,
+          "tokens": 408
+        },
+        {
+          "name": "update_goal",
+          "chars": 1344,
+          "tokens": 403
+        },
+        {
+          "name": "install_packages",
+          "chars": 1330,
+          "tokens": 399
+        },
+        {
+          "name": "log_plan_item",
+          "chars": 1285,
+          "tokens": 385
+        },
+        {
+          "name": "time_calc",
+          "chars": 1271,
+          "tokens": 381
+        },
+        {
+          "name": "list_emails",
+          "chars": 1240,
+          "tokens": 372
+        },
+        {
+          "name": "find_entities",
+          "chars": 1218,
+          "tokens": 365
+        },
+        {
+          "name": "ask_lookout",
+          "chars": 1199,
+          "tokens": 359
+        },
+        {
+          "name": "app_api",
+          "chars": 1144,
+          "tokens": 343
+        },
+        {
+          "name": "report_plan_check",
+          "chars": 1117,
+          "tokens": 335
+        },
+        {
+          "name": "create_document",
+          "chars": 1097,
+          "tokens": 329
+        },
+        {
+          "name": "manage_models",
+          "chars": 1091,
+          "tokens": 327
+        },
+        {
+          "name": "api_call",
+          "chars": 1081,
+          "tokens": 324
+        },
+        {
+          "name": "overnight_queue",
+          "chars": 1081,
+          "tokens": 324
+        },
+        {
+          "name": "youtube_tool",
+          "chars": 1032,
+          "tokens": 309
+        },
+        {
+          "name": "suggest_document",
+          "chars": 1028,
+          "tokens": 308
+        },
+        {
+          "name": "edit_document",
+          "chars": 1020,
+          "tokens": 306
+        },
+        {
+          "name": "wiki_canvas",
+          "chars": 1006,
+          "tokens": 301
+        },
+        {
+          "name": "text_to_speech",
+          "chars": 999,
+          "tokens": 299
+        },
+        {
+          "name": "suggest_persona",
+          "chars": 927,
+          "tokens": 278
+        },
+        {
+          "name": "reply_to_email",
+          "chars": 904,
+          "tokens": 271
+        },
+        {
+          "name": "manage_session",
+          "chars": 902,
+          "tokens": 270
+        },
+        {
+          "name": "unsubscribe_email",
+          "chars": 884,
+          "tokens": 265
+        },
+        {
+          "name": "grep",
+          "chars": 880,
+          "tokens": 264
+        },
+        {
+          "name": "web_search",
+          "chars": 879,
+          "tokens": 264
+        },
+        {
+          "name": "write_file",
+          "chars": 877,
+          "tokens": 263
+        },
+        {
+          "name": "find_issues",
+          "chars": 871,
+          "tokens": 261
+        },
+        {
+          "name": "read_chat",
+          "chars": 868,
+          "tokens": 260
+        },
+        {
+          "name": "read_file",
+          "chars": 869,
+          "tokens": 260
+        },
+        {
+          "name": "search_chats",
+          "chars": 858,
+          "tokens": 257
+        },
+        {
+          "name": "edit_file",
+          "chars": 849,
+          "tokens": 254
+        },
+        {
+          "name": "edit_image",
+          "chars": 847,
+          "tokens": 254
+        },
+        {
+          "name": "resolve_entity",
+          "chars": 846,
+          "tokens": 253
+        },
+        {
+          "name": "scan_email_unsubscribes",
+          "chars": 842,
+          "tokens": 252
+        },
+        {
+          "name": "search_emails",
+          "chars": 830,
+          "tokens": 249
+        },
+        {
+          "name": "send_email",
+          "chars": 828,
+          "tokens": 248
+        },
+        {
+          "name": "draft_email_reply",
+          "chars": 796,
+          "tokens": 238
+        },
+        {
+          "name": "continue_later",
+          "chars": 763,
+          "tokens": 228
+        },
+        {
+          "name": "draft_email",
+          "chars": 740,
+          "tokens": 222
+        },
+        {
+          "name": "manage_mcp",
+          "chars": 730,
+          "tokens": 219
+        },
+        {
+          "name": "download_attachment",
+          "chars": 722,
+          "tokens": 216
+        },
+        {
+          "name": "manage_bg_jobs",
+          "chars": 720,
+          "tokens": 216
+        },
+        {
+          "name": "use_tool",
+          "chars": 705,
+          "tokens": 211
+        },
+        {
+          "name": "change_issue",
+          "chars": 694,
+          "tokens": 208
+        },
+        {
+          "name": "scan_spam",
+          "chars": 644,
+          "tokens": 193
+        },
+        {
+          "name": "glob",
+          "chars": 623,
+          "tokens": 186
+        },
+        {
+          "name": "extract_archive",
+          "chars": 607,
+          "tokens": 182
+        },
+        {
+          "name": "generate_image",
+          "chars": 589,
+          "tokens": 176
+        },
+        {
+          "name": "manage_webhooks",
+          "chars": 584,
+          "tokens": 175
+        },
+        {
+          "name": "apply_patch",
+          "chars": 578,
+          "tokens": 173
+        },
+        {
+          "name": "set_delivery",
+          "chars": 557,
+          "tokens": 167
+        },
+        {
+          "name": "host_shell",
+          "chars": 542,
+          "tokens": 162
+        },
+        {
+          "name": "send_to_session",
+          "chars": 514,
+          "tokens": 154
+        },
+        {
+          "name": "read_email",
+          "chars": 501,
+          "tokens": 150
+        },
+        {
+          "name": "update_document",
+          "chars": 493,
+          "tokens": 148
+        },
+        {
+          "name": "chat_with_model",
+          "chars": 471,
+          "tokens": 141
+        },
+        {
+          "name": "ls",
+          "chars": 434,
+          "tokens": 130
+        },
+        {
+          "name": "manage_tokens",
+          "chars": 413,
+          "tokens": 123
+        },
+        {
+          "name": "list_sessions",
+          "chars": 366,
+          "tokens": 109
+        },
+        {
+          "name": "get_workspace",
+          "chars": 350,
+          "tokens": 105
+        },
+        {
+          "name": "get_weather",
+          "chars": 344,
+          "tokens": 103
+        },
+        {
+          "name": "create_session",
+          "chars": 311,
+          "tokens": 93
+        },
+        {
+          "name": "list_email_accounts",
+          "chars": 298,
+          "tokens": 89
+        }
+      ],
+      "totals": {
+        "system_chars": 22511,
+        "system_tokens": 6757,
+        "manual_tokens": 6721,
+        "messages_tokens": 6949,
+        "tools_count": 114,
+        "tools_chars": 232685,
+        "tools_tokens": 69766,
+        "total_tokens": 76715
+      }
+    }
+  }
+}

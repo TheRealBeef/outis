@@ -1,0 +1,673 @@
+{
+ "name": "Crown",
+ "kind": "object",
+ "colours": {
+  "gold": "#e2b843",
+  "rim": "#c99a2e",
+  "pearl": "#f8efdc",
+  "ruby": "#c94a3f",
+  "sapphire": "#3a7cc4",
+  "line": "#5a4518"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0,
+    -16.0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -60.43,
+       -1.95
+      ],
+      [
+       -60.12,
+       -1.1
+      ],
+      [
+       -59.61,
+       -0.49
+      ],
+      [
+       -58.9,
+       -0.12
+      ],
+      [
+       -58.0,
+       0.0
+      ],
+      [
+       58.0,
+       0.0
+      ],
+      [
+       58.9,
+       -0.12
+      ],
+      [
+       59.61,
+       -0.49
+      ],
+      [
+       60.12,
+       -1.1
+      ],
+      [
+       60.43,
+       -1.95
+      ],
+      [
+       66.68,
+       -30.53
+      ],
+      [
+       66.82,
+       -31.27
+      ],
+      [
+       66.92,
+       -32.01
+      ],
+      [
+       66.98,
+       -32.75
+      ],
+      [
+       67.0,
+       -33.5
+      ],
+      [
+       67.0,
+       -89.0
+      ],
+      [
+       66.97,
+       -89.38
+      ],
+      [
+       66.9,
+       -89.52
+      ],
+      [
+       66.77,
+       -89.42
+      ],
+      [
+       66.6,
+       -89.08
+      ],
+      [
+       51.06,
+       -53.83
+      ],
+      [
+       50.66,
+       -53.15
+      ],
+      [
+       50.28,
+       -52.93
+      ],
+      [
+       49.92,
+       -53.17
+      ],
+      [
+       49.57,
+       -53.88
+      ],
+      [
+       33.84,
+       -97.06
+      ],
+      [
+       33.67,
+       -97.41
+      ],
+      [
+       33.5,
+       -97.53
+      ],
+      [
+       33.33,
+       -97.41
+      ],
+      [
+       33.16,
+       -97.06
+      ],
+      [
+       17.43,
+       -53.88
+      ],
+      [
+       17.1,
+       -53.18
+      ],
+      [
+       16.78,
+       -52.95
+      ],
+      [
+       16.48,
+       -53.2
+      ],
+      [
+       16.2,
+       -53.92
+      ],
+      [
+       0.28,
+       -109.04
+      ],
+      [
+       0.14,
+       -109.4
+      ],
+      [
+       0.0,
+       -109.52
+      ],
+      [
+       -0.14,
+       -109.4
+      ],
+      [
+       -0.28,
+       -109.04
+      ],
+      [
+       -16.2,
+       -53.92
+      ],
+      [
+       -16.48,
+       -53.2
+      ],
+      [
+       -16.78,
+       -52.95
+      ],
+      [
+       -17.1,
+       -53.18
+      ],
+      [
+       -17.43,
+       -53.88
+      ],
+      [
+       -33.16,
+       -97.06
+      ],
+      [
+       -33.33,
+       -97.41
+      ],
+      [
+       -33.5,
+       -97.53
+      ],
+      [
+       -33.67,
+       -97.41
+      ],
+      [
+       -33.84,
+       -97.06
+      ],
+      [
+       -49.57,
+       -53.88
+      ],
+      [
+       -49.92,
+       -53.17
+      ],
+      [
+       -50.28,
+       -52.93
+      ],
+      [
+       -50.66,
+       -53.15
+      ],
+      [
+       -51.06,
+       -53.83
+      ],
+      [
+       -66.6,
+       -89.08
+      ],
+      [
+       -66.77,
+       -89.42
+      ],
+      [
+       -66.9,
+       -89.52
+      ],
+      [
+       -66.97,
+       -89.38
+      ],
+      [
+       -67.0,
+       -89.0
+      ],
+      [
+       -67.0,
+       -33.5
+      ],
+      [
+       -66.98,
+       -32.75
+      ],
+      [
+       -66.92,
+       -32.01
+      ],
+      [
+       -66.82,
+       -31.27
+      ],
+      [
+       -66.68,
+       -30.53
+      ]
+     ],
+     "fill": "$gold",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -66.4,
+       -86
+      ],
+      [
+       -50.75,
+       -52.5
+      ],
+      [
+       -62.8125,
+       -52.5
+      ]
+     ],
+     "fill": "$gold.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -32.9,
+       -94
+      ],
+      [
+       -17.25,
+       -52.5
+      ],
+      [
+       -29.3125,
+       -52.5
+      ]
+     ],
+     "fill": "$gold.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       0.6,
+       -106
+      ],
+      [
+       16.25,
+       -52.5
+      ],
+      [
+       4.1875,
+       -52.5
+      ]
+     ],
+     "fill": "$gold.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       34.1,
+       -94
+      ],
+      [
+       49.75,
+       -52.5
+      ],
+      [
+       37.6875,
+       -52.5
+      ]
+     ],
+     "fill": "$gold.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -67,
+       -32
+      ],
+      [
+       67,
+       -32
+      ],
+      [
+       66.1,
+       -26
+      ],
+      [
+       -66.1,
+       -26
+      ]
+     ],
+     "fill": "$rim",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -60.1,
+       0
+      ],
+      [
+       60.1,
+       0
+      ],
+      [
+       61.0,
+       -6
+      ],
+      [
+       -61.0,
+       -6
+      ]
+     ],
+     "fill": "$rim",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       33.0,
+       -6.5
+      ],
+      [
+       61.0,
+       -6.5
+      ],
+      [
+       66.0,
+       -25.5
+      ],
+      [
+       37.2,
+       -25.5
+      ]
+     ],
+     "fill": "$gold.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -59,
+       -23.5
+      ],
+      [
+       -42,
+       -23.8
+      ],
+      [
+       -43,
+       -20.8
+      ],
+      [
+       -58,
+       -20.2
+      ]
+     ],
+     "fill": "#ffffff",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "ellipse",
+     "cx": -67.0,
+     "cy": -93.3,
+     "rx": 5.5,
+     "ry": 5.5,
+     "rotate": 0,
+     "fill": "$pearl"
+    },
+    {
+     "shape": "ellipse",
+     "cx": -33.5,
+     "cy": -101.3,
+     "rx": 5.5,
+     "ry": 5.5,
+     "rotate": 0,
+     "fill": "$pearl"
+    },
+    {
+     "shape": "ellipse",
+     "cx": 0.0,
+     "cy": -113.3,
+     "rx": 5.5,
+     "ry": 5.5,
+     "rotate": 0,
+     "fill": "$pearl"
+    },
+    {
+     "shape": "ellipse",
+     "cx": 33.5,
+     "cy": -101.3,
+     "rx": 5.5,
+     "ry": 5.5,
+     "rotate": 0,
+     "fill": "$pearl"
+    },
+    {
+     "shape": "ellipse",
+     "cx": 67.0,
+     "cy": -93.3,
+     "rx": 5.5,
+     "ry": 5.5,
+     "rotate": 0,
+     "fill": "$pearl"
+    },
+    {
+     "shape": "ellipse",
+     "cx": 0,
+     "cy": -16.5,
+     "rx": 6.6499999999999995,
+     "ry": 8.75,
+     "rotate": 0,
+     "fill": "$ruby"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       0.5,
+       -22.8
+      ],
+      [
+       5.95,
+       -16.5
+      ],
+      [
+       0.5,
+       -8.450000000000001
+      ]
+     ],
+     "fill": "$ruby.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "ellipse",
+     "cx": -2.4499999999999997,
+     "cy": -19.65,
+     "rx": 1.9,
+     "ry": 3.4,
+     "rotate": 30,
+     "fill": "#ffffff",
+     "stroke": "none"
+    },
+    {
+     "shape": "ellipse",
+     "cx": -36.0,
+     "cy": -16.5,
+     "rx": 5.6000000000000005,
+     "ry": 5.6000000000000005,
+     "rotate": 0,
+     "fill": "$sapphire"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -35.5,
+       -20.7
+      ],
+      [
+       -31.1,
+       -16.5
+      ],
+      [
+       -35.5,
+       -11.600000000000001
+      ]
+     ],
+     "fill": "$sapphire.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "ellipse",
+     "cx": 36.0,
+     "cy": -16.5,
+     "rx": 5.6000000000000005,
+     "ry": 5.6000000000000005,
+     "rotate": 0,
+     "fill": "$sapphire"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       36.5,
+       -20.7
+      ],
+      [
+       40.9,
+       -16.5
+      ],
+      [
+       36.5,
+       -11.600000000000001
+      ]
+     ],
+     "fill": "$sapphire.shade",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  },
+  {
+   "id": "wear",
+   "shapes": [],
+   "parent": "body",
+   "z": 1,
+   "joint": [
+    0.0,
+    -24.948
+   ]
+  }
+ ],
+ "line": {
+  "colour": "$line",
+  "width": 2
+ },
+ "asset": {
+  "style": "professional",
+  "size_cm": {
+   "h": 14,
+   "w": 18
+  },
+  "id": "crown",
+  "name": "crown",
+  "emoji": "1F451",
+  "group": "objects",
+  "subgroup": "clothing",
+  "tags": [
+   "crown",
+   "king",
+   "queen",
+   "royal",
+   "gold",
+   "jewel",
+   "headwear",
+   "wearable",
+   "hat"
+  ],
+  "kind": "object",
+  "template": "object_rigid",
+  "drawn": "side",
+  "main": "gold",
+  "tier": 1,
+  "aliases": [
+   "royal crown",
+   "king's crown"
+  ],
+  "wear": {
+   "part": "head",
+   "point": "top",
+   "fit": 0.75,
+   "self": "wear"
+  }
+ },
+ "variants": {
+  "colour": {
+   "silver": {
+    "colours": {
+     "gold": "#c4cad1",
+     "rim": "#a4abb4",
+     "line": "#474d55"
+    }
+   }
+  }
+ },
+ "description": "Professional crown seen from the front: a gold crown with slim points, pearl tips, darker band rims and faceted gems; colour variant silver. One rigid piece (no state, no default motion). Wearable: attach {\"to\": \"<person>\"} puts it on (asset.wear: its drawing-less wear part on the head top, 0.75 x the head width; attach keys given override it: part hand_l, fit, behind ...); front view on a front-facing person. Standalone it keeps its own drawing.",
+ "units": 2
+}

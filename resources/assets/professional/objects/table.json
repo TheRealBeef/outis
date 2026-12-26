@@ -1,0 +1,219 @@
+{
+ "name": "Table",
+ "kind": "object",
+ "colours": {
+  "wood": "#a8784e",
+  "line": "#3d2f24"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0.0,
+    0.0
+   ],
+   "shapes": [
+    {
+     "shape": "rect",
+     "x": -71.0,
+     "y": -93,
+     "w": 10,
+     "h": 82.0,
+     "r": 0.2,
+     "fill": "$wood.shade"
+    },
+    {
+     "shape": "rect",
+     "x": 61.0,
+     "y": -93,
+     "w": 10,
+     "h": 82.0,
+     "r": 0.2,
+     "fill": "$wood.shade"
+    },
+    {
+     "shape": "rect",
+     "x": -83.0,
+     "y": -93,
+     "w": 10,
+     "h": 93,
+     "r": 0.2,
+     "fill": "$wood"
+    },
+    {
+     "shape": "rect",
+     "x": 73.0,
+     "y": -93,
+     "w": 10,
+     "h": 93,
+     "r": 0.2,
+     "fill": "$wood"
+    },
+    {
+     "shape": "rect",
+     "x": -83.0,
+     "y": -93,
+     "w": 166,
+     "h": 8,
+     "r": 0.16,
+     "fill": "$wood.shade"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -89.0,
+       -101
+      ],
+      [
+       89.0,
+       -101
+      ],
+      [
+       77.0,
+       -121
+      ],
+      [
+       -77.0,
+       -121
+      ]
+     ],
+     "fill": "$wood",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -75.0,
+       -119.5
+      ],
+      [
+       -26.700000000000003,
+       -119.5
+      ],
+      [
+       -30.259999999999998,
+       -113.5
+      ],
+      [
+       -74.0,
+       -113.5
+      ]
+     ],
+     "fill": "$wood.light",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -89.0,
+     "y": -101,
+     "w": 178,
+     "h": 8,
+     "r": 0.16,
+     "fill": "$wood"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       87.0,
+       -99.0
+      ],
+      [
+       89.0,
+       -101
+      ],
+      [
+       89.0,
+       -93
+      ],
+      [
+       -89.0,
+       -93
+      ],
+      [
+       -87.0,
+       -95.0
+      ],
+      [
+       87.0,
+       -95.0
+      ]
+     ],
+     "fill": "$wood.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -87.0,
+       -99.0
+      ],
+      [
+       -47.839999999999996,
+       -99.0
+      ],
+      [
+       -85.0,
+       -97.0
+      ],
+      [
+       -85.0,
+       -97.0
+      ],
+      [
+       -87.0,
+       -96.6
+      ]
+     ],
+     "fill": "$wood.light",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  }
+ ],
+ "units": 2,
+ "line": {
+  "colour": "$line",
+  "width": 2
+ },
+ "asset": {
+  "style": "professional",
+  "id": "table",
+  "name": "table",
+  "group": "objects",
+  "subgroup": "household",
+  "tags": [
+   "table",
+   "dining table",
+   "kitchen table",
+   "furniture",
+   "desk"
+  ],
+  "kind": "object",
+  "template": "object_rigid",
+  "size_cm": {
+   "h": 75,
+   "w": 120,
+   "d": 80
+  },
+  "drawn": "front",
+  "main": "wood",
+  "tier": 2,
+  "aliases": [
+   "dining table",
+   "kitchen table"
+  ]
+ },
+ "views": {
+  "front": {}
+ },
+ "description": "Professional wooden table seen front-on: the top a band seen from above, an apron, four legs (the back two set in). Room furniture: floor_* slots."
+}

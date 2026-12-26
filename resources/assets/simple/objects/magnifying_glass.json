@@ -1,0 +1,418 @@
+{
+ "name": "Magnifying glass",
+ "kind": "object",
+ "colours": {
+  "frame": "#e8443a",
+  "glass": "#bfe3ff",
+  "metal": "#b8c4d2",
+  "line": "#94261f"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    31.79,
+    -104.3
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       77.19,
+       -92.14
+      ],
+      [
+       65.02,
+       -71.07
+      ],
+      [
+       43.95,
+       -58.9
+      ],
+      [
+       19.63,
+       -58.9
+      ],
+      [
+       -1.44,
+       -71.07
+      ],
+      [
+       -13.61,
+       -92.14
+      ],
+      [
+       -13.61,
+       -116.46
+      ],
+      [
+       -1.44,
+       -137.53
+      ],
+      [
+       19.63,
+       -149.7
+      ],
+      [
+       43.95,
+       -149.7
+      ],
+      [
+       65.02,
+       -137.53
+      ],
+      [
+       77.19,
+       -116.46
+      ]
+     ],
+     "fill": "$frame",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       77.19,
+       -92.14
+      ],
+      [
+       65.02,
+       -71.07
+      ],
+      [
+       43.95,
+       -58.9
+      ],
+      [
+       19.63,
+       -58.9
+      ],
+      [
+       1.54,
+       -69.35
+      ],
+      [
+       66.74,
+       -134.55
+      ],
+      [
+       77.19,
+       -116.46
+      ]
+     ],
+     "fill": "$frame.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       68.5,
+       -94.46
+      ],
+      [
+       58.66,
+       -77.43
+      ],
+      [
+       41.63,
+       -67.59
+      ],
+      [
+       21.95,
+       -67.59
+      ],
+      [
+       4.92,
+       -77.43
+      ],
+      [
+       -4.92,
+       -94.46
+      ],
+      [
+       -4.92,
+       -114.14
+      ],
+      [
+       4.92,
+       -131.17
+      ],
+      [
+       21.95,
+       -141.01
+      ],
+      [
+       41.63,
+       -141.01
+      ],
+      [
+       58.66,
+       -131.17
+      ],
+      [
+       68.5,
+       -114.14
+      ]
+     ],
+     "fill": "$glass",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       68.5,
+       -94.46
+      ],
+      [
+       58.66,
+       -77.43
+      ],
+      [
+       41.63,
+       -67.59
+      ],
+      [
+       21.95,
+       -67.59
+      ],
+      [
+       15.35,
+       -71.41
+      ],
+      [
+       64.68,
+       -120.74
+      ],
+      [
+       68.5,
+       -114.14
+      ]
+     ],
+     "fill": "$glass.shade",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  },
+  {
+   "id": "ferrule",
+   "joint": [
+    -0.03,
+    -72.48
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -3.21,
+       -81.32
+      ],
+      [
+       -6.75,
+       -81.32
+      ],
+      [
+       -18.06,
+       -70.01
+      ],
+      [
+       -18.06,
+       -66.47
+      ],
+      [
+       -6.04,
+       -54.45
+      ],
+      [
+       -2.5,
+       -54.45
+      ],
+      [
+       8.81,
+       -65.76
+      ],
+      [
+       8.81,
+       -69.3
+      ]
+     ],
+     "fill": "$metal",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       3.5,
+       -74.61
+      ],
+      [
+       -11.34,
+       -59.76
+      ],
+      [
+       -6.04,
+       -54.45
+      ],
+      [
+       -2.5,
+       -54.45
+      ],
+      [
+       8.81,
+       -65.76
+      ],
+      [
+       8.81,
+       -69.3
+      ]
+     ],
+     "fill": "$metal.shade",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": -1
+  },
+  {
+   "id": "handle",
+   "joint": [
+    -12.05,
+    -60.46
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -15.23,
+       -67.88
+      ],
+      [
+       -20.18,
+       -67.88
+      ],
+      [
+       -72.51,
+       -18.39
+      ],
+      [
+       -72.51,
+       -13.44
+      ],
+      [
+       -59.07,
+       -0.0
+      ],
+      [
+       -54.12,
+       -0.0
+      ],
+      [
+       -4.63,
+       -52.33
+      ],
+      [
+       -4.63,
+       -57.28
+      ]
+     ],
+     "fill": "$frame",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -8.87,
+       -61.52
+      ],
+      [
+       -64.73,
+       -5.66
+      ],
+      [
+       -59.07,
+       -0.0
+      ],
+      [
+       -54.12,
+       -0.0
+      ],
+      [
+       -4.63,
+       -52.33
+      ],
+      [
+       -4.63,
+       -57.28
+      ]
+     ],
+     "fill": "$frame.shade",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": -2
+  }
+ ],
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "simple",
+  "size_cm": {
+   "h": 20.4,
+   "w": 21.3
+  },
+  "id": "magnifying_glass",
+  "name": "magnifying glass",
+  "emoji": "1F50D",
+  "group": "objects",
+  "subgroup": "light & video",
+  "tags": [
+   "magnifying glass",
+   "magnifier",
+   "search",
+   "find",
+   "zoom",
+   "lens",
+   "inspect",
+   "detective"
+  ],
+  "kind": "object",
+  "template": "object_rigid",
+  "drawn": "side",
+  "main": "frame",
+  "tier": 1,
+  "aliases": [
+   "magnifier",
+   "hand lens",
+   "search"
+  ]
+ },
+ "variants": {
+  "colour": {
+   "black": {
+    "colours": {
+     "frame": "#5d6370",
+     "line": "#33363d"
+    }
+   }
+  }
+ },
+ "description": "Simple red hand magnifier tilted 45 degrees, lens up on the right, handle down to the lower left: 12-facet rim and glass, straight-sided tapered handle, one chord shade per piece; colour variant black.",
+ "units": 2
+}

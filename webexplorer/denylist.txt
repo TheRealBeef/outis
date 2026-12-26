@@ -1,0 +1,2 @@
+# one domain per line; subdomains are blocked too
+pastebin.com

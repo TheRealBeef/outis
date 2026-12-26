@@ -1,0 +1,448 @@
+{
+ "name": "Chart increasing",
+ "kind": "object",
+ "colours": {
+  "sheet": "#fbfbf9",
+  "frame": "#c4cad1",
+  "grid": "#e1e4e8",
+  "axis": "#9b9ea3",
+  "trend": "#c94a3f",
+  "line": "#3a3f47"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0,
+    -56.0
+   ],
+   "shapes": [
+    {
+     "shape": "rect",
+     "x": -74.0,
+     "y": -112,
+     "w": 148,
+     "h": 112,
+     "r": 4,
+     "fill": "$frame"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -72.0,
+       -7
+      ],
+      [
+       72.0,
+       -7
+      ],
+      [
+       72.0,
+       -2
+      ],
+      [
+       71.0,
+       -1
+      ],
+      [
+       -71.0,
+       -1
+      ],
+      [
+       -72.0,
+       -2
+      ]
+     ],
+     "fill": "$frame.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       67.0,
+       -105
+      ],
+      [
+       72.5,
+       -109
+      ],
+      [
+       72.5,
+       -7
+      ],
+      [
+       67.0,
+       -7
+      ]
+     ],
+     "fill": "$frame.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -67.0,
+     "y": -105,
+     "w": 134,
+     "h": 98,
+     "r": 1.5,
+     "fill": "$sheet"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       61.0,
+       -105
+      ],
+      [
+       67.0,
+       -105
+      ],
+      [
+       67.0,
+       -7
+      ],
+      [
+       61.0,
+       -7
+      ]
+     ],
+     "fill": "$sheet.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "ellipse",
+     "cx": -44.4,
+     "cy": -108.5,
+     "rx": 16.28,
+     "ry": 1.6,
+     "rotate": 0,
+     "fill": "#ffffff",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -53.0,
+     "y": -39.25,
+     "w": 111,
+     "h": 2,
+     "r": 0.3,
+     "fill": "$grid",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -53.0,
+     "y": -58.5,
+     "w": 111,
+     "h": 2,
+     "r": 0.3,
+     "fill": "$grid",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -53.0,
+     "y": -77.75,
+     "w": 111,
+     "h": 2,
+     "r": 0.3,
+     "fill": "$grid",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -53.0,
+     "y": -97.0,
+     "w": 111,
+     "h": 2,
+     "r": 0.3,
+     "fill": "$grid",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -33.4,
+     "y": -96,
+     "w": 2,
+     "h": 77,
+     "r": 0.3,
+     "fill": "$grid",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -10.799999999999997,
+     "y": -96,
+     "w": 2,
+     "h": 77,
+     "r": 0.3,
+     "fill": "$grid",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": 11.799999999999997,
+     "y": -96,
+     "w": 2,
+     "h": 77,
+     "r": 0.3,
+     "fill": "$grid",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": 34.400000000000006,
+     "y": -96,
+     "w": 2,
+     "h": 77,
+     "r": 0.3,
+     "fill": "$grid",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -58.0,
+     "y": -98,
+     "w": 3,
+     "h": 82,
+     "r": 0.5,
+     "fill": "$axis",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -58.0,
+     "y": -19,
+     "w": 118,
+     "h": 3,
+     "r": 0.5,
+     "fill": "$axis",
+     "stroke": "none"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  },
+  {
+   "id": "trend",
+   "joint": [
+    -55.0,
+    -25.16
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -53.55,
+       -23.37
+      ],
+      [
+       -52.75,
+       -22.93
+      ],
+      [
+       -51.87,
+       -23.19
+      ],
+      [
+       -24.65,
+       -45.17
+      ],
+      [
+       -24.03,
+       -45.43
+      ],
+      [
+       -23.36,
+       -45.31
+      ],
+      [
+       -3.15,
+       -35.17
+      ],
+      [
+       -2.44,
+       -35.05
+      ],
+      [
+       -1.79,
+       -35.37
+      ],
+      [
+       28.72,
+       -64.15
+      ],
+      [
+       28.73,
+       -64.16
+      ],
+      [
+       28.74,
+       -64.17
+      ],
+      [
+       67.35,
+       -98.75
+      ],
+      [
+       68.21,
+       -99.05
+      ],
+      [
+       69.04,
+       -98.66
+      ],
+      [
+       72.47,
+       -94.84
+      ],
+      [
+       73.63,
+       -94.47
+      ],
+      [
+       74.51,
+       -95.31
+      ],
+      [
+       79.54,
+       -113.01
+      ],
+      [
+       79.28,
+       -114.14
+      ],
+      [
+       78.19,
+       -114.52
+      ],
+      [
+       60.05,
+       -111.46
+      ],
+      [
+       59.12,
+       -110.68
+      ],
+      [
+       59.36,
+       -109.48
+      ],
+      [
+       62.78,
+       -105.66
+      ],
+      [
+       63.08,
+       -104.8
+      ],
+      [
+       62.69,
+       -103.97
+      ],
+      [
+       24.0,
+       -69.33
+      ],
+      [
+       23.99,
+       -69.32
+      ],
+      [
+       23.98,
+       -69.31
+      ],
+      [
+       -3.03,
+       -43.83
+      ],
+      [
+       -3.68,
+       -43.51
+      ],
+      [
+       -4.39,
+       -43.63
+      ],
+      [
+       -24.24,
+       -53.59
+      ],
+      [
+       -24.91,
+       -53.71
+      ],
+      [
+       -25.53,
+       -53.45
+      ],
+      [
+       -56.27,
+       -28.63
+      ],
+      [
+       -56.71,
+       -27.83
+      ],
+      [
+       -56.44,
+       -26.95
+      ]
+     ],
+     "fill": "$trend",
+     "smooth": false
+    }
+   ],
+   "parent": "body",
+   "z": 1
+  }
+ ],
+ "line": {
+  "colour": "$line",
+  "width": 2
+ },
+ "asset": {
+  "style": "professional",
+  "id": "chart_increasing",
+  "name": "chart increasing",
+  "emoji": "1F4C8",
+  "group": "objects",
+  "subgroup": "office",
+  "tags": [
+   "chart",
+   "graph",
+   "increasing",
+   "growth",
+   "trend",
+   "up",
+   "rising",
+   "statistics",
+   "office"
+  ],
+  "kind": "object",
+  "template": "object_rigid",
+  "drawn": "side",
+  "main": "sheet",
+  "tier": 1,
+  "aliases": [
+   "chart",
+   "line chart",
+   "growth chart",
+   "trending up"
+  ],
+  "size_cm": {
+   "h": 30.8,
+   "w": 41.3,
+   "d": 2
+  }
+ },
+ "description": "Professional chart increasing: a clean framed white chart card standing on its edge, grid lines and grey axes, a red zigzag trend line rising to an arrow that pokes out past the top right corner. One rigid piece.",
+ "units": 2
+}

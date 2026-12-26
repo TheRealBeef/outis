@@ -1,0 +1,861 @@
+{
+ "name": "Test tube",
+ "kind": "object",
+ "colours": {
+  "glass": "#d4ecff",
+  "liquid": "#5cc46a",
+  "bubble": "#effff2",
+  "line": "#3a6590"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    -11.59,
+    -51.98
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       39.35,
+       -124.75
+      ],
+      [
+       38.34,
+       -125.37
+      ],
+      [
+       37.24,
+       -124.94
+      ],
+      [
+       32.64,
+       -121.08
+      ],
+      [
+       31.71,
+       -119.99
+      ],
+      [
+       31.23,
+       -118.64
+      ],
+      [
+       30.25,
+       -113.2
+      ],
+      [
+       -61.76,
+       -36.0
+      ],
+      [
+       -62.81,
+       -34.96
+      ],
+      [
+       -63.7,
+       -33.77
+      ],
+      [
+       -68.66,
+       -25.82
+      ],
+      [
+       -69.23,
+       -24.5
+      ],
+      [
+       -69.35,
+       -23.06
+      ],
+      [
+       -68.7,
+       -13.72
+      ],
+      [
+       -68.38,
+       -12.31
+      ],
+      [
+       -67.63,
+       -11.08
+      ],
+      [
+       -61.61,
+       -3.9
+      ],
+      [
+       -60.52,
+       -2.95
+      ],
+      [
+       -59.19,
+       -2.39
+      ],
+      [
+       -50.11,
+       -0.12
+      ],
+      [
+       -48.67,
+       0.0
+      ],
+      [
+       -47.27,
+       -0.33
+      ],
+      [
+       -38.58,
+       -3.83
+      ],
+      [
+       -37.26,
+       -4.5
+      ],
+      [
+       -36.04,
+       -5.36
+      ],
+      [
+       55.96,
+       -82.56
+      ],
+      [
+       61.49,
+       -82.58
+      ],
+      [
+       62.9,
+       -82.82
+      ],
+      [
+       64.14,
+       -83.55
+      ],
+      [
+       68.73,
+       -87.4
+      ],
+      [
+       69.35,
+       -88.41
+      ],
+      [
+       68.92,
+       -89.52
+      ]
+     ],
+     "fill": "$glass",
+     "smooth": false
+    }
+   ],
+   "std": "body",
+   "z": 0
+  },
+  {
+   "id": "liquid",
+   "joint": [
+    -29.52,
+    -36.94
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -26.17,
+       -59.34
+      ],
+      [
+       -59.69,
+       -31.21
+      ],
+      [
+       -64.6,
+       -23.34
+      ],
+      [
+       -63.96,
+       -14.1
+      ],
+      [
+       -58.0,
+       -7.0
+      ],
+      [
+       -49.0,
+       -4.75
+      ],
+      [
+       -40.41,
+       -8.23
+      ],
+      [
+       20.51,
+       -59.34
+      ]
+     ],
+     "fill": "$liquid",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       6.51,
+       -59.34
+      ],
+      [
+       -56.36,
+       -6.59
+      ],
+      [
+       -49.0,
+       -4.75
+      ],
+      [
+       -40.41,
+       -8.23
+      ],
+      [
+       20.51,
+       -59.34
+      ]
+     ],
+     "fill": "$liquid.shade",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": 1,
+   "swaps": {
+    "full": {
+     "shapes": [
+      {
+       "shape": "poly",
+       "points": [
+        [
+         3.2,
+         -83.98
+        ],
+        [
+         -59.69,
+         -31.21
+        ],
+        [
+         -64.6,
+         -23.34
+        ],
+        [
+         -63.96,
+         -14.1
+        ],
+        [
+         -58.0,
+         -7.0
+        ],
+        [
+         -49.0,
+         -4.75
+        ],
+        [
+         -40.41,
+         -8.23
+        ],
+        [
+         49.88,
+         -83.98
+        ]
+       ],
+       "fill": "$liquid",
+       "smooth": false,
+       "stroke": "none"
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         35.87,
+         -83.98
+        ],
+        [
+         -56.36,
+         -6.59
+        ],
+        [
+         -49.0,
+         -4.75
+        ],
+        [
+         -40.41,
+         -8.23
+        ],
+        [
+         49.88,
+         -83.98
+        ]
+       ],
+       "fill": "$liquid.shade",
+       "smooth": false,
+       "stroke": "none"
+      }
+     ]
+    },
+    "low": {
+     "shapes": [
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -55.52,
+         -34.71
+        ],
+        [
+         -59.69,
+         -31.21
+        ],
+        [
+         -64.6,
+         -23.34
+        ],
+        [
+         -63.96,
+         -14.1
+        ],
+        [
+         -58.0,
+         -7.0
+        ],
+        [
+         -49.0,
+         -4.75
+        ],
+        [
+         -40.41,
+         -8.23
+        ],
+        [
+         -8.85,
+         -34.71
+        ]
+       ],
+       "fill": "$liquid",
+       "smooth": false,
+       "stroke": "none"
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -22.84,
+         -34.71
+        ],
+        [
+         -56.36,
+         -6.59
+        ],
+        [
+         -49.0,
+         -4.75
+        ],
+        [
+         -40.41,
+         -8.23
+        ],
+        [
+         -8.85,
+         -34.71
+        ]
+       ],
+       "fill": "$liquid.shade",
+       "smooth": false,
+       "stroke": "none"
+      }
+     ]
+    },
+    "bubbling": {
+     "shapes": [
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -26.17,
+         -59.34
+        ],
+        [
+         -59.69,
+         -31.21
+        ],
+        [
+         -64.6,
+         -23.34
+        ],
+        [
+         -63.96,
+         -14.1
+        ],
+        [
+         -58.0,
+         -7.0
+        ],
+        [
+         -49.0,
+         -4.75
+        ],
+        [
+         -40.41,
+         -8.23
+        ],
+        [
+         20.51,
+         -59.34
+        ]
+       ],
+       "fill": "$liquid",
+       "smooth": false,
+       "stroke": "none"
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         6.51,
+         -59.34
+        ],
+        [
+         -56.36,
+         -6.59
+        ],
+        [
+         -49.0,
+         -4.75
+        ],
+        [
+         -40.41,
+         -8.23
+        ],
+        [
+         20.51,
+         -59.34
+        ]
+       ],
+       "fill": "$liquid.shade",
+       "smooth": false,
+       "stroke": "none"
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -45.3,
+         -25.01
+        ],
+        [
+         -47.74,
+         -22.57
+        ],
+        [
+         -51.18,
+         -22.57
+        ],
+        [
+         -53.62,
+         -25.01
+        ],
+        [
+         -53.62,
+         -28.45
+        ],
+        [
+         -51.18,
+         -30.89
+        ],
+        [
+         -47.74,
+         -30.89
+        ],
+        [
+         -45.3,
+         -28.45
+        ]
+       ],
+       "fill": "$bubble",
+       "smooth": false,
+       "stroke": "none"
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -25.18,
+         -30.15
+        ],
+        [
+         -27.62,
+         -27.71
+        ],
+        [
+         -31.06,
+         -27.71
+        ],
+        [
+         -33.5,
+         -30.15
+        ],
+        [
+         -33.5,
+         -33.59
+        ],
+        [
+         -31.06,
+         -36.03
+        ],
+        [
+         -27.62,
+         -36.03
+        ],
+        [
+         -25.18,
+         -33.59
+        ]
+       ],
+       "fill": "$bubble",
+       "smooth": false,
+       "stroke": "none"
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -14.69,
+         -46.78
+        ],
+        [
+         -17.13,
+         -44.34
+        ],
+        [
+         -20.57,
+         -44.34
+        ],
+        [
+         -23.01,
+         -46.78
+        ],
+        [
+         -23.01,
+         -50.22
+        ],
+        [
+         -20.57,
+         -52.66
+        ],
+        [
+         -17.13,
+         -52.66
+        ],
+        [
+         -14.69,
+         -50.22
+        ]
+       ],
+       "fill": "$bubble",
+       "smooth": false,
+       "stroke": "none"
+      }
+     ]
+    },
+    "empty": {
+     "shapes": []
+    }
+   }
+  },
+  {
+   "id": "glass",
+   "joint": [
+    -11.59,
+    -51.98
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       11.73,
+       -60.59
+      ],
+      [
+       48.81,
+       -91.7
+      ],
+      [
+       53.69,
+       -85.88
+      ],
+      [
+       16.62,
+       -54.77
+      ]
+     ],
+     "fill": "$glass.shade",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": 2
+  },
+  {
+   "id": "grip",
+   "joint": [
+    0.36,
+    -62.01
+   ],
+   "shapes": [],
+   "parent": "body",
+   "z": 3
+  },
+  {
+   "id": "prop",
+   "joint": [
+    54.13,
+    -127.13
+   ],
+   "shapes": [],
+   "parent": "body",
+   "std": "prop",
+   "z": 4,
+   "emit": {
+    "preset": "steam",
+    "copies": 2,
+    "period": 2.2,
+    "distance": 2.4,
+    "drift": 0.05,
+    "grow": 0.15,
+    "fade": 0.4
+   },
+   "swaps": {
+    "bubbling": {
+     "shapes": [
+      {
+       "shape": "poly",
+       "points": [
+        [
+         50.33,
+         -123.29
+        ],
+        [
+         47.28,
+         -120.25
+        ],
+        [
+         42.98,
+         -120.25
+        ],
+        [
+         39.93,
+         -123.29
+        ],
+        [
+         39.93,
+         -127.6
+        ],
+        [
+         42.98,
+         -130.64
+        ],
+        [
+         47.28,
+         -130.64
+        ],
+        [
+         50.33,
+         -127.6
+        ]
+       ],
+       "fill": "$bubble",
+       "smooth": false
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         60.54,
+         -130.47
+        ],
+        [
+         58.1,
+         -128.04
+        ],
+        [
+         54.66,
+         -128.04
+        ],
+        [
+         52.22,
+         -130.47
+        ],
+        [
+         52.22,
+         -133.91
+        ],
+        [
+         54.66,
+         -136.35
+        ],
+        [
+         58.1,
+         -136.35
+        ],
+        [
+         60.54,
+         -133.91
+        ]
+       ],
+       "fill": "$bubble",
+       "smooth": false
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         68.76,
+         -122.92
+        ],
+        [
+         66.78,
+         -120.94
+        ],
+        [
+         63.98,
+         -120.94
+        ],
+        [
+         62.0,
+         -122.92
+        ],
+        [
+         62.0,
+         -125.72
+        ],
+        [
+         63.98,
+         -127.7
+        ],
+        [
+         66.78,
+         -127.7
+        ],
+        [
+         68.76,
+         -125.72
+        ]
+       ],
+       "fill": "$bubble",
+       "smooth": false
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "simple",
+  "id": "test_tube",
+  "name": "test tube",
+  "emoji": "1F9EA",
+  "group": "objects",
+  "subgroup": "science",
+  "tags": [
+   "test tube",
+   "tube",
+   "chemistry",
+   "chemical",
+   "experiment",
+   "lab",
+   "laboratory",
+   "science",
+   "scientist",
+   "liquid",
+   "reaction",
+   "holdable"
+  ],
+  "kind": "object",
+  "template": "object_rigid",
+  "drawn": "side",
+  "main": "glass",
+  "tier": 1,
+  "aliases": [
+   "test tube",
+   "lab tube",
+   "chemistry tube",
+   "experiment"
+  ],
+  "size_cm": {
+   "h": 12.1,
+   "w": 13.3,
+   "d": 4.7
+  },
+  "wear": {
+   "part": "hand_r",
+   "point": "centre",
+   "fit": "held",
+   "self": "grip"
+  }
+ },
+ "views": {
+  "side": {}
+ },
+ "states": {
+  "half": {
+   "liquid": {
+    "swap": "plain"
+   },
+   "prop": {
+    "swap": "plain"
+   }
+  },
+  "full": {
+   "liquid": {
+    "swap": "full"
+   },
+   "prop": {
+    "swap": "plain"
+   }
+  },
+  "low": {
+   "liquid": {
+    "swap": "low"
+   },
+   "prop": {
+    "swap": "plain"
+   }
+  },
+  "empty": {
+   "liquid": {
+    "swap": "empty"
+   },
+   "prop": {
+    "swap": "plain"
+   }
+  },
+  "bubbling": {
+   "liquid": {
+    "swap": "bubbling"
+   },
+   "prop": {
+    "swap": "bubbling"
+   }
+  }
+ },
+ "description": "Simple glass test tube, side view leaning 40 degrees with the open mouth up and right: a cut-card straight tube with a faceted bottom and a straight-chord shade; clear near-white glass with a faint light-blue tint, green liquid whose surface stays level. States half (rest) / full / low / empty and bubbling (fizz in the liquid, bubbles rising from the mouth: steam emitter on prop). Holdable: attach {\"to\": \"<person>\"} puts it in the hand (asset.wear: its drawing-less grip part on the hand_r centre, fit held (its real size against the holder's); attach keys given override it: part hand_l, fit, behind ...); front view on a front-facing person. Standalone it keeps its own drawing.",
+ "units": 2
+}

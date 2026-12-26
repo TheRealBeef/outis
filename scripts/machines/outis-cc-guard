@@ -1,0 +1,504 @@
+#!/usr/bin/env python3
+"""Outis Claude Code guard: the only thing Outis' SSH key may run on this PC.
+
+Installed by the PC's owner; see README.md beside it. authorized_keys line:
+command="/home/<you>/.local/bin/outis-cc-guard",restrict ssh-ed25519 AAAA... outis-cc
+
+SSH_ORIGINAL_COMMAND must be exactly one of:
+    list | status <name> | start <name> | stop <name> | put <name>
+    git-state | git-state <name>
+    run <action> | stop-run <action> | put-action <action>
+Names: [A-Za-z0-9_][A-Za-z0-9_-]{0,63}. Anything else is refused.
+
+Everything lives in ~/.config/outis/cc-sessions.json (yours; 0600):
+    {"allow_push": false, "allow_action_push": false, "allow_git_state": false,
+     "sessions": {"myproj": {"cwd": "/home/you/src/myproj", "commands": ["claude --continue"]}},
+     "repos": {"dotfiles": "/home/you/dotfiles"},
+     "actions": {"build": {"cwd": "/home/you/src/fw", "commands": ["make"], "mode": "capture", "timeout": 60}}}
+start = tmux new-session -d -s <session> -c <cwd> "<commands joined with &&>": the only shell text
+ever run is what that file holds. Nothing from the SSH client is evaluated. put <session> replaces
+one session's cwd + commands from JSON on stdin, only while the file says "allow_push": true.
+put-action saves one action the same way, only while the file says "allow_action_push": true (its own switch:
+an action is run and its output read back, so it is a command channel that allow_push alone never opens).
+git-state (only with "allow_git_state": true) runs fixed read-only git commands in the folders the file
+names (session cwds + repos), never in a folder the client names.
+run <action>: "capture" runs the action's commands with sh in its cwd and returns the exit code and the
+last output (bounded, killed after its timeout); "tmux" starts them in tmux session outis-run-<action>.
+Every answer is one JSON line on stdout; exit 0 = done, 1 = failed, 2 = refused.
+"""
+import json
+import os
+import re
+import shutil
+import stat
+import subprocess
+import sys
+import signal
+import tempfile
+import time
+
+SESSION_RE = re.compile(r"[A-Za-z0-9_][A-Za-z0-9_-]{0,63}")
+NAME = r"[A-Za-z0-9_][A-Za-z0-9_-]{0,63}"
+COMMAND_RE = re.compile(r"(list|git-state)|(status|start|stop|put|git-state|run|stop-run|put-action) (" + NAME + ")")
+ACTION_RE = re.compile(r"[A-Za-z0-9_][A-Za-z0-9_-]{0,47}")
+RUN_PREFIX = "outis-run-"
+ACTION_MODES = ("capture", "tmux")
+RUN_TIMEOUT_DEFAULT = 60
+RUN_TIMEOUT_MAX = 120
+RUN_OUTPUT_MAX = 16 * 1024
+GIT_TIMEOUT = 10
+GIT_REPOS_MAX = 40
+GIT_SUBJECT_MAX = 200
+MAX_COMMANDS = 20
+MAX_COMMAND_CHARS = 1000
+MAX_CWD_CHARS = 4096
+MAX_PUT_BYTES = 16 * 1024
+TMUX_TIMEOUT = 10
+
+
+def _home():
+    return os.path.expanduser("~")
+
+
+def config_path():
+    return os.path.join(_home(), ".config", "outis", "cc-sessions.json")
+
+
+def log_path():
+    return os.path.join(_home(), ".local", "state", "outis", "cc-guard.log")
+
+
+class Refused(Exception):
+    code = 2
+
+
+class Failed(Exception):
+    code = 1
+
+
+def _log(line):
+    try:
+        path = log_path()
+        os.makedirs(os.path.dirname(path), mode=0o700, exist_ok=True)
+        fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_APPEND, 0o600)
+        with os.fdopen(fd, "a", encoding="utf-8") as fh:
+            fh.write(time.strftime("%Y-%m-%dT%H:%M:%SZ ", time.gmtime()) + line + "\n")
+    except OSError:
+        pass
+
+
+def _plain(text, limit):
+    return isinstance(text, str) and 0 < len(text) <= limit and not any(c in text for c in "\x00\r\n")
+
+
+def _check_session(cfg):
+    if not isinstance(cfg, dict) or set(cfg) - {"cwd", "commands"}:
+        raise Refused("a session is {\"cwd\": \"/abs/path\", \"commands\": [\"...\"]}")
+    cwd, commands = cfg.get("cwd"), cfg.get("commands")
+    if not _plain(cwd, MAX_CWD_CHARS) or not os.path.isabs(cwd):
+        raise Refused("cwd must be an absolute path on one line")
+    if (not isinstance(commands, list) or not 1 <= len(commands) <= MAX_COMMANDS
+            or not all(_plain(c, MAX_COMMAND_CHARS) for c in commands)):
+        raise Refused(f"commands must be 1-{MAX_COMMANDS} one-line strings of at most {MAX_COMMAND_CHARS} characters")
+    return {"cwd": cwd, "commands": list(commands)}
+
+
+def load_config(required=False):
+    path = config_path()
+    try:
+        st = os.stat(path)
+    except FileNotFoundError:
+        if required:
+            raise Refused(f"no {path} on this PC")
+        return {"allow_push": False, "allow_action_push": False, "allow_git_state": False, "sessions": {}}
+    except OSError as exc:
+        raise Failed(f"cannot read {path}: {exc.strerror}")
+    if st.st_uid != os.getuid() or st.st_mode & (stat.S_IWGRP | stat.S_IWOTH):
+        raise Refused(f"{path} must be yours and not writable by others (chmod 600)")
+    try:
+        with open(path, encoding="utf-8") as fh:
+            data = json.load(fh)
+    except (OSError, ValueError) as exc:
+        raise Failed(f"{path} is not valid JSON: {exc}")
+    if not isinstance(data, dict):
+        raise Failed(f"{path} must hold a JSON object")
+    sessions = data.get("sessions") or {}
+    if not isinstance(sessions, dict):
+        raise Failed(f"{path}: sessions must be an object")
+    data["sessions"] = sessions
+    for key in ("repos", "actions"):
+        value = data.get(key)
+        if value is None:
+            data.pop(key, None)
+        elif not isinstance(value, dict):
+            raise Failed(f"{path}: {key} must be an object")
+    data["allow_push"] = data.get("allow_push") is True
+    data["allow_action_push"] = data.get("allow_action_push") is True
+    data["allow_git_state"] = data.get("allow_git_state") is True
+    return data
+
+
+def _tmux():
+    exe = shutil.which("tmux")
+    if not exe:
+        raise Failed("tmux is not installed on this PC")
+    return exe
+
+
+def _run(argv):
+    try:
+        return subprocess.run(argv, stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=TMUX_TIMEOUT)
+    except subprocess.TimeoutExpired:
+        raise Failed("tmux did not answer")
+    except OSError as exc:
+        raise Failed(f"tmux failed: {exc.strerror}")
+
+
+def running(session):
+    return _run([_tmux(), "has-session", "-t", "=" + session]).returncode == 0
+
+
+def do_list(_session, cfg):
+    names = sorted(n for n in cfg["sessions"] if SESSION_RE.fullmatch(str(n)))
+    actions = []
+    for n in sorted(a for a in (cfg.get("actions") or {}) if ACTION_RE.fullmatch(str(a))):
+        try:
+            entry = _check_action(cfg["actions"][n])
+        except Refused:
+            continue
+        actions.append({"action": n, "mode": entry["mode"], "cwd": entry["cwd"],
+                        "running": entry["mode"] == "tmux" and running(RUN_PREFIX + n)})
+    return {"sessions": [{"session": n, "running": running(n)} for n in names], "allow_push": cfg["allow_push"],
+            "allow_action_push": cfg["allow_action_push"], "allow_git_state": cfg["allow_git_state"],
+            "actions": actions}
+
+
+def _configured(session, cfg):
+    if session not in cfg["sessions"]:
+        raise Refused(f"no session {session} in {config_path()}")
+
+
+def do_status(session, cfg):
+    _configured(session, cfg)
+    return {"session": session, "configured": True, "running": running(session)}
+
+
+def do_start(session, cfg):
+    _configured(session, cfg)
+    entry = _check_session(cfg["sessions"][session])
+    if running(session):
+        return {"session": session, "running": True, "already": True}
+    if not os.path.isdir(entry["cwd"]):
+        raise Failed(f"folder {entry['cwd']} does not exist on this PC")
+    line = " && ".join(entry["commands"])
+    proc = _run([_tmux(), "new-session", "-d", "-s", session, "-c", entry["cwd"], line])
+    if proc.returncode != 0:
+        raise Failed("tmux could not start the session: " + (proc.stderr or "").strip()[:300])
+    return {"session": session, "running": True, "started": True,
+            "attach": f"tmux attach -t {session}"}
+
+
+def do_stop(session, cfg):
+    _configured(session, cfg)
+    if not running(session):
+        return {"session": session, "running": False, "already": True}
+    proc = _run([_tmux(), "kill-session", "-t", "=" + session])
+    if proc.returncode != 0:
+        raise Failed("tmux could not stop the session: " + (proc.stderr or "").strip()[:300])
+    return {"session": session, "running": False, "stopped": True}
+
+
+def _write_atomic(path, data):
+    folder = os.path.dirname(path)
+    fd, tmp = tempfile.mkstemp(prefix=".cc-sessions.", dir=folder)
+    try:
+        os.fchmod(fd, 0o600)
+        with os.fdopen(fd, "w", encoding="utf-8") as fh:
+            json.dump(data, fh, indent=2, sort_keys=True)
+            fh.write("\n")
+            fh.flush()
+            os.fsync(fh.fileno())
+        os.replace(tmp, path)
+    except BaseException:
+        try:
+            os.unlink(tmp)
+        except OSError:
+            pass
+        raise
+    try:
+        dfd = os.open(folder, os.O_RDONLY)
+        try:
+            os.fsync(dfd)
+        finally:
+            os.close(dfd)
+    except OSError:
+        pass
+
+
+def do_put(session, _cfg, stdin=None):
+    cfg = load_config(required=True)
+    if not cfg["allow_push"]:
+        raise Refused(f"pushes are off: set \"allow_push\": true in {config_path()} to allow them")
+    raw = (stdin if stdin is not None else sys.stdin.buffer).read(MAX_PUT_BYTES + 1)
+    if len(raw) > MAX_PUT_BYTES:
+        raise Refused(f"session JSON is larger than {MAX_PUT_BYTES} bytes")
+    try:
+        body = json.loads(raw.decode("utf-8"))
+    except (UnicodeDecodeError, ValueError):
+        raise Refused("stdin must be one JSON object")
+    entry = _check_session(body)
+    cfg["sessions"][session] = entry
+    _write_atomic(config_path(), cfg)
+    return {"session": session, "saved": True, "running": running(session)}
+
+
+def _check_action(cfg):
+    if not isinstance(cfg, dict) or set(cfg) - {"cwd", "commands", "mode", "timeout"}:
+        raise Refused("an action is {\"cwd\": \"/abs/path\", \"commands\": [\"...\"], \"mode\": \"capture\"|\"tmux\", "
+                      "\"timeout\": seconds}")
+    entry = _check_session({"cwd": cfg.get("cwd"), "commands": cfg.get("commands")})
+    mode = cfg.get("mode", "capture")
+    if mode not in ACTION_MODES:
+        raise Refused("mode must be capture or tmux")
+    timeout = cfg.get("timeout", RUN_TIMEOUT_DEFAULT)
+    if isinstance(timeout, bool) or not isinstance(timeout, int) or not 1 <= timeout <= RUN_TIMEOUT_MAX:
+        raise Refused(f"timeout must be 1-{RUN_TIMEOUT_MAX} seconds")
+    entry.update(mode=mode, timeout=timeout)
+    return entry
+
+
+def _action(name, cfg):
+    if not ACTION_RE.fullmatch(name):
+        raise Refused("action names are at most 48 letters, digits, _ or -")
+    actions = cfg.get("actions") or {}
+    if name not in actions:
+        raise Refused(f"no action {name} in {config_path()}")
+    return _check_action(actions[name])
+
+
+def _tail(data):
+    data = data or b""
+    cut = len(data) > RUN_OUTPUT_MAX
+    return data[-RUN_OUTPUT_MAX:].decode("utf-8", "replace"), cut
+
+
+def do_run(name, cfg):
+    entry = _action(name, cfg)
+    if not os.path.isdir(entry["cwd"]):
+        raise Failed(f"folder {entry['cwd']} does not exist on this PC")
+    line = " && ".join(entry["commands"])
+    if entry["mode"] == "tmux":
+        session = RUN_PREFIX + name
+        if running(session):
+            return {"action": name, "mode": "tmux", "running": True, "already": True}
+        proc = _run([_tmux(), "new-session", "-d", "-s", session, "-c", entry["cwd"], line])
+        if proc.returncode != 0:
+            raise Failed("tmux could not start the action: " + (proc.stderr or "").strip()[:300])
+        return {"action": name, "mode": "tmux", "running": True, "started": True,
+                "attach": f"tmux attach -t {session}"}
+    started = time.monotonic()
+    try:
+        proc = subprocess.Popen(["/bin/sh", "-c", line], cwd=entry["cwd"], stdin=subprocess.DEVNULL,
+                                stdout=subprocess.PIPE, stderr=subprocess.STDOUT, start_new_session=True)
+    except OSError as exc:
+        raise Failed(f"could not start the action: {exc.strerror}")
+    timed_out = False
+    try:
+        out, _ = proc.communicate(timeout=entry["timeout"])
+    except subprocess.TimeoutExpired:
+        timed_out = True
+        for sig in (signal.SIGTERM, signal.SIGKILL):
+            try:
+                os.killpg(proc.pid, sig)
+            except (ProcessLookupError, PermissionError):
+                break
+            try:
+                proc.wait(timeout=3)
+                break
+            except subprocess.TimeoutExpired:
+                continue
+        try:
+            out, _ = proc.communicate(timeout=3)
+        except subprocess.TimeoutExpired:
+            out = b""
+    text, cut = _tail(out)
+    return {"action": name, "mode": "capture", "exit_code": proc.returncode, "timed_out": timed_out,
+            "seconds": round(time.monotonic() - started, 1), "output": text, "output_cut": cut}
+
+
+def do_stop_run(name, cfg):
+    entry = _action(name, cfg)
+    if entry["mode"] != "tmux":
+        raise Refused(f"action {name} is not a tmux action")
+    session = RUN_PREFIX + name
+    if not running(session):
+        return {"action": name, "running": False, "already": True}
+    proc = _run([_tmux(), "kill-session", "-t", "=" + session])
+    if proc.returncode != 0:
+        raise Failed("tmux could not stop the action: " + (proc.stderr or "").strip()[:300])
+    return {"action": name, "running": False, "stopped": True}
+
+
+def do_put_action(name, _cfg, stdin=None):
+    if not ACTION_RE.fullmatch(name):
+        raise Refused("action names are at most 48 letters, digits, _ or -")
+    cfg = load_config(required=True)
+    if not cfg["allow_action_push"]:
+        raise Refused(f"action pushes are off: set \"allow_action_push\": true in {config_path()} to allow them")
+    raw = (stdin if stdin is not None else sys.stdin.buffer).read(MAX_PUT_BYTES + 1)
+    if len(raw) > MAX_PUT_BYTES:
+        raise Refused(f"action JSON is larger than {MAX_PUT_BYTES} bytes")
+    try:
+        body = json.loads(raw.decode("utf-8"))
+    except (UnicodeDecodeError, ValueError):
+        raise Refused("stdin must be one JSON object")
+    entry = _check_action(body)
+    cfg.setdefault("actions", {})[name] = entry
+    _write_atomic(config_path(), cfg)
+    return {"action": name, "saved": True}
+
+
+def _git():
+    exe = shutil.which("git")
+    if not exe:
+        raise Failed("git is not installed on this PC")
+    return exe
+
+
+def _git_run(exe, cwd, args, extra=()):
+    argv = [exe, "--no-pager", "-c", "core.fsmonitor=false", "-c", "core.hooksPath=/dev/null",
+            "-c", "log.showSignature=false", *extra, *args]
+    env = {"PATH": os.environ.get("PATH", "/usr/bin:/bin"), "HOME": _home(), "LC_ALL": "C",
+           "GIT_TERMINAL_PROMPT": "0", "GIT_OPTIONAL_LOCKS": "0"}
+    try:
+        return subprocess.run(argv, cwd=cwd, stdin=subprocess.DEVNULL, capture_output=True, timeout=GIT_TIMEOUT,
+                              env=env)
+    except subprocess.TimeoutExpired:
+        raise Failed("git did not answer")
+    except OSError as exc:
+        raise Failed(f"git failed: {exc.strerror}")
+
+
+def parse_status(text):
+    out = {"branch": "", "detached": False, "upstream": "", "ahead": None, "behind": None,
+           "uncommitted": 0, "untracked": 0, "oid": ""}
+    for ln in text.splitlines():
+        if ln.startswith("# branch.oid "):
+            out["oid"] = ln[13:].strip()
+        elif ln.startswith("# branch.head "):
+            head = ln[14:].strip()
+            out["detached"] = head == "(detached)"
+            out["branch"] = "" if out["detached"] else head
+        elif ln.startswith("# branch.upstream "):
+            out["upstream"] = ln[18:].strip()
+        elif ln.startswith("# branch.ab "):
+            m = re.fullmatch(r"\+(\d+) -(\d+)", ln[12:].strip())
+            if m:
+                out["ahead"], out["behind"] = int(m.group(1)), int(m.group(2))
+        elif ln[:2] in ("1 ", "2 ", "u "):
+            out["uncommitted"] += 1
+        elif ln.startswith("? "):
+            out["untracked"] += 1
+    return out
+
+
+def repo_state(path):
+    """Read-only state of the repo at ``path`` (a folder from the owner's file)."""
+    state = {"path": path, "ok": False}
+    if not os.path.isdir(path):
+        return {**state, "error": "folder does not exist"}
+    exe = _git()
+    top = _git_run(exe, path, ["rev-parse", "--is-inside-work-tree"])
+    if top.returncode != 0 or top.stdout.strip() != b"true":
+        return {**state, "error": "not a git work tree"}
+    names = _git_run(exe, path, ["config", "--name-only", "--get-regexp", r"^filter\..*\.(clean|smudge|process)$"])
+    extra = []
+    for key in names.stdout.decode("utf-8", "replace").splitlines():
+        key = key.strip()
+        if not key:
+            continue
+        if "=" in key or "\x00" in key:
+            return {**state, "error": "repo config has a filter git can't switch off for a read"}
+        extra += ["-c", key + "="]
+    st = _git_run(exe, path, ["status", "--porcelain=v2", "--branch", "--untracked-files=normal",
+                              "--ignore-submodules=all"], extra)
+    if st.returncode != 0:
+        return {**state, "error": "git status failed: " + st.stderr.decode("utf-8", "replace").strip()[:200]}
+    info = parse_status(st.stdout.decode("utf-8", "replace"))
+    last = None
+    if info.pop("oid") not in ("", "(initial)"):
+        lg = _git_run(exe, path, ["log", "-1", "--no-show-signature", "--format=%H%x1f%ct%x1f%s"], extra)
+        parts = lg.stdout.decode("utf-8", "replace").strip("\n").split("\x1f")
+        if lg.returncode == 0 and len(parts) == 3 and parts[1].isdigit():
+            last = {"sha": parts[0][:64], "at": int(parts[1]), "subject": parts[2][:GIT_SUBJECT_MAX]}
+    return {**state, "ok": True, **info, "last_commit": last}
+
+
+def _git_folders(cfg):
+    out = {}
+    for name, entry in sorted(cfg["sessions"].items()):
+        cwd = entry.get("cwd") if isinstance(entry, dict) else None
+        if SESSION_RE.fullmatch(str(name)) and _plain(cwd, MAX_CWD_CHARS) and os.path.isabs(cwd):
+            out.setdefault(name, cwd)
+    for name, path in sorted((cfg.get("repos") or {}).items()):
+        if SESSION_RE.fullmatch(str(name)) and _plain(path, MAX_CWD_CHARS) and os.path.isabs(path):
+            out.setdefault(name, path)
+    return out
+
+
+def do_git_state(name, cfg):
+    if not cfg["allow_git_state"]:
+        raise Refused(f"git state is off: set \"allow_git_state\": true in {config_path()} to allow it")
+    folders = _git_folders(cfg)
+    if name:
+        if name not in folders:
+            raise Refused(f"no session or repo {name} in {config_path()}")
+        folders = {name: folders[name]}
+    repos, seen = [], set()
+    for n, path in folders.items():
+        if path in seen:
+            continue
+        seen.add(path)
+        if len(repos) >= GIT_REPOS_MAX:
+            break
+        repos.append({"name": n, **repo_state(path)})
+    return {"repos": repos}
+
+
+VERBS = {"list": do_list, "status": do_status, "start": do_start, "stop": do_stop, "put": do_put,
+         "git-state": do_git_state, "run": do_run, "stop-run": do_stop_run, "put-action": do_put_action}
+
+
+def handle(command, stdin=None):
+    """(exit code, reply dict) for one SSH_ORIGINAL_COMMAND."""
+    m = COMMAND_RE.fullmatch(command or "")
+    if not m:
+        return 2, {"ok": False, "error": "refused: only list, status, start, stop, put <session>, git-state [<name>], "
+                                         "run, stop-run or put-action <action>"}
+    verb = m.group(1) or m.group(2)
+    session = m.group(3) or ""
+    try:
+        if verb in ("put", "put-action"):
+            out = VERBS[verb](session, None, stdin)
+        else:
+            out = VERBS[verb](session, load_config())
+        return 0, {"ok": True, "verb": verb, **out}
+    except (Refused, Failed) as exc:
+        return exc.code, {"ok": False, "verb": verb, "session": session or None, "error": str(exc)}
+
+
+def main():
+    command = os.environ.get("SSH_ORIGINAL_COMMAND")
+    if command is None:
+        code, reply = 2, {"ok": False, "error": "refused: this key only runs the Outis guard verbs"}
+    else:
+        code, reply = handle(command)
+    shown = command if command is not None and len(command) <= 80 and command.isprintable() else "<unprintable>"
+    _log(f"{shown!r} -> {'ok' if code == 0 else reply.get('error', 'error')}")
+    sys.stdout.write(json.dumps(reply) + "\n")
+    sys.stdout.flush()
+    return code
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -1,0 +1,385 @@
+{
+ "_comment": "Add a model host (kind setup; not hideable: Settings > Hosts 'Add host' is the only add path). Two kinds: a model server on your network, or a cloud API with a key (folded in from the retired /setup chat guide; no Copilot / ChatGPT device sign-in). Hosts 'Add host' / 'Add cloud API' and 'Scan network' (prefilled address) open it. finishers.js model_host: server: POST /api/model-hosts/test (nothing is saved when it does not answer), POST /api/model-endpoints, PATCH /api/model-hosts/{id}/options; cloud: POST /api/model-endpoints/test, then POST /api/model-endpoints; both: POST /api/model-hosts/roles (Settings > Roles). A failure after the host was added offers to remove it.",
+ "id": "model_host",
+ "order": 90,
+ "title": "Add a model host",
+ "kind": "setup",
+ "hideable": false,
+ "area": "models",
+ "description": "Connect what runs your models: a server on your network (LM Studio, llama.cpp, Ollama, vLLM) or a cloud API with a key. It is tested before it is added; then pick what it does.",
+ "runs_in": "modal",
+ "available": true,
+ "steps": [
+  {
+   "id": "kind",
+   "label": "Kind",
+   "mode": "static",
+   "questions": [
+    {
+     "id": "host_kind",
+     "question": "What do you want to connect?",
+     "kind": "cards",
+     "default": "Model server",
+     "allow_note": false,
+     "options": [
+      {
+       "label": "Model server",
+       "description": "A machine on your network: LM Studio, llama.cpp, Ollama, vLLM."
+      },
+      {
+       "label": "Cloud API",
+       "description": "OpenAI, Anthropic, OpenRouter, Groq and others, with an API key."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "host",
+   "label": "Server",
+   "mode": "static",
+   "questions": [
+    {
+     "id": "url",
+     "question": "Address of the server",
+     "kind": "text",
+     "line": true,
+     "allow_note": false,
+     "placeholder": "http://192.168.1.20:1234/v1"
+    },
+    {
+     "id": "name",
+     "question": "Name",
+     "kind": "text",
+     "line": true,
+     "required": false,
+     "allow_note": false,
+     "placeholder": "e.g. Desktop GPU"
+    },
+    {
+     "id": "serves",
+     "question": "What does it serve?",
+     "kind": "cards",
+     "default": "Chat models",
+     "allow_note": false,
+     "options": [
+      {
+       "label": "Chat models",
+       "description": "Language models (and embedding models)."
+      },
+      {
+       "label": "Image generation",
+       "description": "An image server (OpenAI-compatible /images)."
+      }
+     ]
+    },
+    {
+     "id": "runtime",
+     "question": "What runs there?",
+     "kind": "cards",
+     "default": "Detect",
+     "allow_note": false,
+     "options": [
+      {
+       "label": "Detect",
+       "description": "Find out from what the server answers."
+      },
+      {
+       "label": "NInfer",
+       "description": "NInfer, also behind a wake proxy."
+      },
+      {
+       "label": "LM Studio",
+       "description": "Also behind a wake proxy."
+      },
+      {
+       "label": "llama.cpp",
+       "description": "llama-server, router mode or llama-swap."
+      },
+      {
+       "label": "Ollama",
+       "description": "Ollama on another machine."
+      },
+      {
+       "label": "vLLM",
+       "description": "A vLLM server."
+      },
+      {
+       "label": "OpenAI-compatible",
+       "description": "Any other server with an OpenAI-style API."
+      }
+     ]
+    },
+    {
+     "id": "wake_proxy",
+     "question": "Behind a proxy that wakes the machine?",
+     "kind": "yes_no",
+     "default": "No",
+     "allow_note": false
+    }
+   ],
+   "when": {
+    "question": "host_kind",
+    "is": "Model server"
+   }
+  },
+  {
+   "id": "token",
+   "label": "Token",
+   "mode": "static",
+   "questions": [
+    {
+     "id": "token",
+     "question": "Token, if the server needs one (stored encrypted, never shown again)",
+     "kind": "text",
+     "secret": true,
+     "required": false,
+     "allow_note": false
+    },
+    {
+     "id": "token_env",
+     "question": "Or the name of an environment variable that holds it (MODEL_HOST_... or ..._MODEL_TOKEN)",
+     "kind": "text",
+     "line": true,
+     "required": false,
+     "allow_note": false,
+     "placeholder": "e.g. MODEL_HOST_GPU"
+    }
+   ],
+   "when": {
+    "question": "host_kind",
+    "is": "Model server"
+   }
+  },
+  {
+   "id": "provider",
+   "label": "Provider",
+   "mode": "static",
+   "when": {
+    "question": "host_kind",
+    "is": "Cloud API"
+   },
+   "questions": [
+    {
+     "id": "provider",
+     "question": "Provider",
+     "kind": "dropdown",
+     "default": "OpenAI",
+     "allow_note": false,
+     "options": [
+      {
+       "label": "OpenAI"
+      },
+      {
+       "label": "Anthropic"
+      },
+      {
+       "label": "DeepSeek"
+      },
+      {
+       "label": "OpenRouter"
+      },
+      {
+       "label": "Groq"
+      },
+      {
+       "label": "Google Gemini"
+      },
+      {
+       "label": "xAI Grok"
+      },
+      {
+       "label": "Mistral"
+      },
+      {
+       "label": "Together AI"
+      },
+      {
+       "label": "Ollama Cloud"
+      },
+      {
+       "label": "NVIDIA"
+      },
+      {
+       "label": "Other (OpenAI-compatible)"
+      }
+     ]
+    },
+    {
+     "id": "api_key",
+     "question": "API key (stored encrypted, never shown again)",
+     "kind": "text",
+     "secret": true,
+     "allow_note": false
+    }
+   ]
+  },
+  {
+   "id": "api_address",
+   "label": "Address",
+   "mode": "static",
+   "when": {
+    "question": "provider",
+    "is": "Other (OpenAI-compatible)"
+   },
+   "questions": [
+    {
+     "id": "api_url",
+     "question": "Base URL of the API",
+     "kind": "text",
+     "line": true,
+     "allow_note": false,
+     "placeholder": "https://api.example.com/v1"
+    },
+    {
+     "id": "api_name",
+     "question": "Name",
+     "kind": "text",
+     "line": true,
+     "required": false,
+     "allow_note": false,
+     "placeholder": "e.g. My provider"
+    }
+   ]
+  },
+  {
+   "id": "roles",
+   "label": "Roles",
+   "mode": "static",
+   "prepare": "host_models",
+   "questions": [
+    {
+     "id": "roles",
+     "question": "What should this host do? (none is fine; change it later in Settings > Roles)",
+     "kind": "cards",
+     "multi": true,
+     "required": false,
+     "allow_note": false,
+     "options": [
+      {
+       "label": "Main",
+       "description": "New chats and the agent."
+      },
+      {
+       "label": "Utility",
+       "description": "Titles, summaries, index cards and other small jobs."
+      },
+      {
+       "label": "Lookout",
+       "description": "Reads along and suggests next steps."
+      },
+      {
+       "label": "Approval reviewer",
+       "description": "Rates held tool calls in Auto-review."
+      },
+      {
+       "label": "Automations & jobs",
+       "description": "Automations, memory jobs and document jobs."
+      },
+      {
+       "label": "Vision",
+       "description": "Describes photos (a vision model)."
+      },
+      {
+       "label": "Research",
+       "description": "Research runs."
+      },
+      {
+       "label": "Teacher",
+       "description": "A stronger model the agent can ask when it is stuck."
+      },
+      {
+       "label": "Image",
+       "description": "Makes images (an image server)."
+      },
+      {
+       "label": "Embeddings",
+       "description": "Memory and search vectors (an embedding model; re-indexes)."
+      }
+     ]
+    },
+    {
+     "id": "model",
+     "question": "Model for these roles (blank: the loaded or first model)",
+     "kind": "text",
+     "line": true,
+     "required": false,
+     "allow_note": false
+    }
+   ]
+  },
+  {
+   "id": "review",
+   "label": "Review",
+   "mode": "review"
+  }
+ ],
+ "preview": {
+  "kind": "fields",
+  "title": "Model host",
+  "fields": [
+   {
+    "label": "Kind",
+    "from": "host_kind"
+   },
+   {
+    "label": "Address",
+    "from": "url"
+   },
+   {
+    "label": "Name",
+    "from": "name"
+   },
+   {
+    "label": "Serves",
+    "from": "serves"
+   },
+   {
+    "label": "Runtime",
+    "from": "runtime"
+   },
+   {
+    "label": "Wake proxy",
+    "from": "wake_proxy"
+   },
+   {
+    "label": "Token",
+    "from": "token",
+    "secret": true
+   },
+   {
+    "label": "Token variable",
+    "from": "token_env"
+   },
+   {
+    "label": "Provider",
+    "from": "provider"
+   },
+   {
+    "label": "API key",
+    "from": "api_key",
+    "secret": true
+   },
+   {
+    "label": "API address",
+    "from": "api_url"
+   },
+   {
+    "label": "API name",
+    "from": "api_name"
+   },
+   {
+    "label": "Roles",
+    "from": "roles"
+   },
+   {
+    "label": "Model",
+    "from": "model"
+   }
+  ]
+ },
+ "finish": {
+  "handler": "model_host",
+  "label": "Test and add"
+ }
+}

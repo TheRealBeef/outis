@@ -1,0 +1,41 @@
+name: Android app
+# Pull requests and main: tests and a debug APK.
+# Tags v*: a signed APK on the GitHub release. Needs the ANDROID_* secrets, see DEV.md.
+
+on:
+  push:
+    branches: [main]
+    paths: ["android/**", ".github/workflows/android.yml"]
+  pull_request:
+    paths: ["android/**", ".github/workflows/android.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: android-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  debug:
+    name: Tests and debug APK
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Lint and unit tests
+        run: |
+          export OUTIS_JAVA_HOME="$JAVA_HOME_21_X64"
+          android/build.sh gradle lintDebug testDebugUnitTest
+      - name: Build
+        run: |
+          export OUTIS_JAVA_HOME="$JAVA_HOME_21_X64"
+          android/build.sh debug
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        with:
+          name: outis-android-debug
+          path: android/dist/*.apk
+          if-no-files-found: error
+          retention-days: 14

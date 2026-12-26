@@ -1,0 +1,97 @@
+{
+ "_comment": "An email rule (kind create) is an automation on 'email received' with a sender / subject filter; the dialog asks the rule, the automation wizard builds it in a chat. Launched from Email (toolbar) and Automations, not the Integrations picker.",
+ "id": "email_rule",
+ "order": 61,
+ "title": "New email rule",
+ "kind": "create",
+ "area": "email",
+ "description": "When mail from someone (or about something) arrives, do something: alert you, summarise it, draft a reply or make a task.",
+ "runs_in": "modal",
+ "available": true,
+ "steps": [
+  {
+   "id": "match",
+   "label": "Match",
+   "mode": "static",
+   "questions": [
+    {
+     "id": "from",
+     "question": "From contains (empty = any sender)",
+     "kind": "text",
+     "line": true,
+     "required": false,
+     "allow_note": false,
+     "placeholder": "e.g. @bank.com"
+    },
+    {
+     "id": "subject",
+     "question": "Subject contains (empty = any subject)",
+     "kind": "text",
+     "line": true,
+     "required": false,
+     "allow_note": false,
+     "placeholder": "e.g. invoice"
+    }
+   ]
+  },
+  {
+   "id": "action",
+   "label": "Action",
+   "mode": "static",
+   "questions": [
+    {
+     "id": "action",
+     "question": "What should happen?",
+     "kind": "cards",
+     "default": "Alert me",
+     "options": [
+      {
+       "label": "Alert me",
+       "description": "A short push: who, what, by when."
+      },
+      {
+       "label": "Summarise",
+       "description": "A summary in the automation's chat."
+      },
+      {
+       "label": "Draft a reply",
+       "description": "A reply draft in chat; nothing is sent."
+      },
+      {
+       "label": "Make a task",
+       "description": "A task with a due date if the mail names one."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "review",
+   "label": "Review",
+   "mode": "review"
+  }
+ ],
+ "preview": {
+  "kind": "fields",
+  "title": "Email rule",
+  "fields": [
+   {
+    "label": "From contains",
+    "from": "from"
+   },
+   {
+    "label": "Subject contains",
+    "from": "subject"
+   },
+   {
+    "label": "Then",
+    "from": "action"
+   }
+  ]
+ },
+ "finish": {
+  "handler": "automation_chat",
+  "label": "Build it with the assistant",
+  "kickoff": "Set up an automation that runs when an email arrives (trigger_event email_received) whose sender contains \"{from}\" and subject contains \"{subject}\" (empty means any), using event_filter. What it should do: {action}."
+ }
+}

@@ -1,0 +1,383 @@
+{
+ "name": "Office building",
+ "kind": "object",
+ "colours": {
+  "wall": "#3d8bff",
+  "window": "#bfe3ff",
+  "roof": "#b8c4d2",
+  "door": "#4a4f5a",
+  "line": "#1f4f99"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0,
+    0
+   ],
+   "shapes": [
+    {
+     "shape": "rect",
+     "x": -52,
+     "y": -162,
+     "w": 104,
+     "h": 162,
+     "r": 3,
+     "fill": "$wall"
+    },
+    {
+     "shape": "rect",
+     "x": -22,
+     "y": -192,
+     "w": 44,
+     "h": 30,
+     "r": 2.5,
+     "fill": "$wall"
+    },
+    {
+     "shape": "rect",
+     "x": -56,
+     "y": -172,
+     "w": 112,
+     "h": 12,
+     "r": 1.6,
+     "fill": "$roof"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -4,
+       -192
+      ],
+      [
+       4,
+       -192
+      ],
+      [
+       3,
+       -210
+      ],
+      [
+       -3,
+       -210
+      ]
+     ],
+     "fill": "$roof",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       52.0,
+       -101.68
+      ],
+      [
+       52,
+       0
+      ],
+      [
+       -13.0,
+       0.0
+      ]
+     ],
+     "fill": "$wall.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -42,
+       -150.0
+      ],
+      [
+       42,
+       -150.0
+      ],
+      [
+       42,
+       -140.66666666666666
+      ],
+      [
+       -42,
+       -140.66666666666666
+      ]
+     ],
+     "fill": "$window",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -42,
+       -131.66666666666666
+      ],
+      [
+       42,
+       -131.66666666666666
+      ],
+      [
+       42,
+       -122.33333333333333
+      ],
+      [
+       -42,
+       -122.33333333333333
+      ]
+     ],
+     "fill": "$window",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -42,
+       -113.33333333333334
+      ],
+      [
+       42,
+       -113.33333333333334
+      ],
+      [
+       42,
+       -104.00000000000001
+      ],
+      [
+       -42,
+       -104.00000000000001
+      ]
+     ],
+     "fill": "$window",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -42,
+       -95.0
+      ],
+      [
+       42,
+       -95.0
+      ],
+      [
+       42,
+       -85.66666666666667
+      ],
+      [
+       -42,
+       -85.66666666666667
+      ]
+     ],
+     "fill": "$window",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -42,
+       -76.67
+      ],
+      [
+       36.01,
+       -76.67
+      ],
+      [
+       30.04,
+       -67.33
+      ],
+      [
+       -42,
+       -67.33
+      ]
+     ],
+     "fill": "$window",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       36.01,
+       -76.67
+      ],
+      [
+       42,
+       -76.67
+      ],
+      [
+       42,
+       -67.33
+      ],
+      [
+       30.04,
+       -67.33
+      ]
+     ],
+     "fill": "$window.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -42,
+       -58.33
+      ],
+      [
+       24.29,
+       -58.33
+      ],
+      [
+       18.32,
+       -49.0
+      ],
+      [
+       -42,
+       -49.0
+      ]
+     ],
+     "fill": "$window",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       24.29,
+       -58.33
+      ],
+      [
+       42,
+       -58.33
+      ],
+      [
+       42,
+       -49.0
+      ],
+      [
+       18.32,
+       -49.0
+      ]
+     ],
+     "fill": "$window.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -14,
+       0
+      ],
+      [
+       -14,
+       -32
+      ],
+      [
+       14,
+       -32
+      ],
+      [
+       14,
+       0
+      ]
+     ],
+     "fill": "$door",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -9,
+       -26
+      ],
+      [
+       9,
+       -26
+      ],
+      [
+       9,
+       -18
+      ],
+      [
+       -9,
+       -18
+      ]
+     ],
+     "fill": "$window",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  }
+ ],
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "simple",
+  "id": "office_building",
+  "name": "office building",
+  "emoji": "1F3E2",
+  "group": "travel_places",
+  "subgroup": "place-building",
+  "tags": [
+   "office",
+   "building",
+   "tower",
+   "work",
+   "city",
+   "business"
+  ],
+  "kind": "place",
+  "template": "object_rigid",
+  "size_cm": {
+   "h": 4000,
+   "w": 2050,
+   "d": 2050
+  },
+  "drawn": "side",
+  "main": "wall",
+  "tier": 1,
+  "aliases": [
+   "office",
+   "office block",
+   "office tower"
+  ]
+ },
+ "views": {
+  "side": {}
+ },
+ "variants": {
+  "lights": {
+   "on": {
+    "colours": {
+     "window": "#ffd23f"
+    }
+   }
+  }
+ },
+ "description": "Simple office building, front facade: a crisp block with a stepped top, ribbon windows and one straight shade cut; blue walls, light blue glass; variant lights on (warm windows).",
+ "units": 2
+}

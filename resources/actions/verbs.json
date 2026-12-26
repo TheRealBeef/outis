@@ -1,0 +1,5871 @@
+{
+ "verbs": {
+  "bow": {
+   "description": "bows: a person bends forward from the waist, head down, hands at the sides, holds a beat and straightens up; a quadruped dips its chest and lowers its head; a bird tips forward and lowers its head (back upright at the end)",
+   "needs": "none",
+   "aliases": [
+    "bows",
+    "take_a_bow",
+    "bow_down"
+   ],
+   "clip": {
+    "kind": "once",
+    "length": 1.8,
+    "for": [
+     "biped",
+     "quadruped",
+     "bird"
+    ],
+    "channels": {
+     "head": {
+      "rotate": [
+       [
+        0,
+        0
+       ],
+       [
+        0.3,
+        10,
+        "in_out"
+       ],
+       [
+        0.7,
+        10
+       ],
+       [
+        1,
+        0,
+        "in_out"
+       ]
+      ]
+     }
+    },
+    "by_kind": {
+     "biped": {
+      "spine": {
+       "rotate": [
+        [
+         0,
+         0
+        ],
+        [
+         0.3,
+         30,
+         "in_out"
+        ],
+        [
+         0.7,
+         30
+        ],
+        [
+         1,
+         0,
+         "in_out"
+        ]
+       ]
+      },
+      "chest": {
+       "rotate": [
+        [
+         0,
+         0
+        ],
+        [
+         0.3,
+         22,
+         "in_out"
+        ],
+        [
+         0.7,
+         22
+        ],
+        [
+         1,
+         0,
+         "in_out"
+        ]
+       ]
+      },
+      "neck": {
+       "rotate": [
+        [
+         0,
+         0
+        ],
+        [
+         0.3,
+         10,
+         "in_out"
+        ],
+        [
+         0.7,
+         10
+        ],
+        [
+         1,
+         0,
+         "in_out"
+        ]
+       ]
+      },
+      "head": {
+       "rotate": [
+        [
+         0,
+         0
+        ],
+        [
+         0.3,
+         14,
+         "in_out"
+        ],
+        [
+         0.7,
+         14
+        ],
+        [
+         1,
+         0,
+         "in_out"
+        ]
+       ]
+      },
+      "arm_upper_l": {
+       "rotate": [
+        [
+         0,
+         0
+        ],
+        [
+         0.3,
+         -46,
+         "in_out"
+        ],
+        [
+         0.7,
+         -46
+        ],
+        [
+         1,
+         0,
+         "in_out"
+        ]
+       ]
+      },
+      "arm_upper_r": {
+       "rotate": [
+        [
+         0,
+         0
+        ],
+        [
+         0.3,
+         -44,
+         "in_out"
+        ],
+        [
+         0.7,
+         -44
+        ],
+        [
+         1,
+         0,
+         "in_out"
+        ]
+       ]
+      },
+      "arm_lower_l": {
+       "rotate": [
+        [
+         0,
+         0
+        ],
+        [
+         0.3,
+         -4,
+         "in_out"
+        ],
+        [
+         0.7,
+         -4
+        ],
+        [
+         1,
+         0,
+         "in_out"
+        ]
+       ]
+      },
+      "arm_lower_r": {
+       "rotate": [
+        [
+         0,
+         0
+        ],
+        [
+         0.3,
+         -4,
+         "in_out"
+        ],
+        [
+         0.7,
+         -4
+        ],
+        [
+         1,
+         0,
+         "in_out"
+        ]
+       ]
+      }
+     },
+     "quadruped": {
+      "chest": {
+       "rotate": [
+        [
+         0,
+         0
+        ],
+        [
+         0.3,
+         14,
+         "in_out"
+        ],
+        [
+         0.7,
+         14
+        ],
+        [
+         1,
+         0,
+         "in_out"
+        ]
+       ]
+      },
+      "arm_upper_l": {
+       "rotate": [
+        [
+         0,
+         0
+        ],
+        [
+         0.3,
+         -14,
+         "in_out"
+        ],
+        [
+         0.7,
+         -14
+        ],
+        [
+         1,
+         0,
+         "in_out"
+        ]
+       ]
+      },
+      "arm_upper_r": {
+       "rotate": [
+        [
+         0,
+         0
+        ],
+        [
+         0.3,
+         -14,
+         "in_out"
+        ],
+        [
+         0.7,
+         -14
+        ],
+        [
+         1,
+         0,
+         "in_out"
+        ]
+       ]
+      },
+      "neck": {
+       "rotate": [
+        [
+         0,
+         0
+        ],
+        [
+         0.3,
+         34,
+         "in_out"
+        ],
+        [
+         0.7,
+         34
+        ],
+        [
+         1,
+         0,
+         "in_out"
+        ]
+       ]
+      },
+      "head": {
+       "rotate": [
+        [
+         0,
+         0
+        ],
+        [
+         0.3,
+         14,
+         "in_out"
+        ],
+        [
+         0.7,
+         14
+        ],
+        [
+         1,
+         0,
+         "in_out"
+        ]
+       ]
+      },
+      "ear_l": {
+       "rotate": [
+        [
+         0,
+         0
+        ],
+        [
+         0.3,
+         -12
+        ],
+        [
+         0.7,
+         -12
+        ],
+        [
+         1,
+         0
+        ]
+       ]
+      },
+      "ear_r": {
+       "rotate": [
+        [
+         0,
+         0
+        ],
+        [
+         0.3,
+         -10
+        ],
+        [
+         0.7,
+         -10
+        ],
+        [
+         1,
+         0
+        ]
+       ]
+      }
+     },
+     "bird": {
+      "root": {
+       "rotate": [
+        [
+         0,
+         0
+        ],
+        [
+         0.3,
+         24,
+         "in_out"
+        ],
+        [
+         0.7,
+         24
+        ],
+        [
+         1,
+         0,
+         "in_out"
+        ]
+       ]
+      },
+      "head": {
+       "rotate": [
+        [
+         0,
+         0
+        ],
+        [
+         0.3,
+         16,
+         "in_out"
+        ],
+        [
+         0.7,
+         16
+        ],
+        [
+         1,
+         0,
+         "in_out"
+        ]
+       ]
+      },
+      "tail_1": {
+       "rotate": [
+        [
+         0,
+         0
+        ],
+        [
+         0.3,
+         -14
+        ],
+        [
+         0.7,
+         -14
+        ],
+        [
+         1,
+         0
+        ]
+       ]
+      }
+     }
+    },
+    "contacts": {
+     "foot_l": [
+      [
+       0,
+       1
+      ]
+     ],
+     "foot_r": [
+      [
+       0,
+       1
+      ]
+     ]
+    }
+   },
+   "demo": {}
+  },
+  "carry": {
+   "description": "carries a thing: walks to it and picks it up if not holding it yet (a hand grips it; a quadruped or bird takes it in its mouth / beak), then walks on holding it; put it down with put down",
+   "needs": "prop",
+   "params": {
+    "times": 2,
+    "hand": "near"
+   },
+   "bodies": {
+    "biped": {
+     "steps": [
+      {
+       "do": "walk",
+       "to": "$what",
+       "gap": "reach",
+       "fetch": true
+      },
+      {
+       "do": "reach",
+       "to": {
+        "id": "$what"
+       },
+       "grip": true,
+       "hand": "$hand",
+       "fetch": true
+      },
+      {
+       "do": "walk",
+       "times": "$times",
+       "main": true
+      }
+     ]
+    },
+    "quadruped": {
+     "steps": [
+      {
+       "do": "walk",
+       "to": "$what",
+       "gap": "reach",
+       "fetch": true
+      },
+      {
+       "do": "reach",
+       "with": "mouth",
+       "to": {
+        "id": "$what"
+       },
+       "grip": true,
+       "fetch": true
+      },
+      {
+       "do": "walk",
+       "times": "$times",
+       "main": true
+      }
+     ],
+     "demo": {
+      "prop": "tennis"
+     }
+    },
+    "bird": {
+     "steps": [
+      {
+       "do": "walk",
+       "to": "$what",
+       "gap": "reach",
+       "fetch": true
+      },
+      {
+       "do": "reach",
+       "with": "mouth",
+       "to": {
+        "id": "$what"
+       },
+       "grip": true,
+       "fetch": true
+      },
+      {
+       "do": "walk",
+       "times": "$times",
+       "main": true
+      }
+     ],
+     "demo": {
+      "prop": "strawberry"
+     }
+    }
+   },
+   "demo": {
+    "prop": "package"
+   },
+   "aliases": [
+    "carry_off",
+    "take_away"
+   ]
+  },
+  "catch": {
+   "description": "catches a thing the partner throws: steps near, holds a hand out (a dog or a bird lifts its open muzzle / beak) and the partner tosses what it holds into it; the partner holds it first (attach to its hand, or a pick-up)",
+   "needs": "partner",
+   "params": {
+    "height": 60
+   },
+   "bodies": {
+    "biped": {
+     "steps": [
+      {
+       "do": "walk",
+       "to": "$target",
+       "gap": "near"
+      },
+      {
+       "do": "reach",
+       "to": {
+        "ahead": 0.6,
+        "up": -0.4
+       },
+       "length": 1.6,
+       "main": true
+      },
+      {
+       "who": "$target",
+       "do": "reach",
+       "to": {
+        "ahead": 0.6,
+        "up": -0.4
+       },
+       "release": {
+        "to": {
+         "id": "$actor",
+         "part": "hand_r"
+        },
+        "height": "$height"
+       },
+       "length": 0.6
+      }
+     ]
+    },
+    "quadruped": {
+     "steps": [
+      {
+       "do": "walk",
+       "to": "$target",
+       "gap": "near"
+      },
+      {
+       "do": "reach",
+       "with": "mouth",
+       "to": {
+        "ahead": 0.95,
+        "up": 0.45
+       },
+       "length": 1.6,
+       "main": true
+      },
+      {
+       "who": "$target",
+       "do": "reach",
+       "to": {
+        "ahead": 0.6,
+        "up": -0.4
+       },
+       "release": {
+        "to": {
+         "id": "$actor",
+         "part": "mouth"
+        },
+        "height": 20
+       },
+       "length": 0.6
+      }
+     ],
+     "demo": {
+      "prop": "tennis"
+     }
+    },
+    "bird": {
+     "steps": [
+      {
+       "do": "hop",
+       "to": "$target",
+       "gap": "near"
+      },
+      {
+       "do": "reach",
+       "with": "mouth",
+       "to": {
+        "ahead": 0.95,
+        "up": 0.35
+       },
+       "length": 1.6,
+       "main": true
+      },
+      {
+       "who": "$target",
+       "do": "reach",
+       "to": {
+        "ahead": 0.6,
+        "up": -0.4
+       },
+       "release": {
+        "to": {
+         "id": "$actor",
+         "part": "jaw"
+        },
+        "height": "$height"
+       },
+       "length": 0.6
+      }
+     ],
+     "demo": {
+      "prop": "strawberry"
+     }
+    }
+   },
+   "demo": {
+    "target": "person",
+    "prop": "red_apple",
+    "holds": "target"
+   }
+  },
+  "clap": {
+   "description": "claps (applause): a person raises both forearms in front of the chest and claps the hands together again and again, feet planted, head up",
+   "needs": "none",
+   "aliases": [
+    "applaud",
+    "clap_hands",
+    "claps"
+   ],
+   "demo": {},
+   "clip": {
+    "kind": "cycle",
+    "length": 0.45,
+    "for": [
+     "biped"
+    ],
+    "channels": {
+     "hand_r": {
+      "rotate": "-20",
+      "to": "chest",
+      "ahead": "0.2 + 0.035*(1 - cos(tau*p))",
+      "up": 0.08
+     },
+     "hand_l": {
+      "rotate": "-20",
+      "to": "chest",
+      "ahead": "0.2 - 0.035*(1 - cos(tau*p))",
+      "up": 0.08
+     },
+     "head": {
+      "rotate": "-3"
+     }
+    },
+    "contacts": {
+     "foot_l": [
+      [
+       0,
+       1
+      ]
+     ],
+     "foot_r": [
+      [
+       0,
+       1
+      ]
+     ]
+    }
+   }
+  },
+  "close": {
+   "description": "closes something: a hand lifts, then presses the lid down; a quadruped presses it shut with a front paw; a bird taps it shut with its beak; the thing then shows its own drawn closed state (none drawn: a note, it stays as it is)",
+   "needs": "target",
+   "target_part": {
+    "*": ""
+   },
+   "params": {
+    "pace": "normal"
+   },
+   "aliases": [
+    "shut"
+   ],
+   "bodies": {
+    "biped": {
+     "steps": [
+      {
+       "who": "$target",
+       "state": "open",
+       "length": 0.2
+      },
+      {
+       "do": "reach",
+       "to": {
+        "ahead": 0.3,
+        "up": -0.15
+       },
+       "pace": "$pace",
+       "hand": "$hand"
+      },
+      {
+       "do": "reach",
+       "to": {
+        "id": "$target",
+        "part": "$part",
+        "point": "top"
+       },
+       "then": "pat",
+       "repeats": 1,
+       "pace": "$pace",
+       "hand": "$hand",
+       "main": true
+      },
+      {
+       "who": "$target",
+       "state": "closed",
+       "start": "with_previous"
+      }
+     ],
+     "demo": {
+      "target": "toolbox"
+     }
+    },
+    "quadruped": {
+     "steps": [
+      {
+       "who": "$target",
+       "state": "open",
+       "length": 0.2
+      },
+      {
+       "do": "reach",
+       "with": "paw",
+       "to": {
+        "id": "$target",
+        "part": "$part"
+       },
+       "then": "pat",
+       "repeats": 1,
+       "pace": "$pace",
+       "main": true
+      },
+      {
+       "who": "$target",
+       "state": "closed",
+       "start": "with_previous"
+      }
+     ],
+     "demo": {
+      "target": "book"
+     }
+    },
+    "bird": {
+     "steps": [
+      {
+       "who": "$target",
+       "state": "open",
+       "length": 0.2
+      },
+      {
+       "do": "reach",
+       "with": "mouth",
+       "to": {
+        "id": "$target",
+        "part": "$part"
+       },
+       "then": "tap",
+       "repeats": 2,
+       "pace": "$pace",
+       "main": true
+      },
+      {
+       "who": "$target",
+       "state": "closed"
+      }
+     ],
+     "demo": {
+      "target": "oyster"
+     }
+    }
+   },
+   "demo": {
+    "target": "toolbox"
+   }
+  },
+  "cry": {
+   "description": "cries: sad brows and a frown, the head hangs and the shoulders heave with sobs; a person lifts one hand to wipe an eye, the other arm hangs, feet planted; a four-legged animal hangs its head low with eyes shut, ears and tail down, its chest shaking; a bird droops its head and tail, eyes shut, its body shaking",
+   "needs": "none",
+   "aliases": [
+    "cries",
+    "crying",
+    "sob",
+    "weep",
+    "weeps"
+   ],
+   "demo": {},
+   "clip": {
+    "kind": "cycle",
+    "length": 1.4,
+    "blend": 0.4,
+    "for": [
+     "biped",
+     "quadruped",
+     "bird"
+    ],
+    "channels": {
+     "eye_l": {
+      "swap": [
+       [
+        0,
+        "sad"
+       ],
+       [
+        1,
+        "sad"
+       ]
+      ]
+     },
+     "eye_r": {
+      "swap": [
+       [
+        0,
+        "sad"
+       ],
+       [
+        1,
+        "sad"
+       ]
+      ]
+     },
+     "brow_l": {
+      "swap": [
+       [
+        0,
+        "sad"
+       ],
+       [
+        1,
+        "sad"
+       ]
+      ]
+     },
+     "brow_r": {
+      "swap": [
+       [
+        0,
+        "sad"
+       ],
+       [
+        1,
+        "sad"
+       ]
+      ]
+     },
+     "mouth": {
+      "swap": [
+       [
+        0,
+        "frown"
+       ],
+       [
+        1,
+        "frown"
+       ]
+      ]
+     },
+     "chest": {
+      "scale": "1 + 0.03*amp*abs(sin(tau*p*2))"
+     }
+    },
+    "by_kind": {
+     "biped": {
+      "chest": {
+       "rotate": "8 + 2*amp*abs(sin(tau*p*2))",
+       "scale": "1 + 0.03*amp*abs(sin(tau*p*2))"
+      },
+      "neck": {
+       "rotate": "8"
+      },
+      "head": {
+       "rotate": "12 + 2*amp*sin(tau*p*2)"
+      },
+      "hand_r": {
+       "rotate": "-20",
+       "to": "eye_r",
+       "ahead": "0.045 + 0.01*amp*sin(tau*p)",
+       "up": "-0.065 + 0.008*amp*abs(sin(tau*p*2))"
+      },
+      "arm_upper_l": {
+       "rotate": "6 - 3*amp*abs(sin(tau*p*2))"
+      },
+      "arm_lower_l": {
+       "rotate": "-6"
+      }
+     },
+     "quadruped": {
+      "chest": {
+       "rotate": "4 + 2*amp*abs(sin(tau*p*2))"
+      },
+      "neck": {
+       "rotate": "30"
+      },
+      "head": {
+       "rotate": "14 + 2*amp*sin(tau*p*2)"
+      },
+      "ear_l": {
+       "rotate": "-18"
+      },
+      "ear_r": {
+       "rotate": "-16"
+      },
+      "tail_1": {
+       "rotate": "-40"
+      },
+      "eye_l": {
+       "swap": [
+        [
+         0,
+         "closed"
+        ],
+        [
+         1,
+         "closed"
+        ]
+       ]
+      },
+      "eye_r": {
+       "swap": [
+        [
+         0,
+         "closed"
+        ],
+        [
+         1,
+         "closed"
+        ]
+       ]
+      }
+     },
+     "bird": {
+      "neck": {
+       "rotate": "16"
+      },
+      "head": {
+       "rotate": "16 + 2*amp*sin(tau*p*2)"
+      },
+      "root": {
+       "rotate": "2*amp*sin(tau*p*2)"
+      },
+      "tail_1": {
+       "rotate": "-12"
+      },
+      "eye_l": {
+       "swap": [
+        [
+         0,
+         "closed"
+        ],
+        [
+         1,
+         "closed"
+        ]
+       ]
+      },
+      "eye_r": {
+       "swap": [
+        [
+         0,
+         "closed"
+        ],
+        [
+         1,
+         "closed"
+        ]
+       ]
+      }
+     }
+    },
+    "contacts": {
+     "foot_l": [
+      [
+       0,
+       1
+      ]
+     ],
+     "foot_r": [
+      [
+       0,
+       1
+      ]
+     ]
+    }
+   }
+  },
+  "dance": {
+   "description": "dances on the spot to a beat: a person bobs, sways the hips and throws one arm up at a time while the other knee lifts, head nodding; a dog bounces up on its front paws, tail wagging; a bird bobs its head and sways, wings out; a snake sways its raised head and neck; a fish wiggles and bobs (loops while the beat lasts)",
+   "needs": "none",
+   "aliases": [
+    "dancing",
+    "boogie",
+    "groove"
+   ],
+   "demo": {},
+   "clip": {
+    "kind": "cycle",
+    "length": 1.2,
+    "for": [
+     "biped",
+     "quadruped",
+     "bird",
+     "snake",
+     "fish"
+    ],
+    "channels": {
+     "head": {
+      "rotate": "5*amp*sin(tau*2*p)"
+     }
+    },
+    "by_kind": {
+     "biped": {
+      "root": {
+       "y": "0.03*bounce*(0.5 - 0.5*cos(tau*2*p))",
+       "rotate": "4*amp*sin(tau*p)"
+      },
+      "chest": {
+       "rotate": "-5*amp*sin(tau*p)"
+      },
+      "neck": {
+       "rotate": "-4*amp*sin(tau*2*p)"
+      },
+      "head": {
+       "rotate": "8*amp*sin(tau*2*p + 0.4)"
+      },
+      "arm_upper_r": {
+       "rotate": "-30 - 140*amp*max(0, sin(tau*p))"
+      },
+      "arm_lower_r": {
+       "rotate": "-70 + 60*amp*max(0, sin(tau*p))"
+      },
+      "arm_upper_l": {
+       "rotate": "-30 - 140*amp*max(0, -sin(tau*p))"
+      },
+      "arm_lower_l": {
+       "rotate": "-70 + 60*amp*max(0, -sin(tau*p))"
+      },
+      "leg_upper_r": {
+       "rotate": "-40*bounce*max(0, -sin(tau*p))"
+      },
+      "leg_lower_r": {
+       "rotate": "60*bounce*max(0, -sin(tau*p))"
+      },
+      "foot_r": {
+       "rotate": "-15*bounce*max(0, -sin(tau*p))"
+      },
+      "leg_upper_l": {
+       "rotate": "-40*bounce*max(0, sin(tau*p))"
+      },
+      "leg_lower_l": {
+       "rotate": "60*bounce*max(0, sin(tau*p))"
+      },
+      "foot_l": {
+       "rotate": "-15*bounce*max(0, sin(tau*p))"
+      }
+     },
+     "quadruped": {
+      "root": {
+       "y": "-0.08*bounce*max(0, sin(tau*2*p))",
+       "rotate": "-14*bounce*max(0, sin(tau*2*p))"
+      },
+      "arm_upper_l": {
+       "rotate": "-45*bounce*max(0, sin(tau*2*p))"
+      },
+      "arm_upper_r": {
+       "rotate": "-50*bounce*max(0, sin(tau*2*p))"
+      },
+      "arm_lower_l": {
+       "rotate": "60*bounce*max(0, sin(tau*2*p))"
+      },
+      "arm_lower_r": {
+       "rotate": "65*bounce*max(0, sin(tau*2*p))"
+      },
+      "neck": {
+       "rotate": "-4*amp*sin(tau*2*p)"
+      },
+      "head": {
+       "rotate": "-4 + 10*amp*sin(tau*2*p + 0.5)"
+      },
+      "tail_1": {
+       "rotate": "-25 + 30*amp*sin(tau*4*p)"
+      },
+      "ear_l": {
+       "rotate": "8*amp*sin(tau*2*p + 1)"
+      },
+      "ear_r": {
+       "rotate": "8*amp*sin(tau*2*p + 1.3)"
+      }
+     },
+     "bird": {
+      "root": {
+       "y": "0.04*bounce*(0.5 - 0.5*cos(tau*2*p))",
+       "rotate": "10*amp*sin(tau*p)"
+      },
+      "neck": {
+       "rotate": "-25*amp*sin(tau*2*p)"
+      },
+      "head": {
+       "rotate": "18*amp*sin(tau*2*p + 0.6)"
+      },
+      "wing_l": {
+       "rotate": "-30 - 40*amp*(0.5 + 0.5*sin(tau*2*p))"
+      },
+      "wing_r": {
+       "rotate": "-30 - 40*amp*(0.5 + 0.5*sin(tau*2*p + 0.4))"
+      },
+      "tail_1": {
+       "rotate": "10*amp*sin(tau*p)"
+      }
+     },
+     "snake": {
+      "neck": {
+       "rotate": "22*amp*sin(tau*p)"
+      },
+      "head": {
+       "rotate": "-16*amp*sin(tau*p + 0.3)"
+      },
+      "hips": {
+       "rotate": "3*amp*sin(tau*p - 0.4)"
+      },
+      "tail_1": {
+       "rotate": "9*amp*sin(tau*(p - 0.15))"
+      },
+      "tail_2": {
+       "rotate": "12*amp*sin(tau*(p - 0.3))"
+      },
+      "tail_3": {
+       "rotate": "15*amp*sin(tau*(p - 0.45))"
+      },
+      "tail_4": {
+       "rotate": "18*amp*sin(tau*(p - 0.6))"
+      },
+      "root": {
+       "y": "-0.02*bounce*(0.5 - 0.5*cos(tau*2*p))"
+      }
+     },
+     "fish": {
+      "root": {
+       "y": "-0.06*bounce*sin(tau*2*p)",
+       "rotate": "8*amp*sin(tau*p)"
+      },
+      "tail_1": {
+       "rotate": "18*amp*sin(tau*2*p)"
+      },
+      "tail_2": {
+       "rotate": "22*amp*sin(tau*2*p - 0.5)"
+      },
+      "fin_r": {
+       "rotate": "20*amp*sin(tau*2*p)"
+      },
+      "fin_l": {
+       "rotate": "18*amp*sin(tau*2*p + 0.5)"
+      }
+     }
+    }
+   }
+  },
+  "drink": {
+   "description": "drinks: a person picks up a cup or glass, holds it to its mouth and sips, then lowers it; a quadruped laps from a bowl or bucket with its muzzle; a bird dips its beak into a bowl; a snake dips its mouth in",
+   "needs": "prop",
+   "params": {
+    "repeats": 3,
+    "pace": "slow"
+   },
+   "bodies": {
+    "biped": {
+     "steps": [
+      {
+       "do": "walk",
+       "to": "$what",
+       "gap": "reach"
+      },
+      {
+       "do": "reach",
+       "to": {
+        "id": "$what"
+       },
+       "grip": true,
+       "hand": "$hand"
+      },
+      {
+       "do": "reach",
+       "to": {
+        "own": "mouth"
+       },
+       "then": "still",
+       "hand": "$hand",
+       "main": true,
+       "length": 2.0
+      },
+      {
+       "do": "reach",
+       "to": {
+        "ahead": 0.35,
+        "up": -0.15
+       },
+       "hand": "$hand"
+      }
+     ]
+    },
+    "quadruped": {
+     "steps": [
+      {
+       "do": "walk",
+       "to": "$what",
+       "gap": "reach"
+      },
+      {
+       "do": "reach",
+       "with": "mouth",
+       "to": {
+        "id": "$what",
+        "point": "top"
+       },
+       "then": "tap",
+       "repeats": "$repeats",
+       "pace": "$pace",
+       "main": true
+      }
+     ],
+     "demo": {
+      "prop": "bucket"
+     }
+    },
+    "bird": {
+     "steps": [
+      {
+       "do": "walk",
+       "to": "$what",
+       "gap": "reach"
+      },
+      {
+       "do": "reach",
+       "with": "mouth",
+       "to": {
+        "id": "$what"
+       },
+       "then": "peck",
+       "repeats": "$repeats",
+       "pace": "$pace",
+       "main": true
+      }
+     ],
+     "demo": {
+      "prop": "bowl_with_spoon"
+     }
+    },
+    "snake": {
+     "steps": [
+      {
+       "do": "walk",
+       "to": "$what",
+       "gap": "reach"
+      },
+      {
+       "do": "reach",
+       "with": "mouth",
+       "to": {
+        "id": "$what"
+       },
+       "then": "tap",
+       "repeats": "$repeats",
+       "pace": "$pace",
+       "main": true
+      }
+     ],
+     "demo": {
+      "prop": "bowl_with_spoon"
+     }
+    }
+   },
+   "demo": {
+    "prop": "cup_with_straw"
+   },
+   "aliases": [
+    "sip"
+   ]
+  },
+  "eat": {
+   "description": "eats some food: a person picks it up and takes bites at the mouth; a quadruped, bird, fish or snake bites at it with its muzzle / beak / mouth",
+   "needs": "target",
+   "target_part": {
+    "*": ""
+   },
+   "params": {
+    "repeats": 3,
+    "pace": "normal"
+   },
+   "aliases": [
+    "bite",
+    "munch",
+    "chew"
+   ],
+   "bodies": {
+    "biped": {
+     "steps": [
+      {
+       "do": "reach",
+       "to": {
+        "id": "$target",
+        "part": "$part"
+       },
+       "grip": true,
+       "hand": "$hand"
+      },
+      {
+       "do": "reach",
+       "to": {
+        "own": "mouth"
+       },
+       "then": "tap",
+       "repeats": "$repeats",
+       "pace": "$pace",
+       "hand": "$hand",
+       "main": true
+      }
+     ],
+     "demo": {
+      "target": "ear_of_corn"
+     }
+    },
+    "quadruped": {
+     "steps": [
+      {
+       "do": "reach",
+       "with": "mouth",
+       "to": {
+        "id": "$target",
+        "part": "$part"
+       },
+       "then": "peck",
+       "repeats": "$repeats",
+       "pace": "$pace"
+      }
+     ],
+     "demo": {
+      "target": "bread"
+     }
+    },
+    "bird": {
+     "steps": [
+      {
+       "do": "reach",
+       "with": "mouth",
+       "to": {
+        "id": "$target",
+        "part": "$part"
+       },
+       "then": "peck",
+       "repeats": "$repeats",
+       "pace": "$pace"
+      }
+     ],
+     "demo": {
+      "target": "cherries"
+     }
+    },
+    "fish": {
+     "steps": [
+      {
+       "do": "reach",
+       "with": "mouth",
+       "to": {
+        "id": "$target",
+        "part": "$part"
+       },
+       "then": "peck",
+       "repeats": "$repeats",
+       "pace": "$pace"
+      }
+     ],
+     "demo": {
+      "target": "snail"
+     }
+    },
+    "snake": {
+     "steps": [
+      {
+       "do": "reach",
+       "with": "mouth",
+       "to": {
+        "id": "$target",
+        "part": "$part"
+       },
+       "then": "peck",
+       "repeats": "$repeats",
+       "pace": "$pace"
+      }
+     ],
+     "demo": {
+      "target": "mouse"
+     }
+    }
+   },
+   "demo": {
+    "target": "red_apple"
+   }
+  },
+  "high_five": {
+   "description": "two slap raised hands together in a celebratory high five: both reach up and meet palm to palm beside their heads (at chest when their heads are too close); a hand glyph swings across to slap the other",
+   "needs": "partner",
+   "target_part": {
+    "*": "hand_r"
+   },
+   "params": {
+    "hand": "near"
+   },
+   "aliases": [
+    "high five",
+    "hi five",
+    "high-five"
+   ],
+   "bodies": {
+    "biped": {
+     "steps": [
+      {
+       "do": "reach",
+       "to": {
+        "id": "$target",
+        "part": "$part"
+       },
+       "meet": "high",
+       "hand": "$hand",
+       "main": true
+      },
+      {
+       "who": "$target",
+       "do": "reach",
+       "to": {
+        "id": "$actor",
+        "part": "hand_r"
+       },
+       "meet": "high",
+       "hand": "$hand"
+      }
+     ]
+    },
+    "hand": {
+     "demo": {
+      "target": "waving_hand"
+     },
+     "steps": [
+      {
+       "do": "walk",
+       "to": "$target",
+       "gap": "reach",
+       "main": true
+      }
+     ],
+     "target_part": {
+      "*": "body"
+     }
+    }
+   },
+   "demo": {
+    "target": "person"
+   }
+  },
+  "hug": {
+   "description": "hugs someone: steps in chest to chest, both arms round their back (meet embrace, upright) and pats it; the partner hugs back. People only: a dog and a person in side view put an arm across the dog's face",
+   "needs": "partner",
+   "target_part": {
+    "*": "spine"
+   },
+   "params": {
+    "repeats": 2,
+    "pace": "slow"
+   },
+   "aliases": [
+    "embrace",
+    "cuddle"
+   ],
+   "bodies": {
+    "biped": {
+     "steps": [
+      {
+       "do": "walk",
+       "to": "$target",
+       "gap": "reach"
+      },
+      {
+       "do": "reach",
+       "hand": "both",
+       "to": {
+        "id": "$target",
+        "part": "$part",
+        "point": "back"
+       },
+       "meet": "embrace",
+       "then": "pat",
+       "repeats": "$repeats",
+       "pace": "$pace",
+       "main": true,
+       "above": "$target"
+      },
+      {
+       "who": "$target",
+       "do": "reach",
+       "hand": "both",
+       "to": {
+        "id": "$actor",
+        "part": "spine",
+        "point": "back"
+       },
+       "meet": "embrace",
+       "start": "with_previous"
+      }
+     ]
+    }
+   },
+   "demo": {
+    "target": "person"
+   }
+  },
+  "kick": {
+   "description": "kicks something with a foot: a person draws a leg back and swings the foot into the ball, which flies off ahead; a quadruped bats it away with a front paw",
+   "needs": "target",
+   "target_part": {
+    "*": ""
+   },
+   "params": {},
+   "bodies": {
+    "biped": {
+     "target_part": {
+      "biped": "leg_lower_r",
+      "*": ""
+     },
+     "steps": [
+      {
+       "do": "idle",
+       "length": 0.4
+      },
+      {
+       "do": "reach",
+       "with": "foot",
+       "to": {
+        "ahead": -0.5,
+        "up": -0.55
+       },
+       "length": 0.35
+      },
+      {
+       "do": "reach",
+       "with": "foot",
+       "to": {
+        "id": "$target"
+       },
+       "main": true,
+       "length": 0.4,
+       "grip": true,
+       "release": {
+        "to": {
+         "ahead": 0.8
+        },
+        "height": 30,
+        "spin": 2
+       }
+      },
+      {
+       "do": "reach",
+       "with": "foot",
+       "to": {
+        "ahead": 0.65,
+        "up": -0.25
+       },
+       "length": 0.4
+      }
+     ]
+    },
+    "quadruped": {
+     "target_part": {
+      "biped": "leg_lower_r",
+      "*": ""
+     },
+     "steps": [
+      {
+       "do": "reach",
+       "with": "paw",
+       "to": {
+        "id": "$target"
+       },
+       "main": true,
+       "grip": true,
+       "release": {
+        "to": {
+         "ahead": 0.8
+        },
+        "height": 15,
+        "spin": 2
+       }
+      }
+     ]
+    }
+   },
+   "demo": {
+    "target": "soccer_ball"
+   },
+   "aliases": [
+    "boot"
+   ]
+  },
+  "kneel": {
+   "description": "goes down on one knee and stays there, body upright (a proposal, a vow, resting low); a quadruped folds its front legs onto its knees, chest lowered",
+   "needs": "none",
+   "aliases": [
+    "kneel_down",
+    "go_down_on_one_knee"
+   ],
+   "clip": {
+    "kind": "once",
+    "length": 1.0,
+    "hold": true,
+    "for": [
+     "biped",
+     "quadruped"
+    ],
+    "channels": {
+     "root": {
+      "y": [
+       [
+        0,
+        0
+       ],
+       [
+        1,
+        0.5,
+        "in_out"
+       ]
+      ]
+     },
+     "leg_upper_l": {
+      "rotate": [
+       [
+        0,
+        0
+       ],
+       [
+        1,
+        -88,
+        "in_out"
+       ]
+      ]
+     },
+     "leg_lower_l": {
+      "rotate": [
+       [
+        0,
+        0
+       ],
+       [
+        1,
+        88,
+        "in_out"
+       ]
+      ]
+     },
+     "foot_l": {
+      "rotate": [
+       [
+        0,
+        0
+       ],
+       [
+        1,
+        0
+       ]
+      ]
+     },
+     "leg_upper_r": {
+      "rotate": [
+       [
+        0,
+        0
+       ],
+       [
+        1,
+        4,
+        "in_out"
+       ]
+      ]
+     },
+     "leg_lower_r": {
+      "rotate": [
+       [
+        0,
+        0
+       ],
+       [
+        1,
+        86,
+        "in_out"
+       ]
+      ]
+     },
+     "foot_r": {
+      "rotate": [
+       [
+        0,
+        0
+       ],
+       [
+        1,
+        -60,
+        "in_out"
+       ]
+      ]
+     },
+     "chest": {
+      "rotate": [
+       [
+        0,
+        0
+       ],
+       [
+        1,
+        -2
+       ]
+      ]
+     },
+     "arm_upper_r": {
+      "rotate": [
+       [
+        0,
+        0
+       ],
+       [
+        1,
+        -30,
+        "in_out"
+       ]
+      ]
+     },
+     "arm_lower_r": {
+      "rotate": [
+       [
+        0,
+        0
+       ],
+       [
+        1,
+        -30,
+        "in_out"
+       ]
+      ]
+     },
+     "arm_upper_l": {
+      "rotate": [
+       [
+        0,
+        0
+       ],
+       [
+        1,
+        6,
+        "in_out"
+       ]
+      ]
+     },
+     "head": {
+      "rotate": [
+       [
+        0,
+        0
+       ],
+       [
+        1,
+        3
+       ]
+      ]
+     }
+    },
+    "by_kind": {
+     "quadruped": {
+      "root": {
+       "y": [
+        [
+         0,
+         0
+        ],
+        [
+         1,
+         0.32,
+         "in_out"
+        ]
+       ],
+       "rotate": [
+        [
+         0,
+         0
+        ],
+        [
+         1,
+         12,
+         "in_out"
+        ]
+       ]
+      },
+      "arm_upper_l": {
+       "rotate": [
+        [
+         0,
+         0
+        ],
+        [
+         1,
+         14,
+         "in_out"
+        ]
+       ]
+      },
+      "arm_upper_r": {
+       "rotate": [
+        [
+         0,
+         0
+        ],
+        [
+         1,
+         12,
+         "in_out"
+        ]
+       ]
+      },
+      "arm_lower_l": {
+       "rotate": [
+        [
+         0,
+         0
+        ],
+        [
+         1,
+         -100,
+         "in_out"
+        ]
+       ]
+      },
+      "arm_lower_r": {
+       "rotate": [
+        [
+         0,
+         0
+        ],
+        [
+         1,
+         -98,
+         "in_out"
+        ]
+       ]
+      },
+      "leg_upper_l": {
+       "rotate": [
+        [
+         0,
+         0
+        ],
+        [
+         1,
+         -6
+        ]
+       ]
+      },
+      "leg_upper_r": {
+       "rotate": [
+        [
+         0,
+         0
+        ],
+        [
+         1,
+         -6
+        ]
+       ]
+      },
+      "leg_lower_l": {
+       "rotate": [
+        [
+         0,
+         0
+        ],
+        [
+         1,
+         8
+        ]
+       ]
+      },
+      "leg_lower_r": {
+       "rotate": [
+        [
+         0,
+         0
+        ],
+        [
+         1,
+         8
+        ]
+       ]
+      },
+      "foot_l": {
+       "rotate": [
+        [
+         0,
+         0
+        ],
+        [
+         1,
+         0
+        ]
+       ]
+      },
+      "foot_r": {
+       "rotate": [
+        [
+         0,
+         0
+        ],
+        [
+         1,
+         0
+        ]
+       ]
+      },
+      "chest": {
+       "rotate": [
+        [
+         0,
+         0
+        ],
+        [
+         1,
+         0
+        ]
+       ]
+      },
+      "neck": {
+       "rotate": [
+        [
+         0,
+         0
+        ],
+        [
+         1,
+         -12
+        ]
+       ]
+      },
+      "head": {
+       "rotate": [
+        [
+         0,
+         0
+        ],
+        [
+         1,
+         -6
+        ]
+       ]
+      }
+     }
+    }
+   }
+  },
+  "laugh": {
+   "description": "laughs out loud: happy squinting eyes, raised brows, the mouth wide open, the head tipped back and the body shaking with each ha; a person leans back and holds its belly with both hands, feet planted; a four-legged animal lifts its head with its mouth open, chest bobbing and tail wagging; a bird throws its head back with its beak open, rocking; a fish wiggles with its mouth open; a snake rears its head back, mouth open, swaying (loops while the beat lasts)",
+   "needs": "none",
+   "aliases": [
+    "laughs",
+    "laughing",
+    "giggle",
+    "chuckle",
+    "lol"
+   ],
+   "demo": {},
+   "clip": {
+    "kind": "cycle",
+    "length": 0.9,
+    "blend": 0.3,
+    "for": [
+     "biped",
+     "quadruped",
+     "bird",
+     "fish",
+     "snake"
+    ],
+    "channels": {
+     "eye_l": {
+      "swap": "happy"
+     },
+     "eye_r": {
+      "swap": "happy"
+     },
+     "brow_l": {
+      "swap": "raised"
+     },
+     "brow_r": {
+      "swap": "raised"
+     },
+     "mouth": {
+      "swap": "open",
+      "scale_y": "1 + 0.25*amp*abs(sin(tau*p*1.5))"
+     },
+     "jaw": {
+      "swap": "open"
+     },
+     "head": {
+      "rotate": "-8 - 3*amp*abs(sin(tau*p*1.5))"
+     }
+    },
+    "by_kind": {
+     "biped": {
+      "chest": {
+       "rotate": "-6 - 3*amp*abs(sin(tau*p*1.5))",
+       "scale": "1 + 0.03*amp*abs(sin(tau*p*1.5))"
+      },
+      "neck": {
+       "rotate": "-4"
+      },
+      "head": {
+       "rotate": "-10 - 4*amp*abs(sin(tau*p*1.5))"
+      },
+      "arm_upper_r": {
+       "rotate": "6",
+       "y": "-3px*amp*abs(sin(tau*p*1.5))"
+      },
+      "arm_lower_r": {
+       "rotate": "-100"
+      },
+      "hand_r": {
+       "rotate": "-10"
+      },
+      "arm_upper_l": {
+       "rotate": "10",
+       "y": "-3px*amp*abs(sin(tau*p*1.5))"
+      },
+      "arm_lower_l": {
+       "rotate": "-96"
+      },
+      "hand_l": {
+       "rotate": "-10"
+      }
+     },
+     "quadruped": {
+      "chest": {
+       "rotate": "-2 - 2*amp*abs(sin(tau*p*1.5))",
+       "scale": "1 + 0.03*amp*abs(sin(tau*p*1.5))"
+      },
+      "neck": {
+       "rotate": "-14"
+      },
+      "head": {
+       "rotate": "-12 - 5*amp*abs(sin(tau*p*1.5))"
+      },
+      "tail_1": {
+       "rotate": "-20 + 18*amp*sin(tau*p*3)"
+      },
+      "ear_l": {
+       "rotate": "6*amp*abs(sin(tau*p*1.5))"
+      },
+      "ear_r": {
+       "rotate": "6*amp*abs(sin(tau*p*1.5 + 0.3))"
+      }
+     },
+     "bird": {
+      "neck": {
+       "rotate": "-14"
+      },
+      "head": {
+       "rotate": "-16 - 5*amp*abs(sin(tau*p*1.5))"
+      },
+      "root": {
+       "rotate": "-3*amp*abs(sin(tau*p*1.5))"
+      },
+      "tail_1": {
+       "rotate": "8*amp*abs(sin(tau*p*1.5))"
+      }
+     },
+     "fish": {
+      "root": {
+       "rotate": "-6 - 4*amp*abs(sin(tau*p*1.5))"
+      },
+      "tail_1": {
+       "rotate": "14*amp*sin(tau*p*3)"
+      },
+      "tail_2": {
+       "rotate": "16*amp*sin(tau*p*3 - 0.5)"
+      },
+      "fin_l": {
+       "rotate": "16*amp*sin(tau*p*3)"
+      },
+      "fin_r": {
+       "rotate": "-16*amp*sin(tau*p*3)"
+      }
+     },
+     "snake": {
+      "neck": {
+       "rotate": "-14 - 4*amp*abs(sin(tau*p*1.5))"
+      },
+      "head": {
+       "rotate": "-12 - 5*amp*abs(sin(tau*p*1.5))"
+      },
+      "tail_1": {
+       "rotate": "4*amp*sin(tau*p)"
+      },
+      "tail_2": {
+       "rotate": "6*amp*sin(tau*(p - 0.2))"
+      },
+      "tail_3": {
+       "rotate": "7*amp*sin(tau*(p - 0.4))"
+      }
+     }
+    },
+    "contacts": {
+     "foot_l": [
+      [
+       0,
+       1
+      ]
+     ],
+     "foot_r": [
+      [
+       0,
+       1
+      ]
+     ]
+    }
+   }
+  },
+  "lie_down": {
+   "description": "lies down and stays lying: a person sits down on the ground, then lies back flat on their back; a quadruped folds its hind legs and settles on its belly, forelegs stretched forward, head up; a bird folds its legs and settles on its belly",
+   "needs": "none",
+   "aliases": [
+    "lie",
+    "lay_down",
+    "lie_flat"
+   ],
+   "clip": {
+    "kind": "once",
+    "length": 2.4,
+    "hold": true,
+    "blend": 0.2,
+    "for": [
+     "biped",
+     "quadruped",
+     "bird"
+    ],
+    "channels": {
+     "root": {
+      "y": [
+       [
+        0,
+        0
+       ],
+       [
+        1,
+        0.1
+       ]
+      ]
+     }
+    },
+    "by_kind": {
+     "biped": {
+      "root": {
+       "y": [
+        [
+         0,
+         0
+        ],
+        [
+         0.4,
+         0.78,
+         "in_out"
+        ],
+        [
+         0.75,
+         0.72,
+         "in_out"
+        ],
+        [
+         1,
+         0.72
+        ]
+       ],
+       "rotate": [
+        [
+         0,
+         0
+        ],
+        [
+         0.4,
+         -6,
+         "in_out"
+        ],
+        [
+         0.75,
+         -90,
+         "in_out"
+        ],
+        [
+         1,
+         -90
+        ]
+       ]
+      },
+      "leg_upper_l": {
+       "rotate": [
+        [
+         0,
+         0
+        ],
+        [
+         0.4,
+         -82,
+         "in_out"
+        ],
+        [
+         0.75,
+         -4,
+         "in_out"
+        ],
+        [
+         1,
+         -4
+        ]
+       ]
+      },
+      "leg_upper_r": {
+       "rotate": [
+        [
+         0,
+         0
+        ],
+        [
+         0.4,
+         -86,
+         "in_out"
+        ],
+        [
+         0.75,
+         -6,
+         "in_out"
+        ],
+        [
+         1,
+         -6
+        ]
+       ]
+      },
+      "leg_lower_l": {
+       "rotate": [
+        [
+         0,
+         0
+        ],
+        [
+         0.4,
+         70,
+         "in_out"
+        ],
+        [
+         0.75,
+         6,
+         "in_out"
+        ],
+        [
+         1,
+         6
+        ]
+       ]
+      },
+      "leg_lower_r": {
+       "rotate": [
+        [
+         0,
+         0
+        ],
+        [
+         0.4,
+         74,
+         "in_out"
+        ],
+        [
+         0.75,
+         8,
+         "in_out"
+        ],
+        [
+         1,
+         8
+        ]
+       ]
+      },
+      "chest": {
+       "rotate": [
+        [
+         0,
+         0
+        ],
+        [
+         0.4,
+         12,
+         "in_out"
+        ],
+        [
+         0.75,
+         0,
+         "in_out"
+        ],
+        [
+         1,
+         0
+        ]
+       ]
+      },
+      "arm_upper_l": {
+       "rotate": [
+        [
+         0,
+         0
+        ],
+        [
+         0.4,
+         24,
+         "in_out"
+        ],
+        [
+         0.75,
+         4,
+         "in_out"
+        ],
+        [
+         1,
+         4
+        ]
+       ]
+      },
+      "arm_upper_r": {
+       "rotate": [
+        [
+         0,
+         0
+        ],
+        [
+         0.4,
+         28,
+         "in_out"
+        ],
+        [
+         0.75,
+         6,
+         "in_out"
+        ],
+        [
+         1,
+         6
+        ]
+       ]
+      },
+      "arm_lower_l": {
+       "rotate": [
+        [
+         0,
+         0
+        ],
+        [
+         0.4,
+         -10,
+         "in_out"
+        ],
+        [
+         1,
+         0
+        ]
+       ]
+      },
+      "arm_lower_r": {
+       "rotate": [
+        [
+         0,
+         0
+        ],
+        [
+         0.4,
+         -12,
+         "in_out"
+        ],
+        [
+         1,
+         0
+        ]
+       ]
+      },
+      "head": {
+       "rotate": [
+        [
+         0,
+         0
+        ],
+        [
+         0.4,
+         6,
+         "in_out"
+        ],
+        [
+         0.75,
+         4,
+         "in_out"
+        ],
+        [
+         1,
+         4
+        ]
+       ]
+      }
+     },
+     "quadruped": {
+      "root": {
+       "y": [
+        [
+         0,
+         0
+        ],
+        [
+         0.7,
+         0.62,
+         "in_out"
+        ],
+        [
+         1,
+         0.62
+        ]
+       ],
+       "rotate": [
+        [
+         0,
+         0
+        ],
+        [
+         0.35,
+         -4,
+         "in_out"
+        ],
+        [
+         0.7,
+         0,
+         "in_out"
+        ],
+        [
+         1,
+         0
+        ]
+       ]
+      },
+      "arm_upper_l": {
+       "rotate": [
+        [
+         0,
+         0
+        ],
+        [
+         0.7,
+         -48,
+         "in_out"
+        ],
+        [
+         1,
+         -48
+        ]
+       ]
+      },
+      "arm_upper_r": {
+       "rotate": [
+        [
+         0,
+         0
+        ],
+        [
+         0.7,
+         -44,
+         "in_out"
+        ],
+        [
+         1,
+         -44
+        ]
+       ]
+      },
+      "arm_lower_l": {
+       "rotate": [
+        [
+         0,
+         0
+        ],
+        [
+         0.7,
+         -44,
+         "in_out"
+        ],
+        [
+         1,
+         -44
+        ]
+       ]
+      },
+      "arm_lower_r": {
+       "rotate": [
+        [
+         0,
+         0
+        ],
+        [
+         0.7,
+         -46,
+         "in_out"
+        ],
+        [
+         1,
+         -46
+        ]
+       ]
+      },
+      "leg_upper_l": {
+       "rotate": [
+        [
+         0,
+         0
+        ],
+        [
+         0.7,
+         -70,
+         "in_out"
+        ],
+        [
+         1,
+         -70
+        ]
+       ]
+      },
+      "leg_upper_r": {
+       "rotate": [
+        [
+         0,
+         0
+        ],
+        [
+         0.7,
+         -66,
+         "in_out"
+        ],
+        [
+         1,
+         -66
+        ]
+       ]
+      },
+      "leg_lower_l": {
+       "rotate": [
+        [
+         0,
+         0
+        ],
+        [
+         0.7,
+         130,
+         "in_out"
+        ],
+        [
+         1,
+         130
+        ]
+       ]
+      },
+      "leg_lower_r": {
+       "rotate": [
+        [
+         0,
+         0
+        ],
+        [
+         0.7,
+         126,
+         "in_out"
+        ],
+        [
+         1,
+         126
+        ]
+       ]
+      },
+      "neck": {
+       "rotate": [
+        [
+         0,
+         0
+        ],
+        [
+         0.5,
+         10,
+         "in_out"
+        ],
+        [
+         0.85,
+         -4,
+         "in_out"
+        ],
+        [
+         1,
+         -4
+        ]
+       ]
+      },
+      "tail_1": {
+       "rotate": [
+        [
+         0,
+         0
+        ],
+        [
+         0.7,
+         -45,
+         "in_out"
+        ],
+        [
+         1,
+         -45
+        ]
+       ]
+      }
+     },
+     "bird": {
+      "root": {
+       "y": [
+        [
+         0,
+         0
+        ],
+        [
+         0.7,
+         0.5,
+         "in_out"
+        ],
+        [
+         1,
+         0.5
+        ]
+       ],
+       "rotate": [
+        [
+         0,
+         0
+        ],
+        [
+         0.7,
+         0
+        ]
+       ]
+      },
+      "leg_upper_l": {
+       "rotate": [
+        [
+         0,
+         0
+        ],
+        [
+         0.7,
+         -60,
+         "in_out"
+        ],
+        [
+         1,
+         -60
+        ]
+       ]
+      },
+      "leg_upper_r": {
+       "rotate": [
+        [
+         0,
+         0
+        ],
+        [
+         0.7,
+         -60,
+         "in_out"
+        ],
+        [
+         1,
+         -60
+        ]
+       ]
+      },
+      "leg_lower_l": {
+       "rotate": [
+        [
+         0,
+         0
+        ],
+        [
+         0.7,
+         110,
+         "in_out"
+        ],
+        [
+         1,
+         110
+        ]
+       ]
+      },
+      "leg_lower_r": {
+       "rotate": [
+        [
+         0,
+         0
+        ],
+        [
+         0.7,
+         110,
+         "in_out"
+        ],
+        [
+         1,
+         110
+        ]
+       ]
+      },
+      "neck": {
+       "rotate": [
+        [
+         0,
+         0
+        ],
+        [
+         0.7,
+         6,
+         "in_out"
+        ],
+        [
+         1,
+         6
+        ]
+       ]
+      },
+      "tail_1": {
+       "rotate": [
+        [
+         0,
+         0
+        ],
+        [
+         0.7,
+         -6,
+         "in_out"
+        ],
+        [
+         1,
+         -6
+        ]
+       ]
+      }
+     }
+    }
+   },
+   "demo": {}
+  },
+  "open": {
+   "description": "opens something: a hand takes the top (a lid, a flap) and lifts it toward itself; a quadruped noses the top with its muzzle; a bird pecks at it; the thing then shows its own drawn open state (none drawn: a note, it stays as it is)",
+   "needs": "target",
+   "target_part": {
+    "*": ""
+   },
+   "params": {
+    "pace": "normal"
+   },
+   "bodies": {
+    "biped": {
+     "steps": [
+      {
+       "who": "$target",
+       "state": "closed",
+       "length": 0.2
+      },
+      {
+       "do": "reach",
+       "to": {
+        "id": "$target",
+        "part": "$part",
+        "point": "top"
+       },
+       "pace": "$pace",
+       "hand": "$hand",
+       "main": true
+      },
+      {
+       "do": "reach",
+       "to": {
+        "ahead": 0.4,
+        "up": -0.2
+       },
+       "pace": "$pace",
+       "hand": "$hand"
+      },
+      {
+       "who": "$target",
+       "state": "open",
+       "start": "with_previous"
+      }
+     ],
+     "demo": {
+      "target": "wrapped_gift"
+     }
+    },
+    "quadruped": {
+     "steps": [
+      {
+       "who": "$target",
+       "state": "closed",
+       "length": 0.2
+      },
+      {
+       "do": "reach",
+       "with": "mouth",
+       "to": {
+        "id": "$target",
+        "part": "$part",
+        "point": "top"
+       },
+       "then": "nuzzle",
+       "repeats": 2,
+       "pace": "$pace",
+       "main": true
+      },
+      {
+       "who": "$target",
+       "state": "open"
+      }
+     ],
+     "demo": {
+      "target": "wrapped_gift"
+     }
+    },
+    "bird": {
+     "steps": [
+      {
+       "who": "$target",
+       "state": "closed",
+       "length": 0.2
+      },
+      {
+       "do": "reach",
+       "with": "mouth",
+       "to": {
+        "id": "$target",
+        "part": "$part"
+       },
+       "then": "peck",
+       "repeats": 2,
+       "pace": "$pace",
+       "main": true
+      },
+      {
+       "who": "$target",
+       "state": "open"
+      }
+     ],
+     "demo": {
+      "target": "oyster"
+     }
+    }
+   },
+   "demo": {
+    "target": "wrapped_gift"
+   }
+  },
+  "pat": {
+   "description": "pats someone lightly a few times with a flat hand: an animal on the head, a person on the shoulder",
+   "needs": "target",
+   "target_part": {
+    "biped": "arm_upper_r",
+    "*": "head"
+   },
+   "params": {
+    "repeats": 3,
+    "pace": "normal",
+    "hand": "near"
+   },
+   "bodies": {
+    "biped": {
+     "steps": [
+      {
+       "do": "reach",
+       "to": {
+        "id": "$target",
+        "part": "$part",
+        "point": "top"
+       },
+       "then": "pat",
+       "repeats": "$repeats",
+       "pace": "$pace",
+       "hand": "$hand"
+      }
+     ]
+    }
+   },
+   "demo": {
+    "target": "dog"
+   },
+   "aliases": [
+    "pat on the head",
+    "pat on the back"
+   ]
+  },
+  "peck": {
+   "description": "pecks at something small with its beak (food, a seed, the ground), several quick pecks",
+   "needs": "target",
+   "target_part": {
+    "*": ""
+   },
+   "params": {
+    "repeats": 4,
+    "pace": "normal"
+   },
+   "bodies": {
+    "bird": {
+     "steps": [
+      {
+       "do": "reach",
+       "with": "mouth",
+       "to": {
+        "id": "$target",
+        "part": "$part"
+       },
+       "then": "peck",
+       "repeats": "$repeats",
+       "pace": "$pace"
+      }
+     ]
+    }
+   },
+   "demo": {
+    "target": "cherries"
+   }
+  },
+  "pet": {
+   "description": "pets another creature gently: a hand strokes its head; a quadruped nuzzles it with its muzzle; a bird nuzzles it with its beak (beak to beak, or a hand)",
+   "needs": "target",
+   "target_part": {
+    "*": "head"
+   },
+   "params": {
+    "repeats": 3,
+    "pace": "normal"
+   },
+   "bodies": {
+    "biped": {
+     "steps": [
+      {
+       "do": "reach",
+       "to": {
+        "id": "$target",
+        "part": "$part",
+        "point": "top"
+       },
+       "then": "stroke",
+       "repeats": "$repeats",
+       "pace": "$pace",
+       "hand": "$hand"
+      }
+     ]
+    },
+    "quadruped": {
+     "target_part": {
+      "biped": "leg_lower_r",
+      "*": "head"
+     },
+     "steps": [
+      {
+       "do": "reach",
+       "with": "mouth",
+       "to": {
+        "id": "$target",
+        "part": "$part"
+       },
+       "then": "nuzzle",
+       "repeats": "$repeats",
+       "pace": "$pace"
+      }
+     ],
+     "demo": {
+      "target": "person"
+     }
+    },
+    "bird": {
+     "target_part": {
+      "biped": "hand_r",
+      "*": ""
+     },
+     "steps": [
+      {
+       "do": "reach",
+       "with": "mouth",
+       "to": {
+        "id": "$target",
+        "part": "$part"
+       },
+       "then": "nuzzle",
+       "repeats": "$repeats",
+       "pace": "$pace"
+      }
+     ],
+     "demo": {
+      "target": "bird"
+     }
+    }
+   },
+   "demo": {
+    "target": "dog"
+   }
+  },
+  "pick_up": {
+   "description": "picks something up off the ground: walks to it, bends down and grips it (a hand; a quadruped or bird takes it in its mouth / beak), then lifts it up in front of itself and holds it",
+   "needs": "prop",
+   "target_part": {
+    "*": ""
+   },
+   "params": {
+    "hand": "near"
+   },
+   "aliases": [
+    "pickup",
+    "pick",
+    "lift up",
+    "take"
+   ],
+   "bodies": {
+    "biped": {
+     "steps": [
+      {
+       "do": "walk",
+       "to": "$what",
+       "gap": "reach"
+      },
+      {
+       "do": "reach",
+       "to": {
+        "id": "$what"
+       },
+       "grip": true,
+       "hand": "$hand",
+       "main": true
+      },
+      {
+       "do": "reach",
+       "to": {
+        "ahead": 0.35,
+        "up": -0.15
+       },
+       "hand": "$hand"
+      }
+     ]
+    },
+    "quadruped": {
+     "steps": [
+      {
+       "do": "walk",
+       "to": "$what",
+       "gap": "reach"
+      },
+      {
+       "do": "reach",
+       "with": "mouth",
+       "to": {
+        "id": "$what"
+       },
+       "grip": true,
+       "main": true
+      },
+      {
+       "do": "reach",
+       "with": "mouth",
+       "to": {
+        "ahead": 0.65,
+        "up": 0.1
+       }
+      }
+     ],
+     "demo": {
+      "prop": "tennis"
+     }
+    },
+    "bird": {
+     "steps": [
+      {
+       "do": "walk",
+       "to": "$what",
+       "gap": "reach"
+      },
+      {
+       "do": "reach",
+       "with": "mouth",
+       "to": {
+        "id": "$what"
+       },
+       "grip": true,
+       "main": true
+      },
+      {
+       "do": "reach",
+       "with": "mouth",
+       "to": {
+        "ahead": 0.85,
+        "up": 0.3
+       }
+      }
+     ],
+     "demo": {
+      "prop": "strawberry"
+     }
+    }
+   },
+   "demo": {
+    "prop": "package"
+   }
+  },
+  "pull": {
+   "description": "pulls something toward itself along the ground: grips it at arm's length (a dog / bird with its mouth / beak) and draws it back, sliding on its ground, then lets go",
+   "needs": "prop",
+   "params": {
+    "pace": "slow"
+   },
+   "bodies": {
+    "biped": {
+     "steps": [
+      {
+       "do": "walk",
+       "to": "$what",
+       "gap": "reach",
+       "fetch": true
+      },
+      {
+       "do": "reach",
+       "to": {
+        "id": "$what"
+       },
+       "grip": "slide",
+       "hand": "$hand",
+       "fetch": true
+      },
+      {
+       "do": "reach",
+       "to": {
+        "ahead": 0.5
+       },
+       "pace": "$pace",
+       "hand": "$hand",
+       "main": true
+      },
+      {
+       "do": "reach",
+       "to": {
+        "ahead": 0.5
+       },
+       "release": "place",
+       "hand": "$hand",
+       "length": 0.2
+      }
+     ],
+     "demo": {
+      "prop": "shopping_cart"
+     }
+    },
+    "quadruped": {
+     "steps": [
+      {
+       "do": "walk",
+       "to": "$what",
+       "gap": "reach",
+       "fetch": true
+      },
+      {
+       "do": "reach",
+       "with": "mouth",
+       "to": {
+        "id": "$what"
+       },
+       "grip": "slide",
+       "fetch": true
+      },
+      {
+       "do": "reach",
+       "with": "mouth",
+       "to": {
+        "ahead": 0.5
+       },
+       "pace": "$pace",
+       "main": true
+      },
+      {
+       "do": "reach",
+       "with": "mouth",
+       "to": {
+        "ahead": 0.5
+       },
+       "release": "place",
+       "length": 0.2
+      }
+     ],
+     "demo": {
+      "prop": "teddy_bear"
+     }
+    }
+   },
+   "demo": {
+    "prop": "shopping_cart"
+   },
+   "aliases": [
+    "tug",
+    "drag",
+    "haul"
+   ]
+  },
+  "push": {
+   "description": "pushes something along the ground: steps up to it, puts both hands on its near side and walks on pushing it (it slides on its ground, hands kept on it), then lets go",
+   "needs": "target",
+   "target_part": {
+    "*": ""
+   },
+   "params": {
+    "hand": "both",
+    "times": 1
+   },
+   "bodies": {
+    "biped": {
+     "steps": [
+      {
+       "do": "walk",
+       "to": "$target",
+       "gap": "touch"
+      },
+      {
+       "do": "reach",
+       "to": {
+        "id": "$target",
+        "part": "$part"
+       },
+       "hand": "$hand",
+       "grip": "slide"
+      },
+      {
+       "do": "walk",
+       "times": "$times",
+       "main": true
+      },
+      {
+       "do": "reach",
+       "to": {
+        "ahead": 0.8
+       },
+       "hand": "$hand",
+       "release": "place"
+      }
+     ]
+    }
+   },
+   "demo": {
+    "target": "shopping_cart"
+   }
+  },
+  "put_down": {
+   "description": "puts down what it holds, gently, on the ground in front of itself and lets go (it stays there): a hand lowers it with a crouch; a quadruped or bird lowers its head and sets down what it carries in its mouth / beak. Not holding it yet: walks to it and takes it first.",
+   "needs": "prop",
+   "params": {},
+   "aliases": [
+    "set_down",
+    "place_down"
+   ],
+   "bodies": {
+    "biped": {
+     "steps": [
+      {
+       "do": "walk",
+       "to": "$what",
+       "gap": "reach",
+       "fetch": true
+      },
+      {
+       "do": "reach",
+       "to": {
+        "id": "$what"
+       },
+       "grip": true,
+       "hand": "$hand",
+       "fetch": true
+      },
+      {
+       "do": "reach",
+       "to": {
+        "ahead": 0.6,
+        "ground": true
+       },
+       "release": "place",
+       "hand": "$hand",
+       "main": true
+      }
+     ]
+    },
+    "quadruped": {
+     "steps": [
+      {
+       "do": "walk",
+       "to": "$what",
+       "gap": "reach",
+       "fetch": true
+      },
+      {
+       "do": "reach",
+       "with": "mouth",
+       "to": {
+        "id": "$what"
+       },
+       "grip": true,
+       "fetch": true
+      },
+      {
+       "do": "reach",
+       "with": "mouth",
+       "to": {
+        "ahead": 0.5,
+        "ground": true
+       },
+       "release": "place",
+       "main": true
+      }
+     ],
+     "demo": {
+      "prop": "red_apple"
+     }
+    },
+    "bird": {
+     "steps": [
+      {
+       "do": "walk",
+       "to": "$what",
+       "gap": "reach",
+       "fetch": true
+      },
+      {
+       "do": "reach",
+       "with": "mouth",
+       "to": {
+        "id": "$what"
+       },
+       "grip": true,
+       "fetch": true
+      },
+      {
+       "do": "reach",
+       "with": "mouth",
+       "to": {
+        "ahead": 0.8,
+        "ground": true
+       },
+       "release": "place",
+       "main": true
+      }
+     ],
+     "demo": {
+      "prop": "strawberry"
+     }
+    }
+   },
+   "demo": {
+    "prop": "package",
+    "holds": "actor"
+   }
+  },
+  "shake_hands": {
+   "description": "shakes hands with a partner: both reach out, the right hands meet between them at chest height and pump up and down a few times (people; a dog's paw shake puts the person's hand over the dog's face in side view)",
+   "needs": "partner",
+   "target_part": {
+    "*": "hand_r"
+   },
+   "params": {
+    "repeats": 3,
+    "pace": "normal",
+    "hand": "near"
+   },
+   "aliases": [
+    "handshake",
+    "shake hand"
+   ],
+   "bodies": {
+    "biped": {
+     "target_part": {
+      "biped": "hand_r",
+      "*": ""
+     },
+     "steps": [
+      {
+       "do": "walk",
+       "to": "$target",
+       "gap": "reach"
+      },
+      {
+       "do": "reach",
+       "to": {
+        "id": "$target",
+        "part": "$part"
+       },
+       "meet": "chest",
+       "then": "shake",
+       "repeats": "$repeats",
+       "pace": "$pace",
+       "hand": "$hand",
+       "main": true
+      },
+      {
+       "who": "$target",
+       "do": "reach",
+       "to": {
+        "id": "$actor",
+        "part": "hand_r"
+       },
+       "meet": "chest",
+       "then": "shake",
+       "repeats": "$repeats",
+       "pace": "$pace",
+       "start": "with_previous"
+      }
+     ]
+    }
+   },
+   "demo": {
+    "target": "person"
+   }
+  },
+  "shrug": {
+   "description": "shrugs (I don't know / who cares): shoulders rise toward the ears, both forearms come forward and out with the palms turned up, the head tilts back a little, then everything drops back",
+   "needs": "none",
+   "aliases": [
+    "shrugs",
+    "shrug_shoulders"
+   ],
+   "demo": {},
+   "clip": {
+    "kind": "once",
+    "length": 2.0,
+    "for": [
+     "biped"
+    ],
+    "channels": {
+     "arm_upper_r": {
+      "y": [
+       [
+        0,
+        0
+       ],
+       [
+        0.2,
+        "-8px",
+        "out"
+       ],
+       [
+        0.8,
+        "-8px"
+       ],
+       [
+        1,
+        0,
+        "in_out"
+       ]
+      ]
+     },
+     "arm_upper_l": {
+      "y": [
+       [
+        0,
+        0
+       ],
+       [
+        0.2,
+        "-8px",
+        "out"
+       ],
+       [
+        0.8,
+        "-8px"
+       ],
+       [
+        1,
+        0,
+        "in_out"
+       ]
+      ]
+     },
+     "hand_r": {
+      "rotate": [
+       [
+        0,
+        0
+       ],
+       [
+        0.2,
+        -60,
+        "out"
+       ],
+       [
+        0.8,
+        -60
+       ],
+       [
+        1,
+        0,
+        "in_out"
+       ]
+      ],
+      "ahead": 0.13,
+      "up": -0.17,
+      "reach": [
+       [
+        0,
+        0
+       ],
+       [
+        0.2,
+        1,
+        "out"
+       ],
+       [
+        0.8,
+        1
+       ],
+       [
+        1,
+        0,
+        "in_out"
+       ]
+      ]
+     },
+     "hand_l": {
+      "rotate": [
+       [
+        0,
+        0
+       ],
+       [
+        0.2,
+        -40,
+        "out"
+       ],
+       [
+        0.8,
+        -40
+       ],
+       [
+        1,
+        0,
+        "in_out"
+       ]
+      ],
+      "ahead": 0.2,
+      "up": -0.14,
+      "reach": [
+       [
+        0,
+        0
+       ],
+       [
+        0.2,
+        1,
+        "out"
+       ],
+       [
+        0.8,
+        1
+       ],
+       [
+        1,
+        0,
+        "in_out"
+       ]
+      ]
+     },
+     "neck": {
+      "y": [
+       [
+        0,
+        0
+       ],
+       [
+        0.2,
+        "8px",
+        "out"
+       ],
+       [
+        0.8,
+        "8px"
+       ],
+       [
+        1,
+        0,
+        "in_out"
+       ]
+      ],
+      "rotate": [
+       [
+        0,
+        0
+       ],
+       [
+        0.2,
+        -3,
+        "out"
+       ],
+       [
+        0.8,
+        -3
+       ],
+       [
+        1,
+        0,
+        "in_out"
+       ]
+      ]
+     },
+     "head": {
+      "rotate": [
+       [
+        0,
+        0
+       ],
+       [
+        0.2,
+        -10,
+        "out"
+       ],
+       [
+        0.8,
+        -10
+       ],
+       [
+        1,
+        0,
+        "in_out"
+       ]
+      ]
+     }
+    },
+    "contacts": {
+     "foot_l": [
+      [
+       0,
+       1
+      ]
+     ],
+     "foot_r": [
+      [
+       0,
+       1
+      ]
+     ]
+    }
+   }
+  },
+  "sit": {
+   "description": "sits down where it stands and stays seated: a person sits on the ground, knees up, hands down at its sides; a dog sits on its haunches, front legs straight; a bird settles low on its feet (the pose holds until the next beat)",
+   "needs": "none",
+   "aliases": [
+    "sit_down",
+    "sits"
+   ],
+   "clip": {
+    "kind": "once",
+    "length": 1.2,
+    "hold": true,
+    "for": [
+     "biped",
+     "quadruped",
+     "bird"
+    ],
+    "channels": {
+     "head": {
+      "rotate": [
+       [
+        0,
+        0
+       ],
+       [
+        1,
+        0
+       ]
+      ]
+     }
+    },
+    "by_kind": {
+     "biped": {
+      "root": {
+       "y": [
+        [
+         0,
+         0
+        ],
+        [
+         0.7,
+         0.5,
+         "in_out"
+        ],
+        [
+         1,
+         0.5
+        ]
+       ],
+       "rotate": [
+        [
+         0,
+         0
+        ],
+        [
+         1,
+         0
+        ]
+       ],
+       "x": [
+        [
+         0,
+         0
+        ],
+        [
+         0.7,
+         -0.36,
+         "in_out"
+        ],
+        [
+         1,
+         -0.38
+        ]
+       ]
+      },
+      "chest": {
+       "rotate": [
+        [
+         0,
+         0
+        ],
+        [
+         0.5,
+         8
+        ],
+        [
+         1,
+         -6,
+         "in_out"
+        ]
+       ]
+      },
+      "head": {
+       "rotate": [
+        [
+         0,
+         0
+        ],
+        [
+         1,
+         4
+        ]
+       ]
+      },
+      "leg_upper_l": {
+       "rotate": [
+        [
+         0,
+         0
+        ],
+        [
+         0.7,
+         -125,
+         "in_out"
+        ],
+        [
+         1,
+         -128
+        ]
+       ]
+      },
+      "leg_upper_r": {
+       "rotate": [
+        [
+         0,
+         0
+        ],
+        [
+         0.7,
+         -120,
+         "in_out"
+        ],
+        [
+         1,
+         -124
+        ]
+       ]
+      },
+      "leg_lower_l": {
+       "rotate": [
+        [
+         0,
+         0
+        ],
+        [
+         0.7,
+         85,
+         "in_out"
+        ],
+        [
+         1,
+         86
+        ]
+       ]
+      },
+      "leg_lower_r": {
+       "rotate": [
+        [
+         0,
+         0
+        ],
+        [
+         0.7,
+         80,
+         "in_out"
+        ],
+        [
+         1,
+         82
+        ]
+       ]
+      },
+      "foot_l": {
+       "rotate": [
+        [
+         0,
+         0
+        ],
+        [
+         0.7,
+         40,
+         "in_out"
+        ],
+        [
+         1,
+         42
+        ]
+       ]
+      },
+      "foot_r": {
+       "rotate": [
+        [
+         0,
+         0
+        ],
+        [
+         0.7,
+         40,
+         "in_out"
+        ],
+        [
+         1,
+         42
+        ]
+       ]
+      },
+      "arm_upper_l": {
+       "rotate": [
+        [
+         0,
+         0
+        ],
+        [
+         0.7,
+         30,
+         "in_out"
+        ],
+        [
+         1,
+         32
+        ]
+       ]
+      },
+      "arm_upper_r": {
+       "rotate": [
+        [
+         0,
+         0
+        ],
+        [
+         0.7,
+         28,
+         "in_out"
+        ],
+        [
+         1,
+         30
+        ]
+       ]
+      },
+      "arm_lower_l": {
+       "rotate": [
+        [
+         0,
+         0
+        ],
+        [
+         1,
+         -8
+        ]
+       ]
+      },
+      "arm_lower_r": {
+       "rotate": [
+        [
+         0,
+         0
+        ],
+        [
+         1,
+         -8
+        ]
+       ]
+      }
+     },
+     "quadruped": {
+      "root": {
+       "y": [
+        [
+         0,
+         0
+        ],
+        [
+         0.7,
+         0.25,
+         "in_out"
+        ],
+        [
+         1,
+         0.25
+        ]
+       ],
+       "rotate": [
+        [
+         0,
+         0
+        ],
+        [
+         0.7,
+         -28,
+         "in_out"
+        ],
+        [
+         1,
+         -28
+        ]
+       ]
+      },
+      "leg_upper_l": {
+       "rotate": [
+        [
+         0,
+         0
+        ],
+        [
+         0.7,
+         -40,
+         "in_out"
+        ],
+        [
+         1,
+         -40
+        ]
+       ]
+      },
+      "leg_upper_r": {
+       "rotate": [
+        [
+         0,
+         0
+        ],
+        [
+         0.7,
+         -42,
+         "in_out"
+        ],
+        [
+         1,
+         -42
+        ]
+       ]
+      },
+      "leg_lower_l": {
+       "rotate": [
+        [
+         0,
+         0
+        ],
+        [
+         0.7,
+         110,
+         "in_out"
+        ],
+        [
+         1,
+         110
+        ]
+       ]
+      },
+      "leg_lower_r": {
+       "rotate": [
+        [
+         0,
+         0
+        ],
+        [
+         0.7,
+         112,
+         "in_out"
+        ],
+        [
+         1,
+         112
+        ]
+       ]
+      },
+      "foot_l": {
+       "rotate": [
+        [
+         0,
+         0
+        ],
+        [
+         0.7,
+         -40,
+         "in_out"
+        ],
+        [
+         1,
+         -40
+        ]
+       ]
+      },
+      "foot_r": {
+       "rotate": [
+        [
+         0,
+         0
+        ],
+        [
+         0.7,
+         -40,
+         "in_out"
+        ],
+        [
+         1,
+         -40
+        ]
+       ]
+      },
+      "arm_upper_l": {
+       "rotate": [
+        [
+         0,
+         0
+        ],
+        [
+         0.7,
+         28,
+         "in_out"
+        ],
+        [
+         1,
+         28
+        ]
+       ]
+      },
+      "arm_upper_r": {
+       "rotate": [
+        [
+         0,
+         0
+        ],
+        [
+         0.7,
+         28,
+         "in_out"
+        ],
+        [
+         1,
+         28
+        ]
+       ]
+      },
+      "neck": {
+       "rotate": [
+        [
+         0,
+         0
+        ],
+        [
+         1,
+         4
+        ]
+       ]
+      },
+      "head": {
+       "rotate": [
+        [
+         0,
+         0
+        ],
+        [
+         1,
+         18
+        ]
+       ]
+      },
+      "tail_1": {
+       "rotate": [
+        [
+         0,
+         0
+        ],
+        [
+         1,
+         -30
+        ]
+       ]
+      }
+     },
+     "bird": {
+      "root": {
+       "y": [
+        [
+         0,
+         0
+        ],
+        [
+         0.7,
+         0.3,
+         "in_out"
+        ],
+        [
+         1,
+         0.3
+        ]
+       ],
+       "rotate": [
+        [
+         0,
+         0
+        ],
+        [
+         1,
+         0
+        ]
+       ]
+      },
+      "leg_upper_l": {
+       "rotate": [
+        [
+         0,
+         0
+        ],
+        [
+         0.7,
+         -75,
+         "in_out"
+        ],
+        [
+         1,
+         -75
+        ]
+       ]
+      },
+      "leg_upper_r": {
+       "rotate": [
+        [
+         0,
+         0
+        ],
+        [
+         0.7,
+         -70,
+         "in_out"
+        ],
+        [
+         1,
+         -70
+        ]
+       ]
+      },
+      "foot_l": {
+       "rotate": [
+        [
+         0,
+         0
+        ],
+        [
+         0.7,
+         60,
+         "in_out"
+        ],
+        [
+         1,
+         60
+        ]
+       ]
+      },
+      "foot_r": {
+       "rotate": [
+        [
+         0,
+         0
+        ],
+        [
+         0.7,
+         60,
+         "in_out"
+        ],
+        [
+         1,
+         60
+        ]
+       ]
+      },
+      "tail_1": {
+       "rotate": [
+        [
+         0,
+         0
+        ],
+        [
+         1,
+         -6
+        ]
+       ]
+      }
+     }
+    }
+   }
+  },
+  "sleep": {
+   "description": "lies down and sleeps: eyes shut, slow deep breathing; a person lies flat on its back, a four-legged animal lies on its belly with its head down on its front paws, a bird sits down on its legs with its head drawn in, a fish rests low and still, a snake lays its head down",
+   "needs": "none",
+   "aliases": [
+    "asleep",
+    "nap",
+    "doze",
+    "snooze"
+   ],
+   "clip": {
+    "kind": "cycle",
+    "length": 4.0,
+    "blend": 1.2,
+    "for": [
+     "biped",
+     "quadruped",
+     "bird",
+     "fish",
+     "snake"
+    ],
+    "channels": {
+     "eye_l": {
+      "swap": [
+       [
+        0,
+        "closed"
+       ],
+       [
+        1,
+        "closed"
+       ]
+      ]
+     },
+     "eye_r": {
+      "swap": [
+       [
+        0,
+        "closed"
+       ],
+       [
+        1,
+        "closed"
+       ]
+      ]
+     },
+     "chest": {
+      "scale": "1 + 0.025*amp*sin(tau*p)"
+     },
+     "spine": {
+      "scale": "1 + 0.015*amp*sin(tau*p)"
+     },
+     "head": {
+      "rotate": "1.0*amp*sin(tau*p + 1.2)"
+     }
+    },
+    "by_kind": {
+     "biped": {
+      "root": {
+       "rotate": "-90",
+       "y": "0.82"
+      },
+      "arm_upper_l": {
+       "rotate": "6"
+      },
+      "arm_upper_r": {
+       "rotate": "-6"
+      },
+      "arm_lower_l": {
+       "rotate": "-4"
+      },
+      "arm_lower_r": {
+       "rotate": "-4"
+      },
+      "leg_upper_l": {
+       "rotate": "3"
+      },
+      "leg_upper_r": {
+       "rotate": "-3"
+      },
+      "head": {
+       "rotate": "-6 + 1.0*amp*sin(tau*p + 1.2)"
+      }
+     },
+     "quadruped": {
+      "root": {
+       "y": "0.55",
+       "rotate": "0"
+      },
+      "arm_upper_l": {
+       "rotate": "-70"
+      },
+      "arm_upper_r": {
+       "rotate": "-74"
+      },
+      "arm_lower_l": {
+       "rotate": "-10"
+      },
+      "arm_lower_r": {
+       "rotate": "-10"
+      },
+      "leg_upper_l": {
+       "rotate": "-60"
+      },
+      "leg_upper_r": {
+       "rotate": "-64"
+      },
+      "leg_lower_l": {
+       "rotate": "110"
+      },
+      "leg_lower_r": {
+       "rotate": "112"
+      },
+      "neck": {
+       "rotate": "40"
+      },
+      "head": {
+       "rotate": "10 + 1.0*amp*sin(tau*p + 1.2)"
+      },
+      "tail_1": {
+       "rotate": "-45"
+      },
+      "ear_l": {
+       "rotate": "-12"
+      },
+      "ear_r": {
+       "rotate": "-12"
+      }
+     },
+     "bird": {
+      "root": {
+       "y": "0.45"
+      },
+      "leg_upper_l": {
+       "rotate": "-40"
+      },
+      "leg_upper_r": {
+       "rotate": "-40"
+      },
+      "foot_l": {
+       "rotate": "40"
+      },
+      "foot_r": {
+       "rotate": "40"
+      },
+      "neck": {
+       "rotate": "18"
+      },
+      "head": {
+       "rotate": "12 + 1.0*amp*sin(tau*p + 1.2)"
+      }
+     },
+     "fish": {
+      "root": {
+       "y": "0.3",
+       "rotate": "2*amp*sin(tau*p)"
+      },
+      "fin_l": {
+       "rotate": "4*amp*sin(tau*p)"
+      },
+      "fin_r": {
+       "rotate": "-4*amp*sin(tau*p)"
+      }
+     },
+     "snake": {
+      "neck": {
+       "rotate": "60"
+      },
+      "head": {
+       "rotate": "-35 + 1.0*amp*sin(tau*p + 1.2)"
+      },
+      "tail_1": {
+       "rotate": "0"
+      }
+     }
+    }
+   },
+   "demo": {}
+  },
+  "stand_up": {
+   "description": "gets up from sitting or crouching low: a person leans forward over the feet and pushes up to standing; a four-legged animal rises off its belly, legs unfolding under it; a bird rises off its folded legs. The standing pose holds until the next beat",
+   "needs": "none",
+   "aliases": [
+    "get_to_feet",
+    "get_up_from_sitting"
+   ],
+   "clip": {
+    "kind": "once",
+    "length": 1.6,
+    "hold": true,
+    "blend": 0.3,
+    "for": [
+     "biped",
+     "quadruped",
+     "bird"
+    ],
+    "channels": {},
+    "by_kind": {
+     "biped": {
+      "root": {
+       "y": [
+        [
+         0,
+         0.42
+        ],
+        [
+         0.22,
+         0.42
+        ],
+        [
+         0.42,
+         0.36,
+         "in_out"
+        ],
+        [
+         0.82,
+         0,
+         "in_out"
+        ],
+        [
+         1,
+         0
+        ]
+       ]
+      },
+      "chest": {
+       "rotate": [
+        [
+         0,
+         18
+        ],
+        [
+         0.22,
+         20
+        ],
+        [
+         0.42,
+         34,
+         "in_out"
+        ],
+        [
+         0.8,
+         3,
+         "in_out"
+        ],
+        [
+         1,
+         0
+        ]
+       ]
+      },
+      "neck": {
+       "rotate": [
+        [
+         0,
+         -8
+        ],
+        [
+         0.42,
+         -14,
+         "in_out"
+        ],
+        [
+         0.8,
+         -2
+        ],
+        [
+         1,
+         0
+        ]
+       ]
+      },
+      "head": {
+       "rotate": [
+        [
+         0,
+         -8
+        ],
+        [
+         0.42,
+         -14,
+         "in_out"
+        ],
+        [
+         0.8,
+         -1
+        ],
+        [
+         1,
+         0
+        ]
+       ]
+      },
+      "leg_upper_l": {
+       "rotate": [
+        [
+         0,
+         -60
+        ],
+        [
+         0.22,
+         -60
+        ],
+        [
+         0.42,
+         -54,
+         "in_out"
+        ],
+        [
+         0.82,
+         0,
+         "in_out"
+        ],
+        [
+         1,
+         0
+        ]
+       ]
+      },
+      "leg_upper_r": {
+       "rotate": [
+        [
+         0,
+         -62
+        ],
+        [
+         0.22,
+         -62
+        ],
+        [
+         0.42,
+         -56,
+         "in_out"
+        ],
+        [
+         0.82,
+         0,
+         "in_out"
+        ],
+        [
+         1,
+         0
+        ]
+       ]
+      },
+      "leg_lower_l": {
+       "rotate": [
+        [
+         0,
+         126
+        ],
+        [
+         0.22,
+         126
+        ],
+        [
+         0.42,
+         112,
+         "in_out"
+        ],
+        [
+         0.82,
+         0,
+         "in_out"
+        ],
+        [
+         1,
+         0
+        ]
+       ]
+      },
+      "leg_lower_r": {
+       "rotate": [
+        [
+         0,
+         128
+        ],
+        [
+         0.22,
+         128
+        ],
+        [
+         0.42,
+         114,
+         "in_out"
+        ],
+        [
+         0.82,
+         0,
+         "in_out"
+        ],
+        [
+         1,
+         0
+        ]
+       ]
+      },
+      "arm_upper_l": {
+       "rotate": [
+        [
+         0,
+         -22
+        ],
+        [
+         0.22,
+         -22
+        ],
+        [
+         0.42,
+         -38,
+         "in_out"
+        ],
+        [
+         0.82,
+         4,
+         "in_out"
+        ],
+        [
+         1,
+         0
+        ]
+       ]
+      },
+      "arm_upper_r": {
+       "rotate": [
+        [
+         0,
+         -28
+        ],
+        [
+         0.22,
+         -28
+        ],
+        [
+         0.42,
+         -46,
+         "in_out"
+        ],
+        [
+         0.84,
+         6,
+         "in_out"
+        ],
+        [
+         1,
+         0
+        ]
+       ]
+      },
+      "arm_lower_l": {
+       "rotate": [
+        [
+         0,
+         -18
+        ],
+        [
+         0.42,
+         -26,
+         "in_out"
+        ],
+        [
+         0.84,
+         -4
+        ],
+        [
+         1,
+         0
+        ]
+       ]
+      },
+      "arm_lower_r": {
+       "rotate": [
+        [
+         0,
+         -20
+        ],
+        [
+         0.42,
+         -30,
+         "in_out"
+        ],
+        [
+         0.86,
+         -4
+        ],
+        [
+         1,
+         0
+        ]
+       ]
+      },
+      "foot_l": {
+       "rotate": [
+        [
+         0,
+         -66
+        ],
+        [
+         0.22,
+         -66
+        ],
+        [
+         0.42,
+         -58,
+         "in_out"
+        ],
+        [
+         0.82,
+         0,
+         "in_out"
+        ],
+        [
+         1,
+         0
+        ]
+       ]
+      },
+      "foot_r": {
+       "rotate": [
+        [
+         0,
+         -66
+        ],
+        [
+         0.22,
+         -66
+        ],
+        [
+         0.42,
+         -58,
+         "in_out"
+        ],
+        [
+         0.82,
+         0,
+         "in_out"
+        ],
+        [
+         1,
+         0
+        ]
+       ]
+      }
+     },
+     "quadruped": {
+      "root": {
+       "y": [
+        [
+         0,
+         0.49
+        ],
+        [
+         0.25,
+         0.49
+        ],
+        [
+         0.8,
+         0,
+         "in_out"
+        ],
+        [
+         1,
+         0
+        ]
+       ]
+      },
+      "neck": {
+       "rotate": [
+        [
+         0,
+         16
+        ],
+        [
+         0.25,
+         16
+        ],
+        [
+         0.55,
+         22,
+         "in_out"
+        ],
+        [
+         0.85,
+         0,
+         "in_out"
+        ],
+        [
+         1,
+         0
+        ]
+       ]
+      },
+      "head": {
+       "rotate": [
+        [
+         0,
+         10
+        ],
+        [
+         0.85,
+         0,
+         "in_out"
+        ],
+        [
+         1,
+         0
+        ]
+       ]
+      },
+      "tail_1": {
+       "rotate": [
+        [
+         0,
+         20
+        ],
+        [
+         0.25,
+         20
+        ],
+        [
+         0.8,
+         -6,
+         "in_out"
+        ],
+        [
+         1,
+         0
+        ]
+       ]
+      }
+     },
+     "bird": {
+      "root": {
+       "y": [
+        [
+         0,
+         0.3
+        ],
+        [
+         0.25,
+         0.3
+        ],
+        [
+         0.75,
+         0,
+         "in_out"
+        ],
+        [
+         0.88,
+         0.03
+        ],
+        [
+         1,
+         0
+        ]
+       ],
+       "rotate": [
+        [
+         0,
+         0
+        ],
+        [
+         0.3,
+         8,
+         "in_out"
+        ],
+        [
+         0.7,
+         0,
+         "in_out"
+        ],
+        [
+         1,
+         0
+        ]
+       ]
+      },
+      "neck": {
+       "rotate": [
+        [
+         0,
+         10
+        ],
+        [
+         0.3,
+         16,
+         "in_out"
+        ],
+        [
+         0.75,
+         -4,
+         "in_out"
+        ],
+        [
+         1,
+         0
+        ]
+       ]
+      },
+      "head": {
+       "rotate": [
+        [
+         0,
+         -6
+        ],
+        [
+         0.3,
+         -10
+        ],
+        [
+         0.75,
+         3
+        ],
+        [
+         1,
+         0
+        ]
+       ]
+      },
+      "tail_1": {
+       "rotate": [
+        [
+         0,
+         -10
+        ],
+        [
+         0.75,
+         4,
+         "in_out"
+        ],
+        [
+         1,
+         0
+        ]
+       ]
+      },
+      "leg_upper_l": {
+       "rotate": [
+        [
+         0,
+         -38
+        ],
+        [
+         0.25,
+         -38
+        ],
+        [
+         0.75,
+         0,
+         "in_out"
+        ],
+        [
+         1,
+         0
+        ]
+       ]
+      },
+      "leg_lower_l": {
+       "rotate": [
+        [
+         0,
+         120
+        ],
+        [
+         0.25,
+         120
+        ],
+        [
+         0.75,
+         0,
+         "in_out"
+        ],
+        [
+         1,
+         0
+        ]
+       ]
+      },
+      "leg_upper_r": {
+       "rotate": [
+        [
+         0,
+         -38
+        ],
+        [
+         0.25,
+         -38
+        ],
+        [
+         0.75,
+         0,
+         "in_out"
+        ],
+        [
+         1,
+         0
+        ]
+       ]
+      },
+      "leg_lower_r": {
+       "rotate": [
+        [
+         0,
+         120
+        ],
+        [
+         0.25,
+         120
+        ],
+        [
+         0.75,
+         0,
+         "in_out"
+        ],
+        [
+         1,
+         0
+        ]
+       ]
+      }
+     }
+    },
+    "contacts": {
+     "foot_l": [
+      [
+       0,
+       1
+      ]
+     ],
+     "foot_r": [
+      [
+       0,
+       1
+      ]
+     ],
+     "hand_l": [
+      [
+       0,
+       1
+      ]
+     ],
+     "hand_r": [
+      [
+       0,
+       1
+      ]
+     ]
+    }
+   },
+   "demo": {}
+  },
+  "stretch": {
+   "description": "a big slow stretch where it stands, then back to rest: a person arches back with both arms swung up behind the head, face up; a four-legged animal does a play-bow stretch (front low, rump up, tail high); a bird stretches one wing and leg back together",
+   "needs": "none",
+   "aliases": [
+    "stretches",
+    "stretch_out"
+   ],
+   "clip": {
+    "kind": "once",
+    "length": 2.4,
+    "for": [
+     "biped",
+     "quadruped",
+     "bird"
+    ],
+    "channels": {},
+    "contacts": {
+     "foot_l": [
+      [
+       0,
+       1
+      ]
+     ],
+     "foot_r": [
+      [
+       0,
+       1
+      ]
+     ]
+    },
+    "by_kind": {
+     "biped": {
+      "chest": {
+       "rotate": [
+        [
+         0,
+         0
+        ],
+        [
+         0.15,
+         -4
+        ],
+        [
+         0.45,
+         12,
+         "in_out"
+        ],
+        [
+         0.7,
+         12
+        ],
+        [
+         1,
+         0,
+         "in_out"
+        ]
+       ]
+      },
+      "head": {
+       "rotate": [
+        [
+         0,
+         0
+        ],
+        [
+         0.45,
+         -6,
+         "in_out"
+        ],
+        [
+         0.7,
+         -6
+        ],
+        [
+         1,
+         0,
+         "in_out"
+        ]
+       ]
+      },
+      "arm_upper_r": {
+       "rotate": [
+        [
+         0,
+         0
+        ],
+        [
+         0.15,
+         12
+        ],
+        [
+         0.45,
+         150,
+         "in_out"
+        ],
+        [
+         0.7,
+         154
+        ],
+        [
+         1,
+         0,
+         "in_out"
+        ]
+       ]
+      },
+      "arm_upper_l": {
+       "rotate": [
+        [
+         0,
+         0
+        ],
+        [
+         0.17,
+         10
+        ],
+        [
+         0.47,
+         162,
+         "in_out"
+        ],
+        [
+         0.72,
+         166
+        ],
+        [
+         1,
+         0,
+         "in_out"
+        ]
+       ]
+      },
+      "arm_lower_r": {
+       "rotate": [
+        [
+         0,
+         0
+        ],
+        [
+         0.15,
+         -10
+        ],
+        [
+         0.45,
+         0,
+         "in_out"
+        ],
+        [
+         0.7,
+         0
+        ],
+        [
+         1,
+         0,
+         "in_out"
+        ]
+       ]
+      },
+      "arm_lower_l": {
+       "rotate": [
+        [
+         0,
+         0
+        ],
+        [
+         0.17,
+         -10
+        ],
+        [
+         0.47,
+         0,
+         "in_out"
+        ],
+        [
+         0.72,
+         0
+        ],
+        [
+         1,
+         0,
+         "in_out"
+        ]
+       ]
+      }
+     },
+     "quadruped": {
+      "root": {
+       "rotate": [
+        [
+         0,
+         0
+        ],
+        [
+         0.4,
+         22,
+         "in_out"
+        ],
+        [
+         0.7,
+         22
+        ],
+        [
+         1,
+         0,
+         "in_out"
+        ]
+       ],
+       "y": [
+        [
+         0,
+         0
+        ],
+        [
+         0.4,
+         0.1,
+         "in_out"
+        ],
+        [
+         0.7,
+         0.1
+        ],
+        [
+         1,
+         0,
+         "in_out"
+        ]
+       ]
+      },
+      "neck": {
+       "rotate": [
+        [
+         0,
+         0
+        ],
+        [
+         0.4,
+         -24,
+         "in_out"
+        ],
+        [
+         0.7,
+         -24
+        ],
+        [
+         1,
+         0,
+         "in_out"
+        ]
+       ]
+      },
+      "head": {
+       "rotate": [
+        [
+         0,
+         0
+        ],
+        [
+         0.4,
+         -10,
+         "in_out"
+        ],
+        [
+         0.7,
+         -10
+        ],
+        [
+         1,
+         0,
+         "in_out"
+        ]
+       ]
+      },
+      "tail_1": {
+       "rotate": [
+        [
+         0,
+         0
+        ],
+        [
+         0.4,
+         -35,
+         "in_out"
+        ],
+        [
+         0.7,
+         -35
+        ],
+        [
+         1,
+         0,
+         "in_out"
+        ]
+       ]
+      }
+     },
+     "bird": {
+      "neck": {
+       "rotate": [
+        [
+         0,
+         0
+        ],
+        [
+         0.4,
+         -12,
+         "in_out"
+        ],
+        [
+         0.7,
+         -12
+        ],
+        [
+         1,
+         0,
+         "in_out"
+        ]
+       ]
+      },
+      "head": {
+       "rotate": [
+        [
+         0,
+         0
+        ],
+        [
+         0.4,
+         -10,
+         "in_out"
+        ],
+        [
+         0.7,
+         -10
+        ],
+        [
+         1,
+         0,
+         "in_out"
+        ]
+       ]
+      },
+      "wing_r": {
+       "rotate": [
+        [
+         0,
+         0
+        ],
+        [
+         0.4,
+         40,
+         "in_out"
+        ],
+        [
+         0.7,
+         40
+        ],
+        [
+         1,
+         0,
+         "in_out"
+        ]
+       ]
+      },
+      "leg_upper_r": {
+       "rotate": [
+        [
+         0,
+         0
+        ],
+        [
+         0.4,
+         40,
+         "in_out"
+        ],
+        [
+         0.7,
+         40
+        ],
+        [
+         1,
+         0,
+         "in_out"
+        ]
+       ]
+      },
+      "leg_lower_r": {
+       "rotate": [
+        [
+         0,
+         0
+        ],
+        [
+         0.4,
+         10,
+         "in_out"
+        ],
+        [
+         0.7,
+         10
+        ],
+        [
+         1,
+         0,
+         "in_out"
+        ]
+       ]
+      },
+      "tail_1": {
+       "rotate": [
+        [
+         0,
+         0
+        ],
+        [
+         0.4,
+         -12,
+         "in_out"
+        ],
+        [
+         0.7,
+         -12
+        ],
+        [
+         1,
+         0,
+         "in_out"
+        ]
+       ]
+      }
+     }
+    },
+    "by_plan": {
+     "paw": {
+      "contacts": {
+       "foot_l": [
+        [
+         0,
+         1
+        ]
+       ],
+       "foot_r": [
+        [
+         0,
+         1
+        ]
+       ],
+       "hand_l": [
+        [
+         0,
+         1
+        ]
+       ],
+       "hand_r": [
+        [
+         0,
+         1
+        ]
+       ]
+      }
+     },
+     "hoofed": {
+      "contacts": {
+       "foot_l": [
+        [
+         0,
+         1
+        ]
+       ],
+       "foot_r": [
+        [
+         0,
+         1
+        ]
+       ],
+       "hand_l": [
+        [
+         0,
+         1
+        ]
+       ],
+       "hand_r": [
+        [
+         0,
+         1
+        ]
+       ]
+      }
+     },
+     "hopping": {
+      "contacts": {
+       "foot_l": [
+        [
+         0,
+         1
+        ]
+       ],
+       "foot_r": [
+        [
+         0,
+         1
+        ]
+       ],
+       "hand_l": [
+        [
+         0,
+         1
+        ]
+       ],
+       "hand_r": [
+        [
+         0,
+         1
+        ]
+       ]
+      }
+     },
+     "long_neck": {
+      "contacts": {
+       "foot_l": [
+        [
+         0,
+         1
+        ]
+       ],
+       "foot_r": [
+        [
+         0,
+         1
+        ]
+       ],
+       "hand_l": [
+        [
+         0,
+         1
+        ]
+       ],
+       "hand_r": [
+        [
+         0,
+         1
+        ]
+       ]
+      }
+     },
+     "heavy": {
+      "contacts": {
+       "foot_l": [
+        [
+         0,
+         1
+        ]
+       ],
+       "foot_r": [
+        [
+         0,
+         1
+        ]
+       ],
+       "hand_l": [
+        [
+         0,
+         1
+        ]
+       ],
+       "hand_r": [
+        [
+         0,
+         1
+        ]
+       ]
+      }
+     },
+     "perching": {
+      "contacts": {
+       "foot_l": [
+        [
+         0,
+         1
+        ]
+       ]
+      }
+     },
+     "waddling": {
+      "contacts": {
+       "foot_l": [
+        [
+         0,
+         1
+        ]
+       ]
+      }
+     }
+    }
+   }
+  },
+  "stroke": {
+   "description": "strokes another creature slowly along its head: a hand runs over it; a quadruped rubs its head along it (a cat against a leg)",
+   "needs": "target",
+   "target_part": {
+    "*": "head"
+   },
+   "params": {
+    "repeats": 3,
+    "pace": "slow"
+   },
+   "bodies": {
+    "biped": {
+     "steps": [
+      {
+       "do": "reach",
+       "to": {
+        "id": "$target",
+        "part": "$part",
+        "point": "top"
+       },
+       "then": "stroke",
+       "repeats": "$repeats",
+       "pace": "$pace",
+       "hand": "$hand"
+      }
+     ]
+    },
+    "quadruped": {
+     "target_part": {
+      "biped": "leg_lower_r",
+      "*": "head"
+     },
+     "steps": [
+      {
+       "do": "reach",
+       "with": "mouth",
+       "to": {
+        "id": "$target",
+        "part": "$part"
+       },
+       "then": "stroke",
+       "repeats": "$repeats",
+       "pace": "$pace"
+      }
+     ],
+     "demo": {
+      "target": "person"
+     }
+    }
+   },
+   "demo": {
+    "target": "cat"
+   },
+   "aliases": [
+    "caress"
+   ]
+  },
+  "throw": {
+   "description": "throws the thing it holds (what) to someone, who catches it: a person winds the arm back, then tosses it forward on an arc into the catcher's hand; the catcher holds a hand out low",
+   "needs": "target",
+   "target_part": {
+    "biped": "hand_r",
+    "quadruped": "mouth",
+    "bird": "jaw",
+    "*": "head"
+   },
+   "params": {
+    "height": null
+   },
+   "bodies": {
+    "biped": {
+     "steps": [
+      {
+       "do": "walk",
+       "to": "$target",
+       "gap": "near"
+      },
+      {
+       "do": "reach",
+       "to": {
+        "raise": "back"
+       },
+       "hand": "$hand",
+       "length": 0.6
+      },
+      {
+       "who": "$target",
+       "do": "reach",
+       "to": {
+        "ahead": 0.7,
+        "up": -0.35
+       },
+       "length": 1.6
+      },
+      {
+       "do": "reach",
+       "to": {
+        "ahead": 0.9,
+        "up": -0.15
+       },
+       "hand": "$hand",
+       "what": "$what",
+       "release": {
+        "to": {
+         "id": "$target",
+         "part": "$part"
+        },
+        "height": "$height"
+       },
+       "length": 0.35,
+       "main": true
+      }
+     ]
+    }
+   },
+   "demo": {
+    "target": "person",
+    "prop": "tennis",
+    "holds": "actor"
+   }
+  }
+ }
+}

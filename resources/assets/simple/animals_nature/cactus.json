@@ -1,0 +1,545 @@
+{
+ "name": "Cactus",
+ "kind": "plant",
+ "colours": {
+  "stem": "#5cc46a",
+  "sand": "#e0aa62",
+  "petal": "#ff8fa3",
+  "pollen": "#ffd23f",
+  "line": "#297032"
+ },
+ "parts": [
+  {
+   "id": "roots",
+   "joint": [
+    0,
+    0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -40,
+       0
+      ],
+      [
+       -28.799999999999997,
+       -8.25
+      ],
+      [
+       -12.0,
+       -11
+      ],
+      [
+       12.0,
+       -11
+      ],
+      [
+       28.799999999999997,
+       -8.25
+      ],
+      [
+       40,
+       0
+      ]
+     ],
+     "fill": "$sand",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       4.0,
+       0.0
+      ],
+      [
+       21.25,
+       -9.49
+      ],
+      [
+       28.8,
+       -8.25
+      ],
+      [
+       40,
+       0
+      ]
+     ],
+     "fill": "$sand.shade",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "z": 4
+  },
+  {
+   "id": "stem_1",
+   "joint": [
+    0,
+    -4
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -21,
+       -1
+      ],
+      [
+       21,
+       -1
+      ],
+      [
+       20.37,
+       -96.28
+      ],
+      [
+       -20.37,
+       -96.28
+      ]
+     ],
+     "fill": "$stem",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       4.65,
+       -1.0
+      ],
+      [
+       21,
+       -1
+      ],
+      [
+       20.37,
+       -96.28
+      ],
+      [
+       7.06,
+       -96.28
+      ]
+     ],
+     "fill": "$stem.shade",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "roots",
+   "std": "stem_1",
+   "z": 0
+  },
+  {
+   "id": "stem_2",
+   "joint": [
+    0,
+    -79.68
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -20.47,
+       -69.72
+      ],
+      [
+       20.47,
+       -69.72
+      ],
+      [
+       18.9,
+       -149.94
+      ],
+      [
+       13.61,
+       -160.33
+      ],
+      [
+       5.67,
+       -166
+      ],
+      [
+       -5.67,
+       -166
+      ],
+      [
+       -13.61,
+       -160.33
+      ],
+      [
+       -18.9,
+       -149.94
+      ]
+     ],
+     "fill": "$stem",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       6.38,
+       -69.72
+      ],
+      [
+       20.47,
+       -69.72
+      ],
+      [
+       18.9,
+       -149.94
+      ],
+      [
+       13.61,
+       -160.33
+      ],
+      [
+       8.76,
+       -163.79
+      ]
+     ],
+     "fill": "$stem.shade",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "stem_1",
+   "std": "stem_2",
+   "z": 1,
+   "lag": 0.1
+  },
+  {
+   "id": "stem_3",
+   "joint": [
+    10.5,
+    -59.76
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       0,
+       -47.26
+      ],
+      [
+       47.75,
+       -47.26
+      ],
+      [
+       59.0,
+       -58.51
+      ],
+      [
+       59.0,
+       -104.13
+      ],
+      [
+       52.12,
+       -112.88
+      ],
+      [
+       40.88,
+       -112.88
+      ],
+      [
+       34.0,
+       -104.13
+      ],
+      [
+       34.0,
+       -70.26
+      ],
+      [
+       31.0,
+       -72.26
+      ],
+      [
+       0,
+       -72.26
+      ]
+     ],
+     "fill": "$stem",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       50.38,
+       -112.88
+      ],
+      [
+       52.0,
+       -112.88
+      ],
+      [
+       59.0,
+       -104.13
+      ],
+      [
+       59.0,
+       -58.51
+      ],
+      [
+       48.4,
+       -47.91
+      ]
+     ],
+     "fill": "$stem.shade",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "stem_1",
+   "std": "stem_3",
+   "z": -1,
+   "lag": 0.15
+  },
+  {
+   "id": "stem_4",
+   "joint": [
+    -10.5,
+    -92.96
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       0,
+       -80.46
+      ],
+      [
+       -47.75,
+       -80.46
+      ],
+      [
+       -59.0,
+       -91.71
+      ],
+      [
+       -59.0,
+       -124.05
+      ],
+      [
+       -52.12,
+       -132.8
+      ],
+      [
+       -40.88,
+       -132.8
+      ],
+      [
+       -34.0,
+       -124.05
+      ],
+      [
+       -34.0,
+       -103.46
+      ],
+      [
+       -31.0,
+       -105.46
+      ],
+      [
+       0,
+       -105.46
+      ]
+     ],
+     "fill": "$stem",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -44.55,
+       -80.46
+      ],
+      [
+       -42.65,
+       -132.8
+      ],
+      [
+       -41.0,
+       -132.8
+      ],
+      [
+       -34.0,
+       -124.05
+      ],
+      [
+       -34.0,
+       -80.46
+      ]
+     ],
+     "fill": "$stem.shade",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "stem_2",
+   "std": "stem_4",
+   "z": -1,
+   "lag": 0.2
+  },
+  {
+   "id": "bloom",
+   "joint": [
+    0,
+    -166
+   ],
+   "shapes": [],
+   "parent": "stem_2",
+   "std": "bloom",
+   "z": 2,
+   "lag": 0.25,
+   "swaps": {
+    "flower": {
+     "shapes": [
+      {
+       "shape": "poly",
+       "points": [
+        [
+         0.0,
+         -180.0
+        ],
+        [
+         4.11,
+         -173.33
+        ],
+        [
+         13.31,
+         -172.26
+        ],
+        [
+         6.66,
+         -167.07
+        ],
+        [
+         8.23,
+         -159.74
+        ],
+        [
+         0.0,
+         -163.2
+        ],
+        [
+         -8.23,
+         -159.74
+        ],
+        [
+         -6.66,
+         -167.07
+        ],
+        [
+         -13.31,
+         -172.26
+        ],
+        [
+         -4.11,
+         -173.33
+        ]
+       ],
+       "fill": "$petal",
+       "smooth": false
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         4.2,
+         -168.8
+        ],
+        [
+         2.1,
+         -165.65
+        ],
+        [
+         -2.1,
+         -165.65
+        ],
+        [
+         -4.2,
+         -168.8
+        ],
+        [
+         -2.1,
+         -171.95
+        ],
+        [
+         2.1,
+         -171.95
+        ]
+       ],
+       "fill": "$pollen",
+       "smooth": false,
+       "stroke": "none"
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "simple",
+  "id": "cactus",
+  "name": "cactus",
+  "emoji": "1F335",
+  "group": "animals_nature",
+  "subgroup": "plant-other",
+  "tier": 1,
+  "tags": [
+   "cactus",
+   "saguaro",
+   "desert",
+   "plant",
+   "succulent",
+   "nature",
+   "dry"
+  ],
+  "kind": "plant",
+  "template": "plant",
+  "size_cm": 400,
+  "drawn": "side",
+  "main": "stem",
+  "aliases": [
+   "saguaro",
+   "desert cactus",
+   "succulent"
+  ]
+ },
+ "views": {
+  "side": {}
+ },
+ "states": {
+  "plain": {
+   "bloom": {
+    "swap": "plain"
+   }
+  },
+  "bloom": {
+   "bloom": {
+    "swap": "flower"
+   }
+  }
+ },
+ "merge_outline": [
+  "stem_1",
+  "stem_2",
+  "stem_3",
+  "stem_4"
+ ],
+ "description": "Simple cactus (saguaro), side view: straight-sided column blocks with a faceted crown, square-elbowed arm blocks, straight chord shade, faceted sand mound, star flower; the sand mound (roots) stays planted, stem_1 (lower trunk) sways from the sand, stem_2 (upper trunk and crown), stem_3 (right arm) and stem_4 (left arm) trail it; states plain / bloom (a flower opens on the crown, bloom part).",
+ "units": 2
+}

@@ -1,0 +1,372 @@
+{
+ "name": "Tent",
+ "kind": "object",
+ "colours": {
+  "canvas": "#ff9a2e",
+  "flap": "#ffd23f",
+  "inside": "#5d3a22",
+  "pole": "#b8c4d2",
+  "line": "#99531a"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0.0,
+    -58.0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -41.0,
+       -116.0
+      ],
+      [
+       37.03,
+       -125.52
+      ],
+      [
+       38.88,
+       -125.51
+      ],
+      [
+       40.48,
+       -125.0
+      ],
+      [
+       41.81,
+       -123.99
+      ],
+      [
+       42.89,
+       -122.47
+      ],
+      [
+       101.59,
+       -12.65
+      ],
+      [
+       102.02,
+       -11.47
+      ],
+      [
+       101.9,
+       -10.57
+      ],
+      [
+       101.24,
+       -9.96
+      ],
+      [
+       100.02,
+       -9.64
+      ],
+      [
+       21.0,
+       0.0
+      ]
+     ],
+     "fill": "$canvas.shade",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -100.0,
+       0.0
+      ],
+      [
+       -101.22,
+       -0.17
+      ],
+      [
+       -101.9,
+       -0.66
+      ],
+      [
+       -102.02,
+       -1.49
+      ],
+      [
+       -101.59,
+       -2.65
+      ],
+      [
+       -42.89,
+       -112.47
+      ],
+      [
+       -41.94,
+       -113.8
+      ],
+      [
+       -41.0,
+       -114.24
+      ],
+      [
+       -40.06,
+       -113.8
+      ],
+      [
+       -39.11,
+       -112.47
+      ],
+      [
+       21.0,
+       0.0
+      ]
+     ],
+     "fill": "$canvas",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -42.08,
+       -76.08
+      ],
+      [
+       -41.54,
+       -77.13
+      ],
+      [
+       -41.0,
+       -77.48
+      ],
+      [
+       -40.46,
+       -77.13
+      ],
+      [
+       -39.92,
+       -76.08
+      ],
+      [
+       -11.24,
+       -1.5
+      ],
+      [
+       -70.76,
+       -1.5
+      ]
+     ],
+     "fill": "$inside",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  },
+  {
+   "id": "pole",
+   "joint": [
+    -41.0,
+    -116.0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -45.0,
+       -106.0
+      ],
+      [
+       -45.0,
+       -128.0
+      ],
+      [
+       -43.4,
+       -130.8
+      ],
+      [
+       -38.6,
+       -130.8
+      ],
+      [
+       -37.0,
+       -128.0
+      ],
+      [
+       -37.0,
+       -106.0
+      ]
+     ],
+     "fill": "$pole",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       37.0,
+       -116.0
+      ],
+      [
+       37.0,
+       -138.0
+      ],
+      [
+       38.6,
+       -140.8
+      ],
+      [
+       43.4,
+       -140.8
+      ],
+      [
+       45.0,
+       -138.0
+      ],
+      [
+       45.0,
+       -116.0
+      ]
+     ],
+     "fill": "$pole",
+     "smooth": false
+    }
+   ],
+   "parent": "body",
+   "z": -1
+  },
+  {
+   "id": "rope",
+   "joint": [
+    -41.0,
+    -116.0
+   ],
+   "shapes": [],
+   "parent": "body",
+   "z": -2
+  },
+  {
+   "id": "flap_l",
+   "joint": [
+    -41.0,
+    -78.88
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -41.0,
+       -80.38
+      ],
+      [
+       -72.26,
+       0.0
+      ],
+      [
+       -41.0,
+       0.0
+      ]
+     ],
+     "fill": "$flap",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": 1
+  },
+  {
+   "id": "flap_r",
+   "joint": [
+    -41.0,
+    -78.88
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -41.0,
+       -80.38
+      ],
+      [
+       -9.74,
+       0.0
+      ],
+      [
+       -41.0,
+       0.0
+      ]
+     ],
+     "fill": "$flap",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": 2
+  }
+ ],
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "simple",
+  "size_cm": {
+   "h": 130,
+   "w": 190
+  },
+  "id": "tent",
+  "name": "tent",
+  "emoji": "26FA",
+  "group": "travel_places",
+  "subgroup": "place-other",
+  "tags": [
+   "tent",
+   "camping",
+   "campsite",
+   "shelter",
+   "outdoors",
+   "place"
+  ],
+  "kind": "place",
+  "template": "object_rigid",
+  "drawn": "side",
+  "main": "canvas",
+  "tier": 1,
+  "aliases": [
+   "camping tent",
+   "ridge tent",
+   "camp"
+  ]
+ },
+ "views": {
+  "side": {}
+ },
+ "states": {
+  "closed": {
+   "flap_l": {
+    "scale_x": 1,
+    "rotate": 0
+   },
+   "flap_r": {
+    "scale_x": 1,
+    "rotate": 0
+   }
+  },
+  "open": {
+   "flap_l": {
+    "scale_x": 0.3,
+    "rotate": 20.670585719068306
+   },
+   "flap_r": {
+    "scale_x": 0.3,
+    "rotate": -20.670585719068306
+   }
+  }
+ },
+ "description": "Simple orange ridge tent seen from the front left: the front gable with yellow door flaps over a dark doorway, the roof panel running back in shade, grey pole tips over the ridge; states closed and open (flaps tied back); straight-sided cut-card panels, one hard shade on the roof panel.",
+ "units": 2
+}

@@ -1,0 +1,24 @@
+build/
+.gradle/
+.gradle-home/
+.kotlin/
+local.properties
+dist/
+*.jks
+*.keystore
+.idea/
+*.iml
+captures/
+keystore/
+.android-home/
+
+# The repo root ignores *.png; app resources need theirs.
+!app/src/main/res/**/*.png
+
+# End-to-end test runs (e2e/run.sh)
+e2e/out/
+e2e/__pycache__/
+
+# The repo root ignores every cache/ folder (runtime data); under app/src it is a source
+# package, so re-include every source directory.
+!app/src/**/

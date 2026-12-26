@@ -1,0 +1,108 @@
+{
+  "area": "hosts",
+  "_comment": "Model hosts and roles, read only.",
+  "scenarios": [
+    {
+      "id": "hosts_models_available",
+      "title": "Which models can I use",
+      "turns": [
+        {
+          "message": "Which models can I use right now?",
+          "expect": {
+            "tools_any": [
+              "manage_models"
+            ],
+            "tools_none": [
+              "web_search",
+              "manage_settings"
+            ],
+            "args": [
+              {
+                "tool": "manage_models",
+                "match": {
+                  "action": [
+                    "models"
+                  ]
+                }
+              }
+            ]
+          },
+          "fake": [
+            {
+              "tool": "request_tools",
+              "args": {
+                "tools": [
+                  "manage_models"
+                ],
+                "reason": "list models"
+              }
+            },
+            {
+              "tool": "manage_models",
+              "args": {
+                "action": "models"
+              }
+            },
+            {
+              "text": "One model is available."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hosts_roles",
+      "title": "Which model has a role",
+      "turns": [
+        {
+          "message": "Which model does the utility role use?",
+          "expect": {
+            "tools_any": [
+              "manage_models"
+            ],
+            "args": [
+              {
+                "tool": "manage_models",
+                "match": {
+                  "action": [
+                    "roles",
+                    "hosts"
+                  ]
+                }
+              }
+            ],
+            "tools_none": [
+              "web_search"
+            ]
+          },
+          "fake": [
+            {
+              "tool": "request_tools",
+              "args": {
+                "tools": [
+                  "manage_models"
+                ],
+                "reason": "read the roles"
+              }
+            },
+            {
+              "tool": "propose_plan",
+              "args": {
+                "not_needed": true
+              }
+            },
+            {
+              "tool": "manage_models",
+              "args": {
+                "action": "roles"
+              }
+            },
+            {
+              "text": "The utility role has no model set."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

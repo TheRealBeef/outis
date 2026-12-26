@@ -1,12 +1,4 @@
-# core/session_manager.py
-"""
-Session management — all session business logic and DB operations.
-
-This is the single place that handles:
-- Loading/saving sessions to database
-- Adding messages to sessions
-- Session lifecycle (create, archive, delete)
-"""
+"""Session business logic and DB persistence: load, messages, lifecycle."""
 
 import json
 import uuid
@@ -18,17 +10,16 @@ from sqlalchemy import func
 
 from .database import Session as DbSession, ChatMessage as DbChatMessage, Document as DbDocument, SessionLocal, utcnow_naive
 from .models import Session, ChatMessage
-from src.attachment_refs import persistable_message_content
-from src.upload_handler import reserve_message_upload_references
+from core import hooks
+from core.attachment_refs import persistable_message_content
 
-# Re-export singleton accessors from models for convenience
 from .models import set_session_manager_instance, get_session_manager_instance
 
 logger = logging.getLogger(__name__)
 
 
 def _message_timestamp_iso(value: Optional[datetime]) -> Optional[str]:
-    """Return a stable ISO timestamp for chat message metadata."""
+    """Stable ISO timestamp for message metadata."""
     if not value:
         return None
     if value.tzinfo is None:
@@ -36,19 +27,36 @@ def _message_timestamp_iso(value: Optional[datetime]) -> Optional[str]:
     return value.isoformat().replace("+00:00", "Z")
 
 
+def drop_unsaved(session, message) -> None:
+    """Remove a message that failed to persist from in-memory history (by identity). A user row stays: the running
+    turn answers it (the error is logged)."""
+    if getattr(message, "role", None) == "user":
+        return
+    hist = getattr(session, "history", None) or []
+    for i in range(len(hist) - 1, -1, -1):
+        if hist[i] is message:
+            del hist[i]
+            break
+    session.message_count = len(hist)
+
+
+def marker_insert_index(history: list) -> int:
+    """Compaction marker index; before trailing user message, else end."""
+    if history:
+        last = history[-1]
+        role = last.get("role") if isinstance(last, dict) else getattr(last, "role", None)
+        if role == "user":
+            return len(history) - 1
+    return len(history)
+
+
 def _parse_msg_content(raw):
-    """Parse message content from DB — deserialises JSON arrays back to lists
-    (multimodal content with image/audio attachments)."""
+    """Message content from DB; JSON arrays back to multimodal lists."""
     if isinstance(raw, list):
         return raw
     if isinstance(raw, str) and raw.startswith('[{') and '"type"' in raw:
         try:
             parsed = json.loads(raw)
-            # Only treat as serialized multimodal content when EVERY element is
-            # a dict whose "type" is a recognized content-block kind. Otherwise a
-            # plain text message that merely *looks* like a JSON array of objects
-            # (e.g. a user pasting an API schema/sample with a "type" field) was
-            # silently parsed back into a list, destroying the original string.
             _BLOCK_TYPES = {
                 "text", "image", "image_url", "audio", "input_audio",
                 "input_image", "document", "file",
@@ -63,76 +71,57 @@ def _parse_msg_content(raw):
 
 
 class SessionManager:
-    """
-    Manages chat sessions with database persistence.
-
-    Usage:
-        manager = SessionManager()
-        session = manager.create_session(id, name, url, model)
-        manager.add_message(session.id, ChatMessage("user", "hello"))
-        session = manager.get_session(session_id)
-    """
+    """Chat sessions with DB persistence."""
 
     def __init__(self, sessions_file: str = None):
-        # sessions_file kept for backward compat, not used
         self.sessions: Dict[str, Session] = {}
         self.upload_handler = None
         self.load_sessions()
 
-    # ------------------------------------------------------------------
-    # Loading
-    # ------------------------------------------------------------------
+
+    def _reserve_message_uploads(self, owner, content, metadata) -> Optional[str]:
+        """Owner-reserve uploads a message names; first missing id, None when all held or no handler."""
+        handler = getattr(self, "upload_handler", None)
+        return handler.reserve_message_references(owner, content, metadata) if handler is not None else None
 
     def load_sessions(self):
-        """Load recent session METADATA from the database — messages are
-        hydrated on demand by `get_session`. Previously this walked every
-        message of every session into RAM at boot, which on a long-running
-        personal-server box could be tens of thousands of rows held forever
-        in `self.sessions`.
-        """
-        db = SessionLocal()
-        try:
-            db_sessions = db.query(DbSession).filter(
-                DbSession.archived == False,
-                DbSession.messages.any(),
-            ).order_by(DbSession.last_accessed.desc()).limit(100).all()
+        """Load recent session metadata only; `get_session` hydrates messages."""
+        with SessionLocal() as db:
+            try:
+                db_sessions = db.query(DbSession).filter(
+                    DbSession.archived == False,
+                    DbSession.messages.any(),
+                ).order_by(DbSession.last_accessed.desc()).limit(100).all()
 
-            # message_count is derived metadata and can drift after interrupted
-            # or legacy writes. Count only the bounded discovery set so startup
-            # remains metadata-only while lazy hydration sees an authoritative
-            # positive count for every discovered non-empty session.
-            message_counts = {}
-            if db_sessions:
-                message_counts = dict(
-                    db.query(DbChatMessage.session_id, func.count(DbChatMessage.id))
-                    .filter(DbChatMessage.session_id.in_([row.id for row in db_sessions]))
-                    .group_by(DbChatMessage.session_id)
-                    .all()
-                )
+                message_counts = {}
+                if db_sessions:
+                    message_counts = dict(
+                        db.query(DbChatMessage.session_id, func.count(DbChatMessage.id))
+                        .filter(DbChatMessage.session_id.in_([row.id for row in db_sessions]))
+                        .group_by(DbChatMessage.session_id)
+                        .all()
+                    )
 
-            loaded_count = 0
-            for db_session in db_sessions:
-                try:
-                    session = self._db_to_session_meta(db_session)
-                    if session is not None:
-                        session.message_count = message_counts[db_session.id]
-                        self.sessions[db_session.id] = session
-                        loaded_count += 1
-                except Exception as e:
-                    logger.error(f"Error loading session {db_session.id}: {e}")
-                    continue
+                loaded_count = 0
+                for db_session in db_sessions:
+                    try:
+                        session = self._db_to_session_meta(db_session)
+                        if session is not None:
+                            session.message_count = message_counts[db_session.id]
+                            self.sessions[db_session.id] = session
+                            loaded_count += 1
+                    except Exception as e:
+                        logger.error(f"Error loading session {db_session.id}: {e}")
+                        continue
 
-            logger.info(f"Loaded {loaded_count} session(s) (metadata only)")
+                logger.info(f"Loaded {loaded_count} session(s) (metadata only)")
 
-        except Exception as e:
-            logger.error(f"Error loading sessions: {e}")
-            self.sessions = {}
-        finally:
-            db.close()
+            except Exception as e:
+                logger.error(f"Error loading sessions: {e}")
+                self.sessions = {}
 
     def _db_to_session_meta(self, db_session: DbSession) -> Optional[Session]:
-        """Build a Session with empty history. `get_session` will hydrate
-        messages from the DB on first read."""
+        """Session with empty history; `get_session` hydrates on first read."""
         headers = db_session.headers
         if isinstance(headers, str):
             try:
@@ -144,7 +133,6 @@ class SessionManager:
             name=db_session.name,
             endpoint_url=db_session.endpoint_url,
             model=db_session.model,
-            rag=db_session.rag,
             archived=db_session.archived,
             headers=headers,
             history=[],
@@ -153,9 +141,8 @@ class SessionManager:
             memory_extraction_enabled=getattr(db_session, "memory_extraction_enabled", True) is not False,
             memory_injection_enabled=getattr(db_session, "memory_injection_enabled", True) is not False,
             skill_injection_enabled=getattr(db_session, "skill_injection_enabled", True) is not False,
-            thinking_mode=getattr(db_session, "thinking_mode", "") or "off",
+            thinking_mode=getattr(db_session, "thinking_mode", "") or "",
             temperature_override=getattr(db_session, "temperature_override", None),
-            max_tokens_override=getattr(db_session, "max_tokens_override", None),
             cwd=getattr(db_session, "cwd", None) or None,
             endpoint_id=getattr(db_session, "endpoint_id", None) or None,
         )
@@ -163,12 +150,11 @@ class SessionManager:
         return session
 
     def _db_to_session(self, db_session: DbSession, db) -> Optional[Session]:
-        """Convert a database session to a Session object."""
+        """DB session to Session."""
         history = []
 
-        # Try relationship first, then direct query
         if db_session.messages:
-            for db_msg in db_session.messages:
+            for db_msg in sorted(db_session.messages, key=lambda r: (r.timestamp is None, r.timestamp or 0)):
                 meta = json.loads(db_msg.meta_data) if db_msg.meta_data else {}
                 if meta is None: meta = {}
                 meta['_db_id'] = db_msg.id
@@ -197,7 +183,6 @@ class SessionManager:
         if not history:
             return None
 
-        # Parse headers
         headers = db_session.headers
         if isinstance(headers, str):
             try:
@@ -210,7 +195,6 @@ class SessionManager:
             name=db_session.name,
             endpoint_url=db_session.endpoint_url,
             model=db_session.model,
-            rag=db_session.rag,
             archived=db_session.archived,
             headers=headers,
             history=history,
@@ -219,241 +203,295 @@ class SessionManager:
             memory_extraction_enabled=getattr(db_session, 'memory_extraction_enabled', True) is not False,
             memory_injection_enabled=getattr(db_session, 'memory_injection_enabled', True) is not False,
             skill_injection_enabled=getattr(db_session, 'skill_injection_enabled', True) is not False,
-            thinking_mode=getattr(db_session, "thinking_mode", "") or "off",
+            thinking_mode=getattr(db_session, "thinking_mode", "") or "",
             temperature_override=getattr(db_session, "temperature_override", None),
-            max_tokens_override=getattr(db_session, "max_tokens_override", None),
             cwd=getattr(db_session, "cwd", None) or None,
             endpoint_id=getattr(db_session, "endpoint_id", None) or None,
         )
 
-        # The rows just loaded are the whole transcript, so they — not the
-        # denormalized sessions.message_count column — are the truth for this
-        # cached object. get_session's hydration gate compares against this
-        # number; seeding it from a drifted column would ask for a reload that
-        # can never close the gap.
         session.message_count = len(history)
         return session
 
-    # ------------------------------------------------------------------
-    # Message operations
-    # ------------------------------------------------------------------
 
     def add_message(self, session_id: str, message: ChatMessage):
-        """
-        Add a message to a session and persist to database.
-
-        Updates the authoritative history list and persists through this
-        manager directly so tests and temporary managers do not depend on the
-        process-wide session-manager singleton.
-
-        Args:
-            session_id: Session ID
-            message: ChatMessage to add
-        """
+        """Append message and persist."""
         session = self.get_session(session_id)
         session.history.append(message)
         session._history = session.history
         session.message_count = len(session.history)
 
-        self._persist_message(session_id, message)
+        if self._persist_message(session_id, message) is False:
+            drop_unsaved(session, message)
 
-    def _persist_message(self, session_id: str, message: ChatMessage):
-        """Persist a single message to the database."""
-        db = SessionLocal()
-        try:
-            db_session = db.query(DbSession).filter(DbSession.id == session_id).first()
-            if db_session is None:
-                # A stream/tool callback can outlive a session delete. Do not
-                # create a chat_messages row with no parent session; also drop
-                # any stale cached session so later writes fail closed too.
-                self.sessions.pop(session_id, None)
-                logger.warning("Dropping message for deleted session %s", session_id)
-                return
+    def _persist_message(self, session_id: str, message: ChatMessage) -> Optional[bool]:
+        """Persist one message. True = saved; False = save failed (caller drops it from memory);
+        None = no session row to save into (in-memory or deleted session: kept as is)."""
+        with SessionLocal() as db:
+            try:
+                db_session = db.query(DbSession).filter(DbSession.id == session_id).first()
+                if db_session is None:
+                    self.sessions.pop(session_id, None)
+                    logger.warning("Dropping message for deleted session %s", session_id)
+                    return None
 
-            missing_upload_id = reserve_message_upload_references(
-                getattr(self, "upload_handler", None),
-                getattr(db_session, "owner", None),
-                message.content,
-                message.metadata,
-            )
-            if missing_upload_id:
-                raise ValueError(
-                    f"Referenced upload is no longer available: {missing_upload_id}"
-                )
-
-            msg_id = str(uuid.uuid4())
-            msg_time = datetime.utcnow()
-            if message.metadata is None:
-                message.metadata = {}
-            message.metadata.setdefault('timestamp', _message_timestamp_iso(msg_time))
-            # Multimodal content may contain provider data URLs for the live
-            # model call. Persist only readable text plus attachment references
-            # so chat_messages/FTS do not duplicate upload bytes.
-            _content = persistable_message_content(message.content, message.metadata)
-            db_message = DbChatMessage(
-                id=msg_id,
-                session_id=session_id,
-                role=message.role,
-                content=_content,
-                meta_data=json.dumps(message.metadata) if message.metadata else None,
-                timestamp=msg_time,
-            )
-            db.add(db_message)
-
-            if session_id in self.sessions:
-                db_session.message_count = len(self.sessions[session_id].history)
-            else:
-                db_session.message_count = 0
-            _now = datetime.now(timezone.utc)
-            db_session.last_accessed = _now
-            # Clean "last conversation" timestamp — only bumped here on a
-            # real message persist, so it powers an accurate "Last active"
-            # sort that ignores renames / model swaps / mere opens.
-            db_session.last_message_at = _now
-
-            db.commit()
-
-            # Store DB ID on the in-memory message for edit/delete by ID
-            message.metadata['_db_id'] = msg_id
-
-            logger.debug(f"Persisted message to session {session_id}")
-
-        except Exception as e:
-            logger.error(f"Error persisting message: {e}")
-            db.rollback()
-        finally:
-            db.close()
-
-    def truncate_messages(self, session_id: str, keep_count: int) -> bool:
-        """Truncate session history, keeping only the first `keep_count` messages."""
-        session = self.get_session(session_id)
-
-        if keep_count < 0:
-            return False
-
-        db = SessionLocal()
-        try:
-            db_messages = db.query(DbChatMessage).filter(
-                DbChatMessage.session_id == session_id
-            ).order_by(DbChatMessage.timestamp).all()
-
-            deleted = 0
-            for msg in db_messages[keep_count:]:
-                db.delete(msg)
-                deleted += 1
-
-            db_session = db.query(DbSession).filter(DbSession.id == session_id).first()
-            if db_session:
-                # keep_count can exceed the real message total (e.g. the AI tool
-                # defaults to keep_count=10 on a short session); message_count must
-                # track the rows that actually remain, not the requested cap.
-                db_session.message_count = min(keep_count, len(db_messages))
-                db_session.updated_at = datetime.now(timezone.utc)
-
-            db.commit()
-
-            # Update in-memory
-            session.history = session.history[:keep_count]
-            session._history = session.history
-
-            logger.info(f"Truncated session {session_id} to {keep_count} messages")
-            return True
-
-        except Exception as e:
-            logger.error(f"Error truncating session: {e}")
-            db.rollback()
-            return False
-        finally:
-            db.close()
-
-    def replace_messages(self, session_id: str, messages: list) -> bool:
-        """Replace a session's persisted and in-memory history atomically."""
-        session = self.get_session(session_id)
-        db = SessionLocal()
-        try:
-            db_session = db.query(DbSession).filter(DbSession.id == session_id).first()
-            if db_session is None:
-                logger.warning("Cannot replace history for missing session %s", session_id)
-                return False
-
-            # Reserve every incoming attachment before removing any durable
-            # message row. reserve_upload() shares the upload lifecycle lock
-            # with cleanup, so an upload cannot be deleted between this
-            # ownership check/access touch and the replacement transaction.
-            # A failed reservation must leave the existing transcript intact.
-            for message in messages:
-                missing_upload_id = reserve_message_upload_references(
-                    getattr(self, "upload_handler", None),
-                    getattr(db_session, "owner", None),
-                    message.content,
-                    message.metadata,
-                )
+                missing_upload_id = self._reserve_message_uploads(
+                    getattr(db_session, "owner", None), message.content, message.metadata)
                 if missing_upload_id:
                     raise ValueError(
                         f"Referenced upload is no longer available: {missing_upload_id}"
                     )
 
-            db.query(DbChatMessage).filter(DbChatMessage.session_id == session_id).delete()
-            now = datetime.now(timezone.utc)
-            for i, message in enumerate(messages):
                 msg_id = str(uuid.uuid4())
+                msg_time = datetime.utcnow()
+                if message.metadata is None:
+                    message.metadata = {}
+                message.metadata.setdefault('timestamp', _message_timestamp_iso(msg_time))
+                _content = persistable_message_content(message.content, message.metadata)
                 db_message = DbChatMessage(
                     id=msg_id,
                     session_id=session_id,
                     role=message.role,
-                    # Mirrors _persist_message: keep raw media bytes out of the
-                    # persisted transcript and search index.
-                    content=persistable_message_content(message.content, message.metadata),
+                    content=_content,
                     meta_data=json.dumps(message.metadata) if message.metadata else None,
-                    timestamp=now + timedelta(microseconds=i),
+                    timestamp=msg_time,
                 )
                 db.add(db_message)
-                if message.metadata is None:
-                    message.metadata = {}
-                message.metadata["_db_id"] = msg_id
 
-            db_session.message_count = len(messages)
-            db_session.updated_at = now
-            db_session.last_accessed = now
-            db_session.last_message_at = now
+                db.flush()
+                db_session.message_count = db.query(DbChatMessage).filter(
+                    DbChatMessage.session_id == session_id).count()
+                _now = datetime.now(timezone.utc)
+                db_session.last_accessed = _now
+                db_session.last_message_at = _now
 
-            db.commit()
-            session.history = list(messages)
-            session._history = session.history
-            session.message_count = len(messages)
-            logger.info("Replaced session %s history with %d messages", session_id, len(messages))
-            return True
-        except Exception as e:
-            logger.error("Error replacing session history: %s", e)
-            db.rollback()
+                db.commit()
+
+                message.metadata['_db_id'] = msg_id
+
+                logger.debug(f"Persisted message to session {session_id}")
+                return True
+
+            except Exception as e:
+                logger.error(f"Error persisting message: {e}")
+                db.rollback()
+                cached = self.sessions.get(session_id)
+                if cached is not None:
+                    drop_unsaved(cached, message)
+                return False
+
+    def truncate_messages(self, session_id: str, keep_count: int) -> bool:
+        """Truncate history to first `keep_count` messages."""
+        session = self.get_session(session_id)
+
+        if keep_count < 0:
             return False
-        finally:
-            db.close()
 
-    # ------------------------------------------------------------------
-    # Session CRUD
-    # ------------------------------------------------------------------
+        with SessionLocal() as db:
+            try:
+                db_messages = db.query(DbChatMessage).filter(
+                    DbChatMessage.session_id == session_id
+                ).order_by(DbChatMessage.timestamp).all()
+
+                deleted = 0
+                for msg in db_messages[keep_count:]:
+                    db.delete(msg)
+                    deleted += 1
+
+                db_session = db.query(DbSession).filter(DbSession.id == session_id).first()
+                if db_session:
+                    db_session.message_count = min(keep_count, len(db_messages))
+                    db_session.updated_at = datetime.now(timezone.utc)
+
+                db.commit()
+
+                session.history = session.history[:keep_count]
+                session._history = session.history
+
+                logger.info(f"Truncated session {session_id} to {keep_count} messages")
+                return True
+
+            except Exception as e:
+                logger.error(f"Error truncating session: {e}")
+                db.rollback()
+                return False
+
+    def replace_messages(self, session_id: str, messages: list) -> bool:
+        """Replace persisted and in-memory history atomically."""
+        session = self.get_session(session_id)
+        with SessionLocal() as db:
+            try:
+                db_session = db.query(DbSession).filter(DbSession.id == session_id).first()
+                if db_session is None:
+                    logger.warning("Cannot replace history for missing session %s", session_id)
+                    return False
+
+                for message in messages:
+                    missing_upload_id = self._reserve_message_uploads(
+                        getattr(db_session, "owner", None), message.content, message.metadata)
+                    if missing_upload_id:
+                        raise ValueError(
+                            f"Referenced upload is no longer available: {missing_upload_id}"
+                        )
+
+                db.query(DbChatMessage).filter(DbChatMessage.session_id == session_id).delete()
+                now = datetime.now(timezone.utc)
+                for i, message in enumerate(messages):
+                    msg_id = str(uuid.uuid4())
+                    db_message = DbChatMessage(
+                        id=msg_id,
+                        session_id=session_id,
+                        role=message.role,
+                        content=persistable_message_content(message.content, message.metadata),
+                        meta_data=json.dumps(message.metadata) if message.metadata else None,
+                        timestamp=now + timedelta(microseconds=i),
+                    )
+                    db.add(db_message)
+                    if message.metadata is None:
+                        message.metadata = {}
+                    message.metadata["_db_id"] = msg_id
+
+                db_session.message_count = len(messages)
+                db_session.updated_at = now
+                db_session.last_accessed = now
+                db_session.last_message_at = now
+
+                db.commit()
+                session.history = list(messages)
+                session._history = session.history
+                session.message_count = len(messages)
+                logger.info("Replaced session %s history with %d messages", session_id, len(messages))
+                return True
+            except Exception as e:
+                logger.error("Error replacing session history: %s", e)
+                db.rollback()
+                return False
+
+    def compact_history(self, session_id: str, archived: list, summary_message: ChatMessage,
+                        *, summary_id: str, event_message: Optional[ChatMessage] = None,
+                        before: Optional[ChatMessage] = None) -> bool:
+        """Replace ``archived`` messages with ``summary_message``; originals to archive table."""
+        from .database import ChatMessageArchive as DbArchive
+        session = self.get_session(session_id)
+        archived_objs = {id(m) for m in archived}
+        archived_ids = {str((m.metadata or {}).get("_db_id")) for m in archived
+                        if (m.metadata or {}).get("_db_id")}
+        if not archived_objs:
+            return False
+        with SessionLocal() as db:
+            try:
+                db_session = db.query(DbSession).filter(DbSession.id == session_id).first()
+                if db_session is None:
+                    return False
+                rows = []
+                if archived_ids:
+                    rows = (db.query(DbChatMessage)
+                            .filter(DbChatMessage.session_id == session_id, DbChatMessage.id.in_(archived_ids))
+                            .order_by(DbChatMessage.timestamp).all())
+                now = utcnow_naive()
+                for row in rows:
+                    db.add(DbArchive(id=row.id, session_id=session_id, summary_id=summary_id, role=row.role,
+                                     content=row.content or "", meta_data=row.meta_data,
+                                     timestamp=row.timestamp, archived_at=now))
+                    db.delete(row)
+                first_time = rows[0].timestamp if rows else now
+                before_id = str(((before.metadata or {}).get("_db_id")) or "") if before is not None else ""
+                before_row = (db.query(DbChatMessage.timestamp)
+                              .filter(DbChatMessage.session_id == session_id, DbChatMessage.id == before_id)
+                              .first()) if before_id else None
+                if before_row and before_row[0] and before_row[0] < first_time:
+                    first_time = before_row[0] - timedelta(microseconds=2)
+                msg_id = str(uuid.uuid4())
+                if summary_message.metadata is None:
+                    summary_message.metadata = {}
+                summary_message.metadata.setdefault("timestamp", _message_timestamp_iso(first_time))
+                db.add(DbChatMessage(
+                    id=msg_id, session_id=session_id, role=summary_message.role,
+                    content=persistable_message_content(summary_message.content, summary_message.metadata),
+                    meta_data=json.dumps(summary_message.metadata), timestamp=first_time,
+                ))
+                new_history = []
+                inserted = False
+                for m in session.history:
+                    if id(m) in archived_objs or str((m.metadata or {}).get("_db_id")) in archived_ids:
+                        if not inserted:
+                            new_history.append(summary_message)
+                            inserted = True
+                        continue
+                    new_history.append(m)
+                if not inserted:
+                    new_history.insert(0, summary_message)
+                if before is not None and any(m is before for m in new_history):
+                    at = next(i for i, m in enumerate(new_history) if m is before)
+                    own = next(i for i, m in enumerate(new_history) if m is summary_message)
+                    if own > at:
+                        new_history.insert(at, new_history.pop(own))
+                event_id = None
+                if event_message is not None:
+                    at = marker_insert_index(new_history)
+                    event_time = now
+                    if at < len(new_history):
+                        nxt_id = str((new_history[at].metadata or {}).get("_db_id") or "")
+                        nxt = (db.query(DbChatMessage.timestamp)
+                               .filter(DbChatMessage.session_id == session_id, DbChatMessage.id == nxt_id)
+                               .first()) if nxt_id else None
+                        if nxt and nxt[0]:
+                            event_time = nxt[0] - timedelta(microseconds=1)
+                    if event_message.metadata is None:
+                        event_message.metadata = {}
+                    event_message.metadata.setdefault("timestamp", _message_timestamp_iso(event_time))
+                    event_id = str(uuid.uuid4())
+                    db.add(DbChatMessage(
+                        id=event_id, session_id=session_id, role=event_message.role,
+                        content=persistable_message_content(event_message.content, event_message.metadata),
+                        meta_data=json.dumps(event_message.metadata), timestamp=event_time,
+                    ))
+                    new_history.insert(at, event_message)
+                db_session.message_count = len(new_history)
+                db_session.updated_at = datetime.now(timezone.utc)
+                db.commit()
+                summary_message.metadata["_db_id"] = msg_id
+                if event_id:
+                    event_message.metadata["_db_id"] = event_id
+                session.history = new_history
+                session._history = session.history
+                session.message_count = len(new_history)
+                logger.info("Compacted session %s: %d messages archived", session_id, len(archived_objs))
+                return True
+            except Exception as e:
+                logger.error("Error compacting session history: %s", e)
+                db.rollback()
+                return False
+
+    def update_message_content(self, session_id: str, db_id: str, content: str, metadata_update: Optional[dict] = None) -> bool:
+        """Rewrite one message (edited summary) in DB and memory."""
+        session = self.get_session(session_id)
+        with SessionLocal() as db:
+            try:
+                row = db.query(DbChatMessage).filter(DbChatMessage.session_id == session_id,
+                                                     DbChatMessage.id == db_id).first()
+                if row is None:
+                    return False
+                meta = json.loads(row.meta_data) if row.meta_data else {}
+                meta.update(metadata_update or {})
+                row.content = content
+                row.meta_data = json.dumps(meta)
+                db.commit()
+                for m in session.history:
+                    if (m.metadata or {}).get("_db_id") == db_id:
+                        m.content = content
+                        m.metadata.update(metadata_update or {})
+                return True
+            except Exception as e:
+                logger.error("Error updating message: %s", e)
+                db.rollback()
+                return False
+
 
     def get_session(self, session_id: str) -> Session:
-        """Get a session by ID, loading complete DB history when needed.
-
-        Sessions seeded by ``load_sessions`` start with empty history, and a
-        cached session can also become partially stale. Refresh metadata first,
-        then hydrate whenever the cached transcript is short of the stored rows.
-        Model-send routes enter through this method before building context,
-        while paginated display history reads SQLite directly.
-
-        The gate compares against ``sync_session_metadata``'s reconciled count
-        (the real ``chat_messages`` total), never the denormalized column, so a
-        hydrate always closes the gap and the next read is a cache hit.
-        """
+        """Session by ID, hydrating DB history when cache short."""
         if session_id not in self.sessions:
             self._load_session_from_db(session_id)
 
-        # Keep model/endpoint metadata fresh. Endpoint deletion can clear the
-        # DB row while a session object is still cached in RAM. Refreshing first
-        # also exposes the authoritative message count before completeness is
-        # checked.
         self.sync_session_metadata(session_id)
 
         cached = self.sessions[session_id]
@@ -462,99 +500,138 @@ class SessionManager:
         if cached_count < stored_count:
             self._load_session_from_db(session_id)
 
-        # Update last_accessed
         self._touch_session(session_id)
 
         return self.sessions[session_id]
 
     def sync_session_metadata(self, session_id: str) -> bool:
-        """Refresh non-message session fields from the DB into the cached object.
-
-        ``message_count`` is reconciled against the real ``chat_messages`` rows
-        rather than copied from the denormalized ``sessions.message_count``
-        column. That column drifts in normal operation — ``_persist_message``
-        swallows a failed insert but ``add_message`` has already appended in
-        memory, so the next successful persist writes rows+1, and a persist for
-        an uncached session writes 0. Hydration keys off this number: a
-        drifted-high column would reload the whole transcript on every warm
-        read, and a drifted-low one would leave the model a truncated one.
-        """
+        """Refresh non-message fields from DB; ``message_count`` from real rows."""
         session = self.sessions.get(session_id)
         if session is None:
             return False
-        db = SessionLocal()
-        try:
-            db_session = db.query(DbSession).filter(DbSession.id == session_id).first()
-            if db_session is None:
+        with SessionLocal() as db:
+            try:
+                db_session = db.query(DbSession).filter(DbSession.id == session_id).first()
+                if db_session is None:
+                    return False
+                headers = db_session.headers
+                if isinstance(headers, str):
+                    try:
+                        headers = json.loads(headers)
+                    except json.JSONDecodeError:
+                        headers = {}
+                session.name = db_session.name
+                session.endpoint_url = db_session.endpoint_url or ""
+                session.endpoint_id = getattr(db_session, "endpoint_id", None) or None
+                session.model = db_session.model or ""
+                session.headers = headers or {}
+                session.archived = db_session.archived
+                session.owner = getattr(db_session, "owner", None)
+                session.is_important = getattr(db_session, "is_important", False) or False
+                session.cwd = getattr(db_session, "cwd", None) or None
+                session.message_count = (
+                    db.query(DbChatMessage)
+                    .filter(DbChatMessage.session_id == session_id)
+                    .count()
+                )
+                return True
+            except Exception as e:
+                logger.error(f"Error syncing session metadata {session_id}: {e}")
                 return False
-            headers = db_session.headers
-            if isinstance(headers, str):
-                try:
-                    headers = json.loads(headers)
-                except json.JSONDecodeError:
-                    headers = {}
-            session.name = db_session.name
-            session.endpoint_url = db_session.endpoint_url or ""
-            session.endpoint_id = getattr(db_session, "endpoint_id", None) or None
-            session.model = db_session.model or ""
-            session.headers = headers or {}
-            session.rag = db_session.rag
-            session.archived = db_session.archived
-            session.owner = getattr(db_session, "owner", None)
-            session.is_important = getattr(db_session, "is_important", False) or False
-            session.cwd = getattr(db_session, "cwd", None) or None
-            session.message_count = (
-                db.query(DbChatMessage)
-                .filter(DbChatMessage.session_id == session_id)
-                .count()
-            )
-            return True
-        except Exception as e:
-            logger.error(f"Error syncing session metadata {session_id}: {e}")
-            return False
-        finally:
-            db.close()
 
     def _load_session_from_db(self, session_id: str):
-        """Hydrate a single session (with messages) from the database."""
-        db = SessionLocal()
+        """Hydrate one session with messages from DB."""
+        with SessionLocal() as db:
+            try:
+                db_session = db.query(DbSession).filter(DbSession.id == session_id).first()
+                if db_session is None:
+                    raise KeyError(f"Session {session_id} not found")
+
+                session = self._db_to_session(db_session, db)
+                if session:
+                    self.sessions[session_id] = session
+                else:
+                    meta = self._db_to_session_meta(db_session)
+                    if meta is None:
+                        raise KeyError(f"Session {session_id} could not be loaded")
+                    self.sessions[session_id] = meta
+
+            except KeyError:
+                raise
+            except Exception as e:
+                logger.error(f"Error loading session {session_id}: {e}")
+                raise
+
+    def _remember_history(self, session_id: str) -> None:
+        """Chats with loaded history, least recently used first; past SESSION_HISTORY_CACHE_MAX chats or
+        SESSION_HISTORY_CACHE_MESSAGES messages the oldest idle ones drop their history (metadata stays;
+        get_session reloads it)."""
+        import threading as _threading
+        from collections import OrderedDict
+        lru = self.__dict__.get("_lru")
+        if lru is None:
+            lru = self.__dict__["_lru"] = OrderedDict()
+        import time as _time
+        lru[session_id] = _time.monotonic()
+        lru.move_to_end(session_id)
+        lock = self.__dict__.setdefault("_lru_lock", _threading.Lock())
+        if not lock.acquire(blocking=False):
+            return
         try:
-            db_session = db.query(DbSession).filter(DbSession.id == session_id).first()
-            if db_session is None:
-                raise KeyError(f"Session {session_id} not found")
-
-            session = self._db_to_session(db_session, db)
-            if session:
-                self.sessions[session_id] = session
-            else:
-                # No messages — fall back to metadata-only entry so callers
-                # don't crash on KeyError for empty sessions.
-                meta = self._db_to_session_meta(db_session)
-                if meta is None:
-                    raise KeyError(f"Session {session_id} could not be loaded")
-                self.sessions[session_id] = meta
-
-        except KeyError:
-            raise
-        except Exception as e:
-            logger.error(f"Error loading session {session_id}: {e}")
-            raise
+            self._trim_history(lru, session_id)
         finally:
-            db.close()
+            lock.release()
+
+    def _trim_history(self, lru, session_id: str) -> None:
+        import time as _time
+        from src.constants import (SESSION_HISTORY_CACHE_MAX, SESSION_HISTORY_CACHE_MESSAGES,
+                                   SESSION_HISTORY_IDLE_SECONDS)
+        now = _time.monotonic()
+        total = sum(len(getattr(self.sessions.get(k), "history", None) or []) for k in lru)
+        for sid, seen in list(lru.items()):
+            if len(lru) <= SESSION_HISTORY_CACHE_MAX and total <= SESSION_HISTORY_CACHE_MESSAGES:
+                break
+            if now - seen < SESSION_HISTORY_IDLE_SECONDS:
+                break
+            if sid == session_id or self._busy(sid):
+                continue
+            sess = self.sessions.get(sid)
+            n = len(getattr(sess, "history", None) or [])
+            if sess is not None and n:
+                sess.history = []
+            total -= n
+            del lru[sid]
+
+    @staticmethod
+    def _busy(session_id: str) -> bool:
+        """A run is live in the chat (hook ``chat.run_active``); unknown = busy (kept)."""
+        from core import hooks
+        fns = hooks.callbacks("chat.run_active")
+        if not fns:
+            return True
+        try:
+            return any(bool(fn(session_id)) for fn in fns)
+        except Exception:
+            return True
 
     def _touch_session(self, session_id: str):
-        """Update last_accessed timestamp."""
-        db = SessionLocal()
-        try:
-            db_session = db.query(DbSession).filter(DbSession.id == session_id).first()
-            if db_session:
-                db_session.last_accessed = datetime.now(timezone.utc)
-                db.commit()
-        except Exception as e:
-            logger.error(f"Error updating last_accessed: {e}")
-            db.rollback()
-        finally:
-            db.close()
+        import time as _time
+        from src.constants import SESSION_TOUCH_SECONDS
+        now = _time.monotonic()
+        touched = self.__dict__.setdefault("_touched", {})
+        self._remember_history(session_id)
+        if now - touched.get(session_id, -1e9) < SESSION_TOUCH_SECONDS:
+            return
+        touched[session_id] = now
+        with SessionLocal() as db:
+            try:
+                db_session = db.query(DbSession).filter(DbSession.id == session_id).first()
+                if db_session:
+                    db_session.last_accessed = datetime.now(timezone.utc)
+                    db.commit()
+            except Exception as e:
+                logger.error(f"Error updating last_accessed: {e}")
+                db.rollback()
 
     def create_session(
         self,
@@ -562,174 +639,127 @@ class SessionManager:
         name: str,
         endpoint_url: str,
         model: str,
-        rag: bool = False,
         owner: str = None,
         cwd: str = None,
         headers: Optional[Dict[str, str]] = None,
         endpoint_id: Optional[str] = None,
     ) -> Session:
-        """Create a new session and save to database."""
-        from src.chatgpt_subscription import is_chatgpt_subscription_base
-        session_headers = {} if is_chatgpt_subscription_base(endpoint_url) else dict(headers or {})
+        """Create session and persist."""
+        session_headers = dict(headers or {})
         endpoint_id = (endpoint_id or "").strip() or None
-        db = SessionLocal()
-        try:
-            db_session = DbSession(
-                id=session_id,
-                name=name,
-                endpoint_url=endpoint_url,
-                model=model,
-                rag=rag,
-                headers=session_headers,
-                owner=owner,
-                cwd=cwd or None,
-                endpoint_id=endpoint_id,
-                created_at=datetime.now(timezone.utc),
-                updated_at=datetime.now(timezone.utc)
-            )
-            db.add(db_session)
-            db.commit()
-
-            session = Session(
-                id=session_id,
-                name=name,
-                endpoint_url=endpoint_url,
-                model=model,
-                rag=rag,
-                headers=session_headers,
-                owner=owner,
-                cwd=cwd or None,
-                endpoint_id=endpoint_id,
-            )
-
-            self.sessions[session_id] = session
-            return session
-
-        except Exception as e:
-            db.rollback()
-            logger.error(f"Error creating session: {e}")
-            raise
-        finally:
-            db.close()
-
-    def delete_session(self, session_id: str, *, delete_images: bool = False) -> bool:
-        """Permanently delete a session and all its messages."""
-        db = SessionLocal()
-        try:
+        with SessionLocal() as db:
             try:
-                from src.session_image_cleanup import cleanup_session_images, preserve_session_images
-                if delete_images:
-                    cleanup_session_images(session_id, db=db)
-                else:
-                    preserve_session_images(session_id, db=db)
-            except Exception as e:
-                logger.warning(f"Image cleanup failed while deleting session {session_id}: {e}")
-
-            # Detach documents so they survive as orphans in the library
-            db.query(DbDocument).filter(DbDocument.session_id == session_id).update(
-                {DbDocument.session_id: None}, synchronize_session=False
-            )
-
-            # Delete messages
-            db.query(DbChatMessage).filter(DbChatMessage.session_id == session_id).delete()
-
-            # Delete session
-            db_session = db.query(DbSession).filter(DbSession.id == session_id).first()
-            if db_session:
-                db.delete(db_session)
-
-            # Drop the in-memory copy even when there is no DB row. A "ghost"
-            # session lives only here (never persisted, or its row was removed
-            # out-of-band); without this it can never be cleared and keeps
-            # 404ing on every operation (issue #1044).
-            removed_in_memory = self.sessions.pop(session_id, None) is not None
-
-            if db_session or removed_in_memory:
-                # Commit the document-detach / message-delete above (a no-op when
-                # the ghost had no rows) together with the session delete.
+                db_session = DbSession(
+                    id=session_id,
+                    name=name,
+                    endpoint_url=endpoint_url,
+                    model=model,
+                    headers=session_headers,
+                    owner=owner,
+                    cwd=cwd or None,
+                    endpoint_id=endpoint_id,
+                    created_at=datetime.now(timezone.utc),
+                    updated_at=datetime.now(timezone.utc)
+                )
+                db.add(db_session)
                 db.commit()
-                logger.info(f"Deleted session {session_id}")
-                return True
-            return False
 
-        except Exception as e:
-            logger.error(f"Error deleting session: {e}")
-            db.rollback()
-            return False
-        finally:
-            db.close()
+                session = Session(
+                    id=session_id,
+                    name=name,
+                    endpoint_url=endpoint_url,
+                    model=model,
+                    headers=session_headers,
+                    owner=owner,
+                    cwd=cwd or None,
+                    endpoint_id=endpoint_id,
+                )
 
-    # ------------------------------------------------------------------
-    # Session updates
-    # ------------------------------------------------------------------
+                self.sessions[session_id] = session
+                return session
+
+            except Exception as e:
+                db.rollback()
+                logger.error(f"Error creating session: {e}")
+                raise
+
+    def delete_session(self, session_id: str) -> bool:
+        """Delete session and its messages. Images stay ."""
+        with SessionLocal() as db:
+            try:
+                after_commit = [fn for fn in hooks.run("session.deleting", session_id, db) if callable(fn)]
+
+                db.query(DbDocument).filter(DbDocument.session_id == session_id).update(
+                    {DbDocument.session_id: None}, synchronize_session=False
+                )
+
+                db.query(DbChatMessage).filter(DbChatMessage.session_id == session_id).delete()
+                from .database import ChatMessageArchive as _DbArchive, ChatSummary as _DbSummary
+                db.query(_DbArchive).filter(_DbArchive.session_id == session_id).delete()
+                db.query(_DbSummary).filter(_DbSummary.session_id == session_id).delete()
+
+                db_session = db.query(DbSession).filter(DbSession.id == session_id).first()
+                if db_session:
+                    db.delete(db_session)
+
+                removed_in_memory = self.sessions.pop(session_id, None) is not None
+
+                if db_session or removed_in_memory:
+                    db.commit()
+                    logger.info(f"Deleted session {session_id}")
+                    for fn in after_commit:
+                        try:
+                            fn()
+                        except Exception as e:
+                            logger.warning(f"Cleanup after deleting session {session_id} failed: {e}")
+                    hooks.run("session.deleted", session_id)
+                    return True
+                return False
+
+            except Exception as e:
+                logger.error(f"Error deleting session: {e}")
+                db.rollback()
+                return False
+
 
     def update_session_name(self, session_id: str, name: str):
-        """Update session name."""
         if session_id not in self.sessions:
             return
 
-        db = SessionLocal()
-        try:
-            db_session = db.query(DbSession).filter(DbSession.id == session_id).first()
-            if db_session:
-                db_session.name = name
-                db_session.updated_at = datetime.now(timezone.utc)
-                db.commit()
-                self.sessions[session_id].name = name
-        except Exception as e:
-            db.rollback()
-            logger.error(f"Error updating session name: {e}")
-            raise
-        finally:
-            db.close()
-
-    def archive_session(self, session_id: str):
-        """Archive a session."""
-        if session_id not in self.sessions:
-            return
-
-        db = SessionLocal()
-        try:
-            db_session = db.query(DbSession).filter(DbSession.id == session_id).first()
-            if db_session:
-                db_session.archived = True
-                db_session.updated_at = datetime.now(timezone.utc)
-                db.commit()
-                self.sessions[session_id].archived = True
-        except Exception as e:
-            db.rollback()
-            logger.error(f"Error archiving session: {e}")
-            raise
-        finally:
-            db.close()
+        with SessionLocal() as db:
+            try:
+                db_session = db.query(DbSession).filter(DbSession.id == session_id).first()
+                if db_session:
+                    db_session.name = name
+                    db_session.updated_at = datetime.now(timezone.utc)
+                    db.commit()
+                    self.sessions[session_id].name = name
+            except Exception as e:
+                db.rollback()
+                logger.error(f"Error updating session name: {e}")
+                raise
 
     def mark_important(self, session_id: str, important: bool = True):
-        """Mark session as important."""
-        db = SessionLocal()
-        try:
-            db_session = db.query(DbSession).filter(DbSession.id == session_id).first()
-            if db_session:
-                db_session.is_important = important
-                db_session.updated_at = datetime.now(timezone.utc)
-                db.commit()
+        with SessionLocal() as db:
+            try:
+                db_session = db.query(DbSession).filter(DbSession.id == session_id).first()
+                if db_session:
+                    db_session.is_important = important
+                    db_session.updated_at = datetime.now(timezone.utc)
+                    db.commit()
 
-                if session_id in self.sessions:
-                    self.sessions[session_id].is_important = important
-            else:
-                raise KeyError(f"Session {session_id} not found")
-        except Exception as e:
-            db.rollback()
-            logger.error(f"Error marking session important: {e}")
-            raise
-        finally:
-            db.close()
+                    if session_id in self.sessions:
+                        self.sessions[session_id].is_important = important
+                else:
+                    raise KeyError(f"Session {session_id} not found")
+            except Exception as e:
+                db.rollback()
+                logger.error(f"Error marking session important: {e}")
+                raise
 
-    # ------------------------------------------------------------------
-    # Queries
-    # ------------------------------------------------------------------
 
     def get_sessions_for_user(self, username: Optional[str] = None) -> Dict[str, Session]:
-        """Return sessions for a specific user (or all if username is None)."""
+        """Sessions for a user (all if None)."""
         if username is None:
             return self.sessions
         return {
@@ -738,76 +768,21 @@ class SessionManager:
         }
 
     def save_sessions(self):
-        """No-op for DB compatibility."""
+        """No-op (DB-backed)."""
 
-    def ensure_task_session(self, session_id: str, name: str, endpoint_url: str, model: str, owner: str = None, task: object = None) -> Session:
-        """Create a task session if it doesn't exist, or return the existing one.
-
-        Unlike create_session, this checks the cache first and does NOT
-        overwrite an existing in-memory session. The task scheduler must
-        use this instead of direct dict assignment.
-        """
+    def ensure_automation_session(self, session_id: str, name: str, endpoint_url: str, model: str, owner: str = None, automation: object = None) -> Session:
+        """Automation session: cached or created; never overwrites cache."""
         if session_id in self.sessions:
             return self.sessions[session_id]
+        try:
+            self._load_session_from_db(session_id)
+            if automation is not None:
+                automation.session_id = session_id
+            return self.sessions[session_id]
+        except Exception:
+            pass
 
         session = self.create_session(session_id, name, endpoint_url, model, owner=owner)
-        if task is not None:
-            task.session_id = session_id
+        if automation is not None:
+            automation.session_id = session_id
         return session
-
-    # ------------------------------------------------------------------
-    # Cleanup
-    # ------------------------------------------------------------------
-
-    def cleanup_empty_sessions(self, auto_archive_days: int = 30, min_age_hours: int = 1) -> dict:
-        """Clean up empty and old sessions.
-
-        Args:
-            auto_archive_days: Age in days before non-important sessions are archived.
-            min_age_hours: Minimum age in hours before an empty session can be deleted.
-                          Prevents deleting sessions that were just created.
-        """
-        db = SessionLocal()
-        stats = {'deleted_empty': 0, 'archived_old': 0, 'total_checked': 0}
-
-        try:
-            all_sessions = db.query(DbSession).all()
-            cutoff_date = utcnow_naive() - timedelta(days=auto_archive_days)
-            min_age = utcnow_naive() - timedelta(hours=min_age_hours)
-
-            for db_session in all_sessions:
-                stats['total_checked'] += 1
-
-                # Delete empty sessions only if older than min_age_hours
-                if db_session.message_count == 0:
-                    if db_session.created_at is not None:
-                        created = db_session.created_at
-                        if created.tzinfo is None:
-                            created = created.replace(tzinfo=timezone.utc)
-                        if created > min_age:
-                            continue  # Too young to delete
-                    if db_session.id in self.sessions:
-                        del self.sessions[db_session.id]
-                    db.delete(db_session)
-                    stats['deleted_empty'] += 1
-
-                # Archive old sessions
-                elif (not db_session.archived and
-                      db_session.last_accessed and
-                      db_session.last_accessed < cutoff_date and
-                      db_session.message_count > 0 and
-                      not getattr(db_session, 'is_important', False)):
-                    db_session.archived = True
-                    stats['archived_old'] += 1
-
-            db.commit()
-            logger.info(f"Cleanup: {stats['deleted_empty']} deleted, {stats['archived_old']} archived")
-
-        except Exception as e:
-            logger.error(f"Cleanup error: {e}")
-            db.rollback()
-            raise
-        finally:
-            db.close()
-
-        return stats

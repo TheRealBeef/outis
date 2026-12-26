@@ -1,0 +1,17 @@
+#!/bin/sh
+# Pip / pip3 / pip3.x in the image and in the package venvs link here. For the agent user, install /
+# download / wheel are refused (defence in depth; the app's gate refuses package-manager installs
+# first): packages come through Outis's install_packages tool. Everything else, and every other user
+# (the package user runs `python -m pip` anyway), gets the real pip of the python next to this link.
+py="$(dirname -- "$0")/python3"
+[ -x "$py" ] || py=/opt/outis-py/bin/python3
+if [ "$(id -un 2>/dev/null)" = agent ]; then
+  for a in "$@"; do
+    case "$a" in
+      install|download|wheel)
+        echo "pip $a is refused in the Outis sandbox. Ask for packages with the install_packages tool, e.g. install_packages {\"packages\": [\"<name>\"]}." >&2
+        exit 2 ;;
+    esac
+  done
+fi
+exec "$py" -m pip "$@"

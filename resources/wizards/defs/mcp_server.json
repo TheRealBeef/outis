@@ -1,0 +1,135 @@
+{
+ "_comment": "Connect an external tool (MCP) server (kind setup), answered without the model; finishes with POST /api/mcp/servers (admin).",
+ "id": "mcp_server",
+ "order": 50,
+ "title": "Connect a tool server",
+ "kind": "setup",
+ "area": "integrations",
+ "description": "Connect an external tool server (MCP): a program run on this machine, or a server address. Its tools show up on Agent Tools.",
+ "runs_in": "modal",
+ "available": true,
+ "steps": [
+  {
+   "id": "kind",
+   "label": "Kind",
+   "mode": "static",
+   "questions": [
+    {
+     "id": "name",
+     "question": "Name",
+     "kind": "text",
+     "line": true,
+     "placeholder": "e.g. github",
+     "allow_note": false
+    },
+    {
+     "id": "transport",
+     "question": "How does it run?",
+     "kind": "cards",
+     "default": "Command (stdio)",
+     "allow_note": false,
+     "options": [
+      {
+       "label": "Command (stdio)",
+       "description": "A program started here, e.g. npx or uvx."
+      },
+      {
+       "label": "HTTP",
+       "description": "A server address (streamable HTTP)."
+      },
+      {
+       "label": "SSE",
+       "description": "A server address (server-sent events)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "command",
+   "label": "Command",
+   "mode": "static",
+   "when": {
+    "question": "transport",
+    "is": "Command (stdio)"
+   },
+   "questions": [
+    {
+     "id": "command",
+     "question": "Command line",
+     "kind": "text",
+     "allow_note": false,
+     "placeholder": "npx -y @modelcontextprotocol/server-github"
+    }
+   ]
+  },
+  {
+   "id": "address",
+   "label": "Address",
+   "mode": "static",
+   "when": {
+    "question": "transport",
+    "is": [
+     "HTTP",
+     "SSE"
+    ]
+   },
+   "questions": [
+    {
+     "id": "url",
+     "question": "Server address",
+     "kind": "text",
+     "line": true,
+     "allow_note": false,
+     "placeholder": "https://example.com/mcp"
+    },
+    {
+     "id": "token",
+     "question": "Token, if the server needs one (stored encrypted, never shown again)",
+     "kind": "text",
+     "secret": true,
+     "required": false,
+     "line": true,
+     "allow_note": false,
+     "placeholder": "Paste the token"
+    }
+   ]
+  },
+  {
+   "id": "review",
+   "label": "Review",
+   "mode": "review"
+  }
+ ],
+ "preview": {
+  "kind": "fields",
+  "title": "Tool server",
+  "fields": [
+   {
+    "label": "Name",
+    "from": "name"
+   },
+   {
+    "label": "Runs as",
+    "from": "transport"
+   },
+   {
+    "label": "Command",
+    "from": "command"
+   },
+   {
+    "label": "Address",
+    "from": "url"
+   },
+   {
+    "label": "Token",
+    "from": "token",
+    "secret": true
+   }
+  ]
+ },
+ "finish": {
+  "handler": "mcp_server",
+  "label": "Connect"
+ }
+}

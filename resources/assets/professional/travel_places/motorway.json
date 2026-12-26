@@ -1,0 +1,853 @@
+{
+ "name": "Motorway",
+ "kind": "object",
+ "colours": {
+  "road": "#646a73",
+  "paint": "#f4f6f8",
+  "kerb": "#a9adb3",
+  "grass": "#4e9a58",
+  "metal": "#c4cad1",
+  "post": "#8f959d",
+  "line": "#2a2d32"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0.0,
+    0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -130.0,
+       -58
+      ],
+      [
+       130.0,
+       -58
+      ],
+      [
+       130.0,
+       -11.5
+      ],
+      [
+       -130.0,
+       -11.5
+      ]
+     ],
+     "fill": "$road",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -130.0,
+       -11.5
+      ],
+      [
+       130.0,
+       -11.5
+      ],
+      [
+       130.0,
+       -8
+      ],
+      [
+       -130.0,
+       -8
+      ]
+     ],
+     "fill": "$kerb",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -130.0,
+       -8
+      ],
+      [
+       130.0,
+       -8
+      ],
+      [
+       130.0,
+       0
+      ],
+      [
+       -130.0,
+       0
+      ]
+     ],
+     "fill": "$grass",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -129.2,
+       -4.0
+      ],
+      [
+       129.2,
+       -4.0
+      ],
+      [
+       129.2,
+       -0.8
+      ],
+      [
+       -129.2,
+       -0.8
+      ]
+     ],
+     "fill": "$grass.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -129.2,
+       -57.2
+      ],
+      [
+       129.2,
+       -57.2
+      ],
+      [
+       129.2,
+       -54
+      ],
+      [
+       -129.2,
+       -54
+      ]
+     ],
+     "fill": "$road.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -127.0,
+       -16.7
+      ],
+      [
+       127.0,
+       -16.7
+      ],
+      [
+       127.0,
+       -13.3
+      ],
+      [
+       -127.0,
+       -13.3
+      ]
+     ],
+     "fill": "$paint",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -127.0,
+       -55.7
+      ],
+      [
+       127.0,
+       -55.7
+      ],
+      [
+       127.0,
+       -52.3
+      ],
+      [
+       -127.0,
+       -52.3
+      ]
+     ],
+     "fill": "$paint",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -125.0,
+       -28.7
+      ],
+      [
+       -103.0,
+       -28.7
+      ],
+      [
+       -103.0,
+       -25.3
+      ],
+      [
+       -125.0,
+       -25.3
+      ]
+     ],
+     "fill": "$paint",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -83.0,
+       -28.7
+      ],
+      [
+       -61.0,
+       -28.7
+      ],
+      [
+       -61.0,
+       -25.3
+      ],
+      [
+       -83.0,
+       -25.3
+      ]
+     ],
+     "fill": "$paint",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -41.0,
+       -28.7
+      ],
+      [
+       -19.0,
+       -28.7
+      ],
+      [
+       -19.0,
+       -25.3
+      ],
+      [
+       -41.0,
+       -25.3
+      ]
+     ],
+     "fill": "$paint",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       1.0,
+       -28.7
+      ],
+      [
+       23.0,
+       -28.7
+      ],
+      [
+       23.0,
+       -25.3
+      ],
+      [
+       1.0,
+       -25.3
+      ]
+     ],
+     "fill": "$paint",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       43.0,
+       -28.7
+      ],
+      [
+       65.0,
+       -28.7
+      ],
+      [
+       65.0,
+       -25.3
+      ],
+      [
+       43.0,
+       -25.3
+      ]
+     ],
+     "fill": "$paint",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       85.0,
+       -28.7
+      ],
+      [
+       107.0,
+       -28.7
+      ],
+      [
+       107.0,
+       -25.3
+      ],
+      [
+       85.0,
+       -25.3
+      ]
+     ],
+     "fill": "$paint",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -104.0,
+       -40.7
+      ],
+      [
+       -82.0,
+       -40.7
+      ],
+      [
+       -82.0,
+       -37.3
+      ],
+      [
+       -104.0,
+       -37.3
+      ]
+     ],
+     "fill": "$paint",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -62.0,
+       -40.7
+      ],
+      [
+       -40.0,
+       -40.7
+      ],
+      [
+       -40.0,
+       -37.3
+      ],
+      [
+       -62.0,
+       -37.3
+      ]
+     ],
+     "fill": "$paint",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -20.0,
+       -40.7
+      ],
+      [
+       2.0,
+       -40.7
+      ],
+      [
+       2.0,
+       -37.3
+      ],
+      [
+       -20.0,
+       -37.3
+      ]
+     ],
+     "fill": "$paint",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       22.0,
+       -40.7
+      ],
+      [
+       44.0,
+       -40.7
+      ],
+      [
+       44.0,
+       -37.3
+      ],
+      [
+       22.0,
+       -37.3
+      ]
+     ],
+     "fill": "$paint",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       64.0,
+       -40.7
+      ],
+      [
+       86.0,
+       -40.7
+      ],
+      [
+       86.0,
+       -37.3
+      ],
+      [
+       64.0,
+       -37.3
+      ]
+     ],
+     "fill": "$paint",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       106.0,
+       -40.7
+      ],
+      [
+       125.0,
+       -40.7
+      ],
+      [
+       125.0,
+       -37.3
+      ],
+      [
+       106.0,
+       -37.3
+      ]
+     ],
+     "fill": "$paint",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  },
+  {
+   "id": "barrier",
+   "joint": [
+    0.0,
+    -58
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -114.5,
+       -81
+      ],
+      [
+       -109.5,
+       -81
+      ],
+      [
+       -109.5,
+       -56
+      ],
+      [
+       -114.5,
+       -56
+      ]
+     ],
+     "fill": "$post",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -82.5,
+       -81
+      ],
+      [
+       -77.5,
+       -81
+      ],
+      [
+       -77.5,
+       -56
+      ],
+      [
+       -82.5,
+       -56
+      ]
+     ],
+     "fill": "$post",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -50.5,
+       -81
+      ],
+      [
+       -45.5,
+       -81
+      ],
+      [
+       -45.5,
+       -56
+      ],
+      [
+       -50.5,
+       -56
+      ]
+     ],
+     "fill": "$post",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -18.5,
+       -81
+      ],
+      [
+       -13.5,
+       -81
+      ],
+      [
+       -13.5,
+       -56
+      ],
+      [
+       -18.5,
+       -56
+      ]
+     ],
+     "fill": "$post",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       13.5,
+       -81
+      ],
+      [
+       18.5,
+       -81
+      ],
+      [
+       18.5,
+       -56
+      ],
+      [
+       13.5,
+       -56
+      ]
+     ],
+     "fill": "$post",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       45.5,
+       -81
+      ],
+      [
+       50.5,
+       -81
+      ],
+      [
+       50.5,
+       -56
+      ],
+      [
+       45.5,
+       -56
+      ]
+     ],
+     "fill": "$post",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       77.5,
+       -81
+      ],
+      [
+       82.5,
+       -81
+      ],
+      [
+       82.5,
+       -56
+      ],
+      [
+       77.5,
+       -56
+      ]
+     ],
+     "fill": "$post",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       109.5,
+       -81
+      ],
+      [
+       114.5,
+       -81
+      ],
+      [
+       114.5,
+       -56
+      ],
+      [
+       109.5,
+       -56
+      ]
+     ],
+     "fill": "$post",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -127.0,
+       -81.0
+      ],
+      [
+       -126.75,
+       -81.75
+      ],
+      [
+       -126.0,
+       -82.0
+      ],
+      [
+       126.0,
+       -82.0
+      ],
+      [
+       126.75,
+       -81.75
+      ],
+      [
+       127.0,
+       -81.0
+      ],
+      [
+       127.0,
+       -73.0
+      ],
+      [
+       126.75,
+       -72.25
+      ],
+      [
+       126.0,
+       -72.0
+      ],
+      [
+       -126.0,
+       -72.0
+      ],
+      [
+       -126.75,
+       -72.25
+      ],
+      [
+       -127.0,
+       -73.0
+      ]
+     ],
+     "fill": "$metal",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -126.4,
+       -77.6
+      ],
+      [
+       126.4,
+       -77.6
+      ],
+      [
+       126.4,
+       -74.2
+      ],
+      [
+       -126.4,
+       -74.2
+      ]
+     ],
+     "fill": "$metal.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -120.0,
+       -81.2
+      ],
+      [
+       -30.0,
+       -81.2
+      ],
+      [
+       -34.0,
+       -77.9
+      ],
+      [
+       -118.0,
+       -77.9
+      ]
+     ],
+     "fill": "$metal.light",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": 1
+  },
+  {
+   "id": "deck",
+   "joint": [
+    0.0,
+    -21.0
+   ],
+   "shapes": [],
+   "parent": "body",
+   "z": 2
+  },
+  {
+   "id": "lane_2",
+   "joint": [
+    0.0,
+    -33.0
+   ],
+   "shapes": [],
+   "parent": "body",
+   "z": 2
+  },
+  {
+   "id": "lane_3",
+   "joint": [
+    0.0,
+    -46.5
+   ],
+   "shapes": [],
+   "parent": "body",
+   "z": 2
+  }
+ ],
+ "line": {
+  "colour": "$line",
+  "width": 2
+ },
+ "asset": {
+  "style": "professional",
+  "id": "motorway",
+  "name": "motorway",
+  "emoji": "1F6E3 FE0F",
+  "group": "travel_places",
+  "subgroup": "transport-ground",
+  "kind": "place",
+  "template": "object_rigid",
+  "size_cm": {
+   "h": 450,
+   "w": 1600
+  },
+  "drawn": "side",
+  "main": "road",
+  "tier": 1,
+  "tags": [
+   "motorway",
+   "highway",
+   "freeway",
+   "road",
+   "carriageway",
+   "lanes",
+   "expressway",
+   "ground strip",
+   "scenery",
+   "ground"
+  ],
+  "aliases": [
+   "highway",
+   "freeway",
+   "expressway",
+   "road",
+   "interstate",
+   "autobahn"
+  ]
+ },
+ "views": {
+  "side": {}
+ },
+ "description": "Professional motorway: a real-ratio asphalt strip with a concrete kerb and grass verge, thin lane and edge lines, a corrugated steel rail with a gloss streak. A 16 m section of three-lane carriageway seen from a raised side angle (lanes stacked near to far), a grass verge on the near edge, a crash barrier on the far edge (part barrier). A ground strip for scenery: tile it end to end along the ground line; vehicles drive on the drawing-less lane spots deck (near lane), lane_2, lane_3 (attach {\"to\": <id>, \"part\": \"deck\"}). No motion, no ground shadow.",
+ "units": 2
+}

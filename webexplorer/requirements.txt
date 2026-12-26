@@ -1,0 +1,19 @@
+# WebExplorer container (docker/webexplorer.Dockerfile). Licenses: licenses/ACKNOWLEDGMENTS.md.
+fastapi
+uvicorn
+httpx
+lxml>=5
+trafilatura>=2.0
+# browser-equivalent static parsing and CSS evaluation
+html5lib>=1.1
+tinycss2>=1.3
+cssselect2>=0.7
+# PDF: pixel check (pypdfium2 + Pillow), layout fallback (pdfplumber)
+pypdfium2>=4.20
+Pillow>=10
+pdfplumber>=0.11
+# browser TLS fingerprint (bot walls reject Python's handshake)
+curl_cffi>=0.10
+# JavaScript rendering (render.py). Pinned: the wheel pins the Chromium build `playwright install`
+# fetches in docker/webexplorer.Dockerfile.
+playwright==1.62.0

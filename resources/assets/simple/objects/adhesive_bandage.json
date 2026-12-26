@@ -1,0 +1,614 @@
+{
+ "name": "Adhesive bandage",
+ "kind": "object",
+ "colours": {
+  "strip": "#e8a560",
+  "pad": "#fff3dc",
+  "line": "#7d5228"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0.0,
+    -70.91
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       33.13,
+       -135.26
+      ],
+      [
+       35.16,
+       -136.63
+      ],
+      [
+       37.45,
+       -137.54
+      ],
+      [
+       51.86,
+       -141.62
+      ],
+      [
+       54.22,
+       -141.82
+      ],
+      [
+       56.46,
+       -141.08
+      ],
+      [
+       70.59,
+       -133.2
+      ],
+      [
+       72.43,
+       -131.69
+      ],
+      [
+       73.6,
+       -129.61
+      ],
+      [
+       78.9,
+       -114.33
+      ],
+      [
+       79.25,
+       -111.99
+      ],
+      [
+       78.64,
+       -109.71
+      ],
+      [
+       72.12,
+       -96.22
+      ],
+      [
+       70.83,
+       -94.13
+      ],
+      [
+       69.12,
+       -92.36
+      ],
+      [
+       -33.13,
+       -6.56
+      ],
+      [
+       -35.16,
+       -5.19
+      ],
+      [
+       -37.45,
+       -4.28
+      ],
+      [
+       -51.86,
+       -0.2
+      ],
+      [
+       -54.22,
+       0.0
+      ],
+      [
+       -56.46,
+       -0.74
+      ],
+      [
+       -70.59,
+       -8.62
+      ],
+      [
+       -72.43,
+       -10.13
+      ],
+      [
+       -73.6,
+       -12.21
+      ],
+      [
+       -78.9,
+       -27.49
+      ],
+      [
+       -79.25,
+       -29.83
+      ],
+      [
+       -78.64,
+       -32.11
+      ],
+      [
+       -72.12,
+       -45.6
+      ],
+      [
+       -70.83,
+       -47.69
+      ],
+      [
+       -69.12,
+       -49.46
+      ]
+     ],
+     "fill": "$strip",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       73.31,
+       -130.13
+      ],
+      [
+       73.6,
+       -129.61
+      ],
+      [
+       78.9,
+       -114.33
+      ],
+      [
+       79.25,
+       -111.99
+      ],
+      [
+       78.64,
+       -109.71
+      ],
+      [
+       72.12,
+       -96.22
+      ],
+      [
+       70.83,
+       -94.13
+      ],
+      [
+       69.12,
+       -92.36
+      ],
+      [
+       2.82,
+       -36.73
+      ]
+     ],
+     "fill": "$strip.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -47.62,
+       -51.42
+      ],
+      [
+       -43.33,
+       -55.02
+      ],
+      [
+       -39.73,
+       -50.73
+      ],
+      [
+       -44.02,
+       -47.14
+      ]
+     ],
+     "fill": "$strip.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -44.32,
+       -37.38
+      ],
+      [
+       -40.03,
+       -40.98
+      ],
+      [
+       -36.43,
+       -36.69
+      ],
+      [
+       -40.72,
+       -33.09
+      ]
+     ],
+     "fill": "$strip.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -31.06,
+       -31.69
+      ],
+      [
+       -26.77,
+       -35.29
+      ],
+      [
+       -23.17,
+       -31.0
+      ],
+      [
+       -27.46,
+       -27.4
+      ]
+     ],
+     "fill": "$strip.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -57.57,
+       -43.07
+      ],
+      [
+       -53.28,
+       -46.67
+      ],
+      [
+       -49.68,
+       -42.38
+      ],
+      [
+       -53.97,
+       -38.78
+      ]
+     ],
+     "fill": "$strip.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -54.27,
+       -29.02
+      ],
+      [
+       -49.98,
+       -32.62
+      ],
+      [
+       -46.38,
+       -28.33
+      ],
+      [
+       -50.67,
+       -24.73
+      ]
+     ],
+     "fill": "$strip.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -41.02,
+       -23.34
+      ],
+      [
+       -36.73,
+       -26.94
+      ],
+      [
+       -33.13,
+       -22.65
+      ],
+      [
+       -37.42,
+       -19.05
+      ]
+     ],
+     "fill": "$strip.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       23.17,
+       -110.82
+      ],
+      [
+       27.46,
+       -114.42
+      ],
+      [
+       31.06,
+       -110.13
+      ],
+      [
+       26.77,
+       -106.53
+      ]
+     ],
+     "fill": "$strip.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       36.43,
+       -105.13
+      ],
+      [
+       40.72,
+       -108.73
+      ],
+      [
+       44.32,
+       -104.44
+      ],
+      [
+       40.03,
+       -100.84
+      ]
+     ],
+     "fill": "$strip.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       39.73,
+       -91.09
+      ],
+      [
+       44.02,
+       -94.68
+      ],
+      [
+       47.62,
+       -90.4
+      ],
+      [
+       43.33,
+       -86.8
+      ]
+     ],
+     "fill": "$strip.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       33.13,
+       -119.17
+      ],
+      [
+       37.42,
+       -122.77
+      ],
+      [
+       41.02,
+       -118.48
+      ],
+      [
+       36.73,
+       -114.88
+      ]
+     ],
+     "fill": "$strip.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       46.38,
+       -113.49
+      ],
+      [
+       50.67,
+       -117.09
+      ],
+      [
+       54.27,
+       -112.8
+      ],
+      [
+       49.98,
+       -109.2
+      ]
+     ],
+     "fill": "$strip.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       49.68,
+       -99.44
+      ],
+      [
+       53.97,
+       -103.04
+      ],
+      [
+       57.57,
+       -98.75
+      ],
+      [
+       53.28,
+       -95.15
+      ]
+     ],
+     "fill": "$strip.shade",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  },
+  {
+   "id": "pad",
+   "joint": [
+    0.0,
+    -70.91
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -37.77,
+       -62.72
+      ],
+      [
+       -38.64,
+       -64.92
+      ],
+      [
+       -37.4,
+       -66.94
+      ],
+      [
+       10.4,
+       -107.05
+      ],
+      [
+       12.61,
+       -107.92
+      ],
+      [
+       14.63,
+       -106.68
+      ],
+      [
+       37.77,
+       -79.1
+      ],
+      [
+       38.64,
+       -76.9
+      ],
+      [
+       37.4,
+       -74.88
+      ],
+      [
+       -10.4,
+       -34.77
+      ],
+      [
+       -12.61,
+       -33.9
+      ],
+      [
+       -14.63,
+       -35.14
+      ]
+     ],
+     "fill": "$pad",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": 1
+  }
+ ],
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "simple",
+  "size_cm": {
+   "h": 5.4,
+   "w": 6.0,
+   "d": 0.3
+  },
+  "id": "adhesive_bandage",
+  "name": "adhesive bandage",
+  "emoji": "1FA79",
+  "group": "objects",
+  "subgroup": "medical",
+  "tags": [
+   "adhesive bandage",
+   "bandage",
+   "plaster",
+   "band-aid",
+   "first aid",
+   "injury",
+   "wound",
+   "medical",
+   "heal",
+   "ouch"
+  ],
+  "kind": "object",
+  "template": "object_rigid",
+  "drawn": "side",
+  "main": "strip",
+  "tier": 1,
+  "aliases": [
+   "plaster",
+   "band aid",
+   "sticking plaster"
+  ]
+ },
+ "views": {
+  "side": {}
+ },
+ "variants": {
+  "colour": {
+   "tan": {
+    "colours": {
+     "strip": "#e8a560",
+     "line": "#7d5228"
+    }
+   },
+   "pink": {
+    "colours": {
+     "strip": "#ff8fa3",
+     "line": "#9a3a50"
+    }
+   },
+   "blue": {
+    "colours": {
+     "strip": "#3d8bff",
+     "line": "#1f4f99"
+    }
+   }
+  }
+ },
+ "description": "Simple adhesive bandage (plaster) lying face up, leaning about 40 degrees with the right end up: a crisp cut-card strip with faceted ends, square vent holes and a straight-chord shade; tan fabric strip, white gauze pad (part pad); strip colours tan / pink / blue. To stick it on a character, attach it to a body part (e.g. the head or a hand, point centre) at a small scale.",
+ "units": 2
+}

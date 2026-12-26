@@ -1,0 +1,601 @@
+{
+ "name": "Chocolate bar",
+ "kind": "object",
+ "colours": {
+  "choc": "#ad6532",
+  "groove": "#7d4520",
+  "wrap": "#e8443a",
+  "label": "#fff3dc",
+  "foil": "#b8c4d2",
+  "line": "#6b3c1a"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0,
+    -80.0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -41.0,
+       -155.0
+      ],
+      [
+       -39.75,
+       -158.75
+      ],
+      [
+       -36.0,
+       -160.0
+      ],
+      [
+       36.0,
+       -160.0
+      ],
+      [
+       39.75,
+       -158.75
+      ],
+      [
+       41.0,
+       -155.0
+      ],
+      [
+       41.0,
+       -5.0
+      ],
+      [
+       39.75,
+       -1.25
+      ],
+      [
+       36.0,
+       0.0
+      ],
+      [
+       -36.0,
+       0.0
+      ],
+      [
+       -39.75,
+       -1.25
+      ],
+      [
+       -41.0,
+       -5.0
+      ]
+     ],
+     "fill": "$choc",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -41.0,
+       -27.25
+      ],
+      [
+       41.0,
+       -128.73
+      ],
+      [
+       41.0,
+       -5.0
+      ],
+      [
+       39.75,
+       -1.25
+      ],
+      [
+       36.0,
+       0.0
+      ],
+      [
+       -36.0,
+       0.0
+      ],
+      [
+       -39.75,
+       -1.25
+      ],
+      [
+       -41.0,
+       -5.0
+      ]
+     ],
+     "fill": "$choc.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -2.25,
+       -153
+      ],
+      [
+       2.25,
+       -153
+      ],
+      [
+       2.25,
+       -7
+      ],
+      [
+       -2.25,
+       -7
+      ]
+     ],
+     "fill": "$groove",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -34,
+       -130.25
+      ],
+      [
+       34,
+       -130.25
+      ],
+      [
+       34,
+       -125.75
+      ],
+      [
+       -34,
+       -125.75
+      ]
+     ],
+     "fill": "$groove",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -34,
+       -98.25
+      ],
+      [
+       34,
+       -98.25
+      ],
+      [
+       34,
+       -93.75
+      ],
+      [
+       -34,
+       -93.75
+      ]
+     ],
+     "fill": "$groove",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -34,
+       -66.25
+      ],
+      [
+       34,
+       -66.25
+      ],
+      [
+       34,
+       -61.75
+      ],
+      [
+       -34,
+       -61.75
+      ]
+     ],
+     "fill": "$groove",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -34,
+       -34.25
+      ],
+      [
+       34,
+       -34.25
+      ],
+      [
+       34,
+       -29.75
+      ],
+      [
+       -34,
+       -29.75
+      ]
+     ],
+     "fill": "$groove",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  },
+  {
+   "id": "wrapper",
+   "joint": [
+    0,
+    -44.800000000000004
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -40.0,
+       -98.60000000000001
+      ],
+      [
+       -32.0,
+       -102.6
+      ],
+      [
+       -24.0,
+       -94.6
+      ],
+      [
+       -16.0,
+       -102.6
+      ],
+      [
+       -8.0,
+       -94.6
+      ],
+      [
+       0.0,
+       -102.6
+      ],
+      [
+       8.0,
+       -94.6
+      ],
+      [
+       16.0,
+       -102.6
+      ],
+      [
+       24.0,
+       -94.6
+      ],
+      [
+       32.0,
+       -102.6
+      ],
+      [
+       40.0,
+       -98.60000000000001
+      ],
+      [
+       40,
+       -83.60000000000001
+      ],
+      [
+       -40,
+       -83.60000000000001
+      ]
+     ],
+     "fill": "$foil",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -44.0,
+       -88.6
+      ],
+      [
+       -43.75,
+       -89.35
+      ],
+      [
+       -43.0,
+       -89.6
+      ],
+      [
+       43.0,
+       -89.6
+      ],
+      [
+       43.75,
+       -89.35
+      ],
+      [
+       44.0,
+       -88.6
+      ],
+      [
+       44.0,
+       -3.5
+      ],
+      [
+       42.75,
+       0.25
+      ],
+      [
+       39.0,
+       1.5
+      ],
+      [
+       -39.0,
+       1.5
+      ],
+      [
+       -42.75,
+       0.25
+      ],
+      [
+       -44.0,
+       -3.5
+      ]
+     ],
+     "fill": "$wrap",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -41,
+       -57.34400000000001
+      ],
+      [
+       41,
+       -57.34400000000001
+      ],
+      [
+       41,
+       -32.256
+      ],
+      [
+       -41,
+       -32.256
+      ]
+     ],
+     "fill": "$label",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       44.0,
+       -46.41
+      ],
+      [
+       44.0,
+       -3.5
+      ],
+      [
+       42.75,
+       0.25
+      ],
+      [
+       39.0,
+       1.5
+      ],
+      [
+       10.6,
+       1.5
+      ]
+     ],
+     "fill": "$wrap.shade",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": 1,
+   "swaps": {
+    "full": {
+     "shapes": [
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -44.0,
+         -155.5
+        ],
+        [
+         -42.5,
+         -160.0
+        ],
+        [
+         -38.0,
+         -161.5
+        ],
+        [
+         38.0,
+         -161.5
+        ],
+        [
+         42.5,
+         -160.0
+        ],
+        [
+         44.0,
+         -155.5
+        ],
+        [
+         44.0,
+         -4.5
+        ],
+        [
+         42.5,
+         0.0
+        ],
+        [
+         38.0,
+         1.5
+        ],
+        [
+         -38.0,
+         1.5
+        ],
+        [
+         -42.5,
+         0.0
+        ],
+        [
+         -44.0,
+         -4.5
+        ]
+       ],
+       "fill": "$wrap",
+       "smooth": false
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -41,
+         -96.0
+        ],
+        [
+         41,
+         -96.0
+        ],
+        [
+         41,
+         -64.0
+        ],
+        [
+         -41,
+         -64.0
+        ]
+       ],
+       "fill": "$label",
+       "smooth": false,
+       "stroke": "none"
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         44.0,
+         -68.47
+        ],
+        [
+         44.0,
+         -4.5
+        ],
+        [
+         42.5,
+         0.0
+        ],
+        [
+         38.0,
+         1.5
+        ],
+        [
+         4.38,
+         1.5
+        ]
+       ],
+       "fill": "$wrap.shade",
+       "smooth": false,
+       "stroke": "none"
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "simple",
+  "id": "chocolate_bar",
+  "name": "chocolate bar",
+  "emoji": "1F36B",
+  "group": "food_drink",
+  "subgroup": "food-sweet",
+  "tags": [
+   "chocolate",
+   "chocolate bar",
+   "candy",
+   "sweet",
+   "snack",
+   "dessert",
+   "treat"
+  ],
+  "kind": "food",
+  "template": "object_rigid",
+  "drawn": "side",
+  "main": "choc",
+  "tier": 1,
+  "size_cm": {
+   "h": 15,
+   "w": 7.5,
+   "d": 1
+  },
+  "aliases": [
+   "chocolate",
+   "candy bar"
+  ]
+ },
+ "views": {
+  "side": {}
+ },
+ "states": {
+  "open": {
+   "wrapper": {
+    "swap": "plain"
+   }
+  },
+  "wrapped": {
+   "wrapper": {
+    "swap": "full"
+   }
+  }
+ },
+ "variants": {
+  "colour": {
+   "blue": {
+    "colours": {
+     "wrap": "#3d8bff"
+    }
+   },
+   "purple": {
+    "colours": {
+     "wrap": "#9b6bff"
+    }
+   },
+   "gold": {
+    "colours": {
+     "wrap": "#ffd23f"
+    }
+   }
+  }
+ },
+ "description": "Simple chocolate bar standing on end, top half unwrapped to a grid of squares, torn silver foil over a red paper sleeve: a crisp cut-card bar with a zigzag foil and a straight-chord shade; states open / wrapped, wrapper colours red / blue / purple / gold.",
+ "units": 2
+}

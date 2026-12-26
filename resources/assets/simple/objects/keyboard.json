@@ -1,0 +1,936 @@
+{
+ "name": "Keyboard",
+ "kind": "object",
+ "colours": {
+  "case": "#8a94a2",
+  "keys": "#eef1f5",
+  "line": "#474e59"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0,
+    0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -131.0,
+       0.0
+      ],
+      [
+       131.0,
+       0.0
+      ],
+      [
+       131.0,
+       -17.0
+      ],
+      [
+       120.52,
+       -101.0
+      ],
+      [
+       -120.52,
+       -101.0
+      ],
+      [
+       -131.0,
+       -17.0
+      ]
+     ],
+     "fill": "$case",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -131.0,
+       -17.0
+      ],
+      [
+       131.0,
+       -17.0
+      ],
+      [
+       131.0,
+       0.0
+      ],
+      [
+       -131.0,
+       0.0
+      ]
+     ],
+     "fill": "$case.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       31.44,
+       -17.0
+      ],
+      [
+       131.0,
+       -17.0
+      ],
+      [
+       124.5,
+       -69.08
+      ]
+     ],
+     "fill": "$case.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -116.78,
+       -27.0
+      ],
+      [
+       -88.97,
+       -27.0
+      ],
+      [
+       -87.88,
+       -39.76
+      ],
+      [
+       -115.34,
+       -39.76
+      ]
+     ],
+     "fill": "$keys",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -85.12,
+       -27.0
+      ],
+      [
+       -57.32,
+       -27.0
+      ],
+      [
+       -56.62,
+       -39.76
+      ],
+      [
+       -84.08,
+       -39.76
+      ]
+     ],
+     "fill": "$keys",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -53.47,
+       -27.0
+      ],
+      [
+       49.31,
+       -27.0
+      ],
+      [
+       53.35,
+       -29.26
+      ],
+      [
+       52.81,
+       -39.76
+      ],
+      [
+       -52.81,
+       -39.76
+      ]
+     ],
+     "fill": "$keys",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       57.08,
+       -31.35
+      ],
+      [
+       72.11,
+       -39.76
+      ],
+      [
+       56.62,
+       -39.76
+      ]
+     ],
+     "fill": "$keys",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       57.08,
+       -31.35
+      ],
+      [
+       57.32,
+       -27.0
+      ],
+      [
+       85.12,
+       -27.0
+      ],
+      [
+       84.08,
+       -39.76
+      ],
+      [
+       72.11,
+       -39.76
+      ]
+     ],
+     "fill": "$keys.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       88.97,
+       -27.0
+      ],
+      [
+       116.78,
+       -27.0
+      ],
+      [
+       115.34,
+       -39.76
+      ],
+      [
+       87.88,
+       -39.76
+      ]
+     ],
+     "fill": "$keys.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -114.99,
+       -42.96
+      ],
+      [
+       -76.87,
+       -42.96
+      ],
+      [
+       -75.91,
+       -55.72
+      ],
+      [
+       -113.55,
+       -55.72
+      ]
+     ],
+     "fill": "$keys",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -73.06,
+       -42.96
+      ],
+      [
+       -51.88,
+       -42.96
+      ],
+      [
+       -51.23,
+       -55.72
+      ],
+      [
+       -72.15,
+       -55.72
+      ]
+     ],
+     "fill": "$keys",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -48.07,
+       -42.96
+      ],
+      [
+       -26.89,
+       -42.96
+      ],
+      [
+       -26.56,
+       -55.72
+      ],
+      [
+       -47.47,
+       -55.72
+      ]
+     ],
+     "fill": "$keys",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -23.08,
+       -42.96
+      ],
+      [
+       -1.91,
+       -42.96
+      ],
+      [
+       -1.88,
+       -55.72
+      ],
+      [
+       -22.79,
+       -55.72
+      ]
+     ],
+     "fill": "$keys",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       1.91,
+       -42.96
+      ],
+      [
+       23.08,
+       -42.96
+      ],
+      [
+       22.79,
+       -55.72
+      ],
+      [
+       1.88,
+       -55.72
+      ]
+     ],
+     "fill": "$keys",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       26.89,
+       -42.96
+      ],
+      [
+       48.07,
+       -42.96
+      ],
+      [
+       47.47,
+       -55.72
+      ],
+      [
+       26.56,
+       -55.72
+      ]
+     ],
+     "fill": "$keys",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       51.88,
+       -42.96
+      ],
+      [
+       73.06,
+       -42.96
+      ],
+      [
+       72.15,
+       -55.72
+      ],
+      [
+       51.23,
+       -55.72
+      ]
+     ],
+     "fill": "$keys",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       76.87,
+       -42.96
+      ],
+      [
+       77.83,
+       -42.96
+      ],
+      [
+       100.63,
+       -55.72
+      ],
+      [
+       75.91,
+       -55.72
+      ]
+     ],
+     "fill": "$keys",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       77.83,
+       -42.96
+      ],
+      [
+       114.99,
+       -42.96
+      ],
+      [
+       113.55,
+       -55.72
+      ],
+      [
+       100.63,
+       -55.72
+      ]
+     ],
+     "fill": "$keys.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -113.19,
+       -58.92
+      ],
+      [
+       -85.0,
+       -58.92
+      ],
+      [
+       -83.92,
+       -71.68
+      ],
+      [
+       -111.76,
+       -71.68
+      ]
+     ],
+     "fill": "$keys",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -81.37,
+       -58.92
+      ],
+      [
+       -61.23,
+       -58.92
+      ],
+      [
+       -60.45,
+       -71.68
+      ],
+      [
+       -80.34,
+       -71.68
+      ]
+     ],
+     "fill": "$keys",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -57.6,
+       -58.92
+      ],
+      [
+       -37.46,
+       -58.92
+      ],
+      [
+       -36.99,
+       -71.68
+      ],
+      [
+       -56.87,
+       -71.68
+      ]
+     ],
+     "fill": "$keys",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -33.84,
+       -58.92
+      ],
+      [
+       -13.7,
+       -58.92
+      ],
+      [
+       -13.52,
+       -71.68
+      ],
+      [
+       -33.41,
+       -71.68
+      ]
+     ],
+     "fill": "$keys",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -10.07,
+       -58.92
+      ],
+      [
+       10.07,
+       -58.92
+      ],
+      [
+       9.94,
+       -71.68
+      ],
+      [
+       -9.94,
+       -71.68
+      ]
+     ],
+     "fill": "$keys",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       13.7,
+       -58.92
+      ],
+      [
+       33.84,
+       -58.92
+      ],
+      [
+       33.41,
+       -71.68
+      ],
+      [
+       13.52,
+       -71.68
+      ]
+     ],
+     "fill": "$keys",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       37.46,
+       -58.92
+      ],
+      [
+       57.6,
+       -58.92
+      ],
+      [
+       56.87,
+       -71.68
+      ],
+      [
+       36.99,
+       -71.68
+      ]
+     ],
+     "fill": "$keys",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       61.23,
+       -58.92
+      ],
+      [
+       81.37,
+       -58.92
+      ],
+      [
+       80.34,
+       -71.68
+      ],
+      [
+       60.45,
+       -71.68
+      ]
+     ],
+     "fill": "$keys",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       85.0,
+       -58.92
+      ],
+      [
+       106.35,
+       -58.92
+      ],
+      [
+       112.79,
+       -62.52
+      ],
+      [
+       111.76,
+       -71.68
+      ],
+      [
+       83.92,
+       -71.68
+      ]
+     ],
+     "fill": "$keys",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -111.4,
+       -74.88
+      ],
+      [
+       -90.06,
+       -74.88
+      ],
+      [
+       -88.9,
+       -87.64
+      ],
+      [
+       -109.97,
+       -87.64
+      ]
+     ],
+     "fill": "$keys",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -86.22,
+       -74.88
+      ],
+      [
+       -64.88,
+       -74.88
+      ],
+      [
+       -64.04,
+       -87.64
+      ],
+      [
+       -85.11,
+       -87.64
+      ]
+     ],
+     "fill": "$keys",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -61.04,
+       -74.88
+      ],
+      [
+       -39.69,
+       -74.88
+      ],
+      [
+       -39.18,
+       -87.64
+      ],
+      [
+       -60.25,
+       -87.64
+      ]
+     ],
+     "fill": "$keys",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -35.85,
+       -74.88
+      ],
+      [
+       -14.51,
+       -74.88
+      ],
+      [
+       -14.33,
+       -87.64
+      ],
+      [
+       -35.39,
+       -87.64
+      ]
+     ],
+     "fill": "$keys",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -10.67,
+       -74.88
+      ],
+      [
+       10.67,
+       -74.88
+      ],
+      [
+       10.53,
+       -87.64
+      ],
+      [
+       -10.53,
+       -87.64
+      ]
+     ],
+     "fill": "$keys",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       14.51,
+       -74.88
+      ],
+      [
+       35.85,
+       -74.88
+      ],
+      [
+       35.39,
+       -87.64
+      ],
+      [
+       14.33,
+       -87.64
+      ]
+     ],
+     "fill": "$keys",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       39.69,
+       -74.88
+      ],
+      [
+       61.04,
+       -74.88
+      ],
+      [
+       60.25,
+       -87.64
+      ],
+      [
+       39.18,
+       -87.64
+      ]
+     ],
+     "fill": "$keys",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       64.88,
+       -74.88
+      ],
+      [
+       86.22,
+       -74.88
+      ],
+      [
+       85.11,
+       -87.64
+      ],
+      [
+       64.04,
+       -87.64
+      ]
+     ],
+     "fill": "$keys",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       90.06,
+       -74.88
+      ],
+      [
+       111.4,
+       -74.88
+      ],
+      [
+       109.97,
+       -87.64
+      ],
+      [
+       88.9,
+       -87.64
+      ]
+     ],
+     "fill": "$keys",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  }
+ ],
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "simple",
+  "id": "keyboard",
+  "name": "keyboard",
+  "emoji": "2328 FE0F",
+  "group": "objects",
+  "subgroup": "computer",
+  "tags": [
+   "keyboard",
+   "computer",
+   "typing",
+   "office",
+   "desk",
+   "keys"
+  ],
+  "kind": "object",
+  "template": "object_rigid",
+  "drawn": "side",
+  "main": "case",
+  "tier": 1,
+  "aliases": [
+   "computer keyboard",
+   "typing"
+  ],
+  "size_cm": {
+   "h": 17.0,
+   "w": 44.0,
+   "d": 15.0
+  }
+ },
+ "views": {
+  "side": {}
+ },
+ "description": "Simple computer keyboard seen from the front and a little above: crisp cut-card grey slab with rows of light keys and a long space bar.",
+ "units": 2
+}

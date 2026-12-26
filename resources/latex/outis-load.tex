@@ -1,0 +1,11 @@
+% outis-load.tex -- read by every outis-*.cls after its options: loads article at the variation's size.
+\def\outis@tmp{twocolumn}
+\ifx\outis@density\outis@tmp
+  \PassOptionsToClass{twocolumn,10pt}{article}
+\else
+  \def\outis@tmp{compact}
+  \ifx\outis@density\outis@tmp\PassOptionsToClass{10pt}{article}\else\PassOptionsToClass{11pt}{article}\fi
+\fi
+\expandafter\PassOptionsToClass\expandafter{\outis@paper}{article}
+\LoadClass{article}
+\endinput

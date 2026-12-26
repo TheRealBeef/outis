@@ -1,0 +1,784 @@
+{
+ "name": "Microscope",
+ "kind": "object",
+ "colours": {
+  "frame": "#3d8bff",
+  "metal": "#b8c4d2",
+  "dark": "#555a63",
+  "glass": "#bfe3ff",
+  "bulb_off": "#e8eef6",
+  "bulb_on": "#fff3a6",
+  "line": "#235399"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    -0.555,
+    -60.0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -57.555,
+       0.0
+      ],
+      [
+       -59.445,
+       -2.79
+      ],
+      [
+       -53.665,
+       -17.21
+      ],
+      [
+       -49.555,
+       -20.0
+      ],
+      [
+       44.445,
+       -20.0
+      ],
+      [
+       48.555,
+       -17.21
+      ],
+      [
+       54.335,
+       -2.79
+      ],
+      [
+       52.445,
+       0.0
+      ]
+     ],
+     "fill": "$frame",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -29.575,
+       -16.63
+      ],
+      [
+       -33.515,
+       -85.53
+      ],
+      [
+       -28.185,
+       -122.81
+      ],
+      [
+       -10.775,
+       -140.22
+      ],
+      [
+       -26.335,
+       -155.78
+      ],
+      [
+       -48.925,
+       -133.19
+      ],
+      [
+       -55.595,
+       -86.47
+      ],
+      [
+       -51.535,
+       -15.37
+      ]
+     ],
+     "fill": "$frame",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -57.555,
+       0.0
+      ],
+      [
+       -59.445,
+       -2.79
+      ],
+      [
+       -57.715,
+       -7.1
+      ],
+      [
+       51.105,
+       -10.85
+      ],
+      [
+       54.335,
+       -2.79
+      ],
+      [
+       52.445,
+       0.0
+      ]
+     ],
+     "fill": "$frame.shade",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  },
+  {
+   "id": "tube",
+   "joint": [
+    -18.555,
+    -148.0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -34.275,
+       -170.14
+      ],
+      [
+       -34.895,
+       -166.66
+      ],
+      [
+       0.095,
+       -116.69
+      ],
+      [
+       3.575,
+       -116.07
+      ],
+      [
+       20.775,
+       -128.12
+      ],
+      [
+       21.395,
+       -131.6
+      ],
+      [
+       -13.595,
+       -181.57
+      ],
+      [
+       -17.075,
+       -182.19
+      ]
+     ],
+     "fill": "$frame",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -23.465,
+       -177.71
+      ],
+      [
+       16.895,
+       -125.4
+      ],
+      [
+       20.775,
+       -128.12
+      ],
+      [
+       21.395,
+       -131.6
+      ],
+      [
+       -13.595,
+       -181.57
+      ],
+      [
+       -17.075,
+       -182.19
+      ]
+     ],
+     "fill": "$frame.shade",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": -2
+  },
+  {
+   "id": "eyepiece",
+   "joint": [
+    -22.235,
+    -171.25
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -39.105,
+       -181.42
+      ],
+      [
+       -39.595,
+       -178.63
+      ],
+      [
+       -29.285,
+       -163.88
+      ],
+      [
+       -26.495,
+       -163.39
+      ],
+      [
+       -13.385,
+       -172.56
+      ],
+      [
+       -12.895,
+       -175.35
+      ],
+      [
+       -23.215,
+       -190.09
+      ],
+      [
+       -26.005,
+       -190.58
+      ]
+     ],
+     "fill": "$dark",
+     "smooth": false
+    }
+   ],
+   "parent": "tube",
+   "z": -3
+  },
+  {
+   "id": "objective",
+   "joint": [
+    11.025,
+    -123.74
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       2.675,
+       -125.22
+      ],
+      [
+       2.325,
+       -122.54
+      ],
+      [
+       17.645,
+       -104.38
+      ],
+      [
+       20.575,
+       -104.0
+      ],
+      [
+       26.315,
+       -108.0
+      ],
+      [
+       26.965,
+       -110.89
+      ],
+      [
+       15.135,
+       -131.5
+      ],
+      [
+       12.505,
+       -132.09
+      ]
+     ],
+     "fill": "$metal",
+     "smooth": false
+    }
+   ],
+   "parent": "tube",
+   "z": -3
+  },
+  {
+   "id": "stage",
+   "joint": [
+    -44.555,
+    -74.5
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -48.555,
+       -77.5
+      ],
+      [
+       -46.055,
+       -80.0
+      ],
+      [
+       56.945,
+       -80.0
+      ],
+      [
+       59.445,
+       -77.5
+      ],
+      [
+       59.445,
+       -71.5
+      ],
+      [
+       56.945,
+       -69.0
+      ],
+      [
+       -46.055,
+       -69.0
+      ],
+      [
+       -48.555,
+       -71.5
+      ]
+     ],
+     "fill": "$dark",
+     "smooth": false
+    }
+   ],
+   "parent": "body",
+   "z": 2
+  },
+  {
+   "id": "slide",
+   "joint": [
+    23.445,
+    -80.0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       5.445,
+       -85.0
+      ],
+      [
+       41.445,
+       -85.0
+      ],
+      [
+       41.445,
+       -79.0
+      ],
+      [
+       5.445,
+       -79.0
+      ]
+     ],
+     "fill": "$glass",
+     "smooth": false
+    }
+   ],
+   "parent": "stage",
+   "z": 3
+  },
+  {
+   "id": "knob",
+   "joint": [
+    -44.555,
+    -86.0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -33.468,
+       -81.408
+      ],
+      [
+       -39.963,
+       -74.913
+      ],
+      [
+       -49.147,
+       -74.913
+      ],
+      [
+       -55.642,
+       -81.408
+      ],
+      [
+       -55.642,
+       -90.592
+      ],
+      [
+       -49.147,
+       -97.087
+      ],
+      [
+       -39.963,
+       -97.087
+      ],
+      [
+       -33.468,
+       -90.592
+      ]
+     ],
+     "fill": "$metal",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -33.465,
+       -87.06
+      ],
+      [
+       -33.465,
+       -81.41
+      ],
+      [
+       -39.965,
+       -74.91
+      ],
+      [
+       -49.145,
+       -74.91
+      ],
+      [
+       -55.645,
+       -81.41
+      ],
+      [
+       -55.645,
+       -83.74
+      ]
+     ],
+     "fill": "$metal.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -47.155,
+       -93.2
+      ],
+      [
+       -41.955,
+       -93.2
+      ],
+      [
+       -41.955,
+       -78.8
+      ],
+      [
+       -47.155,
+       -78.8
+      ]
+     ],
+     "fill": "$dark",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": 4
+  },
+  {
+   "id": "lamp",
+   "joint": [
+    23.445,
+    -20.0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       15.445,
+       -17.0
+      ],
+      [
+       13.445,
+       -19.0
+      ],
+      [
+       13.445,
+       -40.0
+      ],
+      [
+       15.445,
+       -42.0
+      ],
+      [
+       31.445,
+       -42.0
+      ],
+      [
+       33.445,
+       -40.0
+      ],
+      [
+       33.445,
+       -19.0
+      ],
+      [
+       31.445,
+       -17.0
+      ]
+     ],
+     "fill": "$metal",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       16.445,
+       -39.0
+      ],
+      [
+       30.445,
+       -39.0
+      ],
+      [
+       30.445,
+       -31.0
+      ],
+      [
+       16.445,
+       -31.0
+      ]
+     ],
+     "fill": "$bulb_off",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": 1,
+   "swaps": {
+    "on": {
+     "shapes": [
+      {
+       "shape": "poly",
+       "points": [
+        [
+         15.445,
+         -17.0
+        ],
+        [
+         13.445,
+         -19.0
+        ],
+        [
+         13.445,
+         -40.0
+        ],
+        [
+         15.445,
+         -42.0
+        ],
+        [
+         31.445,
+         -42.0
+        ],
+        [
+         33.445,
+         -40.0
+        ],
+        [
+         33.445,
+         -19.0
+        ],
+        [
+         31.445,
+         -17.0
+        ]
+       ],
+       "fill": "$metal",
+       "smooth": false
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         16.445,
+         -39.0
+        ],
+        [
+         30.445,
+         -39.0
+        ],
+        [
+         30.445,
+         -31.0
+        ],
+        [
+         16.445,
+         -31.0
+        ]
+       ],
+       "fill": "$bulb_on",
+       "smooth": false,
+       "stroke": "none"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "glow",
+   "joint": [
+    23.45,
+    -42.0
+   ],
+   "shapes": [],
+   "parent": "body",
+   "z": -1,
+   "swaps": {
+    "on": {
+     "shapes": [
+      {
+       "shape": "circle",
+       "cx": 23.45,
+       "cy": -42.0,
+       "r": 17.0,
+       "fill": "#ffcf3a",
+       "opacity": 0.12,
+       "stroke": "none"
+      },
+      {
+       "shape": "circle",
+       "cx": 23.45,
+       "cy": -42.0,
+       "r": 14.0,
+       "fill": "#ffcf3a",
+       "opacity": 0.18,
+       "stroke": "none"
+      },
+      {
+       "shape": "circle",
+       "cx": 23.45,
+       "cy": -42.0,
+       "r": 11.5,
+       "fill": "#ffcf3a",
+       "opacity": 0.26,
+       "stroke": "none"
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "simple",
+  "id": "microscope",
+  "name": "microscope",
+  "emoji": "1F52C",
+  "group": "objects",
+  "subgroup": "science",
+  "tags": [
+   "microscope",
+   "science",
+   "lab",
+   "laboratory",
+   "biology",
+   "lens",
+   "magnify",
+   "research",
+   "experiment",
+   "school"
+  ],
+  "kind": "object",
+  "template": "object_rigid",
+  "drawn": "side",
+  "main": "frame",
+  "tier": 1,
+  "aliases": [
+   "light microscope",
+   "lab microscope"
+  ],
+  "size_cm": {
+   "h": 35.0,
+   "w": 21.8
+  }
+ },
+ "states": {
+  "off": {
+   "lamp": {
+    "swap": "plain"
+   },
+   "tube": {
+    "y": 0.0
+   },
+   "knob": {
+    "rotate": 0
+   }
+  },
+  "on": {
+   "lamp": {
+    "swap": "on"
+   },
+   "tube": {
+    "y": 0.0
+   },
+   "knob": {
+    "rotate": 0
+   },
+   "glow": {
+    "swap": "on"
+   }
+  },
+  "focus": {
+   "lamp": {
+    "swap": "on"
+   },
+   "tube": {
+    "y": 0.052471
+   },
+   "knob": {
+    "rotate": 120
+   },
+   "glow": {
+    "swap": "on"
+   }
+  }
+ },
+ "variants": {
+  "colour": {
+   "white": {
+    "colours": {
+     "frame": "#eef1f5",
+     "line": "#56606e"
+    }
+   }
+  }
+ },
+ "description": "Simple blue student light microscope, side view facing right: straight-sided cut-card base, mitred arm and block tube, an octagon knob, one chord shade. The arm at the back holds the inclined body tube (part 'tube': eyepiece up on the left, objective down over the stage); the dark stage carries a glass slide (part 'slide'; the part 'stage' is a spot small things sit on); a lamp on the base under the stage. States off (rest, lamp dark), on (lamp lit + glow; flicker wavers it) and focus (lamp lit, the tube lowered 5 px and the focus knob turned). Colour variant white.",
+ "units": 2
+}

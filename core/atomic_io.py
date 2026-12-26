@@ -1,15 +1,4 @@
-"""Atomic JSON file writes.
-
-Use this everywhere a JSON config file is persisted. A plain `open("w") +
-json.dump` truncates the file on first write and only fills it with new
-content afterwards — a kill -9 / power loss / OOM in between produces a
-truncated or empty file. For password DBs (`auth.json`) and live state
-(`sessions.json`, `settings.json`, `integrations.json`, `cookbook_state.json`),
-that's a data-loss event.
-
-`atomic_write_json` writes to a sibling tmp file, fsyncs, then `os.replace`s
-into place. On POSIX `os.replace` is atomic on the same filesystem.
-"""
+"""Atomic JSON / text writes: tmp, fsync, os.replace."""
 
 from __future__ import annotations
 
@@ -26,7 +15,7 @@ _STORE_LOCKS_GUARD = threading.Lock()
 
 
 def store_transaction(path_factory):
-    """Serialize a JSON read/modify/write across runtime threads and processes."""
+    """Serialize JSON read/modify/write across threads and processes."""
     def decorate(function):
         @functools.wraps(function)
         def locked(*args, **kwargs):
@@ -58,27 +47,24 @@ def store_transaction(path_factory):
     return decorate
 
 
-def atomic_write_json(path: str, data: Any, *, indent: Optional[int] = None) -> None:
-    """Atomically persist `data` as JSON at `path`.
-
-    The temp file uses a random suffix so two concurrent writers saving the
-    same file don't collide on the rename target. A PID suffix does not do
-    this: the PID is constant for the life of a process, so two writers on
-    the same path within one process (or one single-process container, where
-    the PID never changes at all) still race for the same temp file.
-    """
+def atomic_write_json(path: str, data: Any, *, indent: Optional[int] = None,
+                      mode: Optional[int] = None, **dump_kw: Any) -> None:
+    """Atomically write `data` as JSON. ``mode`` set on tmp before rename."""
     os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
     tmp = f"{path}.tmp.{uuid.uuid4().hex}"
 
     try:
         with open(tmp, "w", encoding="utf-8") as f:
-            json.dump(data, f, indent=indent)
+            if mode is not None:
+                try:
+                    os.chmod(tmp, mode)
+                except OSError:
+                    pass
+            json.dump(data, f, indent=indent, **dump_kw)
             f.flush()
             os.fsync(f.fileno())
         os.replace(tmp, path)
     finally:
-        # Directly unlink to avoid a check-then-act race condition.
-        # Swallows FileNotFoundError (on success path) and other cleanup OSErrors.
         try:
             os.unlink(tmp)
         except OSError:
@@ -98,8 +84,6 @@ def atomic_write_text(path: str, text: str) -> None:
             os.fsync(f.fileno())
         os.replace(tmp, path)
     finally:
-        # Directly unlink to avoid a check-then-act race condition.
-        # Swallows FileNotFoundError (on success path) and other cleanup OSErrors.
         try:
             os.unlink(tmp)
         except OSError:

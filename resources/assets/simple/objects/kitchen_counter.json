@@ -1,0 +1,337 @@
+{
+ "name": "Kitchen counter",
+ "kind": "object",
+ "colours": {
+  "cupboard": "#f6f1e7",
+  "worktop": "#c98a4b",
+  "metal": "#b8c0c8",
+  "plinth": "#6b5442",
+  "sink": "#9aa3ad",
+  "line": "#5a4a3c"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0.0,
+    0.0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -72.0,
+       -8
+      ],
+      [
+       72.0,
+       -8
+      ],
+      [
+       72.0,
+       0
+      ],
+      [
+       -72.0,
+       0
+      ]
+     ],
+     "fill": "$plinth",
+     "smooth": false
+    },
+    {
+     "shape": "rect",
+     "x": -76.0,
+     "y": -104,
+     "w": 152,
+     "h": 96,
+     "r": 5.76,
+     "fill": "$cupboard.shade"
+    },
+    {
+     "shape": "rect",
+     "x": -72.0,
+     "y": -100,
+     "w": 70.0,
+     "h": 88,
+     "r": 4.2,
+     "fill": "$cupboard"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -2.0,
+       -42.96
+      ],
+      [
+       -2.0,
+       -12
+      ],
+      [
+       -26.99,
+       -12.0
+      ]
+     ],
+     "fill": "$cupboard.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -14.3,
+       -85.6
+      ],
+      [
+       -9.3,
+       -85.6
+      ],
+      [
+       -9.3,
+       -61.599999999999994
+      ],
+      [
+       -14.3,
+       -61.599999999999994
+      ]
+     ],
+     "fill": "$metal",
+     "smooth": false
+    },
+    {
+     "shape": "rect",
+     "x": 2.0,
+     "y": -100,
+     "w": 70.0,
+     "h": 88,
+     "r": 4.2,
+     "fill": "$cupboard"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       72.0,
+       -42.96
+      ],
+      [
+       72.0,
+       -12
+      ],
+      [
+       47.01,
+       -12.0
+      ]
+     ],
+     "fill": "$cupboard.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       9.3,
+       -85.6
+      ],
+      [
+       14.3,
+       -85.6
+      ],
+      [
+       14.3,
+       -61.599999999999994
+      ],
+      [
+       9.3,
+       -61.599999999999994
+      ]
+     ],
+     "fill": "$metal",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -80.0,
+       -114
+      ],
+      [
+       80.0,
+       -114
+      ],
+      [
+       71.0,
+       -129
+      ],
+      [
+       -71.0,
+       -129
+      ]
+     ],
+     "fill": "$worktop",
+     "smooth": false
+    },
+    {
+     "shape": "rect",
+     "x": -80.0,
+     "y": -114,
+     "w": 160,
+     "h": 10,
+     "r": 0.6,
+     "fill": "$worktop"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -9.120000000000001,
+       -117.0
+      ],
+      [
+       45.599999999999994,
+       -117.0
+      ],
+      [
+       40.019999999999996,
+       -126.3
+      ],
+      [
+       -3.540000000000001,
+       -126.3
+      ]
+     ],
+     "fill": "$sink",
+     "smooth": false
+    }
+   ],
+   "std": "body",
+   "z": 0
+  },
+  {
+   "id": "tap",
+   "joint": [
+    18.24,
+    -126.0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       15.739999999999998,
+       -152.75
+      ],
+      [
+       20.74,
+       -152.75
+      ],
+      [
+       20.74,
+       -126.75
+      ],
+      [
+       15.739999999999998,
+       -126.75
+      ]
+     ],
+     "fill": "$metal",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       15.739999999999998,
+       -152.75
+      ],
+      [
+       31.24,
+       -151.75
+      ],
+      [
+       31.24,
+       -146.75
+      ],
+      [
+       20.74,
+       -147.75
+      ]
+     ],
+     "fill": "$metal",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       5.239999999999998,
+       -135.25
+      ],
+      [
+       13.239999999999998,
+       -135.25
+      ],
+      [
+       13.239999999999998,
+       -130.25
+      ],
+      [
+       5.239999999999998,
+       -130.25
+      ]
+     ],
+     "fill": "$metal",
+     "smooth": false
+    }
+   ],
+   "parent": "body",
+   "z": 2
+  }
+ ],
+ "units": 2,
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "simple",
+  "id": "kitchen_counter",
+  "name": "kitchen counter",
+  "group": "objects",
+  "subgroup": "household",
+  "tags": [
+   "kitchen counter",
+   "counter",
+   "worktop",
+   "sink",
+   "kitchen",
+   "cupboard",
+   "base unit",
+   "fixture"
+  ],
+  "kind": "object",
+  "template": "object_rigid",
+  "size_cm": {
+   "h": 110,
+   "w": 124,
+   "d": 60
+  },
+  "drawn": "front",
+  "main": "cupboard",
+  "tier": 2,
+  "aliases": [
+   "kitchen sink",
+   "kitchen unit",
+   "countertop"
+  ]
+ },
+ "views": {
+  "front": {}
+ },
+ "description": "Simple kitchen counter seen front-on: a base unit with two cream cupboard doors on a dark plinth, a wooden worktop (its top a thin band) with a steel sink and a mixer tap. Room fixture: stands in a floor_back_* slot."
+}

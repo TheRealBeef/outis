@@ -1,0 +1,639 @@
+{
+ "name": "Mountain",
+ "kind": "object",
+ "colours": {
+  "rock": "#9b9ea3",
+  "back": "#b9c0c9",
+  "snow": "#f6f8fa",
+  "grass": "#4e7a4f",
+  "line": "#3c3f44"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0,
+    0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -104,
+       0
+      ],
+      [
+       -74,
+       -32
+      ],
+      [
+       -60,
+       -62
+      ],
+      [
+       -48,
+       -72
+      ],
+      [
+       -38,
+       -76
+      ],
+      [
+       -30,
+       -74
+      ],
+      [
+       -6,
+       -114
+      ],
+      [
+       3,
+       -127
+      ],
+      [
+       10,
+       -136
+      ],
+      [
+       18,
+       -128
+      ],
+      [
+       25,
+       -126
+      ],
+      [
+       40,
+       -100
+      ],
+      [
+       50,
+       -94
+      ],
+      [
+       60,
+       -76
+      ],
+      [
+       76,
+       -44
+      ],
+      [
+       104,
+       0
+      ]
+     ],
+     "fill": "$rock",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       10.0,
+       -136.0
+      ],
+      [
+       18.0,
+       -128.0
+      ],
+      [
+       25.0,
+       -126.0
+      ],
+      [
+       40.0,
+       -100.0
+      ],
+      [
+       50.0,
+       -94.0
+      ],
+      [
+       60.0,
+       -76.0
+      ],
+      [
+       76.0,
+       -44.0
+      ],
+      [
+       104.0,
+       0.0
+      ],
+      [
+       40.0,
+       0.0
+      ],
+      [
+       36.0,
+       -40.0
+      ],
+      [
+       24.0,
+       -66.0
+      ],
+      [
+       22.0,
+       -92.0
+      ],
+      [
+       14.0,
+       -110.0
+      ]
+     ],
+     "fill": "$rock.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       2,
+       -122
+      ],
+      [
+       7,
+       -116
+      ],
+      [
+       -20,
+       -64
+      ],
+      [
+       -30,
+       -56
+      ],
+      [
+       -24,
+       -72
+      ]
+     ],
+     "fill": "$rock.light",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -6,
+       -114
+      ],
+      [
+       3,
+       -127
+      ],
+      [
+       10,
+       -136
+      ],
+      [
+       18,
+       -128
+      ],
+      [
+       25,
+       -126
+      ],
+      [
+       40,
+       -100
+      ],
+      [
+       46.666666666666664,
+       -96
+      ],
+      [
+       40,
+       -90
+      ],
+      [
+       32,
+       -78
+      ],
+      [
+       26,
+       -92
+      ],
+      [
+       18,
+       -86
+      ],
+      [
+       12,
+       -70
+      ],
+      [
+       6,
+       -90
+      ],
+      [
+       -2,
+       -84
+      ],
+      [
+       -8,
+       -92
+      ],
+      [
+       -13.8,
+       -90
+      ],
+      [
+       -16.8,
+       -96
+      ]
+     ],
+     "fill": "$snow",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       10.17,
+       -135.83
+      ],
+      [
+       18.0,
+       -128.0
+      ],
+      [
+       25.0,
+       -126.0
+      ],
+      [
+       40.0,
+       -100.0
+      ],
+      [
+       46.67,
+       -96.0
+      ],
+      [
+       40.0,
+       -90.0
+      ],
+      [
+       32.0,
+       -78.0
+      ],
+      [
+       26.0,
+       -92.0
+      ],
+      [
+       20.55,
+       -87.91
+      ]
+     ],
+     "fill": "$snow.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -34,
+       -50
+      ],
+      [
+       -16,
+       -53
+      ],
+      [
+       -18,
+       -50
+      ],
+      [
+       -32,
+       -48
+      ]
+     ],
+     "fill": "$rock.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -60,
+       -26
+      ],
+      [
+       -38,
+       -29
+      ],
+      [
+       -40,
+       -26
+      ],
+      [
+       -58,
+       -24
+      ]
+     ],
+     "fill": "$rock.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -14,
+       -38
+      ],
+      [
+       0,
+       -41
+      ],
+      [
+       -2,
+       -38
+      ],
+      [
+       -12,
+       -36
+      ]
+     ],
+     "fill": "$rock.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -91.81,
+       -11.0
+      ],
+      [
+       -78.42,
+       -18.0
+      ],
+      [
+       -65.02,
+       -13.0
+      ],
+      [
+       -51.63,
+       -18.0
+      ],
+      [
+       -38.23,
+       -13.0
+      ],
+      [
+       -24.83,
+       -18.0
+      ],
+      [
+       -11.44,
+       -13.0
+      ],
+      [
+       1.96,
+       -18.0
+      ],
+      [
+       15.35,
+       -13.0
+      ],
+      [
+       28.75,
+       -18.0
+      ],
+      [
+       42.14,
+       -13.0
+      ],
+      [
+       55.54,
+       -18.0
+      ],
+      [
+       68.94,
+       -13.0
+      ],
+      [
+       82.33,
+       -18.0
+      ],
+      [
+       95.73,
+       -11.0
+      ],
+      [
+       101.73,
+       0.0
+      ],
+      [
+       -97.81,
+       0.0
+      ]
+     ],
+     "fill": "$grass",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       41.18,
+       0.0
+      ],
+      [
+       34.12,
+       -10.0
+      ],
+      [
+       97.64,
+       -10.0
+      ],
+      [
+       104.0,
+       0.0
+      ]
+     ],
+     "fill": "$grass.shade",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  },
+  {
+   "id": "peak_back",
+   "joint": [
+    -56.0,
+    0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -116,
+       0
+      ],
+      [
+       -82,
+       -62
+      ],
+      [
+       -68,
+       -94
+      ],
+      [
+       -62,
+       -102
+      ],
+      [
+       -55,
+       -95
+      ],
+      [
+       -48,
+       -94
+      ],
+      [
+       -34,
+       -66
+      ],
+      [
+       4,
+       0
+      ]
+     ],
+     "fill": "$back",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -62,
+       -102
+      ],
+      [
+       -55,
+       -95
+      ],
+      [
+       -48,
+       -94
+      ],
+      [
+       -34,
+       -66
+      ],
+      [
+       -32,
+       -42
+      ],
+      [
+       -50,
+       -72
+      ]
+     ],
+     "fill": "$back.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -68,
+       -94
+      ],
+      [
+       -62,
+       -102
+      ],
+      [
+       -55,
+       -95
+      ],
+      [
+       -48,
+       -94
+      ],
+      [
+       -43.0,
+       -84
+      ],
+      [
+       -56,
+       -74
+      ],
+      [
+       -62,
+       -82
+      ],
+      [
+       -68,
+       -76
+      ],
+      [
+       -72.375,
+       -84
+      ]
+     ],
+     "fill": "$snow",
+     "smooth": false
+    }
+   ],
+   "parent": "body",
+   "z": -1
+  }
+ ],
+ "line": {
+  "colour": "$line",
+  "width": 2
+ },
+ "views": {
+  "side": {}
+ },
+ "asset": {
+  "style": "professional",
+  "size_cm": {
+   "h": 1500,
+   "w": 2400
+  },
+  "id": "mountain",
+  "name": "mountain",
+  "emoji": "26F0 FE0F",
+  "group": "travel_places",
+  "subgroup": "place-geographic",
+  "tags": [
+   "mountain",
+   "peak",
+   "summit",
+   "alps",
+   "snow",
+   "scenery",
+   "landscape",
+   "backdrop",
+   "place"
+  ],
+  "kind": "place",
+  "template": "object_rigid",
+  "drawn": "side",
+  "main": "rock",
+  "tier": 1,
+  "aliases": [
+   "snow-capped mountain",
+   "peak"
+  ]
+ },
+ "description": "Professional mountain, side: a snow-capped grey peak with a lower far peak behind on the left and green foothills at the foot; large scenery (stage scale, h 1500 cm): a backdrop or far-plane piece, no moving parts; a real jagged ridge, a hard stepped shade on the right face, a lit streak on the left, snow tongues and a dark green tree line.",
+ "units": 2
+}

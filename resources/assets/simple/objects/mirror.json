@@ -1,0 +1,624 @@
+{
+ "name": "Mirror",
+ "kind": "object",
+ "colours": {
+  "frame": "#c98a4b",
+  "glass": "#9cc9f5",
+  "shine": "#f4fbff",
+  "glint": "#fffdf2",
+  "line": "#6b4423"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0.0,
+    -13
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -40.61,
+       -1.44
+      ],
+      [
+       -41.09,
+       -0.81
+      ],
+      [
+       -41.15,
+       -0.36
+      ],
+      [
+       -40.79,
+       -0.09
+      ],
+      [
+       -40.0,
+       0.0
+      ],
+      [
+       40.0,
+       0.0
+      ],
+      [
+       40.79,
+       -0.09
+      ],
+      [
+       41.15,
+       -0.36
+      ],
+      [
+       41.09,
+       -0.81
+      ],
+      [
+       40.61,
+       -1.44
+      ],
+      [
+       30.79,
+       -11.56
+      ],
+      [
+       30.06,
+       -12.19
+      ],
+      [
+       29.25,
+       -12.64
+      ],
+      [
+       28.36,
+       -12.91
+      ],
+      [
+       27.4,
+       -13.0
+      ],
+      [
+       -27.4,
+       -13.0
+      ],
+      [
+       -28.36,
+       -12.91
+      ],
+      [
+       -29.25,
+       -12.64
+      ],
+      [
+       -30.06,
+       -12.19
+      ],
+      [
+       -30.79,
+       -11.56
+      ]
+     ],
+     "fill": "$frame",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       10.5,
+       0.0
+      ],
+      [
+       40.0,
+       0.0
+      ],
+      [
+       40.79,
+       -0.09
+      ],
+      [
+       41.15,
+       -0.36
+      ],
+      [
+       41.09,
+       -0.81
+      ],
+      [
+       40.61,
+       -1.44
+      ],
+      [
+       31.5,
+       -10.83
+      ]
+     ],
+     "fill": "$frame.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -6,
+       -54
+      ],
+      [
+       6,
+       -54
+      ],
+      [
+       9,
+       -12
+      ],
+      [
+       -9,
+       -12
+      ]
+     ],
+     "fill": "$frame",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       0.6000000000000001,
+       -54
+      ],
+      [
+       6,
+       -54
+      ],
+      [
+       9,
+       -12
+      ],
+      [
+       0.9,
+       -12
+      ]
+     ],
+     "fill": "$frame.shade",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  },
+  {
+   "id": "mirror",
+   "joint": [
+    0.0,
+    -52.0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       46.8,
+       -96.2
+      ],
+      [
+       37.53,
+       -71.34
+      ],
+      [
+       20.83,
+       -54.14
+      ],
+      [
+       0.0,
+       -48.0
+      ],
+      [
+       -20.83,
+       -54.14
+      ],
+      [
+       -37.53,
+       -71.34
+      ],
+      [
+       -46.8,
+       -96.2
+      ],
+      [
+       -46.8,
+       -123.8
+      ],
+      [
+       -37.53,
+       -148.66
+      ],
+      [
+       -20.83,
+       -165.86
+      ],
+      [
+       -0.0,
+       -172.0
+      ],
+      [
+       20.83,
+       -165.86
+      ],
+      [
+       37.53,
+       -148.66
+      ],
+      [
+       46.8,
+       -123.8
+      ]
+     ],
+     "fill": "$frame",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       46.8,
+       -105.67
+      ],
+      [
+       46.8,
+       -96.2
+      ],
+      [
+       37.53,
+       -71.34
+      ],
+      [
+       20.83,
+       -54.14
+      ],
+      [
+       0.0,
+       -48.0
+      ],
+      [
+       -7.45,
+       -50.2
+      ]
+     ],
+     "fill": "$frame.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       37.05,
+       -98.43
+      ],
+      [
+       29.71,
+       -77.58
+      ],
+      [
+       16.49,
+       -63.15
+      ],
+      [
+       0.0,
+       -58.0
+      ],
+      [
+       -16.49,
+       -63.15
+      ],
+      [
+       -29.71,
+       -77.58
+      ],
+      [
+       -37.05,
+       -98.43
+      ],
+      [
+       -37.05,
+       -121.57
+      ],
+      [
+       -29.71,
+       -142.42
+      ],
+      [
+       -16.49,
+       -156.85
+      ],
+      [
+       -0.0,
+       -162.0
+      ],
+      [
+       16.49,
+       -156.85
+      ],
+      [
+       29.71,
+       -142.42
+      ],
+      [
+       37.05,
+       -121.57
+      ]
+     ],
+     "fill": "$glass",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       33.07,
+       -87.14
+      ],
+      [
+       29.71,
+       -77.58
+      ],
+      [
+       16.49,
+       -63.15
+      ],
+      [
+       6.99,
+       -60.18
+      ]
+     ],
+     "fill": "$glass.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -35.13,
+       -92.97
+      ],
+      [
+       17.53,
+       -155.72
+      ],
+      [
+       25.7,
+       -146.79
+      ],
+      [
+       -30.5,
+       -79.82
+      ]
+     ],
+     "fill": "$shine",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -29.71,
+       -77.58
+      ],
+      [
+       -29.85,
+       -77.97
+      ],
+      [
+       26.85,
+       -145.54
+      ],
+      [
+       29.71,
+       -142.42
+      ],
+      [
+       30.4,
+       -140.45
+      ],
+      [
+       -25.87,
+       -73.39
+      ]
+     ],
+     "fill": "$shine",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "std": "screen",
+   "z": 2
+  },
+  {
+   "id": "glint",
+   "joint": [
+    -17.28,
+    -136.04
+   ],
+   "shapes": [],
+   "parent": "mirror",
+   "z": 4,
+   "swaps": {
+    "on": {
+     "shapes": [
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -17.28,
+         -150.44
+        ],
+        [
+         -15.04,
+         -138.28
+        ],
+        [
+         -2.88,
+         -136.04
+        ],
+        [
+         -15.04,
+         -133.8
+        ],
+        [
+         -17.28,
+         -121.64
+        ],
+        [
+         -19.52,
+         -133.8
+        ],
+        [
+         -31.68,
+         -136.04
+        ],
+        [
+         -19.52,
+         -138.28
+        ]
+       ],
+       "fill": "$glint",
+       "smooth": false,
+       "stroke": "none"
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -3.6,
+         -131.72
+        ],
+        [
+         -2.59,
+         -126.25
+        ],
+        [
+         2.88,
+         -125.24
+        ],
+        [
+         -2.59,
+         -124.23
+        ],
+        [
+         -3.6,
+         -118.76
+        ],
+        [
+         -4.61,
+         -124.23
+        ],
+        [
+         -10.08,
+         -125.24
+        ],
+        [
+         -4.61,
+         -126.25
+        ]
+       ],
+       "fill": "$glint",
+       "smooth": false,
+       "stroke": "none"
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "simple",
+  "size_cm": {
+   "h": 45.0,
+   "w": 24.5
+  },
+  "id": "mirror",
+  "name": "mirror",
+  "emoji": "1FA9E",
+  "group": "objects",
+  "subgroup": "household",
+  "tags": [
+   "mirror",
+   "looking glass",
+   "vanity",
+   "reflection",
+   "glass",
+   "dressing table",
+   "home"
+  ],
+  "kind": "object",
+  "template": "object_rigid",
+  "drawn": "side",
+  "main": "frame",
+  "tier": 1
+ },
+ "views": {
+  "side": {}
+ },
+ "states": {
+  "upright": {
+   "mirror": {
+    "scale_x": 1,
+    "scale_y": 1
+   },
+   "glint": {
+    "swap": "plain"
+   }
+  },
+  "tilted": {
+   "mirror": {
+    "scale_x": 1,
+    "scale_y": 0.84
+   },
+   "glint": {
+    "swap": "plain"
+   }
+  },
+  "turned": {
+   "mirror": {
+    "scale_x": 0.5,
+    "scale_y": 1
+   },
+   "glint": {
+    "swap": "plain"
+   }
+  },
+  "glint": {
+   "mirror": {
+    "scale_x": 1,
+    "scale_y": 1
+   },
+   "glint": {
+    "swap": "on"
+   }
+  }
+ },
+ "variants": {
+  "colour": {
+   "gold": {
+    "colours": {
+     "frame": "#f0b040",
+     "line": "#7a5414"
+    }
+   }
+  }
+ },
+ "description": "Simple tabletop vanity mirror, face-on: an upright oval glass in a wooden frame on a short stem and a round foot; crisp faceted frame, straight-chord shades, cut-card reflection strips. Furniture: no default motion. States upright, tilted (the oval tips back on the stem top), turned (swivelled on the stem) and glint (a sparkle flashes on the glass); colour variant gold (gilded frame).",
+ "units": 2
+}

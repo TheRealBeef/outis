@@ -1,0 +1,396 @@
+{
+ "name": "Wine glass",
+ "kind": "object",
+ "colours": {
+  "glass": "#e9eef1",
+  "wine": "#cc3344",
+  "surface": "#e2626f",
+  "line": "#3e4c58"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0,
+    -38.5
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -32,
+       0
+      ],
+      [
+       32,
+       0
+      ],
+      [
+       31,
+       -5
+      ],
+      [
+       9.5,
+       -11
+      ],
+      [
+       -9.5,
+       -11
+      ],
+      [
+       -31,
+       -5
+      ]
+     ],
+     "fill": "$glass",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -4.5,
+       -73
+      ],
+      [
+       4.5,
+       -73
+      ],
+      [
+       5.5,
+       -10
+      ],
+      [
+       -5.5,
+       -10
+      ]
+     ],
+     "fill": "$glass",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -33,
+       -160
+      ],
+      [
+       33,
+       -160
+      ],
+      [
+       39,
+       -134
+      ],
+      [
+       36,
+       -108
+      ],
+      [
+       24,
+       -86
+      ],
+      [
+       8,
+       -77
+      ],
+      [
+       -8,
+       -77
+      ],
+      [
+       -24,
+       -86
+      ],
+      [
+       -36,
+       -108
+      ],
+      [
+       -39,
+       -134
+      ]
+     ],
+     "fill": "$glass",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -33,
+       -160
+      ],
+      [
+       -19.8,
+       -166
+      ],
+      [
+       19.8,
+       -166
+      ],
+      [
+       33,
+       -160
+      ],
+      [
+       19.8,
+       -154
+      ],
+      [
+       -19.8,
+       -154
+      ]
+     ],
+     "fill": "$glass",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -27,
+       -159.5
+      ],
+      [
+       -16.2,
+       -163.0
+      ],
+      [
+       16.2,
+       -163.0
+      ],
+      [
+       27,
+       -159.5
+      ],
+      [
+       16.2,
+       -156.0
+      ],
+      [
+       -16.2,
+       -156.0
+      ]
+     ],
+     "fill": "$glass.shade",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  },
+  {
+   "id": "wine",
+   "joint": [
+    0,
+    -126
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       34.71,
+       -126.0
+      ],
+      [
+       32.76,
+       -109.13
+      ],
+      [
+       21.84,
+       -89.11
+      ],
+      [
+       7.28,
+       -80.92
+      ],
+      [
+       -7.28,
+       -80.92
+      ],
+      [
+       -21.84,
+       -89.11
+      ],
+      [
+       -32.76,
+       -109.13
+      ],
+      [
+       -34.71,
+       -126.0
+      ]
+     ],
+     "fill": "$wine",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       33.49,
+       -115.43
+      ],
+      [
+       32.76,
+       -109.13
+      ],
+      [
+       21.84,
+       -89.11
+      ],
+      [
+       7.28,
+       -80.92
+      ],
+      [
+       -7.28,
+       -80.92
+      ],
+      [
+       -15.58,
+       -85.59
+      ]
+     ],
+     "fill": "$wine.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -33.706538461538464,
+       -126
+      ],
+      [
+       -20.22392307692308,
+       -130.8
+      ],
+      [
+       20.22392307692308,
+       -130.8
+      ],
+      [
+       33.706538461538464,
+       -126
+      ],
+      [
+       20.22392307692308,
+       -121.2
+      ],
+      [
+       -20.22392307692308,
+       -121.2
+      ]
+     ],
+     "fill": "$surface",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": 1,
+   "swaps": {
+    "empty": {
+     "shapes": []
+    }
+   }
+  },
+  {
+   "id": "shine",
+   "joint": [
+    0,
+    -126
+   ],
+   "shapes": [],
+   "parent": "body",
+   "z": 2,
+   "swaps": {
+    "empty": {
+     "shapes": []
+    }
+   }
+  }
+ ],
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "simple",
+  "size_cm": {
+   "h": 21,
+   "w": 9.5
+  },
+  "id": "wine_glass",
+  "name": "wine glass",
+  "emoji": "1F377",
+  "group": "food_drink",
+  "subgroup": "drink",
+  "tags": [
+   "wine",
+   "glass",
+   "drink",
+   "red wine",
+   "bar",
+   "dinner",
+   "toast",
+   "alcohol"
+  ],
+  "kind": "food",
+  "template": "object_rigid",
+  "drawn": "side",
+  "main": "glass",
+  "tier": 1,
+  "aliases": [
+   "glass of wine",
+   "red wine"
+  ]
+ },
+ "views": {
+  "side": {}
+ },
+ "states": {
+  "full": {
+   "wine": {
+    "swap": "plain"
+   },
+   "shine": {
+    "swap": "plain"
+   }
+  },
+  "empty": {
+   "wine": {
+    "swap": "empty"
+   },
+   "shine": {
+    "swap": "empty"
+   }
+  }
+ },
+ "variants": {
+  "wine": {
+   "rose": {
+    "colours": {
+     "wine": "#f47a8e",
+     "surface": "#fba2b0"
+    }
+   },
+   "white": {
+    "colours": {
+     "wine": "#e9c94e",
+     "surface": "#f3df8c"
+    }
+   }
+  }
+ },
+ "description": "Simple glass of red wine, side view: faceted cut-card bowl on a straight stem and a trapezoid foot; states full / empty, wine variants rose, white.",
+ "units": 2
+}

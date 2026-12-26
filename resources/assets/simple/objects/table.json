@@ -1,0 +1,135 @@
+{
+ "name": "Table",
+ "kind": "object",
+ "colours": {
+  "wood": "#c98a4b",
+  "line": "#5a3f28"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0.0,
+    0.0
+   ],
+   "shapes": [
+    {
+     "shape": "rect",
+     "x": -69.4,
+     "y": -91,
+     "w": 10,
+     "h": 79.45,
+     "r": 0.6,
+     "fill": "$wood.shade"
+    },
+    {
+     "shape": "rect",
+     "x": 59.400000000000006,
+     "y": -91,
+     "w": 10,
+     "h": 79.45,
+     "r": 0.6,
+     "fill": "$wood.shade"
+    },
+    {
+     "shape": "rect",
+     "x": -82.0,
+     "y": -91,
+     "w": 10,
+     "h": 91,
+     "r": 0.6,
+     "fill": "$wood"
+    },
+    {
+     "shape": "rect",
+     "x": 72.0,
+     "y": -91,
+     "w": 10,
+     "h": 91,
+     "r": 0.6,
+     "fill": "$wood"
+    },
+    {
+     "shape": "rect",
+     "x": -82.0,
+     "y": -91,
+     "w": 164,
+     "h": 9,
+     "r": 0.54,
+     "fill": "$wood.shade"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -88.0,
+       -100
+      ],
+      [
+       88.0,
+       -100
+      ],
+      [
+       75.4,
+       -121
+      ],
+      [
+       -75.4,
+       -121
+      ]
+     ],
+     "fill": "$wood",
+     "smooth": false
+    },
+    {
+     "shape": "rect",
+     "x": -88.0,
+     "y": -100,
+     "w": 176,
+     "h": 9,
+     "r": 0.54,
+     "fill": "$wood"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  }
+ ],
+ "units": 2,
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "simple",
+  "id": "table",
+  "name": "table",
+  "group": "objects",
+  "subgroup": "household",
+  "tags": [
+   "table",
+   "dining table",
+   "kitchen table",
+   "furniture",
+   "desk"
+  ],
+  "kind": "object",
+  "template": "object_rigid",
+  "size_cm": {
+   "h": 75,
+   "w": 120,
+   "d": 80
+  },
+  "drawn": "front",
+  "main": "wood",
+  "tier": 2,
+  "aliases": [
+   "dining table",
+   "kitchen table"
+  ]
+ },
+ "views": {
+  "front": {}
+ },
+ "description": "Simple wooden table seen front-on: the top a band seen from above, an apron, four legs (the back two set in). Room furniture: floor_* slots."
+}

@@ -1,0 +1,361 @@
+{
+ "name": "Fire",
+ "kind": "object",
+ "colours": {
+  "flame": "#ff7a2e",
+  "core": "#ffd23f",
+  "heart": "#fff3dc",
+  "line": "#9a4414"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0,
+    0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -22,
+       0
+      ],
+      [
+       22,
+       0
+      ],
+      [
+       40,
+       -12
+      ],
+      [
+       49,
+       -34
+      ],
+      [
+       49,
+       -60
+      ],
+      [
+       44,
+       -88
+      ],
+      [
+       38,
+       -122
+      ],
+      [
+       22,
+       -94
+      ],
+      [
+       14,
+       -122
+      ],
+      [
+       -2,
+       -154
+      ],
+      [
+       -16,
+       -120
+      ],
+      [
+       -22,
+       -98
+      ],
+      [
+       -34,
+       -106
+      ],
+      [
+       -46,
+       -118
+      ],
+      [
+       -49,
+       -86
+      ],
+      [
+       -50,
+       -54
+      ],
+      [
+       -45,
+       -26
+      ],
+      [
+       -35,
+       -9
+      ]
+     ],
+     "fill": "$flame",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -4.33,
+       0.0
+      ],
+      [
+       22,
+       0
+      ],
+      [
+       40,
+       -12
+      ],
+      [
+       49,
+       -34
+      ],
+      [
+       49,
+       -60
+      ],
+      [
+       48.41,
+       -63.29
+      ]
+     ],
+     "fill": "$flame.shade",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  },
+  {
+   "id": "prop",
+   "joint": [
+    0,
+    -4
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -16,
+       -7
+      ],
+      [
+       16,
+       -7
+      ],
+      [
+       27,
+       -22
+      ],
+      [
+       29,
+       -44
+      ],
+      [
+       18,
+       -68
+      ],
+      [
+       6,
+       -104
+      ],
+      [
+       -3,
+       -78
+      ],
+      [
+       -14,
+       -92
+      ],
+      [
+       -26,
+       -62
+      ],
+      [
+       -29,
+       -38
+      ],
+      [
+       -25,
+       -18
+      ]
+     ],
+     "fill": "$core",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -11,
+       -11
+      ],
+      [
+       11,
+       -11
+      ],
+      [
+       17,
+       -22
+      ],
+      [
+       12,
+       -36
+      ],
+      [
+       0,
+       -48
+      ],
+      [
+       -12,
+       -36
+      ],
+      [
+       -17,
+       -22
+      ]
+     ],
+     "fill": "$heart",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "std": "prop",
+   "z": 1
+  },
+  {
+   "id": "glow",
+   "joint": [
+    0,
+    -58
+   ],
+   "shapes": [
+    {
+     "shape": "circle",
+     "cx": 0,
+     "cy": -58,
+     "r": 78.2,
+     "fill": "#ffb13a",
+     "opacity": 0.12,
+     "stroke": "none"
+    },
+    {
+     "shape": "circle",
+     "cx": 0,
+     "cy": -58,
+     "r": 64.4,
+     "fill": "#ffb13a",
+     "opacity": 0.18,
+     "stroke": "none"
+    },
+    {
+     "shape": "circle",
+     "cx": 0,
+     "cy": -58,
+     "r": 52.9,
+     "fill": "#ffb13a",
+     "opacity": 0.26,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": -5,
+   "swaps": {
+    "on": {
+     "shapes": [
+      {
+       "shape": "circle",
+       "cx": 0,
+       "cy": -58,
+       "r": 78.2,
+       "fill": "#ffb13a",
+       "opacity": 0.12,
+       "stroke": "none"
+      },
+      {
+       "shape": "circle",
+       "cx": 0,
+       "cy": -58,
+       "r": 64.4,
+       "fill": "#ffb13a",
+       "opacity": 0.18,
+       "stroke": "none"
+      },
+      {
+       "shape": "circle",
+       "cx": 0,
+       "cy": -58,
+       "r": 52.9,
+       "fill": "#ffb13a",
+       "opacity": 0.26,
+       "stroke": "none"
+      }
+     ]
+    },
+    "off": {
+     "shapes": []
+    }
+   }
+  }
+ ],
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "simple",
+  "id": "fire",
+  "name": "fire",
+  "emoji": "1F525",
+  "group": "travel_places",
+  "subgroup": "sky & weather",
+  "tags": [
+   "fire",
+   "flame",
+   "burning",
+   "hot",
+   "campfire",
+   "lit"
+  ],
+  "kind": "prop",
+  "template": "object_rigid",
+  "size_cm": {
+   "h": 60,
+   "w": 36
+  },
+  "drawn": "side",
+  "main": "flame",
+  "tier": 1,
+  "aliases": [
+   "flame",
+   "flames"
+  ]
+ },
+ "states": {
+  "lit": {
+   "body": {
+    "scale": 1.0
+   },
+   "glow": {
+    "swap": "on"
+   }
+  },
+  "low": {
+   "body": {
+    "scale": 0.55
+   },
+   "glow": {
+    "swap": "off"
+   }
+  }
+ },
+ "description": "Simple fire, side view: cut-card flame with straight sides, sharp tongue tips and a faceted yellow core. States lit (glow; flicker wavers it) / low (a small dying flame).",
+ "units": 2
+}

@@ -1,0 +1,612 @@
+{
+ "name": "House",
+ "kind": "object",
+ "colours": {
+  "walls": "#e2b843",
+  "roof": "#c94a3f",
+  "brick": "#a9483c",
+  "door": "#975f3c",
+  "glass": "#a9cbe6",
+  "frame": "#f8efdc",
+  "stone": "#9b9ea3",
+  "dark": "#3b2f28",
+  "knob": "#e2b843",
+  "smoke": "#c4cad1",
+  "line": "#5a4a1b"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0,
+    0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       40,
+       -103.81395348837209
+      ],
+      [
+       40,
+       -138
+      ],
+      [
+       54,
+       -138
+      ],
+      [
+       54,
+       -95.34883720930233
+      ]
+     ],
+     "fill": "$brick",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       50,
+       -97.34883720930233
+      ],
+      [
+       50,
+       -138
+      ],
+      [
+       54,
+       -138
+      ],
+      [
+       54,
+       -97.34883720930233
+      ]
+     ],
+     "fill": "$brick.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": 38,
+     "y": -142,
+     "w": 18,
+     "h": 5,
+     "r": 1,
+     "fill": "$stone"
+    },
+    {
+     "shape": "rect",
+     "x": -74,
+     "y": -82,
+     "w": 148,
+     "h": 82,
+     "r": 0,
+     "fill": "$walls"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       65,
+       -82
+      ],
+      [
+       74,
+       -82
+      ],
+      [
+       74,
+       -6
+      ],
+      [
+       65,
+       -6
+      ]
+     ],
+     "fill": "$walls.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -74,
+       -82
+      ],
+      [
+       74,
+       -82
+      ],
+      [
+       74,
+       -74
+      ],
+      [
+       -74,
+       -74
+      ]
+     ],
+     "fill": "$walls.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -76,
+     "y": -6,
+     "w": 152,
+     "h": 6,
+     "r": 0,
+     "fill": "$stone"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -86,
+       -79
+      ],
+      [
+       0,
+       -134
+      ],
+      [
+       86,
+       -79
+      ]
+     ],
+     "fill": "$roof",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       14.8,
+       -79
+      ],
+      [
+       0,
+       -133
+      ],
+      [
+       85,
+       -79
+      ]
+     ],
+     "fill": "$roof.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -80,
+       -80
+      ],
+      [
+       -2,
+       -128
+      ],
+      [
+       -8,
+       -121
+      ],
+      [
+       -66,
+       -80
+      ]
+     ],
+     "fill": "$roof.light",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -86,
+       -79
+      ],
+      [
+       86,
+       -79
+      ],
+      [
+       86,
+       -75
+      ],
+      [
+       -86,
+       -75
+      ]
+     ],
+     "fill": "$frame",
+     "smooth": false
+    },
+    {
+     "shape": "rect",
+     "x": -10,
+     "y": -59,
+     "w": 30,
+     "h": 30,
+     "r": 1,
+     "fill": "$frame"
+    },
+    {
+     "shape": "rect",
+     "x": -7,
+     "y": -56,
+     "w": 24,
+     "h": 24,
+     "r": 0,
+     "fill": "$glass"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -7,
+       -56
+      ],
+      [
+       17,
+       -56
+      ],
+      [
+       17,
+       -52
+      ],
+      [
+       -7,
+       -52
+      ]
+     ],
+     "fill": "$glass.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": 3.75,
+     "y": -56,
+     "w": 2.5,
+     "h": 24,
+     "r": 0,
+     "fill": "$frame",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -7,
+     "y": -45.25,
+     "w": 24,
+     "h": 2.5,
+     "r": 0,
+     "fill": "$frame",
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -5,
+       -48
+      ],
+      [
+       -1.5,
+       -51
+      ],
+      [
+       1,
+       -51
+      ],
+      [
+       -5,
+       -45.5
+      ]
+     ],
+     "fill": "#ffffff",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -12,
+     "y": -30,
+     "w": 34,
+     "h": 3,
+     "r": 0.5,
+     "fill": "$frame"
+    },
+    {
+     "shape": "rect",
+     "x": 32,
+     "y": -59,
+     "w": 30,
+     "h": 30,
+     "r": 1,
+     "fill": "$frame"
+    },
+    {
+     "shape": "rect",
+     "x": 35,
+     "y": -56,
+     "w": 24,
+     "h": 24,
+     "r": 0,
+     "fill": "$glass"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       35,
+       -56
+      ],
+      [
+       59,
+       -56
+      ],
+      [
+       59,
+       -52
+      ],
+      [
+       35,
+       -52
+      ]
+     ],
+     "fill": "$glass.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": 45.75,
+     "y": -56,
+     "w": 2.5,
+     "h": 24,
+     "r": 0,
+     "fill": "$frame",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": 35,
+     "y": -45.25,
+     "w": 24,
+     "h": 2.5,
+     "r": 0,
+     "fill": "$frame",
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       37,
+       -48
+      ],
+      [
+       40.5,
+       -51
+      ],
+      [
+       43,
+       -51
+      ],
+      [
+       37,
+       -45.5
+      ]
+     ],
+     "fill": "#ffffff",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": 30,
+     "y": -30,
+     "w": 34,
+     "h": 3,
+     "r": 0.5,
+     "fill": "$frame"
+    },
+    {
+     "shape": "circle",
+     "cx": 0,
+     "cy": -108,
+     "r": 7,
+     "fill": "$frame"
+    },
+    {
+     "shape": "circle",
+     "cx": 0,
+     "cy": -108,
+     "r": 4.5,
+     "fill": "$glass"
+    },
+    {
+     "shape": "rect",
+     "x": -56,
+     "y": -53,
+     "w": 28,
+     "h": 47,
+     "r": 0,
+     "fill": "$frame"
+    },
+    {
+     "shape": "rect",
+     "x": -54,
+     "y": -50,
+     "w": 24,
+     "h": 44,
+     "r": 0,
+     "fill": "$dark",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -60,
+     "y": -6,
+     "w": 36,
+     "h": 4,
+     "r": 0.5,
+     "fill": "$stone"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  },
+  {
+   "id": "door",
+   "joint": [
+    -54,
+    -25.0
+   ],
+   "shapes": [
+    {
+     "shape": "rect",
+     "x": -54,
+     "y": -50,
+     "w": 24,
+     "h": 44,
+     "r": 0,
+     "fill": "$door"
+    },
+    {
+     "shape": "rect",
+     "x": -50,
+     "y": -46,
+     "w": 16,
+     "h": 16,
+     "r": 1,
+     "fill": "$door.shade",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -50,
+     "y": -26,
+     "w": 16,
+     "h": 16,
+     "r": 1,
+     "fill": "$door.shade",
+     "stroke": "none"
+    },
+    {
+     "shape": "circle",
+     "cx": -35,
+     "cy": -23.0,
+     "r": 1.8,
+     "fill": "$knob",
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "std": "door",
+   "z": 1
+  },
+  {
+   "id": "prop",
+   "joint": [
+    47.0,
+    -140
+   ],
+   "shapes": [
+    {
+     "shape": "ellipse",
+     "cx": 46.0,
+     "cy": -149,
+     "rx": 7,
+     "ry": 5.6,
+     "rotate": 0,
+     "fill": "$smoke",
+     "stroke": "none"
+    },
+    {
+     "shape": "ellipse",
+     "cx": 52.0,
+     "cy": -157,
+     "rx": 5.2,
+     "ry": 4.2,
+     "rotate": 0,
+     "fill": "$smoke",
+     "stroke": "none"
+    },
+    {
+     "shape": "ellipse",
+     "cx": 49.5,
+     "cy": -151,
+     "rx": 3.4,
+     "ry": 2.2,
+     "rotate": 0,
+     "fill": "$smoke.light",
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "std": "prop",
+   "z": 2,
+   "emit": {
+    "preset": "steam",
+    "copies": 3,
+    "distance": 1.4
+   }
+  }
+ ],
+ "line": {
+  "colour": "$line",
+  "width": 2
+ },
+ "asset": {
+  "style": "professional",
+  "id": "house",
+  "name": "house",
+  "emoji": "1F3E0",
+  "group": "travel_places",
+  "subgroup": "place-building",
+  "tags": [
+   "house",
+   "home",
+   "building",
+   "cottage",
+   "place"
+  ],
+  "kind": "place",
+  "template": "object_rigid",
+  "size_cm": {
+   "h": 900,
+   "w": 880
+  },
+  "drawn": "side",
+  "main": "walls",
+  "tier": 1,
+  "aliases": [
+   "home",
+   "cottage"
+  ]
+ },
+ "states": {
+  "closed": {
+   "door": {
+    "scale_x": 1
+   }
+  },
+  "open": {
+   "door": {
+    "scale_x": 0.15
+   }
+  }
+ },
+ "description": "Professional house, front: yellow walls, red gabled roof, chimney with smoke (rising puffs, emit steam), brown door (states closed / open); clean clipart at real ratios, eaves with fascia, foundation, gloss on the glass.",
+ "units": 2
+}

@@ -1,0 +1,414 @@
+{
+ "name": "Glass of milk",
+ "kind": "object",
+ "colours": {
+  "glass": "#cfe7fa",
+  "milk": "#f8efdc",
+  "cream": "#fff7e6",
+  "line": "#3f5d7a"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0,
+    -69.0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       41.0,
+       -138.0
+      ],
+      [
+       41.87,
+       -137.88
+      ],
+      [
+       42.47,
+       -137.5
+      ],
+      [
+       42.82,
+       -136.88
+      ],
+      [
+       42.9,
+       -136.0
+      ],
+      [
+       36.1,
+       -2.0
+      ],
+      [
+       35.93,
+       -1.12
+      ],
+      [
+       35.53,
+       -0.5
+      ],
+      [
+       34.88,
+       -0.12
+      ],
+      [
+       34.0,
+       0.0
+      ],
+      [
+       -31.0,
+       0.0
+      ],
+      [
+       -33.2,
+       -0.31
+      ],
+      [
+       -34.81,
+       -1.25
+      ],
+      [
+       -35.83,
+       -2.81
+      ],
+      [
+       -36.25,
+       -4.99
+      ],
+      [
+       -42.75,
+       -133.01
+      ],
+      [
+       -42.55,
+       -135.19
+      ],
+      [
+       -41.69,
+       -136.75
+      ],
+      [
+       -40.17,
+       -137.69
+      ],
+      [
+       -38.0,
+       -138.0
+      ]
+     ],
+     "fill": "$glass",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -43.0,
+       -138.0
+      ],
+      [
+       -30.41,
+       -143.66
+      ],
+      [
+       -0.0,
+       -146.0
+      ],
+      [
+       30.41,
+       -143.66
+      ],
+      [
+       43.0,
+       -138.0
+      ],
+      [
+       30.41,
+       -132.34
+      ],
+      [
+       0.0,
+       -130.0
+      ],
+      [
+       -30.41,
+       -132.34
+      ]
+     ],
+     "fill": "$glass",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -37.0,
+       -138.0
+      ],
+      [
+       -26.16,
+       -141.54
+      ],
+      [
+       -0.0,
+       -143.0
+      ],
+      [
+       26.16,
+       -141.54
+      ],
+      [
+       37.0,
+       -138.0
+      ],
+      [
+       26.16,
+       -134.46
+      ],
+      [
+       0.0,
+       -133.0
+      ],
+      [
+       -26.16,
+       -134.46
+      ]
+     ],
+     "fill": "$glass.shade",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  },
+  {
+   "id": "milk",
+   "joint": [
+    0,
+    -13
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       35.73,
+       -113.0
+      ],
+      [
+       33.91,
+       -77.05
+      ],
+      [
+       3.54,
+       -13.0
+      ],
+      [
+       -26.66,
+       -13.0
+      ],
+      [
+       -28.42,
+       -13.25
+      ],
+      [
+       -29.71,
+       -14.0
+      ],
+      [
+       -30.52,
+       -15.25
+      ],
+      [
+       -30.86,
+       -16.99
+      ],
+      [
+       -33.2,
+       -63.0
+      ],
+      [
+       -35.73,
+       -113.0
+      ]
+     ],
+     "fill": "$milk",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       33.91,
+       -77.05
+      ],
+      [
+       33.2,
+       -63.0
+      ],
+      [
+       30.86,
+       -16.99
+      ],
+      [
+       30.52,
+       -15.25
+      ],
+      [
+       29.71,
+       -14.0
+      ],
+      [
+       28.42,
+       -13.25
+      ],
+      [
+       26.66,
+       -13.0
+      ],
+      [
+       3.54,
+       -13.0
+      ]
+     ],
+     "fill": "$milk.shade",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": 1
+  },
+  {
+   "id": "surface",
+   "joint": [
+    0,
+    -113.0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -35.73,
+       -113.0
+      ],
+      [
+       -25.26,
+       -116.54
+      ],
+      [
+       -0.0,
+       -118.0
+      ],
+      [
+       25.26,
+       -116.54
+      ],
+      [
+       35.73,
+       -113.0
+      ],
+      [
+       25.26,
+       -109.46
+      ],
+      [
+       0.0,
+       -108.0
+      ],
+      [
+       -25.26,
+       -109.46
+      ]
+     ],
+     "fill": "$cream",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": 2
+  },
+  {
+   "id": "glare",
+   "joint": [
+    0,
+    -69.0
+   ],
+   "shapes": [],
+   "parent": "body",
+   "z": 3
+  }
+ ],
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "simple",
+  "size_cm": {
+   "h": 14,
+   "w": 8
+  },
+  "id": "glass_of_milk",
+  "name": "glass of milk",
+  "emoji": "1F95B",
+  "group": "food_drink",
+  "subgroup": "drink",
+  "tier": 1,
+  "tags": [
+   "milk",
+   "glass",
+   "drink",
+   "dairy",
+   "breakfast",
+   "beverage",
+   "white"
+  ],
+  "kind": "food",
+  "template": "object_rigid",
+  "drawn": "side",
+  "main": "milk",
+  "aliases": [
+   "milk",
+   "glass of milk",
+   "cup of milk"
+  ]
+ },
+ "merge_outline": [
+  "milk",
+  "surface",
+  "glare"
+ ],
+ "views": {
+  "side": {}
+ },
+ "states": {
+  "full": {
+   "milk": {
+    "scale_y": 1.0
+   },
+   "surface": {
+    "y": 0.0,
+    "scale_x": 1.0
+   }
+  },
+  "half": {
+   "milk": {
+    "scale_y": 0.562
+   },
+   "surface": {
+    "y": 0.599315,
+    "scale_x": 0.938
+   }
+  }
+ },
+ "description": "Simple glass of milk, side view: a straight-sided pale-blue tumbler with a faceted rim, milk cut by one straight-chord shade; the glass (body) stands on the ground, the milk column and its surface sit inside; states full / half (the level drops); default motion pulse.",
+ "units": 2
+}

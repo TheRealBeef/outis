@@ -1,0 +1,59 @@
+{
+ "_comment": "The automation wizard (kind create). Start is the starter gallery (H3) in a dialog; the model runs the other steps in a chat with question cards, then creates the automation (its card is the review). Instructions: src/automations/wizard.py. Hidden (Settings > Set up, Wizards card): the gallery keeps only 'Open in the form'.",
+ "id": "automation",
+ "order": 10,
+ "kind": "create",
+ "title": "New automation",
+ "area": "automations",
+ "description": "Pick a starting point or describe it; the assistant asks for the trigger, sources and delivery, then creates the automation. A card shows what was saved, with Open, Edit and Undo.",
+ "runs_in": "chat",
+ "available": true,
+ "steps": [
+  {
+   "id": "start",
+   "label": "Start",
+   "mode": "starters"
+  },
+  {
+   "id": "trigger",
+   "label": "Trigger",
+   "mode": "model",
+   "hint": "when it runs"
+  },
+  {
+   "id": "sources",
+   "label": "Sources",
+   "mode": "model",
+   "hint": "what it reads"
+  },
+  {
+   "id": "delivery",
+   "label": "Delivery",
+   "mode": "model",
+   "hint": "where results go"
+  },
+  {
+   "id": "review",
+   "label": "Review",
+   "mode": "review",
+   "hint": "the saved automation's card (Open, Edit, Undo)"
+  }
+ ],
+ "preview": {
+  "kind": "draft",
+  "object_type": "automations"
+ },
+ "finish": {
+  "handler": "chat",
+  "label": "Continue in chat"
+ },
+ "model": {
+  "instructions_from": "automation",
+  "tools": [
+   "save_automation",
+   "automation_settings",
+   "find_automations",
+   "control_automation"
+  ]
+ }
+}

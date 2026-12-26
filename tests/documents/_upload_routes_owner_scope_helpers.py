@@ -1,0 +1,76 @@
+"""Helpers of test_upload_routes_owner_scope.py shared with other tests."""
+
+import json
+from types import SimpleNamespace
+
+
+class _AuthManager:
+    is_configured = True
+
+    def __init__(self, admins=()):
+        self._admins = set(admins)
+
+    def is_admin(self, user):
+        return user in self._admins
+
+
+class _Request:
+    def __init__(self, user=None, auth_manager=None, body=None):
+        self.state = SimpleNamespace(current_user=user)
+        self.app = SimpleNamespace(state=SimpleNamespace(auth_manager=auth_manager))
+        self.client = SimpleNamespace(host="127.0.0.1")
+        self._body = body
+
+    async def json(self):
+        return self._body
+
+
+def _upload_endpoints(upload_handler, monkeypatch):
+    import fastapi.dependencies.utils as dependency_utils
+    from src.documents.routes.uploads import router, setup_upload_routes
+
+    monkeypatch.setattr(dependency_utils, "ensure_multipart_is_installed", lambda: None)
+    before = len(router.routes)
+    setup_upload_routes(upload_handler)
+    routes = router.routes[before:]
+    return {route.endpoint.__name__: route.endpoint for route in routes}
+
+
+def _make_upload_store(tmp_path, monkeypatch):
+    from src.documents.uploads import UploadHandler
+    from src import constants
+
+    upload_dir = tmp_path / "uploads"
+    dated = upload_dir / "2026" / "06" / "02"
+    dated.mkdir(parents=True)
+
+    alice_id = "a" * 32 + ".png"
+    bob_id = "b" * 32 + ".png"
+    alice_path = dated / alice_id
+    bob_path = dated / bob_id
+    alice_path.write_bytes(b"alice image bytes")
+    bob_path.write_bytes(b"bob image bytes")
+
+    index = {
+        "alice:h1": {
+            "id": alice_id,
+            "path": str(alice_path),
+            "mime": "image/png",
+            "size": alice_path.stat().st_size,
+            "name": "alice.png",
+            "original_name": "alice.png",
+            "owner": "alice",
+        },
+        "bob:h2": {
+            "id": bob_id,
+            "path": str(bob_path),
+            "mime": "image/png",
+            "size": bob_path.stat().st_size,
+            "name": "bob.png",
+            "original_name": "bob.png",
+            "owner": "bob",
+        },
+    }
+    (upload_dir / "uploads.json").write_text(json.dumps(index), encoding="utf-8")
+    monkeypatch.setattr(constants, "UPLOAD_DIR", str(upload_dir))
+    return UploadHandler(str(tmp_path), str(upload_dir)), alice_id, bob_id, upload_dir

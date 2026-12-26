@@ -1,0 +1,495 @@
+{
+ "name": "Castle",
+ "kind": "object",
+ "colours": {
+  "stone": "#b8c0ca",
+  "roof": "#3d8bff",
+  "flag": "#e8443a",
+  "gate": "#c98a4b",
+  "pole": "#7a5a3a",
+  "dark": "#4a4f5a",
+  "line": "#4d5560"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0,
+    0
+   ],
+   "shapes": [
+    {
+     "shape": "rect",
+     "x": -2.25,
+     "y": -160,
+     "w": 4.5,
+     "h": 26,
+     "r": 0.5,
+     "fill": "$pole"
+    },
+    {
+     "shape": "path",
+     "d": "M -17.0 -52.0 Q -19 -52 -19.0 -54.0 L -19.0 -102.0 Q -19 -104 -17.0 -104.0 L 17.0 -104.0 Q 19 -104 19.0 -102.0 L 19.0 -54.0 Q 19 -52 17.0 -52.0 Z",
+     "fill": "$stone"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       0,
+       -60
+      ],
+      [
+       19,
+       -88
+      ],
+      [
+       19,
+       -60
+      ]
+     ],
+     "fill": "$stone.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "path",
+     "d": "M -21.5 -101.0 Q -23 -101 -22.2 -102.3 L -0.8 -138.7 Q 0 -140 0.8 -138.7 L 22.2 -102.3 Q 23 -101 21.5 -101.0 Z",
+     "fill": "$roof"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       0,
+       -136
+      ],
+      [
+       0,
+       -101
+      ],
+      [
+       21,
+       -101
+      ]
+     ],
+     "fill": "$roof.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "path",
+     "d": "M -54.5 0.0 Q -56 0 -56.0 -1.5 L -56.0 -60.5 Q -56 -62 -54.5 -62.0 L -43.5 -62.0 Q -42 -62 -42.0 -63.5 L -42.0 -72.5 Q -42 -74 -40.5 -74.0 L -30.5 -74.0 Q -29 -74 -29.0 -72.5 L -29.0 -63.5 Q -29 -62 -27.5 -62.0 L 27.5 -62.0 Q 29 -62 29.0 -63.5 L 29.0 -72.5 Q 29 -74 30.5 -74.0 L 40.5 -74.0 Q 42 -74 42.0 -72.5 L 42.0 -63.5 Q 42 -62 43.5 -62.0 L 54.5 -62.0 Q 56 -62 56.0 -60.5 L 56.0 -1.5 Q 56 0 54.5 0.0 Z",
+     "fill": "$stone"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       22,
+       0
+      ],
+      [
+       55,
+       -37.199999999999996
+      ],
+      [
+       55,
+       0
+      ]
+     ],
+     "fill": "$stone.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "path",
+     "d": "M -87.0 0.0 Q -89 0 -89.0 -2.0 L -89.0 -94.0 Q -89 -96 -87.0 -96.0 L -57.0 -96.0 Q -55 -96 -55.0 -94.0 L -55.0 -2.0 Q -55 0 -57.0 0.0 Z",
+     "fill": "$stone"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -78.8,
+       0
+      ],
+      [
+       -55,
+       -40.32
+      ],
+      [
+       -55,
+       0
+      ]
+     ],
+     "fill": "$stone.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "path",
+     "d": "M -91.5 -93.0 Q -93 -93 -92.3 -94.3 L -72.7 -132.7 Q -72 -134 -71.3 -132.7 L -51.7 -94.3 Q -51 -93 -52.5 -93.0 Z",
+     "fill": "$roof"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -72,
+       -130
+      ],
+      [
+       -72,
+       -93
+      ],
+      [
+       -53,
+       -93
+      ]
+     ],
+     "fill": "$roof.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -75,
+     "y": -80,
+     "w": 6,
+     "h": 16,
+     "r": 1,
+     "fill": "$dark",
+     "stroke": "none"
+    },
+    {
+     "shape": "path",
+     "d": "M 57.0 0.0 Q 55 0 55.0 -2.0 L 55.0 -94.0 Q 55 -96 57.0 -96.0 L 87.0 -96.0 Q 89 -96 89.0 -94.0 L 89.0 -2.0 Q 89 0 87.0 0.0 Z",
+     "fill": "$stone"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       65.2,
+       0
+      ],
+      [
+       89,
+       -40.32
+      ],
+      [
+       89,
+       0
+      ]
+     ],
+     "fill": "$stone.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "path",
+     "d": "M 52.5 -93.0 Q 51 -93 51.7 -94.3 L 71.3 -132.7 Q 72 -134 72.7 -132.7 L 92.3 -94.3 Q 93 -93 91.5 -93.0 Z",
+     "fill": "$roof"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       72,
+       -130
+      ],
+      [
+       72,
+       -93
+      ],
+      [
+       91,
+       -93
+      ]
+     ],
+     "fill": "$roof.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": 69,
+     "y": -80,
+     "w": 6,
+     "h": 16,
+     "r": 1,
+     "fill": "$dark",
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       0,
+       -92
+      ],
+      [
+       6,
+       -88
+      ],
+      [
+       6,
+       -76
+      ],
+      [
+       -6,
+       -76
+      ],
+      [
+       -6,
+       -88
+      ]
+     ],
+     "fill": "$dark",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -20,
+       0
+      ],
+      [
+       -20,
+       -36
+      ],
+      [
+       0,
+       -47
+      ],
+      [
+       20,
+       -36
+      ],
+      [
+       20,
+       0
+      ]
+     ],
+     "fill": "$stone.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -15,
+       0
+      ],
+      [
+       -15,
+       -33
+      ],
+      [
+       -8.25,
+       -40
+      ],
+      [
+       0,
+       -42
+      ],
+      [
+       8.25,
+       -40
+      ],
+      [
+       15,
+       -33
+      ],
+      [
+       15,
+       0
+      ]
+     ],
+     "fill": "$dark",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "z": 0
+  },
+  {
+   "id": "gate",
+   "joint": [
+    0,
+    -42
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -15,
+       0
+      ],
+      [
+       -15,
+       -33
+      ],
+      [
+       -8.25,
+       -40
+      ],
+      [
+       0,
+       -42
+      ],
+      [
+       8.25,
+       -40
+      ],
+      [
+       15,
+       -33
+      ],
+      [
+       15,
+       0
+      ]
+     ],
+     "fill": "$gate",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -1.5,
+       0
+      ],
+      [
+       15,
+       -23.1
+      ],
+      [
+       15,
+       0
+      ]
+     ],
+     "fill": "$gate.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -10.0,
+     "y": -37,
+     "w": 5,
+     "h": 37,
+     "r": 0,
+     "fill": "$gate",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": 5.0,
+     "y": -37,
+     "w": 5,
+     "h": 37,
+     "r": 0,
+     "fill": "$gate",
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": 1
+  },
+  {
+   "id": "prop",
+   "joint": [
+    1.5,
+    -151.5
+   ],
+   "shapes": [
+    {
+     "shape": "path",
+     "d": "M 2.0 -157.5 Q 2 -159 3.4 -158.6 L 26.6 -151.9 Q 28 -151.5 26.6 -151.1 L 3.4 -144.4 Q 2 -144 2.0 -145.5 Z",
+     "fill": "$flag"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       3,
+       -149.7
+      ],
+      [
+       24,
+       -150.7
+      ],
+      [
+       3,
+       -145.5
+      ]
+     ],
+     "fill": "$flag.shade",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "std": "prop",
+   "z": 2
+  }
+ ],
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "simple",
+  "id": "castle",
+  "name": "castle",
+  "emoji": "1F3F0",
+  "group": "travel_places",
+  "subgroup": "place-building",
+  "tags": [
+   "castle",
+   "fort",
+   "fortress",
+   "palace",
+   "keep",
+   "tower",
+   "medieval",
+   "building",
+   "place"
+  ],
+  "kind": "place",
+  "template": "object_rigid",
+  "size_cm": {
+   "h": 2600,
+   "w": 3000
+  },
+  "drawn": "side",
+  "main": "stone",
+  "tier": 1,
+  "aliases": [
+   "fortress",
+   "fort"
+  ]
+ },
+ "states": {
+  "closed": {
+   "gate": {
+    "scale_y": 1
+   }
+  },
+  "open": {
+   "gate": {
+    "scale_y": 0.14
+   }
+  }
+ },
+ "description": "Simple castle, front: grey stone curtain wall with merlons between two round towers with blue cone roofs, a taller keep with a cone and a red pennant on its pole (the pennant is the prop part), a gate arch with a portcullis (states closed / open); large scenery, no root motion; straight-sided blocks, square merlons, flat cones, one hard shade facet per block.",
+ "units": 2
+}

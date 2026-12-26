@@ -1,0 +1,667 @@
+{
+ "name": "School",
+ "kind": "object",
+ "colours": {
+  "walls": "#e8443a",
+  "trim": "#fff3dc",
+  "roof": "#9aa3ad",
+  "window": "#bfe3ff",
+  "door": "#c98a4b",
+  "face": "#ffffff",
+  "dark": "#4a4f5a",
+  "bell": "#ffd23f",
+  "line": "#8b2923"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0,
+    0
+   ],
+   "shapes": [
+    {
+     "shape": "rect",
+     "x": -140,
+     "y": -74,
+     "w": 280,
+     "h": 74,
+     "r": 3,
+     "fill": "$walls"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -145,
+       -72
+      ],
+      [
+       -134,
+       -86
+      ],
+      [
+       134,
+       -86
+      ],
+      [
+       145,
+       -72
+      ]
+     ],
+     "fill": "$roof",
+     "smooth": false
+    },
+    {
+     "shape": "rect",
+     "x": -44,
+     "y": -100,
+     "w": 88,
+     "h": 100,
+     "r": 3,
+     "fill": "$walls"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -51,
+       -98
+      ],
+      [
+       0,
+       -134
+      ],
+      [
+       51,
+       -98
+      ]
+     ],
+     "fill": "$trim",
+     "smooth": false
+    },
+    {
+     "shape": "rect",
+     "x": -14,
+     "y": -152,
+     "w": 28,
+     "h": 26,
+     "r": 2,
+     "fill": "$trim"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -19,
+       -150
+      ],
+      [
+       0,
+       -170
+      ],
+      [
+       19,
+       -150
+      ]
+     ],
+     "fill": "$roof",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -140,
+       -74
+      ],
+      [
+       -44,
+       -74
+      ],
+      [
+       -44.0,
+       -40.7
+      ],
+      [
+       -92.0,
+       0.0
+      ],
+      [
+       -140,
+       0
+      ]
+     ],
+     "fill": "$walls",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -44.0,
+       -40.7
+      ],
+      [
+       -44,
+       0
+      ],
+      [
+       -92.0,
+       0.0
+      ]
+     ],
+     "fill": "$walls.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       44,
+       -74
+      ],
+      [
+       140,
+       -74
+      ],
+      [
+       140.0,
+       -40.7
+      ],
+      [
+       92.0,
+       0.0
+      ],
+      [
+       44,
+       0
+      ]
+     ],
+     "fill": "$walls",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       140.0,
+       -40.7
+      ],
+      [
+       140,
+       0
+      ],
+      [
+       92.0,
+       0.0
+      ]
+     ],
+     "fill": "$walls.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -44,
+       -100
+      ],
+      [
+       44,
+       -100
+      ],
+      [
+       44.0,
+       -60.0
+      ],
+      [
+       -13.2,
+       0.0
+      ],
+      [
+       -44,
+       0
+      ]
+     ],
+     "fill": "$walls",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       44.0,
+       -60.0
+      ],
+      [
+       44,
+       0
+      ],
+      [
+       -13.2,
+       0.0
+      ]
+     ],
+     "fill": "$walls.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       2.2,
+       -99.0
+      ],
+      [
+       -47,
+       -99
+      ],
+      [
+       0,
+       -130
+      ],
+      [
+       18.05,
+       -118.09
+      ]
+     ],
+     "fill": "$trim",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       2.2,
+       -99.0
+      ],
+      [
+       18.05,
+       -118.09
+      ],
+      [
+       47,
+       -99
+      ]
+     ],
+     "fill": "$trim.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -10,
+     "y": -147,
+     "w": 20,
+     "h": 18,
+     "r": 1.5,
+     "fill": "$dark",
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       7.041719095097281e-16,
+       -125.1
+      ],
+      [
+       6.759530401363441,
+       -122.90369543531189
+      ],
+      [
+       10.937149937394265,
+       -117.15369543531189
+      ],
+      [
+       10.937149937394265,
+       -110.0463045646881
+      ],
+      [
+       6.759530401363441,
+       -104.2963045646881
+      ],
+      [
+       7.041719095097281e-16,
+       -102.1
+      ],
+      [
+       -6.75953040136344,
+       -104.2963045646881
+      ],
+      [
+       -10.937149937394265,
+       -110.0463045646881
+      ],
+      [
+       -10.937149937394267,
+       -117.15369543531189
+      ],
+      [
+       -6.759530401363443,
+       -122.90369543531189
+      ]
+     ],
+     "fill": "$face",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -1.8,
+       -111.8
+      ],
+      [
+       -1.8,
+       -121.1
+      ],
+      [
+       1.8,
+       -121.1
+      ],
+      [
+       1.8,
+       -115.39999999999999
+      ],
+      [
+       6.5,
+       -115.39999999999999
+      ],
+      [
+       6.5,
+       -111.8
+      ]
+     ],
+     "fill": "$dark",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -72.5,
+     "y": -58,
+     "w": 18,
+     "h": 20,
+     "r": 2,
+     "fill": "$window",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -72.5,
+     "y": -30,
+     "w": 18,
+     "h": 20,
+     "r": 2,
+     "fill": "$window",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -101.0,
+     "y": -58,
+     "w": 18,
+     "h": 20,
+     "r": 2,
+     "fill": "$window",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -101.0,
+     "y": -30,
+     "w": 18,
+     "h": 20,
+     "r": 2,
+     "fill": "$window",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -129.5,
+     "y": -58,
+     "w": 18,
+     "h": 20,
+     "r": 2,
+     "fill": "$window",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -129.5,
+     "y": -30,
+     "w": 18,
+     "h": 20,
+     "r": 2,
+     "fill": "$window",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": 54.5,
+     "y": -58,
+     "w": 18,
+     "h": 20,
+     "r": 2,
+     "fill": "$window",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": 54.5,
+     "y": -30,
+     "w": 18,
+     "h": 20,
+     "r": 2,
+     "fill": "$window",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": 83.0,
+     "y": -58,
+     "w": 18,
+     "h": 20,
+     "r": 2,
+     "fill": "$window",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": 83.0,
+     "y": -30,
+     "w": 18,
+     "h": 20,
+     "r": 2,
+     "fill": "$window",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": 111.5,
+     "y": -58,
+     "w": 18,
+     "h": 20,
+     "r": 2,
+     "fill": "$window",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": 111.5,
+     "y": -30,
+     "w": 18,
+     "h": 20,
+     "r": 2,
+     "fill": "$window",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -31,
+     "y": -86,
+     "w": 18,
+     "h": 22,
+     "r": 2,
+     "fill": "$window",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": 13,
+     "y": -86,
+     "w": 18,
+     "h": 22,
+     "r": 2,
+     "fill": "$window",
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -14,
+       0
+      ],
+      [
+       -14,
+       -34
+      ],
+      [
+       -9,
+       -40
+      ],
+      [
+       9,
+       -40
+      ],
+      [
+       14,
+       -34
+      ],
+      [
+       14,
+       0
+      ]
+     ],
+     "fill": "$door",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  },
+  {
+   "id": "bell",
+   "joint": [
+    0,
+    -147
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -3,
+       -146
+      ],
+      [
+       3,
+       -146
+      ],
+      [
+       6,
+       -139
+      ],
+      [
+       9,
+       -133
+      ],
+      [
+       -9,
+       -133
+      ],
+      [
+       -6,
+       -139
+      ]
+     ],
+     "fill": "$bell",
+     "smooth": false
+    }
+   ],
+   "parent": "body",
+   "z": 1
+  }
+ ],
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "simple",
+  "id": "school",
+  "name": "school",
+  "emoji": "1F3EB",
+  "group": "travel_places",
+  "subgroup": "place-building",
+  "tags": [
+   "school",
+   "building",
+   "education",
+   "class",
+   "bell",
+   "place"
+  ],
+  "kind": "place",
+  "template": "object_rigid",
+  "size_cm": {
+   "h": 1500,
+   "w": 2600
+  },
+  "drawn": "side",
+  "main": "walls",
+  "tier": 1,
+  "aliases": [
+   "schoolhouse",
+   "school building"
+  ]
+ },
+ "views": {
+  "side": {}
+ },
+ "states": {
+  "still": {
+   "bell": {
+    "rotate": 0
+   }
+  },
+  "ring": {
+   "bell": {
+    "rotate": 24
+   }
+  }
+ },
+ "variants": {
+  "lights": {
+   "on": {
+    "colours": {
+     "window": "#ffd23f"
+    }
+   }
+  }
+ },
+ "description": "Simple school, front facade: crisp cut-card blocks, a faceted clock and one straight shade cut on each block; red brick wings and centre block, white gable with a clock, belfry with a golden bell (states still / ring: the bell swings); variant lights on (warm windows).",
+ "units": 2
+}

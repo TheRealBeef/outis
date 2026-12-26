@@ -1,0 +1,402 @@
+{
+ "name": "Basket",
+ "kind": "object",
+ "colours": {
+  "wicker": "#e8a64c",
+  "cloth": "#e8443a",
+  "check": "#fff3dc",
+  "line": "#8a5a1c"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0,
+    -39.0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -57,
+       0
+      ],
+      [
+       57,
+       0
+      ],
+      [
+       60,
+       -3
+      ],
+      [
+       74,
+       -78
+      ],
+      [
+       77,
+       -78
+      ],
+      [
+       79,
+       -80
+      ],
+      [
+       79,
+       -90
+      ],
+      [
+       77,
+       -92
+      ],
+      [
+       -77,
+       -92
+      ],
+      [
+       -79,
+       -90
+      ],
+      [
+       -79,
+       -80
+      ],
+      [
+       -77,
+       -78
+      ],
+      [
+       -74,
+       -78
+      ],
+      [
+       -60,
+       -3
+      ]
+     ],
+     "fill": "$wicker",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -58.2,
+       -23.4
+      ],
+      [
+       58.2,
+       -23.4
+      ],
+      [
+       59.599999999999994,
+       -31.200000000000003
+      ],
+      [
+       -59.599999999999994,
+       -31.200000000000003
+      ]
+     ],
+     "fill": "$wicker.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -62.68000000000001,
+       -48.36
+      ],
+      [
+       62.68000000000001,
+       -48.36
+      ],
+      [
+       64.08,
+       -56.16
+      ],
+      [
+       -64.08,
+       -56.16
+      ]
+     ],
+     "fill": "$wicker.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       13.93,
+       0.0
+      ],
+      [
+       57,
+       0
+      ],
+      [
+       60,
+       -3
+      ],
+      [
+       70.34,
+       -58.37
+      ]
+     ],
+     "fill": "$wicker.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -69.56410256410257,
+       -70
+      ],
+      [
+       69.56410256410257,
+       -70
+      ],
+      [
+       71.0,
+       -78
+      ],
+      [
+       -71.0,
+       -78
+      ]
+     ],
+     "fill": "$wicker.shade",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  },
+  {
+   "id": "handle",
+   "joint": [
+    0,
+    -85.0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -66.0,
+       -73.0
+      ],
+      [
+       -66.0,
+       -85.0
+      ],
+      [
+       -57.16,
+       -118.5
+      ],
+      [
+       -33.0,
+       -143.02
+      ],
+      [
+       -0.0,
+       -152.0
+      ],
+      [
+       33.0,
+       -143.02
+      ],
+      [
+       57.16,
+       -118.5
+      ],
+      [
+       66.0,
+       -85.0
+      ],
+      [
+       66.0,
+       -73.0
+      ],
+      [
+       54.0,
+       -73.0
+      ],
+      [
+       54.0,
+       -85.0
+      ],
+      [
+       46.77,
+       -112.5
+      ],
+      [
+       27.0,
+       -132.63
+      ],
+      [
+       -0.0,
+       -140.0
+      ],
+      [
+       -27.0,
+       -132.63
+      ],
+      [
+       -46.77,
+       -112.5
+      ],
+      [
+       -54.0,
+       -85.0
+      ],
+      [
+       -54.0,
+       -73.0
+      ]
+     ],
+     "fill": "$wicker",
+     "smooth": false
+    }
+   ],
+   "parent": "body",
+   "z": -2
+  },
+  {
+   "id": "cloth",
+   "joint": [
+    -33.300000000000004,
+    -92
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -68,
+       -80
+      ],
+      [
+       -66,
+       -102
+      ],
+      [
+       -52,
+       -118
+      ],
+      [
+       -38,
+       -106
+      ],
+      [
+       -22,
+       -120
+      ],
+      [
+       -6,
+       -104
+      ],
+      [
+       -4,
+       -80
+      ]
+     ],
+     "fill": "$cloth",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -63,
+       -99
+      ],
+      [
+       -52,
+       -111
+      ],
+      [
+       -38,
+       -100
+      ],
+      [
+       -22,
+       -113
+      ],
+      [
+       -10,
+       -101
+      ],
+      [
+       -10,
+       -95
+      ],
+      [
+       -22,
+       -107
+      ],
+      [
+       -38,
+       -94
+      ],
+      [
+       -52,
+       -105
+      ],
+      [
+       -63,
+       -93
+      ]
+     ],
+     "fill": "$check",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": -1
+  }
+ ],
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "simple",
+  "size_cm": {
+   "h": 40,
+   "w": 42
+  },
+  "id": "basket",
+  "name": "basket",
+  "emoji": "1F9FA",
+  "group": "objects",
+  "subgroup": "household",
+  "tags": [
+   "basket",
+   "wicker",
+   "picnic",
+   "hamper",
+   "laundry",
+   "woven",
+   "carry"
+  ],
+  "kind": "object",
+  "template": "object_rigid",
+  "drawn": "side",
+  "main": "wicker",
+  "tier": 1,
+  "aliases": [
+   "picnic basket",
+   "hamper"
+  ]
+ },
+ "description": "Simple woven wicker basket with an arched handle over the top and a checked cloth over the rim: straight-sided cut-card tub with a faceted handle and a peaked red cloth.",
+ "units": 2
+}

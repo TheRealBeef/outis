@@ -1,26 +1,24 @@
-// Lifted verbatim from static/js/settings.js so extracted panels can post
-// settings without importing the module they were extracted from.
-import uiModule from '../ui.js?v=20260916largetoolscroll1';
-import { invalidateSettings } from '../appConfig.js';
+import uiModule from '../ui/widgets/ui.js?v=20261027b9';
+import { invalidateSettings } from '../ui/boot/appConfig.js';
+import { emitSettingsChanged } from './bus.js';
+import { ApiError, apiJson } from '../ui/boot/http.js';
 
-export async function postSettings(body) {
+export async function postSettings(body, { source = '' } = {}) {
+  let ok = false;
   try {
-    const response = await fetch('/api/auth/settings', {
-      method: 'POST',
-      credentials: 'same-origin',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(body),
-    });
-    if (!response.ok) {
-      const error = new Error(response.status === 403
-        ? 'Admin access is required to change these settings.'
-        : 'Failed to save');
-      error.status = response.status;
-      if (response.status === 403) uiModule.showError(error.message);
+    let response;
+    try {
+      response = await apiJson('/api/auth/settings', { body, raw: true, fallback: 'Failed to save' });
+    } catch (e) {
+      if (e.status !== 403) throw e;
+      const error = new ApiError('Admin access is required to change these settings.', 403, e.data);
+      uiModule.showError(error.message);
       throw error;
     }
+    ok = true;
     return response;
   } finally {
     invalidateSettings();
+    if (ok && body && typeof body === 'object') emitSettingsChanged(Object.keys(body), { source });
   }
 }

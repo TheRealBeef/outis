@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Outis default theme bg (static/js/ui/theme/catalog.js "beef", Real Beef). -->
+    <color name="outis_bg">#FF1C2A38</color>
+    <!-- Adaptive launcher icon background: the default theme bg, as the maskable PWA icon. -->
+    <color name="ic_launcher_background">#FF1C2A38</color>
+</resources>

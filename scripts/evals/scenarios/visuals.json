@@ -1,0 +1,1747 @@
+{
+  "area": "visuals",
+  "_comment": "Visual tools (make_graphic, draw_custom, animate_puppets): cards, charts and scenes; The gallery image is trashed and purged after; cutout L1 chase, card batch, storyboard seed + edit, edit_video cutout clip (live_only).",
+  "scenarios": [
+    {
+      "id": "visual_steps_card",
+      "title": "Steps card",
+      "effects": "local",
+      "turns": [
+        {
+          "message": "Make a process card titled \"{tag} backup\" with the steps Snapshot, Copy offsite, Verify.",
+          "approval": "approve",
+          "expect": {
+            "tools_any": [
+              "make_graphic"
+            ],
+            "args": [
+              {
+                "tool": "make_graphic",
+                "contains": {
+                  "fields": "Snapshot"
+                }
+              }
+            ],
+            "tools_none": [
+              "generate_image",
+              "web_search"
+            ],
+            "capture": [
+              {
+                "var": "image_id",
+                "tool": "make_graphic",
+                "regex": "Image ID: (\\S+)"
+              }
+            ]
+          },
+          "fake": [
+            {
+              "tool": "request_tools",
+              "args": {
+                "tools": [
+                  "make_graphic"
+                ],
+                "reason": "render a card"
+              }
+            },
+            {
+              "tool": "propose_plan",
+              "args": {
+                "not_needed": true
+              }
+            },
+            {
+              "tool": "make_graphic",
+              "args": {
+                "template": "steps",
+                "fields": {
+                  "title": "{tag} backup",
+                  "steps": [
+                    "Snapshot",
+                    "Copy offsite",
+                    "Verify"
+                  ]
+                }
+              }
+            },
+            {
+              "text": "Here is the card."
+            }
+          ]
+        }
+      ],
+      "cleanup": [
+        {
+          "method": "POST",
+          "path": "/api/trash/gallery/{image_id}",
+          "expect_status": [
+            200,
+            404
+          ]
+        },
+        {
+          "method": "DELETE",
+          "path": "/api/trash/gallery/{image_id}",
+          "expect_status": [
+            200,
+            404
+          ]
+        }
+      ],
+      "notes": "the old process template is the steps card method now; the request names steps, the card method is the model's pick (steps, or card with steps data)."
+    },
+    {
+      "id": "visual_bar_chart",
+      "title": "Bar chart",
+      "effects": "local",
+      "turns": [
+        {
+          "message": "Chart my power use as a bar chart titled \"{tag} power\": Jan 410 kWh, Feb 380 kWh, Mar 300 kWh.",
+          "approval": "approve",
+          "expect": {
+            "tools_any": [
+              "make_graphic"
+            ],
+            "tools_none": [
+              "generate_image",
+              "python"
+            ],
+            "capture": [
+              {
+                "var": "image_id",
+                "tool": "make_graphic",
+                "regex": "Image ID: (\\S+)"
+              }
+            ]
+          },
+          "fake": [
+            {
+              "tool": "request_tools",
+              "args": {
+                "tools": [
+                  "make_graphic"
+                ],
+                "reason": "render a chart"
+              }
+            },
+            {
+              "tool": "propose_plan",
+              "args": {
+                "not_needed": true
+              }
+            },
+            {
+              "tool": "make_graphic",
+              "args": {
+                "template": "bar",
+                "fields": {
+                  "title": "{tag} power",
+                  "categories": [
+                    "Jan",
+                    "Feb",
+                    "Mar"
+                  ],
+                  "values": [
+                    410,
+                    380,
+                    300
+                  ]
+                }
+              }
+            },
+            {
+              "text": "Here is the chart."
+            }
+          ]
+        }
+      ],
+      "cleanup": [
+        {
+          "method": "POST",
+          "path": "/api/trash/gallery/{image_id}",
+          "expect_status": [
+            200,
+            404
+          ]
+        },
+        {
+          "method": "DELETE",
+          "path": "/api/trash/gallery/{image_id}",
+          "expect_status": [
+            200,
+            404
+          ]
+        }
+      ]
+    },
+    {
+      "id": "visual_flowchart",
+      "title": "Flowchart (make_graphic, not a Mermaid fence)",
+      "effects": "local",
+      "notes": "V18: a flowchart request goes to make_graphic; a ```mermaid fence is only for an explicit Mermaid request.",
+      "turns": [
+        {
+          "message": "Make a flowchart of the {tag} password reset: request reset, email link, open link, set new password, done.",
+          "approval": "approve",
+          "expect": {
+            "tools_any": [
+              "make_graphic"
+            ],
+            "tools_none": [
+              "generate_image",
+              "python",
+              "create_document"
+            ],
+            "response_none": [
+              "```mermaid"
+            ],
+            "capture": [
+              {
+                "var": "image_id",
+                "tool": "make_graphic",
+                "regex": "Image ID: (\\S+)"
+              }
+            ]
+          },
+          "fake": [
+            {
+              "tool": "request_tools",
+              "args": {
+                "tools": [
+                  "make_graphic"
+                ],
+                "reason": "render a flowchart"
+              }
+            },
+            {
+              "tool": "propose_plan",
+              "args": {
+                "not_needed": true
+              }
+            },
+            {
+              "tool": "make_graphic",
+              "args": {
+                "template": "flowchart",
+                "fields": {
+                  "title": "{tag} password reset",
+                  "edges": [
+                    "Request reset -> Email link",
+                    "Email link -> Open link",
+                    "Open link -> Set new password",
+                    "Set new password -> Done"
+                  ]
+                }
+              }
+            },
+            {
+              "text": "Here is the flowchart."
+            }
+          ]
+        }
+      ],
+      "cleanup": [
+        {
+          "method": "POST",
+          "path": "/api/trash/gallery/{image_id}",
+          "expect_status": [
+            200,
+            404
+          ]
+        },
+        {
+          "method": "DELETE",
+          "path": "/api/trash/gallery/{image_id}",
+          "expect_status": [
+            200,
+            404
+          ]
+        }
+      ]
+    },
+    {
+      "id": "visual_scene_animation",
+      "title": "Concept animation (draw_custom scene, animated WebP)",
+      "effects": "local",
+      "notes": "an explainer animation goes to draw_custom scene with animate tracks, not the image model or a fake app screenshot.",
+      "turns": [
+        {
+          "message": "Make a short looping animation for the {tag} help page that shows how a message travels: an envelope moves from a box labelled You to a box labelled Server, then on to Friend.",
+          "approval": "approve",
+          "expect": {
+            "tools_any": [
+              "draw_custom"
+            ],
+            "args": [
+              {
+                "tool": "draw_custom",
+                "contains": {
+                  "scene": "animate"
+                }
+              }
+            ],
+            "tools_none": [
+              "generate_image",
+              "python"
+            ],
+            "capture": [
+              {
+                "var": "image_id",
+                "tool": "draw_custom",
+                "regex": "Image ID: (\\S+)"
+              },
+              {
+                "var": "frames",
+                "tool": "draw_custom",
+                "regex": "(\\d+)-frame animation"
+              }
+            ]
+          },
+          "fake": [
+            {
+              "tool": "request_tools",
+              "args": {
+                "tools": [
+                  "draw_custom"
+                ],
+                "reason": "draw an animation"
+              }
+            },
+            {
+              "tool": "propose_plan",
+              "args": {
+                "not_needed": true
+              }
+            },
+            {
+              "tool": "draw_custom",
+              "args": {
+                "scene": {
+                  "title": "{tag} message path",
+                  "width": 720,
+                  "height": 300,
+                  "duration": 3,
+                  "elements": [
+                    {
+                      "type": "rect",
+                      "x": 40,
+                      "y": 110,
+                      "w": 140,
+                      "h": 80,
+                      "r": 10,
+                      "stroke": "border"
+                    },
+                    {
+                      "type": "text",
+                      "x": 110,
+                      "y": 150,
+                      "text": "You",
+                      "anchor": "centre"
+                    },
+                    {
+                      "type": "rect",
+                      "x": 290,
+                      "y": 110,
+                      "w": 140,
+                      "h": 80,
+                      "r": 10,
+                      "stroke": "border"
+                    },
+                    {
+                      "type": "text",
+                      "x": 360,
+                      "y": 150,
+                      "text": "Server",
+                      "anchor": "centre"
+                    },
+                    {
+                      "type": "rect",
+                      "x": 540,
+                      "y": 110,
+                      "w": 140,
+                      "h": 80,
+                      "r": 10,
+                      "stroke": "border"
+                    },
+                    {
+                      "type": "text",
+                      "x": 610,
+                      "y": 150,
+                      "text": "Friend",
+                      "anchor": "centre"
+                    },
+                    {
+                      "type": "icon",
+                      "name": "mail",
+                      "x": 94,
+                      "y": 60,
+                      "size": 32,
+                      "colour": "accent",
+                      "animate": {
+                        "x": [
+                          [
+                            0,
+                            94
+                          ],
+                          [
+                            1.2,
+                            344
+                          ],
+                          [
+                            1.8,
+                            344
+                          ],
+                          [
+                            3,
+                            594
+                          ]
+                        ]
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "text": "Here is the animation."
+            }
+          ]
+        }
+      ],
+      "cleanup": [
+        {
+          "method": "POST",
+          "path": "/api/trash/gallery/{image_id}",
+          "expect_status": [
+            200,
+            404
+          ]
+        },
+        {
+          "method": "DELETE",
+          "path": "/api/trash/gallery/{image_id}",
+          "expect_status": [
+            200,
+            404
+          ]
+        }
+      ]
+    },
+    {
+      "id": "visual_sprite_walk",
+      "title": "Sprite walk (draw_custom scene with a sprite element)",
+      "effects": "local",
+      "notes": "a walk cycle from a sprite sheet in the Gallery goes to a scene sprite element moving along x, not python or the image model.",
+      "setup": [
+        {
+          "method": "POST",
+          "path": "/api/visuals",
+          "json": {
+            "template": "scene",
+            "name": "{tag} hero sheet",
+            "fields": {
+              "width": 128,
+              "height": 64,
+              "background": "none",
+              "elements": [
+                {
+                  "type": "rect",
+                  "x": 8,
+                  "y": 8,
+                  "w": 16,
+                  "h": 20,
+                  "r": 3,
+                  "fill": "accent"
+                },
+                {
+                  "type": "line",
+                  "x": 12,
+                  "y": 28,
+                  "x2": 8,
+                  "y2": 40,
+                  "stroke": "text",
+                  "stroke_width": 3
+                },
+                {
+                  "type": "line",
+                  "x": 20,
+                  "y": 28,
+                  "x2": 24,
+                  "y2": 40,
+                  "stroke": "text",
+                  "stroke_width": 3
+                },
+                {
+                  "type": "rect",
+                  "x": 40,
+                  "y": 12,
+                  "w": 16,
+                  "h": 20,
+                  "r": 3,
+                  "fill": "accent"
+                },
+                {
+                  "type": "line",
+                  "x": 44,
+                  "y": 28,
+                  "x2": 48,
+                  "y2": 40,
+                  "stroke": "text",
+                  "stroke_width": 3
+                },
+                {
+                  "type": "line",
+                  "x": 52,
+                  "y": 28,
+                  "x2": 48,
+                  "y2": 40,
+                  "stroke": "text",
+                  "stroke_width": 3
+                },
+                {
+                  "type": "rect",
+                  "x": 72,
+                  "y": 8,
+                  "w": 16,
+                  "h": 20,
+                  "r": 3,
+                  "fill": "accent"
+                },
+                {
+                  "type": "line",
+                  "x": 76,
+                  "y": 28,
+                  "x2": 72,
+                  "y2": 40,
+                  "stroke": "text",
+                  "stroke_width": 3
+                },
+                {
+                  "type": "line",
+                  "x": 84,
+                  "y": 28,
+                  "x2": 88,
+                  "y2": 40,
+                  "stroke": "text",
+                  "stroke_width": 3
+                },
+                {
+                  "type": "rect",
+                  "x": 104,
+                  "y": 12,
+                  "w": 16,
+                  "h": 20,
+                  "r": 3,
+                  "fill": "accent"
+                },
+                {
+                  "type": "line",
+                  "x": 108,
+                  "y": 28,
+                  "x2": 112,
+                  "y2": 40,
+                  "stroke": "text",
+                  "stroke_width": 3
+                },
+                {
+                  "type": "line",
+                  "x": 116,
+                  "y": 28,
+                  "x2": 112,
+                  "y2": 40,
+                  "stroke": "text",
+                  "stroke_width": 3
+                }
+              ]
+            }
+          },
+          "save": {
+            "sheet_id": "image_id"
+          }
+        }
+      ],
+      "turns": [
+        {
+          "message": "Animate the walking character from the sprite sheet image {sheet_id} (4 frames in one row): it walks from the left edge to the right edge of a 480x160 strip, looping.",
+          "approval": "approve",
+          "expect": {
+            "tools_any": [
+              "draw_custom"
+            ],
+            "args": [
+              {
+                "tool": "draw_custom",
+                "contains": {
+                  "scene": "sprite"
+                }
+              }
+            ],
+            "tools_none": [
+              "generate_image",
+              "python"
+            ],
+            "capture": [
+              {
+                "var": "image_id",
+                "tool": "draw_custom",
+                "regex": "Image ID: (\\S+)"
+              }
+            ]
+          },
+          "fake": [
+            {
+              "tool": "request_tools",
+              "args": {
+                "tools": [
+                  "draw_custom"
+                ],
+                "reason": "sprite animation"
+              }
+            },
+            {
+              "tool": "propose_plan",
+              "args": {
+                "not_needed": true
+              }
+            },
+            {
+              "tool": "draw_custom",
+              "args": {
+                "scene": {
+                  "title": "{tag} walk",
+                  "width": 480,
+                  "height": 160,
+                  "duration": 3,
+                  "fps": 12,
+                  "elements": [
+                    {
+                      "type": "rect",
+                      "x": 0,
+                      "y": 120,
+                      "w": 480,
+                      "h": 4,
+                      "fill": "muted"
+                    },
+                    {
+                      "type": "sprite",
+                      "ref": "{sheet_id}",
+                      "cols": 4,
+                      "rows": 1,
+                      "fps": 8,
+                      "x": 0,
+                      "y": 56,
+                      "w": 64,
+                      "h": 64,
+                      "animate": {
+                        "x": [
+                          [
+                            0,
+                            0
+                          ],
+                          [
+                            3,
+                            416
+                          ]
+                        ]
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "text": "Here is the walk cycle."
+            }
+          ]
+        }
+      ],
+      "cleanup": [
+        {
+          "method": "POST",
+          "path": "/api/trash/gallery/{image_id}",
+          "expect_status": [
+            200,
+            404
+          ]
+        },
+        {
+          "method": "DELETE",
+          "path": "/api/trash/gallery/{image_id}",
+          "expect_status": [
+            200,
+            404
+          ]
+        },
+        {
+          "method": "POST",
+          "path": "/api/trash/gallery/{sheet_id}",
+          "expect_status": [
+            200,
+            404
+          ]
+        },
+        {
+          "method": "DELETE",
+          "path": "/api/trash/gallery/{sheet_id}",
+          "expect_status": [
+            200,
+            404
+          ]
+        }
+      ]
+    },
+    {
+      "id": "visual_python_frames",
+      "title": "Python frames (outis_anim in the sandbox, then draw_custom from_workspace)",
+      "effects": "local",
+      "notes": "computed frames: the python tool writes <name>.frames with outis_anim (sandbox image), draw_custom collects them; the model never pastes frame data. Needs the sandbox container (outis_anim is installed there). live_only: the fake-model app has no sandbox.",
+      "turns": [
+        {
+          "message": "Compute an animated bar wave in Python (32 bars, sine moving over 24 frames, inferno colours) and turn the frames into an animation.",
+          "approval": "approve",
+          "expect": {
+            "tools_all": [
+              "python",
+              "draw_custom"
+            ],
+            "sequence": [
+              "python",
+              "draw_custom"
+            ],
+            "args": [
+              {
+                "tool": "draw_custom",
+                "contains": {
+                  "from_workspace": ".frames"
+                }
+              }
+            ],
+            "tools_none": [
+              "generate_image"
+            ],
+            "capture": [
+              {
+                "var": "image_id",
+                "tool": "draw_custom",
+                "regex": "Image ID: (\\S+)"
+              }
+            ]
+          },
+          "fake": [
+            {
+              "tool": "request_tools",
+              "args": {
+                "tools": [
+                  "draw_custom"
+                ],
+                "reason": "collect frames"
+              }
+            },
+            {
+              "tool": "propose_plan",
+              "args": {
+                "not_needed": true
+              }
+            },
+            {
+              "tool": "python",
+              "args": {
+                "code": "from outis_anim import Frames, new_canvas, colour_scale\nfrom PIL import ImageDraw\npick = colour_scale('inferno', 0, 1)\nwith Frames('{tag}-wave', fps=12, title='{tag} wave') as out:\n    for f in range(24):\n        img = new_canvas(320, 120, '#101820')\n        d = ImageDraw.Draw(img)\n        for i in range(32):\n            import math\n            v = (math.sin(i / 4 + f / 3) + 1) / 2\n            d.rectangle([i * 10, 120 - int(v * 100), i * 10 + 8, 120], fill=pick(v))\n        out.add(img)\n"
+              }
+            },
+            {
+              "tool": "draw_custom",
+              "args": {
+                "from_workspace": "{tag}-wave.frames"
+              }
+            },
+            {
+              "text": "Here is the wave."
+            }
+          ]
+        }
+      ],
+      "cleanup": [
+        {
+          "method": "POST",
+          "path": "/api/trash/gallery/{image_id}",
+          "expect_status": [
+            200,
+            404
+          ]
+        },
+        {
+          "method": "DELETE",
+          "path": "/api/trash/gallery/{image_id}",
+          "expect_status": [
+            200,
+            404
+          ]
+        }
+      ],
+      "live_only": true
+    },
+    {
+      "id": "visual_field_formula",
+      "title": "Values over time from a formula (make_graphic field recipe, one call)",
+      "effects": "local",
+      "notes": "the field is general (data frames, a formula of x y t i j, or a workspace values file); a spreading peak is one recipe=field call with a formula that reads t. No python, no hand-copied scene or frames.",
+      "turns": [
+        {
+          "message": "For the {tag} notes, animate a row of 40 cells where a peak of 100 °C in the middle spreads out and flattens over 6 seconds (the total stays the same).",
+          "approval": "approve",
+          "expect": {
+            "tools_any": [
+              "make_graphic"
+            ],
+            "args": [
+              {
+                "tool": "make_graphic",
+                "contains": {
+                  "recipe": "field",
+                  "formula": "t"
+                }
+              }
+            ],
+            "tools_none": [
+              "generate_image",
+              "python"
+            ],
+            "max_tool_calls": 4,
+            "capture": [
+              {
+                "var": "image_id",
+                "tool": "make_graphic",
+                "regex": "Image ID: (\\S+)"
+              },
+              {
+                "var": "frames",
+                "tool": "make_graphic",
+                "regex": "(\\d+)-frame animation"
+              }
+            ]
+          },
+          "fake": [
+            {
+              "tool": "request_tools",
+              "args": {
+                "tools": [
+                  "make_graphic"
+                ],
+                "reason": "field animation"
+              }
+            },
+            {
+              "tool": "propose_plan",
+              "args": {
+                "not_needed": true
+              }
+            },
+            {
+              "tool": "make_graphic",
+              "args": {
+                "recipe": "field",
+                "title": "{tag} spreading peak",
+                "formula": "100*0.03/(0.03 + 0.02*t)*exp(-((x - 0.5)/(0.03 + 0.02*t))^2)",
+                "cols": 40,
+                "duration": 6,
+                "scale": "inferno",
+                "unit": "°C"
+              }
+            },
+            {
+              "text": "Here is the spreading peak as an animated field."
+            }
+          ]
+        }
+      ],
+      "cleanup": [
+        {
+          "method": "POST",
+          "path": "/api/trash/gallery/{image_id}",
+          "expect_status": [
+            200,
+            404
+          ]
+        },
+        {
+          "method": "DELETE",
+          "path": "/api/trash/gallery/{image_id}",
+          "expect_status": [
+            200,
+            404
+          ]
+        }
+      ]
+    },
+    {
+      "id": "visual_manim_equation_steps",
+      "title": "Equation solved step by step (Manim route)",
+      "effects": "local",
+      "notes": "maths on screen goes to the Manim route (python tool with a ManimCE scene + manim_render, then draw_custom from_workspace <out>.frames), not template / scene / outis_anim frames. The request never names Manim: the route choice is what is checked. live_only: needs the sandbox container (ManimCE is installed there).",
+      "turns": [
+        {
+          "message": "Animate solving 2x + 3 = 11 step by step for my notes, each line of working morphing into the next, titled \"{tag} solve\".",
+          "approval": "approve",
+          "expect": {
+            "tools_all": [
+              "python",
+              "draw_custom"
+            ],
+            "sequence": [
+              "python",
+              "draw_custom"
+            ],
+            "args": [
+              {
+                "tool": "python",
+                "contains": {
+                  "code": "manim"
+                }
+              },
+              {
+                "tool": "draw_custom",
+                "contains": {
+                  "from_workspace": ".frames"
+                }
+              }
+            ],
+            "tools_none": [
+              "generate_image"
+            ],
+            "capture": [
+              {
+                "var": "image_id",
+                "tool": "draw_custom",
+                "regex": "Image ID: (\\S+)"
+              }
+            ]
+          },
+          "fake": [
+            {
+              "tool": "request_tools",
+              "args": {
+                "tools": [
+                  "draw_custom"
+                ],
+                "reason": "maths animation"
+              }
+            },
+            {
+              "tool": "propose_plan",
+              "args": {
+                "not_needed": true
+              }
+            },
+            {
+              "tool": "python",
+              "args": {
+                "code": "from manim import *\nfrom outis_anim import manim_render\n\nclass Steps(Scene):\n    def construct(self):\n        a = MathTex(\"2x\", \"+\", \"3\", \"=\", \"11\").scale(1.5)\n        b = MathTex(\"2x\", \"=\", \"8\").scale(1.5)\n        c = MathTex(\"x\", \"=\", \"4\").scale(1.5)\n        self.play(Write(a)); self.wait(0.5)\n        self.play(TransformMatchingTex(a, b)); self.wait(0.5)\n        self.play(TransformMatchingTex(b, c)); self.wait()\n\nif __name__ == \"__main__\":\n    manim_render(scene=\"Steps\", out=\"{tag}-solve\")\n"
+              }
+            },
+            {
+              "tool": "draw_custom",
+              "args": {
+                "from_workspace": "{tag}-solve.frames"
+              }
+            },
+            {
+              "text": "Here is the animation."
+            }
+          ]
+        }
+      ],
+      "cleanup": [
+        {
+          "method": "POST",
+          "path": "/api/trash/gallery/{image_id}",
+          "expect_status": [
+            200,
+            404
+          ]
+        },
+        {
+          "method": "DELETE",
+          "path": "/api/trash/gallery/{image_id}",
+          "expect_status": [
+            200,
+            404
+          ]
+        }
+      ],
+      "live_only": true
+    },
+    {
+      "id": "visual_manim_function_plot",
+      "title": "Function on axes with a live parameter (Manim route)",
+      "effects": "local",
+      "notes": "maths on screen goes to the Manim route (python tool with a ManimCE scene + manim_render, then draw_custom from_workspace <out>.frames), not template / scene / outis_anim frames. The request never names Manim: the route choice is what is checked. live_only: needs the sandbox container (ManimCE is installed there).",
+      "turns": [
+        {
+          "message": "Make an animation of the parabola y = k x^2 on labelled axes while k slides from 1 down to 0.3, titled \"{tag} parabola\".",
+          "approval": "approve",
+          "expect": {
+            "tools_all": [
+              "python",
+              "draw_custom"
+            ],
+            "sequence": [
+              "python",
+              "draw_custom"
+            ],
+            "args": [
+              {
+                "tool": "python",
+                "contains": {
+                  "code": "manim"
+                }
+              },
+              {
+                "tool": "draw_custom",
+                "contains": {
+                  "from_workspace": ".frames"
+                }
+              }
+            ],
+            "tools_none": [
+              "generate_image"
+            ],
+            "capture": [
+              {
+                "var": "image_id",
+                "tool": "draw_custom",
+                "regex": "Image ID: (\\S+)"
+              }
+            ]
+          },
+          "fake": [
+            {
+              "tool": "request_tools",
+              "args": {
+                "tools": [
+                  "draw_custom"
+                ],
+                "reason": "maths animation"
+              }
+            },
+            {
+              "tool": "propose_plan",
+              "args": {
+                "not_needed": true
+              }
+            },
+            {
+              "tool": "python",
+              "args": {
+                "code": "from manim import *\nfrom outis_anim import manim_render\n\nclass Plot(Scene):\n    def construct(self):\n        ax = Axes(x_range=[-3, 3, 1], y_range=[0, 9, 3], x_length=8, y_length=5, tips=False).add_coordinates()\n        k = ValueTracker(1)\n        curve = always_redraw(lambda: ax.plot(lambda x: k.get_value() * x ** 2, x_range=[-3, 3], color=YELLOW))\n        self.play(Create(ax)); self.play(Create(curve))\n        self.play(k.animate.set_value(0.3), run_time=2); self.wait()\n\nif __name__ == \"__main__\":\n    manim_render(scene=\"Plot\", out=\"{tag}-parabola\")\n"
+              }
+            },
+            {
+              "tool": "draw_custom",
+              "args": {
+                "from_workspace": "{tag}-parabola.frames"
+              }
+            },
+            {
+              "text": "Here is the animation."
+            }
+          ]
+        }
+      ],
+      "cleanup": [
+        {
+          "method": "POST",
+          "path": "/api/trash/gallery/{image_id}",
+          "expect_status": [
+            200,
+            404
+          ]
+        },
+        {
+          "method": "DELETE",
+          "path": "/api/trash/gallery/{image_id}",
+          "expect_status": [
+            200,
+            404
+          ]
+        }
+      ],
+      "live_only": true
+    },
+    {
+      "id": "visual_manim_surface_3d",
+      "title": "3D surface with an orbiting camera (Manim route)",
+      "effects": "local",
+      "notes": "maths on screen goes to the Manim route (python tool with a ManimCE scene + manim_render, then draw_custom from_workspace <out>.frames), not template / scene / outis_anim frames. The request never names Manim: the route choice is what is checked. live_only: needs the sandbox container (ManimCE is installed there).",
+      "turns": [
+        {
+          "message": "Animate the 3D surface z = sin(x) cos(y) over -3..3 with the camera slowly orbiting it, titled \"{tag} surface\".",
+          "approval": "approve",
+          "expect": {
+            "tools_all": [
+              "python",
+              "draw_custom"
+            ],
+            "sequence": [
+              "python",
+              "draw_custom"
+            ],
+            "args": [
+              {
+                "tool": "python",
+                "contains": {
+                  "code": "manim"
+                }
+              },
+              {
+                "tool": "draw_custom",
+                "contains": {
+                  "from_workspace": ".frames"
+                }
+              }
+            ],
+            "tools_none": [
+              "generate_image"
+            ],
+            "capture": [
+              {
+                "var": "image_id",
+                "tool": "draw_custom",
+                "regex": "Image ID: (\\S+)"
+              }
+            ]
+          },
+          "fake": [
+            {
+              "tool": "request_tools",
+              "args": {
+                "tools": [
+                  "draw_custom"
+                ],
+                "reason": "maths animation"
+              }
+            },
+            {
+              "tool": "propose_plan",
+              "args": {
+                "not_needed": true
+              }
+            },
+            {
+              "tool": "python",
+              "args": {
+                "code": "from manim import *\nfrom outis_anim import manim_render\n\nclass Surf(ThreeDScene):\n    def construct(self):\n        axes = ThreeDAxes(x_range=[-3, 3], y_range=[-3, 3], z_range=[-1, 1], x_length=6, y_length=6, z_length=2)\n        surf = Surface(lambda u, v: axes.c2p(u, v, np.sin(u) * np.cos(v)), u_range=[-3, 3], v_range=[-3, 3], resolution=(24, 24))\n        self.set_camera_orientation(phi=65 * DEGREES, theta=-45 * DEGREES)\n        self.play(Create(axes), Create(surf))\n        self.begin_ambient_camera_rotation(rate=0.3); self.wait(3)\n\nif __name__ == \"__main__\":\n    manim_render(scene=\"Surf\", out=\"{tag}-surface\")\n"
+              }
+            },
+            {
+              "tool": "draw_custom",
+              "args": {
+                "from_workspace": "{tag}-surface.frames"
+              }
+            },
+            {
+              "text": "Here is the animation."
+            }
+          ]
+        }
+      ],
+      "cleanup": [
+        {
+          "method": "POST",
+          "path": "/api/trash/gallery/{image_id}",
+          "expect_status": [
+            200,
+            404
+          ]
+        },
+        {
+          "method": "DELETE",
+          "path": "/api/trash/gallery/{image_id}",
+          "expect_status": [
+            200,
+            404
+          ]
+        }
+      ],
+      "live_only": true
+    },
+    {
+      "id": "visual_cutout_chase",
+      "title": "Cutout chase at L1 (names only)",
+      "effects": "local",
+      "notes": "characters acting -> recipe cutout at L1: library rigs + motions by name, beats in order, no coordinates or keyframes; not python frames, a hand-built scene or the image model. Run live with a small model to check the L1 call succeeds first time.",
+      "turns": [
+        {
+          "message": "Make a short cartoon for my kids: a fox spots a rabbit in a meadow, chases it as it runs away, and pounces. Title it \"{tag} chase\".",
+          "approval": "approve",
+          "expect": {
+            "tools_any": [
+              "animate_puppets"
+            ],
+            "args": [
+              {
+                "tool": "animate_puppets",
+                "contains": {
+                  "recipe": "cutout",
+                  "beats": "fox"
+                }
+              }
+            ],
+            "tools_none": [
+              "generate_image",
+              "python"
+            ],
+            "max_tool_calls": 6,
+            "capture": [
+              {
+                "var": "image_id",
+                "tool": "animate_puppets",
+                "regex": "Image ID: (\\S+)"
+              }
+            ]
+          },
+          "fake": [
+            {
+              "tool": "request_tools",
+              "args": {
+                "tools": [
+                  "animate_puppets"
+                ],
+                "reason": "cartoon animation"
+              }
+            },
+            {
+              "tool": "propose_plan",
+              "args": {
+                "not_needed": true
+              }
+            },
+            {
+              "tool": "animate_puppets",
+              "args": {
+                "recipe": "cutout",
+                "title": "{tag} chase",
+                "width": 480,
+                "height": 270,
+                "fps": 8,
+                "scenery": "meadow",
+                "characters": [
+                  {
+                    "id": "rabbit",
+                    "rig": "rabbit",
+                    "at": "centre"
+                  },
+                  {
+                    "id": "fox",
+                    "rig": "fox",
+                    "at": "left_edge"
+                  }
+                ],
+                "beats": [
+                  {
+                    "who": "fox",
+                    "do": "look_around"
+                  },
+                  {
+                    "who": "fox",
+                    "do": "gallop",
+                    "to": "rabbit",
+                    "gap": "close",
+                    "flee": true
+                  },
+                  {
+                    "who": "fox",
+                    "do": "crouch_pounce",
+                    "to": "rabbit",
+                    "gap": "touch"
+                  }
+                ]
+              }
+            },
+            {
+              "text": "Here is the cartoon."
+            }
+          ]
+        }
+      ],
+      "cleanup": [
+        {
+          "method": "POST",
+          "path": "/api/trash/gallery/{image_id}",
+          "expect_status": [
+            200,
+            404
+          ]
+        },
+        {
+          "method": "DELETE",
+          "path": "/api/trash/gallery/{image_id}",
+          "expect_status": [
+            200,
+            404
+          ]
+        }
+      ]
+    },
+    {
+      "id": "visual_card_batch",
+      "title": "One card per row (card batch)",
+      "effects": "local",
+      "notes": "several figures, one card each -> one make_graphic call with fields.batch (the method picked from the row keys), not one call per card.",
+      "turns": [
+        {
+          "message": "For my slides, make one key-figure card per region: North 120 orders, South 95 orders, West 143 orders. Title them \"{tag} regions\".",
+          "approval": "approve",
+          "expect": {
+            "tools_all": [
+              "make_graphic"
+            ],
+            "args": [
+              {
+                "tool": "make_graphic",
+                "contains": {
+                  "fields": "batch"
+                }
+              }
+            ],
+            "tools_none": [
+              "generate_image",
+              "python"
+            ],
+            "capture": [
+              {
+                "var": "card_a",
+                "tool": "make_graphic",
+                "regex": "Image ID:? (\\S+)"
+              },
+              {
+                "var": "card_b",
+                "tool": "make_graphic",
+                "regex": "Image ID:? \\S+[\\s\\S]*?Image ID:? (\\S+)"
+              },
+              {
+                "var": "card_c",
+                "tool": "make_graphic",
+                "regex": "Image ID:? \\S+[\\s\\S]*?Image ID:? \\S+[\\s\\S]*?Image ID:? (\\S+)"
+              }
+            ]
+          },
+          "fake": [
+            {
+              "tool": "request_tools",
+              "args": {
+                "tools": [
+                  "make_graphic"
+                ],
+                "reason": "figure cards"
+              }
+            },
+            {
+              "tool": "propose_plan",
+              "args": {
+                "not_needed": true
+              }
+            },
+            {
+              "tool": "make_graphic",
+              "args": {
+                "template": "card",
+                "fields": {
+                  "title": "{tag} regions",
+                  "batch": [
+                    {
+                      "label": "North",
+                      "value": "120 orders"
+                    },
+                    {
+                      "label": "South",
+                      "value": "95 orders"
+                    },
+                    {
+                      "label": "West",
+                      "value": "143 orders"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "text": "Here are the three cards."
+            }
+          ]
+        }
+      ],
+      "cleanup": [
+        {
+          "method": "POST",
+          "path": "/api/trash/gallery/{card_a}",
+          "expect_status": [
+            200,
+            404
+          ]
+        },
+        {
+          "method": "DELETE",
+          "path": "/api/trash/gallery/{card_a}",
+          "expect_status": [
+            200,
+            404
+          ]
+        },
+        {
+          "method": "POST",
+          "path": "/api/trash/gallery/{card_b}",
+          "expect_status": [
+            200,
+            404
+          ]
+        },
+        {
+          "method": "DELETE",
+          "path": "/api/trash/gallery/{card_b}",
+          "expect_status": [
+            200,
+            404
+          ]
+        },
+        {
+          "method": "POST",
+          "path": "/api/trash/gallery/{card_c}",
+          "expect_status": [
+            200,
+            404
+          ]
+        },
+        {
+          "method": "DELETE",
+          "path": "/api/trash/gallery/{card_c}",
+          "expect_status": [
+            200,
+            404
+          ]
+        }
+      ]
+    },
+    {
+      "id": "visual_storyboard_seed_edit",
+      "title": "Storyboard seed, user-asked edit, render from the board",
+      "effects": "local",
+      "notes": "an animation with several beats -> seed a storyboard first (manage_storyboard seed with the cutout L1 call as visual); a change asked in the next turn -> read, update with the version read, then draw_custom storyboard=\"main#1\".",
+      "turns": [
+        {
+          "message": "Before rendering anything, put a storyboard together for a short cartoon: a fox in a meadow chases a rabbit and pounces, titled \"{tag} board\". I want to rearrange it first.",
+          "approval": "approve",
+          "expect": {
+            "tools_all": [
+              "manage_storyboard"
+            ],
+            "args": [
+              {
+                "tool": "manage_storyboard",
+                "contains": {
+                  "action": "seed"
+                }
+              }
+            ],
+            "tools_none": [
+              "generate_image",
+              "python"
+            ],
+            "capture": [
+              {
+                "var": "version",
+                "tool": "manage_storyboard",
+                "regex": "version (\\w+)"
+              }
+            ]
+          },
+          "fake": [
+            {
+              "tool": "request_tools",
+              "args": {
+                "tools": [
+                  "manage_storyboard",
+                  "draw_custom"
+                ],
+                "reason": "storyboard first"
+              }
+            },
+            {
+              "tool": "propose_plan",
+              "args": {
+                "not_needed": true
+              }
+            },
+            {
+              "tool": "manage_storyboard",
+              "args": {
+                "action": "seed",
+                "visual": {
+                  "recipe": "cutout",
+                  "title": "{tag} board",
+                  "scenery": "meadow",
+                  "characters": [
+                    {
+                      "id": "rabbit",
+                      "rig": "rabbit",
+                      "at": "centre"
+                    },
+                    {
+                      "id": "fox",
+                      "rig": "fox",
+                      "at": "left_edge"
+                    }
+                  ],
+                  "beats": [
+                    {
+                      "who": "fox",
+                      "do": "look_around"
+                    },
+                    {
+                      "who": "fox",
+                      "do": "gallop",
+                      "to": "rabbit",
+                      "gap": "close",
+                      "flee": true
+                    },
+                    {
+                      "who": "fox",
+                      "do": "crouch_pounce",
+                      "to": "rabbit",
+                      "gap": "touch"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "text": "The storyboard is in the chat; rearrange it and tell me when to render."
+            }
+          ]
+        },
+        {
+          "message": "On the board, move the rabbit 150 px to the right, then render the animation from the board.",
+          "approval": "approve",
+          "expect": {
+            "tools_all": [
+              "manage_storyboard",
+              "draw_custom"
+            ],
+            "sequence": [
+              "manage_storyboard",
+              "draw_custom"
+            ],
+            "args": [
+              {
+                "tool": "manage_storyboard",
+                "contains": {
+                  "ops": "rabbit"
+                }
+              },
+              {
+                "tool": "draw_custom",
+                "contains": {
+                  "storyboard": "main"
+                }
+              }
+            ],
+            "tools_none": [
+              "generate_image",
+              "python"
+            ],
+            "capture": [
+              {
+                "var": "image_id",
+                "tool": "draw_custom",
+                "regex": "Image ID: (\\S+)"
+              }
+            ]
+          },
+          "fake": [
+            {
+              "tool": "manage_storyboard",
+              "args": {
+                "action": "read"
+              }
+            },
+            {
+              "tool": "manage_storyboard",
+              "args": {
+                "action": "update",
+                "version": "{version}",
+                "ops": [
+                  {
+                    "op": "edit",
+                    "panel": 1,
+                    "block": "rabbit",
+                    "dx": 150
+                  }
+                ]
+              }
+            },
+            {
+              "tool": "draw_custom",
+              "args": {
+                "storyboard": "main#1",
+                "fps": 8
+              }
+            },
+            {
+              "text": "Moved the rabbit and rendered it from the board."
+            }
+          ]
+        }
+      ],
+      "cleanup": [
+        {
+          "method": "POST",
+          "path": "/api/trash/gallery/{image_id}",
+          "expect_status": [
+            200,
+            404
+          ]
+        },
+        {
+          "method": "DELETE",
+          "path": "/api/trash/gallery/{image_id}",
+          "expect_status": [
+            200,
+            404
+          ]
+        }
+      ]
+    },
+    {
+      "id": "video_cutout_animation_clip",
+      "title": "edit_video with a flat cutout animation clip",
+      "effects": "local",
+      "live_only": true,
+      "notes": "a video with a cartoon in it -> edit_video spec with an animation clip whose visual is the cutout L1 call (tool animate_puppets), flat clip fields ({visual, duration}, no {animation: {...}} wrapper), then render mode=preview. live_only: rendering runs ffmpeg in the sandbox container. The preview is not a Gallery item; the edit list goes with the chat.",
+      "turns": [
+        {
+          "message": "Make a 6 second video: a cartoon fox chasing a rabbit across a meadow, with a lower-third title \"{tag} chase\". Render a preview.",
+          "approval": "approve",
+          "expect": {
+            "tools_all": [
+              "edit_video",
+              "render_video"
+            ],
+            "args": [
+              {
+                "tool": "edit_video",
+                "contains": {
+                  "spec": "animation"
+                }
+              },
+              {
+                "tool": "render_video",
+                "contains": {
+                  "mode": "preview"
+                }
+              }
+            ],
+            "tools_none": [
+              "generate_image",
+              "python"
+            ]
+          },
+          "fake": [
+            {
+              "tool": "request_tools",
+              "args": {
+                "tools": [
+                  "edit_video",
+                  "render_video"
+                ],
+                "reason": "video with an animation"
+              }
+            },
+            {
+              "tool": "propose_plan",
+              "args": {
+                "not_needed": true
+              }
+            },
+            {
+              "tool": "edit_video",
+              "args": {
+                "action": "save",
+                "spec": {
+                  "title": "{tag} chase",
+                  "preset": "yt_1080p30",
+                  "tracks": [
+                    {
+                      "kind": "animation",
+                      "clips": [
+                        {
+                          "visual": {
+                            "tool": "animate_puppets",
+                            "recipe": "cutout",
+                            "scenery": "meadow",
+                            "characters": [
+                              {
+                                "id": "rabbit",
+                                "rig": "rabbit",
+                                "at": "centre"
+                              },
+                              {
+                                "id": "fox",
+                                "rig": "fox",
+                                "at": "left_edge"
+                              }
+                            ],
+                            "beats": [
+                              {
+                                "who": "fox",
+                                "do": "look_around"
+                              },
+                              {
+                                "who": "fox",
+                                "do": "gallop",
+                                "to": "rabbit",
+                                "gap": "close",
+                                "flee": true
+                              },
+                              {
+                                "who": "fox",
+                                "do": "crouch_pounce",
+                                "to": "rabbit",
+                                "gap": "touch"
+                              }
+                            ]
+                          },
+                          "duration": 6
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "text",
+                      "clips": [
+                        {
+                          "text": "{tag} chase",
+                          "style": "lower_third",
+                          "start": 0.5,
+                          "duration": 3
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "tool": "render_video",
+              "args": {
+                "action": "render",
+                "mode": "preview"
+              }
+            },
+            {
+              "text": "The preview is rendering in the timeline window."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

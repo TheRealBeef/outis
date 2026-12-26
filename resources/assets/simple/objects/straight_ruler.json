@@ -1,0 +1,576 @@
+{
+ "name": "Straight ruler",
+ "kind": "object",
+ "colours": {
+  "wood": "#ffd23f",
+  "edge": "#f0a830",
+  "mark": "#6e5010",
+  "line": "#8f6a12"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0.0,
+    -85.33
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -95.56,
+       -23.42
+      ],
+      [
+       -96.92,
+       -25.91
+      ],
+      [
+       -96.71,
+       -28.25
+      ],
+      [
+       -94.94,
+       -30.47
+      ],
+      [
+       70.52,
+       -169.31
+      ],
+      [
+       73.01,
+       -170.67
+      ],
+      [
+       75.35,
+       -170.46
+      ],
+      [
+       77.57,
+       -168.69
+      ],
+      [
+       95.57,
+       -147.25
+      ],
+      [
+       96.92,
+       -144.76
+      ],
+      [
+       96.72,
+       -142.42
+      ],
+      [
+       94.95,
+       -140.2
+      ],
+      [
+       -70.52,
+       -1.36
+      ],
+      [
+       -73.01,
+       0.0
+      ],
+      [
+       -75.35,
+       -0.21
+      ],
+      [
+       -77.56,
+       -1.98
+      ]
+     ],
+     "fill": "$wood",
+     "smooth": false,
+     "holes": [
+      [
+       [
+        77.76,
+        -150.58
+       ],
+       [
+        75.47,
+        -152.41
+       ],
+       [
+        72.66,
+        -153.23
+       ],
+       [
+        69.76,
+        -152.91
+       ],
+       [
+        67.19,
+        -151.5
+       ],
+       [
+        65.36,
+        -149.22
+       ],
+       [
+        64.54,
+        -146.41
+       ],
+       [
+        64.86,
+        -143.5
+       ],
+       [
+        66.27,
+        -140.94
+       ],
+       [
+        68.55,
+        -139.1
+       ],
+       [
+        71.36,
+        -138.29
+       ],
+       [
+        74.27,
+        -138.6
+       ],
+       [
+        76.83,
+        -140.01
+       ],
+       [
+        78.66,
+        -142.29
+       ],
+       [
+        79.48,
+        -145.1
+       ],
+       [
+        79.16,
+        -148.01
+       ]
+      ]
+     ]
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -81.0,
+       -6.08
+      ],
+      [
+       95.64,
+       -147.11
+      ],
+      [
+       96.92,
+       -144.76
+      ],
+      [
+       96.72,
+       -142.42
+      ],
+      [
+       94.95,
+       -140.2
+      ],
+      [
+       -70.52,
+       -1.36
+      ],
+      [
+       -73.01,
+       0.0
+      ],
+      [
+       -75.35,
+       -0.21
+      ],
+      [
+       -77.56,
+       -1.98
+      ]
+     ],
+     "fill": "$wood.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -85.65,
+       -33.7
+      ],
+      [
+       -82.89,
+       -36.02
+      ],
+      [
+       -72.14,
+       -23.21
+      ],
+      [
+       -74.9,
+       -20.89
+      ]
+     ],
+     "fill": "$mark",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -74.54,
+       -43.02
+      ],
+      [
+       -71.79,
+       -45.33
+      ],
+      [
+       -65.92,
+       -38.34
+      ],
+      [
+       -68.68,
+       -36.03
+      ]
+     ],
+     "fill": "$mark",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -63.44,
+       -52.33
+      ],
+      [
+       -60.69,
+       -54.65
+      ],
+      [
+       -54.82,
+       -47.66
+      ],
+      [
+       -57.58,
+       -45.35
+      ]
+     ],
+     "fill": "$mark",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -52.34,
+       -61.65
+      ],
+      [
+       -49.58,
+       -63.96
+      ],
+      [
+       -43.72,
+       -56.97
+      ],
+      [
+       -46.48,
+       -54.66
+      ]
+     ],
+     "fill": "$mark",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -41.24,
+       -70.96
+      ],
+      [
+       -38.48,
+       -73.28
+      ],
+      [
+       -27.74,
+       -60.47
+      ],
+      [
+       -30.49,
+       -58.15
+      ]
+     ],
+     "fill": "$mark",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -30.14,
+       -80.28
+      ],
+      [
+       -27.38,
+       -82.59
+      ],
+      [
+       -21.52,
+       -75.6
+      ],
+      [
+       -24.28,
+       -73.29
+      ]
+     ],
+     "fill": "$mark",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -19.04,
+       -89.59
+      ],
+      [
+       -16.28,
+       -91.91
+      ],
+      [
+       -10.42,
+       -84.92
+      ],
+      [
+       -13.18,
+       -82.61
+      ]
+     ],
+     "fill": "$mark",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -7.94,
+       -98.91
+      ],
+      [
+       -5.18,
+       -101.22
+      ],
+      [
+       0.68,
+       -94.23
+      ],
+      [
+       -2.07,
+       -91.92
+      ]
+     ],
+     "fill": "$mark",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       3.16,
+       -108.22
+      ],
+      [
+       5.92,
+       -110.54
+      ],
+      [
+       16.67,
+       -97.73
+      ],
+      [
+       13.91,
+       -95.41
+      ]
+     ],
+     "fill": "$mark",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       14.27,
+       -117.54
+      ],
+      [
+       17.02,
+       -119.85
+      ],
+      [
+       22.89,
+       -112.86
+      ],
+      [
+       20.13,
+       -110.55
+      ]
+     ],
+     "fill": "$mark",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       25.37,
+       -126.85
+      ],
+      [
+       28.12,
+       -129.17
+      ],
+      [
+       33.99,
+       -122.18
+      ],
+      [
+       31.23,
+       -119.87
+      ]
+     ],
+     "fill": "$mark",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       36.47,
+       -136.17
+      ],
+      [
+       39.23,
+       -138.48
+      ],
+      [
+       45.09,
+       -131.49
+      ],
+      [
+       42.33,
+       -129.18
+      ]
+     ],
+     "fill": "$mark",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       47.57,
+       -145.48
+      ],
+      [
+       50.33,
+       -147.8
+      ],
+      [
+       61.07,
+       -134.99
+      ],
+      [
+       58.32,
+       -132.67
+      ]
+     ],
+     "fill": "$mark",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  },
+  {
+   "id": "grip",
+   "joint": [
+    -38.08,
+    -53.38
+   ],
+   "shapes": [],
+   "parent": "body",
+   "z": 1
+  }
+ ],
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "simple",
+  "id": "straight_ruler",
+  "name": "straight ruler",
+  "emoji": "1F4CF",
+  "group": "objects",
+  "subgroup": "office",
+  "tags": [
+   "ruler",
+   "straight ruler",
+   "measure",
+   "measuring",
+   "length",
+   "school",
+   "office",
+   "geometry",
+   "holdable"
+  ],
+  "kind": "object",
+  "template": "object_rigid",
+  "drawn": "side",
+  "main": "wood",
+  "tier": 1,
+  "aliases": [
+   "ruler",
+   "rule"
+  ],
+  "size_cm": {
+   "h": 22.7,
+   "w": 25.7,
+   "d": 0.3
+  },
+  "wear": {
+   "part": "hand_r",
+   "point": "centre",
+   "fit": "held",
+   "self": "grip"
+  }
+ },
+ "views": {
+  "side": {}
+ },
+ "description": "Simple crisp cut-card straight ruler leaning 40 degrees, up and right: a flat yellow strip with dark tick marks along the upper measuring edge (long ones every few), its thickness as a darker band along the lower edge and a hanging hole at the high end. Holdable: attach {\"to\": \"<person>\"} puts it in the hand (asset.wear: its drawing-less grip part on the hand_r centre, fit held (its real size against the holder's); attach keys given override it: part hand_l, fit, behind ...); front view on a front-facing person. Standalone it keeps its own drawing.",
+ "units": 2
+}

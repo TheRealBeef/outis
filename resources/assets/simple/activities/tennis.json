@@ -1,0 +1,325 @@
+{
+ "name": "Tennis",
+ "kind": "object",
+ "colours": {
+  "felt": "#cfe63a",
+  "seam": "#fffbea",
+  "line": "#68761a"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0.0,
+    -70.0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       0.0,
+       -140.0
+      ],
+      [
+       30.37,
+       -133.07
+      ],
+      [
+       54.73,
+       -113.64
+      ],
+      [
+       68.24,
+       -85.58
+      ],
+      [
+       68.24,
+       -54.42
+      ],
+      [
+       54.73,
+       -26.36
+      ],
+      [
+       30.37,
+       -6.93
+      ],
+      [
+       0.0,
+       0.0
+      ],
+      [
+       -30.37,
+       -6.93
+      ],
+      [
+       -54.73,
+       -26.36
+      ],
+      [
+       -68.24,
+       -54.42
+      ],
+      [
+       -68.24,
+       -85.58
+      ],
+      [
+       -54.73,
+       -113.64
+      ],
+      [
+       -30.37,
+       -133.07
+      ]
+     ],
+     "fill": "$felt",
+     "smooth": false
+    }
+   ],
+   "std": "body",
+   "z": 0
+  },
+  {
+   "id": "shade",
+   "joint": [
+    0.0,
+    -70.0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       56.21,
+       -101.01
+      ],
+      [
+       64.1,
+       -84.63
+      ],
+      [
+       64.1,
+       -55.37
+      ],
+      [
+       51.4,
+       -29.01
+      ],
+      [
+       28.53,
+       -10.77
+      ],
+      [
+       0.0,
+       -4.26
+      ],
+      [
+       -28.53,
+       -10.77
+      ],
+      [
+       -31.59,
+       -13.21
+      ]
+     ],
+     "fill": "$felt.shade",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": 1,
+   "steady": true
+  },
+  {
+   "id": "seam",
+   "joint": [
+    0.0,
+    -70.0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -42.5,
+       -121.79
+      ],
+      [
+       -46.38,
+       -118.28
+      ],
+      [
+       -32.06,
+       -87.27
+      ],
+      [
+       -32.06,
+       -52.73
+      ],
+      [
+       -46.38,
+       -21.72
+      ],
+      [
+       -42.5,
+       -18.21
+      ],
+      [
+       -40.88,
+       -17.01
+      ],
+      [
+       -40.84,
+       -17.04
+      ],
+      [
+       -25.06,
+       -51.19
+      ],
+      [
+       -25.06,
+       -88.81
+      ],
+      [
+       -40.84,
+       -122.96
+      ],
+      [
+       -40.88,
+       -122.99
+      ]
+     ],
+     "fill": "$seam",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       42.5,
+       -18.21
+      ],
+      [
+       46.38,
+       -21.72
+      ],
+      [
+       32.06,
+       -52.73
+      ],
+      [
+       32.06,
+       -87.27
+      ],
+      [
+       46.38,
+       -118.28
+      ],
+      [
+       42.5,
+       -121.79
+      ],
+      [
+       40.88,
+       -122.99
+      ],
+      [
+       40.84,
+       -122.96
+      ],
+      [
+       25.06,
+       -88.81
+      ],
+      [
+       25.06,
+       -51.19
+      ],
+      [
+       40.84,
+       -17.04
+      ],
+      [
+       40.88,
+       -17.01
+      ]
+     ],
+     "fill": "$seam",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": 2
+  },
+  {
+   "id": "gloss",
+   "joint": [
+    0.0,
+    -70.0
+   ],
+   "shapes": [],
+   "parent": "body",
+   "z": 3,
+   "steady": true
+  },
+  {
+   "id": "grip",
+   "shapes": [],
+   "parent": "body",
+   "z": 1,
+   "joint": [
+    0.0,
+    -70.0
+   ]
+  }
+ ],
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "simple",
+  "size_cm": {
+   "h": 6.7,
+   "w": 6.7
+  },
+  "id": "tennis",
+  "name": "tennis",
+  "emoji": "1F3BE",
+  "group": "activities",
+  "subgroup": "sport",
+  "tags": [
+   "tennis",
+   "tennis ball",
+   "ball",
+   "sport",
+   "game",
+   "holdable"
+  ],
+  "kind": "object",
+  "template": "object_rigid",
+  "drawn": "side",
+  "main": "felt",
+  "tier": 1,
+  "aliases": [
+   "tennis ball",
+   "ball"
+  ],
+  "wear": {
+   "part": "hand_r",
+   "point": "centre",
+   "fit": "held",
+   "self": "grip"
+  }
+ },
+ "views": {
+  "side": {}
+ },
+ "description": "Simple tennis ball, optic yellow-green felt with two white seam curves, resting on the ground line: a 14-facet cut-card ball with straight-segment seams and a straight-chord shade. Spin (default) rolls it in place (the shade and gloss stay put); float bobs it. Holdable: attach {\"to\": \"<person>\"} puts it in the hand (asset.wear: its drawing-less grip part on the hand_r centre, fit held (its real size against the holder's); attach keys given override it: part hand_l, fit, behind ...); front view on a front-facing person. Standalone it keeps its own drawing.",
+ "units": 2
+}

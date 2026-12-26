@@ -1,0 +1,71 @@
+#!/bin/sh
+# one-time git setup for the agent (or anyone in the sandbox) to clone / pull / push with the user's
+# Forgejo.
+#
+#   outis-forgejo-setup [<http(s)://host[:port]>] [forge user] [commit name] [commit email]
+#
+# The URL defaults to $OUTIS_FORGE_URL (the stack env FORGEJO_URL); "" for it
+# also means the default. Writes to ~/.gitconfig (the persistent /home/agent),
+# no secret in it:
+#   credential.<url>.helper   = /usr/local/bin/outis-git-token <url>
+#   credential.<url>.username = <forge user>              only when given
+#   include.path = ~/.config/outis/git/forge.gitconfig    commit identity
+# Push.default = current, pull.rebase = true            only when not set yet  commit identity in
+# forge repos. Outis writes that include on each git call with the token (Settings > Integrations >
+# Git forge): author = the setting or the token account, Co-authored-by trailer, Outis' own source as
+# the agent, matched by remote URL. Commit name / email here are only the fallback for other repos, in
+# ~/.config/git/config (below ~/.gitconfig), and only when no identity is set yet. <url> =
+# scheme://host[:port], lower case, :443 (https) / :80 (http) dropped.  http:// is for a forge on this
+# host (docker0); the helper then answers plain http for that host:port only. The token comes per
+# command from the Vault (secrets={"FORGEJO_TOKEN": "<entry>"}).
+set -eu
+env_file=${OUTIS_SANDBOX_ENV_FILE:-/run/outis-sandbox.env}
+if [ -z "${OUTIS_FORGE_URL:-}" ] && [ -r "$env_file" ]; then
+  . "$env_file"
+fi
+url=${1:-${OUTIS_FORGE_URL:-}}
+user=${2:-}
+if [ -z "$url" ]; then
+  echo "usage: outis-forgejo-setup [http(s)://host[:port]] [forge user] [commit name] [commit email]" >&2
+  echo "outis-forgejo-setup: no URL given and OUTIS_FORGE_URL is not set (stack env FORGEJO_URL)." >&2
+  exit 2
+fi
+case $url in
+  https://*) scheme=https ;;
+  http://*) scheme=http ;;
+  *) echo "outis-forgejo-setup: the URL must start with https:// or http://" >&2; exit 2 ;;
+esac
+url=${url%/}
+hostport=${url#*://}
+hostport=${hostport%%/*}
+case $scheme in
+  https) hostport=${hostport%:443} ;;
+  http) hostport=${hostport%:80} ;;
+esac
+hostport=$(printf '%s' "$hostport" | tr '[:upper:]' '[:lower:]')
+case $hostport in
+  ''|:*|*:|*:*:*|*[!a-z0-9.:-]*) echo "outis-forgejo-setup: '$hostport' is not a host[:port]" >&2; exit 2 ;;
+esac
+case $user in
+  *[!A-Za-z0-9._-]*) echo "outis-forgejo-setup: '$user' is not a forge user name" >&2; exit 2 ;;
+esac
+base="$scheme://$hostport"
+# Replace (not add to) any earlier helper list for this URL.
+git config --global --unset-all "credential.$base.helper" 2>/dev/null || true
+git config --global --add "credential.$base.helper" ""
+git config --global --add "credential.$base.helper" "${OUTIS_GIT_TOKEN_HELPER:-/usr/local/bin/outis-git-token} $base"
+if [ -n "$user" ]; then
+  git config --global "credential.$base.username" "$user"
+fi
+xdg="${XDG_CONFIG_HOME:-$HOME/.config}/git"
+if ! git config --get user.name >/dev/null 2>&1; then
+  mkdir -p "$xdg" && git config --file "$xdg/config" user.name "${3:-Outis agent}"
+fi
+if ! git config --get user.email >/dev/null 2>&1; then
+  mkdir -p "$xdg" && git config --file "$xdg/config" user.email "${4:-${user:-agent}@noreply.$(printf '%s' "$hostport" | cut -d: -f1)}"
+fi
+inc='~/.config/outis/git/forge.gitconfig'
+git config --global --get-all include.path 2>/dev/null | grep -qxF "$inc" || git config --global --add include.path "$inc"
+git config --global --get push.default >/dev/null 2>&1 || git config --global push.default current
+git config --global --get pull.rebase >/dev/null 2>&1 || git config --global pull.rebase true
+echo "git set up for $base${user:+ as $user} (token per command: secrets={\"FORGEJO_TOKEN\": \"<the forge's Vault entry>\"})."

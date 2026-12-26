@@ -1,0 +1,127 @@
+#!/usr/bin/env python3
+"""outis — one entrypoint for every outis-* CLI.
+
+Discovers `scripts/cli/outis-<name>` siblings and dispatches to them, the
+same way `git` finds `git-foo`. Pure passthrough: any flags after the
+subcommand name are forwarded as-is, so `outis mail list --pretty`
+behaves exactly like `outis-mail list --pretty`.
+
+    outis                       # list every subcommand + short help
+    outis <name>                # run outis-<name>
+    outis <name> <args...>      # run outis-<name> <args...>
+    outis help                  # alias for `outis` (the listing)
+    outis help <name>           # show the subcommand's own --help
+    outis --version             # print version
+
+Designed to live in `scripts/cli/`. Symlink it onto `$PATH` (`ln -s
+$PWD/scripts/cli/outis ~/.local/bin/outis`) to use it without typing
+the full path.
+"""
+from __future__ import annotations
+
+import os
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+SCRIPTS_DIR = Path(__file__).resolve().parent
+sys.path.insert(0, str(SCRIPTS_DIR.parents[1]))
+
+from src.constants import APP_VERSION as VERSION  # noqa: E402
+
+
+def _list_subcommands() -> list[Path]:
+    """Find every executable `outis-*` next to this file."""
+    out = []
+    for p in sorted(SCRIPTS_DIR.iterdir()):
+        if not p.is_file():
+            continue
+        if p.name == "outis":
+            continue
+        if not p.name.startswith("outis-"):
+            continue
+        if any(p.name.endswith(suf) for suf in (".bak", ".pre-cli-refactor", ".pyc")):
+            continue
+        if not os.access(p, os.X_OK):
+            continue
+        out.append(p)
+    return out
+
+
+def _short_help(path: Path) -> str:
+    """Pull the first non-blank line of the docstring (after the shebang)
+    as a 1-line description. Falls back to '(no description)'."""
+    try:
+        text = path.read_text()
+    except Exception:
+        return "(unreadable)"
+    m = re.search(r'"""(.*?)"""', text, re.DOTALL)
+    if not m:
+        return ""
+    body = m.group(1).strip()
+    if not body:
+        return ""
+    first = next((ln for ln in body.splitlines() if ln.strip()), "")
+    first = re.sub(r"^outis-\w+\s*—\s*", "", first).strip()
+    return first
+
+
+def _is_runnable_subcommand(path: Path) -> bool:
+    return path.exists() and path.is_file() and os.access(path, os.X_OK)
+
+
+def _print_listing() -> None:
+    """`outis` with no args (or `outis help`) — print the table."""
+    sys.stdout.write(f"outis {VERSION} — every feature, on the shell.\n\n")
+    sys.stdout.write("Usage:  outis <subcommand> [args...]\n\n")
+    sys.stdout.write("Available subcommands:\n")
+    subs = _list_subcommands()
+    width = max((len(p.name[len("outis-"):]) for p in subs), default=10)
+    for p in subs:
+        name = p.name[len("outis-"):]
+        desc = _short_help(p)
+        sys.stdout.write(f"  {name:<{width + 2}}{desc}\n")
+    sys.stdout.write(
+        "\nRun `outis help <subcommand>` for that tool's own --help.\n"
+    )
+
+
+def main(argv: list[str] | None = None) -> int:
+    argv = list(sys.argv[1:] if argv is None else argv)
+
+    if not argv or argv[0] in ("-h", "--help", "help") and len(argv) == 1:
+        _print_listing()
+        return 0
+
+    if argv[0] in ("-v", "--version"):
+        sys.stdout.write(f"outis {VERSION}\n")
+        return 0
+
+    if argv[0] == "help":
+        if len(argv) < 2:
+            _print_listing()
+            return 0
+        sub = SCRIPTS_DIR / f"outis-{argv[1]}"
+        if not _is_runnable_subcommand(sub):
+            sys.stderr.write(f"outis: unknown subcommand {argv[1]!r}\n")
+            return 1
+        return subprocess.call([str(sub), "--help"])
+
+    name = argv[0]
+    sub = SCRIPTS_DIR / f"outis-{name}"
+    if not _is_runnable_subcommand(sub):
+        sys.stderr.write(
+            f"outis: unknown subcommand {name!r}. "
+            f"Try `outis help` to see available ones.\n"
+        )
+        return 1
+    repo_root = SCRIPTS_DIR.parents[1]
+    venv_python = repo_root / "venv" / "bin" / "python"
+    py = str(venv_python) if venv_python.exists() else sys.executable
+    os.execv(py, [py, str(sub)] + argv[1:])
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

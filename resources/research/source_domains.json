@@ -1,0 +1,47 @@
+{
+  "_comment": "Domain priors for source classification. Hosts match exactly or as a parent domain (sub.example.com matches example.com); suffixes match the end of the host. Read-only data; edit by hand.",
+  "academic": [
+    "doi.org", "arxiv.org", "pubmed.ncbi.nlm.nih.gov", "ncbi.nlm.nih.gov", "europepmc.org",
+    "semanticscholar.org", "scholar.google.com", "jstor.org", "springer.com", "link.springer.com",
+    "nature.com", "science.org", "sciencedirect.com", "elsevier.com", "wiley.com",
+    "onlinelibrary.wiley.com", "tandfonline.com", "sagepub.com", "ieee.org", "ieeexplore.ieee.org",
+    "acm.org", "dl.acm.org", "plos.org", "journals.plos.org", "frontiersin.org", "mdpi.com",
+    "biorxiv.org", "medrxiv.org", "ssrn.com", "researchgate.net", "openreview.net",
+    "aclanthology.org", "cell.com", "thelancet.com", "nejm.org", "bmj.com", "jamanetwork.com",
+    "oup.com", "academic.oup.com", "cambridge.org", "hal.science", "zenodo.org"
+  ],
+  "academic_suffixes": [".edu", ".ac.uk", ".ac.jp", ".ac.nz", ".edu.au", ".edu.pl", ".uw.edu.pl"],
+  "primary": [
+    "europa.eu", "eur-lex.europa.eu", "who.int", "un.org", "oecd.org", "worldbank.org", "imf.org",
+    "iso.org", "w3.org", "ietf.org", "rfc-editor.org", "whatwg.org", "ecma-international.org",
+    "nist.gov", "sec.gov", "federalregister.gov", "legislation.gov.uk", "gov.uk", "gov.pl",
+    "isap.sejm.gov.pl", "stat.gov.pl", "eurostat.ec.europa.eu", "python.org", "docs.python.org",
+    "kernel.org", "github.com", "gitlab.com", "huggingface.co", "developer.mozilla.org"
+  ],
+  "primary_suffixes": [".gov", ".mil", ".int", ".gov.uk", ".gov.pl", ".gouv.fr", ".bund.de", ".europa.eu"],
+  "news": [
+    "reuters.com", "apnews.com", "afp.com", "bbc.com", "bbc.co.uk", "theguardian.com", "nytimes.com",
+    "washingtonpost.com", "wsj.com", "ft.com", "bloomberg.com", "economist.com", "npr.org",
+    "aljazeera.com", "dw.com", "politico.com", "politico.eu", "axios.com", "cnn.com", "cnbc.com",
+    "lemonde.fr", "spiegel.de", "faz.net", "elpais.com", "pap.pl", "tvn24.pl", "rp.pl",
+    "wyborcza.pl", "onet.pl", "money.pl", "bankier.pl", "notesfrompoland.com", "arstechnica.com",
+    "theverge.com", "wired.com", "techcrunch.com", "theregister.com", "lwn.net", "heise.de"
+  ],
+  "forum": [
+    "reddit.com", "old.reddit.com", "news.ycombinator.com", "stackoverflow.com", "stackexchange.com",
+    "superuser.com", "serverfault.com", "askubuntu.com", "quora.com", "discord.com", "lobste.rs",
+    "community.home-assistant.io", "forum.pl", "wykop.pl", "elektroda.pl", "4programmers.net",
+    "discourse.org", "tildes.net", "slashdot.org", "lemmy.world"
+  ],
+  "forum_markers": ["forum.", "forums.", "community.", "discuss.", "discourse."],
+  "commercial_vendor": [
+    "amazon.com", "amazon.de", "amazon.pl", "allegro.pl", "ebay.com", "aliexpress.com", "walmart.com",
+    "bestbuy.com", "newegg.com", "ceneo.pl", "mediaexpert.pl", "x-kom.pl", "morele.net",
+    "capterra.com", "g2.com", "trustpilot.com"
+  ],
+  "ai_slop": [
+    "ezinearticles.com", "hubpages.com", "articlesbase.com", "medium.com/@", "linkedin.com/pulse",
+    "techbullion.com", "newsbreak.com", "msn.com/en-us/news/other", "geeksforgeeks.org/blogs",
+    "rankred.com", "techround.co.uk", "businessmagazine.org", "theasianjournal.com"
+  ]
+}

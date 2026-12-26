@@ -1,0 +1,838 @@
+{
+ "name": "Bus",
+ "kind": "vehicle",
+ "colours": {
+  "body": "#ffd23f",
+  "window": "#bfe3ff",
+  "tyre": "#575d68",
+  "hub": "#b8c4d2",
+  "lamp": "#fff3dc",
+  "tail": "#e8443a",
+  "bumper": "#9aa3ad",
+  "inside": "#4a4f5a",
+  "line": "#8c6512"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0,
+    -45.0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -167.0,
+       -15.88
+      ],
+      [
+       -168.67,
+       -16.28
+      ],
+      [
+       -169.67,
+       -17.32
+      ],
+      [
+       -170.0,
+       -19.0
+      ],
+      [
+       -170.0,
+       -95.0
+      ],
+      [
+       -169.44,
+       -97.78
+      ],
+      [
+       -167.78,
+       -99.44
+      ],
+      [
+       -165.0,
+       -100.0
+      ],
+      [
+       158.0,
+       -100.0
+      ],
+      [
+       160.37,
+       -99.58
+      ],
+      [
+       162.16,
+       -98.33
+      ],
+      [
+       163.37,
+       -96.24
+      ],
+      [
+       168.97,
+       -80.82
+      ],
+      [
+       169.54,
+       -78.92
+      ],
+      [
+       169.89,
+       -76.98
+      ],
+      [
+       170.0,
+       -75.0
+      ],
+      [
+       170.0,
+       -19.0
+      ],
+      [
+       169.67,
+       -17.32
+      ],
+      [
+       168.67,
+       -16.29
+      ],
+      [
+       167.0,
+       -15.91
+      ],
+      [
+       104,
+       -14
+      ],
+      [
+       104.0,
+       -19.0
+      ],
+      [
+       101.05,
+       -30.0
+      ],
+      [
+       93.0,
+       -38.05
+      ],
+      [
+       82.0,
+       -41.0
+      ],
+      [
+       71.0,
+       -38.05
+      ],
+      [
+       62.95,
+       -30.0
+      ],
+      [
+       60.0,
+       -19.0
+      ],
+      [
+       60,
+       -14
+      ],
+      [
+       -78,
+       -14
+      ],
+      [
+       -78.0,
+       -19.0
+      ],
+      [
+       -80.95,
+       -30.0
+      ],
+      [
+       -89.0,
+       -38.05
+      ],
+      [
+       -100.0,
+       -41.0
+      ],
+      [
+       -111.0,
+       -38.05
+      ],
+      [
+       -119.05,
+       -30.0
+      ],
+      [
+       -122.0,
+       -19.0
+      ],
+      [
+       -122,
+       -14
+      ]
+     ],
+     "fill": "$body",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -167.0,
+       -25
+      ],
+      [
+       -123,
+       -25
+      ],
+      [
+       -123,
+       -15
+      ],
+      [
+       -167.0,
+       -15
+      ]
+     ],
+     "fill": "$body.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -76,
+       -25
+      ],
+      [
+       59,
+       -25
+      ],
+      [
+       59,
+       -15
+      ],
+      [
+       -76,
+       -15
+      ]
+     ],
+     "fill": "$body.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       106,
+       -25
+      ],
+      [
+       167.0,
+       -25
+      ],
+      [
+       167.0,
+       -15
+      ],
+      [
+       106,
+       -15
+      ]
+     ],
+     "fill": "$body.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -158.0,
+     "y": -86,
+     "w": 37.833333333333336,
+     "h": 32,
+     "r": 2,
+     "fill": "$window",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -113.16666666666666,
+     "y": -86,
+     "w": 37.833333333333336,
+     "h": 32,
+     "r": 2,
+     "fill": "$window",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -68.33333333333333,
+     "y": -86,
+     "w": 37.833333333333336,
+     "h": 32,
+     "r": 2,
+     "fill": "$window",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -23.5,
+     "y": -86,
+     "w": 37.833333333333336,
+     "h": 32,
+     "r": 2,
+     "fill": "$window",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": 21.333333333333343,
+     "y": -86,
+     "w": 37.833333333333336,
+     "h": 32,
+     "r": 2,
+     "fill": "$window",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": 66.16666666666669,
+     "y": -86,
+     "w": 37.833333333333336,
+     "h": 32,
+     "r": 2,
+     "fill": "$window",
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       145,
+       -86
+      ],
+      [
+       161.0,
+       -86
+      ],
+      [
+       167.0,
+       -50
+      ],
+      [
+       145,
+       -50
+      ]
+     ],
+     "fill": "$window",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": 112,
+     "y": -86,
+     "w": 28,
+     "h": 69,
+     "r": 2,
+     "fill": "$inside",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": 159.0,
+     "y": -40,
+     "w": 8,
+     "h": 9,
+     "r": 1,
+     "fill": "$lamp",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -167.0,
+     "y": -42,
+     "w": 7,
+     "h": 12,
+     "r": 1,
+     "fill": "$tail",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": 152.0,
+     "y": -23,
+     "w": 18,
+     "h": 9,
+     "r": 1.5,
+     "fill": "$bumper",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -170.0,
+     "y": -23,
+     "w": 16,
+     "h": 9,
+     "r": 1.5,
+     "fill": "$bumper",
+     "stroke": "none"
+    }
+   ],
+   "std": "body",
+   "z": 0,
+   "swaps": {
+    "front": {
+     "shapes": [
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -39.0,
+         -12.0
+        ],
+        [
+         -40.67,
+         -12.33
+        ],
+        [
+         -41.67,
+         -13.33
+        ],
+        [
+         -42.0,
+         -15.0
+        ],
+        [
+         -42.0,
+         -94.0
+        ],
+        [
+         -41.33,
+         -97.33
+        ],
+        [
+         -39.33,
+         -99.33
+        ],
+        [
+         -36.0,
+         -100.0
+        ],
+        [
+         36.0,
+         -100.0
+        ],
+        [
+         39.33,
+         -99.33
+        ],
+        [
+         41.33,
+         -97.33
+        ],
+        [
+         42.0,
+         -94.0
+        ],
+        [
+         42.0,
+         -15.0
+        ],
+        [
+         41.67,
+         -13.33
+        ],
+        [
+         40.67,
+         -12.33
+        ],
+        [
+         39.0,
+         -12.0
+        ]
+       ],
+       "fill": "$body",
+       "smooth": false
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -40.0,
+         -25
+        ],
+        [
+         40.0,
+         -25
+        ],
+        [
+         40.0,
+         -14
+        ],
+        [
+         -40.0,
+         -14
+        ]
+       ],
+       "fill": "$body.shade",
+       "smooth": false,
+       "stroke": "none"
+      },
+      {
+       "shape": "rect",
+       "x": -30.0,
+       "y": -93,
+       "w": 60,
+       "h": 10,
+       "r": 1.5,
+       "fill": "$inside",
+       "stroke": "none"
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -35.0,
+         -78
+        ],
+        [
+         35.0,
+         -78
+        ],
+        [
+         35.0,
+         -38
+        ],
+        [
+         -35.0,
+         -38
+        ]
+       ],
+       "fill": "$window",
+       "smooth": false,
+       "stroke": "none"
+      },
+      {
+       "shape": "rect",
+       "x": -35.0,
+       "y": -40,
+       "w": 12,
+       "h": 9,
+       "r": 1.5,
+       "fill": "$lamp",
+       "stroke": "none"
+      },
+      {
+       "shape": "rect",
+       "x": 23.0,
+       "y": -40,
+       "w": 12,
+       "h": 9,
+       "r": 1.5,
+       "fill": "$lamp",
+       "stroke": "none"
+      },
+      {
+       "shape": "rect",
+       "x": -40.0,
+       "y": -24,
+       "w": 80,
+       "h": 9,
+       "r": 1.5,
+       "fill": "$bumper",
+       "stroke": "none"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "wheel_1",
+   "joint": [
+    -100,
+    -19
+   ],
+   "shapes": [
+    {
+     "shape": "circle",
+     "cx": -100,
+     "cy": -19,
+     "r": 19,
+     "fill": "$tyre"
+    },
+    {
+     "shape": "circle",
+     "cx": -100,
+     "cy": -19,
+     "r": 9.88,
+     "fill": "$hub",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -106.84,
+     "y": -20.52,
+     "w": 13.68,
+     "h": 3.04,
+     "r": 0.5,
+     "fill": "$hub.shade",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -101.52,
+     "y": -25.84,
+     "w": 3.04,
+     "h": 13.68,
+     "r": 0.5,
+     "fill": "$hub.shade",
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "std": "wheel_1",
+   "z": -1,
+   "swaps": {
+    "front": {
+     "shapes": [
+      {
+       "shape": "rect",
+       "x": -37.0,
+       "y": -18,
+       "w": 16,
+       "h": 18,
+       "r": 2,
+       "fill": "$tyre"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "wheel_2",
+   "joint": [
+    82,
+    -19
+   ],
+   "shapes": [
+    {
+     "shape": "circle",
+     "cx": 82,
+     "cy": -19,
+     "r": 19,
+     "fill": "$tyre"
+    },
+    {
+     "shape": "circle",
+     "cx": 82,
+     "cy": -19,
+     "r": 9.88,
+     "fill": "$hub",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": 75.16,
+     "y": -20.52,
+     "w": 13.68,
+     "h": 3.04,
+     "r": 0.5,
+     "fill": "$hub.shade",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": 80.48,
+     "y": -25.84,
+     "w": 3.04,
+     "h": 13.68,
+     "r": 0.5,
+     "fill": "$hub.shade",
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "std": "wheel_2",
+   "z": -1,
+   "swaps": {
+    "front": {
+     "shapes": [
+      {
+       "shape": "rect",
+       "x": 21.0,
+       "y": -18,
+       "w": 16,
+       "h": 18,
+       "r": 2,
+       "fill": "$tyre"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "door",
+   "joint": [
+    140,
+    -14
+   ],
+   "shapes": [
+    {
+     "shape": "rect",
+     "x": 112,
+     "y": -86,
+     "w": 28,
+     "h": 69,
+     "r": 2,
+     "fill": "$body",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": 116,
+     "y": -82,
+     "w": 20,
+     "h": 26,
+     "r": 1.5,
+     "fill": "$window",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": 116,
+     "y": -52,
+     "w": 20,
+     "h": 27,
+     "r": 1.5,
+     "fill": "$window",
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "std": "door",
+   "z": 3,
+   "swaps": {
+    "front": {
+     "shapes": []
+    }
+   }
+  }
+ ],
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "simple",
+  "id": "bus",
+  "name": "bus",
+  "emoji": "1F68C",
+  "group": "travel_places",
+  "subgroup": "transport-ground",
+  "tags": [
+   "bus",
+   "city bus",
+   "coach",
+   "vehicle",
+   "transport",
+   "public transport",
+   "road"
+  ],
+  "kind": "vehicle",
+  "template": "vehicle_wheeled",
+  "size_cm": {
+   "h": 310,
+   "w": 1100,
+   "d": 255
+  },
+  "drawn": "side",
+  "main": "body",
+  "tier": 1,
+  "aliases": [
+   "city bus",
+   "coach",
+   "omnibus",
+   "transit bus"
+  ]
+ },
+ "views": {
+  "front": {
+   "body": {
+    "swap": "front"
+   },
+   "wheel_1": {
+    "swap": "front",
+    "z": -1
+   },
+   "wheel_2": {
+    "swap": "front",
+    "z": -1
+   },
+   "door": {
+    "swap": "front"
+   }
+  }
+ },
+ "states": {
+  "closed": {
+   "door": {
+    "scale_x": 1
+   }
+  },
+  "open": {
+   "door": {
+    "scale_x": 0.16
+   }
+  },
+  "closed@front": {
+   "door": {
+    "swap": "front",
+    "scale_x": 1
+   }
+  },
+  "open@front": {
+   "door": {
+    "swap": "front",
+    "scale_x": 1
+   }
+  }
+ },
+ "variants": {
+  "colour": {
+   "red": {
+    "colours": {
+     "body": "#e8443a",
+     "line": "#891710"
+    }
+   },
+   "blue": {
+    "colours": {
+     "body": "#3d8bff",
+     "line": "#25549a"
+    }
+   },
+   "green": {
+    "colours": {
+     "body": "#5cc46a",
+     "line": "#2e7a38"
+    }
+   },
+   "white": {
+    "colours": {
+     "body": "#f4f6f8",
+     "line": "#6b717c"
+    }
+   }
+  }
+ },
+ "description": "Simple yellow city bus, side view facing right: cut-card block hull with crisp windows, cut wheel arches and a straight skirt shade; front view (windscreen, destination sign, lamps, bumper); colour variants red, blue, green, white. States closed / open fold the front door against its post; drives with spinning wheels.",
+ "units": 2
+}

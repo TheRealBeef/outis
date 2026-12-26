@@ -1,23 +1,68 @@
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 asyncio_mode = "auto"
-# Test-taxonomy markers added at collection time by tests/conftest.py. The
-# stable area_* markers are declared here; the dynamic sub_<filename-token>
-# markers are registered before collection by pytest_configure in
-# tests/conftest.py, so unknown-mark warnings still flag genuine typos outside
-# the taxonomy. See tests/_taxonomy.py and tests/README.md.
+# Test-taxonomy markers added at collection time by tests/conftest.py. One
+# area_* marker per tests/<key>/ folder (feature keys plus the cli, smoke, drills
+# and infra lanes); files outside a folder fall back to the filename-keyword
+# areas. The dynamic sub_<filename-token> markers are registered before
+# collection by pytest_configure in tests/conftest.py, so unknown-mark warnings
+# still flag genuine typos. See tests/_infra/taxonomy.py.
 markers = [
     "serial: live smoke tests mutate one externally launched application; use -n 0",
+    "area_agent: tests/agent/",
+    "area_app: tests/app/",
+    "area_automations: tests/automations/",
+    "area_chat: tests/chat/",
+    "area_core: tests/core/",
+    "area_data: tests/data/",
+    "area_documents: tests/documents/",
+    "area_drills: tests/drills/",
+    "area_entities: tests/entities/",
+    "area_gallery: tests/gallery/",
+    "area_infra: tests/_infra/",
+    "area_integrations: tests/integrations/",
+    "area_items: tests/items/",
+    "area_lookout: tests/lookout/",
+    "area_mail: tests/mail/",
+    "area_machines: tests/machines/",   # Settings > Machines, Claude Code launcher
+    "area_mcp_host: tests/mcp_host/",
+    "area_memory: tests/memory/",
+    "area_models: tests/models/",
+    "area_notify: tests/notify/",
+    "area_organise: tests/organise/",
+    "area_plans: tests/plans/",
+    "area_projects: tests/projects/",
+    "area_research: tests/research/",
+    "area_sandbox: tests/sandbox/",
+    "area_search: tests/search/",
+    "area_settings: tests/settings/",
+    "area_skills: tests/skills/",
+    "area_smoke: tests/smoke/",
+    "area_speech: tests/speech/",
+    "area_storyboard: tests/storyboard/",   # Storyboards
+    "area_tasks: tests/tasks/",
+    "area_timeline: tests/timeline/",
+    "area_tools: tests/tools/",
+    "area_trust: tests/trust/",
+    "area_ui: tests/ui/",
+    "area_vault: tests/vault/",
+    "area_video: tests/video/",   # Video timeline
+    "area_webexplorer: tests/webexplorer/",
+    "area_workspace: tests/workspace/",
+    # filename-keyword fallback for files outside a folder
     "area_security: tests covering auth, owner-scope, SSRF, XSS, confinement, redaction",
     "area_routes: tests covering HTTP route / API behavior",
-    "area_services: tests covering service-layer behavior (llm, cookbook, email, calendar, ...)",
-    "area_cli: tests covering CLI / script behavior",
+    "area_services: tests covering service-layer behavior (llm, email, calendar, ...)",
+    "area_cli: tests/cli/ and CLI / script tests",
     "area_js: JavaScript / Node-backed tests",
     "area_helpers: self-tests for the shared test helpers in tests/helpers/",
     "area_unit: pure parser / utility tests that do not clearly belong elsewhere",
     "area_uncategorized: tests not yet matched by the taxonomy (fallback)",
-    # Fast-lane marker (issue #3443). Opt-in and orthogonal to the area_*/sub_*
+    # Fast-lane marker. Opt-in and orthogonal to the area_*/sub_*
     # taxonomy. The fast lane runs `not slow`; mark a test slow only with
-    # duration evidence (see tests/run_focus.py --durations and tests/README.md).
+    # duration evidence (see tests/_infra/run_focus.py --durations).
     "slow: opt-in marker for known-slow tests; excluded by the fast lane (not slow)",
+    # Added at collection by tests/conftest.py (tests/_infra/browser_marks.py): the
+    # quick lane is `-n auto -m "not browser and not slow"`.
+    "browser: drives a real Chromium (Playwright / app_server); excluded by the quick lane",
 ]

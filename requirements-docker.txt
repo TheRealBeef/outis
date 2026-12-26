@@ -1,0 +1,7 @@
+# Python packages only the app Docker image installs. Compiled into requirements.lock together with
+# requirements.txt (scripts/dev/check_locks.py --update). Not for venv installs.
+#
+# python-magic powers content-based MIME sniffing in src/documents/uploads.py. It
+# dlopens libmagic (apt libmagic1 in the Dockerfile) at import time; where the
+# lib is missing the import can block or raise, so venv installs leave it out.
+python-magic==0.4.27

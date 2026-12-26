@@ -1,0 +1,581 @@
+{
+ "name": "Ear of corn",
+ "kind": "object",
+ "colours": {
+  "corn": "#ffd23f",
+  "husk": "#5cc46a",
+  "stalk": "#b9c86a",
+  "line": "#94700e"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    -46.35,
+    -19.76
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -59.21,
+       -35.08
+      ],
+      [
+       -30.23,
+       -65.89
+      ],
+      [
+       5.68,
+       -92.79
+      ],
+      [
+       41.67,
+       -117.11
+      ],
+      [
+       52.02,
+       -115.35
+      ],
+      [
+       60.9,
+       -109.75
+      ],
+      [
+       64.87,
+       -100.03
+      ],
+      [
+       64.81,
+       -89.53
+      ],
+      [
+       34.61,
+       -58.32
+      ],
+      [
+       1.87,
+       -27.63
+      ],
+      [
+       -33.49,
+       -4.44
+      ]
+     ],
+     "fill": "$corn",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -42.49,
+       -15.16
+      ],
+      [
+       61.3,
+       -108.77
+      ],
+      [
+       64.87,
+       -100.03
+      ],
+      [
+       64.81,
+       -89.53
+      ],
+      [
+       34.61,
+       -58.32
+      ],
+      [
+       1.87,
+       -27.63
+      ],
+      [
+       -33.49,
+       -4.44
+      ]
+     ],
+     "fill": "$corn.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -16.81,
+       -66.69
+      ],
+      [
+       -10.29,
+       -72.17
+      ],
+      [
+       -5.26,
+       -66.17
+      ],
+      [
+       -11.78,
+       -60.69
+      ]
+     ],
+     "fill": "$corn.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -8.42,
+       -56.7
+      ],
+      [
+       -1.9,
+       -62.17
+      ],
+      [
+       3.13,
+       -56.17
+      ],
+      [
+       -3.39,
+       -50.7
+      ]
+     ],
+     "fill": "$corn.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -6.29,
+       -74.85
+      ],
+      [
+       0.23,
+       -80.32
+      ],
+      [
+       5.11,
+       -74.5
+      ],
+      [
+       -1.41,
+       -69.03
+      ]
+     ],
+     "fill": "$corn.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       1.84,
+       -65.15
+      ],
+      [
+       8.36,
+       -70.62
+      ],
+      [
+       13.24,
+       -64.81
+      ],
+      [
+       6.72,
+       -59.34
+      ]
+     ],
+     "fill": "$corn.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       4.33,
+       -82.88
+      ],
+      [
+       10.85,
+       -88.35
+      ],
+      [
+       15.53,
+       -82.77
+      ],
+      [
+       9.01,
+       -77.3
+      ]
+     ],
+     "fill": "$corn.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       12.13,
+       -73.58
+      ],
+      [
+       18.65,
+       -79.05
+      ],
+      [
+       23.33,
+       -73.48
+      ],
+      [
+       16.81,
+       -68.0
+      ]
+     ],
+     "fill": "$corn.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       15.03,
+       -90.81
+      ],
+      [
+       21.55,
+       -96.29
+      ],
+      [
+       25.99,
+       -90.99
+      ],
+      [
+       19.47,
+       -85.52
+      ]
+     ],
+     "fill": "$corn.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       22.44,
+       -81.99
+      ],
+      [
+       28.96,
+       -87.46
+      ],
+      [
+       33.4,
+       -82.17
+      ],
+      [
+       26.88,
+       -76.7
+      ]
+     ],
+     "fill": "$corn.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       25.81,
+       -98.66
+      ],
+      [
+       32.33,
+       -104.13
+      ],
+      [
+       36.5,
+       -99.16
+      ],
+      [
+       29.98,
+       -93.69
+      ]
+     ],
+     "fill": "$corn.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       32.76,
+       -90.38
+      ],
+      [
+       39.28,
+       -95.85
+      ],
+      [
+       43.45,
+       -90.88
+      ],
+      [
+       36.93,
+       -85.41
+      ]
+     ],
+     "fill": "$corn.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       36.67,
+       -106.41
+      ],
+      [
+       43.19,
+       -111.88
+      ],
+      [
+       47.05,
+       -107.28
+      ],
+      [
+       40.53,
+       -101.81
+      ]
+     ],
+     "fill": "$corn.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       43.1,
+       -98.74
+      ],
+      [
+       49.62,
+       -104.21
+      ],
+      [
+       53.49,
+       -99.61
+      ],
+      [
+       46.97,
+       -94.14
+      ]
+     ],
+     "fill": "$corn.shade",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  },
+  {
+   "id": "stalk",
+   "joint": [
+    -46.35,
+    -19.76
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -63.75,
+       -15.6
+      ],
+      [
+       -48.13,
+       -31.22
+      ],
+      [
+       -35.38,
+       -16.02
+      ],
+      [
+       -53.46,
+       -3.35
+      ]
+     ],
+     "fill": "$stalk",
+     "smooth": false
+    }
+   ],
+   "parent": "body",
+   "z": -2
+  },
+  {
+   "id": "prop",
+   "joint": [
+    -44.82,
+    -21.05
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -36.3,
+       0.0
+      ],
+      [
+       11.19,
+       -27.85
+      ],
+      [
+       52.67,
+       -41.15
+      ],
+      [
+       2.82,
+       -44.79
+      ],
+      [
+       -47.05,
+       -17.48
+      ]
+     ],
+     "fill": "$husk",
+     "smooth": false
+    }
+   ],
+   "parent": "body",
+   "std": "prop",
+   "z": 2
+  },
+  {
+   "id": "husk_up",
+   "joint": [
+    -44.82,
+    -21.05
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -64.06,
+       -33.09
+      ],
+      [
+       -28.39,
+       -75.02
+      ],
+      [
+       -8.09,
+       -113.56
+      ],
+      [
+       -13.16,
+       -63.84
+      ],
+      [
+       -48.72,
+       -19.47
+      ]
+     ],
+     "fill": "$husk",
+     "smooth": false
+    }
+   ],
+   "parent": "prop",
+   "z": 1
+  },
+  {
+   "id": "husk_far",
+   "joint": [
+    -44.82,
+    -21.05
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -64.87,
+       -34.67
+      ],
+      [
+       -32.99,
+       -74.37
+      ],
+      [
+       -16.01,
+       -111.85
+      ],
+      [
+       -12.98,
+       -85.15
+      ],
+      [
+       -61.64,
+       -35.12
+      ]
+     ],
+     "fill": "$husk.shade",
+     "smooth": false
+    }
+   ],
+   "parent": "prop",
+   "z": -3
+  }
+ ],
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "simple",
+  "id": "ear_of_corn",
+  "name": "ear of corn",
+  "emoji": "1F33D",
+  "group": "food_drink",
+  "subgroup": "food-vegetable",
+  "tags": [
+   "corn",
+   "maize",
+   "ear of corn",
+   "corn on the cob",
+   "vegetable",
+   "food",
+   "harvest",
+   "yellow"
+  ],
+  "kind": "food",
+  "template": "object_rigid",
+  "drawn": "side",
+  "main": "corn",
+  "tier": 1,
+  "size_cm": {
+   "h": 15.9,
+   "w": 17.6,
+   "d": 5.0
+  }
+ },
+ "description": "Simple crisp cut-card ear of corn leaning like the emoji, stalk end down at the lower left, tip up at the right: yellow kernel cob, green husks peeling open (sway).",
+ "units": 2
+}

@@ -1,0 +1,92 @@
+#!/bin/sh
+# Git credential helper that hands git a token bound to ONE agent command by the Outis Vault (bash
+# `secrets` argument, e.g. {"FORGEJO_TOKEN": "<Vault entry>"}: an environment variable of that call
+# only). Nothing is stored: no token in .git/config, no credential file, no shell history line.
+# Installed in the sandbox image as /usr/local/bin/outis-git-token; git runs it (absolute path, so
+# verbatim) for
+#   credential.<scheme>://<host[:port]>.helper = "/usr/local/bin/outis-git-token <scheme>://<host[:port]>"
+# which outis-forgejo-setup writes to the agent's ~/.gitconfig.
+#
+#   outis-git-token [<scheme>://<host[:port]> | <host[:port]>] get|store|erase
+#
+# Get: answers only for exactly that scheme and <host[:port]> (argument; a bare host[:port] means
+# https, as older setups wrote it; else $OUTIS_FORGE_URL = the stack env FORGEJO_URL; neither =
+# refuse), only when $FORGEJO_TOKEN is set.  an http:// forge (same host, docker0) is answered for
+# protocol=http and that host:port only; the default port of each scheme (443 / 80) compares equal to
+# none. Prints the git credential protocol lines username= / password= on stdout and nothing else; the
+# token is never written to stderr. Username: the one git asks with (credential.<url>.username), else
+# $FORGEJO_USER, else "git" (Forgejo checks the token, not the name). store / erase: nothing to keep,
+# nothing to remove.
+set -u
+
+# A clean shell (bash --noprofile) has no profile: read the start-time file.
+env_file=${OUTIS_SANDBOX_ENV_FILE:-/run/outis-sandbox.env}
+if [ -z "${OUTIS_FORGE_URL:-}" ] && [ -r "$env_file" ]; then
+  . "$env_file"
+fi
+
+# scheme of a forge URL or bare host[:port] (https), "" for any other scheme.
+scheme_of() {
+  case $1 in
+    https://*) printf https ;;
+    http://*) printf http ;;
+    *://*) ;;
+    *) printf https ;;
+  esac
+}
+
+# host[:port], lower case, the scheme's default port dropped (git sends the
+# host without it).
+hostport_of() {
+  hp=${2#*://}
+  hp=${hp%%/*}
+  case $1 in
+    https) hp=${hp%:443} ;;
+    http) hp=${hp%:80} ;;
+  esac
+  printf '%s' "$hp" | tr '[:upper:]' '[:lower:]'
+}
+
+action=""
+want="" want_scheme=""
+case ${OUTIS_FORGE_URL:-} in
+  https://*|http://*) want_scheme=$(scheme_of "$OUTIS_FORGE_URL"); want=$(hostport_of "$want_scheme" "$OUTIS_FORGE_URL") ;;
+esac
+case $# in
+  0) ;;
+  1) action=$1 ;;
+  *) want_scheme=$(scheme_of "$1"); want=""
+     [ -n "$want_scheme" ] && want=$(hostport_of "$want_scheme" "$1")
+     action=$2 ;;
+esac
+
+protocol="" host="" username=""
+while IFS= read -r line; do
+  [ -z "$line" ] && break
+  case $line in
+    protocol=*) protocol=${line#protocol=} ;;
+    host=*) host=${line#host=} ;;
+    username=*) username=${line#username=} ;;
+  esac
+done
+
+[ "$action" = get ] || exit 0
+
+if [ -z "$want" ]; then
+  echo "outis-git-token: no forge host given (argument or OUTIS_FORGE_URL); not answering." >&2
+  exit 0
+fi
+if [ "$protocol" != "$want_scheme" ] || [ "$(hostport_of "$protocol" "$host")" != "$want" ]; then
+  exit 0   # another host, port or scheme: not ours, git goes on without it
+fi
+token="${FORGEJO_TOKEN:-}"
+if [ -z "$token" ]; then
+  echo "outis-git-token: FORGEJO_TOKEN is not set: run the git command with secrets={\"FORGEJO_TOKEN\": \"<the forge's Vault entry>\"}." >&2
+  exit 0
+fi
+case $token in
+  *"
+"*) echo "outis-git-token: FORGEJO_TOKEN has a line break; not answering." >&2; exit 0 ;;
+esac
+[ -n "$username" ] || username="${FORGEJO_USER:-git}"
+printf 'username=%s\npassword=%s\n' "$username" "$token"

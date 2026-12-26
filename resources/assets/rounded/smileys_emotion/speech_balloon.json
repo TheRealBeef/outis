@@ -1,0 +1,485 @@
+{
+ "name": "Speech balloon",
+ "kind": "object",
+ "colours": {
+  "balloon": "#ffffff",
+  "dots": "#4a4f5a",
+  "line": "#2e323a"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0.125,
+    -72.16
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -56.225,
+       -36.93
+      ],
+      [
+       -61.685,
+       -45.94
+      ],
+      [
+       -67.475,
+       -54.68
+      ],
+      [
+       -71.045,
+       -64.58
+      ],
+      [
+       -71.695,
+       -75.09
+      ],
+      [
+       -69.335,
+       -85.34
+      ],
+      [
+       -64.455,
+       -94.62
+      ],
+      [
+       -57.705,
+       -102.63
+      ],
+      [
+       -49.655,
+       -109.33
+      ],
+      [
+       -40.705,
+       -114.84
+      ],
+      [
+       -30.965,
+       -118.87
+      ],
+      [
+       -20.815,
+       -121.59
+      ],
+      [
+       -10.465,
+       -123.39
+      ],
+      [
+       0.055,
+       -124.02
+      ],
+      [
+       10.545,
+       -123.3
+      ],
+      [
+       20.935,
+       -121.72
+      ],
+      [
+       31.105,
+       -118.98
+      ],
+      [
+       40.735,
+       -114.74
+      ],
+      [
+       49.765,
+       -109.42
+      ],
+      [
+       57.965,
+       -102.86
+      ],
+      [
+       64.845,
+       -94.88
+      ],
+      [
+       69.515,
+       -85.44
+      ],
+      [
+       71.695,
+       -75.2
+      ],
+      [
+       71.025,
+       -64.77
+      ],
+      [
+       67.605,
+       -54.91
+      ],
+      [
+       61.955,
+       -46.12
+      ],
+      [
+       54.675,
+       -38.59
+      ],
+      [
+       46.245,
+       -32.28
+      ],
+      [
+       36.775,
+       -27.67
+      ],
+      [
+       26.865,
+       -24.21
+      ],
+      [
+       16.655,
+       -21.71
+      ],
+      [
+       6.175,
+       -20.53
+      ],
+      [
+       -4.335,
+       -20.57
+      ],
+      [
+       -14.215,
+       -17.85
+      ],
+      [
+       -20.965,
+       -9.79
+      ],
+      [
+       -27.385,
+       -1.44
+      ],
+      [
+       -35.925,
+       0.0
+      ],
+      [
+       -41.145,
+       -9.15
+      ],
+      [
+       -46.165,
+       -18.41
+      ],
+      [
+       -51.195,
+       -27.67
+      ]
+     ],
+     "fill": "$balloon",
+     "smooth": true
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       63.875,
+       -84.07
+      ],
+      [
+       65.175,
+       -79.93
+      ],
+      [
+       65.925,
+       -75.72
+      ],
+      [
+       66.115,
+       -71.49
+      ],
+      [
+       65.745,
+       -67.26
+      ],
+      [
+       64.825,
+       -63.08
+      ],
+      [
+       63.355,
+       -58.97
+      ],
+      [
+       61.345,
+       -54.97
+      ],
+      [
+       58.815,
+       -51.12
+      ],
+      [
+       55.785,
+       -47.44
+      ],
+      [
+       52.295,
+       -43.98
+      ],
+      [
+       48.355,
+       -40.76
+      ],
+      [
+       44.005,
+       -37.8
+      ],
+      [
+       39.285,
+       -35.13
+      ],
+      [
+       34.225,
+       -32.78
+      ],
+      [
+       28.885,
+       -30.76
+      ],
+      [
+       23.295,
+       -29.09
+      ],
+      [
+       17.515,
+       -27.79
+      ],
+      [
+       11.585,
+       -26.86
+      ],
+      [
+       16.815,
+       -29.57
+      ],
+      [
+       21.515,
+       -32.4
+      ],
+      [
+       25.745,
+       -35.28
+      ],
+      [
+       29.595,
+       -38.13
+      ],
+      [
+       33.165,
+       -40.92
+      ],
+      [
+       36.505,
+       -43.67
+      ],
+      [
+       39.695,
+       -46.4
+      ],
+      [
+       42.765,
+       -49.13
+      ],
+      [
+       45.735,
+       -51.9
+      ],
+      [
+       48.615,
+       -54.78
+      ],
+      [
+       51.395,
+       -57.76
+      ],
+      [
+       54.025,
+       -60.92
+      ],
+      [
+       56.485,
+       -64.25
+      ],
+      [
+       58.695,
+       -67.79
+      ],
+      [
+       60.615,
+       -71.55
+      ],
+      [
+       62.165,
+       -75.52
+      ],
+      [
+       63.275,
+       -79.7
+      ]
+     ],
+     "fill": "$balloon.shade",
+     "smooth": true,
+     "stroke": "none"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  },
+  {
+   "id": "piece_1",
+   "joint": [
+    -26.875,
+    -72.16
+   ],
+   "shapes": [],
+   "parent": "body",
+   "z": 2,
+   "swaps": {
+    "dots": {
+     "shapes": [
+      {
+       "shape": "circle",
+       "cx": -26.875,
+       "cy": -72.16,
+       "r": 8.5,
+       "fill": "$dots",
+       "stroke": "none"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "piece_2",
+   "joint": [
+    0.125,
+    -72.16
+   ],
+   "shapes": [],
+   "parent": "body",
+   "z": 2,
+   "swaps": {
+    "dots": {
+     "shapes": [
+      {
+       "shape": "circle",
+       "cx": 0.125,
+       "cy": -72.16,
+       "r": 8.5,
+       "fill": "$dots",
+       "stroke": "none"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "piece_3",
+   "joint": [
+    27.125,
+    -72.16
+   ],
+   "shapes": [],
+   "parent": "body",
+   "z": 2,
+   "swaps": {
+    "dots": {
+     "shapes": [
+      {
+       "shape": "circle",
+       "cx": 27.125,
+       "cy": -72.16,
+       "r": 8.5,
+       "fill": "$dots",
+       "stroke": "none"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "text",
+   "joint": [
+    0.125,
+    -72.16
+   ],
+   "shapes": [],
+   "parent": "body",
+   "z": 3
+  }
+ ],
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "rounded",
+  "id": "speech_balloon",
+  "name": "speech balloon",
+  "emoji": "1F4AC",
+  "group": "smileys_emotion",
+  "subgroup": "emotion",
+  "tags": [
+   "speech",
+   "balloon",
+   "bubble",
+   "talk",
+   "say",
+   "chat",
+   "comic",
+   "effect",
+   "emotion",
+   "symbol"
+  ],
+  "kind": "prop",
+  "template": "object_rigid",
+  "size_cm": {
+   "h": 20,
+   "w": 24
+  },
+  "drawn": "side",
+  "main": "balloon",
+  "tier": 1
+ },
+ "views": {
+  "side": {}
+ },
+ "states": {
+  "empty": {
+   "piece_1": {
+    "swap": "plain"
+   },
+   "piece_2": {
+    "swap": "plain"
+   },
+   "piece_3": {
+    "swap": "plain"
+   }
+  },
+  "typing": {
+   "piece_1": {
+    "swap": "dots"
+   },
+   "piece_2": {
+    "swap": "dots"
+   },
+   "piece_3": {
+    "swap": "dots"
+   }
+  }
+ },
+ "description": "Rounded speech balloon: a soft fat white oval with a short blunt tail, tail down-left towards the speaker. States empty / typing (three dots; ripple bobs them in turn). One piece (pulse pops it; float bobs it). No face. An effect beside a character: attach it next to the head, point top; mirror it (scale_x -1) for a speaker on the right. Text: attach a text element to the drawing-less 'text' part at the balloon's centre. Nominal size: scale it in the scene.",
+ "units": 2
+}

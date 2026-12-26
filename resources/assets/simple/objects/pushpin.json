@@ -1,0 +1,298 @@
+{
+ "name": "Pushpin",
+ "kind": "object",
+ "colours": {
+  "plastic": "#e8443a",
+  "metal": "#b8c4d2",
+  "line": "#94261f"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0,
+    -100.5
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -40.0,
+       -143
+      ],
+      [
+       40.0,
+       -143
+      ],
+      [
+       43.0,
+       -140.0
+      ],
+      [
+       43.0,
+       -122.0
+      ],
+      [
+       40.0,
+       -119
+      ],
+      [
+       18.0,
+       -119
+      ],
+      [
+       15.0,
+       -93.7
+      ],
+      [
+       17.0,
+       -73
+      ],
+      [
+       29.0,
+       -73
+      ],
+      [
+       32.0,
+       -70.0
+      ],
+      [
+       32.0,
+       -61.0
+      ],
+      [
+       29.0,
+       -58
+      ],
+      [
+       -29.0,
+       -58
+      ],
+      [
+       -32.0,
+       -61.0
+      ],
+      [
+       -32.0,
+       -70.0
+      ],
+      [
+       -29.0,
+       -73
+      ],
+      [
+       -17.0,
+       -73
+      ],
+      [
+       -15.0,
+       -93.7
+      ],
+      [
+       -18.0,
+       -119
+      ],
+      [
+       -40.0,
+       -119
+      ],
+      [
+       -43.0,
+       -122.0
+      ],
+      [
+       -43.0,
+       -140.0
+      ]
+     ],
+     "fill": "$plastic",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       15.83,
+       -85.08
+      ],
+      [
+       17.0,
+       -73
+      ],
+      [
+       29.0,
+       -73
+      ],
+      [
+       32.0,
+       -70.0
+      ],
+      [
+       32.0,
+       -61.0
+      ],
+      [
+       29.0,
+       -58
+      ],
+      [
+       -5.46,
+       -58.0
+      ]
+     ],
+     "fill": "$plastic.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       43.0,
+       -136.46
+      ],
+      [
+       43.0,
+       -122.0
+      ],
+      [
+       40.0,
+       -119
+      ],
+      [
+       10.46,
+       -119.0
+      ]
+     ],
+     "fill": "$plastic.shade",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  },
+  {
+   "id": "needle",
+   "joint": [
+    0,
+    -58
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -5.0,
+       -64
+      ],
+      [
+       5.0,
+       -64
+      ],
+      [
+       5.0,
+       -22.04
+      ],
+      [
+       0,
+       0
+      ],
+      [
+       -5.0,
+       -22.04
+      ]
+     ],
+     "fill": "$metal",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       0,
+       -58
+      ],
+      [
+       4.2,
+       -58
+      ],
+      [
+       4.2,
+       -22.04
+      ],
+      [
+       0,
+       -8
+      ]
+     ],
+     "fill": "$metal.shade",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": -1
+  }
+ ],
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "simple",
+  "size_cm": {
+   "h": 2.4,
+   "w": 1.4
+  },
+  "id": "pushpin",
+  "name": "pushpin",
+  "emoji": "1F4CC",
+  "group": "objects",
+  "subgroup": "office",
+  "tags": [
+   "pushpin",
+   "pin",
+   "thumbtack",
+   "drawing pin",
+   "notice board",
+   "office",
+   "map pin"
+  ],
+  "kind": "object",
+  "template": "object_rigid",
+  "drawn": "side",
+  "main": "plastic",
+  "tier": 1,
+  "aliases": [
+   "thumbtack",
+   "drawing pin",
+   "push pin"
+  ]
+ },
+ "variants": {
+  "colour": {
+   "blue": {
+    "colours": {
+     "plastic": "#3d8bff",
+     "line": "#1f4f99"
+    }
+   },
+   "green": {
+    "colours": {
+     "plastic": "#5cc46a",
+     "line": "#2e7a38"
+    }
+   },
+   "yellow": {
+    "colours": {
+     "plastic": "#ffd23f",
+     "line": "#8c6512"
+    }
+   }
+  }
+ },
+ "description": "Simple red office pushpin standing upright on its point, side view: straight-sided cap slab, tapered grip and collar on a sharp needle, one chord shade; colour variants blue, green and yellow.",
+ "units": 2
+}

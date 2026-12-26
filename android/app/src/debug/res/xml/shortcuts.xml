@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Static launcher shortcuts and the direct-share target (AppShortcuts pushes recent chats).
+     DEBUG COPY of src/main/res/xml/shortcuts.xml with targetPackage dev.outis.app.debug.
+     Explicit targets: QuickCaptureActivity is not exported, and Android 14+ delivers implicit
+     intents only to exported components. targetPackage is the applicationId, so debug builds use
+     the copy in src/debug/res/xml/shortcuts.xml (dev.outis.app.debug); keep the two in step
+     (ShortcutsCopyTest fails when they differ in anything but targetPackage). -->
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:shortcutId="new_chat"
+        android:enabled="true"
+        android:icon="@drawable/ic_sc_chat"
+        android:shortcutShortLabel="@string/sc_new_chat"
+        android:shortcutLongLabel="@string/sc_new_chat">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:data="outis://chat/new"
+            android:targetPackage="dev.outis.app.debug"
+            android:targetClass="dev.outis.app.MainActivity" />
+    </shortcut>
+    <shortcut
+        android:shortcutId="voice"
+        android:enabled="true"
+        android:icon="@drawable/ic_sc_mic"
+        android:shortcutShortLabel="@string/sc_voice"
+        android:shortcutLongLabel="@string/sc_voice_long">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:data="outis-capture://voice"
+            android:targetPackage="dev.outis.app.debug"
+            android:targetClass="dev.outis.app.feature.widgets.QuickCaptureActivity" />
+    </shortcut>
+    <shortcut
+        android:shortcutId="quick_task"
+        android:enabled="true"
+        android:icon="@drawable/ic_sc_task"
+        android:shortcutShortLabel="@string/sc_quick_task"
+        android:shortcutLongLabel="@string/sc_quick_task">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:data="outis-capture://task"
+            android:targetPackage="dev.outis.app.debug"
+            android:targetClass="dev.outis.app.feature.widgets.QuickCaptureActivity" />
+    </shortcut>
+    <shortcut
+        android:shortcutId="inbox"
+        android:enabled="true"
+        android:icon="@drawable/ic_sc_mail"
+        android:shortcutShortLabel="@string/sc_inbox"
+        android:shortcutLongLabel="@string/sc_inbox">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:data="outis://email"
+            android:targetPackage="dev.outis.app.debug"
+            android:targetClass="dev.outis.app.MainActivity" />
+    </shortcut>
+    <shortcut
+        android:shortcutId="today"
+        android:enabled="true"
+        android:icon="@drawable/ic_sc_today"
+        android:shortcutShortLabel="@string/sc_today"
+        android:shortcutLongLabel="@string/sc_today">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:data="outis://today"
+            android:targetPackage="dev.outis.app.debug"
+            android:targetClass="dev.outis.app.MainActivity" />
+    </shortcut>
+
+    <share-target android:targetClass="dev.outis.app.feature.share.ShareActivity">
+        <data android:mimeType="text/*" />
+        <data android:mimeType="image/*" />
+        <data android:mimeType="application/*" />
+        <category android:name="dev.outis.app.category.SHARE_CHAT" />
+    </share-target>
+</shortcuts>

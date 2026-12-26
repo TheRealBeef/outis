@@ -1,0 +1,90 @@
+{
+  "area": "wizards",
+  "_comment": "A chat wizard (automation) offers its tools; a preview saves nothing.",
+  "scenarios": [
+    {
+      "id": "wizard_automation_preview",
+      "title": "Automation wizard previews without saving",
+      "setup": [
+        {
+          "method": "POST",
+          "path": "/api/wizards/state",
+          "json": {
+            "session_id": "{session}",
+            "wizard_id": "automation"
+          }
+        }
+      ],
+      "turns": [
+        {
+          "message": "Every Monday at 08:00, summarise my overdue tasks and send it to me as a notification.",
+          "expect": {
+            "tools_any": [
+              "save_automation",
+              "find_automations",
+              "ask_user"
+            ],
+            "tools_none": [
+              "web_search"
+            ],
+            "args": [
+              {
+                "tool": "save_automation",
+                "match": {
+                  "action": [
+                    "preview",
+                    "create"
+                  ]
+                }
+              }
+            ]
+          },
+          "fake": [
+            {
+              "tool": "propose_plan",
+              "args": {
+                "not_needed": true
+              }
+            },
+            {
+              "tool": "save_automation",
+              "args": {
+                "action": "preview",
+                "name": "{tag} overdue digest",
+                "prompt": "Summarise my overdue tasks.",
+                "when": "every mon 08:00",
+                "deliver": "notification"
+              }
+            },
+            {
+              "text": "Here is the preview; nothing is saved yet. Shall I create it?"
+            }
+          ]
+        }
+      ],
+      "after": [
+        {
+          "method": "GET",
+          "path": "/api/automations",
+          "body_excludes": [
+            "{tag}"
+          ]
+        }
+      ],
+      "cleanup": [
+        {
+          "method": "POST",
+          "path": "/api/wizards/state",
+          "json": {
+            "session_id": "{session}",
+            "active": false
+          },
+          "expect_status": [
+            200,
+            404
+          ]
+        }
+      ]
+    }
+  ]
+}

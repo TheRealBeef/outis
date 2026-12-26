@@ -1,0 +1,333 @@
+{
+ "name": "Kitchen knife",
+ "kind": "object",
+ "colours": {
+  "metal": "#b8c4d2",
+  "wood": "#a8673a",
+  "line": "#55606e"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    -75.16,
+    -9.2
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -33.53,
+       -59.15
+      ],
+      [
+       29.96,
+       -112.42
+      ],
+      [
+       82.08,
+       -139.18
+      ],
+      [
+       71.98,
+       -110.4
+      ],
+      [
+       57.87,
+       -86.38
+      ],
+      [
+       39.77,
+       -67.13
+      ],
+      [
+       8.92,
+       -41.24
+      ],
+      [
+       2.64,
+       -42.5
+      ],
+      [
+       -5.72,
+       -52.46
+      ],
+      [
+       -18.74,
+       -41.53
+      ]
+     ],
+     "fill": "$metal",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       75.96,
+       -131.98
+      ],
+      [
+       71.98,
+       -110.39
+      ],
+      [
+       57.87,
+       -86.38
+      ],
+      [
+       39.77,
+       -67.13
+      ],
+      [
+       7.95,
+       -42.39
+      ],
+      [
+       3.79,
+       -43.46
+      ],
+      [
+       -2.06,
+       -50.43
+      ]
+     ],
+     "fill": "$metal.shade",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  },
+  {
+   "id": "handle",
+   "joint": [
+    -20.0,
+    -55.48
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -81.27,
+       -16.48
+      ],
+      [
+       -82.08,
+       -17.96
+      ],
+      [
+       -81.95,
+       -19.36
+      ],
+      [
+       -80.87,
+       -20.67
+      ],
+      [
+       -27.4,
+       -64.3
+      ],
+      [
+       -26.9,
+       -64.57
+      ],
+      [
+       -26.43,
+       -64.53
+      ],
+      [
+       -25.99,
+       -64.17
+      ],
+      [
+       -12.49,
+       -48.08
+      ],
+      [
+       -12.21,
+       -47.58
+      ],
+      [
+       -12.25,
+       -47.11
+      ],
+      [
+       -12.59,
+       -46.65
+      ],
+      [
+       -64.24,
+       -0.85
+      ],
+      [
+       -65.7,
+       0.0
+      ],
+      [
+       -67.09,
+       -0.1
+      ],
+      [
+       -68.41,
+       -1.16
+      ]
+     ],
+     "fill": "$wood",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -71.37,
+       -7.02
+      ],
+      [
+       -18.61,
+       -53.04
+      ],
+      [
+       -13.96,
+       -47.5
+      ],
+      [
+       -66.3,
+       -0.97
+      ]
+     ],
+     "fill": "$wood.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -58.27,
+       -25.04
+      ],
+      [
+       -58.49,
+       -22.6
+      ],
+      [
+       -60.36,
+       -21.02
+      ],
+      [
+       -62.8,
+       -21.24
+      ],
+      [
+       -64.38,
+       -23.11
+      ],
+      [
+       -64.16,
+       -25.55
+      ],
+      [
+       -62.29,
+       -27.13
+      ],
+      [
+       -59.85,
+       -26.91
+      ]
+     ],
+     "fill": "$metal",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -36.21,
+       -43.55
+      ],
+      [
+       -36.42,
+       -41.11
+      ],
+      [
+       -38.3,
+       -39.53
+      ],
+      [
+       -40.74,
+       -39.75
+      ],
+      [
+       -42.31,
+       -41.62
+      ],
+      [
+       -42.1,
+       -44.06
+      ],
+      [
+       -40.22,
+       -45.64
+      ],
+      [
+       -37.78,
+       -45.42
+      ]
+     ],
+     "fill": "$metal",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": 1
+  }
+ ],
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "simple",
+  "size_cm": {
+   "h": 22.5,
+   "w": 26.6,
+   "d": 2.0
+  },
+  "id": "kitchen_knife",
+  "name": "kitchen knife",
+  "emoji": "1F52A",
+  "group": "food_drink",
+  "subgroup": "dishware",
+  "tags": [
+   "knife",
+   "kitchen knife",
+   "chef knife",
+   "cook",
+   "cooking",
+   "cut",
+   "chop",
+   "slice",
+   "kitchen",
+   "blade",
+   "utensil"
+  ],
+  "kind": "object",
+  "template": "object_rigid",
+  "drawn": "side",
+  "main": "metal",
+  "tier": 1,
+  "aliases": [
+   "chef knife",
+   "hocho",
+   "cooking knife"
+  ]
+ },
+ "description": "Simple chef's kitchen knife leaning at 40 degrees, handle butt on the ground, point up and right: cut-card blade with a faceted belly and a square-ended handle, one chord shade each; silver steel blade, brown wooden handle.",
+ "units": 2
+}

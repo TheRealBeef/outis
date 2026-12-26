@@ -1,0 +1,160 @@
+{
+ "name": "No entry",
+ "kind": "object",
+ "colours": {
+  "sign": "#e8443a",
+  "bar": "#ffffff",
+  "line": "#8c2620"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0.0,
+    -67.61
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       67.61,
+       -49.49
+      ],
+      [
+       49.5,
+       -18.11
+      ],
+      [
+       18.12,
+       0.0
+      ],
+      [
+       -18.12,
+       0.0
+      ],
+      [
+       -49.5,
+       -18.11
+      ],
+      [
+       -67.61,
+       -49.49
+      ],
+      [
+       -67.61,
+       -85.73
+      ],
+      [
+       -49.5,
+       -117.11
+      ],
+      [
+       -18.12,
+       -135.22
+      ],
+      [
+       18.12,
+       -135.22
+      ],
+      [
+       49.5,
+       -117.11
+      ],
+      [
+       67.61,
+       -85.73
+      ]
+     ],
+     "fill": "$sign",
+     "smooth": false
+    },
+    {
+     "shape": "rect",
+     "x": -47.6,
+     "y": -80.91,
+     "w": 95.2,
+     "h": 26.6,
+     "r": 3.7240000000000006,
+     "fill": "$bar",
+     "stroke": "none"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  },
+  {
+   "id": "shade",
+   "joint": [
+    0.0,
+    -67.61
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       67.61,
+       -70.82
+      ],
+      [
+       67.61,
+       -49.49
+      ],
+      [
+       49.5,
+       -18.11
+      ],
+      [
+       18.12,
+       0.0
+      ],
+      [
+       -3.21,
+       0.0
+      ]
+     ],
+     "fill": "$sign.shade",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": 1,
+   "steady": true
+  }
+ ],
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "simple",
+  "id": "no_entry",
+  "name": "no entry",
+  "emoji": "26D4",
+  "group": "symbols",
+  "subgroup": "warning",
+  "tags": [
+   "no entry",
+   "forbidden",
+   "prohibited",
+   "stop",
+   "do not enter",
+   "sign",
+   "road sign",
+   "symbol"
+  ],
+  "kind": "prop",
+  "template": "object_rigid",
+  "size_cm": {
+   "h": 60,
+   "w": 60
+  },
+  "drawn": "side",
+  "main": "sign",
+  "tier": 1
+ },
+ "description": "Simple no entry sign, face-on: a 12-facet red disc with a crisp white bar and a straight-chord shade. One piece (pulse throbs it; spin / float move it, the shade stays lower right). No face, no post. A scene sign or an effect beside a character: attach it to the head, point top or side.",
+ "units": 2
+}

@@ -1,0 +1,674 @@
+{
+ "name": "Mushroom",
+ "kind": "object",
+ "colours": {
+  "cap": "#e8443a",
+  "spot": "#fff8ec",
+  "stalk": "#fff3dc",
+  "gill": "#efd2a2",
+  "line": "#8c2620"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0,
+    0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       17,
+       -90
+      ],
+      [
+       22,
+       -8
+      ],
+      [
+       25,
+       -3
+      ],
+      [
+       22,
+       0
+      ],
+      [
+       -22,
+       0
+      ],
+      [
+       -25,
+       -3
+      ],
+      [
+       -22,
+       -8
+      ],
+      [
+       -17,
+       -90
+      ]
+     ],
+     "fill": "$stalk",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       11.57,
+       -90.0
+      ],
+      [
+       17,
+       -90
+      ],
+      [
+       22,
+       -8
+      ],
+      [
+       25,
+       -3
+      ],
+      [
+       22,
+       0
+      ],
+      [
+       4.25,
+       0.0
+      ]
+     ],
+     "fill": "$stalk.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -25.30952380952381,
+       -52
+      ],
+      [
+       -18.30952380952381,
+       -67
+      ],
+      [
+       18.30952380952381,
+       -67
+      ],
+      [
+       25.30952380952381,
+       -52
+      ]
+     ],
+     "fill": "$stalk",
+     "smooth": false
+    }
+   ],
+   "std": "body",
+   "z": 0
+  },
+  {
+   "id": "gills",
+   "joint": [
+    0,
+    -84
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -62.0,
+       -80
+      ],
+      [
+       62.0,
+       -80
+      ],
+      [
+       53.0,
+       -67
+      ],
+      [
+       -53.0,
+       -67
+      ]
+     ],
+     "fill": "$gill",
+     "smooth": false
+    }
+   ],
+   "parent": "prop",
+   "z": -2,
+   "swaps": {
+    "button": {
+     "shapes": []
+    }
+   }
+  },
+  {
+   "id": "prop",
+   "joint": [
+    0,
+    -84
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -69.0,
+       -78.0
+      ],
+      [
+       -63.75,
+       -107.17
+      ],
+      [
+       -48.79,
+       -127.16
+      ],
+      [
+       -26.41,
+       -139.7
+      ],
+      [
+       -0.0,
+       -144.0
+      ],
+      [
+       26.41,
+       -139.7
+      ],
+      [
+       48.79,
+       -127.16
+      ],
+      [
+       63.75,
+       -107.17
+      ],
+      [
+       69.0,
+       -78.0
+      ]
+     ],
+     "fill": "$cap",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -1.93,
+       -78.0
+      ],
+      [
+       52.66,
+       -121.98
+      ],
+      [
+       63.75,
+       -107.17
+      ],
+      [
+       69.0,
+       -78.0
+      ]
+     ],
+     "fill": "$cap.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -28.14,
+       -107.2
+      ],
+      [
+       -35.83,
+       -100.44
+      ],
+      [
+       -46.32,
+       -102.92
+      ],
+      [
+       -49.14,
+       -112.16
+      ],
+      [
+       -41.45,
+       -118.92
+      ],
+      [
+       -30.96,
+       -116.44
+      ]
+     ],
+     "fill": "$spot",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       15.36,
+       -126.51
+      ],
+      [
+       6.14,
+       -118.39
+      ],
+      [
+       -6.46,
+       -121.37
+      ],
+      [
+       -9.84,
+       -132.45
+      ],
+      [
+       -0.62,
+       -140.57
+      ],
+      [
+       11.98,
+       -137.59
+      ]
+     ],
+     "fill": "$spot",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       47.06,
+       -108.69
+      ],
+      [
+       39.89,
+       -102.38
+      ],
+      [
+       30.09,
+       -104.69
+      ],
+      [
+       27.46,
+       -113.31
+      ],
+      [
+       34.63,
+       -119.62
+      ],
+      [
+       44.43,
+       -117.31
+      ]
+     ],
+     "fill": "$spot",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -2.66,
+       -100.11
+      ],
+      [
+       -7.78,
+       -95.6
+      ],
+      [
+       -14.78,
+       -97.25
+      ],
+      [
+       -16.66,
+       -103.41
+      ],
+      [
+       -11.54,
+       -107.92
+      ],
+      [
+       -4.54,
+       -106.27
+      ]
+     ],
+     "fill": "$spot",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -49.6,
+       -87.24
+      ],
+      [
+       -53.7,
+       -83.63
+      ],
+      [
+       -59.3,
+       -84.95
+      ],
+      [
+       -60.8,
+       -89.88
+      ],
+      [
+       -56.7,
+       -93.49
+      ],
+      [
+       -51.1,
+       -92.17
+      ]
+     ],
+     "fill": "$spot",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       59.42,
+       -88.56
+      ],
+      [
+       55.32,
+       -84.95
+      ],
+      [
+       49.72,
+       -86.27
+      ],
+      [
+       48.22,
+       -91.2
+      ],
+      [
+       52.32,
+       -94.81
+      ],
+      [
+       57.92,
+       -93.49
+      ]
+     ],
+     "fill": "$spot",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "std": "prop",
+   "z": 2,
+   "swaps": {
+    "button": {
+     "shapes": [
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -44.0,
+         -74.0
+        ],
+        [
+         -40.65,
+         -104.94
+        ],
+        [
+         -31.11,
+         -126.14
+        ],
+        [
+         -16.84,
+         -139.44
+        ],
+        [
+         -0.0,
+         -144.0
+        ],
+        [
+         16.84,
+         -139.44
+        ],
+        [
+         31.11,
+         -126.14
+        ],
+        [
+         40.65,
+         -104.94
+        ],
+        [
+         44.0,
+         -74.0
+        ]
+       ],
+       "fill": "$cap",
+       "smooth": false
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -1.4,
+         -74.0
+        ],
+        [
+         33.56,
+         -120.69
+        ],
+        [
+         40.65,
+         -104.94
+        ],
+        [
+         44.0,
+         -74.0
+        ]
+       ],
+       "fill": "$cap.shade",
+       "smooth": false,
+       "stroke": "none"
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -9.1,
+         -107.5
+        ],
+        [
+         -15.32,
+         -102.02
+        ],
+        [
+         -23.82,
+         -104.02
+        ],
+        [
+         -26.1,
+         -111.5
+        ],
+        [
+         -19.88,
+         -116.98
+        ],
+        [
+         -11.38,
+         -114.98
+        ]
+       ],
+       "fill": "$spot",
+       "smooth": false,
+       "stroke": "none"
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         18.15,
+         -126.2
+        ],
+        [
+         11.31,
+         -120.17
+        ],
+        [
+         1.96,
+         -122.38
+        ],
+        [
+         -0.55,
+         -130.6
+        ],
+        [
+         6.29,
+         -136.63
+        ],
+        [
+         15.64,
+         -134.42
+        ]
+       ],
+       "fill": "$spot",
+       "smooth": false,
+       "stroke": "none"
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         27.95,
+         -97.6
+        ],
+        [
+         23.59,
+         -93.76
+        ],
+        [
+         17.64,
+         -95.17
+        ],
+        [
+         16.05,
+         -100.4
+        ],
+        [
+         20.41,
+         -104.24
+        ],
+        [
+         26.36,
+         -102.83
+        ]
+       ],
+       "fill": "$spot",
+       "smooth": false,
+       "stroke": "none"
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "simple",
+  "size_cm": {
+   "h": 12,
+   "w": 11
+  },
+  "id": "mushroom",
+  "name": "mushroom",
+  "emoji": "1F344",
+  "group": "animals_nature",
+  "subgroup": "plant-other",
+  "tier": 1,
+  "tags": [
+   "mushroom",
+   "toadstool",
+   "fungus",
+   "forest",
+   "nature",
+   "autumn",
+   "fairy tale"
+  ],
+  "kind": "plant",
+  "template": "object_rigid",
+  "drawn": "side",
+  "main": "cap",
+  "aliases": [
+   "toadstool",
+   "fungus",
+   "fly agaric"
+  ]
+ },
+ "views": {
+  "side": {}
+ },
+ "states": {
+  "open": {
+   "body": {
+    "scale_y": 1.0
+   },
+   "prop": {
+    "swap": "plain",
+    "y": 0.0
+   },
+   "gills": {
+    "swap": "plain"
+   }
+  },
+  "button": {
+   "body": {
+    "scale_y": 0.45
+   },
+   "prop": {
+    "swap": "button",
+    "y": 0.641667
+   },
+   "gills": {
+    "swap": "button"
+   }
+  }
+ },
+ "variants": {
+  "colour": {
+   "brown": {
+    "colours": {
+     "cap": "#c98a4b",
+     "spot": "#dfb07e",
+     "line": "#7a4e24"
+    }
+   }
+  }
+ },
+ "description": "Simple mushroom (toadstool), side view: a faceted red dome with hexagon spots and a straight chord shade on a tapered stalk with a trapezoid skirt; the stalk (body) stands on the ground, the cap (prop) rides its top and the gills (under the rim) go with it; states open (grown) / button (young, closed cap on a short stalk); colour variant brown (red default).",
+ "units": 2
+}

@@ -1,0 +1,344 @@
+{
+ "name": "Light bulb",
+ "kind": "object",
+ "colours": {
+  "glass": "#ffd23f",
+  "glass_off": "#eef1f5",
+  "metal": "#b8c4d2",
+  "tip": "#5d636e",
+  "line": "#5a4510"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0,
+    0
+   ],
+   "shapes": [
+    {
+     "shape": "rect",
+     "x": -27,
+     "y": -46,
+     "w": 54,
+     "h": 36,
+     "r": 10,
+     "fill": "$metal"
+    },
+    {
+     "shape": "capsule",
+     "a": [
+      -22,
+      -34.78
+     ],
+     "b": [
+      22,
+      -34.78
+     ],
+     "r": 3.6,
+     "r2": 3.6,
+     "fill": "$metal.shade",
+     "stroke": "none"
+    },
+    {
+     "shape": "capsule",
+     "a": [
+      -22,
+      -22.540000000000003
+     ],
+     "b": [
+      22,
+      -22.540000000000003
+     ],
+     "r": 3.6,
+     "r2": 3.6,
+     "fill": "$metal.shade",
+     "stroke": "none"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  },
+  {
+   "id": "tip",
+   "joint": [
+    0,
+    -12
+   ],
+   "shapes": [
+    {
+     "shape": "rect",
+     "x": -13,
+     "y": -18,
+     "w": 26,
+     "h": 18,
+     "r": 10.4,
+     "fill": "$tip"
+    }
+   ],
+   "parent": "body",
+   "z": -2
+  },
+  {
+   "id": "screen",
+   "joint": [
+    0,
+    -46
+   ],
+   "shapes": [
+    {
+     "shape": "path",
+     "d": "M -27 -40 C -27 -56 -45 -80.25 -45 -105 C -45 -132.9 -25.200000000000003 -150 0 -150 C 25.200000000000003 -150 45 -132.9 45 -105 C 45 -80.25 27 -56 27 -40 Z",
+     "fill": "$glass"
+    },
+    {
+     "shape": "path",
+     "d": "M 27.9 -132.9 C 45.9 -114.0 41.4 -82.5 18.9 -66.3 C 22.5 -86.1 27.9 -109.5 27.9 -132.9 Z",
+     "fill": "$glass.shade",
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "std": "screen",
+   "z": -1,
+   "swaps": {
+    "off": {
+     "shapes": [
+      {
+       "shape": "path",
+       "d": "M -27 -40 C -27 -56 -45 -80.25 -45 -105 C -45 -132.9 -25.200000000000003 -150 0 -150 C 25.200000000000003 -150 45 -132.9 45 -105 C 45 -80.25 27 -56 27 -40 Z",
+       "fill": "$glass_off"
+      },
+      {
+       "shape": "path",
+       "d": "M 27.9 -132.9 C 45.9 -114.0 41.4 -82.5 18.9 -66.3 C 22.5 -86.1 27.9 -109.5 27.9 -132.9 Z",
+       "fill": "$glass_off.shade",
+       "stroke": "none"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "glow",
+   "joint": [
+    0,
+    -105
+   ],
+   "shapes": [],
+   "parent": "body",
+   "z": -5,
+   "swaps": {
+    "on": {
+     "shapes": [
+      {
+       "shape": "circle",
+       "cx": 0,
+       "cy": -105,
+       "r": 76.5,
+       "fill": "#ffd84a",
+       "opacity": 0.12,
+       "stroke": "none"
+      },
+      {
+       "shape": "circle",
+       "cx": 0,
+       "cy": -105,
+       "r": 63.0,
+       "fill": "#ffd84a",
+       "opacity": 0.18,
+       "stroke": "none"
+      },
+      {
+       "shape": "circle",
+       "cx": 0,
+       "cy": -105,
+       "r": 51.75,
+       "fill": "#ffd84a",
+       "opacity": 0.26,
+       "stroke": "none"
+      },
+      {
+       "shape": "capsule",
+       "a": [
+        0.0,
+        -163.5
+       ],
+       "b": [
+        0.0,
+        -183.75
+       ],
+       "r": 3.15,
+       "r2": 1.89,
+       "fill": "#ffd84a",
+       "opacity": 0.55,
+       "stroke": "none"
+      },
+      {
+       "shape": "capsule",
+       "a": [
+        41.37,
+        -146.37
+       ],
+       "b": [
+        55.68,
+        -160.68
+       ],
+       "r": 3.15,
+       "r2": 1.89,
+       "fill": "#ffd84a",
+       "opacity": 0.55,
+       "stroke": "none"
+      },
+      {
+       "shape": "capsule",
+       "a": [
+        58.5,
+        -105.0
+       ],
+       "b": [
+        78.75,
+        -105.0
+       ],
+       "r": 3.15,
+       "r2": 1.89,
+       "fill": "#ffd84a",
+       "opacity": 0.55,
+       "stroke": "none"
+      },
+      {
+       "shape": "capsule",
+       "a": [
+        41.37,
+        -63.63
+       ],
+       "b": [
+        55.68,
+        -49.32
+       ],
+       "r": 3.15,
+       "r2": 1.89,
+       "fill": "#ffd84a",
+       "opacity": 0.55,
+       "stroke": "none"
+      },
+      {
+       "shape": "capsule",
+       "a": [
+        0.0,
+        -46.5
+       ],
+       "b": [
+        0.0,
+        -26.25
+       ],
+       "r": 3.15,
+       "r2": 1.89,
+       "fill": "#ffd84a",
+       "opacity": 0.55,
+       "stroke": "none"
+      },
+      {
+       "shape": "capsule",
+       "a": [
+        -41.37,
+        -63.63
+       ],
+       "b": [
+        -55.68,
+        -49.32
+       ],
+       "r": 3.15,
+       "r2": 1.89,
+       "fill": "#ffd84a",
+       "opacity": 0.55,
+       "stroke": "none"
+      },
+      {
+       "shape": "capsule",
+       "a": [
+        -58.5,
+        -105.0
+       ],
+       "b": [
+        -78.75,
+        -105.0
+       ],
+       "r": 3.15,
+       "r2": 1.89,
+       "fill": "#ffd84a",
+       "opacity": 0.55,
+       "stroke": "none"
+      },
+      {
+       "shape": "capsule",
+       "a": [
+        -41.37,
+        -146.37
+       ],
+       "b": [
+        -55.68,
+        -160.68
+       ],
+       "r": 3.15,
+       "r2": 1.89,
+       "fill": "#ffd84a",
+       "opacity": 0.55,
+       "stroke": "none"
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "rounded",
+  "id": "light_bulb",
+  "name": "light bulb",
+  "emoji": "1F4A1",
+  "group": "objects",
+  "subgroup": "light & video",
+  "tags": [
+   "light bulb",
+   "bulb",
+   "lamp",
+   "light",
+   "idea",
+   "electric"
+  ],
+  "kind": "object",
+  "template": "object_rigid",
+  "size_cm": {
+   "h": 11,
+   "w": 6
+  },
+  "drawn": "side",
+  "main": "glass",
+  "tier": 1,
+  "aliases": [
+   "bulb",
+   "idea"
+  ]
+ },
+ "states": {
+  "on": {
+   "screen": {
+    "swap": "plain"
+   },
+   "glow": {
+    "swap": "on"
+   }
+  },
+  "off": {
+   "screen": {
+    "swap": "off"
+   }
+  }
+ },
+ "description": "Rounded light bulb, side view: soft pear-shaped glass globe on a silver screw base; states on (yellow glass, glow and rays) / off (pale glass).",
+ "units": 2
+}

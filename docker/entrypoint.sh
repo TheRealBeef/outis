@@ -18,34 +18,26 @@ PYTHON_BIN="$(command -v python)"
 
 # Reuse an existing matching group/user if the host's UID/GID already
 # corresponds to one in /etc/passwd (e.g. when the image is rebuilt
-# and "odysseus" already exists at the same id). Otherwise create.
+# and "outis" already exists at the same id). Otherwise create.
 if ! getent group "$PGID" >/dev/null 2>&1; then
-    groupadd -g "$PGID" odysseus
+    groupadd -g "$PGID" outis
 fi
 if ! getent passwd "$PUID" >/dev/null 2>&1; then
-    useradd -u "$PUID" -g "$PGID" -M -s /bin/sh -d /app odysseus
+    useradd -u "$PUID" -g "$PGID" -M -s /bin/sh -d /app outis
 fi
 
 ODY_USER="$(getent passwd "$PUID" | cut -d: -f1)"
-[ -z "$ODY_USER" ] && ODY_USER=odysseus
+[ -z "$ODY_USER" ] && ODY_USER=outis
 
-# Docker-socket group plumbing for the explicit host-Docker overlay. When
-# opted in, the socket is owned by root:<host docker gid>. Add the app user
-# to that group and later call gosu by username so supplementary groups are
-# retained.
-DOCKER_SOCK="${DOCKER_SOCK:-/var/run/docker.sock}"
-if [ "${ODYSSEUS_ENABLE_HOST_DOCKER:-}" = "true" ] && [ -S "$DOCKER_SOCK" ]; then
-    SOCK_GID="$(stat -c '%g' "$DOCKER_SOCK" 2>/dev/null || echo '')"
-    if [ -n "$SOCK_GID" ] && [ "$SOCK_GID" != "0" ]; then
-        if ! getent group "$SOCK_GID" >/dev/null 2>&1; then
-            groupadd -g "$SOCK_GID" docker_host || true
-        fi
-        SOCK_GROUP="$(getent group "$SOCK_GID" | cut -d: -f1)"
-        if [ -n "$SOCK_GROUP" ]; then
-            usermod -aG "$SOCK_GROUP" "$ODY_USER" 2>/dev/null || true
-        fi
-    fi
-fi
+# Gosu takes the user's groups from /etc/group, which drops the container's group_add groups (the
+# stack's shared workspace group, gid 1500). Make
+# the app user a member of each, so it keeps them after the drop.
+for extra_gid in $(id -G); do
+    [ "$extra_gid" = 0 ] && continue
+    [ "$extra_gid" = "$PGID" ] && continue
+    getent group "$extra_gid" >/dev/null 2>&1 || groupadd -g "$extra_gid" "outis-g$extra_gid" 2>/dev/null || continue
+    usermod -aG "$(getent group "$extra_gid" | cut -d: -f1)" "$ODY_USER" 2>/dev/null || true
+done
 
 mount_root_for() {
     awk -v target="$1" '$5 == target { print $4; exit }' /proc/self/mountinfo 2>/dev/null || true
@@ -109,45 +101,23 @@ for dir in /app/data /app/logs /app/.ssh /app/.local; do
     repair_bind_mount_ownership "$dir"
 done
 
-# Cookbook installs vllm/etc. via `pip install --user`, which pulls
-# nvidia-cuda-* wheels into /app/.local but does not set CUDA_HOME or
-# symlink /usr/local/cuda. vllm 0.22+ then crashes during engine init
-# when FlashInfer tries to JIT a sampler kernel ("Could not find nvcc",
-# then "CUDA compiler and toolkit headers are incompatible" on the
-# mixed cuda-nvcc 13.3 / cuda-runtime 13.0 wheel combo).
-#
-# Auto-set CUDA_HOME if a pip-installed nvcc is present, and disable the
-# FlashInfer JIT sampler — sampler only, no impact on attention path.
-# No-op when vllm isn't installed.
-#
-# Checked layouts (all are real pip-wheel install paths):
-#   nvidia/cu13        — nvidia-nvcc-cu13 (CUDA 13.x wheel style)
-#   nvidia/cu12        — nvidia-nvcc-cu12 (CUDA 12.x wheel style)
-#   nvidia/cuda_nvcc   — nvidia-cuda-nvcc-cu12 (older cu12 sub-package style)
-for cu in \
-    /app/.local/lib/python*/site-packages/nvidia/cu13 \
-    /app/.local/lib/python*/site-packages/nvidia/cu12 \
-    /app/.local/lib/python*/site-packages/nvidia/cuda_nvcc; do
-    if [ -x "$cu/bin/nvcc" ]; then
-        export CUDA_HOME="$cu"
-        break
-    fi
-done
-
-# Disable the FlashInfer JIT sampler unconditionally — it is sampler-only
-# and has no impact on the attention path, but requires nvcc + matching
-# CUDA headers at startup. Without this, vLLM crashes with "Could not find
-# nvcc" even when the GPU itself is fully visible to the container.
-export VLLM_USE_FLASHINFER_SAMPLER="${VLLM_USE_FLASHINFER_SAMPLER:-0}"
-
-# Make Cookbook-installed Python CLIs visible after `pip install --user`.
-# vLLM and helper scripts land here because /app is the non-root user's HOME.
+# Make user-installed Python CLIs visible after `pip install --user`; they
+# land here because /app is the non-root user's HOME.
 export PATH="/app/.local/bin:$PATH"
 
+# App files and folders come out group writable (664 / 2775 in the setgid workspace), like the sandbox
+# agent's (umask 0002 there too), so the workspace never drifts from update.sh's target. Data outside
+# the workspace is group 1000 (the app user's own group); secrets are written 0600 explicitly.
+umask 0002
+
 # Run first-time setup as the app user so data/ files get the right ownership.
-# setup.py is idempotent — skips auth.json / .env if they already exist.
-# || true so a setup failure never prevents the container from starting.
-"$GOSU_BIN" "$ODY_USER" "$PYTHON_BIN" /app/setup.py || true
+# core/first_run.py is idempotent — skips auth.json / .env if they already exist.
+# It fails only when no account exists afterwards: starting then would leave the setup page open to
+# whoever reaches the port first.
+if ! "$GOSU_BIN" "$ODY_USER" "$PYTHON_BIN" /app/core/first_run.py; then
+    echo "Outis did not start: first-time setup failed. The reason is in the lines above." >&2
+    exit 1
+fi
 
 # Drop root and run the actual app. `gosu` is preferred over `su` /
 # `sudo` because it cleans up the process tree (no extra shell layer)

@@ -1,0 +1,211 @@
+{
+ "key": "simple",
+ "label": "Simple",
+ "summary": "Simplified and crisp: bold straight-sided shapes with small rounded corners, round things as a few flat facets, tapered limbs, big heads, plain dot eyes, bright flat colours, one hard straight-chord shade, a medium outline in a mid-dark tone of the main colour.",
+ "look": "Picture-book cartoon drawn with crisp shapes, as if cut from card with scissors: each thing is a few bold, simple shapes with straight or gently curved sides and small rounded corners, not blobs or pills. Big head (people about 1 head : 2.5-3 body), dot eyes, short sturdy limbs that taper a little to flat-bottomed feet, no fingers or toes. Bright, saturated flat colours with one hard-edged shadow tone. One medium dark outline round the whole silhouette (thinner than rounded's, thicker than professional's).",
+ "signature": {
+  "rule": "Tell simple from the others without a label: straight-sided blocks with small corners (cut card), round things faceted, plain dot eyes, a medium outline in a mid-dark tone of the fill, one hard straight-chord shade and no gloss, big heads on block bodies.",
+  "shape": "straight or gently curved sides with small rounded corners; block bodies with a flat back and belly line; tapered-quad limbs with flat-bottomed feet; round things as a few flat facets (6-14 straight-sided corners: apple, tree crown, mug rim, bird / animal heads); only wheels and eyes stay round; squared handles and details",
+  "outline": "medium (about 2% of the asset's size), one ink = a mid-dark tone of the main fill (lightness about 0.30: lighter and warmer than rounded's deep ink), no inner lines",
+  "shading": "one hard shade tone cut by a straight chord (lower right) on every item, living bodies included; no gloss, no catchlight",
+  "proportions": "big heads (people about 1 head : 2.5-3 body), short sturdy tapered limbs, compact block bodies"
+ },
+ "palette": {
+  "rule": "Bright, saturated, flat. One main colour per asset (main = the colour covering most of the thing: a grey laptop, a grey cat, a white sheep keep their real neutral colour) plus one light belly / face colour and the ink. Outline ink = a mid-dark tone of the main fill (lightness about 0.30, about the main hue x0.6-0.65: it still reads as the hue), lighter and warmer than rounded's deep ink, and a visible ring on the dark theme (#24262b; the renderer lifts an ink that would melt). The item's agreed colours (items table) decide the hues; pick this style's nearest swatch for each.",
+  "max_colours": 10,
+  "saturation": [
+   0.45,
+   1.0
+  ],
+  "lightness": [
+   0.4,
+   0.78
+  ],
+  "swatches": {
+   "ink": "#2b2118",
+   "cream": "#fff3dc",
+   "fur_brown": "#c98a4b",
+   "grey": "#9aa3ad",
+   "pink": "#ff8fa3",
+   "red": "#e8443a",
+   "orange": "#ff9a2e",
+   "yellow": "#ffd23f",
+   "green": "#5cc46a",
+   "blue": "#3d8bff",
+   "purple": "#9b6bff",
+   "skin": "#ffd2a8",
+   "silver": "#b8c4d2",
+   "charcoal": "#4a4f5a"
+  },
+  "neutral_main": 0.25
+ },
+ "outline": {
+  "rule": "Medium silhouette outline only (no lines inside the body), one ink for the whole figure. Details (eyes, nose, inner ear) sit on top without their own outline: stroke none."
+ },
+ "shading": {
+  "tones": 1,
+  "rule": "One flat shadow tone with clean, hard, straight edges: one straight chord cuts the lower right of each main shape (body, head, crown, mug wall, screen), and the far legs and under the head take $slot.shade shapes. The light comes from the top left (315 degrees): shade goes on the lower right, the same on every asset. No highlights at all: eyes are plain dots."
+ },
+ "proportions": {
+  "rule": "Cute, simplified proportions: head large, body a compact block with a clear back line and belly line, legs short and sturdy, feet flat-bottomed. Big heads need long enough arms: set the shoulder out and down so a raised forearm (wave, jump) clears the face. Animals keep their one signature feature big (rabbit ears, fox tail, elephant trunk). A haunch or shoulder is a bump on the body outline, not a disc: list the near thigh / upper arm in merge_outline so it blends into the body.",
+  "people": "About 1 head : 2.5-3 body (head share 0.25-0.33). A short visible neck block, a straight-sided torso (shoulders wider than the hips), tapered-quad arms reaching mid-thigh, a small flat mitten hand (block with a thumb notch or none), tapered legs, flat-bottomed block shoes longer than they are tall, pointing forward.",
+  "head_share": {
+   "biped": [
+    0.24,
+    0.35
+   ],
+   "quadruped": [
+    0.25,
+    0.45
+   ],
+   "bird": [
+    0.3,
+    0.52
+   ]
+  },
+  "head_share_age": {
+   "baby": [
+    0.3,
+    0.4
+   ],
+   "child": [
+    0.27,
+    0.35
+   ]
+  },
+  "eyes": "dot: a solid dark oval, about 1/6 of the head height, no catchlight, no cheek",
+  "limbs": "short and sturdy, width about a third of the length, tapering a little to a flat-bottomed foot / paw (a tapered quad or a rounded rect, not a capsule); no elbows or knees shown; quadruped legs long enough that a stride shows (knee to ground at least 0.25 of the figure height); dark socks on the paw only",
+  "mouth_min": {
+   "width": 0.045,
+   "line": 0.011,
+   "width_head": 0.12,
+   "line_head": 0.03,
+   "ink_lightness": 0.5
+  }
+ },
+ "corners": {
+  "rule": "Crisp: polys with straight or gently curved sides and small rounded corners (rect r at most 0.15 of the short side; smooth false). Round things become a few flat facets (straight cuts, 6-14 corners); only wheels and eyes stay round. Bodies have a clear top and bottom line, not an ellipse bean; limbs are tapered quads, not pills; plants: faceted crown with a flat underside on a plain straight tapered trunk. Ear tips, beaks and leaf points may be sharp.",
+  "sharp_polys": true,
+  "max_radius": 0.16,
+  "max_round_share": 0.5
+ },
+ "detail": {
+  "rule": "Minimal: the silhouette, eyes, nose / mouth, one belly or face patch. No fur, folds, seams or texture.",
+  "max_parts": 24,
+  "max_shapes": 45,
+  "min_feature": 0.025,
+  "size_tolerance": 0.2
+ },
+ "texture": {
+  "rule": "None."
+ },
+ "render": {
+  "outline": "silhouette",
+  "outline_weight": 0.02,
+  "outline_colour": "$line",
+  "outline_lift": 1,
+  "inner_lines": 0,
+  "shade": "tone",
+  "shade_amount": 0.2,
+  "light": 315,
+  "ground_shadow": "ellipse"
+ },
+ "do": [
+  "read as the thing from the silhouette alone",
+  "keep the outline continuous round the body",
+  "straight sides with small rounded corners",
+  "round things as flat facets, one straight-chord shade",
+  "plain dot eyes (no catchlight, no cheek)",
+  "eyes with a closed drawing (blink) in every view",
+  "front views at the real width (a car is narrower than it is long)"
+ ],
+ "avoid": [
+  "blobs, ellipse-bean bodies and pill limbs (that is rounded)",
+  "thin limbs",
+  "realistic anatomy",
+  "more than one shadow tone",
+  "gloss highlights (that is professional)",
+  "black outline on a dark-hued asset (use its dark tone)",
+  "catchlights, cheeks and soft crescent shades (that is rounded)"
+ ],
+ "pose_gain": {
+  "biped": {
+   "wave": {
+    "arm_upper_r": [
+     0.9,
+     0
+    ],
+    "arm_lower_r": [
+     0.75,
+     0
+    ]
+   },
+   "jump": {
+    "arm_upper_l": [
+     0.55,
+     0
+    ],
+    "arm_upper_r": [
+     0.55,
+     0
+    ]
+   },
+   "wave_front": {
+    "arm_upper_r": [
+     -0.8,
+     0
+    ],
+    "arm_lower_r": [
+     -1.0,
+     0
+    ]
+   },
+   "wave_three_quarter": {},
+   "jump_front": {
+    "arm_upper_r": [
+     -0.9,
+     0
+    ],
+    "arm_upper_l": [
+     0.9,
+     0
+    ]
+   },
+   "jump_three_quarter": {
+    "arm_upper_l": [
+     -1,
+     0
+    ],
+    "arm_lower_l": [
+     -1,
+     0
+    ]
+   }
+  }
+ },
+ "blink": true,
+ "construction": {
+  "rule": "Build each body from straight-sided blocks, not from another style's outline.",
+  "living": "body = one block poly with a flat back line and a flat belly line, small corners (smooth false); head = a faceted poly (6-14 corners) or a rounded block; limbs = tapered quads ending in flat-bottomed block feet; tail = 2-3 tapered quads to a point",
+  "objects": "straight-sided polys with small corners; round things as 6-14 flat facets (apple, rim, crown); wheels and eyes stay round",
+  "reference": [
+   "fox",
+   "bird",
+   "person",
+   "hot_beverage",
+   "red_apple",
+   "rabbit"
+  ]
+ },
+ "room": {
+  "rule": "Room shell (interiors): flat bright tones, a medium mid-dark edge line, crisp pattern lines, side walls one flat shade darker and one hard contact band where the floor meets the walls; no gradients.",
+  "edge": 0.005,
+  "edge_ink": 0.45,
+  "tint": 0.3,
+  "pattern": 0.3,
+  "shade": 0.16,
+  "bands": 0,
+  "soft": false,
+  "contact": 0.12
+ }
+}

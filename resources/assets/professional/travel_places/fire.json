@@ -1,0 +1,189 @@
+{
+ "name": "Fire",
+ "kind": "object",
+ "colours": {
+  "flame": "#d6603a",
+  "mid": "#e0943c",
+  "core": "#e9c24e",
+  "line": "#5a2618"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0,
+    0
+   ],
+   "shapes": [
+    {
+     "shape": "path",
+     "d": "M 0 0 C 32 0 52 -20 50 -50 C 49 -72 38 -86 42 -112 C 30 -102 22 -94 19 -82 C 22 -106 14 -132 -2 -158 C -6 -138 -16 -120 -21 -103 C -26 -110 -34 -114 -43 -120 C -36 -100 -51 -82 -50 -54 C -50 -22 -30 0 0 0 Z",
+     "fill": "$flame"
+    },
+    {
+     "shape": "path",
+     "d": "M 47 -62 C 51 -32 36 -6 6 -2 C 30 -14 42 -34 47 -62 Z",
+     "fill": "$flame.shade",
+     "stroke": "none"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  },
+  {
+   "id": "prop",
+   "joint": [
+    0,
+    -4
+   ],
+   "shapes": [
+    {
+     "shape": "path",
+     "d": "M 0 -4 C 24 -4 39 -20 38 -44 C 38 -62 30 -74 33 -92 C 23 -84 17 -78 14 -70 C 15 -90 8 -108 -2 -126 C -6 -106 -14 -94 -18 -84 C -24 -89 -30 -93 -35 -96 C -30 -80 -40 -66 -38 -44 C -38 -20 -24 -4 0 -4 Z",
+     "fill": "$mid"
+    },
+    {
+     "shape": "path",
+     "d": "M 0 -8 C 16 -8 26 -20 26 -38 C 26 -56 13 -72 4 -96 C -1 -80 -11 -68 -19 -58 C -25 -50 -26 -42 -26 -36 C -26 -20 -16 -8 0 -8 Z",
+     "fill": "$core"
+    },
+    {
+     "shape": "path",
+     "d": "M -15 -26 C -19 -38 -15 -50 -8 -58 C -11 -48 -12 -38 -9 -28 C -10 -25 -13 -24 -15 -26 Z",
+     "fill": "$core.light",
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "std": "prop",
+   "z": 1
+  },
+  {
+   "id": "glow",
+   "joint": [
+    0,
+    -60
+   ],
+   "shapes": [
+    {
+     "shape": "circle",
+     "cx": 0,
+     "cy": -60,
+     "r": 74.8,
+     "fill": "#f0b050",
+     "opacity": 0.12,
+     "stroke": "none"
+    },
+    {
+     "shape": "circle",
+     "cx": 0,
+     "cy": -60,
+     "r": 61.6,
+     "fill": "#f0b050",
+     "opacity": 0.18,
+     "stroke": "none"
+    },
+    {
+     "shape": "circle",
+     "cx": 0,
+     "cy": -60,
+     "r": 50.6,
+     "fill": "#f0b050",
+     "opacity": 0.26,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": -5,
+   "swaps": {
+    "on": {
+     "shapes": [
+      {
+       "shape": "circle",
+       "cx": 0,
+       "cy": -60,
+       "r": 74.8,
+       "fill": "#f0b050",
+       "opacity": 0.12,
+       "stroke": "none"
+      },
+      {
+       "shape": "circle",
+       "cx": 0,
+       "cy": -60,
+       "r": 61.6,
+       "fill": "#f0b050",
+       "opacity": 0.18,
+       "stroke": "none"
+      },
+      {
+       "shape": "circle",
+       "cx": 0,
+       "cy": -60,
+       "r": 50.6,
+       "fill": "#f0b050",
+       "opacity": 0.26,
+       "stroke": "none"
+      }
+     ]
+    },
+    "off": {
+     "shapes": []
+    }
+   }
+  }
+ ],
+ "line": {
+  "colour": "$line",
+  "width": 2
+ },
+ "asset": {
+  "style": "professional",
+  "id": "fire",
+  "name": "fire",
+  "emoji": "1F525",
+  "group": "travel_places",
+  "subgroup": "sky & weather",
+  "tags": [
+   "fire",
+   "flame",
+   "burning",
+   "hot",
+   "campfire",
+   "lit"
+  ],
+  "kind": "prop",
+  "template": "object_rigid",
+  "size_cm": {
+   "h": 60,
+   "w": 36
+  },
+  "drawn": "side",
+  "main": "flame",
+  "tier": 1,
+  "aliases": [
+   "flame",
+   "flames"
+  ]
+ },
+ "states": {
+  "lit": {
+   "body": {
+    "scale": 1.0
+   },
+   "glow": {
+    "swap": "on"
+   }
+  },
+  "low": {
+   "body": {
+    "scale": 0.55
+   },
+   "glow": {
+    "swap": "off"
+   }
+  }
+ },
+ "description": "Professional fire, side view: slender realistic flame in red-orange, orange and yellow layers with licking tongues. States lit (glow; flicker wavers it) / low (a small dying flame).",
+ "units": 2
+}
