@@ -1,0 +1,439 @@
+{
+ "name": "Drip stand",
+ "kind": "object",
+ "colours": {
+  "fluid": "#6f9fc4",
+  "bag": "#e6eff4",
+  "metal": "#b7bfc7",
+  "pump": "#6d929d",
+  "screen": "#4d5963",
+  "trace": "#86c994",
+  "wheel": "#565e68",
+  "line": "#35424a"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0.0,
+    0.0
+   ],
+   "shapes": [
+    {
+     "shape": "circle",
+     "cx": -41.0,
+     "cy": -6,
+     "r": 6,
+     "fill": "$wheel"
+    },
+    {
+     "shape": "circle",
+     "cx": 0.0,
+     "cy": -6,
+     "r": 6,
+     "fill": "$wheel"
+    },
+    {
+     "shape": "circle",
+     "cx": 41.0,
+     "cy": -6,
+     "r": 6,
+     "fill": "$wheel"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -46.0,
+       -10
+      ],
+      [
+       -46.0,
+       -17
+      ],
+      [
+       -5,
+       -30
+      ],
+      [
+       5,
+       -30
+      ],
+      [
+       46.0,
+       -17
+      ],
+      [
+       46.0,
+       -10
+      ],
+      [
+       5,
+       -16
+      ],
+      [
+       -5,
+       -16
+      ]
+     ],
+     "fill": "$metal",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -2.5,
+       -301.5
+      ],
+      [
+       2.5,
+       -301.5
+      ],
+      [
+       2.5,
+       -27.0
+      ],
+      [
+       -2.5,
+       -27.0
+      ]
+     ],
+     "fill": "$metal",
+     "smooth": false
+    },
+    {
+     "shape": "rect",
+     "x": -4.75,
+     "y": -109.44,
+     "w": 9.5,
+     "h": 13,
+     "r": 0,
+     "fill": "$wheel"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -40,
+       -304
+      ],
+      [
+       -35,
+       -304
+      ],
+      [
+       -35,
+       -297
+      ],
+      [
+       35,
+       -297
+      ],
+      [
+       35,
+       -304
+      ],
+      [
+       40,
+       -304
+      ],
+      [
+       40,
+       -292
+      ],
+      [
+       -40,
+       -292
+      ]
+     ],
+     "fill": "$metal",
+     "smooth": false
+    }
+   ],
+   "std": "body",
+   "z": 0
+  },
+  {
+   "id": "pump",
+   "joint": [
+    0.0,
+    -145.92
+   ],
+   "shapes": [
+    {
+     "shape": "rect",
+     "x": -19.0,
+     "y": -164.16000000000003,
+     "w": 38,
+     "h": 36.1,
+     "r": 0.72,
+     "fill": "$pump"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       16.473,
+       -161.63300000000004
+      ],
+      [
+       19.0,
+       -164.16000000000003
+      ],
+      [
+       19.0,
+       -128.06000000000003
+      ],
+      [
+       -19.0,
+       -128.06000000000003
+      ],
+      [
+       -16.473,
+       -130.58700000000002
+      ],
+      [
+       16.473,
+       -130.58700000000002
+      ]
+     ],
+     "fill": "$pump.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -13.0,
+     "y": -158.16000000000003,
+     "w": 26,
+     "h": 12.996,
+     "r": 0,
+     "fill": "$screen"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -8.0,
+       -154.91100000000003
+      ],
+      [
+       3.1999999999999993,
+       -154.91100000000003
+      ],
+      [
+       3.1999999999999993,
+       -147.69100000000003
+      ],
+      [
+       -8.0,
+       -147.69100000000003
+      ]
+     ],
+     "fill": "$trace",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "circle",
+     "cx": -9.88,
+     "cy": -138.16800000000003,
+     "r": 4.2,
+     "fill": "$bag",
+     "stroke": "none"
+    },
+    {
+     "shape": "circle",
+     "cx": 0.0,
+     "cy": -138.16800000000003,
+     "r": 4.2,
+     "fill": "$bag",
+     "stroke": "none"
+    },
+    {
+     "shape": "circle",
+     "cx": 9.88,
+     "cy": -138.16800000000003,
+     "r": 4.2,
+     "fill": "$bag",
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": 1
+  },
+  {
+   "id": "tube",
+   "joint": [
+    -31,
+    -188.48
+   ],
+   "shapes": [
+    {
+     "shape": "line",
+     "points": [
+      [
+       -31,
+       -208
+      ],
+      [
+       -32,
+       -184
+      ],
+      [
+       -36,
+       -161.36
+      ],
+      [
+       -34,
+       -135.36
+      ],
+      [
+       -24.0,
+       -131.36
+      ],
+      [
+       -18.0,
+       -141.36
+      ]
+     ],
+     "stroke": "$line",
+     "width": 3.4,
+     "smooth": true
+    }
+   ],
+   "parent": "body",
+   "z": 2
+  },
+  {
+   "id": "bag",
+   "joint": [
+    -31.0,
+    -296.0
+   ],
+   "shapes": [
+    {
+     "shape": "rect",
+     "x": -49.0,
+     "y": -290,
+     "w": 36,
+     "h": 64,
+     "r": 6,
+     "fill": "$bag"
+    },
+    {
+     "shape": "rect",
+     "x": -38,
+     "y": -227,
+     "w": 14,
+     "h": 20,
+     "r": 3,
+     "fill": "$bag"
+    },
+    {
+     "shape": "rect",
+     "x": -45.0,
+     "y": -266.96,
+     "w": 28,
+     "h": 36.95999999999998,
+     "r": 3,
+     "fill": "$fluid",
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -40.0,
+       -258.0
+      ],
+      [
+       -22.0,
+       -258.0
+      ],
+      [
+       -22.0,
+       -242.64
+      ],
+      [
+       -40.0,
+       -242.64
+      ]
+     ],
+     "fill": "$bag",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -35,
+       -219
+      ],
+      [
+       -27,
+       -219
+      ],
+      [
+       -27,
+       -210
+      ],
+      [
+       -35,
+       -210
+      ]
+     ],
+     "fill": "$fluid",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": 3
+  }
+ ],
+ "units": 2,
+ "line": {
+  "colour": "$line",
+  "width": 2
+ },
+ "asset": {
+  "style": "professional",
+  "id": "drip_stand",
+  "name": "drip stand",
+  "group": "objects",
+  "subgroup": "medical",
+  "tags": [
+   "drip stand",
+   "iv pole",
+   "drip",
+   "infusion",
+   "hospital",
+   "medical",
+   "ward",
+   "fixture"
+  ],
+  "kind": "object",
+  "template": "object_rigid",
+  "size_cm": {
+   "h": 195,
+   "w": 62,
+   "d": 50
+  },
+  "drawn": "front",
+  "main": "fluid",
+  "tier": 2,
+  "aliases": [
+   "iv stand",
+   "iv pole",
+   "infusion stand",
+   "iv drip"
+  ]
+ },
+ "views": {
+  "front": {}
+ },
+ "description": "Professional drip stand seen front-on: a steel pole on a wheeled base, a clear fluid bag hanging from its hook with a drip chamber and a tube down to a blue infusion pump. Room fixture: stands in a floor slot beside a bed."
+}

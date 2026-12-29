@@ -710,6 +710,8 @@ def _notes(facts: Facts, rep, chars, plants, names, times, jumps, t_end: float, 
                                          "frame top (the camera frame at that time)", (t_ap, t_ap))
     # Two characters standing in one another (place words too close for their sizes), never asked
     linked = {frozenset((r["who"], r["to"])) for r in rep["beats"] if r.get("to")}
+    from src.gallery.visuals.verb_check import hiding
+    linked |= {frozenset((a, b)) for a, b, _s in hiding(chars)}  # hides on purpose: verb_check measures it
     cast_ids = [c for c, ch in chars.items() if (getattr(ch, "rig", None) or {}).get("kind") not in ("plant", "object")
                 and not getattr(ch, "attach_events", None)]
     for i, a in enumerate(cast_ids):

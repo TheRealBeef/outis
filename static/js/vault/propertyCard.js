@@ -537,20 +537,15 @@ function _reviewBlock(fm, opts) {
 function _planLine(pid) {
   const line = el('div', 'vault-pcard-plan');
   line.hidden = true;
-  fetch(`/api/projects/${pid}/lead`, { credentials: 'same-origin' }).then(r => (r.ok ? r.json() : null)).then((v) => {
-    if (!v) return;
-    const lead = v.plan && (v.plan.steps || []).length ? v.plan : null;
-    const cp = (v.plans || [])[0];
-    const sum = lead && v.run
-      ? { title: lead.title, done: lead.steps.filter(x => x.done).length, total: lead.steps.length, where: '' }
-      : (cp ? { title: cp.plan.title || 'Plan', done: cp.plan.done, total: cp.plan.total, where: cp.chat } : null);
-    if (!sum) return;
-    line.replaceChildren(el('span', '', `Plan${sum.where ? ` (${sum.where})` : ''}: ${sum.title || 'Plan'} · ${sum.done}/${sum.total} done`));
-    const go = el('button', 'vault-pcard-action vault-pcard-plan-open', 'Open Plan tab');
+  fetch(`/api/projects/${pid}/page`, { credentials: 'same-origin' }).then(r => (r.ok ? r.json() : null)).then((v) => {
+    const plan = v?.plans[0];
+    if (!plan) return;
+    line.replaceChildren(el('span', '', `Plan (${plan.chat}): ${plan.title || 'Plan'} · ${plan.done}/${plan.total} done`));
+    const go = el('button', 'vault-pcard-action vault-pcard-plan-open', 'Open Work');
     go.type = 'button';
     go.addEventListener('click', (e) => {
       e.preventDefault();
-      const h = `#open=projects&id=${pid}&tab=plan`;
+      const h = `#open=projects&id=${pid}&tab=work`;
       if (window.location.hash === h) window.dispatchEvent(new HashChangeEvent('hashchange'));
       else window.location.hash = h;
     });

@@ -232,6 +232,7 @@ function _onKeyControl(e) {
   if (!ctl || ctl.disabled) return false;
   e.stopImmediatePropagation();
   e.preventDefault();
+  if (ctl.id === 'top-inbox' && window.messagesModule?.bellFromMessages()) return true;
   activate(ctl.dataset.windowKey);
   return true;
 }

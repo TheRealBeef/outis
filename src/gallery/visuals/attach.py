@@ -75,6 +75,14 @@ def held(part: Optional[Dict[str, Any]], e: Dict[str, Any]) -> bool:
     return (part is not None and str(part.get("std") or "").startswith("hand")) or bool(e.get("keep") or e.get("hang"))
 
 
+def turns_with(part: Optional[Dict[str, Any]], e: Dict[str, Any]) -> bool:
+    """A thing in a hand, mouth or beak faces its holder's way (mirrored when that turns round), unless the call's
+    own follow is "position"."""
+    if e.get("flight") or (e.get("follow_given") and e.get("follow") == "position"):
+        return False
+    return bool(e.get("keep") or e.get("hang")) or (grips(part) and point_for(part, e) in ("grip", "centre", "joint"))
+
+
 POINT_DEFAULTS = (("anything on a hand (held)", "grip"), ("a character rider", "top"), ("an element on a character part (cutout elements_back / "
                   "elements_front, storyboard blocks)", "centre"), ("a scene element on another element", "joint"))
 
@@ -120,7 +128,7 @@ def parse(raw: Any, where: str, ids: Optional[Iterable[str]], me: str = "", time
             if k in ("pair", "pair_state"):
                 continue
             if not (k == "fit_to" and "fit" in low):
-                low.setdefault(k, x)
+                low.setdefault(k, "grip" if k == "point" and hint.get("self") == "grip" else x)  # in the palm
         to = _snake(low.get("to") or "") if ids is not None else str(low.get("to") or "").strip()
         if not to or (ids is not None and to not in ids) or to == me:
             opts = [x for x in ids or () if x != me]
@@ -182,6 +190,11 @@ def parse(raw: Any, where: str, ids: Optional[Iterable[str]], me: str = "", time
                 else:
                     ev["fit"] = f
             ev["fit_to"] = _snake(low["fit_to"]) if low.get("fit_to") not in (None, "") else ""
+            own = {_KEY_ALIASES.get(_snake(k), _snake(k)) for k in it}
+            if ev["self"] in (None, "grip") and "self" not in own and _stands_on(ev, cast):
+                ev["self"], ev["stands"] = None, True
+                if ev["fit"] == "held" and "fit" not in own:
+                    ev["fit"] = None
             b = low.get("behind")
             ev["behind"] = b is True or _snake(b) in ("true", "yes", "on")
         out.append(ev)
@@ -232,14 +245,14 @@ def hint_of(rig: Dict[str, Any]) -> Dict[str, Any]:
 
 def self_part(rig: Dict[str, Any], ev: Dict[str, Any]) -> Optional[Dict[str, Any]]:
     """The rider part whose pivot lands on the attach point: ``self`` by id / std joint, else the rider's ``wear``
-    part, else its ``grip`` part; None = its ground point ("ground" asks for that)."""
+    part, else its ``grip`` part (not on a thing it ``stands`` on); None = its ground point ("ground" asks for that)."""
     name = ev.get("self")
     if name in ("ground", "feet", "base", "anchor"):
         return None
     if name:
         return find_part(rig, name)
     parts = {p["id"]: p for p in rig.get("parts") or []}
-    return parts.get("wear") or parts.get("grip")
+    return parts.get("wear") or (None if ev.get("stands") else parts.get("grip"))
 
 
 def _cm(rig: Dict[str, Any], longest: bool) -> Optional[float]:
@@ -320,6 +333,42 @@ def grips(part: Optional[Dict[str, Any]]) -> bool:
     return any(n.startswith(C.ATTACH_GRIP_PARTS) for n in names if n)
 
 
+def in_hand(rig: Dict[str, Any], hand: str) -> List[str]:
+    """What the rig's own drawing holds in its ``near`` / ``far`` hand (a staff, a club): the topmost parts."""
+    from src.gallery.visuals import aim as AIM
+    ends = {c[2] for c in AIM.arms(rig, hand)}
+    return [p["id"] for p in rig["parts"] if p.get("parent") in ends]
+
+
+def near_hand_free(rig: Dict[str, Any]) -> Optional[Dict[str, Any]]:
+    """The rig with what its drawing holds in the near hand (a staff, a club) in the far one instead, behind the
+    body; None where the near hand is empty already or the far one is full too."""
+    from src.gallery.visuals import aim as AIM
+    from src.gallery.visuals import assets as AS
+    own, far = in_hand(rig, "near"), AIM.arms(rig, "far")
+    if not own or not far or in_hand(rig, "far"):
+        return None
+    out = {k: x for k, x in rig.items() if not k.startswith("_") or k in ("_view", "_state", "_plan", "_tongue")}
+    out["parts"] = [dict(p) for p in rig["parts"]]
+    by_id = {p["id"]: p for p in out["parts"]}
+    to = by_id[far[0][2]]
+    for pid in own:
+        was = by_id[by_id[pid]["parent"]]
+        dz = float(to["z"]) - float(was["z"])
+        AS._shift_part(out, pid, to["joint"][0] - was["joint"][0], to["joint"][1] - was["joint"][1])
+        by_id[pid]["parent"] = to["id"]
+        moved = [pid]
+        for p in out["parts"]:
+            if p["parent"] in moved:
+                moved.append(p["id"])
+        for q in moved:
+            by_id[q]["z"] = float(by_id[q]["z"]) + dz
+        rest = [p for p in out["parts"] if p["id"] not in moved]
+        at = next(i for i, p in enumerate(rest) if p["id"] == to["id"]) + 1
+        out["parts"] = rest[:at] + [by_id[q] for q in moved] + rest[at:]
+    return out
+
+
 def hold_part(rig: Dict[str, Any], word: str) -> str:
     """The part a hold word names on ``rig`` (ATTACH_HOLD_WORDS): hand = its near hand, mouth = its muzzle / beak's
     part, grip = the hand when it has free hands, else the mouth; "" when it has none."""
@@ -333,6 +382,13 @@ def hold_part(rig: Dict[str, Any], word: str) -> str:
             return ""
     std = {str(p.get("std") or ""): p for p in rig.get("parts") or []}
     return AIM.muzzle_tip(rig)[0] if "head" in std else ""
+
+
+def _stands_on(ev: Dict[str, Any], cast: Optional[Dict[str, Any]]) -> bool:
+    """On top of a thing's body (a table, a box): it stands there on its own base, not hung by its grip."""
+    rig = getattr((cast or {}).get(ev["to"]), "rig", None) or {}
+    part = find_part(rig, ev["part"]) if rig.get("kind") in C.VERB_THING_KINDS else None
+    return part is not None and not part.get("parent") and point_for(part, ev) == "top"
 
 
 def _hold_word(ev: Dict[str, Any], chars: Any) -> None:
@@ -395,6 +451,28 @@ def grip_point(rig: Dict[str, Any], part: Dict[str, Any]) -> Tuple[float, float]
         tip = max(pts, key=lambda q: (q[0] - jx) * dx + (q[1] - jy) * dy)
         k = C.ATTACH_GRIP_SHARE
     return jx + (tip[0] - jx) * k, jy + (tip[1] - jy) * k
+
+
+def work_point(rig: Dict[str, Any], name: str, point: str, grip: Tuple[float, float],
+               pose: Optional[Dict[str, Any]] = None) -> Optional[Tuple[float, float]]:
+    """Where a held thing works (its rig at rest, or in ``pose``): the part named (``point`` on it, else its drawn point farthest from
+    ``grip``), else its first ATTACH_WORK_PARTS part, else the end farthest from the grip (the front one of
+    two about as far). None: no such part."""
+    from src.gallery.visuals import rigs as R
+    part = find_part(rig, name) if name else next((p for w in C.ATTACH_WORK_PARTS for p in rig["parts"]
+                                                   if p["id"] == w or p.get("std") == w), None)
+    if name and part is None:
+        return None
+    T0 = R.pose_transforms(rig, pose or {})
+    if part is not None and point:
+        return R.apply(T0[part["id"]], *part_point(rig, part, point))
+    pts = [R.apply(T0[p["id"]], *q) for p in ([part] if part is not None else rig["parts"])
+           for pp, _c in R._all_points(p["drawing"]) for q in pp]
+    if not pts:
+        return R.apply(T0[part["id"]], *part["joint"]) if part is not None else None
+    end = max(pts, key=lambda q: math.dist(q, grip))
+    front = max(pts, key=lambda q: q[0])  # held about its middle (a pot by its belly): the end in front
+    return front if math.dist(front, grip) >= C.ATTACH_WORK_FRONT_SHARE * math.dist(end, grip) else end
 
 
 def part_point(rig: Dict[str, Any], part: Dict[str, Any], point: str) -> Tuple[float, float]:

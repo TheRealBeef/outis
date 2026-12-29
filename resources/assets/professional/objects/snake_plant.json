@@ -1,0 +1,300 @@
+{
+ "name": "Snake plant",
+ "kind": "object",
+ "colours": {
+  "leaf": "#4a8560",
+  "edge": "#cfc777",
+  "pot": "#e9ebec",
+  "line": "#294436"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0.0,
+    0.0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -14.1,
+       -44.0
+      ],
+      [
+       -28.75,
+       -74.0
+      ],
+      [
+       -34,
+       -104
+      ],
+      [
+       -11.75,
+       -74.0
+      ],
+      [
+       -3.9000000000000004,
+       -44.0
+      ]
+     ],
+     "fill": "$leaf.shade",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       4.9,
+       -44.0
+      ],
+      [
+       12.75,
+       -71.0
+      ],
+      [
+       35,
+       -98
+      ],
+      [
+       29.75,
+       -71.0
+      ],
+      [
+       15.1,
+       -44.0
+      ]
+     ],
+     "fill": "$leaf.shade",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -2.3999999999999995,
+       -44.0
+      ],
+      [
+       -2.4000000000000004,
+       -92.0
+      ],
+      [
+       11,
+       -140
+      ],
+      [
+       15.6,
+       -92.0
+      ],
+      [
+       8.399999999999999,
+       -44.0
+      ]
+     ],
+     "fill": "$leaf.shade",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -11.399999999999999,
+       -44.0
+      ],
+      [
+       -18.15,
+       -84.0
+      ],
+      [
+       -13,
+       -124
+      ],
+      [
+       -0.15000000000000036,
+       -84.0
+      ],
+      [
+       -0.6000000000000005,
+       -44.0
+      ]
+     ],
+     "fill": "$leaf",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -7.98,
+       -46
+      ],
+      [
+       -11.13,
+       -84.0
+      ],
+      [
+       -12.23,
+       -104.16
+      ],
+      [
+       -7.17,
+       -84.0
+      ],
+      [
+       -4.02,
+       -46
+      ]
+     ],
+     "fill": "$edge",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       2.6000000000000005,
+       -44.0
+      ],
+      [
+       6.199999999999999,
+       -79.0
+      ],
+      [
+       24,
+       -114
+      ],
+      [
+       24.2,
+       -79.0
+      ],
+      [
+       13.399999999999999,
+       -44.0
+      ]
+     ],
+     "fill": "$leaf",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       6.02,
+       -46
+      ],
+      [
+       13.219999999999999,
+       -79.0
+      ],
+      [
+       22.24,
+       -95.75999999999999
+      ],
+      [
+       17.18,
+       -79.0
+      ],
+      [
+       9.98,
+       -46
+      ]
+     ],
+     "fill": "$edge",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -25,
+       -50
+      ],
+      [
+       25,
+       -50
+      ],
+      [
+       21,
+       0
+      ],
+      [
+       -21,
+       0
+      ]
+     ],
+     "fill": "$pot",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       15,
+       -49
+      ],
+      [
+       24,
+       -49
+      ],
+      [
+       20.4,
+       -1
+      ],
+      [
+       9,
+       -1
+      ]
+     ],
+     "fill": "$pot.shade",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  }
+ ],
+ "units": 2,
+ "line": {
+  "colour": "$line",
+  "width": 2
+ },
+ "asset": {
+  "style": "professional",
+  "group": "objects",
+  "subgroup": "household",
+  "kind": "object",
+  "template": "object_rigid",
+  "drawn": "front",
+  "tier": 2,
+  "id": "snake_plant",
+  "name": "snake plant",
+  "size_cm": {
+   "h": 75,
+   "w": 42,
+   "d": 30
+  },
+  "main": "leaf",
+  "tags": [
+   "snake plant",
+   "sansevieria",
+   "house plant",
+   "plant",
+   "pot",
+   "office",
+   "fixture"
+  ],
+  "aliases": [
+   "sansevieria",
+   "sword plant"
+  ]
+ },
+ "description": "Professional snake plant: five upright green sword leaves with pale yellow streaks in a white pot. Room furniture: a floor slot, by a desk or a door.",
+ "views": {
+  "front": {}
+ }
+}

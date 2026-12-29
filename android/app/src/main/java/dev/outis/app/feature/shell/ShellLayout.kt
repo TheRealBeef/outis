@@ -51,7 +51,7 @@ import kotlinx.serialization.json.intOrNull
 import kotlinx.serialization.json.put
 
 /**
- * The More list's order and hidden windows (the web's rail order, static/js/ui/window/railLayout.js `_menuFor` Move up /
+ * The More list's order and hidden windows (the web's rail order, static/js/ui/window/stripeOrder.js `_menuFor` Move up /
  * Move down / Reset, and Appearance visibility, static/js/ui/window/uiVisibility.js). Hidden windows sync through the
  * phone's own visibility profile, the server pref `ui_visibility_mobile` `{key: false}` (src/constants.py
  * APP_SYNC_PREF_TYPES, src/settings/routes/prefs.py:187-206); the order is this phone's (ShellPrefs `more_order`).

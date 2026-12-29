@@ -1,0 +1,244 @@
+{
+ "name": "Exit sign",
+ "kind": "object",
+ "colours": {
+  "box": "#35b56a",
+  "letter": "#ffffff",
+  "metal": "#8f9ba7",
+  "line": "#1c4a33"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0.0,
+    0.0
+   ],
+   "shapes": [
+    {
+     "shape": "rect",
+     "x": -70.0,
+     "y": -119,
+     "w": 8,
+     "h": 33,
+     "r": 3.0,
+     "fill": "$metal"
+    },
+    {
+     "shape": "rect",
+     "x": 62.0,
+     "y": -119,
+     "w": 8,
+     "h": 33,
+     "r": 3.0,
+     "fill": "$metal"
+    },
+    {
+     "shape": "rect",
+     "x": -110.0,
+     "y": -92,
+     "w": 220,
+     "h": 92,
+     "r": 16,
+     "fill": "$box"
+    },
+    {
+     "shape": "rect",
+     "x": -102.0,
+     "y": -16,
+     "w": 204,
+     "h": 9,
+     "r": 4,
+     "fill": "$box.shade",
+     "stroke": "none"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  },
+  {
+   "id": "letters",
+   "joint": [
+    0.0,
+    -46.0
+   ],
+   "shapes": [
+    {
+     "shape": "capsule",
+     "a": [
+      -70.5,
+      -65.0
+     ],
+     "b": [
+      -70.5,
+      -27.0
+     ],
+     "r": 6.0,
+     "r2": 6.0,
+     "fill": "$letter",
+     "stroke": "none"
+    },
+    {
+     "shape": "capsule",
+     "a": [
+      -70.5,
+      -65.0
+     ],
+     "b": [
+      -50.5,
+      -65.0
+     ],
+     "r": 6.0,
+     "r2": 6.0,
+     "fill": "$letter",
+     "stroke": "none"
+    },
+    {
+     "shape": "capsule",
+     "a": [
+      -70.5,
+      -46.0
+     ],
+     "b": [
+      -56.260000000000005,
+      -46.0
+     ],
+     "r": 6.0,
+     "r2": 6.0,
+     "fill": "$letter",
+     "stroke": "none"
+    },
+    {
+     "shape": "capsule",
+     "a": [
+      -70.5,
+      -27.0
+     ],
+     "b": [
+      -50.5,
+      -27.0
+     ],
+     "r": 6.0,
+     "r2": 6.0,
+     "fill": "$letter",
+     "stroke": "none"
+    },
+    {
+     "shape": "capsule",
+     "a": [
+      -23.5,
+      -65.0
+     ],
+     "b": [
+      -3.5,
+      -27.0
+     ],
+     "r": 6.0,
+     "r2": 6.0,
+     "fill": "$letter",
+     "stroke": "none"
+    },
+    {
+     "shape": "capsule",
+     "a": [
+      -3.5,
+      -65.0
+     ],
+     "b": [
+      -23.5,
+      -27.0
+     ],
+     "r": 6.0,
+     "r2": 6.0,
+     "fill": "$letter",
+     "stroke": "none"
+    },
+    {
+     "shape": "capsule",
+     "a": [
+      23.5,
+      -65.0
+     ],
+     "b": [
+      23.5,
+      -27.0
+     ],
+     "r": 6.0,
+     "r2": 6.0,
+     "fill": "$letter",
+     "stroke": "none"
+    },
+    {
+     "shape": "capsule",
+     "a": [
+      50.5,
+      -65.0
+     ],
+     "b": [
+      70.5,
+      -65.0
+     ],
+     "r": 6.0,
+     "r2": 6.0,
+     "fill": "$letter",
+     "stroke": "none"
+    },
+    {
+     "shape": "capsule",
+     "a": [
+      60.5,
+      -65.0
+     ],
+     "b": [
+      60.5,
+      -27.0
+     ],
+     "r": 6.0,
+     "r2": 6.0,
+     "fill": "$letter",
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": 1
+  }
+ ],
+ "units": 2,
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "rounded",
+  "id": "exit_sign",
+  "name": "exit sign",
+  "group": "objects",
+  "subgroup": "household",
+  "tags": [
+   "exit sign",
+   "exit",
+   "way out",
+   "emergency exit",
+   "fire exit",
+   "fixture"
+  ],
+  "kind": "object",
+  "template": "object_rigid",
+  "size_cm": {
+   "h": 26,
+   "w": 48,
+   "d": 8
+  },
+  "drawn": "front",
+  "main": "box",
+  "tier": 2,
+  "aliases": [
+   "emergency exit sign",
+   "fire exit sign"
+  ]
+ },
+ "views": {
+  "front": {}
+ },
+ "description": "Rounded exit sign seen front-on: a green lit box with white EXIT letters on two short rods from the ceiling. Room fixture: the ceiling slot."
+}

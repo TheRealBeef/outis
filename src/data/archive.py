@@ -1378,7 +1378,7 @@ def restore(arc: Archive, *, area_ids: Iterable[str], modes: Optional[Dict[str, 
     with _raw_db() as raw:
         have = existing_tables(raw)
         try:
-            raw.cursor().execute("BEGIN")
+            raw.cursor().execute("BEGIN IMMEDIATE")
             reindex_chats = _pause_chat_index(raw, chosen, modes, have)
             for a in chosen:
                 mode = modes.get(a.id, "replace")
@@ -1395,6 +1395,8 @@ def restore(arc: Archive, *, area_ids: Iterable[str], modes: Optional[Dict[str, 
         except BaseException:
             raw.rollback()
             raise
+    from core import private_chats
+    private_chats.load()
     if reindex_chats:
         say("Chats: search index")
         import core.database as database

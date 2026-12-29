@@ -20,7 +20,7 @@ data class QuestionAnswerItem(val id: String, val question: String, val answer: 
 
 data class QuestionAnswers(val skip: Boolean, val items: List<QuestionAnswerItem>) {
     val head: String get() = when {
-        skip -> if (items.isNotEmpty()) "Skipped the questions: the asker goes on its assumptions" else "Dismissed the question"
+        skip -> if (items.isNotEmpty()) "Skipped the questions: the asker goes on its assumptions" else "Skipped the question"
         items.size > 1 -> "Answered the questions"
         else -> "Answered"
     }

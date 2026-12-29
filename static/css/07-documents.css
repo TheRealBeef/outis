@@ -54,8 +54,8 @@
 .lk .doclib-card-titlerow { display: flex; align-items: center; gap: calc(6px * var(--space-scale)); min-width: 0; }
 .lk .doclib-card-titlerow .memory-item-title { display: block; flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .lk .doclib-card-titlerow .doclib-card-ver { min-width: 0; }
-.doclib-card-lang-icon { vertical-align: -2px; margin-right: var(--space-1); opacity: 0.55; flex-shrink: 0; color: currentColor; }
-.lk .doclib-card .memory-item-meta { display: flex; align-items: center; flex-wrap: wrap; gap: calc(6px * var(--space-scale)); margin-top: 2px; font-size: var(--text-xs); opacity: 0.75; }
+.doclib-card-lang-icon { vertical-align: -2px; margin-right: var(--space-1); opacity: max(0.55, var(--icon-min)); flex-shrink: 0; color: currentColor; }
+.lk .doclib-card .memory-item-meta { display: flex; align-items: center; flex-wrap: wrap; gap: calc(6px * var(--space-scale)); margin-top: 2px; font-size: var(--text-xs); opacity: max(0.75, var(--dim-min)); }
 .doclib-meta-sep { opacity: 0.5; }
 .doclib-docs-panel, #doclib-panel-wiki { padding-left: 0 !important; padding-right: 0 !important; padding-bottom: 0 !important; }
 .doclib-docs-panel .lk-slot > .libfolders { margin: 0 calc(14px * var(--space-scale)) calc(6px * var(--space-scale)); }
@@ -375,7 +375,7 @@
   width: 14px;
   height: 14px;
   line-height: 0;
-  opacity: 0.3;
+  opacity: max(0.3, var(--icon-min));
   transform: rotate(0deg);
   transition: transform 0.2s ease, opacity 0.15s;
 }
@@ -500,12 +500,12 @@
 .lib-ovf-count { margin-left: auto; padding-left: var(--space-3); opacity: 0.6; font-variant-numeric: tabular-nums; }
 .lib-ovf-row { display: flex; align-items: center; flex: 0 0 auto; }
 .lib-ovf-row > .lib-ovf-item { flex: 1 1 auto; min-width: 0; }
-.lib-ovf-x { display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto; width: 24px; height: 24px; padding: 0; border: none; border-radius: calc(6px * var(--radius-scale)); background: none; color: var(--fg); opacity: 0.6; cursor: pointer; }
+.lib-ovf-x { display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto; width: 24px; height: 24px; padding: 0; border: none; border-radius: calc(6px * var(--radius-scale)); background: none; color: var(--fg); opacity: max(0.6, var(--dim-min)); cursor: pointer; }
 .lib-ovf-x:hover { opacity: 1; background: color-mix(in srgb, var(--fg) 8%, transparent); }
 .lib-ovf-item { flex: 0 0 auto; }
 
 .lib-empty { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--space-3); }
-.lib-empty-icon { display: inline-flex; opacity: 0.6; }
+.lib-empty-icon { display: inline-flex; opacity: max(0.6, var(--icon-min)); }
 .lib-empty-action { font-style: normal; }
 .lib-empty-row { list-style: none; }
 .doclib-empty.lib-empty-compact { padding: var(--space-4) var(--space-3); }
@@ -546,7 +546,7 @@
 }
 .doc-host-header[hidden] { display: none; }
 .doc-host-title { font-weight: 600; min-width: 0; }
-.doc-host-where { opacity: 0.75; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; flex: 1; font-size: var(--text-xs); }
+.doc-host-where { opacity: max(0.75, var(--dim-min)); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; flex: 1; font-size: var(--text-xs); }
 .doc-host-chat-btn,
 .doc-host-wiki-btn { gap: var(--space-2); white-space: nowrap; flex-shrink: 0; }
 .doc-host-chat-btn span,

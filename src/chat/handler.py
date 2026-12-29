@@ -6,6 +6,8 @@ from typing import Dict, List, Optional, Any
 
 from fastapi import HTTPException
 
+from core import private_chats
+
 from src.constants import (
     MAX_CONTEXT_MESSAGES,
     DEFAULT_TEMPERATURE,
@@ -250,7 +252,7 @@ class ChatHandler:
                                 analyze_image_with_vl_result, file_info["path"], owner=owner)
                             vl_desc = vl_result.get("text", "")
                             vl_model = vl_result.get("model", "")
-                            if vl_desc and not vl_desc.startswith("["):
+                            if vl_desc and not vl_desc.startswith("[") and not private_chats.private_work():
                                 try:
                                     os.makedirs(os.path.join(UPLOAD_DIR, ".vision"), exist_ok=True)
                                     with open(_vcache, "w", encoding="utf-8") as _vf:

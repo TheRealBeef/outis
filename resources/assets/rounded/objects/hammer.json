@@ -56,8 +56,19 @@
    ],
    "parent": "body",
    "z": 1
+  },
+  {
+   "id": "grip",
+   "shapes": [],
+   "parent": "body",
+   "z": 1,
+   "joint": [
+    -36.89,
+    -28.29
+   ]
   }
  ],
+ "units": 2,
  "line": {
   "colour": "$line",
   "width": 3
@@ -92,8 +103,12 @@
   "tier": 1,
   "aliases": [
    "claw hammer"
-  ]
+  ],
+  "wear": {
+   "part": "hand_r",
+   "point": "centre",
+   "self": "grip"
+  }
  },
- "description": "Rounded claw hammer leaning at 45 degrees, grip end on the ground: chunky pill handle and a soft rounded head with a fat horn claw; light-brown wooden handle, grey steel head.",
- "units": 2
+ "description": "Rounded claw hammer leaning at 45 degrees, grip end on the ground: chunky pill handle and a soft rounded head with a fat horn claw; light-brown wooden handle, grey steel head. Holdable: attach {\"to\": \"<person>\"} puts it in the hand (asset.wear: its drawing-less grip part on the hand_r centre; attach keys given override it: part hand_l, fit, behind ...); front view on a front-facing person. Standalone it keeps its own drawing."
 }

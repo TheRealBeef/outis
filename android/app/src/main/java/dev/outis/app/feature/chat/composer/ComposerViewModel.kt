@@ -72,15 +72,15 @@ data class ComposerState(
     val grants: List<Triple<String, String, Boolean>> = emptyList(),
     val personas: List<Persona> = emptyList(),
     val personaId: String? = null,
-    /** The Plan control (auto / plan / autoplan / goal), remembered per chat in [ComposerViewModel]'s [PlanMemory]. */
-    val planState: PlanState = PlanState.AUTO,
+    /** What this chat does ([ChatTypeView]), remembered per chat in [ComposerViewModel]'s [PlanMemory]. */
+    val chatType: ChatTypeView = ChatTypeView(),
     val routes: List<ModelRoute> = emptyList(),
     val routesLoading: Boolean = false,
     val routesError: String? = null,
     val model: ModelPick? = null,
     val modelPicked: Boolean = false,
     val thinking: String = "",
-    val toggles: ComposerStore.Toggles = ComposerStore.Toggles(true, false, true, false),
+    val toggles: ComposerStore.Toggles = ComposerStore.Toggles(true, false, true),
     val privileges: Privileges = Privileges(),
     val workspace: String = "",
     val queue: SteerQueueState = SteerQueueState(),
@@ -110,17 +110,19 @@ data class ComposerState(
     val visionMaxSide: Int = 0,
 ) {
     val persona: Persona? get() = personas.firstOrNull { it.id == personaId }
-    val agentMode: Boolean get() = persona?.agent ?: true
+    val nobody: Boolean get() = IncognitoChats.contains(sessionId)
+    /** What a Nobody chat has (web chatType.js `nobodyTools`). */
+    val nobodyTools: String get() = if (web) "web only" else "no tools"
+    val agentMode: Boolean get() = !nobody && (persona?.agent ?: true)
     val planLocked: Boolean get() = persona?.planLocked == true
     val web: Boolean get() = if (agentMode) toggles.webAgent else toggles.webChat
     val commands: List<SlashCommand> get() = SlashCommands.builtIn + skills
     val shellOn: Boolean get() = toggles.shell && agentMode && privileges.bash
-    val researchOn: Boolean get() = toggles.research && privileges.research
-    /** The tool toggles that are on, as (id, label) chips: Web, Shell, Research, Workspace. */
+    val planState: PlanState get() = chatType.state
+    /** The tool toggles that are on, as (id, label) chips: Web, Shell, Workspace. */
     val toolChips: List<Pair<String, String>> get() = listOfNotNull(
         ("web" to "Web").takeIf { web },
         ("shell" to "Shell").takeIf { shellOn },
-        ("research" to "Research").takeIf { researchOn },
         workspace.takeIf { it.isNotBlank() }?.let { "workspace" to "Workspace: " + it.trimEnd('/').substringAfterLast('/').ifBlank { it } },
     )
     val chips: List<Chip> get() = ChipStrip.build(
@@ -161,11 +163,9 @@ class ComposerViewModel(private val c: AppContainer, context: Context) : ViewMod
             pullServerPrefs()
         }
         viewModelScope.launch {
-            PlanEvents.approved.collect { sid ->
-                planMemory.planApproved(sid)
-                if (st().sessionId == sid && st().planState == PlanState.PLAN && !st().planLocked) _state.update { it.copy(planState = PlanState.AUTO) }
-            }
+            ChatTypes.snapshots.collect { snap -> if (snap.at > typeEditedAt && !typeSaving && typeUnsaved != snap.sessionId) adoptType(snap.sessionId, snap.view) }
         }
+        viewModelScope.launch { ChatTypes.changed.collect { sid -> soft { api.planState(sid) }?.let { adoptType(sid, it) } } }
         viewModelScope.launch {
             ComposerPrefill.requests.collect { (sid, text) -> pendingText = sid to text; applyPrefill() }
         }
@@ -181,6 +181,7 @@ class ComposerViewModel(private val c: AppContainer, context: Context) : ViewMod
             }
         }
         viewModelScope.launch { ComposerRefs.pending.collect { if (it.isNotEmpty()) applyPrefill() } }
+        viewModelScope.launch { dev.outis.app.feature.chat.list.RefusedSends.events.collect { (sid, msg) -> giveBack(sid, msg) } }
         loadServerFacts()
     }
 
@@ -242,7 +243,7 @@ class ComposerViewModel(private val c: AppContainer, context: Context) : ViewMod
             if (v != null) attempt { apply(v) } else if (r.isSuccess) local()?.let { serverPrefs.putSoft(key, it) }
         }
         pull(ServerPrefs.TOOL_TOGGLES, { SyncPrefShapes.mergeToggles(null, st().toggles.sync()) }) { el ->
-            val t = SyncPrefShapes.toggles(el, st().toggles.sync()).let { ComposerStore.Toggles(it.webAgent, it.webChat, it.shell, it.research) }
+            val t = SyncPrefShapes.toggles(el, st().toggles.sync()).let { ComposerStore.Toggles(it.webAgent, it.webChat, it.shell) }
             store.setToggles(t)
             _state.update { it.copy(toggles = t) }
         }
@@ -258,7 +259,7 @@ class ComposerViewModel(private val c: AppContainer, context: Context) : ViewMod
         }
     }
 
-    private fun ComposerStore.Toggles.sync() = SyncPrefShapes.Toggles(webAgent, webChat, shell, research)
+    private fun ComposerStore.Toggles.sync() = SyncPrefShapes.Toggles(webAgent, webChat, shell)
 
     private suspend fun <T> soft(block: suspend () -> T): T? = try { block() } catch (e: CancellationException) { throw e } catch (e: Exception) { null }
 
@@ -313,7 +314,7 @@ class ComposerViewModel(private val c: AppContainer, context: Context) : ViewMod
             it.copy(sessionId = sessionId, field = TextFieldValue(""), armed = null, mentions = emptyList(), popup = null, refs = emptyList(),
                 pins = emptyList(), uploads = emptyList(), lookout = emptyList(), loops = emptyList(), grants = emptyList(), queue = SteerQueueState(),
                 model = null, modelPicked = false, thinking = "", notice = null, picker = null,
-                planState = planMemory.get(sessionId) ?: PlanState.AUTO)
+                chatType = planMemory.get(sessionId) ?: ChatTypeView())
         }
         viewModelScope.launch {
             val d = store.draft(sessionId ?: "new")
@@ -349,17 +350,17 @@ class ComposerViewModel(private val c: AppContainer, context: Context) : ViewMod
     private fun loadPersonas(sid: String?) {
         viewModelScope.launch {
             val before = planMemory.get(sid)
-            val server = if (sid != null) async { soft { api.planState(sid) } } else null
+            val server = async { soft { api.planState(sid.orEmpty()) } }
             val list = soft { api.personas(sid) } ?: return@launch
-            val stored = server?.await()
+            val stored = server.await()
             if (_state.value.sessionId != sid && sid != null) return@launch
             val want = if (sid == null) dev.outis.app.feature.shell.ChatNav.personaOnOpen.value else null
             val pick = want ?: (list.current ?: list.default)?.removePrefix("persona:")
             val p = list.personas.firstOrNull { it.id == pick } ?: list.personas.firstOrNull()
             val plan = PlanRules.onLoad(p, PlanRules.loaded(before, planMemory.get(sid), stored), newChat = sid == null)
-            if (p?.planLocked != true) planMemory.put(sid, plan)
+            if (p?.planLocked != true || plan.running) planMemory.put(sid, plan)
             _state.update {
-                it.copy(personas = list.personas, personaId = p?.id, planState = plan)
+                it.copy(personas = list.personas, personaId = p?.id, chatType = plan)
             }
         }
     }
@@ -411,6 +412,7 @@ class ComposerViewModel(private val c: AppContainer, context: Context) : ViewMod
     private fun saveDraftSoon() {
         val key = _state.value.sessionId ?: "new"
         draftJob?.cancel()
+        if (IncognitoChats.contains(key)) return
         pendingDraft = key to _state.value.field.text
         draftJob = viewModelScope.launch {
             delay(400)
@@ -629,7 +631,6 @@ class ComposerViewModel(private val c: AppContainer, context: Context) : ViewMod
             ChipKind.TOOL -> when (chip.itemId) {
                 "web" -> if (s.web) toggleWeb()
                 "shell" -> if (s.shellOn) toggleShell()
-                "research" -> if (s.researchOn) toggleResearch()
                 "workspace" -> clearWorkspace()
             }
             ChipKind.OVERRIDES -> saveInject(false, s.inject.second, s.inject.third)
@@ -669,9 +670,9 @@ class ComposerViewModel(private val c: AppContainer, context: Context) : ViewMod
         val s = _state.value
         if (p.id == s.personaId) return
         val prevId = s.personaId
-        val planNow = PlanRules.onPick(p, s.planState)
+        val planNow = if (s.chatType.running) s.planState else PlanRules.onPick(s.persona, p, s.planState)
         _state.update { it.copy(personaId = p.id) }
-        putPlan(planNow, save = planNow != s.planState)
+        if (planNow != s.planState) putType(s.chatType.copy(state = planNow))
         onAgentMode(p.agent)
         val hint = if (s.planState != PlanState.PLAN && planNow == PlanState.PLAN) "${p.name} plans first" else null
         val sid = s.sessionId ?: run { hint?.let { say(it) }; return }
@@ -698,28 +699,77 @@ class ComposerViewModel(private val c: AppContainer, context: Context) : ViewMod
 
     private fun st() = _state.value
 
-    /** The Plan pill's tap: auto -> plan -> autoplan -> goal -> auto (a locked persona stays on plan). */
-    fun cyclePlan() {
-        if (st().planLocked) { say("${st().persona?.name ?: "This persona"} always plans first."); return }
-        if (!st().privileges.agent) { say("Plan needs the agent, which this account can't use."); return }
-        putPlan(PlanRules.onTap(st().planState, locked = false))
+    /** When the user last changed the type here (elapsed ms), whether that change is on its way, and the chat whose change the server missed. */
+    private var typeEditedAt = 0L
+    private var typeSaving = false
+    private var typeUnsaved: String? = null
+
+    private fun adoptType(sid: String, v: ChatTypeView) {
+        val shown = if (st().sessionId == sid) PlanRules.onLoad(st().persona, v, newChat = false) else v
+        planMemory.put(sid, v)
+        _state.update { if (it.sessionId == sid) it.copy(chatType = shown) else it }
     }
 
-    /** The chat's goal ended (met, stopped, out of turns): Goal goes back to Auto here; the server reset its own copy. */
-    fun goalEnded() { if (st().planState == PlanState.GOAL) putPlan(PlanState.AUTO, save = false) }
+    /** Why the type can't become [to] here, or null. */
+    private fun typeBlocked(to: PlanState?): String? {
+        val s = st()
+        return when {
+            s.chatType.running -> "A goal is running here; Stop ends it"
+            to != null && IncognitoChats.contains(s.sessionId) && PlanRules.privateRefusal(to) != null -> PlanRules.privateRefusal(to)
+            s.planLocked && to != PlanState.PLAN -> "${s.persona?.name ?: "This persona"} always plans first."
+            !s.privileges.agent && (to == PlanState.PLAN || to == PlanState.GOAL) -> "${to.label} needs the agent, which this account can't use."
+            !s.privileges.research && to == PlanState.RESEARCH -> "Research is switched off for this account."
+            else -> null
+        }
+    }
 
-    /** Sets the Plan state (the persona sheet's choice, `/plan`); a locked persona keeps plan. */
-    fun setPlanState(ps: PlanState) { if (!st().planLocked) putPlan(ps) }
+    /** The composer swipe: the next type. */
+    fun stepType(back: Boolean = false) {
+        if (IncognitoChats.contains(st().sessionId)) { say(PlanRules.privateRefusal(PlanState.ASK)!!); return }
+        val list = PlanRules.types(st().privileges.research)
+        var next = PlanRules.next(st().planState, st().privileges.research, back)
+        repeat(list.size) { if (typeBlocked(next) != null && !st().chatType.running && !st().planLocked) next = PlanRules.next(next, st().privileges.research, back) }
+        if (setType(next)) say("${next.label}: ${next.about}")
+    }
 
-    /**
-     * The user changed the Plan state: local state, the per-chat cache and, for an existing chat,
-     * `PUT /api/plans/state` (fire-and-forget; a failure is ignored, the next send carries it).
-     */
-    private fun putPlan(ps: PlanState, save: Boolean = true) {
-        _state.update { it.copy(planState = ps) }
+    /** Picks what this chat does; [approval]: who approves its plans. A running goal stays: only Stop ends it. */
+    fun setType(to: PlanState, approval: String? = null): Boolean {
+        typeBlocked(to)?.let { say(it); return false }
+        val now = st().chatType
+        putType(now.copy(state = to, approval = approval ?: now.approval, approvalSet = now.approvalSet || approval != null), approval)
+        return true
+    }
+
+    /** The user's change: shown at once, kept per chat, and for an existing chat saved (a missed save goes with the next send). */
+    private fun putType(v: ChatTypeView, approval: String? = null) {
         val sid = st().sessionId
-        planMemory.put(sid, ps)
-        if (save && sid != null) viewModelScope.launch { soft { api.setPlanState(sid, ps) } }
+        _state.update { it.copy(chatType = v) }
+        planMemory.put(sid, v)
+        val at = maxOf(android.os.SystemClock.elapsedRealtime(), typeEditedAt + 1)
+        typeEditedAt = at
+        if (sid == null) return
+        typeSaving = true
+        typeUnsaved = null
+        viewModelScope.launch {
+            val saved = soft { api.setPlanState(sid, v.state, approval) }
+            if (at != typeEditedAt) return@launch
+            typeSaving = false
+            if (saved != null) adoptType(sid, saved) else typeUnsaved = sid
+        }
+    }
+
+    /** Pause / Continue / Stop of the running goal, the Goal tab's own calls. */
+    fun goalAction(what: String) {
+        val sid = st().sessionId ?: return
+        val d = dev.outis.app.feature.chat.drawer.DrawerApi(c.api)
+        viewModelScope.launch {
+            when (what) {
+                "pause" -> if (guarded("Not paused") { d.pauseGoal(sid) }) say("Goal paused: the answer being written still ends, its helpers hold")
+                "resume" -> if (guarded("Could not continue") { d.resumeChat(sid) }) say("The goal goes on")
+                "stop" -> if (guarded("Could not stop the goal") { d.stopGoal(sid) }) say("Goal stopped")
+            }
+            ChatTypes.changed.tryEmit(sid)
+        }
     }
 
     fun toggleWeb() {
@@ -732,14 +782,8 @@ class ComposerViewModel(private val c: AppContainer, context: Context) : ViewMod
     fun toggleShell() {
         val s = st()
         if (!s.privileges.bash) { say("Shell is switched off for this account."); return }
-        if (!s.agentMode) { say("Shell is an agent tool; pick an agent persona."); return }
+        if (!s.agentMode) { say(if (s.nobody) "Not in a Nobody chat: only Web." else "Shell is an agent tool; pick an agent persona."); return }
         saveToggles(s.toggles.copy(shell = !s.toggles.shell))
-    }
-
-    fun toggleResearch() {
-        val s = st()
-        if (!s.privileges.research) { say("Research is switched off for this account."); return }
-        saveToggles(s.toggles.copy(research = !s.toggles.research))
     }
 
     private fun saveToggles(t: ComposerStore.Toggles) {
@@ -1057,6 +1101,13 @@ class ComposerViewModel(private val c: AppContainer, context: Context) : ViewMod
             if (text.isEmpty()) return
             if (s.uploads.isNotEmpty()) { say("Finish the current response before queueing messages with attachments."); return }
             val sid = s.sessionId ?: return
+            // A command is never for the agent: it runs now, or stays in the box
+            val hit = if (text.startsWith("/") && s.mentions.isEmpty()) SlashCommands.resolve(s.commands, text) else null
+            if (hit != null) {
+                val sends = hit.first.action is SlashAction.Skill || (hit.first.action as? SlashAction.Native)?.what in SENDING_COMMANDS
+                if (sends) say("An answer is still running; stop it first.") else runCommand(hit.first, hit.second, onSend, onOpenFeature, onOpenWeb, host)
+                return
+            }
             clearText()
             viewModelScope.launch {
                 try {
@@ -1122,23 +1173,16 @@ class ComposerViewModel(private val c: AppContainer, context: Context) : ViewMod
                     val (kind, q) = Triggers.parseAttach("/attach $arg") ?: ("note" to "")
                     clearText(); openPicker(kind, q)
                 }
-                NativeCmd.PLAN, NativeCmd.GOAL -> {
-                    val (ps, request) = (if (a.what == NativeCmd.GOAL) PlanState.GOAL to arg.trim() else PlanRules.parseArg(arg))
-                        ?: run { say(PlanRules.USAGE); return }
-                    if (st().planLocked && ps != PlanState.PLAN) { say("${st().persona?.name ?: "This persona"} always plans first."); return }
-                    if (ps != PlanState.AUTO && !st().privileges.agent) { say("Plan needs the agent, which this account can't use."); return }
-                    setPlanState(ps)
-                    if (request.isEmpty()) {
-                        clearText()
-                        say(
-                            when (ps) {
-                                PlanState.PLAN -> "Plan first: your next message gets a plan to approve before anything changes."
-                                PlanState.AUTOPLAN -> "Automatic planning: every message is planned first; auto-review approves the plan and it runs on by itself."
-                                PlanState.GOAL -> "Goal: your next message is the goal; the chat keeps working turn after turn until a checker confirms it is met."
-                                PlanState.AUTO -> "Plan: the agent decides whether to propose a plan."
-                            },
-                        )
-                    } else { setText(request); send(onSend) }
+                NativeCmd.PLAN, NativeCmd.ASK, NativeCmd.GOAL, NativeCmd.RESEARCH -> {
+                    val (type, request) = when (a.what) {
+                        NativeCmd.ASK -> PlanState.ASK to arg.trim()
+                        NativeCmd.GOAL -> PlanState.GOAL to arg.trim()
+                        NativeCmd.RESEARCH -> PlanState.RESEARCH to arg.trim()
+                        else -> PlanRules.parseArg(arg)
+                    }
+                    if (!setType(type)) return
+                    if (request.isEmpty()) { clearText(); say(PlanRules.said(type)) }
+                    else { setText(request); send(onSend) }
                 }
                 NativeCmd.SEARCH -> {
                     if (arg.isEmpty()) { say("Usage: /search query"); return }
@@ -1147,11 +1191,10 @@ class ComposerViewModel(private val c: AppContainer, context: Context) : ViewMod
                 }
                 NativeCmd.TOGGLE_WEB -> { clearText(); if (wants(arg, st().web)) toggleWeb(); say("Web: " + onOff(st().web)) }
                 NativeCmd.TOGGLE_SHELL -> { clearText(); val b = st().shellOn; if (wants(arg, b)) toggleShell(); if (st().shellOn != b || !wants(arg, b)) say("Bash: " + onOff(st().shellOn)) }
-                NativeCmd.TOGGLE_RESEARCH -> { clearText(); val b = st().researchOn; if (wants(arg, b)) toggleResearch(); if (st().researchOn != b || !wants(arg, b)) say("Research: " + onOff(st().researchOn)) }
                 NativeCmd.TOGGLE_SHOW -> {
                     clearText()
                     val x = st()
-                    say("Toggles: web ${onOff(x.web)} · bash ${onOff(x.shellOn)} · research ${onOff(x.researchOn)}")
+                    say("Toggles: web ${onOff(x.web)} · bash ${onOff(x.shellOn)}")
                 }
                 NativeCmd.MODEL -> {
                     clearText()
@@ -1722,7 +1765,8 @@ class ComposerViewModel(private val c: AppContainer, context: Context) : ViewMod
     }
 
     /** A chat wizard's kickoff, sent at once in its new chat (chatWizard.js:143 `sendKeepingDraft`). */
-    fun sendKickoff(text: String, onSend: (TurnRequest) -> Unit) {
+    fun sendKickoff(text: String, onSend: (TurnRequest) -> Unit, goal: Boolean = false) {
+        if (goal && st().planState != PlanState.GOAL) setType(PlanState.GOAL)
         setText(text)
         send(onSend)
     }
@@ -1881,7 +1925,7 @@ class ComposerViewModel(private val c: AppContainer, context: Context) : ViewMod
             personaId = s.personaId,
             agentMode = s.agentMode,
             planState = s.planState,
-            toggles = ToolToggles(web = s.web, shell = s.toggles.shell, research = s.toggles.research),
+            toggles = ToolToggles(web = s.web, shell = s.toggles.shell),
             privileges = s.privileges,
             incognito = IncognitoChats.contains(s.sessionId),
             workspace = s.workspace,
@@ -1896,6 +1940,8 @@ class ComposerViewModel(private val c: AppContainer, context: Context) : ViewMod
             message = message,
             agentMode = TurnFields.effectiveAgent(inputs),
             planState = TurnFields.effectivePlan(inputs),
+            typeStored = s.sessionId != null && !typeSaving && typeUnsaved != s.sessionId,
+            newApproval = s.chatType.approval.takeIf { s.sessionId == null && s.chatType.approvalSet },
             attachmentIds = if (withChips) s.uploads.mapNotNull { it.id } else emptyList(),
             fields = TurnFields.build(inputs) +
                 (if (withChips) s.uploads.filter { it.key in s.fullSize && canSendFull(it) }.mapNotNull { it.id }
@@ -1943,7 +1989,7 @@ class ComposerViewModel(private val c: AppContainer, context: Context) : ViewMod
         }
     }
 
-    /** true = the screen holds this send (project run paused / ended); the box keeps it until [clearHeldSend]. */
+    /** true = the screen holds this send (an ended run); the box keeps it until [clearHeldSend]. */
     var holdSend: ((TurnRequest) -> Boolean)? = null
 
     /** A held send went out (an option picked and it succeeded): clear the box as a normal send does. */
@@ -1954,12 +2000,38 @@ class ComposerViewModel(private val c: AppContainer, context: Context) : ViewMod
         val text = Mentions.expand(s.field.text, s.mentions).trim()
         val req = buildRequest(text)
         if (holdSend?.invoke(req) == true) return
+        lastSent = req.message.trim() to s
         onSend(req)
         afterSend(s)
     }
 
+    /** The last message and the box it came from, in memory only. */
+    private var lastSent: Pair<String, ComposerState>? = null
+
+    /** A message that was not sent goes back into the box, above anything typed since, or to the draft of its own chat. */
+    private fun giveBack(sid: String, msg: String) {
+        val was = lastSent?.takeIf { it.first == msg }?.second
+        if (was != null) lastSent = null
+        val now = st()
+        val sameBox = now.sessionId.orEmpty() == sid || (now.sessionId == null && was != null && was.sessionId == null)
+        if (!sameBox) {
+            c.appScope.launch { store.setDraft(sid.ifEmpty { "new" }, SteerQueueState.intoComposer(listOf(SteerItem("x", msg)), store.draft(sid.ifEmpty { "new" }))) }
+            return
+        }
+        if (was != null) _state.update { s ->
+            s.copy(refs = (was.refs + s.refs).distinct(), uploads = (was.uploads + s.uploads).distinct(), fullSize = was.fullSize + s.fullSize)
+        }
+        if (was != null && now.field.text.isBlank()) {
+            _state.update { it.copy(field = was.field, mentions = was.mentions) }
+            saveDraftSoon()
+        } else if (msg.isNotEmpty()) {
+            val next = SteerQueueState.intoComposer(listOf(SteerItem("x", msg)), now.field.text)
+            onField(TextFieldValue(next, TextRange(next.length)))
+        }
+    }
+
     private fun afterSend(s: ComposerState) {
-        viewModelScope.launch {
+        if (!IncognitoChats.contains(s.sessionId)) viewModelScope.launch {
             store.pushRecentMessage(s.field.text)
             _state.update { it.copy(recentMessages = store.recentMessages()) }
         }
@@ -1967,3 +2039,6 @@ class ComposerViewModel(private val c: AppContainer, context: Context) : ViewMod
         _state.update { it.copy(refs = emptyList(), uploads = emptyList(), fullSize = emptySet(), modelPicked = it.modelPicked && it.sessionId == null) }
     }
 }
+
+/** Commands that send a message or change what the chat does next: not during a turn. */
+private val SENDING_COMMANDS = setOf(NativeCmd.PLAN, NativeCmd.ASK, NativeCmd.GOAL, NativeCmd.RESEARCH, NativeCmd.SEARCH, NativeCmd.SKILLS)

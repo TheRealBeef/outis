@@ -1,0 +1,317 @@
+{
+ "name": "Derelict house",
+ "kind": "object",
+ "colours": {
+  "walls": "#a9b4c0",
+  "roof": "#c0623a",
+  "brick": "#e8443a",
+  "boards": "#f0b040",
+  "door": "#a8683a",
+  "frame": "#fff3dc",
+  "glass": "#bfe3ff",
+  "dark": "#3f4552",
+  "weeds": "#5cc46a",
+  "line": "#2f3a48"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0,
+    0
+   ],
+   "shapes": [
+    {
+     "shape": "path",
+     "d": "M -10.0 -8.0 Q -10 0 -2.0 0.0 L 66.0 0.0 Q 74 0 74.0 -8.0 L 74.0 -44.0 Q 74 -52 80.0 -54.0 L 80.0 -54.0 Q 86 -56 84.4 -63.8 L 77.6 -98.2 Q 76 -106 68.3 -103.9 L 47.7 -98.1 Q 40 -96 32.2 -97.6 L -2.2 -104.4 Q -10 -106 -10.0 -98.0 Z",
+     "fill": "$walls"
+    },
+    {
+     "shape": "path",
+     "d": "M -10.0 -60.0 Q -10 -52 -2.0 -52.2 L 79.0 -54.8 Q 87 -55 85.5 -62.9 L 78.5 -99.1 Q 77 -107 69.3 -104.9 L 47.7 -99.1 Q 40 -97 32.2 -98.6 L -2.2 -105.4 Q -10 -107 -10.0 -99.0 Z",
+     "fill": "$roof",
+     "stroke": "none"
+    },
+    {
+     "shape": "capsule",
+     "a": [
+      -8,
+      -92
+     ],
+     "b": [
+      13,
+      -73
+     ],
+     "r": 11,
+     "r2": 11,
+     "fill": "$roof.shade",
+     "stroke": "none"
+    },
+    {
+     "shape": "path",
+     "d": "M 26.9 -83.0 Q 27 -86 30.0 -86.4 L 38.0 -87.6 Q 41 -88 43.7 -86.8 L 49.3 -84.2 Q 52 -83 54.9 -83.8 L 66.1 -87.2 Q 69 -88 69.7 -85.1 L 72.3 -74.9 Q 73 -72 70.0 -72.2 L 63.0 -72.8 Q 60 -73 58.1 -70.7 L 52.9 -64.3 Q 51 -62 48.2 -63.1 L 40.8 -65.9 Q 38 -67 35.0 -66.8 L 29.0 -66.2 Q 26 -66 26.1 -69.0 Z",
+     "fill": "$dark",
+     "stroke": "none"
+    },
+    {
+     "shape": "path",
+     "d": "M 36.5 -87.8 Q 36.77 -89.8 38.8 -89.5 L 40.7 -89.2 Q 42.71 -88.96 42.4 -87.0 L 39.5 -66.2 Q 39.23 -64.2 37.2 -64.5 L 35.3 -64.8 Q 33.29 -65.04 33.6 -67.0 Z",
+     "fill": "$boards",
+     "stroke": "none"
+    },
+    {
+     "shape": "path",
+     "d": "M 54.6 -87.3 Q 54.84 -89.29 56.8 -89.0 L 58.8 -88.7 Q 60.78 -88.46 60.5 -86.5 L 57.4 -64.7 Q 57.16 -62.71 55.2 -63.0 L 53.2 -63.3 Q 51.22 -63.54 51.5 -65.5 Z",
+     "fill": "$boards",
+     "stroke": "none"
+    },
+    {
+     "shape": "path",
+     "d": "M -70.5 -9.0 Q -70 0 -61.0 0.0 L -9.0 0.0 Q 0 0 -0.1 -9.0 L -0.9 -71.0 Q -1 -80 5.5 -80.0 L 5.5 -80.0 Q 12 -80 6.5 -87.1 L -34.5 -140.9 Q -40 -148 -45.0 -140.5 L -83.0 -83.5 Q -88 -76 -81.0 -76.5 L -81.0 -76.5 Q -74 -77 -73.5 -68.0 Z",
+     "fill": "$walls"
+    },
+    {
+     "shape": "path",
+     "d": "M -81.9 -71.2 Q -89 -75 -84.6 -81.7 L -44.4 -143.3 Q -40 -150 -35.2 -143.6 L 8.2 -85.4 Q 13 -79 6.1 -74.9 L 4.9 -74.1 Q -2 -70 -6.6 -76.5 L -34.4 -115.5 Q -39 -122 -43.3 -115.3 L -69.7 -73.7 Q -74 -67 -81.1 -70.8 Z",
+     "fill": "$roof",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -52,
+     "y": -102,
+     "w": 28,
+     "h": 28,
+     "r": 8,
+     "fill": "$dark",
+     "stroke": "none"
+    },
+    {
+     "shape": "path",
+     "d": "M -56.9 -93.2 Q -57.28 -96.16 -54.3 -96.5 L -22.5 -100.4 Q -19.57 -100.79 -19.2 -97.8 L -19.1 -96.8 Q -18.72 -93.84 -21.7 -93.5 L -53.5 -89.6 Q -56.43 -89.21 -56.8 -92.2 Z",
+     "fill": "$boards",
+     "stroke": "none"
+    },
+    {
+     "shape": "path",
+     "d": "M -56.7 -85.1 Q -56.33 -88.11 -53.4 -87.7 L -21.7 -83.2 Q -18.7 -82.82 -19.1 -79.8 L -19.3 -78.9 Q -19.67 -75.89 -22.6 -76.3 L -54.3 -80.8 Q -57.3 -81.18 -56.9 -84.2 Z",
+     "fill": "$boards",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -54,
+     "y": -58,
+     "w": 32,
+     "h": 36,
+     "r": 8,
+     "fill": "$frame",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -50,
+     "y": -54,
+     "w": 24,
+     "h": 28,
+     "r": 5,
+     "fill": "$dark",
+     "stroke": "none"
+    },
+    {
+     "shape": "path",
+     "d": "M -48.0 -27.0 Q -50 -27 -50.0 -29.0 L -50.0 -44.0 Q -50 -46 -49.0 -44.3 L -44.0 -35.7 Q -43 -34 -41.6 -35.4 L -38.4 -38.6 Q -37 -40 -36.4 -38.1 L -33.6 -28.9 Q -33 -27 -35.0 -27.0 Z",
+     "fill": "$glass",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": 49,
+     "y": -44,
+     "w": 12,
+     "h": 6,
+     "r": 2,
+     "fill": "$brick",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": 55,
+     "y": -36,
+     "w": 13,
+     "h": 6,
+     "r": 2,
+     "fill": "$brick",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": 48,
+     "y": -28,
+     "w": 12,
+     "h": 6,
+     "r": 2,
+     "fill": "$brick",
+     "stroke": "none"
+    },
+    {
+     "shape": "path",
+     "d": "M 19.0 0.0 Q 14 0 14.0 -5.0 L 14.0 -43.0 Q 14 -48 19.0 -48.0 L 37.0 -48.0 Q 42 -48 42.0 -43.0 L 42.0 -5.0 Q 42 0 37.0 0.0 Z",
+     "fill": "$dark",
+     "stroke": "none"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  },
+  {
+   "id": "chimney",
+   "joint": [
+    54,
+    -90
+   ],
+   "shapes": [
+    {
+     "shape": "path",
+     "d": "M 49.0 -80.0 Q 44 -80 44.0 -85.0 L 44.0 -123.0 Q 44 -128 48.0 -131.0 L 48.0 -131.0 Q 52 -134 54.2 -129.5 L 55.8 -126.5 Q 58 -122 62.0 -124.0 L 62.0 -124.0 Q 66 -126 66.0 -121.0 L 66.0 -85.0 Q 66 -80 61.0 -80.0 Z",
+     "fill": "$brick"
+    }
+   ],
+   "parent": "body",
+   "z": -1
+  },
+  {
+   "id": "door",
+   "joint": [
+    16,
+    0
+   ],
+   "shapes": [
+    {
+     "shape": "path",
+     "d": "M 19.5 -39.8 Q 19.92 -44.83 24.9 -44.4 L 39.8 -43.1 Q 44.83 -42.65 44.4 -37.7 L 41.5 -4.8 Q 41.08 0.19 36.1 -0.2 L 21.2 -1.6 Q 16.17 -1.99 16.6 -7.0 Z",
+     "fill": "$door",
+     "stroke": "none"
+    },
+    {
+     "shape": "circle",
+     "cx": 36,
+     "cy": -20,
+     "r": 3,
+     "fill": "$boards",
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "std": "door",
+   "z": 1
+  },
+  {
+   "id": "shutter",
+   "joint": [
+    -22,
+    -58
+   ],
+   "shapes": [
+    {
+     "shape": "path",
+     "d": "M -21.7 -56.0 Q -22.31 -59.98 -18.4 -60.6 L -11.5 -61.7 Q -7.5 -62.32 -6.9 -58.4 L -2.2 -28.7 Q -1.55 -24.79 -5.5 -24.2 L -12.4 -23.1 Q -16.37 -22.44 -17.0 -26.4 Z",
+     "fill": "$door",
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": 2
+  },
+  {
+   "id": "weeds",
+   "joint": [
+    0,
+    0
+   ],
+   "shapes": [
+    {
+     "shape": "path",
+     "d": "M -83.0 0.0 Q -87 0 -87.3 -4.0 L -87.7 -9.7 Q -88 -13.64 -84.2 -12.4 L -83.8 -12.3 Q -80 -11 -78.1 -14.5 L -75.9 -18.5 Q -74 -22 -72.1 -18.5 L -69.9 -14.5 Q -68 -11 -64.6 -13.1 L -63.4 -13.8 Q -60 -15.84 -60.3 -11.8 L -60.7 -4.0 Q -61 0 -65.0 0.0 Z",
+     "fill": "$weeds"
+    },
+    {
+     "shape": "path",
+     "d": "M -21.0 0.0 Q -25 0 -25.4 -4.0 L -25.6 -7.2 Q -26 -11.16 -22.1 -10.1 L -21.9 -10.0 Q -18 -9 -15.8 -12.3 L -14.2 -14.7 Q -12 -18 -9.8 -14.7 L -8.2 -12.3 Q -6 -9 -2.4 -10.8 L -1.6 -11.2 Q 2 -12.96 1.7 -9.0 L 1.3 -4.0 Q 1 0 -3.0 0.0 Z",
+     "fill": "$weeds"
+    },
+    {
+     "shape": "path",
+     "d": "M 63.0 0.0 Q 59 0 58.7 -4.0 L 58.3 -10.9 Q 58 -14.88 61.8 -13.5 L 62.2 -13.4 Q 66 -12 67.8 -15.6 L 70.2 -20.4 Q 72 -24 73.8 -20.4 L 76.2 -15.6 Q 78 -12 81.3 -14.2 L 82.7 -15.1 Q 86 -17.28 85.8 -13.3 L 85.2 -4.0 Q 85 0 81.0 0.0 Z",
+     "fill": "$weeds"
+    }
+   ],
+   "parent": "body",
+   "z": 3
+  }
+ ],
+ "units": 2,
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "rounded",
+  "id": "derelict_house",
+  "name": "derelict house",
+  "emoji": "1F3DA FE0F",
+  "group": "travel_places",
+  "subgroup": "place-building",
+  "kind": "place",
+  "template": "object_rigid",
+  "size_cm": {
+   "h": 760,
+   "w": 880
+  },
+  "drawn": "side",
+  "main": "walls",
+  "tier": 2,
+  "aliases": [
+   "abandoned house",
+   "ruined house",
+   "old house"
+  ],
+  "tags": [
+   "house",
+   "derelict",
+   "abandoned",
+   "ruin",
+   "haunted",
+   "old",
+   "building",
+   "place"
+  ]
+ },
+ "states": {
+  "closed": {
+   "door": {
+    "scale_x": 1
+   },
+   "shutter": {
+    "rotate": 0
+   }
+  },
+  "open": {
+   "door": {
+    "scale_x": 0.25
+   },
+   "shutter": {
+    "rotate": 0
+   }
+  },
+  "windy": {
+   "door": {
+    "scale_x": 0.7
+   },
+   "shutter": {
+    "rotate": -16
+   }
+  }
+ },
+ "description": "Rounded derelict house, front: weathered grey walls with bare brick showing, a boarded-up attic window, a broken window with a hanging shutter, a sagging brown roof with a hole and bare rafters, a broken chimney, a crooked door and weeds (states: closed / open = the door, windy = door half open and the shutter swung out); soft rounded hulls."
+}

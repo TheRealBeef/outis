@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.pager.HorizontalPager
+import androidx.compose.foundation.pager.PagerState
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -33,6 +34,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
+import dev.outis.app.core.network.OutisApi
 import dev.outis.app.core.ui.AuthImage
 import dev.outis.app.core.ui.AuthImages
 import dev.outis.app.core.ui.OutisIcons
@@ -152,30 +154,43 @@ private fun MediaTile(item: MediaItem, modifier: Modifier, onOpen: () -> Unit) {
 private fun MediaPager(items: List<MediaItem>, start: Int, onDismiss: () -> Unit) {
     val env = LocalChatEnv.current
     val api = env.api ?: return
-    val pager = rememberPagerState(initialPage = start) { items.size }
+    MediaFrame(items.map { it.name.ifBlank { it.ref.substringAfterLast('/') } }, start, onDismiss) { page, pager ->
+        val item = items[page]
+        val url = ChatMedia.url(item.ref, env.sessionId)
+        val kind = mediaKind(item, url)
+        if (kind == "image") {
+            (AuthImages.model(url, env.baseUrl) as? AuthImage)?.let { ZoomImage(api, it, item.name, animate = true) }
+        } else if (kind.isNotEmpty()) {
+            val ext = item.ref.substringAfterLast('/').substringAfterLast('.', "mp4").takeIf { it.length <= 5 } ?: "mp4"
+            CachedVideo(api, url, "chat-media-${Integer.toHexString(url.hashCode())}.$ext", active = pager.settledPage == page,
+                loading = if (kind == "audio") "Loading audio" else "Loading video")
+        }
+    }
+}
+
+/** Server pictures (url to name) in the same full-screen viewer. */
+@Composable
+internal fun PicturePager(api: OutisApi, pictures: List<Pair<String, String>>, start: Int, onDismiss: () -> Unit) {
+    MediaFrame(pictures.map { it.second }, start, onDismiss) { page, _ ->
+        val (url, name) = pictures[page]
+        (AuthImages.model(url, null) as? AuthImage)?.let { ZoomImage(api, it, name, animate = true) }
+    }
+}
+
+@Composable
+private fun MediaFrame(names: List<String>, start: Int, onDismiss: () -> Unit, content: @Composable (Int, PagerState) -> Unit) {
+    val pager = rememberPagerState(initialPage = start) { names.size }
     Dialog(onDismissRequest = onDismiss, properties = DialogProperties(usePlatformDefaultWidth = false)) {
         Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
             Column(Modifier.fillMaxSize()) {
                 Row(Modifier.fillMaxWidth().padding(end = Space.md), verticalAlignment = Alignment.CenterVertically) {
                     OutisIconButton(OutisIcons.Back, "Close", onClick = onDismiss)
-                    val now = items[pager.currentPage]
-                    Text(now.name.ifBlank { now.ref.substringAfterLast('/') }, Modifier.weight(1f), maxLines = 1, overflow = TextOverflow.Ellipsis,
+                    Text(names[pager.currentPage], Modifier.weight(1f), maxLines = 1, overflow = TextOverflow.Ellipsis,
                         style = MaterialTheme.typography.bodyMedium)
-                    if (items.size > 1) Text("${pager.currentPage + 1} / ${items.size}", style = OutisText.meta, color = MaterialTheme.colorScheme.muted)
+                    if (names.size > 1) Text("${pager.currentPage + 1} / ${names.size}", style = OutisText.meta, color = MaterialTheme.colorScheme.muted)
                 }
                 HorizontalPager(pager, Modifier.weight(1f).fillMaxWidth()) { page ->
-                    val item = items[page]
-                    val url = ChatMedia.url(item.ref, env.sessionId)
-                    val kind = mediaKind(item, url)
-                    Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                        if (kind == "image") {
-                            (AuthImages.model(url, env.baseUrl) as? AuthImage)?.let { ZoomImage(api, it, item.name, animate = true) }
-                        } else if (kind.isNotEmpty()) {
-                            val ext = item.ref.substringAfterLast('/').substringAfterLast('.', "mp4").takeIf { it.length <= 5 } ?: "mp4"
-                            CachedVideo(api, url, "chat-media-${Integer.toHexString(url.hashCode())}.$ext", active = pager.settledPage == page,
-                                loading = if (kind == "audio") "Loading audio" else "Loading video")
-                        }
-                    }
+                    Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { content(page, pager) }
                 }
             }
         }

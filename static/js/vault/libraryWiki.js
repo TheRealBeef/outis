@@ -416,7 +416,7 @@ function _buildWiki(panel) {
     filter: _tag || ALL_TAGS,
     actions: _wikiActions(host),
     moreLabel: 'More wiki actions',
-    review: { title: 'Review: walk the pages one by one with a lead, or a restructure proposal; coverage and what is due',
+    review: { title: 'Review: walk the pages one by one with the agent, or a restructure proposal; coverage and what is due',
       run: () => _openReview(tagOn() ? { kind: 'tag', value: kit.state.filter } : {}) },
     tidy: () => tidyControl('wiki', { onDone: () => { if (!host.classList.contains('vault-editing')) _renderTree(); } }),
     select: {
@@ -465,7 +465,7 @@ function _buildWiki(panel) {
       <summary>What goes where</summary>
       <dl>
         <dt>Wiki pages</dt><dd>Things, places, topics and how-tos, in area folders (Home, Money, ...). Each area's map of contents lists its pages with a one-line outline.</dd>
-        <dt>Inbox</dt><dd>New pages with no area yet. Each night they are filed into an area folder; untrusted ones wait for Trust. Restructure has a project lead propose a new layout from what is there.</dd>
+        <dt>Inbox</dt><dd>New pages with no area yet. Each night they are filed into an area folder; untrusted ones wait for Trust. Restructure has the agent propose a new layout from what is there.</dd>
         <dt>Memory</dt><dd>Single lines the agent notes in chats. Each night they fold onto the page they belong to; the page's details list what it took in. <a href="#" role="button" class="lib-wiki-go" data-go="memory">Open Memory</a></dd>
         <dt>People and organisations</dt><dd>Entities, one page each (hidden Entities folder). <a href="#" role="button" class="lib-wiki-go" data-go="entities">Open Entities</a></dd>
         <dt>Projects</dt><dd>Each project has its own wiki folder &lt;Category&gt;/&lt;name&gt;/: its page (goals, rules), its Log and the pages about it. Pull existing pages in from a page's More menu or the tree. <a href="#" role="button" class="lib-wiki-go" data-go="projects">Open Projects</a></dd>

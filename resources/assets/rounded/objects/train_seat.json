@@ -1,0 +1,486 @@
+{
+ "name": "Train seat",
+ "kind": "object",
+ "colours": {
+  "fabric": "#3f8fe0",
+  "cover": "#fff3dc",
+  "arm": "#5f6b7a",
+  "metal": "#b8c2cc",
+  "piping": "#ffd23f",
+  "line": "#26364a"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0.0,
+    0.0
+   ],
+   "shapes": [
+    {
+     "shape": "rect",
+     "x": -51.12,
+     "y": -7,
+     "w": 102.24,
+     "h": 7,
+     "r": 1.12,
+     "fill": "$metal"
+    },
+    {
+     "shape": "rect",
+     "x": -38.34,
+     "y": -26,
+     "w": 76.68,
+     "h": 20,
+     "r": 3.2,
+     "fill": "$metal.shade"
+    },
+    {
+     "shape": "rect",
+     "x": -14.5,
+     "y": -147,
+     "w": 29,
+     "h": 110,
+     "r": 4.64,
+     "fill": "$arm"
+    },
+    {
+     "shape": "rect",
+     "x": -58.0,
+     "y": -160,
+     "w": 51.5,
+     "h": 91,
+     "r": 15,
+     "fill": "$fabric"
+    },
+    {
+     "shape": "rect",
+     "x": -49.0,
+     "y": -114,
+     "w": 33.5,
+     "h": 35,
+     "r": 9,
+     "fill": "$fabric.shade",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -51.0,
+     "y": -155,
+     "w": 37.5,
+     "h": 34,
+     "r": 10,
+     "fill": "$cover"
+    },
+    {
+     "shape": "rect",
+     "x": 6.5,
+     "y": -160,
+     "w": 51.5,
+     "h": 91,
+     "r": 15,
+     "fill": "$fabric"
+    },
+    {
+     "shape": "rect",
+     "x": 15.5,
+     "y": -114,
+     "w": 33.5,
+     "h": 35,
+     "r": 9,
+     "fill": "$fabric.shade",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": 13.5,
+     "y": -155,
+     "w": 37.5,
+     "h": 34,
+     "r": 10,
+     "fill": "$cover"
+    },
+    {
+     "shape": "rect",
+     "x": -68.0,
+     "y": -32,
+     "w": 136,
+     "h": 9,
+     "r": 1.44,
+     "fill": "$arm"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -56.66,
+       -60.82
+      ],
+      [
+       -55.31,
+       -56.43
+      ],
+      [
+       -50.26,
+       -56.0
+      ],
+      [
+       -45.15,
+       -56.0
+      ],
+      [
+       -40.04,
+       -56.0
+      ],
+      [
+       -34.93,
+       -56.0
+      ],
+      [
+       -29.82,
+       -56.0
+      ],
+      [
+       -24.71,
+       -56.0
+      ],
+      [
+       -19.6,
+       -56.0
+      ],
+      [
+       -14.49,
+       -56.0
+      ],
+      [
+       -9.43,
+       -56.34
+      ],
+      [
+       -7.79,
+       -60.57
+      ],
+      [
+       -9.14,
+       -65.5
+      ],
+      [
+       -10.61,
+       -70.39
+      ],
+      [
+       -14.28,
+       -73.67
+      ],
+      [
+       -19.35,
+       -74.0
+      ],
+      [
+       -24.46,
+       -74.0
+      ],
+      [
+       -29.57,
+       -74.0
+      ],
+      [
+       -34.68,
+       -74.0
+      ],
+      [
+       -39.79,
+       -74.0
+      ],
+      [
+       -44.9,
+       -74.0
+      ],
+      [
+       -49.98,
+       -73.74
+      ],
+      [
+       -53.8,
+       -70.62
+      ],
+      [
+       -55.29,
+       -65.74
+      ]
+     ],
+     "fill": "$fabric.light",
+     "smooth": true
+    },
+    {
+     "shape": "rect",
+     "x": -58.0,
+     "y": -56,
+     "w": 51.5,
+     "h": 26,
+     "r": 4.16,
+     "fill": "$fabric"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -53.0,
+       -52
+      ],
+      [
+       -11.5,
+       -52
+      ],
+      [
+       -11.5,
+       -47.5
+      ],
+      [
+       -53.0,
+       -47.5
+      ]
+     ],
+     "fill": "$piping",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       7.84,
+       -60.82
+      ],
+      [
+       9.19,
+       -56.43
+      ],
+      [
+       14.24,
+       -56.0
+      ],
+      [
+       19.35,
+       -56.0
+      ],
+      [
+       24.46,
+       -56.0
+      ],
+      [
+       29.57,
+       -56.0
+      ],
+      [
+       34.68,
+       -56.0
+      ],
+      [
+       39.79,
+       -56.0
+      ],
+      [
+       44.9,
+       -56.0
+      ],
+      [
+       50.01,
+       -56.0
+      ],
+      [
+       55.07,
+       -56.34
+      ],
+      [
+       56.71,
+       -60.57
+      ],
+      [
+       55.36,
+       -65.5
+      ],
+      [
+       53.89,
+       -70.39
+      ],
+      [
+       50.22,
+       -73.67
+      ],
+      [
+       45.15,
+       -74.0
+      ],
+      [
+       40.04,
+       -74.0
+      ],
+      [
+       34.93,
+       -74.0
+      ],
+      [
+       29.82,
+       -74.0
+      ],
+      [
+       24.71,
+       -74.0
+      ],
+      [
+       19.6,
+       -74.0
+      ],
+      [
+       14.52,
+       -73.74
+      ],
+      [
+       10.7,
+       -70.62
+      ],
+      [
+       9.21,
+       -65.74
+      ]
+     ],
+     "fill": "$fabric.light",
+     "smooth": true
+    },
+    {
+     "shape": "rect",
+     "x": 6.5,
+     "y": -56,
+     "w": 51.5,
+     "h": 26,
+     "r": 4.16,
+     "fill": "$fabric"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       11.5,
+       -52
+      ],
+      [
+       53.0,
+       -52
+      ],
+      [
+       53.0,
+       -47.5
+      ],
+      [
+       11.5,
+       -47.5
+      ]
+     ],
+     "fill": "$piping",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -69.0,
+     "y": -85,
+     "w": 9,
+     "h": 60,
+     "r": 3,
+     "fill": "$metal"
+    },
+    {
+     "shape": "rect",
+     "x": -72.0,
+     "y": -90,
+     "w": 15,
+     "h": 15,
+     "r": 6,
+     "fill": "$arm"
+    },
+    {
+     "shape": "rect",
+     "x": -4.5,
+     "y": -85,
+     "w": 9,
+     "h": 60,
+     "r": 3,
+     "fill": "$metal"
+    },
+    {
+     "shape": "rect",
+     "x": -7.5,
+     "y": -90,
+     "w": 15,
+     "h": 15,
+     "r": 6,
+     "fill": "$arm"
+    },
+    {
+     "shape": "rect",
+     "x": 60.0,
+     "y": -85,
+     "w": 9,
+     "h": 60,
+     "r": 3,
+     "fill": "$metal"
+    },
+    {
+     "shape": "rect",
+     "x": 57.0,
+     "y": -90,
+     "w": 15,
+     "h": 15,
+     "r": 6,
+     "fill": "$arm"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  }
+ ],
+ "units": 2,
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "rounded",
+  "id": "train_seat",
+  "name": "train seat",
+  "group": "objects",
+  "subgroup": "household",
+  "tags": [
+   "train seat",
+   "passenger seat",
+   "double seat",
+   "carriage seat",
+   "railway",
+   "train",
+   "seat",
+   "travel",
+   "furniture",
+   "fixture"
+  ],
+  "kind": "object",
+  "template": "object_rigid",
+  "size_cm": {
+   "h": 118,
+   "w": 104,
+   "d": 62
+  },
+  "drawn": "front",
+  "main": "fabric",
+  "tier": 2,
+  "aliases": [
+   "carriage seat",
+   "coach seat",
+   "railway seat"
+  ]
+ },
+ "views": {
+  "front": {}
+ },
+ "description": "Rounded double train seat facing the viewer: two blue padded backs with white headrest covers, blue cushions with yellow piping, three grey armrests, a metal pedestal. Room fixture: a floor item."
+}

@@ -103,8 +103,8 @@ def _known_directives() -> Tuple[str, ...]:
     """Fixed agent_loop directives, for messages missing ``_tail_directives``."""
     out: List[str] = []
     try:
-        from src.agent.loop import LONG_OUTPUT_DIRECTIVE, PLAN_MODE_DIRECTIVE
-        out += [LONG_OUTPUT_DIRECTIVE, PLAN_MODE_DIRECTIVE]
+        from src.agent.loop_plan import ASK_DIRECTIVE, LONG_OUTPUT_DIRECTIVE, PLAN_MODE_DIRECTIVE
+        out += [LONG_OUTPUT_DIRECTIVE, PLAN_MODE_DIRECTIVE, ASK_DIRECTIVE]
     except Exception:
         pass
     try:

@@ -1,0 +1,622 @@
+{
+ "name": "Airline seats",
+ "kind": "object",
+ "colours": {
+  "seat": "#22a594",
+  "cover": "#fbf7ec",
+  "arm": "#6f7b88",
+  "metal": "#a9b3bd",
+  "tray": "#d5dce2",
+  "line": "#1f5a55"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0.0,
+    0.0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -73.5,
+       -63
+      ],
+      [
+       -52.5,
+       -65
+      ],
+      [
+       -70.5,
+       -161
+      ],
+      [
+       -76.5,
+       -167
+      ],
+      [
+       -92.5,
+       -167
+      ],
+      [
+       -95.5,
+       -161
+      ]
+     ],
+     "fill": "$seat.shade",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -89.5,
+       -135
+      ],
+      [
+       -65.5,
+       -135
+      ],
+      [
+       -69.5,
+       -162
+      ],
+      [
+       -75.5,
+       -169
+      ],
+      [
+       -93.5,
+       -169
+      ],
+      [
+       -97.5,
+       -162
+      ]
+     ],
+     "fill": "$cover.shade",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -77.0,
+       -54
+      ],
+      [
+       -70.0,
+       -54
+      ],
+      [
+       -76.0,
+       0
+      ],
+      [
+       -83.0,
+       0
+      ]
+     ],
+     "fill": "$metal",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -37.0,
+       -54
+      ],
+      [
+       -30.0,
+       -54
+      ],
+      [
+       -24.0,
+       0
+      ],
+      [
+       -31.0,
+       0
+      ]
+     ],
+     "fill": "$metal",
+     "smooth": false
+    },
+    {
+     "shape": "rect",
+     "x": -83.5,
+     "y": -10,
+     "w": 60,
+     "h": 5,
+     "r": 0.3,
+     "fill": "$metal"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -85.5,
+       -58
+      ],
+      [
+       -64.5,
+       -60
+      ],
+      [
+       -82.5,
+       -156
+      ],
+      [
+       -88.5,
+       -162
+      ],
+      [
+       -104.5,
+       -162
+      ],
+      [
+       -107.5,
+       -156
+      ]
+     ],
+     "fill": "$seat",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -83.5,
+       -60
+      ],
+      [
+       -77.5,
+       -60
+      ],
+      [
+       -97.5,
+       -126
+      ],
+      [
+       -99.5,
+       -126
+      ]
+     ],
+     "fill": "$seat.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -101.5,
+       -130
+      ],
+      [
+       -77.5,
+       -130
+      ],
+      [
+       -81.5,
+       -157
+      ],
+      [
+       -87.5,
+       -164
+      ],
+      [
+       -105.5,
+       -164
+      ],
+      [
+       -109.5,
+       -157
+      ]
+     ],
+     "fill": "$cover",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -93.5,
+       -84
+      ],
+      [
+       -100.5,
+       -83
+      ],
+      [
+       -109.5,
+       -120
+      ],
+      [
+       -101.5,
+       -122
+      ]
+     ],
+     "fill": "$tray",
+     "smooth": false
+    },
+    {
+     "shape": "rect",
+     "x": -81.5,
+     "y": -74,
+     "w": 66,
+     "h": 20,
+     "r": 1.2,
+     "fill": "$seat"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -15.5,
+       -60.89
+      ],
+      [
+       -15.5,
+       -54
+      ],
+      [
+       -34.94,
+       -54.0
+      ]
+     ],
+     "fill": "$seat.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -73.5,
+     "y": -96,
+     "w": 7,
+     "h": 26,
+     "r": 0.42,
+     "fill": "$arm"
+    },
+    {
+     "shape": "rect",
+     "x": -81.5,
+     "y": -100,
+     "w": 54,
+     "h": 8,
+     "r": 0.48,
+     "fill": "$arm"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  },
+  {
+   "id": "front_row",
+   "joint": [
+    61.5,
+    -60.0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       49.5,
+       -63
+      ],
+      [
+       70.5,
+       -65
+      ],
+      [
+       52.5,
+       -161
+      ],
+      [
+       46.5,
+       -167
+      ],
+      [
+       30.5,
+       -167
+      ],
+      [
+       27.5,
+       -161
+      ]
+     ],
+     "fill": "$seat.shade",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       33.5,
+       -135
+      ],
+      [
+       57.5,
+       -135
+      ],
+      [
+       53.5,
+       -162
+      ],
+      [
+       47.5,
+       -169
+      ],
+      [
+       29.5,
+       -169
+      ],
+      [
+       25.5,
+       -162
+      ]
+     ],
+     "fill": "$cover.shade",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       46.0,
+       -54
+      ],
+      [
+       53.0,
+       -54
+      ],
+      [
+       47.0,
+       0
+      ],
+      [
+       40.0,
+       0
+      ]
+     ],
+     "fill": "$metal",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       86.0,
+       -54
+      ],
+      [
+       93.0,
+       -54
+      ],
+      [
+       99.0,
+       0
+      ],
+      [
+       92.0,
+       0
+      ]
+     ],
+     "fill": "$metal",
+     "smooth": false
+    },
+    {
+     "shape": "rect",
+     "x": 39.5,
+     "y": -10,
+     "w": 60,
+     "h": 5,
+     "r": 0.3,
+     "fill": "$metal"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       37.5,
+       -58
+      ],
+      [
+       58.5,
+       -60
+      ],
+      [
+       40.5,
+       -156
+      ],
+      [
+       34.5,
+       -162
+      ],
+      [
+       18.5,
+       -162
+      ],
+      [
+       15.5,
+       -156
+      ]
+     ],
+     "fill": "$seat",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       39.5,
+       -60
+      ],
+      [
+       45.5,
+       -60
+      ],
+      [
+       25.5,
+       -126
+      ],
+      [
+       23.5,
+       -126
+      ]
+     ],
+     "fill": "$seat.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       21.5,
+       -130
+      ],
+      [
+       45.5,
+       -130
+      ],
+      [
+       41.5,
+       -157
+      ],
+      [
+       35.5,
+       -164
+      ],
+      [
+       17.5,
+       -164
+      ],
+      [
+       13.5,
+       -157
+      ]
+     ],
+     "fill": "$cover",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       29.5,
+       -84
+      ],
+      [
+       22.5,
+       -83
+      ],
+      [
+       13.5,
+       -120
+      ],
+      [
+       21.5,
+       -122
+      ]
+     ],
+     "fill": "$tray",
+     "smooth": false
+    },
+    {
+     "shape": "rect",
+     "x": 41.5,
+     "y": -74,
+     "w": 66,
+     "h": 20,
+     "r": 1.2,
+     "fill": "$seat"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       107.5,
+       -60.89
+      ],
+      [
+       107.5,
+       -54
+      ],
+      [
+       88.06,
+       -54.0
+      ]
+     ],
+     "fill": "$seat.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": 49.5,
+     "y": -96,
+     "w": 7,
+     "h": 26,
+     "r": 0.42,
+     "fill": "$arm"
+    },
+    {
+     "shape": "rect",
+     "x": 41.5,
+     "y": -100,
+     "w": 54,
+     "h": 8,
+     "r": 0.48,
+     "fill": "$arm"
+    }
+   ],
+   "parent": "body",
+   "z": 1
+  }
+ ],
+ "units": 2,
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "simple",
+  "id": "airline_seats",
+  "name": "airline seats",
+  "group": "objects",
+  "subgroup": "household",
+  "tags": [
+   "airline seats",
+   "plane seat",
+   "aircraft seat",
+   "cabin seats",
+   "passenger seat",
+   "row of seats",
+   "fixture"
+  ],
+  "kind": "object",
+  "template": "object_rigid",
+  "size_cm": {
+   "h": 112,
+   "w": 142,
+   "d": 90
+  },
+  "drawn": "front",
+  "main": "seat",
+  "tier": 2,
+  "aliases": [
+   "plane seats",
+   "airplane seats",
+   "aeroplane seats"
+  ]
+ },
+ "views": {
+  "front": {}
+ },
+ "description": "Simple pair of airliner seat rows seen from the aisle, facing right: teal reclined backs with white head covers, cushions, grey armrests, folded trays on the backs and steel legs. Room fixture: stands along the cabin wall."
+}

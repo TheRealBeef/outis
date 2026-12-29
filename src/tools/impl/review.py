@@ -15,7 +15,7 @@ from src.tools.utils import invalid_args
 
 logger = logging.getLogger(__name__)
 
-READ_ACTIONS = frozenset({"queue", "pack", "issues"})
+READ_ACTIONS = frozenset({"queue", "pack", "issues", "guide", "table"})
 WRITE_ACTIONS = frozenset({"mark", "move_section", "close", "checks", "walk", "confirm", "correct", "ripple",
                            "ripple_apply", "clear_issues", "restore_issues"})
 ISSUE_ACTIONS = frozenset({"issues", "clear_issues", "restore_issues"})
@@ -44,24 +44,52 @@ def _project(owner: Optional[str], session_id: Optional[str]) -> Optional[str]:
     return info["id"] if info and info.get("kind") in C.REVIEW_PROJECT_KIND_SET else None
 
 
+def _guide(session_id: Optional[str]) -> Dict[str, Any]:
+    from src.projects import guided
+    run = guided.of_chat(session_id)
+    if run is None:
+        return {"error": "This chat runs no review or Restructure.", "exit_code": 1}
+    return {"response": guided.how_to(run), "exit_code": 0}
+
+
+def _table(session_id: Optional[str], args: Dict[str, Any]) -> Dict[str, Any]:
+    """Rows of the chat's plan table, all or under ``folder`` / ``paths``."""
+    from src.plans import brief
+    cur = brief.current(session_id)
+    scope = brief.scope_list([args.get("folder"), args.get("path"), *(args.get("paths") or [])])
+    lines = brief.table_text((cur or {}).get("brief"), scope)
+    if not lines:
+        return {"error": "This chat's plan has no table.", "exit_code": 1}
+    return {"response": "\n".join(lines), "exit_code": 0}
+
+
 def _checks_line(page: Optional[Dict[str, Any]]) -> str:
     if not page:
         return ""
     from src.projects import review_walk
     opened = [c for c in page.get("checks") or [] if c.get("state") == "open"]
+    early = review_walk.early_answers(page)
+    early = "\n" + early[:1].upper() + early[1:] if early else ""
     if not opened:
-        return f"{review_walk._name(page)}: no open checks; read it with the user for gaps."
-    return f"{review_walk._name(page)} open checks:\n" + "\n".join(
+        return f"{review_walk._name(page)}: no open checks.{early}"
+    return f"{review_walk._name(page)} open checks:{early}\n" + "\n".join(
         f"- {c['id']} {c['kind']}: {c['question']}" + (f' (claim: "{c["claim"][:160]}")' if c.get("claim") else "")
         + (f" options: {' | '.join(c['options'])}" if c.get("options") else "") for c in opened)
 
 
+def moves_on(args: Any) -> bool:
+    """A walk move from where the walk is (next, back, skip without a page): called again it moves again."""
+    return (isinstance(args, dict) and args.get("action") == "walk" and not args.get("path") and not args.get("paths")
+            and str(args.get("go") or "").strip().lower() in ("next", "skip", "back"))
+
+
 def _walk(owner: Optional[str], pid: str, args: Dict[str, Any]) -> Dict[str, Any]:
+    from src import constants as C
     from src.projects import review_lists, review_slice, review_walk
     go = str(args.get("go") or "view").strip().lower()
     sl = review_slice.slice_for_project(owner, pid)
     if go != "view" and review_lists.self_walk(review_lists.list_of(sl)):
-        return {"error": "The user moves this walk; only go=view here.", "exit_code": 1}
+        return {"error": C.REVIEW_SELF_WALK_REFUSED, "exit_code": 1}
     if go == "start":
         if sl is None:
             return {"error": "This review project has no slice.", "exit_code": 1}
@@ -77,7 +105,8 @@ def _walk(owner: Optional[str], pid: str, args: Dict[str, Any]) -> Dict[str, Any
                             "item; end the turn while they answer.",
                 "exit_code": 0, "walk": review_walk.summary(walk), "card": card["id"], "items": refs}
     else:
-        walk = review_walk.move(owner, pid, go, args.get("path"))
+        walk = review_walk.move(owner, pid, go, (args.get("paths") or args.get("path")) if go == "skip"
+                                else args.get("path"))
     line = review_walk.note_text(walk) or "No walk yet: manage_review walk go=start."
     cur = review_walk.current(walk)
     text = line + ("\n" + _checks_line(cur) if cur and walk["active"] else "")
@@ -141,11 +170,17 @@ def _move_section(owner: Optional[str], args: Dict[str, Any]) -> Dict[str, Any]:
     return out
 
 
-def _mark_one(vo: Optional[str], owner: Optional[str], args: Dict[str, Any]) -> Dict[str, Any]:
+def _mark_one(vo: Optional[str], owner: Optional[str], args: Dict[str, Any],
+              pid: Optional[str] = None) -> Dict[str, Any]:
     """A wiki page (frontmatter) or a list item (review_lists: memory, line, entity page, skill)."""
     from src.projects import review_lists
     from src.vault import review as vault_review
     ref = str(args.get("path") or args.get("target") or "").strip()
+    if pid and review_lists.owns_ref(ref) and not review_lists.is_page_ref(ref):
+        from src.projects import review_walk
+        ref, gone = review_walk.gone_item(vo, pid, ref)
+        if gone:
+            return {"response": gone, "exit_code": 0, "path": ref}
     if review_lists.owns_ref(ref):
         return review_lists.mark(vo, ref, every=args.get("every"))
     return vault_review.mark(vo, _with_source(owner, args))
@@ -199,6 +234,10 @@ def _run(action: str, args: Dict[str, Any], owner: Optional[str], session_id: Op
     from src.projects import review_lists
     from src.vault import review as vault_review
     vo = owner or None
+    if action == "guide":
+        return _guide(session_id)
+    if action == "table":
+        return _table(session_id, args)
     if action == "queue":
         folder = str(args.get("folder") or "").strip().strip("/")
         sl = None if folder else _slice(owner, session_id, args)
@@ -226,21 +265,26 @@ def _run(action: str, args: Dict[str, Any], owner: Optional[str], session_id: Op
                 return invalid_args("mark with paths sets reviewed / every / state only; give todo per page "
                                     "(path).")
             lines, done = [], []
+            pid = _project(owner, session_id)
             for p in paths:
                 try:
-                    out = _mark_one(vo, owner, {**args, "path": p, "paths": None})
+                    out = _mark_one(vo, owner, {**args, "path": p, "paths": None}, pid)
                     lines.append(out["response"])
                     done.append(out["path"])
                 except vault_review.VaultError as exc:
                     lines.append(f"{p}: {exc}")
+            if pid and done:
+                from src.projects import review_walk
+                from src.agent.subagents import current_helper
+                for p in done:
+                    review_walk.page_checked(owner, pid, p, by_agent=current_helper() is None)
             return {"response": "\n".join(lines), "exit_code": 0 if done else 1, "pages": done}
-        out = _mark_one(vo, owner, args)
         pid = _project(owner, session_id)
+        out = _mark_one(vo, owner, args, pid)
         if pid:
             from src.projects import review_walk
-            from core import hooks
-            worker = any(hooks.run("lead.live_worker", str(session_id or "")))
-            walk = review_walk.page_checked(owner, pid, out["path"], by_lead=not worker)
+            from src.agent.subagents import current_helper
+            walk = review_walk.page_checked(owner, pid, out["path"], by_agent=current_helper() is None)
             if walk is not None:
                 cur = review_walk.current(walk)
                 out["response"] += (" Walk: " + (f"next {'page ' if cur['path'].endswith('.md') else ''}{review_walk._name(cur)}.\n" + _checks_line(cur)
@@ -263,10 +307,21 @@ def _run(action: str, args: Dict[str, Any], owner: Optional[str], session_id: Op
         sl = _slice(owner, session_id, args)
         if sl is None:
             return invalid_args("close needs slice {kind, value} (or run it in a wiki review project's chat).")
-        if review_lists.list_of(sl) != "wiki":
-            return review_lists.close(vo, sl)
-        return vault_review.close(vo, sl, expects=args.get("expects"), moc=args.get("moc"))
+        try:
+            out = (review_lists.close(vo, sl) if review_lists.list_of(sl) != "wiki"
+                   else vault_review.close(vo, sl, expects=args.get("expects"), moc=args.get("moc")))
+        except vault_review.VaultError as exc:
+            _note_close(owner, pid, f"failed: {exc}")
+            raise
+        _note_close(owner, pid, f"done, {out['reviewed']} of {out['total']} reviewed")
+        return out
     return invalid_args(f"Unknown action {action!r}; manage_review actions: {', '.join(sorted(ACTIONS))}.")
+
+
+def _note_close(owner: Optional[str], pid: Optional[str], how: str) -> None:
+    from src.projects import review_walk
+    if pid:
+        review_walk.note_close(owner, pid, how)
 
 
 def _walk_actions(action: str, args: Dict[str, Any], vo: Optional[str], pid: Optional[str]) -> Dict[str, Any]:

@@ -1,0 +1,1350 @@
+{
+ "name": "Convenience store",
+ "kind": "object",
+ "colours": {
+  "fascia": "#4cbc5c",
+  "wall": "#fff3dc",
+  "stripe": "#ff9a2e",
+  "inside": "#d9eefb",
+  "glass": "#6fb4ff",
+  "frame": "#9aa3ad",
+  "red": "#e8443a",
+  "blue": "#3d8bff",
+  "line": "#2a6b37"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0,
+    0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -32,
+       -142
+      ],
+      [
+       32,
+       -142
+      ],
+      [
+       32,
+       -100
+      ],
+      [
+       -32,
+       -100
+      ]
+     ],
+     "fill": "$fascia",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       32.0,
+       -134.0
+      ],
+      [
+       32,
+       -100
+      ],
+      [
+       16.0,
+       -100.0
+      ]
+     ],
+     "fill": "$fascia.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -94,
+       -68
+      ],
+      [
+       94,
+       -68
+      ],
+      [
+       94,
+       0
+      ],
+      [
+       -94,
+       0
+      ]
+     ],
+     "fill": "$wall",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       94.0,
+       -68.0
+      ],
+      [
+       94,
+       -68
+      ],
+      [
+       94,
+       0
+      ],
+      [
+       64.0,
+       0.0
+      ]
+     ],
+     "fill": "$wall.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -102,
+       -102
+      ],
+      [
+       102,
+       -102
+      ],
+      [
+       102,
+       -66
+      ],
+      [
+       -102,
+       -66
+      ]
+     ],
+     "fill": "$fascia",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       102.0,
+       -102.0
+      ],
+      [
+       102,
+       -102
+      ],
+      [
+       102,
+       -66
+      ],
+      [
+       60.0,
+       -66.0
+      ]
+     ],
+     "fill": "$fascia.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -26,
+       -136
+      ],
+      [
+       26,
+       -136
+      ],
+      [
+       26,
+       -106
+      ],
+      [
+       -26,
+       -106
+      ]
+     ],
+     "fill": "$wall",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -19.32,
+       -132.5
+      ],
+      [
+       -2.7600000000000016,
+       -132.5
+      ],
+      [
+       -2.7600000000000016,
+       -126.9
+      ],
+      [
+       -19.32,
+       -126.9
+      ]
+     ],
+     "fill": "$stripe",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -8.360000000000001,
+       -132.5
+      ],
+      [
+       -2.7600000000000016,
+       -132.5
+      ],
+      [
+       -2.7600000000000016,
+       -118.2
+      ],
+      [
+       -8.360000000000001,
+       -118.2
+      ]
+     ],
+     "fill": "$stripe",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -19.32,
+       -123.8
+      ],
+      [
+       -2.7600000000000016,
+       -123.8
+      ],
+      [
+       -2.7600000000000016,
+       -118.2
+      ],
+      [
+       -19.32,
+       -118.2
+      ]
+     ],
+     "fill": "$stripe",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -19.32,
+       -123.8
+      ],
+      [
+       -13.72,
+       -123.8
+      ],
+      [
+       -13.72,
+       -109.5
+      ],
+      [
+       -19.32,
+       -109.5
+      ]
+     ],
+     "fill": "$stripe",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -19.32,
+       -115.1
+      ],
+      [
+       -2.7600000000000016,
+       -115.1
+      ],
+      [
+       -2.7600000000000016,
+       -109.5
+      ],
+      [
+       -19.32,
+       -109.5
+      ]
+     ],
+     "fill": "$stripe",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       11.479999999999997,
+       -132.5
+      ],
+      [
+       17.08,
+       -132.5
+      ],
+      [
+       17.08,
+       -109.5
+      ],
+      [
+       11.479999999999997,
+       -109.5
+      ]
+     ],
+     "fill": "$stripe",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       2.759999999999998,
+       -132.5
+      ],
+      [
+       8.359999999999998,
+       -132.5
+      ],
+      [
+       8.359999999999998,
+       -118.7
+      ],
+      [
+       2.759999999999998,
+       -118.7
+      ]
+     ],
+     "fill": "$stripe",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       2.759999999999998,
+       -118.7
+      ],
+      [
+       19.319999999999997,
+       -118.7
+      ],
+      [
+       19.319999999999997,
+       -113.10000000000001
+      ],
+      [
+       2.759999999999998,
+       -113.10000000000001
+      ]
+     ],
+     "fill": "$stripe",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -101,
+       -81
+      ],
+      [
+       101,
+       -81
+      ],
+      [
+       101,
+       -75
+      ],
+      [
+       -101,
+       -75
+      ]
+     ],
+     "fill": "$wall",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -101,
+       -75
+      ],
+      [
+       101,
+       -75
+      ],
+      [
+       101,
+       -68.5
+      ],
+      [
+       -101,
+       -68.5
+      ]
+     ],
+     "fill": "$stripe",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -24,
+       -57
+      ],
+      [
+       24,
+       -57
+      ],
+      [
+       24,
+       0
+      ],
+      [
+       -24,
+       0
+      ]
+     ],
+     "fill": "$inside",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -15,
+       -43
+      ],
+      [
+       15,
+       -43
+      ],
+      [
+       15,
+       -37
+      ],
+      [
+       -15,
+       -37
+      ]
+     ],
+     "fill": "$frame",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -11,
+       -53
+      ],
+      [
+       -3,
+       -53
+      ],
+      [
+       -3,
+       -43
+      ],
+      [
+       -11,
+       -43
+      ]
+     ],
+     "fill": "$red",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       3,
+       -53
+      ],
+      [
+       11,
+       -53
+      ],
+      [
+       11,
+       -43
+      ],
+      [
+       3,
+       -43
+      ]
+     ],
+     "fill": "$fascia",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -16,
+       -22
+      ],
+      [
+       16,
+       -22
+      ],
+      [
+       16,
+       0
+      ],
+      [
+       -16,
+       0
+      ]
+     ],
+     "fill": "$stripe",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -19,
+       -27
+      ],
+      [
+       19,
+       -27
+      ],
+      [
+       19,
+       -21
+      ],
+      [
+       -19,
+       -21
+      ]
+     ],
+     "fill": "$wall",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  },
+  {
+   "id": "door_l",
+   "joint": [
+    -12.0,
+    -28.5
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -24,
+       -57
+      ],
+      [
+       0,
+       -57
+      ],
+      [
+       0,
+       0
+      ],
+      [
+       -24,
+       0
+      ]
+     ],
+     "fill": "$frame",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -20,
+       -52
+      ],
+      [
+       -4,
+       -52
+      ],
+      [
+       -4,
+       -6
+      ],
+      [
+       -20,
+       -6
+      ]
+     ],
+     "fill": "$glass",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -20,
+       -6
+      ],
+      [
+       -4,
+       -28
+      ],
+      [
+       -4,
+       -6
+      ]
+     ],
+     "fill": "$glass.shade",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": 1
+  },
+  {
+   "id": "door_r",
+   "joint": [
+    12.0,
+    -28.5
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       0,
+       -57
+      ],
+      [
+       24,
+       -57
+      ],
+      [
+       24,
+       0
+      ],
+      [
+       0,
+       0
+      ]
+     ],
+     "fill": "$frame",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       4,
+       -52
+      ],
+      [
+       20,
+       -52
+      ],
+      [
+       20,
+       -6
+      ],
+      [
+       4,
+       -6
+      ]
+     ],
+     "fill": "$glass",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       4,
+       -6
+      ],
+      [
+       20,
+       -28
+      ],
+      [
+       20,
+       -6
+      ]
+     ],
+     "fill": "$glass.shade",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": 1
+  },
+  {
+   "id": "front",
+   "joint": [
+    0,
+    -28.5
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -88,
+       -58
+      ],
+      [
+       -24,
+       -58
+      ],
+      [
+       -24,
+       0
+      ],
+      [
+       -88,
+       0
+      ]
+     ],
+     "fill": "$wall",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -93,
+       -11
+      ],
+      [
+       -24,
+       -11
+      ],
+      [
+       -24,
+       -1
+      ],
+      [
+       -93,
+       -1
+      ]
+     ],
+     "fill": "$fascia",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -87,
+       -58
+      ],
+      [
+       -31,
+       -58
+      ],
+      [
+       -31,
+       -16
+      ],
+      [
+       -87,
+       -16
+      ]
+     ],
+     "fill": "$inside",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -87,
+       -41
+      ],
+      [
+       -31,
+       -41
+      ],
+      [
+       -31,
+       -35
+      ],
+      [
+       -87,
+       -35
+      ]
+     ],
+     "fill": "$frame",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -81.0,
+       -41
+      ],
+      [
+       -81.0,
+       -49
+      ],
+      [
+       -78.8,
+       -53
+      ],
+      [
+       -73.2,
+       -53
+      ],
+      [
+       -71.0,
+       -49
+      ],
+      [
+       -71.0,
+       -41
+      ]
+     ],
+     "fill": "$fascia",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -64.0,
+       -41
+      ],
+      [
+       -64.0,
+       -49
+      ],
+      [
+       -61.8,
+       -53
+      ],
+      [
+       -56.2,
+       -53
+      ],
+      [
+       -54.0,
+       -49
+      ],
+      [
+       -54.0,
+       -41
+      ]
+     ],
+     "fill": "$blue",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -47.0,
+       -41
+      ],
+      [
+       -47.0,
+       -49
+      ],
+      [
+       -44.8,
+       -53
+      ],
+      [
+       -39.2,
+       -53
+      ],
+      [
+       -37.0,
+       -49
+      ],
+      [
+       -37.0,
+       -41
+      ]
+     ],
+     "fill": "$fascia",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -83.0,
+       -29
+      ],
+      [
+       -69.0,
+       -29
+      ],
+      [
+       -69.0,
+       -16
+      ],
+      [
+       -83.0,
+       -16
+      ]
+     ],
+     "fill": "$red",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -66.0,
+       -29
+      ],
+      [
+       -52.0,
+       -29
+      ],
+      [
+       -52.0,
+       -16
+      ],
+      [
+       -66.0,
+       -16
+      ]
+     ],
+     "fill": "$stripe",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -49.0,
+       -29
+      ],
+      [
+       -35.0,
+       -29
+      ],
+      [
+       -35.0,
+       -16
+      ],
+      [
+       -49.0,
+       -16
+      ]
+     ],
+     "fill": "$red",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       24,
+       -58
+      ],
+      [
+       88,
+       -58
+      ],
+      [
+       88,
+       0
+      ],
+      [
+       24,
+       0
+      ]
+     ],
+     "fill": "$wall",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       24,
+       -11
+      ],
+      [
+       93,
+       -11
+      ],
+      [
+       93,
+       -1
+      ],
+      [
+       24,
+       -1
+      ]
+     ],
+     "fill": "$fascia.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       31,
+       -58
+      ],
+      [
+       87,
+       -58
+      ],
+      [
+       87,
+       -16
+      ],
+      [
+       31,
+       -16
+      ]
+     ],
+     "fill": "$inside",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       31,
+       -41
+      ],
+      [
+       87,
+       -41
+      ],
+      [
+       87,
+       -35
+      ],
+      [
+       31,
+       -35
+      ]
+     ],
+     "fill": "$frame",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       37.0,
+       -41
+      ],
+      [
+       37.0,
+       -49
+      ],
+      [
+       39.2,
+       -53
+      ],
+      [
+       44.8,
+       -53
+      ],
+      [
+       47.0,
+       -49
+      ],
+      [
+       47.0,
+       -41
+      ]
+     ],
+     "fill": "$red",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       54.0,
+       -41
+      ],
+      [
+       54.0,
+       -49
+      ],
+      [
+       56.2,
+       -53
+      ],
+      [
+       61.8,
+       -53
+      ],
+      [
+       64.0,
+       -49
+      ],
+      [
+       64.0,
+       -41
+      ]
+     ],
+     "fill": "$stripe",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       71.0,
+       -41
+      ],
+      [
+       71.0,
+       -49
+      ],
+      [
+       73.2,
+       -53
+      ],
+      [
+       78.8,
+       -53
+      ],
+      [
+       81.0,
+       -49
+      ],
+      [
+       81.0,
+       -41
+      ]
+     ],
+     "fill": "$red",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       35.0,
+       -29
+      ],
+      [
+       49.0,
+       -29
+      ],
+      [
+       49.0,
+       -16
+      ],
+      [
+       35.0,
+       -16
+      ]
+     ],
+     "fill": "$fascia",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       52.0,
+       -29
+      ],
+      [
+       66.0,
+       -29
+      ],
+      [
+       66.0,
+       -16
+      ],
+      [
+       52.0,
+       -16
+      ]
+     ],
+     "fill": "$blue",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       69.0,
+       -29
+      ],
+      [
+       83.0,
+       -29
+      ],
+      [
+       83.0,
+       -16
+      ],
+      [
+       69.0,
+       -16
+      ]
+     ],
+     "fill": "$fascia",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": 2
+  },
+  {
+   "id": "text",
+   "joint": [
+    0,
+    -91.2
+   ],
+   "shapes": [],
+   "parent": "body",
+   "z": 3
+  }
+ ],
+ "units": 2,
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "simple",
+  "id": "convenience_store",
+  "name": "convenience store",
+  "emoji": "1F3EA",
+  "group": "travel_places",
+  "subgroup": "place-building",
+  "kind": "place",
+  "template": "object_rigid",
+  "drawn": "side",
+  "main": "fascia",
+  "tier": 2,
+  "tags": [
+   "convenience store",
+   "shop",
+   "store",
+   "corner shop",
+   "mini market",
+   "building",
+   "city",
+   "shopping"
+  ],
+  "aliases": [
+   "corner shop",
+   "corner store",
+   "mini market",
+   "24-hour shop"
+  ],
+  "size_cm": {
+   "h": 600,
+   "w": 860.0
+  }
+ },
+ "views": {
+  "side": {}
+ },
+ "states": {
+  "closed": {
+   "door_l": {
+    "x": 0.0
+   },
+   "door_r": {
+    "x": 0.0
+   }
+  },
+  "open": {
+   "door_l": {
+    "x": -0.338028
+   },
+   "door_r": {
+    "x": 0.338028
+   }
+  }
+ },
+ "variants": {
+  "lights": {
+   "on": {
+    "colours": {
+     "inside": "#ffe27a",
+     "glass": "#ffd23f"
+    }
+   }
+  }
+ },
+ "description": "Simple convenience store (corner shop), front: crisp cut-card blocks, boxes and bottles on the shelves, one straight shade cut; green fascia with a white and an orange stripe, a 24 sign on the flat roof, shelves of goods in the windows, glass sliding doors (states closed / open: the leaves slide behind the windows and show the counter); variant lights on (warm interior); part text = the free green band for the shop's name (176 x 15 rig px); large scenery."
+}

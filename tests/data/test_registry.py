@@ -31,3 +31,6 @@ def test_every_data_dir_constant_is_classified():
     known = reg.classified_paths()
     missing = sorted(set(reg.data_dir_constants()) - set(known))
     assert not missing, f"classify these DATA_DIR constants in src/data/registry.py: {missing}"
+    # every place that writes: asks for private chats, or is listed with the reason it need not
+    from scripts.dev import check_private_writers
+    assert not check_private_writers.problems()

@@ -1,0 +1,466 @@
+{
+ "name": "TV unit",
+ "kind": "object",
+ "colours": {
+  "wood": "#a8784e",
+  "front": "#f1ece1",
+  "plinth": "#5a4537",
+  "case": "#50565f",
+  "sky": "#8cbfe8",
+  "hill": "#4e9a58",
+  "sun": "#e6b93e",
+  "glass": "#262b33",
+  "line": "#33291f"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0.0,
+    0.0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -82.0,
+       -9
+      ],
+      [
+       82.0,
+       -9
+      ],
+      [
+       82.0,
+       0
+      ],
+      [
+       -82.0,
+       0
+      ]
+     ],
+     "fill": "$plinth",
+     "smooth": false
+    },
+    {
+     "shape": "rect",
+     "x": -84.0,
+     "y": -46,
+     "w": 168,
+     "h": 39,
+     "r": 0.78,
+     "fill": "$wood"
+    },
+    {
+     "shape": "rect",
+     "x": -79.0,
+     "y": -42,
+     "w": 52.08,
+     "h": 31,
+     "r": 0.62,
+     "fill": "$front"
+    },
+    {
+     "shape": "rect",
+     "x": -65.96000000000001,
+     "y": -28.5,
+     "w": 26,
+     "h": 4,
+     "r": 2,
+     "fill": "$plinth"
+    },
+    {
+     "shape": "rect",
+     "x": 26.92,
+     "y": -42,
+     "w": 52.08,
+     "h": 31,
+     "r": 0.62,
+     "fill": "$front"
+    },
+    {
+     "shape": "rect",
+     "x": 39.96,
+     "y": -28.5,
+     "w": 26,
+     "h": 4,
+     "r": 2,
+     "fill": "$plinth"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -21.92,
+       -42
+      ],
+      [
+       21.92,
+       -42
+      ],
+      [
+       21.92,
+       -11
+      ],
+      [
+       -21.92,
+       -11
+      ]
+     ],
+     "fill": "$plinth",
+     "smooth": false
+    },
+    {
+     "shape": "rect",
+     "x": -15.920000000000002,
+     "y": -23,
+     "w": 31.840000000000003,
+     "h": 12,
+     "r": 0.24,
+     "fill": "$case"
+    },
+    {
+     "shape": "circle",
+     "cx": 8.920000000000002,
+     "cy": -17,
+     "r": 2.6,
+     "fill": "$hill",
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -86.0,
+       -52
+      ],
+      [
+       86.0,
+       -52
+      ],
+      [
+       81.2,
+       -60
+      ],
+      [
+       -81.2,
+       -60
+      ]
+     ],
+     "fill": "$wood",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -79.2,
+       -58.5
+      ],
+      [
+       -25.800000000000004,
+       -58.5
+      ],
+      [
+       -29.239999999999995,
+       -55.5
+      ],
+      [
+       -78.2,
+       -55.5
+      ]
+     ],
+     "fill": "$wood.light",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -86.0,
+     "y": -52,
+     "w": 172,
+     "h": 6,
+     "r": 0.12,
+     "fill": "$wood"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       84.0,
+       -50.0
+      ],
+      [
+       86.0,
+       -52
+      ],
+      [
+       86.0,
+       -46
+      ],
+      [
+       -86.0,
+       -46
+      ],
+      [
+       -84.0,
+       -48.0
+      ],
+      [
+       84.0,
+       -48.0
+      ]
+     ],
+     "fill": "$wood.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -24,
+       -54.8
+      ],
+      [
+       24,
+       -54.8
+      ],
+      [
+       15,
+       -59.8
+      ],
+      [
+       -15,
+       -59.8
+      ]
+     ],
+     "fill": "$case",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -7,
+       -66
+      ],
+      [
+       7,
+       -66
+      ],
+      [
+       7,
+       -58.8
+      ],
+      [
+       -7,
+       -58.8
+      ]
+     ],
+     "fill": "$case",
+     "smooth": false
+    },
+    {
+     "shape": "rect",
+     "x": -70.0,
+     "y": -145,
+     "w": 140,
+     "h": 81,
+     "r": 2,
+     "fill": "$case"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  },
+  {
+   "id": "screen",
+   "joint": [
+    0.0,
+    -104.5
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -66.0,
+       -141
+      ],
+      [
+       66.0,
+       -141
+      ],
+      [
+       66.0,
+       -68
+      ],
+      [
+       -66.0,
+       -68
+      ]
+     ],
+     "fill": "$sky",
+     "smooth": false
+    },
+    {
+     "shape": "circle",
+     "cx": 31.679999999999993,
+     "cy": -119.1,
+     "r": 10.22,
+     "fill": "$sun",
+     "stroke": "none"
+    },
+    {
+     "shape": "path",
+     "d": "M -13.199999999999996 -69.5 C 6.6000000000000085 -108.15 39.60000000000001 -108.15 64.5 -88.44 L 64.5 -71.0 L 63.0 -69.5 Z",
+     "fill": "$hill.shade",
+     "stroke": "none"
+    },
+    {
+     "shape": "path",
+     "d": "M -63.0 -69.5 L -64.5 -71.0 L -64.5 -92.82 C -39.599999999999994 -107.42 0.0 -100.85 29.039999999999992 -69.5 Z",
+     "fill": "$hill",
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -55.44,
+       -138
+      ],
+      [
+       -39.599999999999994,
+       -138
+      ],
+      [
+       -55.44,
+       -110.34
+      ],
+      [
+       -61.38,
+       -110.34
+      ]
+     ],
+     "fill": "#ffffff",
+     "smooth": false,
+     "opacity": 0.55,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "std": "screen",
+   "z": 2,
+   "swaps": {
+    "off": {
+     "shapes": [
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -66.0,
+         -141
+        ],
+        [
+         66.0,
+         -141
+        ],
+        [
+         66.0,
+         -68
+        ],
+        [
+         -66.0,
+         -68
+        ]
+       ],
+       "fill": "$glass",
+       "smooth": false,
+       "stroke": "none"
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -55.44,
+         -138
+        ],
+        [
+         -39.599999999999994,
+         -138
+        ],
+        [
+         -55.44,
+         -110.34
+        ],
+        [
+         -61.38,
+         -110.34
+        ]
+       ],
+       "fill": "#ffffff",
+       "smooth": false,
+       "opacity": 0.22,
+       "stroke": "none"
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "units": 2,
+ "line": {
+  "colour": "$line",
+  "width": 2
+ },
+ "asset": {
+  "style": "professional",
+  "id": "tv_unit",
+  "name": "TV unit",
+  "group": "objects",
+  "subgroup": "household",
+  "tags": [
+   "tv unit",
+   "television",
+   "tv stand",
+   "flat screen",
+   "screen",
+   "living room",
+   "furniture",
+   "fixture"
+  ],
+  "kind": "object",
+  "template": "object_rigid",
+  "size_cm": {
+   "h": 118,
+   "w": 140,
+   "d": 40
+  },
+  "drawn": "front",
+  "main": "wood",
+  "tier": 2,
+  "aliases": [
+   "tv stand",
+   "flat screen tv",
+   "tv cabinet",
+   "media unit"
+  ]
+ },
+ "views": {
+  "front": {}
+ },
+ "states": {
+  "on": {
+   "screen": 0
+  },
+  "off": {
+   "screen": {
+    "swap": "off"
+   }
+  }
+ },
+ "description": "Professional television on a low cabinet seen front-on: a dark-framed flat screen (state on, as drawn: sky, sun and green hills; off: dark glass) on a wooden unit with two cream drawers and an open bay with a player. Room furniture: a floor_back_* slot."
+}

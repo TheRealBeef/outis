@@ -729,6 +729,163 @@ def split_outline(kids: List[Dict[str, Any]], rig: Dict[str, Any]) -> List[Dict[
     return out
 
 
+def edge_frames(rig: Dict[str, Any], frames: List[Dict[str, Any]], groups: Dict[str, str]) -> Dict[str, Dict[int, float]]:
+    """{part: {frame: 1 = its edge shows, but not at its joints; 2 = all round}} for the parts that ask (``edge`` on
+    the part or in the frame's pose)."""
+    out: Dict[str, Dict[int, float]] = {}
+    for p in rig["parts"]:
+        pid, own = p["id"], float(p.get("edge") or 0.0)
+        if pid not in groups:
+            continue
+        on = {}
+        for fi, fr in enumerate(frames):
+            v = float((fr["pose"].get(pid) or {}).get("edge", own))
+            if v >= 0.5:
+                on[fi] = 2.0 if v >= 1.5 else 1.0
+        if on:
+            out[pid] = on
+    return out
+
+
+def overlap_edges(rig: Dict[str, Any], lined: List[Tuple[Dict[str, Any], str, set, List[Dict[str, Any]], float]],
+                  edged: Dict[str, Dict[int, float]], times: List[float]) -> List[Tuple[Dict[str, Any], List[Dict[str, Any]]]]:
+    """Parts of one outline group that show their edge where they lie over each other (a part's ``edge``, or a clip's
+    ``edge`` channel): [(part element, what goes just under it)], its outline ring and, at the joint with a
+    neighbour drawn before it, that neighbour's fill again, so a chain keeps running through its joints.
+    ``lined``: (element, part, frames it shows in, outline copies, facing) in drawing order; ``edged``: ``edge_frames``."""
+    by_id = {p["id"]: p for p in rig["parts"]}
+    out = []
+    before: List[Tuple[Dict[str, Any], str, set, List[Dict[str, Any]], float]] = []
+    for row in lined:
+        el, pid, shown, ring, face = row
+        mine = edged.get(pid) or {}
+        on = shown & set(mine)
+        if on and ring:
+            extra = [_only(el, "-edge", _rewrap(el, ring), on, times)]
+            for other, oid, seen, _ring, oface in before:
+                both = {fi for fi in on & seen if mine[fi] < 2.0}
+                child = by_id[pid] if by_id[pid]["parent"] == oid else by_id[oid] if by_id[oid]["parent"] == pid else None
+                if child is None or not both or oface != face:
+                    continue
+                cx, cy = child["joint"][0] * face, child["joint"][1]
+                sw = max(float(k.get("stroke_width") or 0.0) for k in ring) / 2
+                fills = [k for k in _paths(other) if k.get("closed") and k.get("fill") not in (None, "none")]
+                own = [k for k in _paths(el) if k.get("closed") and k.get("fill") not in (None, "none")]
+                room = [_room_round(k["points"], cx, cy) for k in fills[:1] + own[:1]]
+                reach = max(room + [0.0]) + sw * C.RIG_EDGE_JOINT_PAST
+                kids = []
+                for k in fills:
+                    pts = _in_disc(k["points"], cx, cy, reach)
+                    if len(pts) >= 3:
+                        kids.append({**{a: b for a, b in k.items() if a not in ("animate", "stroke", "stroke_width")},
+                                     "points": pts})
+                if kids:
+                    extra.append(_only(other, f"-join-{pid}", _rewrap(other, kids), both, times))
+            out.append((el, extra))
+        before.append(row)
+    return out
+
+
+def _paths(el: Dict[str, Any]) -> List[Dict[str, Any]]:
+    kids = el["children"][0]["children"]
+    if len(kids) == 1 and kids[0].get("type") == "group" and "scale_x" in kids[0]:
+        kids = kids[0]["children"]
+    return [k for k in kids if k.get("type") == "path"]
+
+
+def _rewrap(el: Dict[str, Any], kids: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
+    """``kids`` in the place of a part element's own shapes (its squash group kept)."""
+    inner = el["children"][0]["children"]
+    if len(inner) == 1 and inner[0].get("type") == "group" and "scale_x" in inner[0]:
+        kids = [{**inner[0], "children": kids}]
+    return [{**el["children"][0], "children": kids}]
+
+
+def _only(el: Dict[str, Any], tail: str, children: List[Dict[str, Any]], on: set, times: List[float]
+          ) -> Dict[str, Any]:
+    """A copy of a part element with other shapes, seen in the frames ``on``."""
+    out = {**el, "id": el["id"] + tail, "children": children, "animate": {k: v for k, v in (
+        el.get("animate") or {}).items() if k != "opacity"}}
+    out.pop("opacity", None)
+    out.pop("effects", None)
+    keys = [[times[0], 1.0 if 0 in on else 0.0, "step"]]
+    for i in range(1, len(times)):
+        v = 1.0 if i in on else 0.0
+        if v != keys[-1][1]:
+            keys.append([round((times[i - 1] + times[i]) / 2, 4), v, "step"])
+    if len(keys) > 1:
+        out["animate"]["opacity"] = keys
+    out["opacity"] = keys[0][1]
+    return out
+
+
+def _room_round(pts: List[List[float]], cx: float, cy: float) -> float:
+    """How far (cx, cy) is from the nearest edge of the outline round it (0 outside it)."""
+    if not _inside(pts, cx, cy):
+        return 0.0
+    best = math.inf
+    for (x0, y0), (x1, y1) in zip(pts, list(pts[1:]) + [pts[0]]):
+        dx, dy = x1 - x0, y1 - y0
+        u = max(0.0, min(1.0, ((cx - x0) * dx + (cy - y0) * dy) / max(1e-9, dx * dx + dy * dy)))
+        best = min(best, math.hypot(x0 + u * dx - cx, y0 + u * dy - cy))
+    return best
+
+
+def round_root(rig: Dict[str, Any], part: Dict[str, Any], drawing: Dict[str, Any]) -> Dict[str, Any]:
+    """The drawing with its root end rounded off at the joint where a body runs on from its parent (as wide there, same
+    outline group; no limb on a trunk): a bend there turns no corner out past the parent's back. At rest it looks the same: only what the parent covers."""
+    par = next((p for p in rig["parts"] if p["id"] == part.get("parent")), None)
+    shapes = drawing.get("shapes") or []
+    top = shapes[0] if shapes else {}
+    under = ((par or {}).get("drawing") or {}).get("shapes") or [{}]
+    if par is None or top.get("shape") != "poly" or under[0].get("shape") != "poly" \
+            or top.get("fill") != under[0].get("fill") or len(top["points"]) < C.RIG_ROOT_MIN_POINTS:
+        return drawing
+    jx, jy = part["joint"]
+    kid = next((p for p in rig["parts"] if p.get("parent") == part["id"]), None)
+    ways = [(jx - par["joint"][0], jy - par["joint"][1])] + (
+        [(kid["joint"][0] - jx, kid["joint"][1] - jy)] if kid is not None else [])
+    ways = [(x / d, y / d) for x, y in ways for d in [math.hypot(x, y)] if d > 1e-6]
+    ax, ay = sum(w[0] for w in ways), sum(w[1] for w in ways)
+    r = max(_room_round(top["points"], jx, jy), _room_round(under[0]["points"], jx, jy)) * C.RIG_ROOT_ROUND
+    n = math.hypot(ax, ay)
+    if r <= 0 or n < 1e-6:
+        return drawing
+    wide = [max([abs((x - jx) * ay - (y - jy) * ax) / n for x, y in s["points"]
+                 if abs((x - jx) * ax + (y - jy) * ay) / n < r] + [0.0]) for s in (top, under[0])]
+    if min(wide) < C.RIG_ROOT_LIKE * max(wide):
+        return drawing
+    pts, cut = [], False
+    for x, y in top["points"]:
+        d = math.hypot(x - jx, y - jy)
+        if d > r and (x - jx) * ax + (y - jy) * ay < 0 and _inside(under[0]["points"], x, y):
+            x, y, cut = jx + (x - jx) * r / d, jy + (y - jy) * r / d, True
+        pts.append([round(x, 2), round(y, 2)])
+    return {**drawing, "shapes": [{**top, "points": pts}] + list(shapes[1:])} if cut else drawing
+
+
+def _in_disc(pts: List[List[float]], cx: float, cy: float, r: float, n: int = 24) -> List[List[float]]:
+    """The outline cut to a disc."""
+    got = [tuple(p) for p in pts]
+    for i in range(n):
+        a = math.tau * i / n
+        ux, uy = math.cos(a), math.sin(a)
+        keep, prev = [], got[-1] if got else None
+        for q in got:
+            d0 = (prev[0] - cx) * ux + (prev[1] - cy) * uy - r
+            d1 = (q[0] - cx) * ux + (q[1] - cy) * uy - r
+            if (d0 <= 0) != (d1 <= 0):
+                u = d0 / (d0 - d1)
+                keep.append((prev[0] + (q[0] - prev[0]) * u, prev[1] + (q[1] - prev[1]) * u))
+            if d1 <= 0:
+                keep.append(q)
+            prev = q
+        got = keep
+        if len(got) < 3:
+            return []
+    return [[round(x, 2), round(y, 2)] for x, y in got]
+
+
 def part_effects(rig: Dict[str, Any], k: float) -> List[Dict[str, Any]]:
     """Effects on every part group: light shading per part (``shade_scope: part``) and the papercraft drop
     shadow (each layer casts one on those below; scene px, away from the light). [] when off."""

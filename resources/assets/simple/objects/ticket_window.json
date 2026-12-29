@@ -1,0 +1,565 @@
+{
+ "name": "Ticket window",
+ "kind": "object",
+ "colours": {
+  "wood": "#3c9a6a",
+  "panel": "#5cb487",
+  "top": "#b97a40",
+  "glass": "#ffe19a",
+  "sign": "#fbf3df",
+  "red": "#e2553d",
+  "metal": "#b8c0c8",
+  "dark": "#2f4f43",
+  "blind": "#e9b448",
+  "line": "#1f3a2f"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0.0,
+    0.0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -192.0,
+       -12
+      ],
+      [
+       192.0,
+       -12
+      ],
+      [
+       192.0,
+       0
+      ],
+      [
+       -192.0,
+       0
+      ]
+     ],
+     "fill": "$dark",
+     "smooth": false
+    },
+    {
+     "shape": "rect",
+     "x": -194.0,
+     "y": -258.0,
+     "w": 388.0,
+     "h": 248.0,
+     "r": 14.0,
+     "fill": "$wood"
+    },
+    {
+     "shape": "rect",
+     "x": -164.0,
+     "y": -88,
+     "w": 74.5,
+     "h": 66,
+     "r": 2,
+     "fill": "$panel",
+     "stroke": "$wood.shade",
+     "stroke_width": 2.4
+    },
+    {
+     "shape": "rect",
+     "x": -79.5,
+     "y": -88,
+     "w": 74.5,
+     "h": 66,
+     "r": 2,
+     "fill": "$panel",
+     "stroke": "$wood.shade",
+     "stroke_width": 2.4
+    },
+    {
+     "shape": "rect",
+     "x": 5.0,
+     "y": -88,
+     "w": 74.5,
+     "h": 66,
+     "r": 2,
+     "fill": "$panel",
+     "stroke": "$wood.shade",
+     "stroke_width": 2.4
+    },
+    {
+     "shape": "rect",
+     "x": 89.5,
+     "y": -88,
+     "w": 74.5,
+     "h": 66,
+     "r": 2,
+     "fill": "$panel",
+     "stroke": "$wood.shade",
+     "stroke_width": 2.4
+    },
+    {
+     "shape": "rect",
+     "x": -171.0,
+     "y": -212.0,
+     "w": 162.0,
+     "h": 108.0,
+     "r": 6.48,
+     "fill": "$top"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -163.0,
+       -204.0
+      ],
+      [
+       -17.0,
+       -204.0
+      ],
+      [
+       -17.0,
+       -112.0
+      ],
+      [
+       -163.0,
+       -112.0
+      ]
+     ],
+     "fill": "$glass",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -88.83200000000001,
+       -123.44
+      ],
+      [
+       -74.378,
+       -123.44
+      ],
+      [
+       -48.681999999999995,
+       -170.56
+      ],
+      [
+       -63.136,
+       -170.56
+      ]
+     ],
+     "fill": "$glass.light",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -161.0,
+       -202.0
+      ],
+      [
+       -19.0,
+       -202.0
+      ],
+      [
+       -19.0,
+       -178.0
+      ],
+      [
+       -161.0,
+       -178.0
+      ]
+     ],
+     "fill": "$blind",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "line",
+     "points": [
+      [
+       -160.0,
+       -190.0
+      ],
+      [
+       -20.0,
+       -190.0
+      ]
+     ],
+     "stroke": "$blind.shade",
+     "width": 5.4,
+     "smooth": true
+    },
+    {
+     "shape": "circle",
+     "cx": -116.28,
+     "cy": -154.0,
+     "r": 11,
+     "fill": "$metal"
+    },
+    {
+     "shape": "rect",
+     "x": -117.0,
+     "y": -130.0,
+     "w": 54,
+     "h": 18,
+     "r": 1,
+     "fill": "$dark",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": 9.0,
+     "y": -212.0,
+     "w": 162.0,
+     "h": 108.0,
+     "r": 6.48,
+     "fill": "$top"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       17.0,
+       -204.0
+      ],
+      [
+       163.0,
+       -204.0
+      ],
+      [
+       163.0,
+       -112.0
+      ],
+      [
+       17.0,
+       -112.0
+      ]
+     ],
+     "fill": "$glass",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       91.16799999999999,
+       -123.44
+      ],
+      [
+       105.622,
+       -123.44
+      ],
+      [
+       131.318,
+       -170.56
+      ],
+      [
+       116.864,
+       -170.56
+      ]
+     ],
+     "fill": "$glass.light",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       19.0,
+       -202.0
+      ],
+      [
+       161.0,
+       -202.0
+      ],
+      [
+       161.0,
+       -178.0
+      ],
+      [
+       19.0,
+       -178.0
+      ]
+     ],
+     "fill": "$blind",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "line",
+     "points": [
+      [
+       20.0,
+       -190.0
+      ],
+      [
+       160.0,
+       -190.0
+      ]
+     ],
+     "stroke": "$blind.shade",
+     "width": 5.4,
+     "smooth": true
+    },
+    {
+     "shape": "circle",
+     "cx": 63.72,
+     "cy": -154.0,
+     "r": 11,
+     "fill": "$metal"
+    },
+    {
+     "shape": "rect",
+     "x": 63.0,
+     "y": -130.0,
+     "w": 54,
+     "h": 18,
+     "r": 1,
+     "fill": "$dark",
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -200.0,
+       -100
+      ],
+      [
+       200.0,
+       -100
+      ],
+      [
+       192.8,
+       -112
+      ],
+      [
+       -192.8,
+       -112
+      ]
+     ],
+     "fill": "$top",
+     "smooth": false
+    },
+    {
+     "shape": "rect",
+     "x": -200.0,
+     "y": -100,
+     "w": 400.0,
+     "h": 13,
+     "r": 0.78,
+     "fill": "$top"
+    },
+    {
+     "shape": "rect",
+     "x": -198.0,
+     "y": -262.0,
+     "w": 20,
+     "h": 160,
+     "r": 1.2,
+     "fill": "$wood"
+    },
+    {
+     "shape": "rect",
+     "x": -198.0,
+     "y": -87,
+     "w": 20,
+     "h": 77,
+     "r": 1.2,
+     "fill": "$wood"
+    },
+    {
+     "shape": "rect",
+     "x": 178.0,
+     "y": -262.0,
+     "w": 20,
+     "h": 160,
+     "r": 1.2,
+     "fill": "$wood"
+    },
+    {
+     "shape": "rect",
+     "x": 178.0,
+     "y": -87,
+     "w": 20,
+     "h": 77,
+     "r": 1.2,
+     "fill": "$wood"
+    },
+    {
+     "shape": "rect",
+     "x": -200.0,
+     "y": -270.0,
+     "w": 400.0,
+     "h": 16,
+     "r": 0.96,
+     "fill": "$top"
+    },
+    {
+     "shape": "rect",
+     "x": -125.0,
+     "y": -261.0,
+     "w": 250.0,
+     "h": 42,
+     "r": 2.52,
+     "fill": "$sign"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -108.0,
+       -255.6
+      ],
+      [
+       -48.0,
+       -255.6
+      ],
+      [
+       -48.0,
+       -245.4
+      ],
+      [
+       -53.4,
+       -240.0
+      ],
+      [
+       -48.0,
+       -234.6
+      ],
+      [
+       -48.0,
+       -224.39999999999998
+      ],
+      [
+       -108.0,
+       -224.39999999999998
+      ],
+      [
+       -108.0,
+       -234.6
+      ],
+      [
+       -102.6,
+       -240.0
+      ],
+      [
+       -108.0,
+       -245.4
+      ]
+     ],
+     "fill": "$red",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "line",
+     "points": [
+      [
+       -66.0,
+       -250.608
+      ],
+      [
+       -66.0,
+       -229.392
+      ]
+     ],
+     "stroke": "$sign",
+     "width": 5.408,
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -97.2,
+       -245.2
+      ],
+      [
+       -75.60000000000001,
+       -245.2
+      ],
+      [
+       -75.60000000000001,
+       -234.79999999999998
+      ],
+      [
+       -97.2,
+       -234.79999999999998
+      ]
+     ],
+     "fill": "$sign",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -34,
+     "y": -244.5,
+     "w": 80,
+     "h": 9,
+     "r": 1,
+     "fill": "$dark",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": 54,
+     "y": -244.5,
+     "w": 44,
+     "h": 9,
+     "r": 1,
+     "fill": "$dark",
+     "stroke": "none"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  }
+ ],
+ "units": 2,
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "simple",
+  "kind": "object",
+  "template": "object_rigid",
+  "drawn": "front",
+  "tier": 2,
+  "group": "objects",
+  "id": "ticket_window",
+  "name": "ticket window",
+  "subgroup": "household",
+  "main": "wood",
+  "tags": [
+   "ticket window",
+   "ticket office",
+   "ticket counter",
+   "booking office",
+   "station",
+   "box office",
+   "fixture"
+  ],
+  "size_cm": {
+   "h": 270,
+   "w": 400,
+   "d": 60
+  },
+  "aliases": [
+   "ticket office",
+   "booking office",
+   "box office"
+  ]
+ },
+ "views": {
+  "front": {}
+ },
+ "description": "Simple station ticket office seen front-on: a green wooden front with two warmly lit serving windows over a counter, a cream sign with a red ticket above. Room fixture: stands in a floor_back_* slot."
+}

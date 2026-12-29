@@ -157,7 +157,7 @@ object ReviewText {
     fun started(r: ReviewStart): String {
         val name = r.slice.name
         return when (r.action) {
-            "started" -> "Review of $name started: the lead reads the slice, then writes a brief for your Start."
+            "started" -> "Review of $name started: the agent reads the slice, then writes a plan for your Start."
             "continued" -> "Review of $name continued."
             "opened" -> "Review of $name is at work."
             else -> "Review"
@@ -168,13 +168,13 @@ object ReviewText {
 /** Monochrome review icon (web vault/review.js REVIEW_ICON). */
 val ReviewIcon: ImageVector get() = OutisIcons.ClipboardCheck
 
-/** Starts (or reopens) the slice's review project and opens its Overview. */
+/** Starts (or reopens) the slice's review project and opens Work at it. */
 fun startReview(ui: NotesUi, slice: SliceReq) {
     ui.scope.launch {
         attempt { ui.api.startReview(slice) }
             .onSuccess { r ->
                 ui.toast(ReviewText.started(r))
-                if (r.projectId.isNotEmpty()) ui.ctx.openFeature("projects", "${r.projectId}/overview")
+                if (r.projectId.isNotEmpty()) ui.ctx.openFeature("projects", "${r.projectId}/work")
             }
             .onFailure { ui.toast("Review: ${it.userText()}") }
     }

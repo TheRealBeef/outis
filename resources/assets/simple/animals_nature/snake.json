@@ -157,7 +157,104 @@
     }
    ],
    "std": "hips",
-   "z": 0
+   "z": 0,
+   "swaps": {
+    "loop": {
+     "shapes": [
+      {
+       "shape": "poly",
+       "points": [
+        [
+         38.2,
+         -8.8
+        ],
+        [
+         31.68,
+         -3.12
+        ],
+        [
+         17.33,
+         -0.13
+        ],
+        [
+         -17.33,
+         -0.13
+        ],
+        [
+         -31.68,
+         -3.12
+        ],
+        [
+         -38.2,
+         -8.8
+        ],
+        [
+         -38.2,
+         -17.2
+        ],
+        [
+         -31.68,
+         -22.88
+        ],
+        [
+         -17.33,
+         -25.87
+        ],
+        [
+         17.33,
+         -25.87
+        ],
+        [
+         31.68,
+         -22.88
+        ],
+        [
+         38.2,
+         -17.2
+        ]
+       ],
+       "fill": "$body",
+       "smooth": false
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         38.2,
+         -10.31
+        ],
+        [
+         38.2,
+         -8.8
+        ],
+        [
+         31.68,
+         -3.12
+        ],
+        [
+         17.33,
+         -0.13
+        ],
+        [
+         -17.33,
+         -0.13
+        ],
+        [
+         -31.68,
+         -3.12
+        ],
+        [
+         -36.3,
+         -7.15
+        ]
+       ],
+       "fill": "$body.shade",
+       "smooth": false,
+       "stroke": "none"
+      }
+     ]
+    }
+   }
   },
   {
    "id": "tail_1",
@@ -256,7 +353,104 @@
    ],
    "parent": "hips",
    "std": "tail_1",
-   "z": -2
+   "z": -2,
+   "swaps": {
+    "loop": {
+     "shapes": [
+      {
+       "shape": "poly",
+       "points": [
+        [
+         13.31,
+         8.75
+        ],
+        [
+         5.27,
+         14.43
+        ],
+        [
+         -12.42,
+         17.42
+        ],
+        [
+         -55.18,
+         17.42
+        ],
+        [
+         -72.87,
+         14.43
+        ],
+        [
+         -80.91,
+         8.75
+        ],
+        [
+         -80.91,
+         0.35
+        ],
+        [
+         -72.87,
+         -5.33
+        ],
+        [
+         -55.18,
+         -8.32
+        ],
+        [
+         -12.42,
+         -8.32
+        ],
+        [
+         5.27,
+         -5.33
+        ],
+        [
+         13.31,
+         0.35
+        ]
+       ],
+       "fill": "$body",
+       "smooth": false
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         13.31,
+         7.24
+        ],
+        [
+         13.31,
+         8.75
+        ],
+        [
+         5.27,
+         14.43
+        ],
+        [
+         -12.42,
+         17.42
+        ],
+        [
+         -55.18,
+         17.42
+        ],
+        [
+         -72.87,
+         14.43
+        ],
+        [
+         -78.57,
+         10.4
+        ]
+       ],
+       "fill": "$body.shade",
+       "smooth": false,
+       "stroke": "none"
+      }
+     ]
+    }
+   }
   },
   {
    "id": "tail_2",
@@ -355,7 +549,104 @@
    ],
    "parent": "tail_1",
    "std": "tail_2",
-   "z": -3
+   "z": -3,
+   "swaps": {
+    "loop": {
+     "shapes": [
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -2.45,
+         26.3
+        ],
+        [
+         -11.8,
+         31.98
+        ],
+        [
+         -32.36,
+         34.97
+        ],
+        [
+         -82.04,
+         34.97
+        ],
+        [
+         -102.6,
+         31.98
+        ],
+        [
+         -111.95,
+         26.3
+        ],
+        [
+         -111.95,
+         17.9
+        ],
+        [
+         -102.6,
+         12.22
+        ],
+        [
+         -82.04,
+         9.23
+        ],
+        [
+         -32.36,
+         9.23
+        ],
+        [
+         -11.8,
+         12.22
+        ],
+        [
+         -2.45,
+         17.9
+        ]
+       ],
+       "fill": "$body",
+       "smooth": false
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -2.45,
+         24.79
+        ],
+        [
+         -2.45,
+         26.3
+        ],
+        [
+         -11.8,
+         31.98
+        ],
+        [
+         -32.36,
+         34.97
+        ],
+        [
+         -82.04,
+         34.97
+        ],
+        [
+         -102.6,
+         31.98
+        ],
+        [
+         -109.23,
+         27.95
+        ]
+       ],
+       "fill": "$body.shade",
+       "smooth": false,
+       "stroke": "none"
+      }
+     ]
+    }
+   }
   },
   {
    "id": "tail_3",
@@ -1679,6 +1970,7 @@
    }
   }
  ],
+ "units": 2,
  "line": {
   "colour": "$line",
   "width": 3
@@ -1706,6 +1998,7 @@
   ],
   "kind": "creature",
   "template": "snake",
+  "plan": "slithering",
   "drawn": "side",
   "main": "body",
   "tier": 1
@@ -1739,6 +2032,5 @@
   }
  },
  "gait": "slither",
- "description": "Simple green snake lying on the ground with its head raised in an S, side view facing right; tail chain sways, tongue flicks (states tongue_in / tongue_out), blinks, talks.",
- "units": 2
+ "description": "Simple green snake lying on the ground with its head raised in an S, side view facing right; tail chain sways, tongue flicks (states tongue_in / tongue_out), blinks, talks."
 }

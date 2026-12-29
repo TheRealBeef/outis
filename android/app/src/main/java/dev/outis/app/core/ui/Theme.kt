@@ -138,10 +138,11 @@ fun onAccentColor(t: ThemeTokens): Color = when {
 
 /** contrast.js mutedColor: fg mixed into bg from 70% up until it reads at 4.5:1 on bg and panel. */
 fun mutedColor(t: ThemeTokens): Color {
+    val min = if (t.isLight) 5.6f else 4.5f
     var pct = 70
     while (pct <= 100) {
         val c = lerp(t.bg, t.fg, pct / 100f)
-        if (contrastRatio(c, t.bg) >= 4.5f && contrastRatio(c, t.panel) >= 4.5f) return c
+        if (contrastRatio(c, t.bg) >= min && contrastRatio(c, t.panel) >= min) return c
         pct += 5
     }
     return t.fg
@@ -154,6 +155,18 @@ fun readableOn(bg: Color, preferred: Color): Color = when {
     else -> Color.Black
 }
 
+/** ui/theme/catalog.js `_darkerLabel`: [base] dark enough for small text on a light [bg], [panel] and its own 18 % tint there. */
+fun darkerLabel(base: Color, bg: Color, panel: Color): Color {
+    for (step in 0..50) {
+        val c = lerp(base, Color.Black, step / 50f)
+        if (listOf(bg, panel).all { contrastRatio(c, it) >= 4.6f && contrastRatio(c, lerp(it, c, 0.18f)) >= 4.6f }) return c
+    }
+    return Color.Black
+}
+
+/** A status colour made for dark themes: as is there, [darkerLabel] on light ones. */
+fun ColorScheme.label(base: Color): Color = if (isLightScheme) darkerLabel(base, background, surfaceVariant) else base
+
 /**
  * Maps Outis theme tokens to a Material 3 [ColorScheme]: `--red` → primary (accent), `--fg` → text
  * and secondary, `--bg` → background / surface, `--panel` → the lowest surface, `--border` → outline.
@@ -164,8 +177,8 @@ fun outisColorScheme(t: ThemeTokens): ColorScheme {
     val onAccent = onAccentColor(t)
     val primaryContainer = lerp(t.bg, t.red, 0.25f)
     val secondaryContainer = lerp(t.bg, t.fg, 0.18f)
-    val error = if (t.isLight) Color(0xFFB3261E) else OutisPalette.Error
-    val green = if (t.isLight) GreenOnLight else OutisPalette.Green
+    val error = if (t.isLight) darkerLabel(OutisPalette.Error, t.bg, t.panel) else OutisPalette.Error
+    val green = if (t.isLight) darkerLabel(OutisPalette.Green, t.bg, t.panel) else OutisPalette.Green
     return if (t.isLight) {
         lightColorScheme(
                 primary = t.red,
@@ -241,15 +254,13 @@ val ColorScheme.codeBg: Color
 
 /** Warnings (outside content, held tools, plan changes): the Outis amber, darkened on light themes. */
 val ColorScheme.warn: Color
-    get() = if (isLightScheme) lerp(OutisPalette.Warn, Color.Black, 0.45f) else OutisPalette.Warn
+    get() = label(OutisPalette.Warn)
 
 /** Success marks and added diff lines: the Outis green, the darker one on light themes (as [outisColorScheme]). */
-val ColorScheme.success: Color get() = if (isLightScheme) GreenOnLight else OutisPalette.Green
+val ColorScheme.success: Color get() = label(OutisPalette.Green)
 
-/** The web's `--color-brand-blue`; the same on light and dark themes, as on the web. */
-val ColorScheme.brandBlue: Color get() = OutisPalette.BrandBlue
-
-private val GreenOnLight = Color(0xFF1E7B3A)
+/** The web's `--color-brand-blue`. */
+val ColorScheme.brandBlue: Color get() = label(OutisPalette.BrandBlue)
 
 /**
  * The app's theme state. [ThemeRepository] (feature/theme) fills it from the server's `theme` pref

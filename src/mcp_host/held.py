@@ -16,6 +16,7 @@ import time
 import uuid
 from typing import Any, Dict, List, Optional
 
+from core import private_chats
 from core.json_store import read_json, register_owner_store, write_json
 from core.lru import FileCache
 
@@ -23,6 +24,7 @@ logger = logging.getLogger(__name__)
 
 _LOCK = threading.Lock()
 _CACHE = FileCache()
+_PRIVATE: Dict[str, Dict[str, Any]] = {}  # calls of incognito chats: memory only
 WAITING, APPROVED, DENIED, DISMISSED, RAN, FAILED = "waiting", "approved", "denied", "dismissed", "ran", "failed"
 
 
@@ -32,10 +34,14 @@ def _path() -> str:
 
 
 def _load() -> Dict[str, Dict[str, Any]]:
-    return _CACHE.get(_path(), lambda path: read_json(path, dict))
+    return {**_CACHE.get(_path(), lambda path: read_json(path, dict)), **_PRIVATE}
 
 
 def _save(data: Dict[str, Any]) -> None:
+    private = {k: e for k, e in data.items() if isinstance(e, dict) and private_chats.has(e.get("session_id"))}
+    data = {k: e for k, e in data.items() if k not in private}
+    _PRIVATE.clear()
+    _PRIVATE.update(private)
     try:
         write_json(_path(), data)
     except Exception:
@@ -50,6 +56,12 @@ def _prune(data: Dict[str, Any], now: float) -> None:
     if len(data) > MCP_HELD_MAX:
         for key in sorted(data, key=lambda k: float(data[k].get("at") or 0))[:len(data) - MCP_HELD_MAX]:
             data.pop(key, None)
+
+
+def forget_private(session_id: Any) -> None:
+    with _LOCK:
+        for key in [k for k, e in _PRIVATE.items() if e.get("session_id") == str(session_id)]:
+            _PRIVATE.pop(key, None)
 
 
 def _run_id() -> str:

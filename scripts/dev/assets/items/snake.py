@@ -30,7 +30,7 @@ from outis_anim import Rig, chord_split  # noqa: E402
 
 META = dict(id="snake", name="snake", emoji="1F40D", group="animals_nature", subgroup="animal-reptile",
             tags=["snake", "animal", "reptile", "serpent", "viper", "python", "slither"], kind="creature",
-            template="snake", drawn="side", main="body", tier=1)
+            template="snake", plan="slithering", drawn="side", main="body", tier=1)
 
 SKELETON = {
     "hips": (None, 0), "tail_1": ("hips", -2), "tail_2": ("tail_1", -3), "tail_3": ("tail_2", -4),
@@ -154,6 +154,34 @@ def body(r, ctrl, hips_at, n, cap, fill_part):
     return pts[at[KNOT["head"]]][:2]
 
 
+# ── a stack of loops (drawing "loop" of hips, tail_1, tail_2; the coiling-up clip lays them on each other) ──
+
+LOOP_AT = {"hips": 0.0, "tail_1": 2.6, "tail_2": 4.4}  # units the clip moves each one's joint forward
+LOOP_STEP = 1.35  # units from one loop down to the next
+LOOP_WIDE = {"hips": 3.0, "tail_1": 3.7, "tail_2": 4.3}  # half widths, units
+
+
+def loops(r, draw, wide=1.0):
+    """draw(r, outline(n), cx, cy, rx, ry): one loop seen from the side; n points, even angles."""
+    at = {p["id"]: p["joint"] for p in r.data["parts"]}
+    u = -at["hips"][1]
+    for k, (pid, ahead) in enumerate(LOOP_AT.items()):
+        cx, cy = -ahead * u, -u + k * LOOP_STEP * u
+        rx, ry = LOOP_WIDE[pid] * u * wide, u * 1.02
+
+        def outline(n, cx=cx, cy=cy, rx=rx, ry=ry):
+            out = []
+            for i in range(n):
+                a = math.tau * (i + 0.5) / n
+                c, s_ = math.cos(a), math.sin(a)
+                out.append([round(cx + math.copysign(abs(c) ** 0.6, c) * rx, 2),
+                            round(cy + math.copysign(abs(s_) ** 0.85, s_) * ry, 2)])
+            return out
+        r.on(pid, "loop")
+        draw(r, outline, cx, cy, rx, ry)
+        r.on(pid)
+
+
 # ── rounded: one soft bent pill per piece, a big round head, flat bright green, thick deep ink ───
 
 R_SPINE = [(-136, -22, 8), (-122, -11, 13), (-104, -10, 17), (-88, -11, 19), (-80, -29, 21), (-62, -42, 22),
@@ -180,6 +208,7 @@ def draw_rounded(r):
         r_.capsule((x - 2, y), (x + 14, y + 1), 3.2, 3, "$fork", **NONE),
         r_.capsule((x + 13, y + 1), (x + 21, y - 5), 3, 3, "$fork", **NONE),
         r_.capsule((x + 13, y + 1), (x + 21, y + 7), 3, 3, "$fork", **NONE)))
+    loops(r, lambda r_, outline, cx, cy, rx, ry: r_.poly(even(outline(40), 3), "$body", smooth=True))
     return r
 
 
@@ -218,6 +247,7 @@ def draw_simple(r):
     tongue(r, (94, -88), lambda r_, x, y: r_.poly(
         [[x - 3, y - 2], [x + 12, y - 2], [x + 20, y - 7], [x + 22, y - 4], [x + 15, y + 1], [x + 22, y + 6],
          [x + 20, y + 9], [x + 12, y + 3], [x - 3, y + 3]], "$fork", **NONE))
+    loops(r, lambda r_, outline, cx, cy, rx, ry: shaded(outline(12), (cx - rx, cy + ry * 0.45), (cx + rx, cy + ry * 0.2)))
     return r
 
 
@@ -249,6 +279,8 @@ def draw_professional(r):
     tongue(r, (93, -82), lambda r_, x, y: r_.poly(
         [[x - 3, y - 1.2], [x + 12, y - 1.2], [x + 18, y - 5.5], [x + 19.5, y - 4], [x + 14, y], [x + 19.5, y + 4],
          [x + 18, y + 5.5], [x + 12, y + 1.2], [x - 3, y + 1.2]], "$fork", **NONE))
+    loops(r, lambda r_, outline, cx, cy, rx, ry: r_.poly(outline(40), "$body", smooth=True)
+          .ellipse(cx - rx * 0.35, cy + ry * 0.05, rx * 0.3, 1.8, "$body.light", **NONE), wide=1.65)
     return r
 
 

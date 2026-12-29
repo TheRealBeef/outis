@@ -1,0 +1,728 @@
+{
+ "name": "Bus windscreen",
+ "kind": "object",
+ "colours": {
+  "frame": "#4a5464",
+  "sky": "#b5d3e8",
+  "road": "#767d89",
+  "mark": "#f1ede0",
+  "house": "#c08a66",
+  "house2": "#d2b880",
+  "tree": "#6d9b66",
+  "pane": "#dbe7ee",
+  "wiper": "#2c323d",
+  "line": "#282d37"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0.0,
+    0.0
+   ],
+   "shapes": [
+    {
+     "shape": "rect",
+     "x": -105.0,
+     "y": -152,
+     "w": 210,
+     "h": 152,
+     "r": 3.04,
+     "fill": "$frame"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -98.0,
+       -145
+      ],
+      [
+       98.0,
+       -145
+      ],
+      [
+       98.0,
+       -17
+      ],
+      [
+       -98.0,
+       -17
+      ]
+     ],
+     "fill": "$sky",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -98.0,
+       -47.72
+      ],
+      [
+       -9.799999999999997,
+       -75.88
+      ],
+      [
+       9.800000000000011,
+       -75.88
+      ],
+      [
+       98.0,
+       -47.72
+      ],
+      [
+       98.0,
+       -17
+      ],
+      [
+       -98.0,
+       -17
+      ]
+     ],
+     "fill": "$mark.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -98.0,
+       -132.2
+      ],
+      [
+       -58.8,
+       -116.84
+      ],
+      [
+       -58.8,
+       -60.519999999999996
+      ],
+      [
+       -98.0,
+       -42.599999999999994
+      ]
+     ],
+     "fill": "$house",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -58.8,
+       -107.88
+      ],
+      [
+       -33.32,
+       -98.92
+      ],
+      [
+       -33.32,
+       -70.75999999999999
+      ],
+      [
+       -58.8,
+       -60.519999999999996
+      ]
+     ],
+     "fill": "$house2",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -68.6,
+       -110.44
+      ],
+      [
+       -76.44,
+       -112.44
+      ],
+      [
+       -76.44,
+       -96.36
+      ],
+      [
+       -68.6,
+       -97.36
+      ]
+     ],
+     "fill": "$pane",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -68.6,
+       -84.84
+      ],
+      [
+       -76.44,
+       -86.84
+      ],
+      [
+       -76.44,
+       -70.76
+      ],
+      [
+       -68.6,
+       -71.76
+      ]
+     ],
+     "fill": "$pane",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -84.28,
+       -112.488
+      ],
+      [
+       -92.11999999999999,
+       -114.488
+      ],
+      [
+       -92.11999999999999,
+       -98.408
+      ],
+      [
+       -84.28,
+       -99.408
+      ]
+     ],
+     "fill": "$pane",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -84.28,
+       -86.888
+      ],
+      [
+       -92.11999999999999,
+       -88.888
+      ],
+      [
+       -92.11999999999999,
+       -72.808
+      ],
+      [
+       -84.28,
+       -73.808
+      ]
+     ],
+     "fill": "$pane",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "circle",
+     "cx": -26.46,
+     "cy": -83.56,
+     "r": 10.88,
+     "fill": "$tree",
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -29.46,
+       -76.88
+      ],
+      [
+       -23.46,
+       -76.88
+      ],
+      [
+       -23.46,
+       -70.47999999999999
+      ],
+      [
+       -29.46,
+       -70.47999999999999
+      ]
+     ],
+     "fill": "$frame",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       98.0,
+       -132.2
+      ],
+      [
+       58.8,
+       -116.84
+      ],
+      [
+       58.8,
+       -60.519999999999996
+      ],
+      [
+       98.0,
+       -42.599999999999994
+      ]
+     ],
+     "fill": "$house2",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       58.8,
+       -107.88
+      ],
+      [
+       33.32,
+       -98.92
+      ],
+      [
+       33.32,
+       -70.75999999999999
+      ],
+      [
+       58.8,
+       -60.519999999999996
+      ]
+     ],
+     "fill": "$house",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       68.6,
+       -110.44
+      ],
+      [
+       76.44,
+       -112.44
+      ],
+      [
+       76.44,
+       -96.36
+      ],
+      [
+       68.6,
+       -97.36
+      ]
+     ],
+     "fill": "$pane",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       68.6,
+       -84.84
+      ],
+      [
+       76.44,
+       -86.84
+      ],
+      [
+       76.44,
+       -70.76
+      ],
+      [
+       68.6,
+       -71.76
+      ]
+     ],
+     "fill": "$pane",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       84.28,
+       -112.488
+      ],
+      [
+       92.11999999999999,
+       -114.488
+      ],
+      [
+       92.11999999999999,
+       -98.408
+      ],
+      [
+       84.28,
+       -99.408
+      ]
+     ],
+     "fill": "$pane",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       84.28,
+       -86.888
+      ],
+      [
+       92.11999999999999,
+       -88.888
+      ],
+      [
+       92.11999999999999,
+       -72.808
+      ],
+      [
+       84.28,
+       -73.808
+      ]
+     ],
+     "fill": "$pane",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "circle",
+     "cx": 26.46,
+     "cy": -83.56,
+     "r": 10.88,
+     "fill": "$tree",
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       23.46,
+       -76.88
+      ],
+      [
+       29.46,
+       -76.88
+      ],
+      [
+       29.46,
+       -70.47999999999999
+      ],
+      [
+       23.46,
+       -70.47999999999999
+      ]
+     ],
+     "fill": "$frame",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -9.8,
+       -75.88
+      ],
+      [
+       9.8,
+       -75.88
+      ],
+      [
+       70.56,
+       -17
+      ],
+      [
+       -70.56,
+       -17
+      ]
+     ],
+     "fill": "$road",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -1.8,
+       -64.104
+      ],
+      [
+       1.8,
+       -64.104
+      ],
+      [
+       2.6799999999999997,
+       -51.1504
+      ],
+      [
+       -2.6799999999999997,
+       -51.1504
+      ]
+     ],
+     "fill": "$mark",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -3.4,
+       -40.552
+      ],
+      [
+       3.4,
+       -40.552
+      ],
+      [
+       4.92,
+       -18.177599999999998
+      ],
+      [
+       -4.92,
+       -18.177599999999998
+      ]
+     ],
+     "fill": "$mark",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -50.959999999999994,
+       -145
+      ],
+      [
+       -33.31999999999999,
+       -145
+      ],
+      [
+       -60.76,
+       -81.0
+      ],
+      [
+       -78.4,
+       -81.0
+      ]
+     ],
+     "fill": "#ffffff",
+     "smooth": false,
+     "opacity": 0.3,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -25.480000000000004,
+       -145
+      ],
+      [
+       -17.64,
+       -145
+      ],
+      [
+       -45.08,
+       -81.0
+      ],
+      [
+       -52.919999999999995,
+       -81.0
+      ]
+     ],
+     "fill": "#ffffff",
+     "smooth": false,
+     "opacity": 0.3,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -43.5,
+       -13
+      ],
+      [
+       -40.5,
+       -13
+      ],
+      [
+       -76.2,
+       -54.72
+      ],
+      [
+       -79.2,
+       -54.72
+      ]
+     ],
+     "fill": "$wiper",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -92.7,
+       -71.72
+      ],
+      [
+       -89.7,
+       -73.72
+      ],
+      [
+       -60.7,
+       -37.72
+      ],
+      [
+       -63.7,
+       -35.72
+      ]
+     ],
+     "fill": "$wiper",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       48.9,
+       -13
+      ],
+      [
+       51.9,
+       -13
+      ],
+      [
+       16.199999999999996,
+       -54.72
+      ],
+      [
+       13.199999999999996,
+       -54.72
+      ]
+     ],
+     "fill": "$wiper",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -0.30000000000000426,
+       -71.72
+      ],
+      [
+       2.6999999999999957,
+       -73.72
+      ],
+      [
+       31.699999999999996,
+       -37.72
+      ],
+      [
+       28.699999999999996,
+       -35.72
+      ]
+     ],
+     "fill": "$wiper",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -98.0,
+       -145
+      ],
+      [
+       98.0,
+       -145
+      ],
+      [
+       98.0,
+       -17
+      ],
+      [
+       -98.0,
+       -17
+      ]
+     ],
+     "fill": "none",
+     "smooth": false
+    }
+   ],
+   "std": "body",
+   "z": 0
+  }
+ ],
+ "units": 2,
+ "line": {
+  "colour": "$line",
+  "width": 2
+ },
+ "asset": {
+  "style": "professional",
+  "id": "bus_windscreen",
+  "name": "bus windscreen",
+  "group": "objects",
+  "subgroup": "transport-ground",
+  "tags": [
+   "bus windscreen",
+   "windshield",
+   "front window",
+   "bus",
+   "coach",
+   "street view",
+   "fixture"
+  ],
+  "kind": "object",
+  "template": "object_rigid",
+  "size_cm": {
+   "h": 105,
+   "w": 145,
+   "d": 10
+  },
+  "drawn": "front",
+  "main": "frame",
+  "tier": 2,
+  "aliases": [
+   "windscreen",
+   "windshield",
+   "bus front window"
+  ],
+  "shadow": "none"
+ },
+ "views": {
+  "front": {}
+ },
+ "description": "Professional bus windscreen seen from inside: a dark rubber frame, a street with houses, trees and a road running ahead, two wipers. Room fixture: a back wall slot."
+}

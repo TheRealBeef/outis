@@ -10,9 +10,9 @@ import { createTerminalStreamError } from '../streamErrors.js';
 import { _appendGeneratedImageBubble } from './support.js';
 import { _activeStreams, _backgroundStreams, _syncForegroundStreamGlobals, _touchStreamActivity } from '../streamRegistry.js';
 import { onFinalResponse, onDelta, onRetractRoundText, onRoundTextMasked } from './textEvents.js';
-import { onResearchProgress, onResearchSources, onResearchFindings, onResearchDone, onWebSources } from './researchEvents.js';
+import { onWebSources } from './researchEvents.js';
 import { onWorkspaceRejected, onModelInfo, onFallback, onRoundsExhausted, onModelActual, onAttachments, onMemoriesUsed, onInjectedContext, onCompacted, onContextTrimmed, onContextLive, onAgentTerminal, onMetrics, onMessageSaved, onServerCheck, onBudgetExceeded, onLoopBreaker, onTeacherTakeover, onSkillSaved, onEscalationFailed, onStreamError } from './statusEvents.js';
-import { onSteerTaken, onLookoutReview, onLookoutNote, onDraftCard, onPersonaEvent, onPlanCard, onPlanChange, onDraftResolved, onAskUser, onPlanUpdate, onImageModelNeeded, onImageModelSwitch } from './cardEvents.js';
+import { onSteerTaken, onLookoutReview, onLookoutNote, onDraftCard, onPersonaEvent, onChatType, onPlanCard, onPlanChange, onDraftResolved, onAskUser, onPlanUpdate, onImageModelNeeded, onImageModelSwitch } from './cardEvents.js';
 import { onToolStart, onEditorProgress, onToolProgress, onToolReview, onToolOutput, onDocStreamOpen, onDocStreamDelta, onDocUpdate, onDocSuggestions, onEmailOpen, onUiControl, onAgentStep } from './toolEvents.js';
 
 export async function readTurnStream(ctx) {
@@ -247,10 +247,6 @@ export async function readTurnStream(ctx) {
 }
 
 const STREAM_EVENT_HANDLERS = new Map([
-  ['research_progress', onResearchProgress],
-  ['research_sources', onResearchSources],
-  ['research_findings', onResearchFindings],
-  ['research_done', onResearchDone],
   ['web_sources', onWebSources],
   ['workspace_rejected', onWorkspaceRejected],
   ['model_info', onModelInfo],
@@ -284,6 +280,7 @@ const STREAM_EVENT_HANDLERS = new Map([
   ['ui_control', onUiControl],
   ['draft_card', onDraftCard],
   ['persona_event', onPersonaEvent],
+  ['chat_type', onChatType],
   ['plan_card', onPlanCard],
   ['plan_change', onPlanChange],
   ['draft_resolved', onDraftResolved],

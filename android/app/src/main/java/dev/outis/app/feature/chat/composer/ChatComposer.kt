@@ -103,21 +103,25 @@ import java.io.File
  * (src/chat/routes/chat.py ~1974-2056): [agentMode] → `mode` ("agent"/"chat"), [planState] → `plan_state`,
  * [attachmentIds] → `attachments` (a JSON list). [fields] carries every other form field the composer
  * owns, with the server's names, to send verbatim: `preset_id`, `allow_web_search`, `use_web`,
- * `allow_bash`, `use_research`, `incognito`, `workspace`, `refs`, `selected_model`,
+ * `allow_bash`, `incognito`, `workspace`, `refs`, `selected_model`,
  * `selected_endpoint_url`, `selected_endpoint_id`, `thinking_mode` / `reasoning_effort` (see [TurnFields]).
  * [message] already has picked `@` entities expanded and the Chat Overrides inject applied.
  */
 data class TurnRequest(
     val message: String,
     val agentMode: Boolean,
-    /** Null omits `plan_state` (a send that is not the user's composer turn). */
+    /** The chat's type; null = not the user's composer turn. */
     val planState: PlanState? = null,
+    /** The server already has [planState] for this chat: the send leaves `plan_state` out. */
+    val typeStored: Boolean = false,
+    /** Who approves plans, picked before the chat existed. */
+    val newApproval: String? = null,
     /** Ids from `POST /api/upload`, sent as `attachments`. */
     val attachmentIds: List<String> = emptyList(),
     val fields: Map<String, String> = emptyMap(),
 )
 
-internal enum class Sheet { PLUS, PERSONA, MODEL, THINKING, OVERRIDES, WORKSPACE, RECENT, CHIPS, SEND_LATER }
+internal enum class Sheet { PLUS, PERSONA, TYPE, MODEL, THINKING, OVERRIDES, WORKSPACE, RECENT, CHIPS, SEND_LATER, CONNECTIONS }
 
 /**
  * The composer's view model, shared by everything on this screen that shows the composer's choices
@@ -133,7 +137,7 @@ fun composerViewModel(): ComposerViewModel {
 /**
  * The chat composer (design §4.4), laid out like the web's (android/design/web-ref/composer_popup.png):
  * one bordered box with the chip strip (at most two wrapped lines, then "+N"), the message field and
- * one row: **+** (everything less common, [PlusSheet]), the persona pill, the Plan toggle, and one
+ * one row: **+** (everything less common, [PlusSheet]), the persona pill, the chat's type ([ChatTypeSheet]), and one
  * action button that is the mic while the box is empty, Send once there is text, and Stop while a turn runs.
  * Typing `# + ~ @ /` opens the trigger popup above the box.
  *
@@ -160,6 +164,9 @@ fun ChatComposer(
      */
     onFields: ((Map<String, String>) -> Unit)? = null,
     commands: ChatCommandHost? = null,
+    /** The running goal and how many helpers work for it. */
+    goal: dev.outis.app.feature.chat.GoalView? = null,
+    goalHelpers: Int = 0,
     /** Short notices (mic, clipboard, speech): the chat screen's snackbar; a Toast without one. */
     onNotice: ((String) -> Unit)? = null,
 ) {
@@ -216,9 +223,9 @@ fun ChatComposer(
     val kickoff by dev.outis.app.feature.wizards.ChatKickoff.pending.collectAsState()
     LaunchedEffect(kickoff, sessionId, running) {
         val sid = sessionId ?: return@LaunchedEffect
-        if (running || kickoff?.first != sid) return@LaunchedEffect
+        if (running || kickoff?.sessionId != sid) return@LaunchedEffect
         kotlinx.coroutines.delay(400)
-        dev.outis.app.feature.wizards.ChatKickoff.take(sid)?.let { vm.sendKickoff(it, onSend) }
+        dev.outis.app.feature.wizards.ChatKickoff.take(sid)?.let { vm.sendKickoff(it.text, onSend, it.goal) }
     }
     LaunchedEffect(s.openSheet) {
         when (s.openSheet) {
@@ -426,7 +433,7 @@ fun ChatComposer(
                 .clip(RoundedCornerShape(Radius.xl))
                 .background(c.card)
                 .border(Borders.width, c.border, RoundedCornerShape(Radius.xl))
-                .then(planSwipe(vm::cyclePlan))
+                .then(typeSwipe(vm::stepType))
                 .padding(horizontal = Space.sm, vertical = Space.xs),
         ) {
             val chips = s.chips
@@ -461,26 +468,29 @@ fun ChatComposer(
                 onValue = vm::onField,
                 onLongPressEmpty = { if (s.recentMessages.isNotEmpty() || commands?.sentMessages()?.isNotEmpty() == true) sheet = Sheet.RECENT },
             )
+            val nobody = dev.outis.app.feature.chat.list.IncognitoChats.contains(sessionId)
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Space.xs)) {
                 OutisIconButton(OutisIcons.Plus, contentDescription = "More tools", onClick = { sheet = Sheet.PLUS }, size = Dimens.control)
                 Pill(
-                    s.persona?.name ?: "Persona",
-                    modifier = Modifier.widthIn(max = 150.dp),
+                    (s.persona?.name ?: "Persona").let { n ->
+                        if (nobody) (if (n.length > 14) n.take(12).trimEnd() + "…" else n) + " · ${s.nobodyTools}" else n
+                    },
+                    modifier = Modifier.widthIn(max = if (nobody) 200.dp else 150.dp),
                     icon = ComposerIcons.Persona,
                     onClick = { sheet = Sheet.PERSONA },
                     variant = PillVariant.Input,
                 )
-                val planLine = PlanRules.describe(s.planState, s.planLocked)
+                val type = if (nobody) dev.outis.app.core.network.PlanState.AUTO else s.planState
+                val line = if (s.chatType.running) "Working on a goal" else "${type.label}: ${type.about}"
                 Pill(
-                    if (s.planLocked) "Plan (locked)" else if (s.planState == PlanState.GOAL) "Goal" else "Plan",
-                    modifier = Modifier.semantics { contentDescription = planLine; stateDescription = s.planState.wire },
-                    selected = s.planState != PlanState.AUTO,
+                    type.label,
+                    modifier = Modifier.semantics { contentDescription = "What this chat does: $line" },
+                    icon = type.icon,
+                    onClick = { sheet = Sheet.TYPE },
                     variant = PillVariant.Input,
-                    tint = when (s.planState) { PlanState.AUTO -> c.muted; PlanState.PLAN -> c.primary; PlanState.AUTOPLAN -> c.success; PlanState.GOAL -> c.warn },
-                    onClick = vm::cyclePlan,
                 )
                 Spacer(Modifier.weight(1f))
-                if (s.field.text.isNotBlank() && !dev.outis.app.feature.chat.list.IncognitoChats.contains(sessionId)) {
+                if (s.field.text.isNotBlank() && !nobody) {
                     OutisIconButton(OutisIcons.Clock, contentDescription = "Send later", onClick = { sheet = Sheet.SEND_LATER }, size = Dimens.control)
                 }
                 ActionButton(
@@ -517,7 +527,6 @@ fun ChatComposer(
             onTrigger = vm::insertTrigger,
             onWeb = vm::toggleWeb,
             onShell = vm::toggleShell,
-            onResearch = vm::toggleResearch,
             onGroup = { dev.outis.app.feature.chat.GroupSetupRequests.open() },
             onWorkspace = { sheet = Sheet.WORKSPACE },
             onOverrides = { sheet = Sheet.OVERRIDES },
@@ -525,8 +534,11 @@ fun ChatComposer(
             onTemplates = vm::openTemplates,
             onWorkspaceUpload = { wsUpload = true },
             onDocuments = openFeature?.let { o -> { o("library", "documents") } },
+            connections = { ConnectionsEntry(app.container.api, sessionId, s.nobodyTools) { sheet = Sheet.CONNECTIONS } },
         )
-        Sheet.PERSONA -> PersonaSheet(s, onPick = { dev.outis.app.feature.shell.ChatNav.personaOnOpen.value = null; vm.choosePersona(it, onAgentMode) }, onPlan = vm::setPlanState, onDismiss = { sheet = null }, onEdit = { editPersona = it ?: "" })
+        Sheet.CONNECTIONS -> ConnectionsSheet(app.container.api, sessionId, s.planState, s.nobodyTools, onDismiss = { sheet = null })
+        Sheet.PERSONA -> PersonaSheet(s, onPick = { dev.outis.app.feature.shell.ChatNav.personaOnOpen.value = null; vm.choosePersona(it, onAgentMode) }, onDismiss = { sheet = null }, onEdit = { editPersona = it ?: "" })
+        Sheet.TYPE -> ChatTypeSheet(s, goal, goalHelpers, onPick = { t, approval -> vm.setType(t, approval) }, onGoal = vm::goalAction, onDismiss = { sheet = null })
         Sheet.MODEL -> ModelSheetContent(s, vm, onDismiss = { sheet = null })
         Sheet.THINKING -> ThinkingSheetContent(s, onPick = vm::setThinking, onDismiss = { sheet = null })
         Sheet.OVERRIDES -> OverridesSheet(s, vm, onPersona = { sheet = Sheet.PERSONA }, onOpenWeb = openWeb, onDismiss = { sheet = null }, onEditPersonas = { editPersona = s.personaId ?: "" })
@@ -593,11 +605,11 @@ fun ChatComposer(
 }
 
 /**
- * The web's phone gesture (static/js/app.js:1898-1922): a quick, mostly horizontal swipe across the composer toggles
- * Plan (under 700 ms, at least 56 dp across, at most 28 dp up or down, twice as wide as tall). Watches the touch
+ * The web's phone gesture (static/js/app.js:1898-1922): a quick, mostly horizontal swipe across the composer picks
+ * the next chat type (under 700 ms, at least 56 dp across, at most 28 dp up or down, twice as wide as tall). Watches the touch
  * without consuming it, so taps, typing and selection work as before.
  */
-private fun planSwipe(onToggle: () -> Unit): Modifier = Modifier.pointerInput(Unit) {
+private fun typeSwipe(onStep: (back: Boolean) -> Unit): Modifier = Modifier.pointerInput(Unit) {
     awaitEachGesture {
         val down = awaitFirstDown(requireUnconsumed = false, pass = PointerEventPass.Initial)
         val start = down.position
@@ -615,7 +627,7 @@ private fun planSwipe(onToggle: () -> Unit): Modifier = Modifier.pointerInput(Un
         val dx = last.x - start.x
         val dy = last.y - start.y
         val ok = lastAt - t0 <= 700 && kotlin.math.abs(dx) >= 56.dp.toPx() && kotlin.math.abs(dy) <= 28.dp.toPx() && kotlin.math.abs(dx) >= kotlin.math.abs(dy) * 2
-        if (ok) onToggle()
+        if (ok) onStep(dx > 0)
     }
 }
 

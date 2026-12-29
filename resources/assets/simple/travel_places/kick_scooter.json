@@ -1,0 +1,1048 @@
+{
+ "name": "Kick scooter",
+ "kind": "vehicle",
+ "colours": {
+  "frame": "#e8443a",
+  "tyre": "#575d68",
+  "metal": "#b8c4d2",
+  "grip": "#5d636e",
+  "line": "#891710"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0,
+    -17
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -62.6,
+       -22.2
+      ],
+      [
+       -54.5,
+       -33.0
+      ],
+      [
+       -39.95,
+       -33.0
+      ],
+      [
+       -32.74,
+       -16.78
+      ],
+      [
+       -27.26,
+       -19.22
+      ],
+      [
+       -36.05,
+       -39.0
+      ],
+      [
+       -57.5,
+       -39.0
+      ],
+      [
+       -67.4,
+       -25.8
+      ]
+     ],
+     "fill": "$frame",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -36.0,
+       -20.8
+      ],
+      [
+       -35.87,
+       -21.47
+      ],
+      [
+       -35.47,
+       -21.87
+      ],
+      [
+       -34.8,
+       -22.0
+      ],
+      [
+       14.2,
+       -22.0
+      ],
+      [
+       14.69,
+       -22.08
+      ],
+      [
+       15.1,
+       -22.3
+      ],
+      [
+       15.42,
+       -22.68
+      ],
+      [
+       30.48,
+       -47.15
+      ],
+      [
+       30.84,
+       -47.54
+      ],
+      [
+       31.23,
+       -47.57
+      ],
+      [
+       31.66,
+       -47.25
+      ],
+      [
+       37.34,
+       -40.75
+      ],
+      [
+       37.65,
+       -40.24
+      ],
+      [
+       37.68,
+       -39.71
+      ],
+      [
+       37.45,
+       -39.17
+      ],
+      [
+       20.67,
+       -14.0
+      ],
+      [
+       20.16,
+       -13.44
+      ],
+      [
+       19.54,
+       -13.11
+      ],
+      [
+       18.8,
+       -13.0
+      ],
+      [
+       -34.8,
+       -13.0
+      ],
+      [
+       -35.47,
+       -13.13
+      ],
+      [
+       -35.87,
+       -13.53
+      ],
+      [
+       -36.0,
+       -14.2
+      ]
+     ],
+     "fill": "$frame",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       31.92,
+       -48.44
+      ],
+      [
+       40.88,
+       -12.96
+      ],
+      [
+       49.12,
+       -15.04
+      ],
+      [
+       40.16,
+       -50.52
+      ]
+     ],
+     "fill": "$frame",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       30.5,
+       -52
+      ],
+      [
+       42.5,
+       -53.5
+      ],
+      [
+       44,
+       -41
+      ],
+      [
+       32,
+       -39.5
+      ]
+     ],
+     "fill": "$frame",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -35,
+       -21.2
+      ],
+      [
+       14,
+       -21.2
+      ],
+      [
+       14,
+       -17.599999999999998
+      ],
+      [
+       -35,
+       -17.599999999999998
+      ]
+     ],
+     "fill": "$grip",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -35,
+       -17
+      ],
+      [
+       22,
+       -17
+      ],
+      [
+       20,
+       -13.6
+      ],
+      [
+       -35,
+       -13.6
+      ]
+     ],
+     "fill": "$frame.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "circle",
+     "cx": 45,
+     "cy": -17,
+     "r": 3.3,
+     "fill": "$metal",
+     "stroke": "none"
+    }
+   ],
+   "std": "body",
+   "z": 0,
+   "swaps": {
+    "front": {
+     "shapes": [
+      {
+       "shape": "rect",
+       "x": -12,
+       "y": -22,
+       "w": 24,
+       "h": 9,
+       "r": 1.2,
+       "fill": "$frame"
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -11.52,
+         -50.5
+        ],
+        [
+         -11.34,
+         -51.33
+        ],
+        [
+         -10.84,
+         -51.83
+        ],
+        [
+         -10.0,
+         -52.0
+        ],
+        [
+         10.0,
+         -52.0
+        ],
+        [
+         10.84,
+         -51.83
+        ],
+        [
+         11.34,
+         -51.33
+        ],
+        [
+         11.52,
+         -50.5
+        ],
+        [
+         11.98,
+         -14.5
+        ],
+        [
+         11.82,
+         -13.67
+        ],
+        [
+         11.33,
+         -13.17
+        ],
+        [
+         10.5,
+         -13.0
+        ],
+        [
+         -10.5,
+         -13.0
+        ],
+        [
+         -11.33,
+         -13.17
+        ],
+        [
+         -11.82,
+         -13.67
+        ],
+        [
+         -11.98,
+         -14.5
+        ]
+       ],
+       "fill": "$frame",
+       "smooth": false
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         4,
+         -51.2
+        ],
+        [
+         10.7,
+         -51.2
+        ],
+        [
+         11.2,
+         -13.8
+        ],
+        [
+         4,
+         -13.8
+        ]
+       ],
+       "fill": "$frame.shade",
+       "smooth": false,
+       "stroke": "none"
+      },
+      {
+       "shape": "rect",
+       "x": -6,
+       "y": -34,
+       "w": 12,
+       "h": 34,
+       "r": 1.8,
+       "fill": "$tyre"
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         1.5,
+         -33
+        ],
+        [
+         5.5,
+         -33
+        ],
+        [
+         5.5,
+         -1
+        ],
+        [
+         1.5,
+         -1
+        ]
+       ],
+       "fill": "$tyre.shade",
+       "smooth": false,
+       "stroke": "none"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "wheel_1",
+   "joint": [
+    -47,
+    -17
+   ],
+   "shapes": [
+    {
+     "shape": "circle",
+     "cx": -47,
+     "cy": -17,
+     "r": 17,
+     "fill": "$tyre"
+    },
+    {
+     "shape": "circle",
+     "cx": -47,
+     "cy": -17,
+     "r": 10,
+     "fill": "$metal",
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -47.0,
+       -22.5
+      ],
+      [
+       -42.236860279185585,
+       -14.25
+      ],
+      [
+       -51.763139720814415,
+       -14.25
+      ]
+     ],
+     "fill": "$tyre",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "std": "wheel_1",
+   "z": -1,
+   "swaps": {
+    "front": {
+     "shapes": []
+    }
+   }
+  },
+  {
+   "id": "wheel_2",
+   "joint": [
+    45,
+    -17
+   ],
+   "shapes": [
+    {
+     "shape": "circle",
+     "cx": 45,
+     "cy": -17,
+     "r": 17,
+     "fill": "$tyre"
+    },
+    {
+     "shape": "circle",
+     "cx": 45,
+     "cy": -17,
+     "r": 10,
+     "fill": "$metal",
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       45.0,
+       -22.5
+      ],
+      [
+       49.763139720814415,
+       -14.25
+      ],
+      [
+       40.236860279185585,
+       -14.25
+      ]
+     ],
+     "fill": "$tyre",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "std": "wheel_2",
+   "z": -1,
+   "swaps": {
+    "front": {
+     "shapes": []
+    }
+   }
+  },
+  {
+   "id": "stand",
+   "joint": [
+    -8,
+    -17.5
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -6.0,
+       -20.0
+      ],
+      [
+       -26.0,
+       -20.0
+      ],
+      [
+       -26.0,
+       -15.0
+      ],
+      [
+       -6.0,
+       -15.0
+      ]
+     ],
+     "fill": "$metal",
+     "smooth": false
+    }
+   ],
+   "parent": "body",
+   "z": -2,
+   "swaps": {
+    "front": {
+     "shapes": []
+    },
+    "down@front": {
+     "shapes": [
+      {
+       "shape": "poly",
+       "points": [
+        [
+         4.8,
+         -16.31
+        ],
+        [
+         13.8,
+         0.39
+        ],
+        [
+         18.2,
+         -1.99
+        ],
+        [
+         9.2,
+         -18.69
+        ]
+       ],
+       "fill": "$metal",
+       "smooth": false
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "stem",
+   "joint": [
+    37,
+    -46
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       40.03,
+       -46.41
+      ],
+      [
+       29.03,
+       -127.41
+      ],
+      [
+       22.97,
+       -126.59
+      ],
+      [
+       33.97,
+       -45.59
+      ]
+     ],
+     "fill": "$metal",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       41.54,
+       -44.14
+      ],
+      [
+       35.49,
+       -88.69
+      ],
+      [
+       27.07,
+       -87.55
+      ],
+      [
+       33.12,
+       -43.0
+      ]
+     ],
+     "fill": "$frame",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       37.18,
+       -47.62
+      ],
+      [
+       40.35,
+       -47.62
+      ],
+      [
+       35.07,
+       -86.5
+      ],
+      [
+       31.9,
+       -86.5
+      ]
+     ],
+     "fill": "$frame.shade",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": 2,
+   "swaps": {
+    "front": {
+     "shapes": [
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -3.06,
+         -127
+        ],
+        [
+         3.06,
+         -127
+        ],
+        [
+         3.06,
+         -46
+        ],
+        [
+         -3.06,
+         -46
+        ]
+       ],
+       "fill": "$metal",
+       "smooth": false
+      },
+      {
+       "shape": "rect",
+       "x": -4.25,
+       "y": -88.12,
+       "w": 8.5,
+       "h": 44.120000000000005,
+       "r": 0.8,
+       "fill": "$frame"
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         0.4,
+         -87.12
+        ],
+        [
+         3.9699999999999998,
+         -87.12
+        ],
+        [
+         3.9699999999999998,
+         -45.0
+        ],
+        [
+         0.4,
+         -45.0
+        ]
+       ],
+       "fill": "$frame.shade",
+       "smooth": false,
+       "stroke": "none"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "bar",
+   "joint": [
+    26,
+    -127
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       31.81,
+       -131.86
+      ],
+      [
+       32.49,
+       -131.8
+      ],
+      [
+       32.93,
+       -131.45
+      ],
+      [
+       33.13,
+       -130.81
+      ],
+      [
+       33.87,
+       -124.19
+      ],
+      [
+       33.81,
+       -123.51
+      ],
+      [
+       33.46,
+       -123.07
+      ],
+      [
+       32.81,
+       -122.86
+      ],
+      [
+       10.19,
+       -120.14
+      ],
+      [
+       9.51,
+       -120.2
+      ],
+      [
+       9.07,
+       -120.55
+      ],
+      [
+       8.87,
+       -121.19
+      ],
+      [
+       8.13,
+       -127.81
+      ],
+      [
+       8.19,
+       -128.49
+      ],
+      [
+       8.54,
+       -128.93
+      ],
+      [
+       9.19,
+       -129.14
+      ]
+     ],
+     "fill": "$grip",
+     "smooth": false
+    }
+   ],
+   "parent": "stem",
+   "z": 3,
+   "swaps": {
+    "front": {
+     "shapes": [
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -23,
+         -130
+        ],
+        [
+         23,
+         -130
+        ],
+        [
+         23,
+         -124
+        ],
+        [
+         -23,
+         -124
+        ]
+       ],
+       "fill": "$metal",
+       "smooth": false
+      },
+      {
+       "shape": "rect",
+       "x": -31,
+       "y": -131.8,
+       "w": 16,
+       "h": 9.6,
+       "r": 1.2,
+       "fill": "$grip"
+      },
+      {
+       "shape": "rect",
+       "x": 15,
+       "y": -131.8,
+       "w": 16,
+       "h": 9.6,
+       "r": 1.2,
+       "fill": "$grip"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "deck",
+   "joint": [
+    -8,
+    -22
+   ],
+   "shapes": [],
+   "parent": "body",
+   "z": 1,
+   "use": "stand"
+  },
+  {
+   "id": "grip",
+   "joint": [
+    18,
+    -126
+   ],
+   "shapes": [],
+   "parent": "bar",
+   "z": 4,
+   "use": "hold"
+  }
+ ],
+ "units": 2,
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "simple",
+  "id": "kick_scooter",
+  "name": "kick scooter",
+  "emoji": "1F6F4",
+  "group": "travel_places",
+  "subgroup": "transport-ground",
+  "kind": "vehicle",
+  "template": "vehicle_wheeled",
+  "drawn": "side",
+  "main": "frame",
+  "tier": 2,
+  "size_cm": {
+   "h": 95,
+   "w": 88,
+   "d": 45
+  },
+  "aliases": [
+   "push scooter",
+   "folding scooter"
+  ],
+  "tags": [
+   "kick scooter",
+   "scooter",
+   "push scooter",
+   "vehicle",
+   "transport",
+   "ride",
+   "commute",
+   "road"
+  ]
+ },
+ "views": {
+  "front": {
+   "body": {
+    "swap": "front"
+   },
+   "wheel_1": {
+    "swap": "front"
+   },
+   "wheel_2": {
+    "swap": "front"
+   },
+   "stand": {
+    "swap": "front"
+   },
+   "stem": {
+    "swap": "front"
+   },
+   "bar": {
+    "swap": "front"
+   }
+  }
+ },
+ "states": {
+  "ride": {
+   "stand": {
+    "rotate": 0
+   },
+   "stem": {
+    "rotate": 0,
+    "scale_y": 1
+   },
+   "bar": {
+    "y": 0.0
+   }
+  },
+  "ride@front": {
+   "stand": {
+    "swap": "front",
+    "rotate": 0
+   },
+   "stem": {
+    "swap": "front",
+    "rotate": 0,
+    "scale_y": 1
+   },
+   "bar": {
+    "swap": "front",
+    "y": 0.0
+   }
+  },
+  "parked": {
+   "stand": {
+    "rotate": -62
+   },
+   "stem": {
+    "rotate": 0,
+    "scale_y": 1
+   },
+   "bar": {
+    "y": 0.0
+   }
+  },
+  "parked@front": {
+   "stand": {
+    "swap": "down@front",
+    "rotate": 0
+   },
+   "stem": {
+    "swap": "front",
+    "rotate": 0,
+    "scale_y": 1
+   },
+   "bar": {
+    "swap": "front",
+    "y": 0.0
+   }
+  },
+  "folded": {
+   "stand": {
+    "rotate": 0
+   },
+   "stem": {
+    "rotate": -89,
+    "scale_y": 1
+   },
+   "bar": {
+    "y": 0.0
+   }
+  },
+  "folded@front": {
+   "stand": {
+    "swap": "front",
+    "rotate": 0
+   },
+   "stem": {
+    "swap": "front",
+    "rotate": 0,
+    "scale_y": 0.1
+   },
+   "bar": {
+    "swap": "front",
+    "y": 1.105718
+   }
+  }
+ },
+ "variants": {
+  "colour": {
+   "blue": {
+    "colours": {
+     "frame": "#3d8bff",
+     "line": "#25549a"
+    }
+   },
+   "green": {
+    "colours": {
+     "frame": "#5cc46a",
+     "line": "#2e7a38"
+    }
+   },
+   "pink": {
+    "colours": {
+     "frame": "#ff8fa3",
+     "line": "#a3304c"
+    }
+   },
+   "black": {
+    "colours": {
+     "frame": "#3a3f49",
+     "line": "#22252a",
+     "tyre": "#8a929e",
+     "grip": "#8a929e"
+    }
+   }
+  }
+ },
+ "description": "Simple red kick scooter, side view facing right: straight cut-card deck, wedge neck and square stem; front view (head-on tyre in its fork, tall stem, wide bar with grips); colour variants blue, green, pink, black. States ride / parked (kickstand down) / folded (the stem lies back over the deck); drives with its wheels turning. Spots: deck (a rider stands on it: attach with part deck), grip (a hand on the bar)."
+}

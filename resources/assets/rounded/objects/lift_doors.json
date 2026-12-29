@@ -1,0 +1,553 @@
+{
+ "name": "Lift doors",
+ "kind": "object",
+ "colours": {
+  "metal": "#b8c6d6",
+  "frame": "#ffd23f",
+  "glass": "#bfe3ff",
+  "glow": "#fff6d8",
+  "cabin": "#f0b878",
+  "carpet": "#e8443a",
+  "panel": "#5a606b",
+  "lit": "#ff9a3d",
+  "line": "#2f3a4a"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0.0,
+    0.0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -56.0,
+       -216
+      ],
+      [
+       56.0,
+       -216
+      ],
+      [
+       56.0,
+       0
+      ],
+      [
+       -56.0,
+       0
+      ]
+     ],
+     "fill": "$cabin",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -56.0,
+       -216
+      ],
+      [
+       56.0,
+       -216
+      ],
+      [
+       32.0,
+       -196.0
+      ],
+      [
+       -32.0,
+       -196.0
+      ]
+     ],
+     "fill": "$cabin.light",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -15.68,
+       -211
+      ],
+      [
+       15.680000000000007,
+       -211
+      ],
+      [
+       11.200000000000003,
+       -202
+      ],
+      [
+       -11.199999999999996,
+       -202
+      ]
+     ],
+     "fill": "$glow",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -56.0,
+       -216
+      ],
+      [
+       -32.0,
+       -196.0
+      ],
+      [
+       -32.0,
+       -30.0
+      ],
+      [
+       -56.0,
+       0
+      ]
+     ],
+     "fill": "$cabin.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       56.0,
+       -216
+      ],
+      [
+       32.0,
+       -196.0
+      ],
+      [
+       32.0,
+       -30.0
+      ],
+      [
+       56.0,
+       0
+      ]
+     ],
+     "fill": "$cabin.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -56.0,
+       0
+      ],
+      [
+       -32.0,
+       -30.0
+      ],
+      [
+       32.0,
+       -30.0
+      ],
+      [
+       56.0,
+       0
+      ]
+     ],
+     "fill": "$carpet",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -23.0,
+       -180.0
+      ],
+      [
+       23.0,
+       -180.0
+      ],
+      [
+       23.0,
+       -106.55999999999999
+      ],
+      [
+       -23.0,
+       -106.55999999999999
+      ]
+     ],
+     "fill": "$glass",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -18.0,
+       -115.2
+      ],
+      [
+       -18.0,
+       -156.0
+      ],
+      [
+       -2.0,
+       -176.0
+      ],
+      [
+       8.0,
+       -176.0
+      ]
+     ],
+     "fill": "$glass.light",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -29.0,
+       -77.75999999999999
+      ],
+      [
+       29.0,
+       -77.75999999999999
+      ],
+      [
+       29.0,
+       -71.16
+      ],
+      [
+       -29.0,
+       -71.16
+      ]
+     ],
+     "fill": "$metal",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -51.0,
+       -70.75999999999999
+      ],
+      [
+       -35.0,
+       -77.75999999999999
+      ],
+      [
+       -35.0,
+       -71.16
+      ],
+      [
+       -51.0,
+       -63.75999999999999
+      ]
+     ],
+     "fill": "$metal",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       51.0,
+       -70.75999999999999
+      ],
+      [
+       35.0,
+       -77.75999999999999
+      ],
+      [
+       35.0,
+       -71.16
+      ],
+      [
+       51.0,
+       -63.75999999999999
+      ]
+     ],
+     "fill": "$metal",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  },
+  {
+   "id": "door_l",
+   "joint": [
+    -56.0,
+    0.0
+   ],
+   "shapes": [
+    {
+     "shape": "rect",
+     "x": -56.0,
+     "y": -216,
+     "w": 56.0,
+     "h": 216,
+     "r": 2,
+     "fill": "$metal"
+    },
+    {
+     "shape": "rect",
+     "x": -48.0,
+     "y": -204,
+     "w": 40.0,
+     "h": 190,
+     "r": 7,
+     "fill": "$metal.light",
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -6.5,
+       -214
+      ],
+      [
+       0.0,
+       -214
+      ],
+      [
+       0.0,
+       -1
+      ],
+      [
+       -6.5,
+       -1
+      ]
+     ],
+     "fill": "$metal.shade",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": 1
+  },
+  {
+   "id": "door_r",
+   "joint": [
+    56.0,
+    0.0
+   ],
+   "shapes": [
+    {
+     "shape": "rect",
+     "x": 0.0,
+     "y": -216,
+     "w": 56.0,
+     "h": 216,
+     "r": 2,
+     "fill": "$metal"
+    },
+    {
+     "shape": "rect",
+     "x": 8.0,
+     "y": -204,
+     "w": 40.0,
+     "h": 190,
+     "r": 7,
+     "fill": "$metal.light",
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": 1
+  },
+  {
+   "id": "frame",
+   "joint": [
+    0.0,
+    -250
+   ],
+   "shapes": [
+    {
+     "shape": "rect",
+     "x": -73.0,
+     "y": -220,
+     "w": 17,
+     "h": 220,
+     "r": 2.72,
+     "fill": "$frame"
+    },
+    {
+     "shape": "rect",
+     "x": 56.0,
+     "y": -220,
+     "w": 17,
+     "h": 220,
+     "r": 2.72,
+     "fill": "$frame"
+    },
+    {
+     "shape": "rect",
+     "x": -73.0,
+     "y": -250,
+     "w": 146,
+     "h": 34,
+     "r": 5.44,
+     "fill": "$frame"
+    },
+    {
+     "shape": "rect",
+     "x": -27,
+     "y": -243,
+     "w": 54,
+     "h": 20,
+     "r": 3.2,
+     "fill": "$panel"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -18,
+       -228.0
+      ],
+      [
+       -11,
+       -239.0
+      ],
+      [
+       -4,
+       -228.0
+      ]
+     ],
+     "fill": "$lit",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       7,
+       -240.0
+      ],
+      [
+       14,
+       -240.0
+      ],
+      [
+       14,
+       -226.0
+      ],
+      [
+       7,
+       -226.0
+      ]
+     ],
+     "fill": "$lit",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": 59.5,
+     "y": -124.0,
+     "w": 10,
+     "h": 28,
+     "r": 3,
+     "fill": "$panel",
+     "stroke": "none"
+    },
+    {
+     "shape": "circle",
+     "cx": 64.5,
+     "cy": -116.0,
+     "r": 3.6,
+     "fill": "$lit",
+     "stroke": "none"
+    },
+    {
+     "shape": "circle",
+     "cx": 64.5,
+     "cy": -104.0,
+     "r": 3.6,
+     "fill": "$metal",
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": 2
+  }
+ ],
+ "units": 2,
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "rounded",
+  "id": "lift_doors",
+  "name": "lift doors",
+  "group": "objects",
+  "subgroup": "household",
+  "tags": [
+   "lift",
+   "elevator",
+   "lift doors",
+   "elevator doors",
+   "hotel",
+   "lobby",
+   "office",
+   "hospital",
+   "fixture"
+  ],
+  "kind": "object",
+  "template": "object_rigid",
+  "size_cm": {
+   "h": 240,
+   "w": 140,
+   "d": 15
+  },
+  "drawn": "front",
+  "main": "frame",
+  "tier": 2,
+  "aliases": [
+   "elevator doors",
+   "lift entrance"
+  ],
+  "shadow": "none"
+ },
+ "views": {
+  "front": {}
+ },
+ "states": {
+  "closed": {
+   "door_l": {
+    "scale_x": 1
+   },
+   "door_r": {
+    "scale_x": 1
+   }
+  },
+  "open": {
+   "door_l": {
+    "scale_x": 0.1
+   },
+   "door_r": {
+    "scale_x": 0.1
+   }
+  }
+ },
+ "description": "Rounded lift entrance seen front-on: two metal sliding doors in a brass frame, a floor display with an up arrow over them, call buttons on the right jamb; states closed and open (the cabin with a hand rail and a red floor shows). Room fixture: a wall slot at floor level."
+}

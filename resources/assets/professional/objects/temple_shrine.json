@@ -1,0 +1,1098 @@
+{
+ "name": "Temple shrine",
+ "kind": "object",
+ "colours": {
+  "stone": "#d98d52",
+  "step": "#f1e7d3",
+  "niche": "#5e2530",
+  "gold": "#e2b843",
+  "flower": "#dd6a30",
+  "line": "#5a3216"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0.0,
+    0.0
+   ],
+   "shapes": [
+    {
+     "shape": "rect",
+     "x": -68.0,
+     "y": -125,
+     "w": 136,
+     "h": 92,
+     "r": 1.84,
+     "fill": "$stone.shade"
+    },
+    {
+     "shape": "rect",
+     "x": -82.0,
+     "y": -11,
+     "w": 164,
+     "h": 11,
+     "r": 0.22,
+     "fill": "$step"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       80.0,
+       -9.0
+      ],
+      [
+       82.0,
+       -11
+      ],
+      [
+       82.0,
+       0
+      ],
+      [
+       -82.0,
+       0
+      ],
+      [
+       -80.0,
+       -2.0
+      ],
+      [
+       80.0,
+       -2.0
+      ]
+     ],
+     "fill": "$step.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -75.0,
+     "y": -22,
+     "w": 150,
+     "h": 11,
+     "r": 0.22,
+     "fill": "$step"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       73.0,
+       -20.0
+      ],
+      [
+       75.0,
+       -22
+      ],
+      [
+       75.0,
+       -11
+      ],
+      [
+       -75.0,
+       -11
+      ],
+      [
+       -73.0,
+       -13.0
+      ],
+      [
+       73.0,
+       -13.0
+      ]
+     ],
+     "fill": "$step.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -68.0,
+     "y": -33,
+     "w": 136,
+     "h": 11,
+     "r": 0.22,
+     "fill": "$step"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       66.0,
+       -31.0
+      ],
+      [
+       68.0,
+       -33
+      ],
+      [
+       68.0,
+       -22
+      ],
+      [
+       -68.0,
+       -22
+      ],
+      [
+       -66.0,
+       -24.0
+      ],
+      [
+       66.0,
+       -24.0
+      ]
+     ],
+     "fill": "$step.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "path",
+     "d": "M -49.0 -33 L -49.0 -93 C -49.0 -113 -19.6 -119 0 -119 C 19.6 -119 49.0 -113 49.0 -93 L 49.0 -33 Z",
+     "fill": "$niche"
+    },
+    {
+     "shape": "rect",
+     "x": -66.0,
+     "y": -125,
+     "w": 14,
+     "h": 92,
+     "r": 0.28,
+     "fill": "$stone"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -54.0,
+       -123.0
+      ],
+      [
+       -52.0,
+       -125
+      ],
+      [
+       -52.0,
+       -33
+      ],
+      [
+       -66.0,
+       -33
+      ],
+      [
+       -64.0,
+       -35.0
+      ],
+      [
+       -54.0,
+       -35.0
+      ]
+     ],
+     "fill": "$stone.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -64.0,
+       -123.0
+      ],
+      [
+       -60.92,
+       -123.0
+      ],
+      [
+       -62.0,
+       -121.0
+      ],
+      [
+       -62.0,
+       -79.0
+      ],
+      [
+       -64.0,
+       -74.4
+      ]
+     ],
+     "fill": "$stone.light",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -70.0,
+     "y": -42,
+     "w": 22,
+     "h": 9,
+     "r": 0.18,
+     "fill": "$gold"
+    },
+    {
+     "shape": "rect",
+     "x": -70.0,
+     "y": -125,
+     "w": 22,
+     "h": 9,
+     "r": 0.18,
+     "fill": "$gold"
+    },
+    {
+     "shape": "rect",
+     "x": -70.0,
+     "y": -80.84,
+     "w": 22,
+     "h": 6,
+     "r": 0.12,
+     "fill": "$gold"
+    },
+    {
+     "shape": "rect",
+     "x": 52.0,
+     "y": -125,
+     "w": 14,
+     "h": 92,
+     "r": 0.28,
+     "fill": "$stone"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       64.0,
+       -123.0
+      ],
+      [
+       66.0,
+       -125
+      ],
+      [
+       66.0,
+       -33
+      ],
+      [
+       52.0,
+       -33
+      ],
+      [
+       54.0,
+       -35.0
+      ],
+      [
+       64.0,
+       -35.0
+      ]
+     ],
+     "fill": "$stone.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       54.0,
+       -123.0
+      ],
+      [
+       57.08,
+       -123.0
+      ],
+      [
+       56.0,
+       -121.0
+      ],
+      [
+       56.0,
+       -79.0
+      ],
+      [
+       54.0,
+       -74.4
+      ]
+     ],
+     "fill": "$stone.light",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": 48.0,
+     "y": -42,
+     "w": 22,
+     "h": 9,
+     "r": 0.18,
+     "fill": "$gold"
+    },
+    {
+     "shape": "rect",
+     "x": 48.0,
+     "y": -125,
+     "w": 22,
+     "h": 9,
+     "r": 0.18,
+     "fill": "$gold"
+    },
+    {
+     "shape": "rect",
+     "x": 48.0,
+     "y": -80.84,
+     "w": 22,
+     "h": 6,
+     "r": 0.12,
+     "fill": "$gold"
+    },
+    {
+     "shape": "rect",
+     "x": -76.0,
+     "y": -136,
+     "w": 152,
+     "h": 11,
+     "r": 0.22,
+     "fill": "$stone"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       74.0,
+       -134.0
+      ],
+      [
+       76.0,
+       -136
+      ],
+      [
+       76.0,
+       -125
+      ],
+      [
+       -76.0,
+       -125
+      ],
+      [
+       -74.0,
+       -127.0
+      ],
+      [
+       74.0,
+       -127.0
+      ]
+     ],
+     "fill": "$stone.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "path",
+     "d": "M -57.4 -136 C -57.4 -166.66 -31.57 -181.26 -13.776 -187.1 L 13.776 -187.1 C 31.57 -181.26 57.4 -166.66 57.4 -136 Z",
+     "fill": "$stone"
+    },
+    {
+     "shape": "path",
+     "d": "M -32.718 -136 C -32.718 -166.66 -15.785 -181.26 -8.61 -184.1 C -17.794 -181.26 -24.682 -166.66 -24.682 -136 Z",
+     "fill": "$stone.shade",
+     "stroke": "none"
+    },
+    {
+     "shape": "path",
+     "d": "M -4.018000000000001 -136 C -4.018000000000001 -166.66 0.0 -181.26 0.0 -184.1 C 0.0 -181.26 4.018000000000001 -166.66 4.018000000000001 -136 Z",
+     "fill": "$stone.shade",
+     "stroke": "none"
+    },
+    {
+     "shape": "path",
+     "d": "M 24.682 -136 C 24.682 -166.66 15.785 -181.26 8.61 -184.1 C 17.794 -181.26 32.718 -166.66 32.718 -136 Z",
+     "fill": "$stone.shade",
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -55.678,
+       -153.1
+      ],
+      [
+       55.678,
+       -153.1
+      ],
+      [
+       55.678,
+       -148.1
+      ],
+      [
+       -55.678,
+       -148.1
+      ]
+     ],
+     "fill": "$gold",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -45.92,
+       -172.07999999999998
+      ],
+      [
+       45.92,
+       -172.07999999999998
+      ],
+      [
+       45.92,
+       -167.07999999999998
+      ],
+      [
+       -45.92,
+       -167.07999999999998
+      ]
+     ],
+     "fill": "$gold",
+     "smooth": false
+    },
+    {
+     "shape": "ellipse",
+     "cx": 0,
+     "cy": -187.1,
+     "rx": 20.663999999999998,
+     "ry": 5.5,
+     "rotate": 0,
+     "fill": "$gold"
+    },
+    {
+     "shape": "ellipse",
+     "cx": 0,
+     "cy": -196.1,
+     "rx": 7.5,
+     "ry": 6.5,
+     "rotate": 0,
+     "fill": "$gold"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -3.6,
+       -200.1
+      ],
+      [
+       3.6,
+       -200.1
+      ],
+      [
+       0.8,
+       -209
+      ],
+      [
+       -0.8,
+       -209
+      ]
+     ],
+     "fill": "$gold",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -75.60000000000001,
+       -136
+      ],
+      [
+       -73.60000000000001,
+       -147
+      ],
+      [
+       -65.60000000000001,
+       -160
+      ],
+      [
+       -57.60000000000001,
+       -147
+      ],
+      [
+       -55.60000000000001,
+       -136
+      ]
+     ],
+     "fill": "$gold",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       55.60000000000001,
+       -136
+      ],
+      [
+       57.60000000000001,
+       -147
+      ],
+      [
+       65.60000000000001,
+       -160
+      ],
+      [
+       73.60000000000001,
+       -147
+      ],
+      [
+       75.60000000000001,
+       -136
+      ]
+     ],
+     "fill": "$gold",
+     "smooth": false
+    }
+   ],
+   "std": "body",
+   "z": 0
+  },
+  {
+   "id": "statue",
+   "joint": [
+    0.0,
+    -33
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -30.0,
+       -33
+      ],
+      [
+       -29.5,
+       -40
+      ],
+      [
+       -23.0,
+       -46
+      ],
+      [
+       -16.5,
+       -40
+      ],
+      [
+       -16.0,
+       -33
+      ]
+     ],
+     "fill": "$step",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -18.5,
+       -33
+      ],
+      [
+       -18.0,
+       -40
+      ],
+      [
+       -11.5,
+       -46
+      ],
+      [
+       -5.0,
+       -40
+      ],
+      [
+       -4.5,
+       -33
+      ]
+     ],
+     "fill": "$step",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -7.0,
+       -33
+      ],
+      [
+       -6.5,
+       -40
+      ],
+      [
+       0.0,
+       -46
+      ],
+      [
+       6.5,
+       -40
+      ],
+      [
+       7.0,
+       -33
+      ]
+     ],
+     "fill": "$step",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       4.5,
+       -33
+      ],
+      [
+       5.0,
+       -40
+      ],
+      [
+       11.5,
+       -46
+      ],
+      [
+       18.0,
+       -40
+      ],
+      [
+       18.5,
+       -33
+      ]
+     ],
+     "fill": "$step",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       16.0,
+       -33
+      ],
+      [
+       16.5,
+       -40
+      ],
+      [
+       23.0,
+       -46
+      ],
+      [
+       29.5,
+       -40
+      ],
+      [
+       30.0,
+       -33
+      ]
+     ],
+     "fill": "$step",
+     "smooth": false
+    },
+    {
+     "shape": "capsule",
+     "a": [
+      -20,
+      -48
+     ],
+     "b": [
+      20,
+      -48
+     ],
+     "r": 6.5,
+     "r2": 6.5,
+     "fill": "$gold"
+    },
+    {
+     "shape": "ellipse",
+     "cx": 0,
+     "cy": -62,
+     "rx": 14,
+     "ry": 15,
+     "rotate": 0,
+     "fill": "$gold"
+    },
+    {
+     "shape": "capsule",
+     "a": [
+      -13,
+      -71
+     ],
+     "b": [
+      -23,
+      -61
+     ],
+     "r": 3.3,
+     "r2": 3.3,
+     "fill": "$gold"
+    },
+    {
+     "shape": "capsule",
+     "a": [
+      -23,
+      -61
+     ],
+     "b": [
+      -22,
+      -73
+     ],
+     "r": 3.3,
+     "r2": 3.3,
+     "fill": "$gold"
+    },
+    {
+     "shape": "capsule",
+     "a": [
+      13,
+      -71
+     ],
+     "b": [
+      23,
+      -61
+     ],
+     "r": 3.3,
+     "r2": 3.3,
+     "fill": "$gold"
+    },
+    {
+     "shape": "capsule",
+     "a": [
+      23,
+      -61
+     ],
+     "b": [
+      14,
+      -55
+     ],
+     "r": 3.3,
+     "r2": 3.3,
+     "fill": "$gold"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -6,
+       -93
+      ],
+      [
+       -17,
+       -96
+      ],
+      [
+       -23,
+       -88
+      ],
+      [
+       -19,
+       -78
+      ],
+      [
+       -11,
+       -75
+      ],
+      [
+       -6,
+       -79
+      ]
+     ],
+     "fill": "$gold",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       6,
+       -93
+      ],
+      [
+       17,
+       -96
+      ],
+      [
+       23,
+       -88
+      ],
+      [
+       19,
+       -78
+      ],
+      [
+       11,
+       -75
+      ],
+      [
+       6,
+       -79
+      ]
+     ],
+     "fill": "$gold",
+     "smooth": false
+    },
+    {
+     "shape": "ellipse",
+     "cx": 0,
+     "cy": -85,
+     "rx": 11.5,
+     "ry": 11,
+     "rotate": 0,
+     "fill": "$gold"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -11,
+       -92
+      ],
+      [
+       -9,
+       -99
+      ],
+      [
+       -4,
+       -104
+      ],
+      [
+       0,
+       -111
+      ],
+      [
+       4,
+       -104
+      ],
+      [
+       9,
+       -99
+      ],
+      [
+       11,
+       -92
+      ]
+     ],
+     "fill": "$flower",
+     "smooth": false
+    },
+    {
+     "shape": "line",
+     "points": [
+      [
+       0,
+       -83
+      ],
+      [
+       1,
+       -74
+      ],
+      [
+       0,
+       -66
+      ],
+      [
+       -7,
+       -63
+      ]
+     ],
+     "stroke": "$line",
+     "width": 9.2,
+     "smooth": true
+    },
+    {
+     "shape": "line",
+     "points": [
+      [
+       0,
+       -83
+      ],
+      [
+       1,
+       -74
+      ],
+      [
+       0,
+       -66
+      ],
+      [
+       -7,
+       -63
+      ]
+     ],
+     "stroke": "$gold",
+     "width": 6.0,
+     "smooth": true
+    },
+    {
+     "shape": "circle",
+     "cx": -6.4,
+     "cy": -86.5,
+     "r": 1.8,
+     "fill": "$line",
+     "stroke": "none"
+    },
+    {
+     "shape": "circle",
+     "cx": 6.4,
+     "cy": -86.5,
+     "r": 1.8,
+     "fill": "$line",
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": 2
+  },
+  {
+   "id": "garland",
+   "joint": [
+    0.0,
+    -119
+   ],
+   "shapes": [
+    {
+     "shape": "circle",
+     "cx": -48.0,
+     "cy": -116.0,
+     "r": 4.0,
+     "fill": "$flower"
+    },
+    {
+     "shape": "circle",
+     "cx": -40.0,
+     "cy": -112.5,
+     "r": 4.0,
+     "fill": "$flower"
+    },
+    {
+     "shape": "circle",
+     "cx": -32.0,
+     "cy": -109.93782217350893,
+     "r": 4.0,
+     "fill": "$flower"
+    },
+    {
+     "shape": "circle",
+     "cx": -24.0,
+     "cy": -109.0,
+     "r": 4.0,
+     "fill": "$flower"
+    },
+    {
+     "shape": "circle",
+     "cx": -16.0,
+     "cy": -109.93782217350893,
+     "r": 4.0,
+     "fill": "$flower"
+    },
+    {
+     "shape": "circle",
+     "cx": -7.999999999999998,
+     "cy": -112.5,
+     "r": 4.0,
+     "fill": "$flower"
+    },
+    {
+     "shape": "circle",
+     "cx": 0.0,
+     "cy": -116.0,
+     "r": 4.0,
+     "fill": "$flower"
+    },
+    {
+     "shape": "circle",
+     "cx": 8.000000000000004,
+     "cy": -112.5,
+     "r": 4.0,
+     "fill": "$flower"
+    },
+    {
+     "shape": "circle",
+     "cx": 15.999999999999996,
+     "cy": -109.93782217350893,
+     "r": 4.0,
+     "fill": "$flower"
+    },
+    {
+     "shape": "circle",
+     "cx": 24.0,
+     "cy": -109.0,
+     "r": 4.0,
+     "fill": "$flower"
+    },
+    {
+     "shape": "circle",
+     "cx": 32.0,
+     "cy": -109.93782217350893,
+     "r": 4.0,
+     "fill": "$flower"
+    },
+    {
+     "shape": "circle",
+     "cx": 40.0,
+     "cy": -112.5,
+     "r": 4.0,
+     "fill": "$flower"
+    },
+    {
+     "shape": "circle",
+     "cx": 48.0,
+     "cy": -116.0,
+     "r": 4.0,
+     "fill": "$flower"
+    }
+   ],
+   "parent": "body",
+   "z": 3
+  }
+ ],
+ "units": 2,
+ "line": {
+  "colour": "$line",
+  "width": 2
+ },
+ "asset": {
+  "style": "professional",
+  "id": "temple_shrine",
+  "name": "temple shrine",
+  "group": "objects",
+  "subgroup": "household",
+  "tags": [
+   "temple shrine",
+   "shrine",
+   "mandir",
+   "altar",
+   "sanctum",
+   "ganesha",
+   "statue",
+   "worship",
+   "fixture"
+  ],
+  "kind": "object",
+  "template": "object_rigid",
+  "size_cm": {
+   "h": 350,
+   "w": 258,
+   "d": 90
+  },
+  "drawn": "front",
+  "main": "stone",
+  "tier": 2,
+  "aliases": [
+   "mandir altar",
+   "temple altar",
+   "sanctum"
+  ]
+ },
+ "views": {
+  "front": {}
+ },
+ "description": "Professional Hindu temple shrine seen front-on: a stepped cream plinth, two orange sandstone pillars with gold bands, a dark red niche with a golden Ganesha seated on a lotus base (part statue), a marigold garland (part garland), a curved spire with a golden finial. Room fixture: a floor_back_* slot, clear floor in front."
+}

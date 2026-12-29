@@ -830,17 +830,13 @@ def link_name(path: str, pages) -> str:
     return vault_ambiguity.qualified_target(path, pages)
 
 
-def retarget(owner, source: str, to_rel: str, *, check=None) -> Dict[str, Any]:
-    """Rewrite links whose target is ``source`` (every form) to name ``to_rel``; heading and display text kept.
-    ``check(rel)`` raises VaultError to skip a page. Returns {pages, links, skipped: [{page, why}], target}."""
+def _link_keys(owner, source: str, pages, by_id) -> Dict[str, set]:
+    """{path: link keys naming ``source``} of the pages linking it, trash aside."""
     from core.database import VaultLink
     from src.constants import VAULT_TRASH_FOLDER
-    from src.vault import ambiguity as vault_ambiguity, editor as vault_editor
     want = vs._link_key(source)
     if not want:
         raise VaultError("retarget needs `from`: the link target to repoint.")
-    pages, by_id = vault_ambiguity.load(owner)
-    new = link_name(to_rel, pages)
     meant = vs.resolve_target(source, pages)
     keys: Dict[str, set] = {}
     sess = vs._default_session()
@@ -848,10 +844,34 @@ def retarget(owner, source: str, to_rel: str, *, check=None) -> Dict[str, Any]:
         for t, s, tid in vs._owner_filter(sess.query(VaultLink.target, VaultLink.src_id, VaultLink.target_id),
                                           VaultLink.owner, owner).all():
             key = vs._link_key(t)
-            if names_target(key, want) and (key == want or not tid or tid == meant):
-                keys.setdefault(s, set()).add(key)
+            if s in by_id and names_target(key, want) and (key == want or not tid or tid == meant):
+                keys.setdefault(by_id[s].path, set()).add(key)
     finally:
         sess.close()
+    return {rel: keys[rel] for rel in sorted(keys, key=str.lower) if not _in_folder(rel, VAULT_TRASH_FOLDER)}
+
+
+def pages_linking(owner, source: str, *, check=None) -> List[str]:
+    """Pages ``retarget`` would rewrite."""
+    from src.vault import ambiguity as vault_ambiguity
+    out = []
+    for rel in _link_keys(owner, source, *vault_ambiguity.load(owner)):
+        try:
+            if check is not None:
+                check(rel)
+        except VaultError:
+            continue
+        out.append(rel)
+    return out
+
+
+def retarget(owner, source: str, to_rel: str, *, check=None) -> Dict[str, Any]:
+    """Rewrite links whose target is ``source`` (every form) to name ``to_rel``; heading and display text kept.
+    ``check(rel)`` raises VaultError to skip a page. Returns {pages, links, skipped: [{page, why}], target}."""
+    from src.vault import ambiguity as vault_ambiguity, editor as vault_editor
+    pages, by_id = vault_ambiguity.load(owner)
+    keys = _link_keys(owner, source, pages, by_id)
+    new = link_name(to_rel, pages)
     root = vs.owner_root(owner)
     out: Dict[str, Any] = {"pages": [], "links": 0, "skipped": [], "target": new}
     count = 0
@@ -869,10 +889,7 @@ def retarget(owner, source: str, to_rel: str, *, check=None) -> Dict[str, Any]:
             return None
         count += 1
         return repl
-    for sid, rel in sorted(((s, by_id[s].path) for s in keys if s in by_id), key=lambda x: x[1].lower()):
-        if _in_folder(rel, VAULT_TRASH_FOLDER):
-            continue
-        allowed = keys[sid]
+    for rel, allowed in keys.items():
         try:
             if check is not None:
                 check(rel)

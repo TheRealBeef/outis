@@ -305,6 +305,34 @@ def mark(owner: Any, ref: str, *, every: Any = None, now: Optional[float] = None
                           "project:<id>, or an entity page path).")
 
 
+def new_lines(owner: Any, ref: str, known: Any) -> List[Dict[str, Any]]:
+    """The lines of ``ref``'s page that no ref in ``known`` names (added or reworded since)."""
+    page = str(ref).partition("#")[0] + "#"
+    return [it for it in _SOURCES["rules"].items(owner) if it["ref"].startswith(page) and it["ref"] not in known]
+
+
+def edited_lines(owner: Any, known: Dict[str, str]) -> Dict[str, Dict[str, Any]]:
+    """``known`` = line refs with their text as last seen; a ref names the text, so an edit changes it:
+    {old ref: the line it became}. Not in it: still there, or removed / reworded beyond recognition."""
+    import difflib
+    refs = [r for r in known if str(r).startswith("line:")]
+    if not refs:
+        return {}
+    have = {it["ref"] for it in _SOURCES["rules"].items(owner)}
+    pairs = []
+    for ref in refs:
+        if ref not in have:
+            for it in new_lines(owner, ref, known):
+                near = difflib.SequenceMatcher(None, str(known[ref]).casefold(), it["label"].casefold()).ratio()
+                if near >= C.REVIEW_LINE_SAME_RATIO:
+                    pairs.append((near, ref, it))
+    out: Dict[str, Dict[str, Any]] = {}
+    for _near, ref, it in sorted(pairs, key=lambda p: -p[0]):
+        if ref not in out and all(it["ref"] != x["ref"] for x in out.values()):
+            out[ref] = it
+    return out
+
+
 def owns_ref(ref: Any) -> bool:
     ref = str(ref or "")
     return any(src.owns(ref) for src in _SOURCES.values())
@@ -628,7 +656,7 @@ class ProjectsSource(Source):
     def items(self, owner: Any) -> List[Dict[str, Any]]:
         from src.projects import board, store as projects
         rows = [p for p in projects.list_projects(owner or None, "all")
-                if not p.get("kind") and (p.get("nav") or {}).get("topic") != "loose"]
+                if not p.get("kind") and not p.get("one_off") and (p.get("nav") or {}).get("topic") != "loose"]
         tasks = board.open_tasks(owner or None, rows)
         out = [self._view(p, tasks.get(p["id"], [])) for p in rows]
         return sorted(out, key=lambda it: (not it["sub"], it["sub"].casefold(), it["label"].casefold()))
@@ -639,7 +667,7 @@ class ProjectsSource(Source):
             p = projects.get(owner or None, ref.partition(":")[2], detail=False)
         except projects.ProjectError:
             return None
-        if p.get("kind"):
+        if p.get("kind") or p.get("one_off"):
             return None
         it = self._view(p, board.open_tasks(owner or None, [p]).get(p["id"], []))
         return {**it, "page": spot.page_path(owner or None, p["id"])}
@@ -670,7 +698,7 @@ def pack_text(owner: Any, sl: Dict[str, Any], now: Optional[float] = None) -> Tu
     lst = list_of(sl)
     its = items(owner, sl, now)
     head = (f"{C.REVIEW_LIST_LABELS[lst]} slice {sl.get('name')}: {len(its)} item(s). Item refs go in "
-            "manage_review checks / mark path=<ref>.")
+            "manage_review checks (pages[].path) and mark (path).")
     lines = [head]
     for it in its:
         state = f"reviewed {it['reviewed']}" if it.get("reviewed") else "never reviewed"
@@ -705,16 +733,6 @@ def walk_label(owner: Any, ref: str) -> str:
     return it["label"] if it else label(ref)
 
 
-def project_note(sl: Dict[str, Any]) -> str:
-    lst = list_of(sl)
-    if lst == "wiki":
-        return ""
-    if self_walk(lst):
-        return f"{C.REVIEW_LIST_LABELS[lst]} review of {_one(sl.get('name'), 80)}: {C.REVIEW_LIST_INSTRUCTIONS[lst]}".rstrip(".")
-    return C.REVIEW_LIST_NOTE.format(label=C.REVIEW_LIST_LABELS[lst], slice=_one(sl.get("name"), 80),
-                                     how=C.REVIEW_LIST_INSTRUCTIONS.get(lst, ""))
-
-
 def goal(sl: Dict[str, Any]) -> str:
     lst = list_of(sl)
     if lst == "wiki":
@@ -723,6 +741,14 @@ def goal(sl: Dict[str, Any]) -> str:
         return C.REVIEW_SELF_WALK_GOAL.format(slice=sl.get("name") or "", noun=C.REVIEW_LIST_NOUNS[lst])
     return C.REVIEW_LIST_GOAL.replace("{list}", C.REVIEW_LIST_LABELS[lst].lower()).replace(
         "{slice}", str(sl.get("name") or ""))
+
+
+def shown(sl: Dict[str, Any]) -> Tuple[str, str]:
+    """(goal, done when) of a review in the user's words."""
+    lst = str(sl.get("list") or "wiki")
+    words = {"name": sl.get("name") or C.REVIEW_LIST_LABELS.get(lst, "this list"),
+             "noun": C.REVIEW_LIST_NOUNS.get(lst, "item"), "nouns": C.REVIEW_LIST_NOUNS_MANY.get(lst, "items")}
+    return C.REVIEW_SHOWN[0].format(**words), C.REVIEW_SHOWN[1].format(**words)
 
 
 def done_when(sl: Dict[str, Any]) -> str:

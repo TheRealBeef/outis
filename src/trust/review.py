@@ -1463,7 +1463,7 @@ def new_memories(owner: Any, *, mode: Optional[str] = None) -> List[Dict[str, An
 
 
 def new_since(owner: Any) -> float:
-    """When the owner last looked (Mark all seen, or first use)."""
+    """When the owner last looked (Mark all read, or first use)."""
     from core import seen
     return seen.since(owner, SEEN_LIST)
 

@@ -4,7 +4,6 @@ import { noteIcon, NOTE_KINDS, NOTE_LABEL } from './notes.js';
 import { planView, hasChanges, pendingChange, progressText, tickDelay, planRecord, frozenAt } from './view.js';
 import { loadStepResults } from './results.js';
 import { planTextEditor } from './editor.js';
-import { want as liveWant, onPing, debounce as liveDebounce } from '../projects/live.js';
 import { icon as svgIcon } from '../ui/widgets/icons.js';
 import { isPhone } from '../ui/boot/viewport.js';
 import { el } from '../ui/widgets/dom.js';
@@ -109,15 +108,9 @@ function _markSeenSoon() {
   }, 400);
 }
 
-let _watchFailing = false;
 function _watchBeat() {
   if (!_sid || !_visible()) return;
-  _post('watch', { session_id: _sid }).then(() => { _watchFailing = false; }, (err) => {
-    console.warn('[plans] watch heartbeat failed', err);
-    if (_watchFailing) return;
-    _watchFailing = true;
-    window.uiModule?.showError?.("Couldn't reach Outis. Plan changes may also send notifications.");
-  });
+  _post('watch', { session_id: _sid }).catch(err => console.warn('[plans] watch heartbeat failed', err));
 }
 
 export function isOpen() { return !!_rail?.classList.contains('plan-rail-open'); }
@@ -585,7 +578,7 @@ export async function refresh({ force = false } = {}) {
   _sid = sid;
   const seq = ++_seq;
   // the last chat's plan never shows (or answers) under this one, not even while its own loads
-  if (switched || !sid) { _plan = null; _render(); _wantPings(); }
+  if (switched || !sid) { _plan = null; _render(); }
   if (!sid) return;
   let data = null;
   try { data = await plansApi.forChat(sid); } catch (_) { data = null; }
@@ -600,16 +593,7 @@ export async function refresh({ force = false } = {}) {
   _markSeenSoon();
   _render();
   _watchBeat();
-  _wantPings();
 }
-
-function _leadProject() {
-  if (!_plan || !(_plan.steps || []).some(s => s.worker?.chat)) return '';
-  try { return window.projectsModule?.projectOfChat?.(_sid)?.id || ''; } catch (_) { return ''; }
-}
-function _wantPings() { liveWant('plan-rail', !!_leadProject()); }
-const _pinged = liveDebounce(() => refresh({ force: true }), 300);
-onPing((ping) => { const pid = _leadProject(); if (pid && ping.project_id === pid) _pinged(); });
 
 /** Plan changed elsewhere (card, plan tools, approve / drop). */
 export function update(plan) {

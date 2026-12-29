@@ -128,7 +128,7 @@ def setup_home_routes() -> APIRouter:
 
     @router.get("/projects")
     async def home_projects(request: Request, limit: int = Query(5, ge=1, le=hd.ROWS_MAX)):
-        """Active projects by last activity, each with its lead record (src/app/status.py) when live."""
+        """Active projects by last activity, each with a live goal's record (src/app/status.py)."""
         require_user(request)
         owner = owner_of(request, empty="")
         from src.projects import store as projects
@@ -136,13 +136,13 @@ def setup_home_routes() -> APIRouter:
 
         def _read():
             rows = projects.list_projects(owner, projects.ACTIVE)
-            leads = {r.get("project_id"): r for r in status.for_owner(owner or "")
-                     if r.get("kind") == "lead_run" and r.get("project_id")}
+            goals = {r.get("project_id"): r for r in status.for_owner(owner or "")
+                     if r.get("kind") == "goal" and r.get("project_id")}
             items = [{"id": p["id"], "name": p["name"], "chats": len(p.get("chat_ids") or []),
-                      "last_activity": p.get("last_activity"), "lead": leads.get(p["id"])} for p in rows]
-            running = sum(1 for i in items if i["lead"] and i["lead"].get("state") in ("running", "preparing", "queued"))
-            waiting = sum(1 for i in items if i["lead"] and i["lead"].get("state") == "waiting_you")
-            return {"count": len(items), "lead_running": running, "waiting": waiting, "items": items[:limit]}
+                      "last_activity": p.get("last_activity"), "goal": goals.get(p["id"])} for p in rows]
+            running = sum(1 for i in items if i["goal"] and i["goal"].get("state") in ("running", "preparing", "queued"))
+            waiting = sum(1 for i in items if i["goal"] and i["goal"].get("state") == "waiting_you")
+            return {"count": len(items), "running": running, "waiting": waiting, "items": items[:limit]}
         return await asyncio.to_thread(_read)
 
     @router.get("/automations")
@@ -160,6 +160,7 @@ def setup_home_routes() -> APIRouter:
         from sqlalchemy import func, or_
         from core.database import Session as DbSession, SessionLocal
         from src.chat.routes.sessions import _is_hidden_session_name
+        from src.chat.private_cleanup import disposable
         from core.deps import owner_filter
         from src.constants import AUTOMATIONS_CHAT_FOLDER
         tz = user_timezone()
@@ -178,13 +179,16 @@ def setup_home_routes() -> APIRouter:
                 if detail == "counts":
                     week = [(name, stamp) for name, stamp in
                             q.filter(DbSession.message_count > 0)
-                            .with_entities(DbSession.name, last).filter(last >= week_start).all()
+                            .with_entities(DbSession.name, last)
+                            .filter(last >= week_start).all()
                             if not _is_hidden_session_name(name)]
                     return {"today": sum(1 for _n, stamp in week if stamp >= day_start),
                             "week": len(week)}
                 chats = []
-                for s in q.order_by(last.desc()).limit(limit + 20).all():
-                    if _is_hidden_session_name(s.name):
+                rows = q.order_by(last.desc()).limit(limit + 20).all()
+                private = disposable(db, [s.id for s in rows])
+                for s in rows:
+                    if _is_hidden_session_name(s.name) or s.id in private:
                         continue
                     stamp = s.last_message_at or s.updated_at or s.created_at
                     chats.append({"id": s.id, "name": s.name, "mode": s.mode,

@@ -23,7 +23,7 @@ Multi-round web (and library) research: clarifying questions, verified findings,
 - Runs: queued and running jobs with live progress on top (only while running), then finished reports; sort (Recent, Oldest, Most sources, A-Z), search, select, delete. Finished card: **Visual** (visual report), **Chat** (follow-up chat, research as context).
 - A run that stalls or fails part-way keeps what it found: it is listed as stopped early (not finished, not failed) with "Stopped early: <reason>" on its card, opens like a finished report starting "Stopped early: <reason>. Partial report below.", and the notification says "Research stopped early". With nothing found yet it is saved as failed with the error and notifies "Research failed".
 - Topics: your research list, search, filter; click = its page.
-- Chat: `/toggle research` (alias `r`) or the composer indicator ("Research active"): next message runs research. Progress in the chat bubble; report and sources box when done.
+- Chat: pick Research (the button beside the persona) or `/research <question>`: the message starts a run; the answer links to it and lists its questions, if it asks any first. In a chat on Auto the agent can start one itself, with Undo.
 - `/tour-research`: guided tour.
 - Library: archived research on the Archive tab; research documents on Documents only with `research_in_search` on ([[Manual/Documents and library]]).
 

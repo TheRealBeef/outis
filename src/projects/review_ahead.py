@@ -2,7 +2,7 @@
 
 ``kick(owner, pid)`` from the walk's start, moves and view: one background job per review writes the questions
 of the current item and the ``REVIEW_AHEAD_ITEMS`` after it (Utility model, over ``board.brief``) and stores them
-as the item's checks. The lead run is made with the first question to ask. Without a model the walk works as it
+as the item's checks. The run is made with the first question to ask. Without a model the walk works as it
 is; the writer is tried again after ``REVIEW_AHEAD_RETRY_SECONDS``.
 """
 from __future__ import annotations
@@ -73,13 +73,13 @@ async def _work(owner: Any, pid: str, key: Tuple[str, str]) -> None:
                 return
             checks = await _questions(owner, entry["path"])
             await asyncio.to_thread(review_walk.store_prepared, owner, pid, entry["path"], checks)
-            events.publish(owner, pid, "lead")
+            events.publish(owner, pid, "run")
     except review_walk.WalkError:
         return  # the review is gone
     except Exception as exc:
         logger.info("review questions not written for %s: %s", pid, exc)
         _OFF[key] = (time.time() + C.REVIEW_AHEAD_RETRY_SECONDS, _why(exc))
-        events.publish(owner, pid, "lead")
+        events.publish(owner, pid, "run")
     finally:
         if _JOBS.get(key) is asyncio.current_task():
             _JOBS.pop(key, None)
@@ -113,20 +113,19 @@ async def _questions(owner: Any, ref: str) -> List[Dict[str, Any]]:
 
 
 async def _ask(owner: Any, pid: str) -> None:
-    """The current item's questions on its card, through a lead run that carries the answers out."""
-    from src.agent import lead
-    from src.projects import review_lists, review_slice, review_walk
+    """The current item's questions on its card, through a run that carries the answers out."""
+    from src.projects import guided, review_lists, review_slice, review_walk
     walk = await asyncio.to_thread(review_walk.load, owner, pid)
     cur = review_walk.current(walk) if walk["active"] else None
     if cur is None or not any(c["state"] == "open" for c in cur["checks"]):
         return
-    if not lead.active_run_ids(owner, pid):
+    if await asyncio.to_thread(guided.active, owner, pid) is None:
         if not await asyncio.to_thread(review_walk.take_ask, owner, pid):
             return
         sl: Optional[Dict[str, Any]] = await asyncio.to_thread(review_slice.slice_for_project, owner, pid)
         try:
-            await lead.hand_off(owner, pid, goal=review_lists.goal(sl or {}), done_when=review_lists.done_when(sl or {}),
-                                wait=True)
-        except lead.LeadError as exc:
+            await guided.begin(owner, pid, goal=review_lists.goal(sl or {}), done_when=review_lists.done_when(sl or {}),
+                               wait=True)
+        except guided.RunError as exc:
             raise AheadError(str(exc))
     await asyncio.to_thread(review_walk.only_card, owner, pid)

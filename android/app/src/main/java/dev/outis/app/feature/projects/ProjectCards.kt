@@ -10,9 +10,12 @@ import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -27,11 +30,15 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalUriHandler
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
 import dev.outis.app.AppContainer
 import dev.outis.app.core.network.ApiException
@@ -82,21 +89,21 @@ data class CardCode(val linked: Boolean = false, val repo: CodeRepo? = null, val
 data class CardCount(val open: Int? = null, val done: Int? = null)
 
 @Serializable
-data class CardLead(val status: String = "", val look: String = "", val paused: Boolean = false)
+data class CardGoal(val status: String = "", val look: String = "", val paused: Boolean = false)
 
 @Serializable
 data class CardNext(val kind: String = "task", val text: String = "")
 
 @Serializable
 data class CardExtras(val tasks: CardCount = CardCount(), val issues: CardCount? = null, val remaining: Int = 0,
-                      val lead: CardLead? = null, val next: CardNext? = null, val stale: Boolean = false,
+                      val goal: CardGoal? = null, val next: CardNext? = null, val stale: Boolean = false,
                       @SerialName("summary_stale") val summaryStale: Boolean = false,
                       val ci: ForgeCi? = null, val milestone: ForgeMilestone? = null)
 
 /** One line of a Detailed card, picked by Settings (src/projects/facts.py). */
 @Serializable
 data class CardFact(val key: String = "", val label: String = "", val text: String = "", val warn: Boolean = false,
-                    val url: String = "", val image: String = "")
+                    val url: String = "", val image: String = "", val width: Int? = null, val height: Int? = null)
 
 /** Marked by the owner or the agent, never from activity (src/projects/marks.py). */
 @Serializable
@@ -107,7 +114,7 @@ data class ProjectWaiting(val text: String = "", val since: String = "", val by:
 
 /** The card's Gallery image; [url] is its thumbnail. */
 @Serializable
-data class ProjectPicture(val id: String = "", val url: String = "")
+data class ProjectPicture(val id: String = "", val url: String = "", val width: Int? = null, val height: Int? = null)
 
 @Serializable
 data class BoardProject(val id: String, val name: String = "", val status: String = "active",
@@ -115,10 +122,11 @@ data class BoardProject(val id: String, val name: String = "", val status: Strin
                         val progress: ProjectProgress? = null, val waiting: ProjectWaiting? = null,
                         val priority: String = "none", val target: String = "", val picture: ProjectPicture? = null,
                         @SerialName("code_summary") val code: CardCode? = null,
-                        val board: CardExtras = CardExtras(),
+                        val board: CardExtras = CardExtras(), val needs: Int = 0,
                         val stage: String = "", @SerialName("board_status") val boardStatus: String = "",
                         val category: String = "", val spot: String = "", val sections: List<String> = emptyList(), val place: PlaceRef? = null,
-                        val nav: CardNav = CardNav(), val facts: List<CardFact> = emptyList())
+                        val nav: CardNav = CardNav(), val facts: List<CardFact> = emptyList(),
+                        @SerialName("one_off") val oneOff: Boolean = false)
 
 @Serializable
 data class BoardMeta(@SerialName("stale_days") val staleDays: Int = 21, val sizes: List<String> = listOf("S", "M", "L", "XL"),
@@ -136,14 +144,14 @@ data class RefreshStarted(val started: List<String> = emptyList(), val message: 
 data class BoardPrefs(val sort: String = "updated", val machine: String = "", val size: String = "", val stale: Boolean = false,
                       val waiting: Boolean = false, val type: String = "", val category: String = "", val status: String = "open", val place: String = "",
                       val tag: String = "", val group: String = "category",
-                      val layout: String = "cards", val detail: String = "simple")
+                      val layout: String = "cards", val detail: String = "simple", val pictures: Boolean = true)
 
 /** Pure board logic (JVM-tested; mirror of board.js filterSort / machinesOf / workOf). */
 object ProjectCardsLogic {
     val SIZE_ORDER = mapOf("" to 0, "S" to 1, "M" to 2, "L" to 3, "XL" to 4)
     val SIZE_WORDS = mapOf("S" to "Small: hours left", "M" to "Medium: days left", "L" to "Large: a week or more",
         "XL" to "Extra large: many weeks")
-    val SORTS = listOf("updated" to "Last updated", "progress" to "Last progress", "priority" to "Highest priority",
+    val SORTS = listOf("updated" to "Last updated", "needs" to "Needs me", "progress" to "Last progress", "priority" to "Highest priority",
         "target" to "Target date", "remaining" to "Most to do", "size" to "Largest first", "name" to "Name")
 
     data class Work(val open: Int, val done: Int) {
@@ -167,6 +175,7 @@ object ProjectCardsLogic {
         }
         val newest = compareByDescending<BoardProject> { t(it) }
         return when (prefs.sort) {
+            "needs" -> kept.sortedWith(compareByDescending<BoardProject> { it.needs }.thenByDescending { it.waiting != null }.then(newest))
             "progress" -> kept.sortedWith(compareByDescending<BoardProject> { RelTime.millis(it.progress?.at) ?: 0L }.then(newest))
             "priority" -> kept.sortedWith(compareByDescending<BoardProject> { PRIORITIES.indexOf(it.priority) }.then(newest))
             "target" -> kept.sortedWith(compareBy<BoardProject> { it.target.ifEmpty { "9999" } }.then(newest))
@@ -186,8 +195,8 @@ object ProjectCardsLogic {
 
     fun issuesLine(p: BoardProject): String? = p.board.issues?.open?.let { "$it issue${if (it == 1) "" else "s"}" }
 
-    /** Lead word: words.js / LEAD_STATE_WORDS; "paused" has none there. */
-    fun leadWord(look: String): String = if (look == "paused") "paused" else LeadText.word(look)
+    /** What a goal is doing: its look is the word. */
+    fun goalWord(look: String): String = if (look == "needs_you") "waiting for you" else look
 
     fun sizeTip(s: CardSummary): String =
         listOfNotNull(SIZE_WORDS[s.size], s.sizeReason.takeIf { it.isNotBlank() }).joinToString(". ")
@@ -224,10 +233,10 @@ object ProjectCardsLogic {
         Regex("[\\p{L}\\p{N}]+").findAll(name).take(2).joinToString("") { it.value.take(1).uppercase() }.ifEmpty { "?" }
 
     /** Relative last activity; a year's reach like the web card. */
-    fun updated(iso: String?, now: Instant = Instant.now()): String {
+    fun updated(iso: String?, now: Instant = Instant.now(), maxDays: Long = 365): String {
         val t = RelTime.parse(iso) ?: return ""
         val days = Duration.between(t, now).toDays()
-        return if (days in 7..365) "$days days ago" else RelTime.of(t, now)
+        return if (days in 7..maxDays) "$days days ago" else RelTime.of(t, now)
     }
 }
 
@@ -292,11 +301,33 @@ internal fun BoardFilters(rows: List<BoardProject>, prefs: BoardPrefs, staleDays
     }
 }
 
-@Composable
-private fun CardPicture(api: OutisApi, url: String) = dev.outis.app.core.ui.ServerImage(api, url, null,
-    Modifier.size(64.dp).clip(dev.outis.app.core.ui.OutisShapes.control), androidx.compose.ui.layout.ContentScale.Crop)
+/** Largest size of a project picture per place (web picPreview.js). */
+object PicBox {
+    val CARD = DpSize(120.dp, 80.dp)
+    val FACT = DpSize(48.dp, 32.dp)
+    val ROW = DpSize(64.dp, 44.dp)
+    val PAGE = DpSize(280.dp, 180.dp)
 
-/** One project card: name, size, TLDR, work bar, next step, where it lives, last activity, lead, repo. */
+    /** Size of a [w] x [h] picture inside [max]; never enlarged, no side under half the box height. Null = size unknown. */
+    fun fit(w: Int?, h: Int?, max: DpSize): DpSize? {
+        if (w == null || h == null || w <= 0 || h <= 0) return null
+        val s = minOf(max.width.value / w, max.height.value / h, 1f)
+        val min = minOf(max.height.value / 2, w.toFloat(), h.toFloat())
+        return DpSize((w * s).coerceIn(min, max.width.value).dp, (h * s).coerceIn(min, max.height.value).dp)
+    }
+}
+
+/** A project picture in its own shape inside [max]; cut only when much longer than wide or the other way round. */
+@Composable
+internal fun ProjectPic(api: OutisApi, url: String, width: Int?, height: Int?, max: DpSize, modifier: Modifier = Modifier,
+                        description: String? = null, onClick: (() -> Unit)? = null) {
+    val size = PicBox.fit(width, height, max)
+    dev.outis.app.core.ui.ServerImage(api, url, description, modifier.size(size ?: max).clip(dev.outis.app.core.ui.OutisShapes.control)
+        .then(if (onClick != null) Modifier.clickable(onClickLabel = "Show it full size", onClick = onClick) else Modifier),
+        if (size != null) ContentScale.Crop else ContentScale.Fit)
+}
+
+/** One project card: name, size, TLDR, work bar, next step, where it lives, last activity, goal, repo. */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 internal fun ProjectCard(container: AppContainer, p: BoardProject, refreshing: Boolean, onOpen: () -> Unit, onEdit: (() -> Unit)?,
@@ -330,7 +361,7 @@ internal fun ProjectCard(container: AppContainer, p: BoardProject, refreshing: B
                 Text(ProjectCardsLogic.sizeTip(s), style = MaterialTheme.typography.bodySmall, color = c.muted, maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
             Row(horizontalArrangement = Arrangement.spacedBy(Space.sm)) {
-                p.picture?.let { CardPicture(container.api, it.url) }
+                p.picture?.let { ProjectPic(container.api, it.url, it.width, it.height, PicBox.CARD) }
                 if (s.tldr.isNotBlank()) Text(s.tldr, style = MaterialTheme.typography.bodyMedium, maxLines = if (full) Int.MAX_VALUE else 3, overflow = TextOverflow.Ellipsis)
                 else Text(if (refreshing) "The agent is writing a summary…" else "No summary yet.", style = MaterialTheme.typography.bodyMedium,
                     color = c.muted, fontStyle = FontStyle.Italic)
@@ -377,8 +408,8 @@ internal fun ProjectCard(container: AppContainer, p: BoardProject, refreshing: B
                 WeekBars(p.nav.activity, p.nav.progress)
                 Text(ProjectCardsLogic.progressLine(p.progress).ifEmpty { "No progress marked yet" }, Modifier.weight(1f), style = MaterialTheme.typography.bodySmall,
                     color = if (p.board.stale) c.warn else c.muted, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                p.board.lead?.let { l ->
-                    Badge("Lead ${ProjectCardsLogic.leadWord(l.look)}", tone = when (l.look) {
+                p.board.goal?.let { l ->
+                    Badge("Goal ${ProjectCardsLogic.goalWord(l.look)}", tone = when (l.look) {
                         "running" -> BadgeTone.Success
                         "needs_you" -> BadgeTone.Error
                         "paused" -> BadgeTone.Warn
@@ -403,7 +434,7 @@ private fun CardFacts(api: OutisApi, facts: List<CardFact>) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Space.sm)) {
                 Text(f.label, Modifier.weight(0.38f), style = MaterialTheme.typography.bodySmall, color = c.muted)
                 Row(Modifier.weight(0.62f), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Space.sm)) {
-                    if (f.image.isNotEmpty()) CardPicture(api, f.image)
+                    if (f.image.isNotEmpty()) ProjectPic(api, f.image, f.width, f.height, PicBox.FACT)
                     val link = f.url.startsWith("https://") || f.url.startsWith("http://")
                     Text(f.text, if (link) Modifier.clickable { uri.openUri(f.url) } else Modifier, style = MaterialTheme.typography.bodySmall,
                         color = if (f.warn) c.warn else c.onSurface, maxLines = 2, overflow = TextOverflow.Ellipsis)
@@ -429,15 +460,23 @@ internal fun ProjectListRow(p: BoardProject, onOpen: () -> Unit) {
 
 private val SHADES = listOf(0.08f, 0.22f, 0.4f, 0.6f, 0.85f)
 
-/** Wall layout: a tile per project, stronger = moved on more lately; a tap opens it. */
+private val WALL_TILE = DpSize(104.dp, 78.dp)
+
+/** Picture tiles that fit side by side in [width]. */
+internal fun wallColumns(width: Dp): Int =
+    ((width - Space.gutter * 2 + Space.xs) / (WALL_TILE.width + Space.xs)).toInt().coerceAtLeast(1)
+
+/** Wall layout: a tile per project, stronger = moved on more lately; a tap opens it. With an [api]: larger tiles
+ * with picture and name. */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-internal fun ProjectWall(rows: List<BoardProject>, onOpen: (String) -> Unit) {
+internal fun ProjectWall(rows: List<BoardProject>, api: OutisApi? = null, onOpen: (String) -> Unit) {
     val c = MaterialTheme.colorScheme
     FlowRow(Modifier.fillMaxWidth().padding(horizontal = Space.gutter, vertical = Space.xs),
         horizontalArrangement = Arrangement.spacedBy(Space.xs), verticalArrangement = Arrangement.spacedBy(Space.xs)) {
         rows.forEach { p ->
             val waits = ProjectCardsLogic.waitingLine(p).isNotEmpty()
+            if (api != null) { PictureTile(api, p, waits) { onOpen(p.id) }; return@forEach }
             Box(Modifier.size(48.dp).clip(dev.outis.app.core.ui.OutisShapes.control)
                 .background(c.accent.copy(alpha = SHADES[ProjectCardsLogic.shade(p.progress)]))
                 .border(if (waits) 2.dp else 1.dp, if (waits) c.onSurface else c.outlineVariant, dev.outis.app.core.ui.OutisShapes.control)
@@ -445,6 +484,29 @@ internal fun ProjectWall(rows: List<BoardProject>, onOpen: (String) -> Unit) {
                 Text(ProjectCardsLogic.initials(p.name), Modifier.semantics { contentDescription = p.name }, style = MaterialTheme.typography.labelMedium)
             }
         }
+    }
+}
+
+@Composable
+private fun PictureTile(api: OutisApi, p: BoardProject, waits: Boolean, onOpen: () -> Unit) {
+    val c = MaterialTheme.colorScheme
+    val shape = dev.outis.app.core.ui.OutisShapes.control
+    val shade = c.accent.copy(alpha = SHADES[ProjectCardsLogic.shade(p.progress)])
+    val letters: @Composable () -> Unit = {
+        Box(Modifier.fillMaxSize().background(shade), contentAlignment = Alignment.Center) {
+            Text(ProjectCardsLogic.initials(p.name), Modifier.clearAndSetSemantics { }, style = MaterialTheme.typography.titleSmall)
+        }
+    }
+    Column(Modifier.width(WALL_TILE.width).clickable(onClickLabel = "Open", onClick = onOpen)) {
+        Box(Modifier.size(WALL_TILE).clip(shape).background(c.surfaceVariant)
+            .border(if (waits) 2.dp else 1.dp, if (waits) c.onSurface else c.outlineVariant, shape)) {
+            if (p.picture == null) letters()
+            else {
+                dev.outis.app.core.ui.ServerImage(api, p.picture.url, null, Modifier.fillMaxSize().padding(bottom = 6.dp), ContentScale.Fit, fallback = letters)
+                Box(Modifier.align(Alignment.BottomCenter).fillMaxWidth().height(6.dp).background(shade))
+            }
+        }
+        Text(p.name, Modifier.padding(top = Space.xxs), style = MaterialTheme.typography.bodySmall, maxLines = 2, overflow = TextOverflow.Ellipsis)
     }
 }
 
@@ -500,6 +562,28 @@ internal fun CardSummarySheet(api: ProjectCardsApi, p: BoardProject, onDismiss: 
     var target by remember(p.id) { mutableStateOf(p.target) }
     var waiting by remember(p.id) { mutableStateOf(p.waiting?.text.orEmpty()) }
     var picture by remember(p.id) { mutableStateOf(p.picture?.id.orEmpty()) }
+    // unsaved values survive closing the sheet, until Save
+    val context = androidx.compose.ui.platform.LocalContext.current
+    val drafts = remember(context) { dev.outis.app.feature.chat.composer.ComposerStore(context) }
+    val draftKey = "project:${p.id}:card"
+    var draftRead by remember(p.id) { mutableStateOf(false) }
+    var saved by remember(p.id) { mutableStateOf(false) }
+    val was = remember(p.id) { listOf(tldr, size, reason, priority, target, waiting, picture) }
+    val now = listOf(tldr, size, reason, priority, target, waiting, picture)
+    LaunchedEffect(p.id) {
+        val kept = attempt { dev.outis.app.core.network.OutisJson.decodeFromString<List<String?>>(drafts.draft(draftKey)) }.getOrNull()
+        if (kept?.size == was.size && now == was) {
+            kept[0]?.let { tldr = it }; kept[1]?.let { size = it }; kept[2]?.let { reason = it }; kept[3]?.let { priority = it }
+            kept[4]?.let { target = it }; kept[5]?.let { waiting = it }; kept[6]?.let { picture = it }
+        }
+        draftRead = true
+    }
+    LaunchedEffect(now, draftRead, saved) {
+        if (!draftRead) return@LaunchedEffect
+        val changed = now.mapIndexed { i, v -> v.takeIf { it != was[i] } }
+        val text = if (saved || changed.all { it == null }) "" else dev.outis.app.core.network.OutisJson.encodeToString(changed)
+        kotlinx.coroutines.withContext(kotlinx.coroutines.NonCancellable) { drafts.setDraft(draftKey, text) }
+    }
     var pickPicture by remember { mutableStateOf(false) }
     var pickTarget by remember { mutableStateOf(false) }
     var busy by remember { mutableStateOf(false) }
@@ -538,7 +622,8 @@ internal fun CardSummarySheet(api: ProjectCardsApi, p: BoardProject, onDismiss: 
             }
             OutisTextField(waiting, { waiting = it.take(500) }, Modifier.fillMaxWidth(), label = "Waiting on", placeholder = "Who or what; empty = nothing")
             Row(horizontalArrangement = Arrangement.spacedBy(Space.sm), verticalAlignment = Alignment.CenterVertically) {
-                if (picture.isNotEmpty()) CardPicture(api.api, "/api/vault/gallery/image/$picture?thumb=1")
+                val known = p.picture?.takeIf { it.id == picture }
+                if (picture.isNotEmpty()) ProjectPic(api.api, "/api/vault/gallery/image/$picture?thumb=1", known?.width, known?.height, PicBox.CARD)
                 GhostButton(if (picture.isEmpty()) "Add picture" else "Change picture", { pickPicture = true }, icon = OutisIcons.Image)
                 if (picture.isNotEmpty()) GhostButton("Remove", { picture = "" })
             }
@@ -549,7 +634,7 @@ internal fun CardSummarySheet(api: ProjectCardsApi, p: BoardProject, onDismiss: 
                 GhostButton("Refresh summary", { run { api.refresh(p.id); "Asked the agent to rewrite the summary." } },
                     icon = OutisIcons.Sparkles, enabled = !busy)
                 Spacer(Modifier.weight(1f))
-                PrimaryButton("Save", { run { api.saveSummary(p.id, tldr, size, reason); api.saveMarks(p, priority, target, waiting, picture); "Saved." } }, loading = busy)
+                PrimaryButton("Save", { run { api.saveSummary(p.id, tldr, size, reason); api.saveMarks(p, priority, target, waiting, picture); drafts.setDraft(draftKey, ""); saved = true; "Saved." } }, loading = busy)
             }
             OutisTextField(moved, { moved = it.take(500) }, Modifier.fillMaxWidth(), label = "What moved on (optional)",
                 supportingText = ProjectCardsLogic.progressLine(p.progress).ifEmpty { "No progress marked yet" })

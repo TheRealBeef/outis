@@ -1,11 +1,11 @@
 ---
 area: rule-checks
 title: Rule checks
-summary: "Rules on the Rules page and project pages turned into checks: tool calls that break a checked rule wait for your OK, judgement rules go to the reviewer, unclear rules ask you."
+summary: "Rules on the Rules page and project pages turned into checks: tool calls that break a checked rule wait for your approval, judgement rules go to the reviewer, unclear rules ask you."
 ---
 # Rule checks
 
-Rules on the Rules page and project pages turned into checks: tool calls that break a checked rule wait for your OK, judgement rules go to the reviewer, unclear rules ask you.
+Rules on the Rules page and project pages turned into checks: tool calls that break a checked rule wait for your approval, judgement rules go to the reviewer, unclear rules ask you.
 
 ## What it is
 

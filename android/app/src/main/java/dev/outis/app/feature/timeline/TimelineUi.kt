@@ -46,7 +46,8 @@ import dev.outis.app.feature.shell.FeatureContext
  * entries; derived ones open their home. Reloads on the `timeline` ping.
  */
 @Composable
-fun TimelineCard(ctx: FeatureContext, type: String, id: String, modifier: Modifier = Modifier, readOnly: Boolean = false) {
+fun TimelineCard(ctx: FeatureContext, type: String, id: String, modifier: Modifier = Modifier, readOnly: Boolean = false,
+                 title: String = "Timeline", without: String = "") {
     val api = remember(ctx.container) { TimelineApi(ctx.container.api) }
     val scope = rememberCoroutineScope()
     var data by remember(type, id) { mutableStateOf<TimelineData?>(null) }
@@ -60,7 +61,7 @@ fun TimelineCard(ctx: FeatureContext, type: String, id: String, modifier: Modifi
 
     LaunchedEffect(type, id, reload) {
         attempt { api.read(type, id) }
-            .onSuccess { data = it; error = null }
+            .onSuccess { d -> data = if (without.isEmpty()) d else d.copy(entries = d.entries.filter { it.basis != without }); error = null }
             .onFailure { error = "Couldn't load the timeline. " + it.userText() }
     }
     OnLive(LiveRefresh.TIMELINE, busy = { adding || editing != null }) { reload++ }
@@ -73,7 +74,7 @@ fun TimelineCard(ctx: FeatureContext, type: String, id: String, modifier: Modifi
     val writable = !readOnly && d?.subject?.writable == true
     val hasHistory = d?.entries?.any { it.basis == "history" } == true
     CardGroup(
-        "Timeline", modifier,
+        title, modifier,
         count = d?.entries?.size?.takeIf { it > 0 },
         action = if (writable) { { GhostButton("Add", { adding = true }, icon = OutisIcons.Plus, small = true) } } else null,
     ) {

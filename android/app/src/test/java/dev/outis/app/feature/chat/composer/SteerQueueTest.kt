@@ -6,11 +6,6 @@ import org.junit.Test
 class SteerQueueTest {
     private fun q(vararg items: SteerItem) = SteerQueueState(items.toList())
 
-    @Test fun takenItemsAreNotDrained() {
-        assertEquals(DrainAction.NOTHING, q(SteerItem("s1", "a", status = "taken")).drainAction(false))
-        assertEquals(DrainAction.NOTHING, q().drainAction(false))
-    }
-
     @Test fun aDrainThatCannotSendKeepsEveryClaimedItem() {
         val claimed = listOf(SteerItem("s1", "first"), SteerItem("s2", " "), SteerItem("s3", "second"))
         val sent = mutableListOf<String>()

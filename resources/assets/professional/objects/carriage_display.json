@@ -1,0 +1,491 @@
+{
+ "name": "Carriage display",
+ "kind": "object",
+ "colours": {
+  "case": "#4c5560",
+  "screen": "#171d27",
+  "metal": "#b4bcc4",
+  "amber": "#f0b040",
+  "go": "#62b883",
+  "line": "#232a32"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0.0,
+    0.0
+   ],
+   "shapes": [
+    {
+     "shape": "rect",
+     "x": -31.0,
+     "y": -60,
+     "w": 10,
+     "h": 18,
+     "r": 0.2,
+     "fill": "$metal"
+    },
+    {
+     "shape": "rect",
+     "x": 21.0,
+     "y": -60,
+     "w": 10,
+     "h": 18,
+     "r": 0.2,
+     "fill": "$metal"
+    },
+    {
+     "shape": "rect",
+     "x": -100.0,
+     "y": -46,
+     "w": 200,
+     "h": 46,
+     "r": 4,
+     "fill": "$case"
+    },
+    {
+     "shape": "rect",
+     "x": -95.0,
+     "y": -41,
+     "w": 190,
+     "h": 36,
+     "r": 1,
+     "fill": "$screen",
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -95.0,
+       -44.4
+      ],
+      [
+       95.0,
+       -44.4
+      ],
+      [
+       95.0,
+       -41.9
+      ],
+      [
+       -95.0,
+       -41.9
+      ]
+     ],
+     "fill": "$case.light",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  },
+  {
+   "id": "signs",
+   "joint": [
+    0.0,
+    -23.0
+   ],
+   "shapes": [
+    {
+     "shape": "rect",
+     "x": -82.0,
+     "y": -36.0,
+     "w": 20,
+     "h": 22,
+     "r": 5,
+     "fill": "$amber",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -79.0,
+     "y": -32.0,
+     "w": 14,
+     "h": 8,
+     "r": 1,
+     "fill": "$screen",
+     "stroke": "none"
+    },
+    {
+     "shape": "circle",
+     "cx": -77.0,
+     "cy": -19.0,
+     "r": 2,
+     "fill": "$screen",
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -74.0,
+       -15.0
+      ],
+      [
+       -81.0,
+       -15.0
+      ],
+      [
+       -85.0,
+       -8.0
+      ],
+      [
+       -78.0,
+       -8.0
+      ]
+     ],
+     "fill": "$amber",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "circle",
+     "cx": -67.0,
+     "cy": -19.0,
+     "r": 2,
+     "fill": "$screen",
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -70.0,
+       -15.0
+      ],
+      [
+       -63.0,
+       -15.0
+      ],
+      [
+       -59.0,
+       -8.0
+      ],
+      [
+       -66.0,
+       -8.0
+      ]
+     ],
+     "fill": "$amber",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -48.0,
+       -32.0
+      ],
+      [
+       -35.0,
+       -23.0
+      ],
+      [
+       -48.0,
+       -14.0
+      ]
+     ],
+     "fill": "$amber",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -16.0,
+       -25.6
+      ],
+      [
+       80.0,
+       -25.6
+      ],
+      [
+       80.0,
+       -20.400000000000002
+      ],
+      [
+       -16.0,
+       -20.400000000000002
+      ]
+     ],
+     "fill": "$amber",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "circle",
+     "cx": -16.0,
+     "cy": -23.0,
+     "r": 4.8,
+     "fill": "$amber",
+     "stroke": "none"
+    },
+    {
+     "shape": "circle",
+     "cx": 8.0,
+     "cy": -23.0,
+     "r": 7.4399999999999995,
+     "fill": "$go",
+     "stroke": "none"
+    },
+    {
+     "shape": "circle",
+     "cx": 32.0,
+     "cy": -23.0,
+     "r": 4.8,
+     "fill": "$amber",
+     "stroke": "none"
+    },
+    {
+     "shape": "circle",
+     "cx": 56.0,
+     "cy": -23.0,
+     "r": 4.8,
+     "fill": "$amber",
+     "stroke": "none"
+    },
+    {
+     "shape": "circle",
+     "cx": 80.0,
+     "cy": -23.0,
+     "r": 4.8,
+     "fill": "$amber",
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": 1,
+   "swaps": {
+    "off": {
+     "shapes": [
+      {
+       "shape": "rect",
+       "x": -82.0,
+       "y": -36.0,
+       "w": 20,
+       "h": 22,
+       "r": 5,
+       "fill": "$case",
+       "stroke": "none"
+      },
+      {
+       "shape": "rect",
+       "x": -79.0,
+       "y": -32.0,
+       "w": 14,
+       "h": 8,
+       "r": 1,
+       "fill": "$screen",
+       "stroke": "none"
+      },
+      {
+       "shape": "circle",
+       "cx": -77.0,
+       "cy": -19.0,
+       "r": 2,
+       "fill": "$screen",
+       "stroke": "none"
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -74.0,
+         -15.0
+        ],
+        [
+         -81.0,
+         -15.0
+        ],
+        [
+         -85.0,
+         -8.0
+        ],
+        [
+         -78.0,
+         -8.0
+        ]
+       ],
+       "fill": "$case",
+       "smooth": false,
+       "stroke": "none"
+      },
+      {
+       "shape": "circle",
+       "cx": -67.0,
+       "cy": -19.0,
+       "r": 2,
+       "fill": "$screen",
+       "stroke": "none"
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -70.0,
+         -15.0
+        ],
+        [
+         -63.0,
+         -15.0
+        ],
+        [
+         -59.0,
+         -8.0
+        ],
+        [
+         -66.0,
+         -8.0
+        ]
+       ],
+       "fill": "$case",
+       "smooth": false,
+       "stroke": "none"
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -48.0,
+         -32.0
+        ],
+        [
+         -35.0,
+         -23.0
+        ],
+        [
+         -48.0,
+         -14.0
+        ]
+       ],
+       "fill": "$case",
+       "smooth": false,
+       "stroke": "none"
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -16.0,
+         -25.6
+        ],
+        [
+         80.0,
+         -25.6
+        ],
+        [
+         80.0,
+         -20.400000000000002
+        ],
+        [
+         -16.0,
+         -20.400000000000002
+        ]
+       ],
+       "fill": "$case",
+       "smooth": false,
+       "stroke": "none"
+      },
+      {
+       "shape": "circle",
+       "cx": -16.0,
+       "cy": -23.0,
+       "r": 4.8,
+       "fill": "$case",
+       "stroke": "none"
+      },
+      {
+       "shape": "circle",
+       "cx": 8.0,
+       "cy": -23.0,
+       "r": 7.4399999999999995,
+       "fill": "$case",
+       "stroke": "none"
+      },
+      {
+       "shape": "circle",
+       "cx": 32.0,
+       "cy": -23.0,
+       "r": 4.8,
+       "fill": "$case",
+       "stroke": "none"
+      },
+      {
+       "shape": "circle",
+       "cx": 56.0,
+       "cy": -23.0,
+       "r": 4.8,
+       "fill": "$case",
+       "stroke": "none"
+      },
+      {
+       "shape": "circle",
+       "cx": 80.0,
+       "cy": -23.0,
+       "r": 4.8,
+       "fill": "$case",
+       "stroke": "none"
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "units": 2,
+ "line": {
+  "colour": "$line",
+  "width": 2
+ },
+ "asset": {
+  "style": "professional",
+  "id": "carriage_display",
+  "name": "carriage display",
+  "group": "objects",
+  "subgroup": "household",
+  "tags": [
+   "carriage display",
+   "passenger information display",
+   "next stop screen",
+   "led display",
+   "railway",
+   "train",
+   "bus",
+   "screen",
+   "fixture"
+  ],
+  "kind": "object",
+  "template": "object_rigid",
+  "size_cm": {
+   "h": 30,
+   "w": 100,
+   "d": 12
+  },
+  "drawn": "front",
+  "main": "case",
+  "tier": 2,
+  "aliases": [
+   "next stop display",
+   "passenger information screen",
+   "train display"
+  ]
+ },
+ "views": {
+  "front": {}
+ },
+ "states": {
+  "on": {
+   "signs": 0
+  },
+  "off": {
+   "signs": {
+    "swap": "off"
+   }
+  }
+ },
+ "description": "Professional information screen hanging in a train carriage: a dark case on two steel hangers, an amber train sign and arrow, a row of stops with the next one green (on) or dark (off). Room fixture: a ceiling item."
+}

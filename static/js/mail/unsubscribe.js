@@ -610,7 +610,7 @@ function _showUnsubscribeCleanupPrompt(modal, candidates, options = {}) {
       <div style="display:flex;gap:8px;align-items:center;min-width:0;">
         <div style="min-width:0;flex:1;">
           <div style="font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${_esc(c.subject || '(no subject)')}</div>
-          <div style="font-size:var(--text-xs);color:color-mix(in srgb,var(--fg) 62%,transparent);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${_esc(c.from_name || c.from_address || '')} · ${_esc(c.from_address || '')}</div>
+          <div style="font-size:var(--text-xs);color:color-mix(in srgb,var(--fg) max(62%, var(--fg-min)),transparent);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${_esc(c.from_name || c.from_address || '')} · ${_esc(c.from_address || '')}</div>
         </div>
         ${uids.length > 1 ? `<span class="email-tag">x${uids.length}</span>` : ''}
       </div>`;
@@ -763,7 +763,7 @@ export async function _openUnsubscribeReviewModal(anchor, options = {}) {
       icon: icon('slash', { size: 14 }),
       classes: { foot: 'modal-footer email-unsub-dialog-foot' },
       body: `
-        <div class="email-unsub-status" style="font-size:calc(10.5px * var(--font-scale));color:color-mix(in srgb,var(--fg) 68%,transparent);">Scanning ${_esc(scanFolderLabel)} headers…</div>
+        <div class="email-unsub-status" style="font-size:calc(10.5px * var(--font-scale));color:color-mix(in srgb,var(--fg) max(68%, var(--fg-min)),transparent);">Scanning ${_esc(scanFolderLabel)} headers…</div>
         <div class="email-unsub-actions" style="display:none;gap:7px;justify-content:flex-end;align-items:center;flex-wrap:wrap;">
           <span class="email-unsub-panel-status" aria-live="polite"></span>
           <button type="button" class="memory-toolbar-btn email-unsub-rescan-btn" style="display:inline-flex;align-items:center;gap:4px;">${_UNSUB_REFRESH_ICON}<span>Rescan</span></button>
@@ -878,7 +878,7 @@ export async function _openUnsubscribeReviewModal(anchor, options = {}) {
               <div class="email-unsub-subject-line" style="display:flex;align-items:center;gap:6px;min-width:0;">
                 <div style="font-weight:700;font-size:var(--text-md);min-width:0;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${_esc(c.subject || '(no subject)')}</div>
               </div>
-              <div class="email-unsub-card-subtitle" style="font-size:var(--text-xs);color:color-mix(in srgb,var(--fg) 62%,transparent);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${_esc(c.from_name || c.from_address || '')} · ${_esc(c.from_address || '')}</div>
+              <div class="email-unsub-card-subtitle" style="font-size:var(--text-xs);color:color-mix(in srgb,var(--fg) max(62%, var(--fg-min)),transparent);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${_esc(c.from_name || c.from_address || '')} · ${_esc(c.from_address || '')}</div>
             </div>
             <button type="button" class="email-unsub-card-toggle" data-idx="${idx}" aria-expanded="false" aria-controls="email-unsub-details-${idx}" title="Show unsubscribe details" aria-label="Show unsubscribe details">
               ${icon('chevron-down', { size: 12 })}

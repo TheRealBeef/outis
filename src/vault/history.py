@@ -1047,27 +1047,6 @@ def job_texts(owner, job: str, page_id: str) -> Tuple[Optional[str], Optional[st
     return pre, post
 
 
-def session_changes(owner, sessions: List[str], *, limit: int = 2000) -> List[Dict[str, Any]]:
-    """Pages these chats changed: [{id, path, session, ops, first, last}] (ts), newest first. One query (project
-    Overview outputs)."""
-    sids = [s for s in dict.fromkeys(sessions or []) if s]
-    if not sids:
-        return []
-    marks = ",".join("?" for _ in sids)
-    with _db() as conn:
-        rows = conn.execute(f"SELECT page_id, path, session, op, ts FROM vault_versions WHERE owner_dir=? "
-                            f"AND session IN ({marks}){_VISIBLE} ORDER BY id DESC LIMIT ?",
-                            (_vs().owner_dir_name(owner), *sids, int(limit))).fetchall()
-    pages: Dict[str, Dict[str, Any]] = {}
-    for r in rows:
-        p = pages.setdefault(r["page_id"], {"id": r["page_id"], "path": r["path"] or "", "session": r["session"],
-                                            "ops": [], "last": float(r["ts"]), "first": float(r["ts"])})
-        p["ops"].insert(0, r["op"])
-        p["first"] = float(r["ts"])
-        p["path"] = p["path"] or r["path"] or ""
-    return list(pages.values())
-
-
 def agent_undos(owner, since: float, until: float, *, limit: int = 500) -> List[Dict[str, Any]]:
     """Undone jobs in the window that held agent writes (quality signal).
 

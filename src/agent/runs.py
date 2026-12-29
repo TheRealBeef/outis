@@ -396,13 +396,14 @@ async def subscribe(
             _schedule_evict(session_id, run)
 
 
-def stop(session_id: str, expected_run_id: Optional[str] = None) -> bool:
-    """Cancel matching in-flight run. Known identity fails closed vs stale tab."""
+def stop(session_id: str, expected_run_id: Optional[str] = None, *, by_user: bool = True) -> bool:
+    """Cancel matching in-flight run. Known identity fails closed vs stale tab. ``by_user`` False: the chat is put
+    away, its goal does not end."""
     run = _RUNS.get(session_id)
     if not expected_run_id or run is None or run.run_id != expected_run_id:
         return False
     if run and run.task and not run.task.done():
-        run.user_stopped = True
+        run.user_stopped = by_user
         run.task.cancel()
         try:
             from src.lookout import core as lookout
@@ -411,6 +412,25 @@ def stop(session_id: str, expected_run_id: Optional[str] = None) -> bool:
             logger.debug("[agent-run] Lookout mid-turn cancel failed for %s", session_id, exc_info=True)
         return True
     return False
+
+
+_GOING_DOWN = False
+
+
+def going_down() -> bool:
+    return _GOING_DOWN
+
+
+async def go_down(timeout: float) -> int:
+    """Outis stops: each running answer saves what it has."""
+    global _GOING_DOWN
+    _GOING_DOWN = True
+    tasks = [r.task for r in list(_RUNS.values()) if r.task is not None and not r.task.done()]
+    for task in tasks:
+        task.cancel()
+    if tasks:
+        await asyncio.wait(tasks, timeout=timeout)
+    return len(tasks)
 
 
 def user_stopped(session_id: str) -> bool:

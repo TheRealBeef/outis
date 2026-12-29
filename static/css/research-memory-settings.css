@@ -11,7 +11,7 @@
   50%      { opacity: 0.65; transform: scale(1.02); }
 }
 .memory-add-input::placeholder {
-  color: color-mix(in srgb, var(--fg) 40%, transparent);
+  color: color-mix(in srgb, var(--fg) max(40%, var(--fg-min)), transparent);
 }
 .memory-toolbar-toggle:has(input:not(:checked)) > span {
   text-decoration: line-through;
@@ -277,7 +277,7 @@
 }
 .research-body-product ul li::before {
   content: '▸'; position: absolute; left: 10px;
-  color: #5b8abf; font-weight: bold;
+  color: color-mix(in srgb, #000 var(--label-shade), #5b8abf); font-weight: bold;
 }
 .research-body-comparison table {
   width: 100%; border-collapse: collapse; margin: var(--space-4) 0;
@@ -286,7 +286,7 @@
 }
 .research-body-comparison th {
   background: color-mix(in srgb, #e5a33a 18%, transparent);
-  color: #e5a33a; font-weight: 700;
+  color: color-mix(in srgb, #000 var(--label-shade), #e5a33a); font-weight: 700;
   padding: var(--space-3) var(--space-4); text-align: left;
   border-bottom: 2px solid color-mix(in srgb, #e5a33a 40%, transparent);
 }
@@ -464,7 +464,7 @@
 .settings-system-logs-svg {
   vertical-align: -2px;
   margin-right: calc(5px * var(--space-scale));
-  opacity: 0.6;
+  opacity: max(0.6, var(--icon-min));
 }
 .settings-system-logs-toggle-sub {
   margin-bottom: var(--space-4);
@@ -491,7 +491,7 @@
   padding: var(--space-2) var(--space-4) var(--space-1);
   border-top: var(--border-width) solid var(--border);
   font-size: calc(9px * var(--font-scale));
-  color: color-mix(in srgb, var(--fg) 45%, transparent);
+  color: color-mix(in srgb, var(--fg) max(45%, var(--fg-min)), transparent);
 }
 .settings-sidebar-build[hidden] {
   display: none;
@@ -504,7 +504,7 @@
   font-variant-numeric: tabular-nums;
   text-overflow: ellipsis;
   white-space: nowrap;
-  opacity: 0.75;
+  opacity: max(0.75, var(--dim-min-toned));
 }
 .settings-nav-search-wrap {
   position: relative;
@@ -537,7 +537,7 @@
   top: 9px;
   left: 9px;
   pointer-events: none;
-  opacity: 0.5;
+  opacity: max(0.5, var(--icon-min));
 }
 .settings-nav-search-results {
   position: absolute;
@@ -588,14 +588,14 @@
   text-overflow: ellipsis;
   white-space: nowrap;
   font-size: calc(9px * var(--font-scale));
-  opacity: 0.5;
+  opacity: max(0.5, var(--dim-min));
 }
 .settings-search-empty {
   padding: var(--space-3);
   color: var(--fg);
   font-size: calc(10px * var(--font-scale));
   text-align: center;
-  opacity: 0.55;
+  opacity: max(0.55, var(--dim-min));
 }
 .settings-sidebar-resize-handle {
   position: absolute;

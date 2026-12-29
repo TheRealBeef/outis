@@ -108,6 +108,7 @@ data class SectionsView(
     @SerialName("part_states") val partStates: List<String> = listOf("need", "ordered", "have"),
 )
 
+internal const val SECTIONS_BAR = "sections"
 internal val SECTION_KEYS = listOf("code", "build", "place", "media", "steps")
 internal val SECTION_WORDS = mapOf("code" to "Code", "build" to "Build", "place" to "Place and time",
     "media" to "Media and specs", "steps" to "Steps")
@@ -159,7 +160,7 @@ internal fun SectionTemplatePicker(value: String, onPick: (String) -> Unit) {
 
 /** Overview: section switches, then the Code card (when on) and one card per data section that is on. */
 @Composable
-internal fun ProjectSectionsCards(ctx: FeatureContext, pid: String, readOnly: Boolean, refreshKey: Int, notify: (String) -> Unit) {
+internal fun ProjectSectionsCards(ctx: FeatureContext, pid: String, readOnly: Boolean, refreshKey: Int, notify: (String) -> Unit, only: String, onChanged: () -> Unit = {}) {
     val api = remember { ProjectSectionsApi(ctx.container.api) }
     val scope = rememberCoroutineScope()
     var view by remember(pid) { mutableStateOf<SectionsView?>(null) }
@@ -169,15 +170,18 @@ internal fun ProjectSectionsCards(ctx: FeatureContext, pid: String, readOnly: Bo
         try { view = api.get(pid); error = null } catch (e: Exception) { error = e.userText() }
     }
     val run: (suspend () -> SectionsView) -> Unit = { call ->
-        scope.launch { try { view = call() } catch (e: Exception) { notify(e.userText()) } }
+        scope.launch { try { view = call(); onChanged() } catch (e: Exception) { notify(e.userText()) } }
     }
     Column(verticalArrangement = Arrangement.spacedBy(Space.sm)) {
-        SectionSwitches(view, error, readOnly) { on -> run { api.setOn(pid, on) } }
-        val v = view ?: return@Column
-        if ("code" in v.on) ProjectCodeCard(ctx, pid, readOnly, refreshKey, notify)
-        if ("build" in v.on) BuildCard(api, pid, v, readOnly, run)
-        if ("place" in v.on) PlaceCard(api, pid, v, readOnly, run)
-        if ("media" in v.on) MediaCard(ctx, api, pid, v, readOnly, run)
+        if (only == SECTIONS_BAR) SectionSwitches(view, error, readOnly) { on -> run { api.setOn(pid, on) } }
+        else if (only == "code") ProjectCodeCard(ctx, pid, readOnly, refreshKey, notify)
+        else view?.let { v ->
+            when (only) {
+                "build" -> BuildCard(api, pid, v, readOnly, run)
+                "place" -> PlaceCard(api, pid, v, readOnly, run)
+                "media" -> MediaCard(ctx, api, pid, v, readOnly, run)
+            }
+        } ?: Text(error ?: "Loading…", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.muted)
     }
 }
 
@@ -304,7 +308,8 @@ private fun PlaceCard(api: ProjectSectionsApi, pid: String, v: SectionsView, rea
     }
     when (sheet) {
         "edit" -> FormSheet("Place and time", listOf("Place (entity name)" to (p.place?.name ?: ""), "Start (YYYY-MM-DD)" to p.dates.start,
-            "Target" to p.dates.target, "Done" to p.dates.done), { sheet = null }) { f ->
+            "Target" to p.dates.target, "Done" to p.dates.done), { sheet = null },
+            hint = { f -> "The start is after the target.".takeIf { SectionText.startAfterTarget(f[1], f[2]) } }) { f ->
             run {
                 api.fields(pid, "place", buildJsonObject {
                     put("place", ProjectSectionsApi.entity(f[0]) ?: kotlinx.serialization.json.JsonNull)
@@ -368,7 +373,7 @@ private fun MediaCard(ctx: FeatureContext, api: ProjectSectionsApi, pid: String,
 /** Small edit sheet: labelled fields, Save sends them (the caller's `run` shows errors). */
 @Composable
 private fun FormSheet(title: String, fields: List<Pair<String, String>>, onDismiss: () -> Unit, multiline: Boolean = false,
-                      onSave: (List<String>) -> Unit) {
+                      hint: (List<String>) -> String? = { null }, onSave: (List<String>) -> Unit) {
     var values by remember { mutableStateOf(fields.map { it.second }) }
     OutisSheet(onDismiss = onDismiss, title = title) {
         Column(verticalArrangement = Arrangement.spacedBy(Space.sm)) {
@@ -376,6 +381,7 @@ private fun FormSheet(title: String, fields: List<Pair<String, String>>, onDismi
                 OutisTextField(values[i], { s -> values = values.toMutableList().also { it[i] = s } }, Modifier.fillMaxWidth(),
                     label = label, singleLine = !multiline)
             }
+            hint(values)?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.muted) }
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(Space.sm, Alignment.End)) {
                 GhostButton("Cancel", onDismiss)
                 PrimaryButton("Save", { onSave(values); onDismiss() })

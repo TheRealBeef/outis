@@ -1,0 +1,76 @@
+{
+ "id": "bathroom",
+ "name": "Bathroom",
+ "about": "a small family bathroom: a washbasin unit under a lit mirror, the bathtub along the back wall with a wall shower and the window over it, the toilet against the right wall with the towel rail behind it, the door in the left wall, a snake plant and a bin at the front, a globe lamp",
+ "size": "bathroom",
+ "walls": {
+  "material": "tiles",
+  "colour": "#a8d5c8"
+ },
+ "floor": {
+  "material": "tiles",
+  "colour": "grey"
+ },
+ "ceiling": {
+  "colour": "white"
+ },
+ "slots": {
+  "wall_left": {
+   "item": "bathroom_mirror"
+  },
+  "wall_centre": {
+   "item": "wall_shower"
+  },
+  "wall_right": {
+   "item": "window",
+   "size_cm": 90,
+   "mount_cm": 120
+  },
+  "side_left": {
+   "item": "door"
+  },
+  "side_right": {
+   "item": "towel_rail"
+  },
+  "ceiling": {
+   "item": "globe_lamp",
+   "state": "on",
+   "size_cm": 50,
+   "shift_cm": [
+    -45,
+    0
+   ]
+  },
+  "floor_back_left": {
+   "item": "washbasin"
+  },
+  "floor_back_right": {
+   "item": "bathtub",
+   "state": "full",
+   "shift_cm": [
+    -40,
+    0
+   ]
+  },
+  "floor_middle_right": {
+   "item": "toilet",
+   "facing": "left",
+   "state": "closed",
+   "shift_cm": [
+    8,
+    45
+   ]
+  },
+  "floor_front_left": {
+   "item": "snake_plant",
+   "size_cm": 50
+  },
+  "floor_front_right": {
+   "item": "wastebasket",
+   "shift_cm": [
+    15,
+    -35
+   ]
+  }
+ }
+}

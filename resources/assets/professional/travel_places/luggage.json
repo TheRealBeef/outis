@@ -1,0 +1,1842 @@
+{
+ "name": "Luggage",
+ "kind": "vehicle",
+ "colours": {
+  "shell": "#3a7cc4",
+  "rib": "#2c64a3",
+  "wheel": "#555a63",
+  "metal": "#c4cad1",
+  "tag": "#d9843a",
+  "lining": "#f8efdc",
+  "cloth": "#c94a3f",
+  "cloth_2": "#e2b843",
+  "cloth_3": "#4e9a58",
+  "line": "#1b3f69"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0.0,
+    0.0
+   ],
+   "shapes": [
+    {
+     "shape": "rect",
+     "x": -47.0,
+     "y": -137,
+     "w": 94,
+     "h": 128,
+     "r": 9,
+     "fill": "$shell"
+    },
+    {
+     "shape": "rect",
+     "x": -43.0,
+     "y": -133,
+     "w": 86,
+     "h": 120,
+     "r": 6,
+     "fill": "$lining"
+    },
+    {
+     "shape": "rect",
+     "x": -39.0,
+     "y": -129,
+     "w": 38.72,
+     "h": 42.0,
+     "r": 3,
+     "fill": "$cloth"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -36.0,
+       -109.1
+      ],
+      [
+       -1.2800000000000011,
+       -109.1
+      ],
+      [
+       -1.2800000000000011,
+       -106.9
+      ],
+      [
+       -36.0,
+       -106.9
+      ]
+     ],
+     "fill": "$cloth.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": 3.719999999999999,
+     "y": -129,
+     "w": 35.28,
+     "h": 75.60000000000001,
+     "r": 3,
+     "fill": "$cloth_2"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       6.719999999999999,
+       -104.89999999999999
+      ],
+      [
+       38.0,
+       -104.89999999999999
+      ],
+      [
+       38.0,
+       -102.7
+      ],
+      [
+       6.719999999999999,
+       -102.7
+      ]
+     ],
+     "fill": "$cloth_2.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       6.719999999999999,
+       -79.69999999999999
+      ],
+      [
+       38.0,
+       -79.69999999999999
+      ],
+      [
+       38.0,
+       -77.5
+      ],
+      [
+       6.719999999999999,
+       -77.5
+      ]
+     ],
+     "fill": "$cloth_2.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -39.0,
+     "y": -83.0,
+     "w": 38.72,
+     "h": 66.0,
+     "r": 3,
+     "fill": "$cloth_3"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -36.0,
+       -62.1
+      ],
+      [
+       -1.2800000000000011,
+       -62.1
+      ],
+      [
+       -1.2800000000000011,
+       -59.9
+      ],
+      [
+       -36.0,
+       -59.9
+      ]
+     ],
+     "fill": "$cloth_3.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -36.0,
+       -40.1
+      ],
+      [
+       -1.2800000000000011,
+       -40.1
+      ],
+      [
+       -1.2800000000000011,
+       -37.9
+      ],
+      [
+       -36.0,
+       -37.9
+      ]
+     ],
+     "fill": "$cloth_3.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": 3.719999999999999,
+     "y": -49.39999999999999,
+     "w": 35.28,
+     "h": 32.39999999999999,
+     "r": 3,
+     "fill": "$cloth"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       6.719999999999999,
+       -34.3
+      ],
+      [
+       38.0,
+       -34.3
+      ],
+      [
+       38.0,
+       -32.099999999999994
+      ],
+      [
+       6.719999999999999,
+       -32.099999999999994
+      ]
+     ],
+     "fill": "$cloth.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       39.0,
+       -127
+      ],
+      [
+       43.0,
+       -127
+      ],
+      [
+       2.0,
+       -70.44
+      ],
+      [
+       -2.0,
+       -70.44
+      ]
+     ],
+     "fill": "$wheel",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -43.0,
+       -127
+      ],
+      [
+       -39.0,
+       -127
+      ],
+      [
+       2.0,
+       -70.44
+      ],
+      [
+       -2.0,
+       -70.44
+      ]
+     ],
+     "fill": "$wheel",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -5.0,
+     "y": -77.0,
+     "w": 10,
+     "h": 8,
+     "r": 2,
+     "fill": "$wheel",
+     "stroke": "none"
+    }
+   ],
+   "std": "body",
+   "z": 0,
+   "swaps": {
+    "front": {
+     "shapes": [
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -1,
+         -137
+        ],
+        [
+         23.0,
+         -137.0
+        ],
+        [
+         25.62,
+         -136.62
+        ],
+        [
+         27.5,
+         -135.5
+        ],
+        [
+         28.62,
+         -133.62
+        ],
+        [
+         29.0,
+         -131.0
+        ],
+        [
+         29.0,
+         -15.0
+        ],
+        [
+         28.62,
+         -12.38
+        ],
+        [
+         27.5,
+         -10.5
+        ],
+        [
+         25.62,
+         -9.38
+        ],
+        [
+         23.0,
+         -9.0
+        ],
+        [
+         -1,
+         -9
+        ]
+       ],
+       "fill": "$shell",
+       "smooth": false
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         22.0,
+         -136
+        ],
+        [
+         25.3,
+         -136.0
+        ],
+        [
+         26.48,
+         -135.69
+        ],
+        [
+         27.32,
+         -134.75
+        ],
+        [
+         27.83,
+         -133.19
+        ],
+        [
+         28.0,
+         -131.0
+        ],
+        [
+         28.0,
+         -15.0
+        ],
+        [
+         27.83,
+         -12.81
+        ],
+        [
+         27.32,
+         -11.25
+        ],
+        [
+         26.48,
+         -10.31
+        ],
+        [
+         25.3,
+         -10.0
+        ],
+        [
+         22.0,
+         -10
+        ]
+       ],
+       "fill": "$shell.shade",
+       "smooth": false,
+       "stroke": "none"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "wheel_1",
+   "joint": [
+    -38,
+    -7
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -44,
+       -12
+      ],
+      [
+       -32,
+       -12
+      ],
+      [
+       -34.5,
+       -7
+      ],
+      [
+       -41.5,
+       -7
+      ]
+     ],
+     "fill": "$metal",
+     "smooth": false
+    },
+    {
+     "shape": "circle",
+     "cx": -38,
+     "cy": -7,
+     "r": 7,
+     "fill": "$wheel"
+    },
+    {
+     "shape": "circle",
+     "cx": -38,
+     "cy": -7,
+     "r": 3.15,
+     "fill": "$metal",
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "std": "wheel_1",
+   "z": -1,
+   "swaps": {
+    "front": {
+     "shapes": [
+      {
+       "shape": "rect",
+       "x": -23.9,
+       "y": -11,
+       "w": 13,
+       "h": 6,
+       "r": 1.5,
+       "fill": "$metal"
+      },
+      {
+       "shape": "rect",
+       "x": -22.4,
+       "y": -14,
+       "w": 4.4,
+       "h": 14,
+       "r": 1.8,
+       "fill": "$wheel"
+      },
+      {
+       "shape": "rect",
+       "x": -16.799999999999997,
+       "y": -14,
+       "w": 4.4,
+       "h": 14,
+       "r": 1.8,
+       "fill": "$wheel"
+      }
+     ]
+    },
+    "off@front": {
+     "shapes": []
+    }
+   }
+  },
+  {
+   "id": "wheel_2",
+   "joint": [
+    38,
+    -7
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       32,
+       -12
+      ],
+      [
+       44,
+       -12
+      ],
+      [
+       41.5,
+       -7
+      ],
+      [
+       34.5,
+       -7
+      ]
+     ],
+     "fill": "$metal",
+     "smooth": false
+    },
+    {
+     "shape": "circle",
+     "cx": 38,
+     "cy": -7,
+     "r": 7,
+     "fill": "$wheel"
+    },
+    {
+     "shape": "circle",
+     "cx": 38,
+     "cy": -7,
+     "r": 3.15,
+     "fill": "$metal",
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "std": "wheel_2",
+   "z": -1,
+   "swaps": {
+    "front": {
+     "shapes": [
+      {
+       "shape": "rect",
+       "x": 10.899999999999999,
+       "y": -11,
+       "w": 13,
+       "h": 6,
+       "r": 1.5,
+       "fill": "$metal"
+      },
+      {
+       "shape": "rect",
+       "x": 12.399999999999999,
+       "y": -14,
+       "w": 4.4,
+       "h": 14,
+       "r": 1.8,
+       "fill": "$wheel"
+      },
+      {
+       "shape": "rect",
+       "x": 18.0,
+       "y": -14,
+       "w": 4.4,
+       "h": 14,
+       "r": 1.8,
+       "fill": "$wheel"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "handle",
+   "joint": [
+    0.0,
+    -137
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -17,
+       -61
+      ],
+      [
+       -17.0,
+       -149.0
+      ],
+      [
+       -16.75,
+       -150.75
+      ],
+      [
+       -16.0,
+       -152.0
+      ],
+      [
+       -14.75,
+       -152.75
+      ],
+      [
+       -13.0,
+       -153.0
+      ],
+      [
+       13.0,
+       -153.0
+      ],
+      [
+       14.75,
+       -152.75
+      ],
+      [
+       16.0,
+       -152.0
+      ],
+      [
+       16.75,
+       -150.75
+      ],
+      [
+       17.0,
+       -149.0
+      ],
+      [
+       17,
+       -61
+      ],
+      [
+       12.5,
+       -61
+      ],
+      [
+       12.5,
+       -146.75
+      ],
+      [
+       12.39,
+       -147.52
+      ],
+      [
+       12.06,
+       -148.06
+      ],
+      [
+       11.52,
+       -148.39
+      ],
+      [
+       10.75,
+       -148.5
+      ],
+      [
+       -10.75,
+       -148.5
+      ],
+      [
+       -11.52,
+       -148.39
+      ],
+      [
+       -12.06,
+       -148.06
+      ],
+      [
+       -12.39,
+       -147.52
+      ],
+      [
+       -12.5,
+       -146.75
+      ],
+      [
+       -12.5,
+       -61
+      ]
+     ],
+     "fill": "$metal",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -15.85,
+       -142
+      ],
+      [
+       -13.65,
+       -142
+      ],
+      [
+       -13.65,
+       -62
+      ],
+      [
+       -15.85,
+       -62
+      ]
+     ],
+     "fill": "$metal.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       13.65,
+       -142
+      ],
+      [
+       15.85,
+       -142
+      ],
+      [
+       15.85,
+       -62
+      ],
+      [
+       13.65,
+       -62
+      ]
+     ],
+     "fill": "$metal.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -19,
+     "y": -154,
+     "w": 38,
+     "h": 8.0,
+     "r": 3.5,
+     "fill": "$wheel"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -14,
+       -152.2
+      ],
+      [
+       3.6,
+       -152.2
+      ],
+      [
+       3.6,
+       -150
+      ],
+      [
+       -14,
+       -150
+      ]
+     ],
+     "fill": "$wheel.light",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "std": "handle",
+   "z": -2,
+   "swaps": {
+    "front": {
+     "shapes": [
+      {
+       "shape": "poly",
+       "points": [
+        [
+         9.400000000000002,
+         -151
+        ],
+        [
+         13.8,
+         -151
+        ],
+        [
+         13.8,
+         -61
+        ],
+        [
+         9.400000000000002,
+         -61
+        ]
+       ],
+       "fill": "$metal",
+       "smooth": false
+      },
+      {
+       "shape": "rect",
+       "x": 7.600000000000001,
+       "y": -154,
+       "w": 8,
+       "h": 8.0,
+       "r": 2.5,
+       "fill": "$wheel"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "grip",
+   "joint": [
+    0.0,
+    -151.75
+   ],
+   "shapes": [],
+   "parent": "handle",
+   "z": 1
+  },
+  {
+   "id": "lid",
+   "joint": [
+    -47.0,
+    -73.0
+   ],
+   "shapes": [
+    {
+     "shape": "rect",
+     "x": -47.0,
+     "y": -137,
+     "w": 94,
+     "h": 128,
+     "r": 9,
+     "fill": "$shell"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       37.0,
+       -129.0
+      ],
+      [
+       37.12,
+       -129.88
+      ],
+      [
+       37.5,
+       -130.5
+      ],
+      [
+       38.12,
+       -130.88
+      ],
+      [
+       39.0,
+       -131.0
+      ],
+      [
+       42.0,
+       -131.0
+      ],
+      [
+       43.75,
+       -130.75
+      ],
+      [
+       45.0,
+       -130.0
+      ],
+      [
+       45.75,
+       -128.75
+      ],
+      [
+       46.0,
+       -127.0
+      ],
+      [
+       46.0,
+       -18.0
+      ],
+      [
+       45.5,
+       -14.5
+      ],
+      [
+       44.0,
+       -12.0
+      ],
+      [
+       41.5,
+       -10.5
+      ],
+      [
+       38.0,
+       -10.0
+      ],
+      [
+       -37.0,
+       -10.0
+      ],
+      [
+       -37.88,
+       -10.12
+      ],
+      [
+       -38.5,
+       -10.5
+      ],
+      [
+       -38.88,
+       -11.12
+      ],
+      [
+       -39.0,
+       -12.0
+      ],
+      [
+       -39.0,
+       -18.0
+      ],
+      [
+       -38.94,
+       -18.44
+      ],
+      [
+       -38.75,
+       -18.75
+      ],
+      [
+       -38.44,
+       -18.94
+      ],
+      [
+       -38.0,
+       -19.0
+      ],
+      [
+       32.0,
+       -19.0
+      ],
+      [
+       34.19,
+       -19.31
+      ],
+      [
+       35.75,
+       -20.25
+      ],
+      [
+       36.69,
+       -21.81
+      ],
+      [
+       37.0,
+       -24.0
+      ]
+     ],
+     "fill": "$shell.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -30.8,
+     "y": -122,
+     "w": 5.2,
+     "h": 96,
+     "r": 2.6,
+     "fill": "$rib",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -16.700000000000003,
+     "y": -122,
+     "w": 5.2,
+     "h": 96,
+     "r": 2.6,
+     "fill": "$rib",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -2.6,
+     "y": -122,
+     "w": 5.2,
+     "h": 96,
+     "r": 2.6,
+     "fill": "$rib",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": 11.500000000000002,
+     "y": -122,
+     "w": 5.2,
+     "h": 96,
+     "r": 2.6,
+     "fill": "$rib",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": 25.6,
+     "y": -122,
+     "w": 5.2,
+     "h": 96,
+     "r": 2.6,
+     "fill": "$rib",
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -42.0,
+       -123.0
+      ],
+      [
+       -41.9,
+       -123.94
+      ],
+      [
+       -41.58,
+       -124.78
+      ],
+      [
+       -41.06,
+       -125.5
+      ],
+      [
+       -40.34,
+       -126.11
+      ],
+      [
+       -39.16,
+       -126.89
+      ],
+      [
+       -38.44,
+       -127.25
+      ],
+      [
+       -37.92,
+       -127.22
+      ],
+      [
+       -37.6,
+       -126.81
+      ],
+      [
+       -37.5,
+       -126.0
+      ],
+      [
+       -37.5,
+       -85.24
+      ],
+      [
+       -37.58,
+       -84.27
+      ],
+      [
+       -37.83,
+       -83.36
+      ],
+      [
+       -38.24,
+       -82.52
+      ],
+      [
+       -38.82,
+       -81.74
+      ],
+      [
+       -40.68,
+       -79.62
+      ],
+      [
+       -41.26,
+       -79.09
+      ],
+      [
+       -41.67,
+       -79.0
+      ],
+      [
+       -41.92,
+       -79.34
+      ],
+      [
+       -42.0,
+       -80.12
+      ]
+     ],
+     "fill": "$shell.light",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -45.59,
+       -24.59
+      ],
+      [
+       -46.2,
+       -25.08
+      ],
+      [
+       -46.65,
+       -25.15
+      ],
+      [
+       -46.91,
+       -24.79
+      ],
+      [
+       -47.0,
+       -24.0
+      ],
+      [
+       -47.0,
+       -16.65
+      ],
+      [
+       -46.52,
+       -13.3
+      ],
+      [
+       -45.09,
+       -10.91
+      ],
+      [
+       -42.7,
+       -9.48
+      ],
+      [
+       -39.35,
+       -9.0
+      ],
+      [
+       -32.0,
+       -9.0
+      ],
+      [
+       -31.21,
+       -9.09
+      ],
+      [
+       -30.85,
+       -9.35
+      ],
+      [
+       -30.92,
+       -9.8
+      ],
+      [
+       -31.41,
+       -10.41
+      ]
+     ],
+     "fill": "$wheel",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       45.59,
+       -24.59
+      ],
+      [
+       46.2,
+       -25.08
+      ],
+      [
+       46.65,
+       -25.15
+      ],
+      [
+       46.91,
+       -24.79
+      ],
+      [
+       47.0,
+       -24.0
+      ],
+      [
+       47.0,
+       -16.65
+      ],
+      [
+       46.52,
+       -13.3
+      ],
+      [
+       45.09,
+       -10.91
+      ],
+      [
+       42.7,
+       -9.48
+      ],
+      [
+       39.35,
+       -9.0
+      ],
+      [
+       32.0,
+       -9.0
+      ],
+      [
+       31.21,
+       -9.09
+      ],
+      [
+       30.85,
+       -9.35
+      ],
+      [
+       30.92,
+       -9.8
+      ],
+      [
+       31.41,
+       -10.41
+      ]
+     ],
+     "fill": "$wheel",
+     "smooth": false
+    }
+   ],
+   "parent": "body",
+   "std": "lid",
+   "z": 2,
+   "swaps": {
+    "inside": {
+     "shapes": [
+      {
+       "shape": "rect",
+       "x": -47.0,
+       "y": -137,
+       "w": 94,
+       "h": 128,
+       "r": 9,
+       "fill": "$shell"
+      },
+      {
+       "shape": "rect",
+       "x": -43.0,
+       "y": -133,
+       "w": 86.0,
+       "h": 120,
+       "r": 6,
+       "fill": "$lining"
+      },
+      {
+       "shape": "rect",
+       "x": -36.0,
+       "y": -73.0,
+       "w": 72.0,
+       "h": 53.0,
+       "r": 3,
+       "fill": "$lining.shade"
+      },
+      {
+       "shape": "rect",
+       "x": -36.0,
+       "y": -73.0,
+       "w": 72.0,
+       "h": 4,
+       "r": 1.5,
+       "fill": "$wheel",
+       "stroke": "none"
+      }
+     ]
+    },
+    "front": {
+     "shapes": [
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -29.0,
+         -131.0
+        ],
+        [
+         -28.62,
+         -133.62
+        ],
+        [
+         -27.5,
+         -135.5
+        ],
+        [
+         -25.62,
+         -136.62
+        ],
+        [
+         -23.0,
+         -137.0
+        ],
+        [
+         1,
+         -137
+        ],
+        [
+         1,
+         -9
+        ],
+        [
+         -23.0,
+         -9.0
+        ],
+        [
+         -25.62,
+         -9.38
+        ],
+        [
+         -27.5,
+         -10.5
+        ],
+        [
+         -28.62,
+         -12.38
+        ],
+        [
+         -29.0,
+         -15.0
+        ]
+       ],
+       "fill": "$shell",
+       "smooth": false
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -25.0,
+         -129
+        ],
+        [
+         -21.0,
+         -129
+        ],
+        [
+         -21.0,
+         -79.4
+        ],
+        [
+         -25.0,
+         -79.4
+        ]
+       ],
+       "fill": "$shell.light",
+       "smooth": false,
+       "stroke": "none"
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -1.6,
+         -136
+        ],
+        [
+         1.6,
+         -136
+        ],
+        [
+         1.6,
+         -10
+        ],
+        [
+         -1.6,
+         -10
+        ]
+       ],
+       "fill": "$wheel",
+       "smooth": false,
+       "stroke": "none"
+      },
+      {
+       "shape": "rect",
+       "x": -5,
+       "y": -98.6,
+       "w": 10,
+       "h": 15,
+       "r": 2,
+       "fill": "$metal"
+      }
+     ]
+    },
+    "inside@front": {
+     "shapes": []
+    }
+   }
+  },
+  {
+   "id": "tag",
+   "joint": [
+    15.75,
+    -140
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       14.35,
+       -140
+      ],
+      [
+       17.15,
+       -140
+      ],
+      [
+       17.15,
+       -128
+      ],
+      [
+       14.35,
+       -128
+      ]
+     ],
+     "fill": "$wheel",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       12.31,
+       -129.83
+      ],
+      [
+       12.82,
+       -130.34
+      ],
+      [
+       13.39,
+       -130.71
+      ],
+      [
+       14.04,
+       -130.93
+      ],
+      [
+       14.75,
+       -131.0
+      ],
+      [
+       16.75,
+       -131.0
+      ],
+      [
+       17.46,
+       -130.93
+      ],
+      [
+       18.11,
+       -130.71
+      ],
+      [
+       18.68,
+       -130.34
+      ],
+      [
+       19.19,
+       -129.83
+      ],
+      [
+       21.31,
+       -127.17
+      ],
+      [
+       21.72,
+       -126.57
+      ],
+      [
+       22.02,
+       -125.92
+      ],
+      [
+       22.19,
+       -125.23
+      ],
+      [
+       22.25,
+       -124.5
+      ],
+      [
+       22.25,
+       -111.5
+      ],
+      [
+       22.16,
+       -110.84
+      ],
+      [
+       21.88,
+       -110.38
+      ],
+      [
+       21.41,
+       -110.09
+      ],
+      [
+       20.75,
+       -110.0
+      ],
+      [
+       10.75,
+       -110.0
+      ],
+      [
+       10.09,
+       -110.09
+      ],
+      [
+       9.62,
+       -110.38
+      ],
+      [
+       9.34,
+       -110.84
+      ],
+      [
+       9.25,
+       -111.5
+      ],
+      [
+       9.25,
+       -124.5
+      ],
+      [
+       9.31,
+       -125.23
+      ],
+      [
+       9.48,
+       -125.92
+      ],
+      [
+       9.78,
+       -126.57
+      ],
+      [
+       10.19,
+       -127.17
+      ]
+     ],
+     "fill": "$tag",
+     "smooth": false
+    },
+    {
+     "shape": "rect",
+     "x": 11.85,
+     "y": -123,
+     "w": 7.8,
+     "h": 10,
+     "r": 1,
+     "fill": "$lining"
+    }
+   ],
+   "parent": "body",
+   "std": "prop",
+   "z": 3,
+   "swaps": {
+    "front": {
+     "shapes": []
+    }
+   }
+  }
+ ],
+ "units": 2,
+ "line": {
+  "colour": "$line",
+  "width": 2
+ },
+ "asset": {
+  "style": "professional",
+  "id": "luggage",
+  "name": "luggage",
+  "emoji": "1F9F3",
+  "group": "travel_places",
+  "subgroup": "hotel",
+  "tags": [
+   "luggage",
+   "suitcase",
+   "baggage",
+   "trolley case",
+   "travel",
+   "trip",
+   "holiday",
+   "packing",
+   "airport",
+   "hotel",
+   "carry"
+  ],
+  "kind": "object",
+  "template": "vehicle_wheeled",
+  "size_cm": {
+   "h": 60,
+   "w": 39,
+   "d": 23
+  },
+  "drawn": "side",
+  "main": "shell",
+  "tier": 3,
+  "aliases": [
+   "suitcase",
+   "baggage",
+   "rolling suitcase"
+  ],
+  "wear": {
+   "part": "hand_r",
+   "point": "centre",
+   "fit": "held",
+   "self": "grip"
+  }
+ },
+ "views": {
+  "side": {},
+  "front": {
+   "body": {
+    "swap": "front"
+   },
+   "wheel_1": {
+    "swap": "front"
+   },
+   "wheel_2": {
+    "swap": "front"
+   },
+   "handle": {
+    "swap": "front"
+   },
+   "lid": {
+    "swap": "front"
+   },
+   "tag": {
+    "swap": "front"
+   }
+  }
+ },
+ "states": {
+  "handle_down": {
+   "body": {
+    "rotate": 0,
+    "y": 0.0,
+    "swap": "plain"
+   },
+   "handle": {
+    "y": 0.0,
+    "swap": "plain"
+   },
+   "lid": {
+    "swap": "plain",
+    "scale_x": 1
+   },
+   "wheel_1": {
+    "swap": "plain"
+   },
+   "tag": {
+    "rotate": 0,
+    "swap": "plain"
+   }
+  },
+  "handle_down@front": {
+   "body": {
+    "rotate": 0,
+    "y": 0.0,
+    "swap": "front"
+   },
+   "handle": {
+    "y": 0.0,
+    "swap": "front"
+   },
+   "lid": {
+    "swap": "front",
+    "scale_x": 1
+   },
+   "wheel_1": {
+    "swap": "front"
+   },
+   "tag": {
+    "rotate": 0,
+    "swap": "front"
+   }
+  },
+  "handle_up": {
+   "body": {
+    "rotate": 0,
+    "y": 0.0,
+    "swap": "plain"
+   },
+   "handle": {
+    "y": -0.883117,
+    "swap": "plain"
+   },
+   "lid": {
+    "swap": "plain",
+    "scale_x": 1
+   },
+   "wheel_1": {
+    "swap": "plain"
+   },
+   "tag": {
+    "rotate": 0,
+    "swap": "plain"
+   }
+  },
+  "handle_up@front": {
+   "body": {
+    "rotate": 0,
+    "y": 0.0,
+    "swap": "front"
+   },
+   "handle": {
+    "y": -0.883117,
+    "swap": "front"
+   },
+   "lid": {
+    "swap": "front",
+    "scale_x": 1
+   },
+   "wheel_1": {
+    "swap": "front"
+   },
+   "tag": {
+    "rotate": 0,
+    "swap": "front"
+   }
+  },
+  "rolling": {
+   "body": {
+    "rotate": 38,
+    "y": -0.323105,
+    "swap": "plain"
+   },
+   "handle": {
+    "y": -0.883117,
+    "swap": "plain"
+   },
+   "lid": {
+    "swap": "plain",
+    "scale_x": 1
+   },
+   "wheel_1": {
+    "swap": "plain"
+   },
+   "tag": {
+    "rotate": -38,
+    "swap": "plain"
+   }
+  },
+  "rolling@front": {
+   "body": {
+    "rotate": 0,
+    "y": 0.0,
+    "swap": "front"
+   },
+   "handle": {
+    "y": -0.883117,
+    "swap": "front"
+   },
+   "lid": {
+    "swap": "front",
+    "scale_x": 1
+   },
+   "wheel_1": {
+    "swap": "front"
+   },
+   "tag": {
+    "rotate": 0,
+    "swap": "front"
+   }
+  },
+  "open": {
+   "body": {
+    "rotate": 0,
+    "y": 0.0,
+    "swap": "plain"
+   },
+   "handle": {
+    "y": 0.0,
+    "swap": "plain"
+   },
+   "lid": {
+    "swap": "inside",
+    "scale_x": -0.86
+   },
+   "wheel_1": {
+    "swap": "plain"
+   },
+   "tag": {
+    "rotate": 0,
+    "swap": "plain"
+   }
+  },
+  "open@front": {
+   "body": {
+    "rotate": 0,
+    "y": 0.0,
+    "swap": "front"
+   },
+   "handle": {
+    "y": 0.0,
+    "swap": "front"
+   },
+   "lid": {
+    "swap": "inside@front",
+    "scale_x": 1
+   },
+   "wheel_1": {
+    "swap": "off@front"
+   },
+   "tag": {
+    "rotate": 0,
+    "swap": "front"
+   }
+  }
+ },
+ "variants": {
+  "colour": {
+   "red": {
+    "colours": {
+     "shell": "#c94a3f",
+     "rib": "#a5372e",
+     "line": "#571d18"
+    }
+   },
+   "yellow": {
+    "colours": {
+     "shell": "#e2b843",
+     "rib": "#c0962a",
+     "line": "#5c4711",
+     "tag": "#c94a3f"
+    }
+   }
+  }
+ },
+ "description": "Professional hard-shell suitcase standing on its wheels, wide face on, a luggage tag on the handle; front view = its narrow end; states handle_down (rest), handle_up (telescopic handle out), rolling (tipped forward on its front wheel, handle out, to be pulled along by the handle) and open (the front half swung round on the left edge, folded clothes inside); colour variants red, yellow; drives on its wheels. Holdable: attach {\"to\": \"<person>\"} puts it in the hand (asset.wear: its drawing-less grip part on the hand_r centre, fit held (its real size against the holder's); attach keys given override it: part hand_l, fit, behind ...); front view on a front-facing person. Standalone it keeps its own drawing."
+}

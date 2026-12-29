@@ -16,8 +16,9 @@ from core.atomic_io import atomic_write_json
 from core.database import McpServer, SessionLocal
 from core.middleware import require_admin
 from src.constants import DATA_DIR, MCP_OAUTH_DIR
+from src.mcp_host.connect import connect_reporting_failure
 from src.mcp_host.manager import McpManager, server_request_headers
-from src.constants import MCP_MAX_REQUEST_HEADERS, MCP_MAX_HEADER_VALUE_CHARS
+from src.constants import MCP_CHAT_USES, MCP_MAX_REQUEST_HEADERS, MCP_MAX_HEADER_VALUE_CHARS
 from core.request_body import json_object
 
 logger = logging.getLogger(__name__)
@@ -180,29 +181,16 @@ def _header_names(srv) -> list:
     return sorted(server_request_headers(srv).keys())
 
 
+def _chat_use(value) -> str:
+    if value not in MCP_CHAT_USES:
+        raise HTTPException(400, f"chat_use is one of: {', '.join(MCP_CHAT_USES)}")
+    return value
+
+
 def setup_mcp_routes(mcp_manager: McpManager):
 
     async def _connect_reporting_failure(**kwargs) -> bool:
-        """connect_server, escaped failure -> "not connected" instead of 500. Offline HTTP server makes MCP client
-        cancel across tasks: CancelledError / exception group here though request not cancelled."""
-        import asyncio as _asyncio
-        try:
-            return await mcp_manager.connect_server_owned(**kwargs)
-        except _asyncio.CancelledError:
-            task = _asyncio.current_task()
-            if task is not None and task.cancelling():
-                raise
-            error = "Could not reach the server (connection failed)"
-        except Exception as exc:
-            logger.warning("MCP connect for %s failed: %s", kwargs.get("server_id"), exc)
-            error = f"Could not connect: {type(exc).__name__}"
-        try:
-            conns = getattr(mcp_manager, "_connections", None)
-            if isinstance(conns, dict):
-                conns[kwargs["server_id"]] = {"status": "error", "error": error, "name": kwargs.get("name")}
-        except Exception:
-            pass
-        return False
+        return await connect_reporting_failure(mcp_manager, **kwargs)
 
     @router.get("/servers")
     def list_servers(request: Request):
@@ -229,6 +217,7 @@ def setup_mcp_routes(mcp_manager: McpManager):
                     "url": srv.url,
                     "request_header_names": _header_names(srv),
                     "is_enabled": srv.is_enabled,
+                    "chat_use": srv.chat_use or MCP_CHAT_USES[0],
                     "status": status.get("status", "disconnected"),
                     "tool_count": total_tools,
                     "disabled_tool_count": len(disabled_list),
@@ -253,9 +242,11 @@ def setup_mcp_routes(mcp_manager: McpManager):
         oauth_config: str = Form(None),
         headers: str = Form(None),
         token: str = Form(None),
+        chat_use: str = Form(MCP_CHAT_USES[0]),
     ):
         """Add MCP server and connect. Admin only: stdio server = arbitrary host binaries."""
         require_admin(request)
+        _chat_use(chat_use)
         server_id = str(uuid.uuid4())[:8]
 
         if transport == "stdio" and not command:
@@ -333,6 +324,7 @@ def setup_mcp_routes(mcp_manager: McpManager):
                 env=json.dumps(parsed_env),
                 url=url,
                 is_enabled=True,
+                chat_use=chat_use,
                 oauth_config=json.dumps(parsed_oauth_config) if parsed_oauth_config else None,
                 request_headers=json.dumps(parsed_headers) if parsed_headers else None,
             )
@@ -404,13 +396,22 @@ def setup_mcp_routes(mcp_manager: McpManager):
             }
 
     @router.patch("/servers/{server_id}")
-    async def toggle_server(server_id: str, request: Request, is_enabled: str = Form(...)):
+    async def update_server(server_id: str, request: Request, is_enabled: str = Form(None),
+                            chat_use: str = Form(None)):
+        """Switch a server on / off, or set how chats connect it (``chat_use``)."""
         require_admin(request)
+        if is_enabled is None and chat_use is None:
+            raise HTTPException(400, "is_enabled or chat_use is required")
         with SessionLocal() as db:
             srv = db.query(McpServer).filter(McpServer.id == server_id).first()
             if not srv:
                 raise HTTPException(404, "Server not found")
 
+            if chat_use is not None:
+                srv.chat_use = _chat_use(chat_use)
+                db.commit()
+            if is_enabled is None:
+                return {"id": server_id, "is_enabled": srv.is_enabled, "chat_use": srv.chat_use}
             enabled = str(is_enabled).lower() == "true"
             srv.is_enabled = enabled
             db.commit()
@@ -431,7 +432,7 @@ def setup_mcp_routes(mcp_manager: McpManager):
             else:
                 await mcp_manager.disconnect_server(server_id)
 
-            return {"id": server_id, "is_enabled": enabled}
+            return {"id": server_id, "is_enabled": enabled, "chat_use": srv.chat_use or MCP_CHAT_USES[0]}
 
     @router.put("/servers/{server_id}/headers")
     async def set_server_headers(server_id: str, request: Request):

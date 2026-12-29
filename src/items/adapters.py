@@ -880,7 +880,7 @@ class PersonaAdapter(Adapter):
                 _f("preferred_categories", "Tools first", "list",
                    "tool categories it reaches for first; ids from: " + ", ".join(sorted(CATEGORY_IDS))),
                 _f("skills", "Usual skills", "list", "skill names it uses often (up to 6)"),
-                _f("plan_default", "Plan first", "bool", "start chats with Plan on"),
+                _f("plan_default", "Plan first", "bool", "chats on Auto start with Plan"),
                 _f("mode", "Mode", "enum", "agent = can use tools; chat = talks only", ("agent", "chat"))]
 
     def _write(self, pid: str, values: Dict[str, Any]) -> Dict[str, Any]:

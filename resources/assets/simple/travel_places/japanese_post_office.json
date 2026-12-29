@@ -1,0 +1,870 @@
+{
+ "name": "Japanese post office",
+ "kind": "object",
+ "colours": {
+  "wall": "#f1ece2",
+  "red": "#e8443a",
+  "window": "#bfe3ff",
+  "glass": "#bfe3ff",
+  "frame": "#9aa3ad",
+  "inside": "#4a4f5a",
+  "hall": "#4a4f5a",
+  "counter": "#c98a4b",
+  "line": "#5b554a"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    -7.0,
+    0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -53.0,
+       -102
+      ],
+      [
+       81.0,
+       -102
+      ],
+      [
+       81.0,
+       0
+      ],
+      [
+       -53.0,
+       0
+      ]
+     ],
+     "fill": "$wall",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -53.0,
+       -102
+      ],
+      [
+       81.0,
+       -102
+      ],
+      [
+       81.0,
+       0
+      ],
+      [
+       -53.0,
+       0
+      ]
+     ],
+     "fill": "$wall",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       81.0,
+       -96.92
+      ],
+      [
+       81.0,
+       0
+      ],
+      [
+       -41.42,
+       0.0
+      ]
+     ],
+     "fill": "$wall.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -53.0,
+     "y": -108.5,
+     "w": 140,
+     "h": 13,
+     "r": 1.5,
+     "fill": "$red"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -95.0,
+       -148
+      ],
+      [
+       -43.0,
+       -148
+      ],
+      [
+       -43.0,
+       0
+      ],
+      [
+       -95.0,
+       0
+      ]
+     ],
+     "fill": "$wall",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -95.0,
+       -148
+      ],
+      [
+       -43.0,
+       -148
+      ],
+      [
+       -43.0,
+       0
+      ],
+      [
+       -95.0,
+       0
+      ]
+     ],
+     "fill": "$wall",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -43.0,
+       -78.32
+      ],
+      [
+       -43.0,
+       0
+      ],
+      [
+       -75.35,
+       0.0
+      ]
+     ],
+     "fill": "$wall.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -100.0,
+     "y": -153,
+     "w": 62,
+     "h": 13,
+     "r": 1.5,
+     "fill": "$red"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -88.0,
+       -130.0
+      ],
+      [
+       -50.0,
+       -130.0
+      ],
+      [
+       -50.0,
+       -121.5
+      ],
+      [
+       -88.0,
+       -121.5
+      ]
+     ],
+     "fill": "$red",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -88.0,
+       -111.725
+      ],
+      [
+       -50.0,
+       -111.725
+      ],
+      [
+       -50.0,
+       -103.225
+      ],
+      [
+       -64.75,
+       -103.225
+      ],
+      [
+       -64.75,
+       -86.0
+      ],
+      [
+       -73.25,
+       -86.0
+      ],
+      [
+       -73.25,
+       -103.225
+      ],
+      [
+       -88.0,
+       -103.225
+      ]
+     ],
+     "fill": "$red",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -79.0,
+       -60
+      ],
+      [
+       -59.0,
+       -60
+      ],
+      [
+       -59.0,
+       -22
+      ],
+      [
+       -79.0,
+       -22
+      ]
+     ],
+     "fill": "$window",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -59.0,
+       -39.58
+      ],
+      [
+       -59.0,
+       -22
+      ],
+      [
+       -66.26,
+       -22.0
+      ]
+     ],
+     "fill": "$window.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -26.0,
+       -88
+      ],
+      [
+       -6.0,
+       -88
+      ],
+      [
+       -6.0,
+       -67
+      ],
+      [
+       -26.0,
+       -67
+      ]
+     ],
+     "fill": "$window",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       3.0,
+       -88
+      ],
+      [
+       23.0,
+       -88
+      ],
+      [
+       23.0,
+       -67
+      ],
+      [
+       3.0,
+       -67
+      ]
+     ],
+     "fill": "$window",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       32.0,
+       -88
+      ],
+      [
+       52.0,
+       -88
+      ],
+      [
+       52.0,
+       -67
+      ],
+      [
+       32.0,
+       -67
+      ]
+     ],
+     "fill": "$window",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       52.0,
+       -73.96
+      ],
+      [
+       52.0,
+       -67
+      ],
+      [
+       43.21,
+       -67.0
+      ]
+     ],
+     "fill": "$window.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -33.0,
+       -46
+      ],
+      [
+       59.0,
+       -46
+      ],
+      [
+       59.0,
+       0
+      ],
+      [
+       -33.0,
+       0
+      ]
+     ],
+     "fill": "$frame",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -8.0,
+       -42
+      ],
+      [
+       34.0,
+       -42
+      ],
+      [
+       34.0,
+       0
+      ],
+      [
+       -8.0,
+       0
+      ]
+     ],
+     "fill": "$hall",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -8.0,
+       -17
+      ],
+      [
+       34.0,
+       -17
+      ],
+      [
+       34.0,
+       0
+      ],
+      [
+       -8.0,
+       0
+      ]
+     ],
+     "fill": "$counter",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -28.0,
+       -40
+      ],
+      [
+       -10.0,
+       -40
+      ],
+      [
+       -10.0,
+       -5
+      ],
+      [
+       -28.0,
+       -5
+      ]
+     ],
+     "fill": "$glass",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       35.0,
+       -40
+      ],
+      [
+       53.0,
+       -40
+      ],
+      [
+       53.0,
+       -5
+      ],
+      [
+       35.0,
+       -5
+      ]
+     ],
+     "fill": "$glass",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -35.0,
+       -55
+      ],
+      [
+       61.0,
+       -55
+      ],
+      [
+       66.0,
+       -44
+      ],
+      [
+       -40.0,
+       -44
+      ]
+     ],
+     "fill": "$red",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  },
+  {
+   "id": "door_left",
+   "joint": [
+    2.5,
+    0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -8.0,
+       -42
+      ],
+      [
+       13.0,
+       -42
+      ],
+      [
+       13.0,
+       0
+      ],
+      [
+       -8.0,
+       0
+      ]
+     ],
+     "fill": "$frame",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -5.0,
+       -39
+      ],
+      [
+       10.0,
+       -39
+      ],
+      [
+       10.0,
+       -5
+      ],
+      [
+       -5.0,
+       -5
+      ]
+     ],
+     "fill": "$glass",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       10.0,
+       -28
+      ],
+      [
+       10.0,
+       -5
+      ],
+      [
+       -3.0,
+       -5
+      ]
+     ],
+     "fill": "$glass.shade",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": 1
+  },
+  {
+   "id": "door_right",
+   "joint": [
+    23.5,
+    0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       13.0,
+       -42
+      ],
+      [
+       34.0,
+       -42
+      ],
+      [
+       34.0,
+       0
+      ],
+      [
+       13.0,
+       0
+      ]
+     ],
+     "fill": "$frame",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       16.0,
+       -39
+      ],
+      [
+       31.0,
+       -39
+      ],
+      [
+       31.0,
+       -5
+      ],
+      [
+       16.0,
+       -5
+      ]
+     ],
+     "fill": "$glass",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       31.0,
+       -28
+      ],
+      [
+       31.0,
+       -5
+      ],
+      [
+       18.0,
+       -5
+      ]
+     ],
+     "fill": "$glass.shade",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": 1
+  },
+  {
+   "id": "postbox",
+   "joint": [
+    86.0,
+    0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       75.5,
+       -36
+      ],
+      [
+       96.5,
+       -36
+      ],
+      [
+       96.5,
+       0
+      ],
+      [
+       75.5,
+       0
+      ]
+     ],
+     "fill": "$red",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       72.0,
+       -31
+      ],
+      [
+       72.0,
+       -37
+      ],
+      [
+       79.0,
+       -44
+      ],
+      [
+       93.0,
+       -44
+      ],
+      [
+       100.0,
+       -37
+      ],
+      [
+       100.0,
+       -31
+      ]
+     ],
+     "fill": "$red",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       96.5,
+       -31
+      ],
+      [
+       96.5,
+       -1
+      ],
+      [
+       83.0,
+       -1
+      ]
+     ],
+     "fill": "$red.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       78.5,
+       -27
+      ],
+      [
+       93.5,
+       -27
+      ],
+      [
+       93.5,
+       -22
+      ],
+      [
+       78.5,
+       -22
+      ]
+     ],
+     "fill": "$inside",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": 2
+  },
+  {
+   "id": "text",
+   "joint": [
+    19.0,
+    -102
+   ],
+   "shapes": [],
+   "parent": "body",
+   "z": 3
+  }
+ ],
+ "units": 2,
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "simple",
+  "id": "japanese_post_office",
+  "name": "Japanese post office",
+  "emoji": "1F3E3",
+  "group": "travel_places",
+  "subgroup": "place-building",
+  "tags": [
+   "post office",
+   "japan",
+   "building",
+   "mail",
+   "letters",
+   "parcel",
+   "city"
+  ],
+  "kind": "place",
+  "template": "object_rigid",
+  "drawn": "side",
+  "main": "wall",
+  "tier": 2,
+  "aliases": [
+   "post office",
+   "yubinkyoku"
+  ],
+  "size_cm": {
+   "h": 950,
+   "w": 1240.0,
+   "d": 900
+  }
+ },
+ "views": {
+  "side": {}
+ },
+ "states": {
+  "closed": {
+   "door_left": {
+    "x": 0.0
+   },
+   "door_right": {
+    "x": 0.0
+   }
+  },
+  "open": {
+   "door_left": {
+    "x": -0.27451
+   },
+   "door_right": {
+    "x": 0.27451
+   }
+  }
+ },
+ "variants": {
+  "lights": {
+   "on": {
+    "colours": {
+     "window": "#ffd23f",
+     "glass": "#ffd23f",
+     "hall": "#fff3dc"
+    }
+   }
+  }
+ },
+ "description": "Simple Japanese post office, front facade (crisp cut-card blocks, square windows and one straight shade cut): warm white walls, a sign tower on the left with the big red postal mark, red roof trim and canopy, a red pillar post box on the right; glass sliding doors (states closed / open: a counter shows inside); large scenery (stays put); variant lights on (warm windows and hall). Part text = the middle of the hall's red roof trim, for a name (about 116 x 13 rig px)."
+}

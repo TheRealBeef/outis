@@ -1,0 +1,1197 @@
+{
+ "name": "Restaurant",
+ "kind": "object",
+ "colours": {
+  "walls": "#d63f45",
+  "roof": "#93552f",
+  "cream": "#fff3dc",
+  "plate": "#ffffff",
+  "glass": "#ffd76a",
+  "curtain": "#ff9a4a",
+  "wood": "#b06a34",
+  "leaf": "#5cc46a",
+  "board": "#555a63",
+  "line": "#7d1f26"
+ },
+ "parts": [
+  {
+   "id": "chimney",
+   "joint": [
+    39.5,
+    -78
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       39.5,
+       -146
+      ],
+      [
+       58.5,
+       -146
+      ],
+      [
+       58.5,
+       -78
+      ],
+      [
+       39.5,
+       -78
+      ]
+     ],
+     "fill": "$walls",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       51.0,
+       -146
+      ],
+      [
+       58.5,
+       -146
+      ],
+      [
+       58.5,
+       -78
+      ],
+      [
+       51.0,
+       -78
+      ]
+     ],
+     "fill": "$walls.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       35.5,
+       -149
+      ],
+      [
+       62.5,
+       -149
+      ],
+      [
+       62.5,
+       -140
+      ],
+      [
+       35.5,
+       -140
+      ]
+     ],
+     "fill": "$cream",
+     "smooth": false
+    }
+   ],
+   "parent": "body",
+   "z": -2
+  },
+  {
+   "id": "body",
+   "joint": [
+    -4.5,
+    0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -92.5,
+       -82
+      ],
+      [
+       83.5,
+       -82
+      ],
+      [
+       83.5,
+       0
+      ],
+      [
+       -92.5,
+       0
+      ]
+     ],
+     "fill": "$walls",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       83.5,
+       -79.55
+      ],
+      [
+       83.5,
+       0
+      ],
+      [
+       9.5,
+       0.0
+      ]
+     ],
+     "fill": "$walls.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -101.5,
+       -73
+      ],
+      [
+       -66.5,
+       -126
+      ],
+      [
+       57.5,
+       -126
+      ],
+      [
+       92.5,
+       -73
+      ]
+     ],
+     "fill": "$roof",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       19.5,
+       -73.0
+      ],
+      [
+       58.43,
+       -124.59
+      ],
+      [
+       92.5,
+       -73
+      ]
+     ],
+     "fill": "$roof.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -81.5,
+       -14
+      ],
+      [
+       -81.5,
+       -54.0
+      ],
+      [
+       -75.056,
+       -62.485
+      ],
+      [
+       -59.5,
+       -66.0
+      ],
+      [
+       -43.944,
+       -62.485
+      ],
+      [
+       -37.5,
+       -54.0
+      ],
+      [
+       -37.5,
+       -14
+      ]
+     ],
+     "fill": "$cream",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -77.5,
+       -18
+      ],
+      [
+       -77.5,
+       -50.0
+      ],
+      [
+       -72.228,
+       -58.485
+      ],
+      [
+       -59.5,
+       -62.0
+      ],
+      [
+       -46.772,
+       -58.485
+      ],
+      [
+       -41.5,
+       -50.0
+      ],
+      [
+       -41.5,
+       -18
+      ]
+     ],
+     "fill": "$glass",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -60.5,
+       -62
+      ],
+      [
+       -72.1,
+       -58.5
+      ],
+      [
+       -77.5,
+       -50
+      ],
+      [
+       -77.5,
+       -27
+      ],
+      [
+       -70.5,
+       -33
+      ]
+     ],
+     "fill": "$curtain",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -58.5,
+       -62
+      ],
+      [
+       -46.9,
+       -58.5
+      ],
+      [
+       -41.5,
+       -50
+      ],
+      [
+       -41.5,
+       -27
+      ],
+      [
+       -48.5,
+       -33
+      ]
+     ],
+     "fill": "$curtain",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       28.5,
+       -14
+      ],
+      [
+       28.5,
+       -54.0
+      ],
+      [
+       34.944,
+       -62.485
+      ],
+      [
+       50.5,
+       -66.0
+      ],
+      [
+       66.056,
+       -62.485
+      ],
+      [
+       72.5,
+       -54.0
+      ],
+      [
+       72.5,
+       -14
+      ]
+     ],
+     "fill": "$cream",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       32.5,
+       -18
+      ],
+      [
+       32.5,
+       -50.0
+      ],
+      [
+       37.772,
+       -58.485
+      ],
+      [
+       50.5,
+       -62.0
+      ],
+      [
+       63.228,
+       -58.485
+      ],
+      [
+       68.5,
+       -50.0
+      ],
+      [
+       68.5,
+       -18
+      ]
+     ],
+     "fill": "$glass",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       49.5,
+       -62
+      ],
+      [
+       37.9,
+       -58.5
+      ],
+      [
+       32.5,
+       -50
+      ],
+      [
+       32.5,
+       -27
+      ],
+      [
+       39.5,
+       -33
+      ]
+     ],
+     "fill": "$curtain",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       51.5,
+       -62
+      ],
+      [
+       63.1,
+       -58.5
+      ],
+      [
+       68.5,
+       -50
+      ],
+      [
+       68.5,
+       -27
+      ],
+      [
+       61.5,
+       -33
+      ]
+     ],
+     "fill": "$curtain",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -26.5,
+       -43
+      ],
+      [
+       17.5,
+       -43
+      ],
+      [
+       17.5,
+       0
+      ],
+      [
+       -26.5,
+       0
+      ]
+     ],
+     "fill": "$cream",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -22.5,
+       -43
+      ],
+      [
+       13.5,
+       -43
+      ],
+      [
+       13.5,
+       0
+      ],
+      [
+       -22.5,
+       0
+      ]
+     ],
+     "fill": "$glass",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  },
+  {
+   "id": "sign",
+   "joint": [
+    -4.5,
+    -113
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       25.444,
+       -104.977
+      ],
+      [
+       17.42,
+       -91.08
+      ],
+      [
+       3.523,
+       -83.056
+      ],
+      [
+       -12.523,
+       -83.056
+      ],
+      [
+       -26.42,
+       -91.08
+      ],
+      [
+       -34.444,
+       -104.977
+      ],
+      [
+       -34.444,
+       -121.023
+      ],
+      [
+       -26.42,
+       -134.92
+      ],
+      [
+       -12.523,
+       -142.944
+      ],
+      [
+       3.523,
+       -142.944
+      ],
+      [
+       17.42,
+       -134.92
+      ],
+      [
+       25.444,
+       -121.023
+      ]
+     ],
+     "fill": "$cream",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       19.648,
+       -106.53
+      ],
+      [
+       13.178,
+       -95.322
+      ],
+      [
+       1.97,
+       -88.852
+      ],
+      [
+       -10.97,
+       -88.852
+      ],
+      [
+       -22.178,
+       -95.322
+      ],
+      [
+       -28.648,
+       -106.53
+      ],
+      [
+       -28.648,
+       -119.47
+      ],
+      [
+       -22.178,
+       -130.678
+      ],
+      [
+       -10.97,
+       -137.148
+      ],
+      [
+       1.97,
+       -137.148
+      ],
+      [
+       13.178,
+       -130.678
+      ],
+      [
+       19.648,
+       -119.47
+      ]
+     ],
+     "fill": "$plate",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -21.0,
+       -113.25
+      ],
+      [
+       -21.0,
+       -132.0
+      ],
+      [
+       -17.7,
+       -132.0
+      ],
+      [
+       -17.7,
+       -117.75
+      ],
+      [
+       -15.15,
+       -117.75
+      ],
+      [
+       -15.15,
+       -132.0
+      ],
+      [
+       -11.85,
+       -132.0
+      ],
+      [
+       -11.85,
+       -117.75
+      ],
+      [
+       -9.3,
+       -117.75
+      ],
+      [
+       -9.3,
+       -132.0
+      ],
+      [
+       -6.0,
+       -132.0
+      ],
+      [
+       -6.0,
+       -113.25
+      ],
+      [
+       -11.25,
+       -106.95
+      ],
+      [
+       -10.912,
+       -94.0
+      ],
+      [
+       -16.087,
+       -94.0
+      ],
+      [
+       -15.75,
+       -106.95
+      ]
+     ],
+     "fill": "$walls",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       0.0,
+       -132.0
+      ],
+      [
+       6.75,
+       -128.25
+      ],
+      [
+       9.9,
+       -118.5
+      ],
+      [
+       9.9,
+       -111.1
+      ],
+      [
+       6.75,
+       -111.1
+      ],
+      [
+       7.2,
+       -94.0
+      ],
+      [
+       0.0,
+       -94.0
+      ]
+     ],
+     "fill": "$walls",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": 1
+  },
+  {
+   "id": "door_l",
+   "joint": [
+    -22.5,
+    -21.5
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -22.5,
+       -43
+      ],
+      [
+       -5.5,
+       -43
+      ],
+      [
+       -5.5,
+       0
+      ],
+      [
+       -22.5,
+       0
+      ]
+     ],
+     "fill": "$wood",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -18.0,
+       -32
+      ],
+      [
+       -10.0,
+       -32
+      ],
+      [
+       -10.0,
+       -15
+      ],
+      [
+       -18.0,
+       -15
+      ]
+     ],
+     "fill": "$glass",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": 1
+  },
+  {
+   "id": "door_r",
+   "joint": [
+    13.5,
+    -21.5
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -3.5,
+       -43
+      ],
+      [
+       13.5,
+       -43
+      ],
+      [
+       13.5,
+       0
+      ],
+      [
+       -3.5,
+       0
+      ]
+     ],
+     "fill": "$wood.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       1.0,
+       -32
+      ],
+      [
+       9.0,
+       -32
+      ],
+      [
+       9.0,
+       -15
+      ],
+      [
+       1.0,
+       -15
+      ]
+     ],
+     "fill": "$glass",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": 1
+  },
+  {
+   "id": "porch",
+   "joint": [
+    -4.5,
+    -43
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -32.5,
+       -40
+      ],
+      [
+       -4.5,
+       -60
+      ],
+      [
+       23.5,
+       -40
+      ]
+     ],
+     "fill": "$roof",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -4.5,
+       -60
+      ],
+      [
+       23.5,
+       -40
+      ],
+      [
+       1.5,
+       -40
+      ]
+     ],
+     "fill": "$roof.shade",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": 2
+  },
+  {
+   "id": "bush",
+   "joint": [
+    -94.5,
+    0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -105.5,
+       -16
+      ],
+      [
+       -83.5,
+       -16
+      ],
+      [
+       -86.5,
+       0
+      ],
+      [
+       -102.5,
+       0
+      ]
+     ],
+     "fill": "$wood",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -78.525,
+       -21.186
+      ],
+      [
+       -86.0,
+       -12.278
+      ],
+      [
+       -97.452,
+       -10.258
+      ],
+      [
+       -107.523,
+       -16.073
+      ],
+      [
+       -111.5,
+       -27.0
+      ],
+      [
+       -107.523,
+       -37.927
+      ],
+      [
+       -97.452,
+       -43.742
+      ],
+      [
+       -86.0,
+       -41.722
+      ],
+      [
+       -78.525,
+       -32.814
+      ]
+     ],
+     "fill": "$leaf",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -78.53,
+       -31.82
+      ],
+      [
+       -78.53,
+       -21.19
+      ],
+      [
+       -86.0,
+       -12.28
+      ],
+      [
+       -97.24,
+       -10.3
+      ]
+     ],
+     "fill": "$leaf.shade",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": 3
+  },
+  {
+   "id": "menu",
+   "joint": [
+    94.5,
+    0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       79.5,
+       -42
+      ],
+      [
+       109.5,
+       -42
+      ],
+      [
+       111.5,
+       0
+      ],
+      [
+       104.5,
+       0
+      ],
+      [
+       103.5,
+       -9
+      ],
+      [
+       85.5,
+       -9
+      ],
+      [
+       84.5,
+       0
+      ],
+      [
+       77.5,
+       0
+      ]
+     ],
+     "fill": "$wood",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       84.5,
+       -37
+      ],
+      [
+       104.5,
+       -37
+      ],
+      [
+       104.5,
+       -14
+      ],
+      [
+       84.5,
+       -14
+      ]
+     ],
+     "fill": "$board",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       87.5,
+       -34
+      ],
+      [
+       101.5,
+       -34
+      ],
+      [
+       101.5,
+       -28.3
+      ],
+      [
+       87.5,
+       -28.3
+      ]
+     ],
+     "fill": "$plate",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       87.5,
+       -25
+      ],
+      [
+       96.5,
+       -25
+      ],
+      [
+       96.5,
+       -19.3
+      ],
+      [
+       87.5,
+       -19.3
+      ]
+     ],
+     "fill": "$plate",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": 4
+  }
+ ],
+ "units": 2,
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "simple",
+  "id": "restaurant_building",
+  "name": "restaurant",
+  "group": "travel_places",
+  "subgroup": "place-building",
+  "kind": "place",
+  "template": "object_rigid",
+  "drawn": "side",
+  "main": "walls",
+  "tags": [
+   "restaurant",
+   "dining",
+   "dinner",
+   "eating out",
+   "building",
+   "city",
+   "street",
+   "menu"
+  ],
+  "aliases": [
+   "restaurant",
+   "dining house",
+   "eatery",
+   "bistro",
+   "diner",
+   "trattoria",
+   "brasserie",
+   "restaurant building",
+   "restaurant exterior"
+  ],
+  "size_cm": {
+   "h": 900,
+   "w": 1350.0
+  }
+ },
+ "views": {
+  "side": {}
+ },
+ "states": {
+  "closed": {
+   "door_l": {
+    "scale_x": 1
+   },
+   "door_r": {
+    "scale_x": 1
+   }
+  },
+  "open": {
+   "door_l": {
+    "scale_x": 0.18
+   },
+   "door_r": {
+    "scale_x": 0.18
+   }
+  }
+ },
+ "variants": {
+  "lights": {
+   "on": {
+    "colours": {
+     "glass": "#fff08a",
+     "walls": "#a82f36",
+     "roof": "#724023",
+     "cream": "#e8d9bd"
+    }
+   }
+  }
+ },
+ "description": "Simple restaurant (dining house) from outside, street front: crisp cut-card blocks and a faceted plate; wine-red walls, a brown tiled roof with a chimney, a plate sign with a fork and a knife, curtained windows with warm light, a menu board on a stand, a clipped bush; double doors (states closed / open); variant lights on (evening, brighter windows); large scenery; inside: the room set restaurant."
+}

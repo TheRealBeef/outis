@@ -315,7 +315,7 @@ async def handle_memo(owner, ctx: Dict[str, Any], root, rel: str, params: Dict[s
         lines = [f"Would save the transcript of {memo} as a note; {plan}"]
         lines += [f"  task: {t['title']}" + (f" (due {t['due']})" if t.get("due") else "") for t in split["tasks"]]
         lines += [f"  note: {n['title']}" for n in split["notes"]]
-        lines += [f"  event (held for your OK): {e['title']} {e['start']}" for e in split["events"]]
+        lines += [f"  event (held for your approval): {e['title']} {e['start']}" for e in split["events"]]
         return {"ok": True, "line": "\n".join(lines)}
     info = _RUN_INFO.get() or {}
     made = await asyncio.to_thread(save_notes, owner, info, memo, audio_rel, transcript, split)
@@ -333,7 +333,7 @@ async def handle_memo(owner, ctx: Dict[str, Any], root, rel: str, params: Dict[s
             logger.info("voice memo: %s not moved to Done: %s", r, exc)
     line = f"{memo}: {split.get('summary') or 'transcribed'} Saved {len(made)} note(s), added {added} task(s)"
     if held:
-        line += f", {held} calendar event(s) wait for your OK (Approve on the automation)"
+        line += f", {held} calendar event(s) wait for your approval (Approve on the automation)"
     if bad:
         line += f"; not added: {'; '.join(bad[:3])}"
     if split.get("note"):

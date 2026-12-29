@@ -12,6 +12,7 @@ const TICK_MS = 1000;
 const STYLE_ID = 'turn-status-style';
 const LINE_ID = 'turn-status-line';
 const STAMP_ID = 'turn-finished-line';
+const GOAL_HOLD_MS = 1500;
 const SR_ID = 'turn-status-sr';
 
 const _turns = new Map();
@@ -260,6 +261,11 @@ export function setRecord(sid, rec) {
     try { window.sessionModule?.clearStreaming?.(sid); } catch (_) {}
     return;
   }
+  // the answer was given elsewhere and that turn has ended
+  if (t && !t.live && t.end === 'waiting' && !recordLive(rec.state) && !_staleFor(t, rec)) {
+    t.end = _RECORD_END[rec.state] || 'ended';
+    t.endAt = Date.parse(rec.ended_at || '') || _now();
+  }
   if (recordLive(rec.state)) _ensureTimer();
   if (!was || JSON.stringify(was) !== JSON.stringify(rec)) { if (sid === _currentSid()) render(); else _decorateRows(); }
 }
@@ -395,11 +401,11 @@ function _ensureStyle() {
   st.textContent = `
 .turn-status { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3);
   margin: var(--space-2) 0 var(--space-3); padding: 0 var(--space-2); min-width: 0; max-width: 100%;
-  box-sizing: border-box; font-size: var(--text-xs); color: color-mix(in srgb, var(--fg) 70%, transparent); }
+  box-sizing: border-box; font-size: var(--text-xs); color: color-mix(in srgb, var(--fg) max(70%, var(--fg-min)), transparent); }
 .turn-status[hidden] { display: none; }
 .chat-history > .chat-tail { user-select: none; }
 .chat-history > .turn-status-main-line { margin: 0 0 var(--space-3); }
-.turn-finished { font-size: var(--text-xs); color: color-mix(in srgb, var(--fg) 55%, transparent);
+.turn-finished { font-size: var(--text-xs); color: color-mix(in srgb, var(--fg) max(55%, var(--fg-min)), transparent);
   padding: 0 var(--space-2); margin: 0 0 var(--space-3); min-width: 0; overflow-wrap: anywhere; }
 .chat-history > .turn-status-main-line + .turn-finished { margin-top: calc(-1 * var(--space-2)); }
 .turn-finished[hidden] { display: none; }
@@ -427,7 +433,7 @@ function _ensureStyle() {
   border-top: var(--border-width, 1px) solid var(--border); }
 .chat-messenger .turn-status-cm + .turn-finished-cm { padding-top: 0; border-top: 0; }
 .lookout-working-row { display: flex; align-items: center; gap: var(--space-2); font-size: var(--text-xs);
-  color: color-mix(in srgb, var(--fg) 70%, transparent); padding: var(--space-2) 0; }`;
+  color: color-mix(in srgb, var(--fg) max(70%, var(--fg-min)), transparent); padding: var(--space-2) 0; }`;
   document.head.appendChild(st);
 }
 
@@ -695,7 +701,11 @@ export function render() {
   const d = _visible(t) ? _describe(t) : (t && t.live ? null : _idleState(sid));
   const hist = document.getElementById('chat-history');
   const at = _stampAt(sid, t, d, hist);
-  const stampText = at ? finishedText(at) : '';
+  const on = at ? _background.get(sid) || '' : '';
+  // A goal's first turn just ended: its snapshot is not here yet
+  const hold = at && !on && t && _now() - t.endAt < GOAL_HOLD_MS && (window.chatType?.running?.() || window.chatType?.get?.() === 'goal');
+  if (hold) setTimeout(render, GOAL_HOLD_MS);
+  const stampText = !at || hold ? '' : on ? `${finishedText(at).replace('Finished at', 'Last answer at')} · ${on}` : finishedText(at);
   let line = document.getElementById(LINE_ID);
   if (!d && !lk) {
     if (line && line.contains(document.activeElement)) {

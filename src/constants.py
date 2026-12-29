@@ -4,7 +4,7 @@ import subprocess
 
 from core.runtime_paths import get_app_root, get_default_data_dir
 
-APP_VERSION = "1.1.0"
+APP_VERSION = "1.1.1"
 BUILTIN_SKILLS_DIR = os.path.join(get_app_root(), "resources", "skills")
 APP_BUILD_VERSION = os.getenv("OUTIS_BUILD_VERSION", "").strip() or APP_VERSION
 
@@ -127,6 +127,8 @@ CHROMA_DIR = os.path.join(DATA_DIR, "chroma")
 CHROMA_RECONNECT_SECONDS = 60  # Retry down ChromaDB
 CHROMA_REQUEST_TIMEOUT_SECONDS = 60.0  # read / write; connect is CHROMADB_CONNECT_TIMEOUT
 BG_JOBS_DIR = os.path.join(DATA_DIR, "bg_jobs")
+OPEN_TURNS_DIR = os.path.join(DATA_DIR, "open_turns")  # answers being written (src/chat/open_turns.py)
+OPEN_TURN_SAVE_SECONDS = 2.0
 PROCESS_RESOURCES_DIR = os.path.join(DATA_DIR, "process_resources")
 DEEP_RESEARCH_DIR = os.path.join(DATA_DIR, "deep_research")
 # Trashed research reports; dot-dir hides from *.json globs
@@ -180,6 +182,7 @@ PROJECTS_WORKSPACE_DIR = os.path.join(os.environ.get("OUTIS_WORKSPACE_DEFAULT", 
 PROJECTS_TMP_DIRNAME = ".tmp"
 PROJECT_MAIN_DOC_NAME = "PROJECT.md"  # workspace notes; goals / rules = the project page, history = its Log
 PROJECT_DELETE_DAYS = 30  # setting project_delete_days
+PROJECT_ONE_OFF_ARCHIVE_DAYS = 7  # a finished one-off project is archived after this long without activity
 PROJECT_WARN_DAYS = 5  # setting project_warn_days
 PROJECT_RECAP_EVERY = 10  # setting project_recap_every
 PROJECT_TEXT_PUT_MAX_BYTES = 64 * 1024 * 1024  # JSON text save (in memory); uploads: workspace caps
@@ -236,13 +239,18 @@ PROJECT_CARD_FACTS = {
     "ci": "Build checks", "commit": "Last commit", "issues": "Open issues", "milestone": "Milestone",
     "parts": "Parts", "delivery": "Next delivery", "budget": "Spent",
     "place": "Where", "date": "Next date", "people": "People",
-    "photo": "Newest photo", "measurement": "Latest measurement", "plan": "Lead plan", "log": "Last in the Log"}
+    "photo": "Newest photo", "measurement": "Latest measurement", "plan": "Plan", "log": "Last in the Log"}
 PROJECT_CARD_FACT_TYPES = ("all", *PROJECT_SECTION_KEYS)  # "all" = every project; the rest = projects with that section on
 PROJECT_CARD_FACTS_DEFAULT = {  # setting project_card_facts
     "all": ["log"], "code": ["ci", "commit", "issues", "milestone"], "build": ["parts", "delivery", "budget"],
     "place": ["place", "date", "people"], "media": ["photo", "measurement"], "steps": ["plan"]}
 PROJECT_PRIORITIES = ("none", "low", "medium", "high")  # card priority, as tasks
 PROJECT_BOARD_STALE_DAYS = 21  # no progress (none marked: no activity) this long = stale (filter chip, card mark)
+PROJECT_GLANCE_PHOTOS = 6  # newest album photos on a project's Overview
+PROJECT_PAGE_NEXT = 5  # project page: open tasks under Next steps
+PROJECT_PAGE_LATEST = 5  # newest Log entries under Latest
+PROJECT_PAGE_NEEDS = 500  # Needs you items read per source, before the project's own are picked
+PROJECT_PAGE_CALL_CHARS = 1500  # a held tool call up to this long is shown whole and answered on the page
 PROJECT_BOARD_REFRESH_COOLDOWN_SECONDS = 60  # Refresh summaries / Refresh summary press, per owner + scope
 PROJECT_BOARD_REFRESH_MAX = 12  # cards one Refresh summaries press rewrites
 PROJECT_BOARD_SUMMARY_TIMEOUT_SECONDS = 45  # one card's model call
@@ -343,7 +351,6 @@ MODEL_PURPOSE_BY_MODULE = {
     "src.agent.goal_check": "goal_check",
     "src.agent.teacher_escalation": "teacher",
     "src.agent.subagents": "helper",
-    "src.agent.lead": "project_lead",
     "src.plans": "plan_review",
     "src.trust.approvals": MODEL_PURPOSE_REVIEWER,
     "src.trust.review": "trust_triage",
@@ -516,6 +523,10 @@ VISUAL_SAVED_KINDS = {"look": "looks", "template": "templates", "card": "cards",
 VISUAL_FIND_LIST_MAX = 40  # Gallery visuals per find_visual kind=visual listing
 # Removed tool names: a call is not run and gets this instead (no alias)
 TOOL_RETIRED = {
+    "lead_workers": ("lead_workers was removed with the project lead; nothing ran. Work for a helper: delegate_task "
+                     "{\"task\": \"what to do and report\"} (a plan with a table: part = the folders whose rows it works on). A plan the user "
+                     "must start: propose_plan {\"wait_for_start\": true, ...}. A helper's question to its main agent: "
+                     "ask_main."),
     "manage_notes": ("manage_notes was removed with the Notes window; nothing ran. A note to keep is a wiki page: "
                      "write_wiki {\"action\": \"write\", \"title\": \"Boiler reset steps\", \"content\": \"...\"} (goes to "
                      "Inbox/, filed nightly). Find / read: find_wiki {\"query\": \"boiler reset\"}. To-dos, checklists, "
@@ -577,6 +588,9 @@ TOOL_NOTE_KINDS = ("changed", "lost", "info")  # shown in this order
 TOOL_NOTE_LEAD_KINDS = frozenset({"changed", "lost"})  # before the body; info after it
 TOOL_NOTE_LABELS = {"changed": "Changed from the request", "lost": "Incomplete", "info": "Note"}
 TOOL_NOT_RUN_HEADING = "not run"  # dropped calls' answer (loop)
+# an unknown tool name is answered with the turn's tools, up to this many
+UNKNOWN_TOOL_LIST_MAX = 60
+UNKNOWN_TOOL_NO_ANSWER = "No answer: the model only called tools it does not have"
 TOOL_DROP_UNDECLARED = "not a tool of this request"
 TOOL_DROP_UNOFFERED = "not offered this turn"
 TOOL_DROP_DUPLICATE = "same call twice in one reply; ran once"
@@ -761,8 +775,8 @@ TRUST_SOURCE_TOOLS = {
         "chat_with_model", "ui_control", "app_api", "manage_models", "manage_mcp", "manage_settings",
         "manage_tokens", "manage_webhooks",
         "schedule_wakeup",  # server-written results
+        "ask_main",  # helper's question to its main agent
         "update_goal",  # Chat goal progress
-        "lead_workers",  # Project lead's worker roster
         # Helper report own text unless helper read outside
         "delegate_task",
     }),
@@ -770,6 +784,7 @@ TRUST_SOURCE_TOOLS = {
 # Web off = no web at all. Whole tools denied at every deny / report site; manage_research keeps reading, its
 # search-starting actions are refused.
 WEB_OFF_TOOLS = frozenset((TRUST_SOURCE_TOOLS["internet"] - {"manage_research"}) | {"get_weather"})
+PRIVATE_CHAT_TOOLS = WEB_OFF_TOOLS - {"trigger_research"}  # all an incognito chat has, with the Web button on
 WEB_OFF_RESEARCH_ACTIONS = frozenset({"answer", "dig", "revise"})
 # One owner for the shell set. SHELL_TOOLS = every shell (hard-block rules, Plan-mode hold);
 # SANDBOX_SHELL_TOOLS = in-sandbox shells only (host_shell has its own outside-sandbox approval).
@@ -804,7 +819,7 @@ TRUST_SECONDHAND_LABELS = frozenset({
     "recent email tool context", "earlier turn tool results", "chat transcript",
     "plan items after outside content", "outside content earlier in this chat",
     "delegate_task", "helper result", "lookout note", "skills (from outside content)",
-    "worker chat results", "project lead messages",  # Project lead, one hop
+    "worker chat results", "project lead messages",  # rows of chats an update converted
 })
 TRUST_SECONDHAND_LABEL_PREFIXES = ("helper #",)
 # one-shot startup re-check marker (src/trust/onehop.py)
@@ -1756,7 +1771,7 @@ LOCAL_OUTPUT_CAP_AGENT = 49152  # agent rounds (main_turn / tool_round, other ru
 # agent purposes: Auto = LOCAL_OUTPUT_CAP_AGENT; per-model "No cap" applies to these only
 LOCAL_OUTPUT_CAP_AGENT_PURPOSES = frozenset({
     "main_turn", "tool_round", "agent_repair", "chat_plain", "chat", "automation",
-    "helper", "teacher", "project_lead", "skill", "bg_followup",
+    "helper", "teacher", "skill", "bg_followup",
 })
 LOCAL_OUTPUT_CAP_BY_PURPOSE = {
     **{p: LOCAL_OUTPUT_CAP_AGENT for p in LOCAL_OUTPUT_CAP_AGENT_PURPOSES},
@@ -1903,15 +1918,19 @@ AUTOMATION_TOOL_FAILURE_CHARS = 2000
 AUTOMATION_TEXT_CUT_MARKER = " … [cut]"
 # automation-run-only tools; refusal elsewhere says so
 AUTOMATION_RUN_ONLY_TOOLS = frozenset({"set_delivery", "continue_later"})  # send_user: any context
+DELEGATED_TASK_HEAD = "\n\nTask:\n"  # between a sub-agent's working rules and its task
+HELPER_ONLY_TOOLS = frozenset({"ask_main"})  # a chat's helper only; no chat, catalog or automation has it
 # Tools every run has; pinned run gets family tools + these
 AUTOMATION_RUN_TOOLS = frozenset({"set_delivery", "send_user", "continue_later"}) | PLAN_TOOLS
 # Tools a turn drops for its own kind (not user/security bans)
 TURN_LOCAL_TOOLS = frozenset({"set_delivery", "send_user", "continue_later", "propose_plan", "suggest_persona", "ask_user",
-                              "delegate_task", "schedule_wakeup", "update_goal",
-                              "lead_workers"}) | PLAN_TOOLS  # plan tools: the chat's own plan note
-# Restricted mode a worker / helper inherits from its starting turn (label on its row / card)
+                              "delegate_task", "schedule_wakeup", "update_goal"}) | PLAN_TOOLS  # plan tools: the chat's own plan note
+# Restricted mode a helper inherits from its starting turn (label on its row / card)
 INHERITED_MODE_PLAN = "plan"
-INHERITED_MODE_LABELS = {INHERITED_MODE_PLAN: "Plan mode"}
+INHERITED_MODE_ASK = "ask"
+HELPER_MODE_READ_ONLY = "read_only"  # started while a plan waits for Start
+INHERITED_MODE_LABELS = {INHERITED_MODE_PLAN: "Plan", INHERITED_MODE_ASK: "Ask", HELPER_MODE_READ_ONLY: "Read only"}
+HELPER_PART_MAX = 20  # paths of a helper's part of the plan's table
 AUTOMATION_AGENT_CREATE_MAX_PER_RUN = 5
 # Monitor automations: URL check first, model only on change
 AUTOMATION_MONITOR_FETCH_TIMEOUT_SECONDS = 15
@@ -2334,6 +2353,9 @@ TREE_DELTA_MAX_ITEMS = 400  # bigger change: whole tree instead of a delta
 SESSION_TOUCH_SECONDS = 60  # Chat last_accessed written at most this often
 SESSION_HISTORY_CACHE_MAX = 24  # Chats keeping their history in memory (LRU)
 SESSION_HISTORY_CACHE_MESSAGES = 20000  # ... and messages over all of them
+INCOGNITO_IDLE_SECONDS = 600  # an incognito chat no device shows is deleted after this long unused
+PRIVATE_FILES_ROOT = "/dev/shm"  # RAM file system for incognito chats' files (core/private_files.py)
+PRIVATE_FILES_MAX_BYTES = 40_000_000  # tool output kept there per chat
 SESSION_HISTORY_IDLE_SECONDS = 900  # ... dropping only chats untouched this long
 VAULT_MAX_FILE_BYTES = 2_000_000  # larger not indexed
 # Repeat wiki read still in context -> pointer, if at least this long
@@ -3291,7 +3313,6 @@ DELEGATE_PROGRESS_LINES = 12  # shown in card
 CHAT_NOTICE_WAIT_SECONDS = 1800  # server chat line waits this long for a running turn
 CHAT_NOTICE_POLL_SECONDS = 0.5
 WAKEUP_MAX_PENDING = 3  # per chat
-WAKEUP_MAX_PER_DAY = 24  # per chat per day, incl. helpers
 WAKEUP_MAX_IDLE = 3  # idle streak: note, never stop
 WAKEUP_MIN_DELAY_MINUTES = 1  # min delay
 WAKEUP_MAX_DELAY_DAYS = 7  # max wait
@@ -3302,9 +3323,8 @@ WAKEUP_TICKET_TTL_SECONDS = 60  # one-time ticket
 WAKEUP_FAILED_MAX = 3  # failure streak: note, never stop
 WAKEUP_RETRY_SECONDS = 300  # errored turn retry
 WAKEUP_UNDO_SECONDS = 60  # Cancelled chip restore
-# when=turn_end repeat=N clamp (setting wakeup_loop_max, 1..50)
-WAKEUP_LOOP_MAX = 10
-# Chat queue (src/agent/queue.py)
+WAKEUP_REPEAT_MAX = 100  # when=turn_end repeat=N: typo guard, the run review is the real check
+# Chat queue (src/agent/chat_queue.py)
 QUEUE_POLL_SECONDS = 15  # runner sweep (kicked on turn end)
 QUEUE_IDLE_POLL_SECONDS = 300  # Backstop with nothing queued (enqueue kicks)
 QUEUE_BUSY_RETRY_SECONDS = 20  # chat busy at start: retry
@@ -3315,14 +3335,36 @@ QUEUE_REQUEST_FIELDS = ("preset_id", "mode", "plan_state", "allow_web_search", "
                         "workspace", "thinking_mode", "reasoning_effort", "selected_model",
                         "selected_endpoint_url", "selected_endpoint_id", "attachments", "refs",
                         "attachments_original")
-HELPER_MAX_PARALLEL = 3  # live per chat
-HELPER_MAX_PER_OWNER = 6  # live per owner
-HELPER_MAX_PER_DAY = 20  # per chat per day
-HELPER_MAX_ROUNDS = 30  # per helper
-HELPER_TIMEOUT_MINUTES = 30  # approval waits excluded
-HELPER_MAX_TOOL_CALLS = 100  # per helper
+HELPER_MAX_PARALLEL = 8  # live per chat (setting helper_max_parallel); the host's free slots and cache rule below it
+HELPER_STEP_CHECK = 100  # steps between progress reviews (setting helper_step_check)
+AUTONOMOUS_RUN_CHECK = 25  # runs in a row without the user before a review (setting autonomous_run_check)
+IDLE_RUNS_CHECK = 3  # runs in a row without a call: the review comes now, once
+# A helper of an automation run: hard limits
+AUTOMATION_HELPER_MAX_ROUNDS = 30
+AUTOMATION_HELPER_TIMEOUT_MINUTES = 30
+AUTOMATION_HELPER_MAX_TOOL_CALLS = 100
+PROGRESS_REVIEW_RETRY_SECONDS = 120  # reviewer gave no answer: asked again after
+PROGRESS_REVIEW_ASK_USER_SECONDS = 900  # chat waits this long for its review: Needs you
+PROGRESS_REVIEW_SLOW_RETRY_SECONDS = 900  # retry after that
+PROGRESS_REVIEW_STEERS_MAX = 3  # steers in a row without a change: paused
+PROGRESS_REVIEW_HISTORY = 5  # earlier verdicts shown to the reviewer
+PROGRESS_REVIEW_FILES = 60  # changed workspace files listed to the reviewer
+PROGRESS_REVIEW_WALK_MAX = 50_000
+HELPER_CHECK_MAX_CHARS = 2000  # done-check of a helper
 HELPER_STALL_SECONDS = 600  # no event: note, never stop
-HELPER_STEPS_KEPT = 150  # transcript steps on row
+HELPER_STEPS_TAIL = 8  # steps on the row (card, lists)
+HELPER_STEPS_PAGE = 150  # transcript steps per load
+HELPER_MESSAGES_KEEP_DAYS = 14  # saved messages of an ended helper
+HELPER_OPEN_RESULT_MAX_CHARS = 200_000  # tool result kept with an unfinished round
+HELPER_HOST_RETRY_SECONDS = 60  # paused for its model host: next look
+HELPER_ASK_FIRST_SECONDS = 120  # last model slot kept for the answer to a helper's question before a queued sibling
+HELPER_BUNDLE_SECONDS = 300  # reports nothing waits for: held this long for the helpers still at work
+HELPER_RETRY_SECONDS = (5, 20, 60)  # model call failed with the host up: waits before the next tries, then failed
+EMPTY_ANSWER_RETRY_SECONDS = 3  # a chat turn whose model answered with nothing: asked once more after
+HELPER_CACHE_ROOM_TOKENS = 32_000  # cache the main chat is counted with while it has none booked
+HELPER_PROMPT_TOKENS = 8_000  # a new helper's system prompt, not built yet while it queues
+HELPER_PAUSES_ASK_USER = 2  # paused this often in a row without progress: the user is asked too
+HELPER_PAUSES_USER_ONLY = 3  # then only the user continues it
 HELPER_PROGRESS_WRITE_SECONDS = 2.0  # row write throttle
 HELPER_STEER_MAX_CHARS = 2000  # per steer message
 HELPER_RESULT_STORE_MAX_CHARS = 200_000  # Server guard only
@@ -3331,76 +3373,61 @@ HELPER_MAX_TOKENS = 0
 HELPER_WRAPUP_TOKENS = 1500  # + thinking room
 HELPER_WRAPUP_EVIDENCE_CHARS = 24_000  # newest kept
 HELPER_WRAPUP_TIMEOUT_SECONDS = 120
-HELPER_STEP_TEXT_CHARS = 4000  # per step (storage guard)
+HELPER_STEP_TEXT_CHARS = 20_000  # per step (storage guard)
 HELPER_NAME_MAX_CHARS = 40  # goal name
-AUTONOMY_STATUS_MAX_CHARS = 1000  # live status block
+AUTONOMY_STATUS_MAX_CHARS = 1600  # live status block; over it whole lines go, least needed first
+AUTONOMY_STATUS_HELPERS = 6  # helpers named in it
 # Chat goals (src/agent/goals.py)
-GOAL_MAX_TURNS = 60  # hard: user setting goal_max_turns
-GOAL_MAX_HOURS = 8  # hard: user setting goal_max_hours
 GOAL_MAX_IDLE = 3  # turns without progress: note, never stop
 GOAL_TEXT_MAX_CHARS = 4000  # stored goal text
 GOAL_LINE_TEXT_CHARS = 240  # goal text in the status line
-# Project lead (src/agent/lead/); hard limits are the user's project limits
-LEAD_MAX_HOURS = 24  # whole run wall time (user setting lead_max_hours)
-LEAD_MAX_TURNS = 400  # lead + worker turns together (lead_max_turns)
-LEAD_MAX_CHATS = 100  # worker chats one run may start (lead_max_chats); at once = host slots
-LEAD_MAX_HOURS_CAP = 24 * 14  # highest run hours (settings bound + hand-off clamp)
-LEAD_MAX_TURNS_CAP = 5000  # highest run turns
-LEAD_MAX_CHATS_CAP = 500  # highest chats per run
-LEAD_SLOT_RESERVE = 1  # host slots kept for Lookout / the lead
-LEAD_REMOTE_PARALLEL = 3  # workers at once on a remote API (no slot count)
-LEAD_TEXT_MAX_CHARS = 2000  # goal / done-check / brief field
-LEAD_RESULT_MAX_CHARS = 8000  # worker result kept and delivered to the lead
-LEAD_EVENTS_MAX_CHARS = 16000  # one delivery of events to the lead
-LEAD_REPORT_CLOCK = "08:00"  # morning report, automation override else user zone
-LEAD_LAST_LINE_CHARS = 200  # worker card's last line
-LEAD_BRIEF_LIST_MAX = 10  # items per brief list (scope, constraints, assumptions, risks)
-LEAD_BRIEF_ITEM_CHARS = 300  # one brief list item
-LEAD_BRIEF_NOTE_CHARS = 1600  # brief in the lead's [Lead] note
-# worker's view of its run (lead_workers brief / proposal / message_lead)
-LEAD_WORKER_ACTIONS = ("brief", "proposal", "message_lead")  # the actions a worker chat may call
-LEAD_WORKER_SCOPE_MAX = 20  # start: scope paths per worker
-LEAD_MESSAGE_OPEN_MAX = 5  # worker messages the lead hasn't read yet, per worker
-LEAD_TALK_KEEP = 40  # worker <-> lead messages kept per worker
-LEAD_TALK_SHOWN = 6  # newest exchange lines on the worker strip
-LEAD_WAIT_NUDGE_MINUTES = 20  # a waiting worker with no reply nudges the lead once
-LEAD_PRIORITY_HOLD_SECONDS = 300  # a worker turn waits at most this long for its lead's pending turn
-# Overview / Plan tab (src/agent/lead_board.py); state keys: lead_tree.step_look / worker_look
-LEAD_STATE_WORDS = {"todo": "to do", "running": "in progress", "checking": "being checked",
-                    "queued": "waiting to start", "needs_you": "needs you", "stuck": "stuck",
-                    "done": "done", "failed": "failed", "stopped": "stopped"}
-LEAD_BOARD_COLUMNS = (("todo", "To do", ("todo", "queued")),
-                      ("running", "In progress", ("running", "needs_you", "stuck")),
-                      ("checking", "Being checked", ("checking",)),
-                      ("done", "Done", ("done", "failed", "stopped")))
-LEAD_SUB_WEIGHT = 0.9  # an unticked step's sub-steps fill at most this much of it (the tick = rest)
-LEAD_OUTPUTS_SHOWN = 20  # outputs in the view (Show more fetches up to LEAD_OUTPUTS_MAX)
-LEAD_OUTPUTS_MAX = 500
-LEAD_SINCE_MAX = 12  # "Since you last looked" rows
-LEAD_DETAIL_LINES = 3  # step panel: each worker's latest lines
-# One run state (lead.run_control), same badge and primary action on every surface
-LEAD_CONTROL_STATES = ("running", "sleeping", "paused", "waiting", "ended")
-LEAD_PAUSE_REASONS = ("user", "limit", "host", "restart")
-LEAD_CONTROL_LABELS = {"running": "Running", "sleeping": "Sleeping", "waiting": "Waiting on you",
-                       "waiting:lead": "Waiting for you",
-                       "paused:user": "Paused · by you", "paused:limit": "Paused · {which} limit reached",
-                       "paused:host": "Paused · model host unavailable", "paused:restart": "Paused · after restart",
-                       "ended:goal_met": "Ended · goal met", "ended:stopped": "Ended · stopped by you",
-                       "ended:archived": "Ended · project archived"}
-LEAD_ACTION_LABELS = {"pause": "Pause", "resume": "Resume", "reset": "Reset & resume", "start": "Start",
-                      "answer": "Answer", "hand_off": "Hand off again", "restart": "Restart"}
-LEAD_LIMIT_WORDS = {"hours": "hours", "turns": "turns", "chats": "chats"}
-LEAD_HOST_POLL_SECONDS = 60  # paused for the model host: re-check it this often (wakeup runner)
-# The lead's wait (lead_workers wait, a blocking ask_user): nothing continues it until it ends
-LEAD_WAIT_UNTIL = ("answer", "user", "time")  # the user's answer / next word / a time
-LEAD_WAIT_NOTE_CHARS = 300  # what the lead waits for, shown as "Waiting for you: <note>"
-LEAD_WAIT_MAX_MINUTES = 10080  # until=time: at most a week ahead
-LEAD_WAIT_HOLD = "the project lead is waiting for the user"  # wakeup reason while it waits (cancelled at the end)
-# project page Goals lines the lead's brief writes (other Goals lines kept)
-LEAD_GOALS_LINES =("Goal (lead brief): ", "Done when (lead brief): ")
+GOAL_LINE_FIELD_CHARS = 120  # remaining / next there
+GOAL_LINE_REASON_CHARS = 500  # checker's reason there
+GOAL_FAILED_ASK_USER = 3  # failed goal turns in a row (each tried twice) on a host that answers: Needs you
+GOAL_FAILED_RETRY_SECONDS = 600  # wait before the next try, doubled per failure
+SHUTDOWN_GRACE_SECONDS = 3  # open requests may still end this long; Docker kills after 10 s (Dockerfile, docker/host-network.yml)
+HELPERS_SAVE_SECONDS = 3  # shutdown: helpers save where they are
+TURNS_SAVE_SECONDS = 2  # shutdown: running answers save what there is
+JOB_RESULT_TRIES = 8  # a background job's output is offered to a failing model this often, spaced like GOAL_FAILED_*
+GOAL_FAILED_RETRY_MAX_SECONDS = 21_600
+GOAL_HOST_POLL_SECONDS = 60  # goal paused for the model host: re-check it this often (wakeup runner)
+# Plan that waits for Start (src/plans/brief.py)
+BRIEF_TEXT_MAX_CHARS = 2000  # goal / done-check / brief field
+BRIEF_LIST_MAX = 10  # items per brief list (scope, constraints, assumptions, risks)
+BRIEF_ITEM_CHARS = 300  # one brief list item
+BRIEF_NOTE_CHARS = 1600  # brief in the [Background] note
+# Guided runs: a review or Restructure as a normal chat (src/projects/guided.py)
+GUIDED_RUN_ORIGIN = "guided"  # wakeup origin of the user's Start / answers / Restart
+GUIDED_HELPERS_SHOWN = 12
+# Why a chat's own work is paused: the one source of these words (banner, run strip, status chips)
+PAUSE_HEADS = {"goal": "Paused by you", "dropped": "Paused: you dropped the plan", "restart": "Paused after a restart",
+               "review": "Paused: no real progress", "model": "Paused: the model's answers fail",
+               "host": "Paused: the model host does not answer", "review_wait": "Waiting for the progress review"}
+PAUSE_DROPPED_REASON = "You dropped the plan. Write what to change, or Continue."
+GUIDED_CONTROL_LABELS = {"running": "Running", "sleeping": "Running", "waiting:question": "Waiting for you",
+                         "waiting:start": "Waiting for you", **{f"paused:{k}": v for k, v in PAUSE_HEADS.items()},
+                         "ended:goal_met": "Ended · goal met",
+                         "ended:stopped": "Ended · stopped by you", "ended:server": "Ended · stopped"}
+LEAD_CHATS_ENDED = "an update made this a normal chat; write a message to go on"
+LEAD_RUNS_ENDED = "an update ended this run; Restart goes on where it was"
+LEAD_BRIEF_LABELS = {"done_when": "Done when", "in_scope": "In scope", "out_scope": "Out of scope",
+                     "constraints": "Constraints", "assumptions": "Assumptions", "risks": "Risks"}
+LEAD_PLAN_STEP = "Carry out the plan, one area after the other"
+# what earlier versions wrote (read by the converter only)
+LEGACY_LEAD_STEP = "Carry out the brief: one step per area, a done-check each (update_steps)"
+LEGACY_LEAD_GOAL, LEGACY_LEAD_DONE = "- Goal (lead brief): ", "- Done when (lead brief): "
+LEGACY_LEAD_SOURCE, LEGACY_LEAD_TITLE = "project_lead", "Project lead: "
+LEGACY_LEAD_START_TITLES = ("Project lead: new removals to approve", "Project lead: review brief ready",
+                            "Project lead: proposal ready")
+GUIDED_ACTION_LABELS = {"pause": "Pause", "resume": "Continue", "start": "Start", "answer": "Answer",
+                        "restart": "Restart"}
 GOAL_FIELD_MAX_CHARS = 300  # update_goal remaining / next / evidence
 GOAL_CHECK_EVIDENCE_CHARS = 12_000  # checker's view of the turn
+GOAL_RECORD_CHARS = 6000  # the server's own count beside it
+GOAL_RECORD_NAMED = 12  # open items named in it, the rest counted
 AUTONOMY_LOG_KEEP_DAYS = 30  # chat_autonomy_log rows
+WAKEUP_KEEP_DAYS = 30  # finished chat_wakeups rows
+HELPER_STEPS_KEEP_DAYS = 90  # transcript of an ended helper
 LOOKOUT_AUTONOMY_CHECK_SECONDS = 300  # Lookout check interval
 LOOKOUT_AUTONOMY_MIN_AGE_SECONDS = 600  # min run age
 LOOKOUT_WATCH_RETRY_SECONDS = 30  # watch preempted by a chat (one-slot host): next try
@@ -3528,6 +3555,11 @@ MCP_MODULE_META_KEY = "module"  # tool _meta key grouping a big server's tools
 MCP_MODULE_NAME_MAX_CHARS = 40
 MCP_MODULE_EXPAND_MAX = 40  # request_tools mcp:<server>:<module> grants up to this many
 MCP_MODULE_LIST_MAX = 40  # tool names per module line in the TOOL CATALOG
+MCP_CHAT_USES = ("needed", "always", "user")  # mcp_servers.chat_use: agent connects it / every chat / only the user
+MCP_LINE_LIST_MAX = 8  # tool names on a connected server's catalog line
+MCP_CONNECT_LIST_MAX = 80  # tool names a connect answers with (tools without a module)
+MCP_PURPOSE_MAX_CHARS = 100
+MCP_PURPOSE_WORDS = 4  # of an untrusted server: words its tool names share
 MCP_CONNECT_TIMEOUT_DEFAULT_S = 20  # setting mcp_connect_timeout_seconds
 # What a stdio MCP server inherits (upper case); anything else goes into its own env field
 MCP_STDIO_BASE_ENV = frozenset({
@@ -3652,8 +3684,7 @@ BASE_TURN_TOOLS = PLAN_TOOLS | frozenset({"ask_user",
                              "propose_plan",
                              "suggest_persona",
                              "ask_lookout",
-                             "update_goal",  # Goal chats only
-                             "lead_workers"})  # Project lead chats only
+                             "update_goal"})
 # use_tool = fixed tools[] entry running granted tools (src/tools/use_tool.py)
 MODEL_SELECTION_BASE_TOOLS = BASE_TURN_TOOLS | {"request_tools", "use_tool"}
 # Tools no switch turns off (agent needs them to talk to the user)
@@ -3669,8 +3700,7 @@ REVIEWER_EXEMPT_ACTIONS = {
     "manage_project": frozenset({"update_main", "recap", "file_to_wiki",
                                  "create", "update_card", "update_section",  # one Undo run each (compose.undo_*)
                                  "link", "tags",  # Link / tags undone by unlink / tags
-                                 "log", "propose_pull",  # Log entry (page history); a proposal waits for the user
-                                 "start_lead"}),  # only ever a card the user starts (draft_cards LeadAdapter)
+                                 "log", "propose_pull"}),  # Log entry (page history); a proposal waits for the user
     "change_task": frozenset({"add", "update", "complete", "wont_do", "reopen", "check_item", "uncheck_item",
                               "delete"}),  # to Trash, restorable
     "organise_tasks": frozenset({"bulk_update", "create_list", "update_list", "update_folder", "delete_folder",
@@ -3949,12 +3979,14 @@ DENIAL_PLAN_CHECK = "plan_check"
 DENIAL_CAUSES = {
     DENIAL_PLAN_CHECK: ("this turn is the plan check: it reads and reports with report_plan_check; a failed "
                         "verdict (passed false) opens the tools for the reopened step(s) in this same turn"),
-    "plan_mode": "Plan mode is on: reads only until the plan is approved",
+    "plan_mode": "this chat is set to Plan: reads only until the plan is approved",
+    "ask": ("this chat is set to Ask, so nothing may be changed; the user can pick another type (Auto, Plan, Goal) "
+            "beside the persona"),
     "tool_switch": "it is switched off in Settings > Agent Tools",
     "privileges": "this user's privileges do not include it",
     "shell_off": "the Shell access button is off for this chat",
     "web_off": "web search is off for this chat (the Web search button, or no search service)",
-    "incognito": "the chat is incognito (no memory, chats or skills)",
+    "incognito": "a private (Nobody) chat has no tools but the web ones, and those only with the Web button on",
     "email_reader": "an email is open in the reader (draft replies with draft_email_reply)",
     "delegated": "this request uses a delegated API token, capped at non-admin tools",
 }
@@ -4028,9 +4060,15 @@ PLAN_OUTSIDE_ADDS_DEFAULT = "direct"
 # Minor plan reword applies directly, else card
 PLAN_MINOR_REWORD_RATIO = 0.8
 PLAN_MINOR_REWORD_ADDED_WORDS = 3
-# Composer Plan control modes (plan_state)
-PLAN_STATES = ("auto", "plan", "autoplan", "goal")
+# What a chat does with the next message (plan_state)
+PLAN_STATES = ("auto", "ask", "plan", "goal", "research")
 PLAN_STATE_DEFAULT = "auto"
+PLAN_APPROVALS = ("ask", "auto")  # who approves a Plan chat's plan: the user / auto-review; none = the approval setting
+LEGACY_PLAN_STATES = {"autoplan": ("plan", "auto")}
+CHAT_TYPE_LABELS = {"auto": "Auto", "ask": "Ask", "plan": "Plan", "goal": "Goal", "research": "Research"}
+PRIVATE_TYPE_REFUSED = {"goal": "nothing of it is saved, so it can't keep working by itself",
+                        "research": "nothing of it is saved, a report would be"}
+CHAT_TYPE_TEXT_CHARS = 4000  # goal / question / request kept with a switch or suggestion
 PLAN_WATCH_FILE = os.path.join(DATA_DIR, "plan_watch.json")  # rail heartbeats, survive restart
 PLAN_WATCH_SECONDS = 90  # no heartbeat = user away
 
@@ -4235,7 +4273,7 @@ QUESTION_STATUSES = ("open", "answered", "dismissed", "closed")  # closed = its 
 QUESTION_SOURCES = ("ask_user", "walk", "rule_check")  # walk: a review page's checks; rule_check: an inactive rule
 QUESTION_ABOUT_KINDS = ("page", "folder", "term", "area")  # what a question is about (chip)
 QUESTION_EXCERPT_CHARS = 600  # quoted snippet, folded on the card
-QUESTION_OPEN_MAX = 20  # open questions per chat / lead run
+QUESTION_OPEN_MAX = 20  # open questions per chat
 QUESTION_ANSWER_CHARS = 8000  # stored answer text
 QUESTION_LIST_MAX = 100  # one list call
 QUESTION_ORIGIN = "question"  # wakeup origin of an answer given outside the asking chat
@@ -4802,7 +4840,7 @@ OWNED_IDENTITY_KINDS = ("not_found", "ambiguous", "trashed", "changed", "unavail
 OWNED_IDENTITY_CANDIDATES_SHOWN = 5  # ids listed in an ambiguous-prefix refusal
 # Manual clean-up runs (src/data/housekeeping_runs.py)
 HOUSEKEEPING_RECORD_ITEMS = 300  # per run
-# Background run step timeline (src/automations/run_steps.py, AutomationRun.steps "items")
+# Background run step timeline (core/run_steps.py, AutomationRun.steps "items")
 RUN_STEP_KINDS = ("stage", "model", "tool", "write", "warn", "error", "note")
 RUN_STEPS_MAX = 400  # per run; later model / tool / note steps only counted
 RUN_STEPS_BAD_EXTRA = 50  # warn / error steps kept past the cap
@@ -4839,7 +4877,7 @@ ORGANISE_CARD_FACT_CHARS = 240  # per fact
 ORGANISE_CARD_NAME_CHARS = 80  # per name
 ORGANISE_CARD_CALL_FAILS = 3  # fail streak ends pass
 # A card that keeps failing rests (not rebuilt) for a while; state per owner
-WIKI_REVIEW_WALK_STEER_DELAY = 2.0  # S; quick walk clicks become one steer to the lead
+WIKI_REVIEW_WALK_STEER_DELAY = 2.0  # S; quick walk clicks become one message to the chat
 MEMORY_FOLD_RUN_TITLE = "Memory: fold into pages"  # A fold run's name in Activity
 ORGANISE_CARD_FAIL_REST = 3  # failures in a row before it rests
 ORGANISE_CARD_FAIL_REST_HOURS = 24
@@ -5179,8 +5217,8 @@ VAULT_INTERNAL_FOLDERS = (VAULT_MEMORY_FOLDER, VAULT_ENTITIES_FOLDER, VAULT_MANU
 # tool-written folders; bare [[Name]] shared with wiki page means wiki page
 VAULT_TOOL_FOLDERS = (VAULT_ENTITIES_FOLDER, VAULT_MEMORY_FOLDER, VAULT_MANUAL_FOLDER,
                       VAULT_PLANS_FOLDER, VAULT_SKILLS_FOLDER)
-# Restructure = a project lead run (knowledge.md "Restructure"); internal folders never move
-PROJECT_KIND_WIKI_STRUCTURE = "wiki_structure"  # projects.kind; one per owner; its lead waits for Start
+# Restructure = a guided run (knowledge.md "Restructure"); internal folders never move
+PROJECT_KIND_WIKI_STRUCTURE = "wiki_structure"  # projects.kind; one per owner; its plan waits for Start
 WIKI_STRUCTURE_PROJECT_NAME = "Wiki structure"
 WIKI_FIXED_FOLDERS = VAULT_INTERNAL_FOLDERS  # never moved, merged or deleted by a restructure run
 WIKI_STRUCTURE_GOAL = (
@@ -5191,10 +5229,14 @@ WIKI_STRUCTURE_GOAL = (
     "worth keeping removed (to Trash), muddled pages rewritten, each area's files beside their notes "
     "(organise_wiki rehome folder=, dry_run first). Rules: Manual/Wiki structure. Read "
     "find_wiki overview first, then ask one round of questions about what you don't understand (unclear "
-    "pages / folders, names you can't place, overlapping areas, what may go); brief = the proposal (moves with "
+    "pages / folders, names you can't place, overlapping areas, what may go); then the plan with its proposal (moves with "
     "a destination for every page that moves, merges, compacts, removes, rewrites, new folders, keep, why).")
 WIKI_STRUCTURE_DONE_WHEN = ("every ordinary page sits in an area folder with an MOC listing it, Inbox/ is "
                             "empty (untrusted pages excepted) and organise_wiki lint shows no broken links")
+# What people see of the run's goal; the texts above go to the model only
+WIKI_STRUCTURE_SHOWN = ("Restructure the wiki: put every page in its area, merge pages about one subject and empty the "
+                        "Inbox.",
+                        "Every page is in an area that lists it, the Inbox is empty and no link is broken.")
 WIKI_OVERVIEW_TOP_PAGES = 5  # most-linked pages named per folder
 WIKI_OVERVIEW_MAX_CHARS = 12_000  # find_wiki overview text
 WIKI_PROPOSAL_FOLDERS_MAX = 80  # brief proposal: new folders
@@ -5206,30 +5248,12 @@ WIKI_PROPOSAL_COMPACTS_MAX = 60  # brief proposal: compact groups (key facts int
 WIKI_PROPOSAL_REMOVES_MAX = 300  # brief proposal: pages to Trash
 WIKI_PROPOSAL_KEEP_MAX = 80  # brief proposal: kept paths
 WIKI_PROPOSAL_ISSUE_PATHS = 40  # paths named per issue
-WIKI_TREE_PAGES_MAX = 5000  # pages in the resulting-tree view (GET .../lead/{rid}/tree)
-# Wiki review slices = project lead runs (knowledge.md "Wiki review"; src/vault/review.py)
-PROJECT_KIND_WIKI_REVIEW = "wiki_review"  # projects.kind; one per slice; its lead waits for Start
+WIKI_TREE_PAGES_MAX = 5000  # pages in the resulting-tree view (GET .../review/run/tree)
+# Wiki review slices = guided runs (knowledge.md "Wiki review"; src/vault/review.py)
+PROJECT_KIND_WIKI_REVIEW = "wiki_review"  # projects.kind; one per slice; its plan waits for Start
 WIKI_REVIEW_SLICE_KINDS = ("folder", "tag", "moc", "entity", "project", "query", "paths", "due")
 WIKI_REVIEW_PROJECT_PREFIX = "Review: "
 WIKI_REVIEW_GOAL = "Review the wiki slice {slice}: every page read, right, in its proper home and marked reviewed"
-REVIEW_TIMELINE_CHECK = (" Timelines too: check each item's Timeline (manage_timeline list) for missing dated "
-                         "events, goals met or missed and deadlines gone stale; what you add or change stays "
-                         "unconfirmed until the user confirms it in the walk.")
-# lead-only how-to; reaches the lead chat with the goal, not the Overview
-WIKI_REVIEW_INSTRUCTIONS = (
-    "How to review: scope first: manage_review pack, read-only research "
-    "workers (lead_workers start research=true) for parts of the slice and for related pages outside it; "
-    "ask one round of questions about what you don't understand; then the brief with slice {topic, goal, "
-    "must, must_not, now, should, gaps, moves}; the user presses Start. "
-    "Then workers per section: move pages / sections in or out (manage_review move_section, organise_wiki "
-    "move / write_wiki merge), fix links and the MOC, files beside their notes (organise_wiki rehome paths=), fill gaps "
-    "from the user's answers, mark each page "
-    "(manage_review mark). Facts too: during scoping store each page's checks (manage_review checks: "
-    "unconfirmed {?claims?} first, then claims you doubt, contradictions, gaps, placement doubts); after Start "
-    "walk the pages with the user (manage_review walk), asking each page's questions, then confirm / correct "
-    "(a correction offers the same fix across the wiki for the user to batch-confirm). "
-    "Close: manage_review close (saves the area's expects on its MOC); the run is done only after it."
-    + REVIEW_TIMELINE_CHECK)
 WIKI_REVIEW_DONE_WHEN = ("every page of the slice is reviewed (or marked as needing more, with a note) and walked "
                          "with you, the brief's musts hold and links resolve")
 WIKI_REVIEW_SLICE_MAX = 200  # pages in one slice
@@ -5246,7 +5270,8 @@ WIKI_REVIEW_SOURCE_EXCERPT_CHARS = 600  # "source now" excerpt in the pack
 WIKI_REVIEW_SOURCE_PARALLEL = 3  # re-reads at once
 WIKI_REVIEW_PACK_CLAIMS = 12  # unconfirmed claims listed per page in the pack
 WIKI_REVIEW_CHECK_KINDS = ("unconfirmed", "doubt", "contradiction", "gap", "placement")  # walk check kinds
-WIKI_REVIEW_WALK_STATUSES = ("pending", "checking", "checked", "skipped")
+# later: left with an open question, to come back to
+WIKI_REVIEW_WALK_STATUSES = ("pending", "checking", "checked", "skipped", "later")
 WIKI_REVIEW_CHECKS_MAX = 20  # stored checks per page
 WIKI_REVIEW_CHECK_CHARS = 400  # per check text / question
 WIKI_REVIEW_RIPPLE_CANDIDATES = 30  # pages a correction's ripple search returns
@@ -5255,7 +5280,7 @@ WIKI_REVIEW_RIPPLE_ROWS = 40  # rows in one ripple batch
 WIKI_REVIEW_RIPPLE_KEEP = 20  # ripple batches kept per review (newest)
 WIKI_REVIEW_RIPPLE_TEXT_CHARS = 2000  # before / after per ripple row
 # List reviews (knowledge.md "List reviews"; src/projects/review_lists.py): the wiki walk over other lists;
-# one project kind per list, same lead / walk / Start machinery
+# one project kind per list, same walk / Start machinery
 REVIEW_LISTS = ("wiki", "memories", "entities", "rules", "skills", "projects")
 REVIEW_PROJECT_KINDS = {"wiki": PROJECT_KIND_WIKI_REVIEW, "memories": "memory_review",
                         "entities": "entity_review", "rules": "rules_review", "skills": "skill_review",
@@ -5291,36 +5316,18 @@ REVIEW_PROJECT_TASKS = 8  # open tasks shown there
 REVIEW_STALE_MONTHS_DEFAULT = 6  # "not reviewed in N months" filter default
 REVIEW_LINES_FM_KEY = "line_reviews"  # rules / project page frontmatter: ["<line hash>:<YYYY-MM-DD>", ...]
 REVIEW_ITEM_TEXT_CHARS = 4000  # item text in the walk view / pack
+REVIEW_LINE_SAME_RATIO = 0.5  # a rule line edited since its ref was given: this alike or more = the same line
 REVIEW_LIST_GOAL = "Review the {list} {slice}: every item read with you, right, complete and marked reviewed"
 REVIEW_LIST_DONE_WHEN = "every item of the slice is reviewed (or marked as needing more) and walked with you"
+REVIEW_SELF_WALK_REFUSED = ("The user moves this walk in the Review tab; only go=view here. Carry out their answers, then end the "
+                            "turn: they wake you, and the run ends by itself when the user reaches the end.")
 REVIEW_SELF_WALK_GOAL = "Go through {slice} with you, one at a time, and carry your answers into each {noun}"
 REVIEW_SELF_WALK_DONE_WHEN = "you reached the end of the walk and every answer you gave is carried out"
-REVIEW_LIST_INSTRUCTIONS = {
-    "memories": ("Items are memory atoms (mem:<id>) and rule / preference lines (line:<page>#<hash>). Fix with "
-                 "manage_memory (edit / fold / delete) or write_wiki edit on the line's page."),
-    "entities": ("Items are entity pages. Fix with entity_facts (add_fact / edit_fact / remove_fact / move_fact (misfiled) / add_alias / remove_alias), change_entity (update) or link_entities (relate); a "
-                 "gap the user can't fill now goes in mark todo." + REVIEW_TIMELINE_CHECK),
-    "rules": ("Items are rule / preference lines (line:<page>#<hash>) on the Rules page and project pages. Ask "
-              "whether each still holds, is a rule (must) or a preference (default), and is scoped right; fix "
-              "with write_wiki edit on its page; never drop a rule without the user's yes."),
-    "skills": ("Items are skills (skill:<name>). Read each with the user: still needed, steps right, pitfalls "
-               "missing; fix with manage_skills; one that duplicates another: ask, then merge or bin."),
-    "projects": ("Items are projects (project:<id>). The user goes through them alone, one at a time, and edits the "
-                 "card on the page; each project's questions are already on it. You are woken by their answers. "
-                 "Carry each answer into that project (manage_project with its id: update_card, update_main, log; "
-                 "change_task for a next step) and only what the answer says; last progress is set only when the "
-                 "user says there was some. Then end the turn: no brief, no plan, no workers, no Start, no "
-                 "questions of your own unless an answer can't be carried out as it stands. Never move the walk or "
-                 "mark a project: the user's Next does that."),
-}
-REVIEW_LIST_NOTE = (
-    "{label} review of slice {slice}: scoping = manage_review pack (the items, their review state) plus your own "
-    "reads; read-only research workers only before Start. One question round, then the brief (slice {{topic, "
-    "goal, must, now, should, gaps}}); the user presses Start. Store each item's checks (manage_review checks "
-    "path=<item ref>: doubts, contradictions, gaps such as missing facts, wrong kind or scope). After Start walk "
-    "the items with the user (manage_review walk go=start): an item's open checks are its questions (one card); "
-    "their answers wake you; fix with the normal tools (wiki, entities, memories, skills all allowed), then "
-    "manage_review mark path=<item ref> (moves on). Close: manage_review close, then report. {how}")
+# shown to people; {name} = the slice, {nouns} = pages / memories / ...
+REVIEW_SHOWN = ("Review {name}: go through its {nouns} one by one.",
+                "You went through every {noun}, and your answers are worked in.")
+REVIEW_LIST_NOUNS_MANY = {"wiki": "pages", "memories": "memories", "entities": "entities", "rules": "lines",
+                          "skills": "skills", "projects": "projects"}
 # no-loss check of wiki rewrites (src/vault/keep_facts.py)
 KEEP_FACTS_OLD_MAX_CHARS = 80_000  # old text the model pass reads (more: anchors only)
 KEEP_FACTS_REPLY_TOKENS = 1500  # model pass reply
@@ -5333,11 +5340,12 @@ ORGANISE_CONSOLIDATE_GROUP_CHARS = 40_000  # page text per group the model rewri
 ORGANISE_CONSOLIDATE_REPLY_TOKENS = 12_000
 # Nightly Inbox filing (src/organise/inbox_filing.py)
 ORGANISE_INBOX_BATCH = 15  # pages per model call
-ORGANISE_INBOX_LINE_CHARS = 300  # first lines per page in the prompt
+ORGANISE_INBOX_PAGE_CHARS = 6000  # of a page in the prompt; longer = filed only, never dropped
+ORGANISE_INBOX_BATCH_CHARS = 24000  # pages per model call
 ORGANISE_INBOX_NEW_FOLDERS = 2  # new folders one night may make
 ORGANISE_INBOX_FOLDERS_LISTED = 60  # folders (+ MOC outline) in the prompt
 ORGANISE_INBOX_EXPECTS_CHARS = 120  # per MOC expects item in the prompt
-ORGANISE_INBOX_REPLY_TOKENS = 1600  # per call
+ORGANISE_INBOX_REPLY_TOKENS = 3000  # per call
 # Settings > Data: versioned zip export/import, reset (backup, then purge)
 DATA_EXPORT_FORMAT = "outis-data"  # manifest "format"
 DATA_EXPORT_VERSION = 1  # import refuses newer
@@ -5372,6 +5380,8 @@ FIRST_TOKEN_TIMEOUT_MAX_SECONDS = 600
 TTS_CACHE_MAX_MB_LIMIT = 100_000
 # Notification channels + sources (src/notify/notifications.py)
 NOTIFY_CHANNELS = ("browser", "app", "email", "webhook")
+# what a notice of an incognito chat keeps of its ``data``: ids and flags, no words
+NOTIFY_PRIVATE_DATA_KEYS = ("chat_id", "approval_id", "question_id", "message_id", "expires_at", "silent", "source")
 NOTIFY_SOURCES = {
     "reminders": "Task reminders",
     "automation_results": "Automation results (delivery: Notify me)",
@@ -5385,16 +5395,15 @@ NOTIFY_SOURCES = {
     "system_review": "Lookout system review finished",
     "system_status": "System status changed (services, backups, disk, sandbox)",
     "trust_review": "Trust: outside content flagged by triage, or new memories to check (triage off)",
-    "plan_changes": "A plan change waits for your OK while you are away",
+    "plan_changes": "A plan change waits for your approval while you are away",
     "background_work": "Continuations and helpers: a card waiting for you, finished, failed or stopped",
-    "goal": "Chat goals: met, ended at a limit or stopped",
-    "project_lead": "Project leads: questions waiting on you, run ended",
+    "goal": "Chat goals and reviews: met, stopped or a question waiting for you",
     # Only while chat not open anywhere
     "turn_done": "A chat turn finished while no app or tab had the chat open",
     "waiting_for_you": "An approval, question or plan waiting while no app or tab had the chat open",
     "queue": "Chat queue: what the queued chats did, once the queue is through (or at the digest time)",
     "vault": "Keys: a value shown or copied, a wrong unlock password or a lock, an entry proposed",
-    "entity_questions": "Entity questions waiting on you",
+    "entity_questions": "Entity questions waiting for you",
     "item_questions": "Questions about your memories and wiki pages",
     "messages": "Messages Outis sends you from a chat (automation messages notify as automation results)",
     "forge": "Git forge: CI failing on a default branch, security findings in a repo's dependencies",
@@ -5405,10 +5414,10 @@ NOTIFY_SECURITY_SOURCES = ("vault", "system_status", "trust_review")
 APP_NOTIFY_CHANNELS = (
     ("security", "Security", "Keys use, system status and Trust triage flags", True),
     ("turns", "Chat turns", "A chat turn finished while the app was closed", False),
-    ("approvals", "Approvals", "A tool call waits for your OK", True),
+    ("approvals", "Approvals", "A tool call waits for your approval", True),
     ("questions", "Questions", "The agent asked you something", True),
     ("plan_changes", "Plan changes", "A plan change waits for you", False),
-    ("helpers", "Helpers and continuations", "Helpers, goals and project leads: finished, failed or stopped", False),
+    ("helpers", "Helpers and continuations", "Helpers and goals: finished, failed or stopped", False),
     ("automations", "Automations", "Automation results and failures", False),
     ("email", "Email", "New and urgent email", True),
     ("reminders", "Task reminders", "Reminders for your tasks", True),
@@ -5421,7 +5430,7 @@ NOTIFY_SOURCE_CHANNELS = {
     "approvals": "approvals", "research_done": "other", "urgent_email": "email", "new_email": "email",
     "mail_calendar": "email",
     "system_review": "other", "system_status": "security", "trust_review": "security",
-    "plan_changes": "plan_changes", "background_work": "helpers", "goal": "helpers", "project_lead": "helpers",
+    "plan_changes": "plan_changes", "background_work": "helpers", "goal": "helpers",
     "turn_done": "turns", "waiting_for_you": "approvals", "queue": "turns", "vault": "security",
     "entity_questions": "questions", "item_questions": "questions", "messages": "messages",
     "forge": "other",  # src/integrations/forge_watch.py
@@ -5609,9 +5618,14 @@ QUALITY_NOTES_KEEP = 100  # per owner, oldest dropped
 APP_LOG_FILE = os.path.join(DATA_DIR, "logs", "app.log")  # app.py RotatingFileHandler path
 # Stop wait for cancelled run to save
 CHAT_STOP_SAVE_WAIT_SECONDS = 5.0
+# End of the hold reason the reviewer reads for a tool with effects; cards show plain words instead
+TOOL_REVIEW_ASK = "judge it against what the user's own request asks for"
+# Ids clients give their messages, so one is never taken twice (src/chat/received.py)
+CLIENT_MESSAGE_ID_CHARS = 64
+CLIENT_MESSAGE_IDS_KEPT = 1000
 # Detached run sends `turn_status` after N idle seconds (src/agent/turn_status.py)
 TURN_STATUS_HEARTBEAT_SECONDS = 10.0
-# Live model phrase on the status line (src/models/live_status.py)
+# Live model phrase on the status line (src/agent/live_status.py)
 TURN_STATUS_PUSH_MIN_SECONDS = 1.0  # same-state updates pushed at most this often
 NINFER_SLOTS_POLL_SECONDS = 2.0  # /slots while a request waits for a lane; one poller per host
 NINFER_ADMIT_GRACE_SECONDS = 0.8  # no prompt_progress this long after the start chunk = queued
@@ -5632,7 +5646,7 @@ MODEL_PURPOSE_HOLDER_WORDS = {
     "chat_plain": "another chat", "chat": "another chat", "lookout": "Lookout",
     "compaction": "chat compaction", "reviewer": "the tool reviewer", "plan_review": "the plan reviewer",
     "goal_check": "a goal check", "teacher": "the teacher model", "helper": "a helper",
-    "project_lead": "a project lead", "research": "Research", "automation": "an automation",
+    "research": "Research", "automation": "an automation",
     "memory": "memory upkeep", "memory_extraction": "memory upkeep", "memory_dedupe": "memory upkeep",
     "skills": "skill upkeep", "skill_extraction": "skill upkeep", "skill_check": "skill upkeep",
     "organise": "Organise", "vault": "Notes", "title": "chat titles", "mail": "Mail",
@@ -5644,6 +5658,7 @@ MODEL_PURPOSE_HOLDER_WORDS = {
 # (append-only replay, reasoning_effort.replay_thinking); elsewhere thinking is never sent back
 THINKING_REPLAY_PROVIDERS = frozenset({"local", "openai-compatible", "deepseek", "ollama-v1"})
 # Every agent turn saved as sent, replayed append-only (src/models/ninfer_wire.py)
+SAID_ONCE_KEY = "_said_once"  # on a context row: what it says in short (src/agent/context/said_once.py)
 NINFER_WIRE_KEY = "ninfer_wire"
 NINFER_WIRE_MAX_CHARS = 1_000_000  # a turn over it replays as the trail (prefix miss from that turn on)
 NINFER_WIRE_VERSION = 3  # append-only (late context, thinking kept as sent)
@@ -5716,7 +5731,7 @@ RETIRED_BUILTIN_ACTIONS = {
     "mark_email_boundaries": None,
     "cookbook_serve": None,
     "shopping_list": None,
-    "notebook_structure": None,  # Structure wizard -> Restructure (a project lead run)
+    "notebook_structure": None,  # Structure wizard -> Restructure (a guided run)
 }
 
 # Outis wire names + legacy forms accepted on read
@@ -5898,29 +5913,40 @@ OPEN_ITEMS_QUESTION_SOURCE = "wiki_item"  # question cards of @me wiki questions
 # ── Status records ── One server record per running thing; clients draw `label` and never build their own
 # words.
 STATUS_KINDS = ("chat_turn", "helper", "wakeup", "bg_job", "queue_item", "goal", "plan",
-                "research", "automation_run", "lead_run", "lookout_review")
+                "research", "automation_run", "lookout_review")
 STATUS_STATES = ("queued", "preparing", "running", "waiting", "waiting_you", "paused",
                  "idle", "done", "failed", "stopped")
 STATUS_LIVE_STATES = ("queued", "preparing", "running", "waiting", "waiting_you", "paused")
 STATUS_TERMINAL_STATES = ("done", "failed", "stopped")
 STATUS_REASONS = ("approval", "answer", "plan", "card", "host", "cache", "model", "limit", "user", "restart",
-                  "workers", "next_turn", "time", "idle", "verify", "claim", "")
+                  "next_turn", "time", "idle", "verify", "claim", "review", "review_wait", "main", "goal",
+                  "dropped", "helpers", "you", "")
 STATUS_SOURCES = ("facts", "model")
 # "<state>" or "<state>:<reason>"; "{when}" = the wakeup's trigger in words ("at 14:05", "after this turn")
 STATUS_LABELS = {"queued": "Queued", "preparing": "Preparing", "running": "Running", "waiting": "Waiting",
                  "waiting_you": "Waiting for you",
                  "waiting_you:approval": "Waiting for your approval", "waiting_you:answer": "Waiting for your answer",
-                 "waiting_you:plan": "Waiting for your plan decision", "waiting_you:card": "Waiting for you",
+                 "waiting_you:plan": "Waiting for your Start", "waiting_you:card": "Waiting for you",
                  "waiting:host": "Waiting for the model host", "waiting:cache": "Waiting for the model cache",
-                 "waiting:model": "Loading the model", "waiting:workers": "Waiting for its workers",
-                 "waiting:next_turn": "Continues by itself", "waiting:time": "Continues {when}",
+                 "waiting:model": "Loading the model",
+                 "waiting:next_turn": "Continues by itself",
+                 "waiting:helpers": "Waiting for its helpers", "waiting:you": "Waiting for you",
+                "waiting:time": "Continues {when}",
                  "running:verify": "Checking the result", "running:claim": "Checking the claim",
-                 "paused": "Paused", "paused:restart": "Paused after restart", "paused:user": "Paused",
-                 "paused:answer": "Waiting for you",
+                 "paused": "Paused", **{f"paused:{k}": v for k, v in PAUSE_HEADS.items()}, "paused:user": "Paused",
+                 "paused:answer": "Waiting for you", "paused:main": "Waiting for the main agent",
+                 "paused:goal": "Paused with the goal",
+                 "waiting_you:review": "Waiting for you: no real progress",
                  "paused:limit": "Paused at a limit", "idle": "Not running",
                  "done": "Done", "failed": "Failed", "stopped": "Stopped"}
-STATUS_ACTIONS = {"stop": "Stop", "cancel": "Cancel", "answer": "Answer", "resume": "Resume",
-                  "open": "Open", "run_anyway": "Run anyway", "pause": "Pause"}  # lead keeps LEAD_ACTION_LABELS
+PAUSED_WORK_WORDS = {"goal_wait": "{who} waits for you",
+                     "review": "{who} is paused: no real progress",
+                     "model": "{who} is stuck: the model's answers fail",
+                     "review_wait": "{who} waits: its progress review gets no answer",
+                     "restart": "Paused after a restart: {who}",
+                     "dropped": "{who} is paused: you dropped the plan"}  # Needs you, by pause kind
+STATUS_ACTIONS = {"stop": "Stop", "cancel": "Cancel", "answer": "Answer", "resume": "Continue",
+                  "open": "Open", "run_anyway": "Run anyway", "pause": "Pause"}
 STATUS_MODEL_MARK = "agent reports"  # prefix of a progress entry the model reported (source "model")
 STATUS_PLAN_MODEL_MARK = "ticked by the agent"
 STATUS_RESEARCH_PHASE_LABELS = {"probing": "Checking the model", "planning": "Planning", "searching": "Searching",
@@ -5962,7 +5988,8 @@ STATUS_QUEUE_KIND_WORDS = {"new": "New chat", "followup": "Follow-up"}  # queue_
 CHAT_ARCHIVED_REASON = "the chat is archived"
 CHAT_TRASHED_REASON = "the chat is in the Trash"
 PROJECT_ARCHIVED_REASON = "the chat's project is archived"  # words autonomy / chat_queue use
-LIFECYCLE_HOLD_REASONS = (CHAT_ARCHIVED_REASON, CHAT_TRASHED_REASON, PROJECT_ARCHIVED_REASON)  # hold, never cancel
+PROJECT_TRASHED_REASON = "the chat's project is in the Trash"
+LIFECYCLE_HOLD_REASONS = (CHAT_ARCHIVED_REASON, CHAT_TRASHED_REASON, PROJECT_ARCHIVED_REASON, PROJECT_TRASHED_REASON)  # hold, never cancel
 LIFECYCLE_KEEP_SOURCES = ("memory_conflicts", "entity_questions", "item_questions", "relook_questions",
                           "vault_proposals", "rules_size", "wiki_items", "review_proposals",
                           "automation_results", "held_automation_calls", "task_conflicts", "email_sends",
@@ -5975,7 +6002,6 @@ ARCHIVE_KIND_LABELS = {"chats": "Chats", "projects": "Projects", "research": "Re
 ARCHIVE_LIST_MAX = 200
 PURGED_CHAT_REASON = "the chat was deleted"
 PURGED_PROJECT_REASON = "the project was deleted"
-PROJECT_TRASHED_REASON = "the project was moved to the Trash"
 LIST_KIT_SEARCH_DEBOUNCE_MS = 150  # client-side search
 LIST_KIT_SERVER_SEARCH_DEBOUNCE_MS = 250  # server search
 LIST_KIT_PAGE_SIZE = 50  # rows per page when a list pages from the server
@@ -6010,16 +6036,16 @@ ITEM_READ_TALK_TIMEOUT = 180.0
 ITEM_READ_STEPS_MAX = 12  # read steps kept on a Tell / Ask exchange
 SEEN_LISTS = ("needs_you", "activity", "chats", "entities", "trust_new")
 SEEN_SNAPSHOT_CHARS = 2000  # stored snap JSON per item (longest text fields clipped first)
-SEEN_MARK_ALL_MAX = 2000  # items one Mark all seen stores (newest first)
+SEEN_MARK_ALL_MAX = 2000  # items one Mark all read stores (newest first)
 SEEN_DIFF_LINES = 200  # unified diff lines per long text field
-SEEN_UNDO_KEEP = 200  # Mark all seen undo tokens kept in memory (oldest dropped)
+SEEN_UNDO_KEEP = 200  # Mark all read undo tokens kept in memory (oldest dropped)
 DECIDE_LATER_SECONDS = 3 * 86400  # one snooze length for every decision kind
 DECIDE_LATER_LABEL = "Decide later"
 DECISION_STALE_TEXT = "Already changed"  # StaleDecision default message (HTTP 409 code "stale")
 DECISION_STALE_CODE = "stale"
 # kept Needs-you sources (decisions only), list order
 NEEDS_YOU_DECISION_SOURCES = ("memory_conflicts", "tool_approvals", "plan_cards", "plan_changes", "draft_cards",
-                              "wiki_rewrites", "review_proposals", "lookout_cards", "questions", "lead_questions",
+                              "wiki_rewrites", "review_proposals", "lookout_cards", "questions", "paused_work",
                               "project_pulls", "project_purges", "held_automation_calls", "mcp_held", "research_waiting", "task_conflicts", "email_sends",
                               "mail_calendar_changes",
                               "review_cards", "relook_questions", "vault_proposals", "entity_questions",
@@ -6028,7 +6054,7 @@ NOTIFY_SOURCES["projects"] = "Projects: an archived project goes to the Trash so
 NOTIFY_SOURCE_CHANNELS["projects"] = "other"
 ENTITY_CHECK_ROLLUP_MIN = 3  # an entity with this many "Is this right?" cards = one Needs-you row
 ENTITY_QUESTION_STALE = "stale"  # entity question closed: its subject changed or went
-ACTIVITY_EVENT_KINDS = ("helper", "goal", "plan", "research", "lead_run",
+ACTIVITY_EVENT_KINDS = ("helper", "goal", "plan", "research",
                         "mcp",  # Trusted MCP calls run unattended / held (src/mcp_host/held.py)
                         "issues")  # Project issue sync (src/integrations/forge_issues_sync.py)
 ACTIVITY_EVENT_STATES = ("done", "failed", "stopped", "met", "limit", "held",
@@ -6155,7 +6181,7 @@ WINDOW_TIDY_ACTIONS = {"memory": "memory_tidy", "wiki": "wiki_tidy",
 # windows whose Tidy is one existing action: (step label, help)
 WINDOW_TIDY_SINGLE_STEPS = {"skills": ("Audit skills", "Test every skill, then publish it or move it to draft"),
                             "research": ("Old research", "Condense, archive or delete old unpinned research")}
-# review lists whose lead checks each item's Timeline (manage_timeline offered with manage_review)
+# review lists whose agent checks each item's Timeline (manage_timeline offered with manage_review)
 REVIEW_TIMELINE_LISTS = ("wiki", "entities")
 REVIEW_MODES = {"wiki": ("walk", "restructure"), "skills": ("walk", "updates")}  # others: walk only
 LIST_KIT_MATCH_MAX = BULK_TIDY_MAX_ITEMS  # "Select all matching" picks at most this many (one bulk call)
@@ -6193,17 +6219,6 @@ RESEARCH_QUEUE_MAX_ITEMS = 50  # items per "Run queued one by one"
 REVIEW_QUESTIONS_MAX = 10  # questions on one batched walk card (<= ASK_USER_MAX_QUESTIONS)
 REVIEW_LIST_NOUNS_PLURAL = {"wiki": "pages", "memories": "memories", "entities": "entities", "rules": "lines",
                             "skills": "skills", "projects": "projects"}
-REVIEW_BATCH_RULE = (
-    " Batch as appropriate: manage_review walk go=ask paths=[refs] puts the open checks of several items on one "
-    "card (at most " + str(REVIEW_QUESTIONS_MAX) + " questions; each question names its item). Group items "
-    "answered quickly together (same kind, same decision, yes / no confirmations; several short or simple pages, "
-    "entities, memories or skills on one card); keep long pages and complex or high-impact "
-    "ones (merges, deletions, moves, restructures) on their own card or in small groups. Answers come back per "
-    "question with its item: fix each answered item and mark it (manage_review mark path=<ref>); a skipped "
-    "question leaves its item pending, asked again when the walk reaches it.")
-WIKI_REVIEW_INSTRUCTIONS = WIKI_REVIEW_INSTRUCTIONS + REVIEW_BATCH_RULE
-REVIEW_LIST_INSTRUCTIONS = {k: v if k in REVIEW_SELF_WALK_LISTS else v + REVIEW_BATCH_RULE
-                            for k, v in REVIEW_LIST_INSTRUCTIONS.items()}  # note's {how} too
 SEEN_KNOWLEDGE_LISTS = ("memory", "wiki", "documents", "skills")  # seen lists; key = the window's live area
 SEEN_LISTS = SEEN_LISTS + SEEN_KNOWLEDGE_LISTS
 SEEN_OWN_AUTHORS = ("user", "external")  # vault history authors = your own write (seen as written)
@@ -6586,6 +6601,17 @@ CUTOUT_AIM_CLIPS = ("reach", "point", "give")
 CUTOUT_AIM_IN = 0.45
 CUTOUT_AIM_BEND_MAX_DEG = 35.0
 CUTOUT_AIM_CROUCH_MAX = 0.3
+CUTOUT_LUNGE_TOUCH_SECONDS = 0.08  # a lunge with gap "touch" meets its target at least this long
+CUTOUT_LUNGE_PRESS_SHARE = 0.12  # ... pressing into it at most this share of the smaller one's height
+CUTOUT_AIM_LEAN_MAX_DEG = 75.0  # a reach stopping short of a lower target pitches the whole trunk forward at most this
+CUTOUT_AIM_LEAN_STEPS = 8  # ... tried in this many steps, then halved half as often
+CUTOUT_AIM_LEAN_OK_PX = 1.0  # ... until the end lands this near
+CUTOUT_AIM_LEAN_LOW = 0.03  # ... belly and head at most this share of the height under the ground line
+CUTOUT_AIM_SHIFT_MAX = 0.15  # ... and the body's weight moves over the standing feet at most this share of the height
+CUTOUT_AIM_SHIFT_SLIP_PX = 0.25  # ... a leg already short of its spot gets at most this much shorter
+CUTOUT_AIM_SNOUT_PAST = 2.0  # a head this many front leg reaches ahead of the shoulder hides what the paw touches
+CUTOUT_AIM_STAND_NEAR = 0.04  # share of the height: a foot this near the ground stands, once the body has stopped
+CUTOUT_AIM_TRUNK_MAX_DEG = 70.0  # an elephant's trunk part bends at most this from its clip's pose
 CUTOUT_AIM_KNEEL_MAX = 0.5  # A reach to the ground ({"ground": true}) may lower the hips this x height, a knee down to the ground
 CUTOUT_AIM_TORSO = ("hips", "spine", "chest")  # Torso parts (an embrace stands with these touching)
 CUTOUT_THROW_AHEAD_MAX = 6.0  # Release {"to": {"ahead": n}}: lands at most n x the thrower's height ahead
@@ -6597,6 +6623,10 @@ CUTOUT_AIM_HANDOFF_CLEAR = 0.08  # And their heads this share of the shorter hei
 CUTOUT_AIM_HANDOFF_REACH = 0.95  # ... while both hands still meet (arms at most this share out)
 CUTOUT_AIM_CCD_PASSES = 12  # Was 4 (stopped short from a clip's pose); ends early once there
 CUTOUT_AIM_MISS_PX = 4.0  # a reach ending further than this (rig px x scale) from its target: not met
+CUTOUT_WALK_HIGH_SHARE = 0.25  # a walk to a part this far (of the walker) above its ground: a note that it stays down
+CUTOUT_HIDE_PAD = 0.05  # a body hidden behind a thing stands this far (of its width) inside the edge
+CUTOUT_LOOK_OUT_PAD = 0.1  # ... and looks out with its face this far (of its width) past the edge
+CUTOUT_HIDE_ROWS = (0.2, 0.8)  # ... the edge between these shares of its height (a worktop hangs over, corners are round)
 CUTOUT_AIM_LOW_SHARE = 0.7  # A miss mostly downward (target below the tip): raise it, not stand nearer
 CUTOUT_AIM_STAND_STEPS = 8  # Gap "reach": bisection steps to where the solver lands the reach
 CUTOUT_AIM_STAND_MARGIN = 0.5  # A walk to reach stands where the rest-pose reach lands within this share of the miss limit
@@ -6619,7 +6649,15 @@ CUTOUT_AIM_CYCLES = {
     "wave": {"path": "line", "axis": "x", "size": 0.12, "period": 0.5},
 }
 CUTOUT_AIM_CYCLE_PATHS = ("none", "outline", "tap", "circle", "line")
-CUTOUT_AIM_CYCLE_NUMBERS = {"span": (0.0, 2.0), "lift": (0.0, 1.0), "size": (0.0, 1.0), "period": (0.1, 10.0)}
+CUTOUT_AIM_CYCLE_NUMBERS = {"span": (0.0, 2.0), "lift": (0.0, 1.0), "size": (0.0, 1.0), "period": (0.1, 10.0),
+                            "swing": (0.0, 180.0)}
+CUTOUT_FACE_POINTS = ("brow", "ear")  # a clip's hand ``to``: spots on any head, reached by the hand itself
+CUTOUT_FACE_EAR_BACK = 0.33  # no ear part: this share of the head's width from its back
+CUTOUT_FACE_BROW_UP = 0.06  # the brow this share of the head's height over the eye
+CUTOUT_FACE_SHRUG_MAX = 0.1  # an arm too short for them: the shoulder moves at most this share of the height
+CUTOUT_TIP_SWING_DEG = 60.0  # a tap with a held thing's tip turns it back this far at the top
+CUTOUT_TIP_BACK_SHARE = 0.65  # ... raised over this share of the period, down in the rest
+CUTOUT_TIP_ANGLE_MAX = 80.0  # a tool in line with the arm: at most this steep
 CUTOUT_AIM_RAISES = ("up", "front", "back")  # reach to {"raise": up | back}: the rig's own raised arm (aim.raise_rel)
 CUTOUT_AIM_RAISE_REACH = 0.995  # ... the arm this share of its reach (straight: a bent elbow swings over the face)
 CUTOUT_AIM_RAISE_STEP_DEG = 5.0  # ... angles tried outward from straight up in these steps
@@ -6628,6 +6666,7 @@ CUTOUT_AIM_RAISE_BACK_DEG = 40.0  # ... back: from this far behind straight up (
 CUTOUT_AIM_MEET_CLEAR = 1.5  # Meeting palms this x the hand size off both heads (both hands beside the faces)
 CUTOUT_AIM_CYCLE_MIN_TRAVEL = 0.2  # a contact cycle's end travels at least this share of the actor's head height
 CUTOUT_AIM_CYCLE_MAX_GAIN = 4.0  # ... engine-default amplitudes lifted at most this x to get there
+CUTOUT_AIM_CYCLE_REACH_MAX = 0.4  # ... or to this share of the limb's reach where that is more (a short arm)
 CUTOUT_AIM_CYCLE_SLACK = 0.8  # measured travel under this x the minimum = not met (the body could not follow)
 CUTOUT_AIM_LIFTED_SHARE = 0.05  # a tap frame lifted past this share of its lift is not a contact frame
 CUTOUT_AIM_CYCLE_HEAD_SHARE = 0.25  # no head drawn: its height taken as this share of the body's
@@ -6651,16 +6690,55 @@ VERB_PARAMS = {"repeats": None, "pace": None, "hand": None, "height": None, "tim
 VERB_CALL_KEYS = ("who", "do", "to", "what", "start", "wait", "length", "say", "expression", "facing", "speed",
                   "caption")  # a verb beat takes these + its params
 VERB_STRIP_FRAMES = 6  # review strip: stills per body plan row
-VERB_STRIP_TILE_PX = 150  # ... each still this tall (the whole cast cropped, one crop per row)
+VERB_STRIP_TILE_PX = (180, 320)  # ... each still this tall (one crop per row: the cast, or the acting bodies), up to
+VERB_STRIP_ACTOR_PX = 100  # ... the second where the actor would be under this
+VERB_STRIP_WIDTH = 1800  # px: a row's stills wrap past this width
+VERB_STRIP_ACTOR_MIN = 0.5  # an actor under this share of the cast's height: cropped to the acting bodies ...
+VERB_STRIP_ACTOR_PAD = 0.35  # ... with this share of their height free round them
+VERB_STRIP_PARTNER_MAX = 4.0  # ... an acting partner over this many times the actor's size is cut too
+VERB_STRIP_DRAFT_PX = 8.0  # stage px: the draft that finds drops and bubbles past the rigs is this coarse (ink too)
+VERB_CHECK_CORES = 0.5  # asset_tool.py verbs / verb-save: rows and packs checked at once, share of the cores (--jobs)
+VERB_CHECK_WORKERS_MAX = 16
+VERB_CAST = (("short-legged", "legs", -1), ("long-bodied", "trunk", 1), ("long-tailed", "tail", 1),
+             ("big-headed", "head", 1), ("very small", "cm", -1))  # verbs --cast: the library's extreme per body plan
+VERB_CAST_APART = 1.2  # ... that far off the kind's median, else the trait is left out
+VERB_CAST_MIN_CM = 5.0  # ... very small: not under this (nothing real-size is in its reach)
 VERB_OVERLAP_SHARE = 0.6  # Two bodies drawn over each other past this share of the smaller
 # one (two hand glyphs stacked) = a verb check line
+VERB_HIDDEN_MAX = 0.05  # a step's hide.hidden: at most this share of the body still shows past the thing
+VERB_SHOWN_MIN = 0.1  # ... hide.shown: at least this share shows
+VERB_STRIP_PAD = 0.05  # strip stage: room round the cast (share of its longer side; line width, shadow)
+VERB_STRIP_MAX_SIDE = 1920  # px: longest side of one strip still
 VERB_GRIP_SLACK = 1.5  # a held thing's outline may sit this x CUTOUT_AIM_MISS_PX off the grip point (outline ink)
 VERB_DEMO_ACTORS = {"biped": "person", "quadruped": "dog", "bird": "bird", "fish": "fish", "snake": "snake",
                     "hand": "waving_hand"}  # review cast: the actor per body plan (asset_tool.py verbs --item: another)
-VERB_DEMO_AT = (200, 430, 330)  # review stage x: actor, target / partner, prop (640 x 360)
+VERB_DEMO_AT = (200, 430, 330)  # review stage x: actor, target / partner, prop (640 x 360); the last two further
+# off where the actor could not reach out in front of itself
 VERB_DEMO_FPS = 12
+VERB_DEMO_STAGE = (640, 360)
+VERB_DEMO_RUN_UP = 3.0  # a verb that rushes at its target / fetches: this many body lengths free before it
+VERB_EYES_COVERED = 0.2  # a limb over at least this share of a drawn eye covers it ...
+VERB_EYES_COVERED_TIME = 0.5  # ... for more than this share of the verb = a fact line (covers_eyes: meant)
+VERB_THING_KINDS = ("object", "plant", "vehicle")  # rig kinds that are things, not bodies
+VERB_ARRIVE_REACH = 0.98  # a clip's placed hand / foot is meant to be there from this much ``reach`` on
+VERB_ARRIVE_MISS = 0.15  # ... it may sit this share of the height off (0.14: at the ear for the brow; 0.16: at the chest)
+VERB_LIMB_SHOWN_MIN = 0.15  # a placed hand / aimed wing shows at least this much past its own body
+VERB_WING_TURN_MIN = 20.0  # an aimed wing counts where the clip turns it at least this far (deg)
+VERB_WING_SAMPLES = 12
+VERB_WING_OFF_DEG = 30.0  # ... may point this far off (17: reads as aimed; 78 and more: at the tail for ahead)
+VERB_PART_INSIDE_SHARE = 0.9  # a part this much within the thing's other parts lies inside it
+VERB_PART_EDGE_SHARE = 0.25  # ... a touch nearer its rim than this share of its half width sits on the rim
+VERB_HEIGHT_GAP = 0.15  # a verb at a part, without a reach: the mouth this share of the other's height off it at most
+VERB_HEADS_SHARE = 0.25  # two heads may share this much of the smaller one (0.23: cheek to cheek; 0.38: in the face) ...
+VERB_AIR_MISS_SHARE = 0.15  # a hand held out to a point in the open air (no thing there): off by this share of the reach
+VERB_FEET_MIN_PX = 1.5  # a planted paw's slide under this is not seen (a body of a few px)
+VERB_HEADS_TIME = 0.2  # ... for up to this share of the verb (a jump past a head is shorter)
+VERB_TOOL_ALONG = 0.5  # a tool meets its target past this share of the way from the hand to its far end
+VERB_TURN_READS_DEG = 15.0  # a held or used thing's turn worth a still of its own
+VERB_ROW_STYLES = ("rounded", "professional", "simple")  # verb-save: the biped review actor in each of these
 VERB_GUIDE_PAGE = "Making actions"  # Manual/Agent/Guides/<page>.md: the verb builder prompt (## Prompt block)
 CUTOUT_AIM_USES = ("hand", "paw", "foot", "mouth")  # Reach with: what touches
+CUTOUT_AIM_FRONT_SHARE = (0.25, 0.85)  # a thing this tall (of the walker) is worked on from in front ("above" it); else beside it
 CUTOUT_AIM_FEET_ROWS = 0.12  # ... except the lowest share of the shorter height: feet pass beside each other
 CUTOUT_AIM_ROW_PX = 4.0  # gap "reach": outlines touch row by row in bands this tall (heads pass over / under)
 CUTOUT_THROW_APEX_SHARE = 0.35  # a throw with no height: its arc rises this share of the way across
@@ -7001,10 +7079,54 @@ CUTOUT_PLANT_MAX_DIP = 0.1
 CUTOUT_ROOT_KEPT_NOTE = 0.75  # A beat whose body planted / grounded legs held to less
 # than this share of its keyed height / tilt gets a render note (_root_ease)
 CUTOUT_PLANT_DIP_EASE_SECONDS = 0.08
+CUTOUT_FLOOR_SLANT = 0.35  # px up the picture per px of ground a gait covers walking away or nearer
+CUTOUT_FLOOR_TURN_SECONDS = 0.1  # steps turn with the way over this long either side of a corner
 RIG_JOINT_LIMITS = {
     "biped": {"arm_lower": (-1, 150.0, 3.0), "leg_lower": (1, 150.0, 3.0)},
     "quadruped": {"arm_lower": (1, 140.0, 12.0), "leg_lower": (0, 150.0, 5.0)},
 }
+# What carries a lying / sitting body, and what hangs off it (std name, else part id; first word parts)
+RIG_BEARING_PARTS = ("hips", "spine", "chest", "neck", "head", "jaw", "body", "arm", "hand", "leg", "foot", "thorax",
+                     "belly", "waist", "shell", "elytra", "pack")
+RIG_SOFT_PARTS = ("tail", "tails", "tuft", "paddle", "wing", "wings", "cape", "cloak", "skirt", "hem", "gown", "train",
+                  "veil", "scarf", "rags", "ribbon", "ear")
+RIG_FACE_PARTS = ("head", "jaw", "mouth", "nose", "beak", "snout", "muzzle")  # never under the ground
+RIG_BODY_TAIL_PLANS = ("crawling", "insect")  # tail_1 is the hind body, not a tail
+RIG_WING_CASE_PLANS = ("crawling",)  # wings folded over the back carry weight
+RIG_SOFT_MIN_REACH = 0.2  # a soft part reaching less than this share of the height from its joint keeps its pose
+RIG_LEANING_DEG = 50.0  # trunk this far from upright: a biped of the "leaning" plan
+RIG_GROUND_KINDS = ("biped", "quadruped", "bird", "snake")
+RIG_GROUND_PLANS = ("flipper",)  # ... and swimmers that lie ashore
+CUTOUT_SETTLE_FREE = 0.015  # off the ground by less (share of the height): left as keyed
+CUTOUT_SETTLE_ALOFT = 0.04  # root keyed this far above rest (share of the height): in the air on purpose
+CUTOUT_SETTLE_ALOFT_TURNED = 0.7  # ... while the body is turned over (its keyed height is a guess for this rig)
+CUTOUT_SETTLE_TURNED_DEG = 60.0
+CUTOUT_SETTLE_EASE_SECONDS = 0.1
+CUTOUT_SETTLE_TILT_MAX_DEG = 30.0  # a held pose that would tip over leans onto its next bearing part, at most this far
+CUTOUT_SETTLE_HEAD_UP_DEG = 50.0  # neck and head together turn up at most this far to keep a snout off the ground
+CUTOUT_SETTLE_ROLL_MAX_DEG = 60.0  # ... a body laid down already rolls on this far
+CUTOUT_SETTLE_TILT_FROM = 0.5  # ... eased in over the clip from this phase on
+CUTOUT_SETTLE_LIES_SECONDS = 0.5  # turned over on the ground this long: it lies there, else it only passes
+CUTOUT_SETTLE_LIES_DEG = 110.0  # turned over: at least this far
+CUTOUT_SETTLE_ROLL_SAMPLES = 6
+CUTOUT_SETTLE_SWING_DIP = 0.03  # of the height: a limb that digs may go this far under the ground
+CUTOUT_SETTLE_STILL_DEG = 1.0  # the body's keys stand still: turn and height (rig units) change by less
+CUTOUT_SETTLE_STILL_Y = 0.02
+RIG_FEET_HOLD_PER_DEG = 0.005  # on its feet: body middle past them by this share per degree it would fall
+RIG_FEET_HOLD_MAX = 0.17
+CUTOUT_SETTLE_BALANCE = 0.05  # body middle past what it rests on by less (share of rigs.ground_size): it stands
+CUTOUT_DRAPE_MAX_DEG = 170.0
+CUTOUT_DRAPE_JOIN_SECONDS = 0.3  # time to swing in before a part meets the ground, and back out after
+CUTOUT_DRAPE_UNDER_COST = 100.0  # the whole height under the ground for a second, against ...
+CUTOUT_DRAPE_SHALLOW_COST = 10.0  # ... the first 3 % of it (a thick tail lies half in the line), against ...
+CUTOUT_DRAPE_FLAT_DEG = 45.0  # a turn within this comes ...
+CUTOUT_DRAPE_THICK = 0.08  # ... this near to clear (share of the height): the part lies there, never on end
+CUTOUT_DRAPE_SEEN_SECONDS = 1 / 15  # a frame under the ground counts at least this long
+CUTOUT_DRAPE_SWING_COST = 0.3  # ... a swing of 180 degrees (a turn of 180 degrees held for a second = 1)
+CUTOUT_DRAPE_EASE_SECONDS = 0.07
+CUTOUT_DRAPE_MIN_SQUASH = 0.4
+CUTOUT_DRAPE_BACK_DEG = 45.0  # trunk turned less than this: a cape or veil trails behind, never in front
+CUTOUT_DRAPE_TAIL_BACK_DEG = 90.0  # ... a tail, all through the stretch: it never sweeps through the ground
 RIG_JOINT_DRAWN_MIN_DEG = 5.0  # a drawn bend under this reads as straight (side from the table)
 IK_STRAIGHT_SIN = 0.05  # |sin(bend)| under this = straight: IK takes the natural side
 # Beat switches: position / joint ease-in window, joint turn cap per second inside it
@@ -7021,6 +7143,9 @@ ATTACH_DEFAULT_FOLLOW = "position_rotation"
 ATTACH_POINTS = ("top", "joint", "centre", "bottom", "back", "grip")  # where on a rig part (top = the part's top line: stands on
 ATTACH_GRIP_SHARE = 0.55
 ATTACH_GRIP_MOUTH_SHARE = 0.8
+ATTACH_BITE_SHARE = 0.12  # of the head's height: how deep a thing caught in a mouth sits in it
+ATTACH_WORK_PARTS = ("tip", "work", "blade", "bristles", "head", "rose", "spout", "nib")  # a held thing's working end by part id
+ATTACH_WORK_FRONT_SHARE = 0.75  # ... no such part: the front end when it is this near to the farthest end's distance
 ATTACH_GRIP_PARTS = ("hand",)  # std / id prefixes held at grip by default (a mouth / foot hold: grip true on a beat)
 # Part words a held thing names instead of a rig's part id: its near hand, its mouth / beak, or grip =
 # whichever it holds with (free hands, else the mouth); held at the grip point
@@ -7047,12 +7172,13 @@ ASSET_SHADOW_OPACITY = 0.16  # ellipse alpha (long: the style's long_shadow)
 ASSET_SHADOW_SIZE_RANGE = (0.2, 3.0)  # size: x the computed half-width
 ASSET_SHADOW_SOFT_RINGS = 3  # softness > 0: this many feathered rings out to (1 + 0.45 x softness)
 # item defaults by metadata (first match wins; a row / asset ``shadow`` beats them): subgroup + optional
-# kinds, or tags
+# kinds, or tags; ``floats``: not for a living body drawn standing on the ground
 ASSET_SHADOW_RULES = ({"subgroup": "sky & weather", "kinds": ("prop",), "shadow": "none"},  # sun, cloud, rain, snow
                       {"subgroup": "transport-water", "shadow": "none"},  # water craft float
                       {"tags": ASSET_WATER_TAGS, "shadow": "none"},
-                      {"tags": ("floating", "airborne", "flying"), "shadow": "none"},
-                      {"group": "smileys_emotion", "shadow": "none"},
+                      {"tags": ("floating", "airborne", "flying"), "floats": True, "shadow": "none"},
+                      {"group": "smileys_emotion", "floats": True, "shadow": "none"},
+                      {"plans": ("hovering",), "shadow": "none"},
                       {"group": "symbols", "shadow": "none"},
                       {"ids": ("musical_note", "musical_notes"), "shadow": "none"},
                       {"subgroups": ("hand-fingers-open", "hand-fingers-partial", "hand-single-finger",
@@ -7166,6 +7292,11 @@ ASSET_PROP_CLIP_RULES = (
     {"subgroup": "sky & weather", "clips": ("drift", "float", "spin", "pulse")},
     {"subgroup": "transport-water", "clips": ("drift", "float", "sail")},
 )
+ASSET_LIGHT_CLIPS = ("shake", "drift", "float", "pulse")  # not for an object that stands heavy on the floor
+ASSET_LIGHT_MAX_CM = (80, 40)  # longest, other side of an object a hand can lift
+ASSET_LIGHT_SUBGROUPS = ("clothing", "game", "sky_weather")
+ASSET_SHAKE_MAX_CM = (300, 600)  # taller / wider things are not rattled
+ASSET_WHEEL_GROUND = 0.08  # a wheel this share of the height off the lowest point still stands on the ground
 # Keys as above + ``plans`` (body plan) and ``ids`` (item ids)
 ASSET_FLIGHTLESS = ("penguin", "dodo", "ostrich", "emu", "kiwi")
 ASSET_CLIP_SKIP_RULES = (
@@ -7176,25 +7307,33 @@ ASSET_CLIP_SKIP_RULES = (
     {"plans": ("crawling",), "skip": ("gallop", "crouch_pounce", "graze", "ear_flick", "tail_wag", "stalk")},
     {"plans": ("crawling",), "subgroup": "animal-bug", "skip": ("wave",)},  # a crab waves a claw; an ant has none
     {"templates": ("plant",), "skip": ("drift",)},  # rooted
+    {"legs": 0, "skip": ("sit", "kneel", "crouch", "crawl", "tiptoe", "march", "skip", "limp", "trip", "hop", "jump",
+                         "slide", "stand_up", "stalk", "duck", "dodge", "dance")},  # nothing to stand on
+    {"legs": 1, "skip": ("kneel", "crawl", "tiptoe", "march", "skip", "limp", "stalk", "trip")},  # one tail
     {"subgroups": ("place-building", "place-geographic", "place-other", "place-religious", "place-map"),
      "skip": ("sway", "roll", "bounce")},
     {"subgroups": ("transport-ground", "transport-air", "time", "body-parts", "person-symbol"), "skip": ("sway",)},
 )
 ASSET_PLANS = {
     "quadruped": ("paw", "hoofed", "hopping", "long_neck", "heavy", "crawling"),
-    "biped": ("upright", "hopping"),
+    "biped": ("upright", "hopping", "hovering", "leaning"),
     "bird": ("perching", "waddling", "insect"),
     "fish": ("finned", "flipper"),  # Seals / sea lions (no dorsal fin, crawl ashore)
+    "snake": ("slithering", "creeping"),  # Snails, caterpillars: short, no coils
 }
 ASSET_PLAN_LABELS = {
     "paw": "paws, soft trot (fox, dog, cat)", "hoofed": "hooves, four-beat walk with a head nod (cow, horse, deer, "
     "goat)", "hopping": "moves by hops (rabbit, kangaroo, frog)", "long_neck": "paces, long neck swings (giraffe)",
     "heavy": "slow, straight-legged, no flight (elephant, bear)", "upright": "walks upright (person, monkey)",
+    "hovering": "no feet, floats along (ghost, genie); read from the drawing",
+    "leaning": "level trunk over two legs, tail as counterweight (t_rex); lies down like a bird; read from the drawing",
     "perching": "small steps and hops (songbird, pigeon)", "waddling": "short-legged, rocking waddle (penguin, duck)",
     "crawling": "six or eight legs that step in turn, no gallop (ant, spider, crab)",
     "insect": "winged bug: fast wide wing beat, hovers (butterfly, bee)",
     "finned": "swims with tail and fins (fish, whale, dolphin)",
     "flipper": "seal / sea lion: swims with its flippers, crawls on its belly ashore (walk); no dorsal fin",
+    "slithering": "long limbless body in curves, coils up (snake)",
+    "creeping": "short body on one foot or many stubs, no coils (snail, caterpillar, worm)",
 }
 ASSET_STANDARD_JOINTS = {
     "quadruped": ("neck", "hand_l", "hand_r", "foot_l", "foot_r", "tail_1", "ear_l", "ear_r", "eye_r"),
@@ -7219,6 +7358,17 @@ MOTION_MATRIX_LIMIT_SLACK = 0.5
 MOTION_MATRIX_MOUTH_FIT = 0.4  # The give row's box for a muzzle / beak: width share of its part
 MOTION_MATRIX_SLIP_MAX = 0.07
 MOTION_MATRIX_GAP_MAX = 0.06
+MOTION_MATRIX_TOUCH = 0.01  # parts this near at rest (share of the height) touch
+MOTION_MATRIX_LOOSE = 0.05  # a part drawn this far from its parent hangs on what it touches instead
+MOTION_MATRIX_FLOAT_MAX = 0.04  # body off the ground in a clip that keeps to it (share of the height)
+MOTION_MATRIX_SINK_MAX = 0.06
+MOTION_MATRIX_SOFT_SINK_MAX = 0.12  # a tail / wing / hem under the ground in the held pose
+MOTION_MATRIX_SOFT_DIP_MAX = 0.16  # ... at its worst moment on the way
+MOTION_MATRIX_BALANCE_MAX = 0.08  # body middle past what it rests on (share of rigs.ground_size)
+MOTION_MATRIX_PROPPED_DEG = 16.0  # lying turned over, this far from flat (rocking to and fro stays under it)
+MOTION_MATRIX_DRIFT_DEG = 6.0  # a held body turning on by itself after its keys stop
+MOTION_MATRIX_DRIFT_MAX = 0.1  # ... or changing height (share of the height)
+MOTION_MATRIX_CONTACT_BAND = 0.04  # touching: within this share of rigs.ground_size of the ground
 MOTION_MATRIX_SECONDS_MAX = 4.0
 MOTION_MATRIX_AIM_AT = {"arm": ((0.75, 0.3), (0.6, 0.5)),  # Matrix reach targets (share of the reach
                         "muzzle": ((0.25, 0.3), (0.0, 0.35), (-0.2, 0.35), (0.15, 0.15))}  # ahead, down) from the shoulder / snout tip
@@ -7240,6 +7390,9 @@ POSE_READ_STEP_DEG = 5.0
 POSE_READ_MAX_TURN_DEG = 120.0
 POSE_READ_PAIR_SPREAD_MAX_DEG = 14.0
 POSE_READ_EASE_SECONDS = 0.12
+POSE_READ_BACK_MAX_DEG = 40.0  # a head leans back from a tool before its face at most this far ...
+POSE_READ_BEHIND_SHOWS = 0.5  # a held thing goes behind its holder only where this share of it still shows
+POSE_READ_BACK_EASE_SECONDS = 0.4  # ... eased in and out over this
 POSE_READ_FIX_PASSES = 16  # Fix passes (each re-measures what is left; ends when one finds nothing)
 MOTION_MATRIX_STATE_LEAD = 0.2  # A state strip starts in another state
 # One effect catalogue (src/gallery/visuals/effects.py): frame / group / element / clip stacks
@@ -7268,6 +7421,22 @@ ASSET_COLOUR_WORDS = {"red": "#d2483f", "orange": "#e8892f", "yellow": "#efc93f"
                       "brown": "#8a5a3a", "black": "#2a2a2e", "white": "#f2f2f0", "grey": "#9a9aa0"}
 ASSET_POSTER_PX = 160  # pack poster PNG (square)
 ASSET_STATE_BLEND_SECONDS = 0.45  # do "<state>": eases into the named state over this
+ASSET_STATE_SLOW_BLEND_SECONDS = 0.8  # ... with parts that come late or travel an arc
+ASSET_STATE_STEPS = ("delay", "arc", "fade")  # how a part gets into a state, not where it ends
+ASSET_STATE_DELAY_MAX = 0.9
+RIG_STILL = {"place": "keeps its place on the stage while the rest moves: rail, column, cable, hill",
+             "level": "goes along but never tilts or bobs: a water line",
+             "car": "moves over the still part it hangs on (a part with std body does by itself)"}
+RIG_PART_USES = {"feet": "the feet of who sits rest on it: a floor",
+                 "stand": "a rider stands on it: a deck", "astride": "a rider sits astride: a saddle",
+                 "sit": "sat on, legs over its front edge", "hold": "a rider's hands go here: a handlebar",
+                 "over": "drawn in front of whoever rides: an arm rest, a door edge"}
+RIG_SEAT_FACES = {"front": "the way the vehicle faces", "back": "to its rear"}
+CUTOUT_STANDING_CLIPS = ("shake",)  # rock about the base: the lowest point stays on the ground
+CUTOUT_POSTURE_STDS = ("hips", "spine", "chest", "neck", "head", "arm_", "leg_", "foot_")  # end with the next gait
+CUTOUT_HANDLE_SECONDS = 0.35  # a rider's hands on their way to the handlebar
+CUTOUT_SEAT_SINK = 0.75  # share of half a thigh a sitter is above the cushion's top
+CUTOUT_ROCK_LIFT = 0.05  # a rocked thing's edge lifts this share of its height at most
 ASSET_GROUND_TOLERANCE = 0.04  # ground contact y off 0 by more than this share of the height: a check
 ASSET_SIZE_RATIO_TOLERANCE = 0.15  # size_cm w / h vs the drawn box
 ASSET_FRONT_WIDTH_TOLERANCE = 0.25  # Front view width vs max(real depth, head width)
@@ -7296,6 +7465,7 @@ ASSET_REFERENCE_PERSON = "person"  # size row: the same style's pack item
 ASSET_DARK_CONTRAST_DEPTH = 0.012  # look this share of the still's size inside the edge (outline + fill)
 ASSET_DARK_CONTRAST_SHARE = 0.12  # flag when more than this share of the silhouette edge is weak
 ASSET_SHEET_CLOSEUP_PX = 420  # check sheet: close-up tile height (each view's rest pose, faces)
+ASSET_SHEET_CLOSEUP_PAD = 0.05  # ... with this share of the height free under a face, else it moves down to it
 ASSET_SHEET_CLOSEUP_SHARE = 0.45  # the top share of the still it shows (head and shoulders)
 # Pixel style: one grid for the whole cast (cell = the reference person's height / its style's pixel_cells,
 # from the cast's real sizes), tiny props enlarged to a few cells, pixel scenery when all are pixel
@@ -7314,7 +7484,8 @@ INTERIOR_SETS_DIR = os.path.join(ASSET_PACKS_DIR, "interiors")
 INTERIOR_COLUMNS = ("left", "centre", "right")
 INTERIOR_FLOOR_ROWS = ("back", "middle", "front")
 INTERIOR_WALL_SLOTS = tuple(f"wall_{c}" for c in INTERIOR_COLUMNS)  # the back wall, left to right
-INTERIOR_SIDE_SLOTS = ("side_left", "side_right")
+INTERIOR_SIDE_SLOTS = ("side_left_back", "side_left", "side_left_front", "side_right_back", "side_right",
+                       "side_right_front")  # along each side wall, from the back corner to the camera
 INTERIOR_FLOOR_SLOTS = tuple(f"floor_{r}_{c}" for r in INTERIOR_FLOOR_ROWS for c in INTERIOR_COLUMNS)
 INTERIOR_SLOTS = INTERIOR_WALL_SLOTS + INTERIOR_SIDE_SLOTS + ("ceiling",) + INTERIOR_FLOOR_SLOTS
 INTERIOR_PLACES = {"floor": "stands on the floor", "wall": "hangs on a wall (mount_cm: its bottom above the floor)",
@@ -7341,8 +7512,14 @@ INTERIOR_SIZE_PRESETS = {
 INTERIOR_ROW_KEYS = ("place", "mount_cm", "through", "clear_cm")  # items.json <item>.room
 INTERIOR_HIDE_SHARE = 0.5  # a floor item in front may hide at most this share of a working face (clear_cm item)
 INTERIOR_MATERIAL_DEFAULT = {"walls": ("paint", "white"), "floor": ("boards", "brown"), "ceiling": (None, "white")}
-INTERIOR_COLUMN_SHARE = 1.0 / 3.0  # column centres at -/+ this x the width (centre at 0)
-INTERIOR_MIDDLE_ROW = 0.4  # floor middle row and side / ceiling slots: this share of depth behind the line
+INTERIOR_COLUMN_SHARE = 1.0 / 3.0  # column centres at -/+ this x the width (centre at 0): the width a frame sees there
+INTERIOR_FRAME_ASPECT = 16.0 / 9.0  # the frame slot columns and room-check go by, whatever the call's frame is
+INTERIOR_OUT_SHARE = 0.25  # room-check: an item with more than this share of its drawing outside that frame
+INTERIOR_TOP_OUT_SHARE = 0.5  # the same through the frame's top for a ceiling or floor item (a high room's cord, a pillar)
+INTERIOR_HIDDEN_SHARE = 0.6  # room-check: an item with more than this share behind nearer ones
+INTERIOR_CEILING_HIDE_SHARE = 0.25  # room-check: a ceiling item over more than this share of a wall item
+INTERIOR_MIDDLE_ROW = 0.4  # floor middle row, side / ceiling slots (at least): this share of depth behind the line
+INTERIOR_CEILING_FAR = 0.75  # a high room's ceiling item hangs further back to stay in sight, at most this far
 INTERIOR_FRONT_ROW_M = 0.9  # floor front row: metres in front of the cast's ground line (nearer the camera)
 INTERIOR_ITEM_DEPTH_SHARE = 0.6  # a floor item's footprint depth without size_cm d: x its width
 INTERIOR_MOUNT_CM = {"floor": 0.0, "wall": 90.0, "ceiling": 0.0}  # default mount when the items row gives none
@@ -7363,6 +7540,11 @@ ASSET_GROUND_SHADOWS = ("ellipse", "long", "none")  # render ground_shadow: the 
 ASSET_STATE_PAIR_TOLERANCE = 0.5  # degrees / 0.01 scale: state a -> b must end where b drawn alone ends
 ASSET_STATE_MIN_SCALE = 0.02  # a baked scale_x / scale_y state is never flatter than this
 ASSET_STATE_MAX_SCALE = 20.0  # A state blend's squash factor (scene limit)
+ASSET_LIT_STATES = ("on", "lit", "lights", "glowing")
+ASSET_DARK_STATES = ("off", "out", "unlit", "closed", "plain")
+ASSET_LIT_MIN_SHARE = 0.015  # a lit state changes at least this share of the drawing
+ASSET_STATE_SAME_SHARE = 0.0004  # two states whose pictures differ on less of the picture look the same
+ASSET_STATE_MAX_GROW = 3.0  # a state whose drawing is wider / taller than this x the rest drawing: self-check
 ASSET_BUDGET_TOKENS_PER_STYLE = 15000  # asset prompt: rough token budget per style of one item
 ASSET_BUDGET_SHEET_ROUNDS = 4
                                              # re-pilot items took 2-6; most needed 3-4)
@@ -7384,6 +7566,7 @@ ASSET_SHADOW_FOOT_SHARE = 0.58  # asset ground shadow half-width >= this x its f
 ASSET_SHADOW_FOOT_BAND = 0.06  # ground: drawing within this share of the height above the lowest point)
 ASSET_SHADOW_MIN_HEIGHT_SHARE = 0.15  # ... and >= this share of its height (tall narrow things) ...
 ASSET_SHADOW_MAX_WIDTH_SHARE = 1.0  # ... capped at this share of its drawn width (a bottle, a person)
+ASSET_SHADOW_OFF_MIDDLE = 0.06  # a footprint this share of the width off the middle takes the shadow with it
 MOTION_SWAP_FALLBACK = {"down": "open"}  # a clip's swap drawing a part lacks -> this one (a wing with no
                                              # downstroke drawing flaps on its open one)
 # builder-side shape checks (scripts/dev/assets/items/_shape_checks.py; review checker's front-box +
@@ -7437,6 +7620,13 @@ FACE_HALF_LID = (0.1, 0.5)  # Half lid: middle at cy - 0.1 ry, corners 0.5 ry lo
 FACE_OPEN_MOUTHS = ("a", "e", "o", "u", "wq", "open", "etc", "l")
 FACE_MOUTH_OPEN_MIN_PX = 6.0
 FACE_MOUTH_OPEN_MAX_GAIN = 1.8
+# An open profile mouth: a jaw drawn behind the head drops (degrees per drawing x its height scale, at most MAX); a
+# head with no jaw gets a lower lip (share of the opening's depth) where the opening leaves the head
+FACE_JAW_OPEN = {"open": 20.0, "a": 20.0, "l": 14.0, "o": 12.0, "wq": 8.0, "e": 9.0, "etc": 9.0, "u": 7.0,
+                 "grin": 9.0}
+FACE_JAW_OPEN_MAX = 32.0
+FACE_LIP_SHARE = 0.35
+FACE_LIP_OUT_SHARE = 0.15  # at least this share of the opening's outline outside the head
 # expressions as data: slot drawings + per-part drawings (std name) + small offsets (x / y: "NN%" of the
 # part's own drawn size, as face_rig.OFFSET_HELP; rotate deg, scale) + look [dx, dy]
 FACE_EXPRESSIONS = {
@@ -7455,7 +7645,32 @@ FACE_EXPRESSIONS = {
     "worried": {"eyes": "open", "brows": "sad", "mouth": "frown", "offsets": {"mouth": {"scale": 0.8}}},
     "cheeky": {"eyes": "open", "eye_l": "closed", "brows": "raised", "mouth": "grin"},
     "grin": {"eyes": "open", "brows": "raised", "mouth": "grin"},
+    "tongue_out": {"eyes": "open", "brows": "raised", "mouth": "open", "tongue": "out"},
 }
+RIG_ROOT_ROUND = 1.1  # a part's root end under its parent: rounded at this x the body's half width at the joint
+RIG_ROOT_BEND = 12.0  # ... in a clip that bends the joint more than this (degrees)
+RIG_ROOT_LIKE = 0.7  # ... only where the two are about as wide there (this share)
+RIG_ROOT_MIN_POINTS = 12  # ... an outline of at least this many points
+RIG_EDGE_JOINT_PAST = 1.3  # overlapping parts with an edge: the joint stays open this x the outline past the body
+# The tongue made from a body's own mouth (face_rig.with_tongue); shares are of the head's shorter side
+FACE_TONGUE_KINDS = ("biped", "quadruped")
+FACE_TONGUE_NOT_PLANS = ("insect", "crawling")
+FACE_TONGUE_COLOUR = "#f08a9c"
+FACE_TONGUE_DEEP = "#9c2f48"  # crease, and what a tongue lying on pink is darkened with
+FACE_TONGUE_HUE = (0.92, 0.02)  # a pack's pink that may colour it: hue above / below
+FACE_TONGUE_NOT_SLOTS = ("skin", "fur", "body", "hair", "shirt", "dress", "coat", "cheek", "blush")
+FACE_TONGUE_DE = 18.0  # least CIELAB distance from what it lies on
+FACE_TONGUE_WIDTH = (0.55, 0.13, 0.24)  # x the mouth's width, at least, at most
+FACE_TONGUE_LENGTH = (0.3, 0.55, 2.5, 1.9)  # at least, at most, at most x its own width (from the side, the front)
+FACE_TONGUE_OVER = 0.6  # x its width: hangs at least this far out of the open mouth
+FACE_TONGUE_PAST = 0.12  # seen from the side it is long enough to pass the snout by this
+FACE_TONGUE_LEAN = 35.0  # seen from the side: degrees forward of straight down
+FACE_TONGUE_FRONT_SHARE = 0.17  # a rig without views: mouth this near the head's middle (x its width) = from the front
+FACE_TONGUE_ROOT = 0.35  # its root, x the mouth's width behind the front corner
+FACE_TONGUE_DEPTH = 0.45  # ... and down the opening
+FACE_TONGUE_EDGE = 0.55  # its edge line x the mouth's line
+FACE_TONGUE_SLIDE_SECONDS = 0.12
+FACE_TONGUE_LEAST = 0.15
 # old face-element state names (saved expressions, define) -> contract drawings
 FACE_STATE_ALIASES = {"eyes": {"wink_l": "open", "wink_r": "open"},
                       "brows": {"up": "raised", "angry": "frown", "none": "neutral"},
@@ -7542,9 +7757,10 @@ CONTEXT_UNCHANGED_SOURCES = {PROJECT_CONTEXT_APP_LABEL: "Project context", "proj
                              FORMATS_CONTEXT_LABEL: "Writing guides"}
 CONTEXT_UNCHANGED_TEXT = "[{what}: unchanged since turn {n}; sent whole there]"
 # manage_project actions by effect (src/tools/impl/projects.py, src/trust/capabilities.py)
-PROJECT_TOOL_READ_ACTIONS = frozenset({"list", "status", "sections", "timeline", "ideas", "story"})
+PROJECT_TOOL_READ_ACTIONS = frozenset({"list", "status", "sections", "timeline", "ideas", "story", "delete_preview"})
 PROJECT_TOOL_WRITE_ACTIONS = frozenset({"create", "update_main", "recap", "log", "file_to_wiki", "propose_pull", "link", "tags",
-                                        "update_section", "update_card", "move_chats", "start_lead", "change_log", "sort_idea", "keep",
-                                        "draft_story"})
+                                        "update_section", "update_card", "move_chats", "change_log", "sort_idea", "keep",
+                                        "draft_story", "delete"})
+PROJECT_DELETE_PREVIEW_ITEMS = 60  # files manage_project delete_preview names
 PROJECT_CARD_FIELDS = ("name", "summary", "size", "size_reason", "stage", "category", "folder", "tags", "progress", "progress_on",
                        "waiting_on", "waiting_since", "priority", "target", "picture")  # manage_project update_card

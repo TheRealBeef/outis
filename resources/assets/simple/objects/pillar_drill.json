@@ -1,0 +1,403 @@
+{
+ "name": "Pillar drill",
+ "kind": "object",
+ "colours": {
+  "machine": "#3fae74",
+  "metal": "#cbd3da",
+  "steel": "#87929d",
+  "dark": "#555d67",
+  "red": "#d95a43",
+  "green": "#7cc557",
+  "line": "#2f3230"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0.0,
+    0.0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -34,
+       -11
+      ],
+      [
+       34,
+       -11
+      ],
+      [
+       28.6,
+       -20
+      ],
+      [
+       -28.6,
+       -20
+      ]
+     ],
+     "fill": "$machine.light",
+     "smooth": false
+    },
+    {
+     "shape": "rect",
+     "x": -34,
+     "y": -11,
+     "w": 68,
+     "h": 11,
+     "r": 0.66,
+     "fill": "$machine.shade"
+    },
+    {
+     "shape": "rect",
+     "x": -7.5,
+     "y": -166,
+     "w": 15,
+     "h": 150,
+     "r": 0.9,
+     "fill": "$metal"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       7.5,
+       -57.68
+      ],
+      [
+       7.5,
+       -16
+      ],
+      [
+       2.06,
+       -16.0
+      ]
+     ],
+     "fill": "$metal.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -12.5,
+     "y": -25,
+     "w": 25,
+     "h": 11,
+     "r": 0.66,
+     "fill": "$machine"
+    },
+    {
+     "shape": "rect",
+     "x": -12.5,
+     "y": -91,
+     "w": 25,
+     "h": 20,
+     "r": 1.2,
+     "fill": "$machine"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -31,
+       -92
+      ],
+      [
+       31,
+       -92
+      ],
+      [
+       26.2,
+       -100
+      ],
+      [
+       -26.2,
+       -100
+      ]
+     ],
+     "fill": "$metal",
+     "smooth": false
+    },
+    {
+     "shape": "rect",
+     "x": -31,
+     "y": -92,
+     "w": 62,
+     "h": 8,
+     "r": 0.48,
+     "fill": "$steel"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -3,
+       -122
+      ],
+      [
+       3,
+       -122
+      ],
+      [
+       3,
+       -102
+      ],
+      [
+       0,
+       -98
+      ],
+      [
+       -3,
+       -102
+      ]
+     ],
+     "fill": "$steel",
+     "smooth": false
+    },
+    {
+     "shape": "rect",
+     "x": -5,
+     "y": -148,
+     "w": 10,
+     "h": 12,
+     "r": 0.6,
+     "fill": "$metal"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -9,
+       -139
+      ],
+      [
+       9,
+       -139
+      ],
+      [
+       9,
+       -129
+      ],
+      [
+       4.5,
+       -120
+      ],
+      [
+       -4.5,
+       -120
+      ],
+      [
+       -9,
+       -129
+      ]
+     ],
+     "fill": "$dark",
+     "smooth": false
+    },
+    {
+     "shape": "rect",
+     "x": -28.0,
+     "y": -182,
+     "w": 56,
+     "h": 40,
+     "r": 2.4,
+     "fill": "$machine"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       28.0,
+       -155.72
+      ],
+      [
+       28.0,
+       -142
+      ],
+      [
+       9.43,
+       -142.0
+      ]
+     ],
+     "fill": "$machine.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -33.0,
+       -180
+      ],
+      [
+       33.0,
+       -180
+      ],
+      [
+       29.0,
+       -206
+      ],
+      [
+       -29.0,
+       -206
+      ]
+     ],
+     "fill": "$machine.light",
+     "smooth": false
+    },
+    {
+     "shape": "rect",
+     "x": -23.0,
+     "y": -192,
+     "w": 46,
+     "h": 5.4,
+     "r": 0.8,
+     "fill": "$machine.shade",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -21.0,
+     "y": -175,
+     "w": 17,
+     "h": 24,
+     "r": 1.02,
+     "fill": "$dark"
+    },
+    {
+     "shape": "circle",
+     "cx": -12.5,
+     "cy": -168.5,
+     "r": 4,
+     "fill": "$green",
+     "stroke": "none"
+    },
+    {
+     "shape": "circle",
+     "cx": -12.5,
+     "cy": -157.5,
+     "r": 4,
+     "fill": "$red",
+     "stroke": "none"
+    },
+    {
+     "shape": "capsule",
+     "a": [
+      17.0,
+      -160
+     ],
+     "b": [
+      13.006091913660603,
+      -137.34942168071922
+     ],
+     "r": 2.7,
+     "r2": 2.7,
+     "fill": "$metal"
+    },
+    {
+     "shape": "circle",
+     "cx": 13.006091913660603,
+     "cy": -137.34942168071922,
+     "r": 4.6,
+     "fill": "$red"
+    },
+    {
+     "shape": "capsule",
+     "a": [
+      17.0,
+      -160
+     ],
+     "b": [
+      -0.6190221917364944,
+      -174.7841150227904
+     ],
+     "r": 2.7,
+     "r2": 2.7,
+     "fill": "$metal"
+    },
+    {
+     "shape": "circle",
+     "cx": -0.6190221917364944,
+     "cy": -174.7841150227904,
+     "r": 4.6,
+     "fill": "$red"
+    },
+    {
+     "shape": "capsule",
+     "a": [
+      17.0,
+      -160
+     ],
+     "b": [
+      38.61293027807589,
+      -167.86646329649037
+     ],
+     "r": 2.7,
+     "r2": 2.7,
+     "fill": "$metal"
+    },
+    {
+     "shape": "circle",
+     "cx": 38.61293027807589,
+     "cy": -167.86646329649037,
+     "r": 4.6,
+     "fill": "$red"
+    },
+    {
+     "shape": "circle",
+     "cx": 17.0,
+     "cy": -160,
+     "r": 6.5,
+     "fill": "$metal"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  }
+ ],
+ "units": 2,
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "simple",
+  "id": "pillar_drill",
+  "name": "pillar drill",
+  "group": "objects",
+  "subgroup": "tool",
+  "tags": [
+   "pillar drill",
+   "drill press",
+   "drill",
+   "machine",
+   "workshop",
+   "garage",
+   "metalwork",
+   "woodwork",
+   "fixture"
+  ],
+  "kind": "object",
+  "template": "object_rigid",
+  "size_cm": {
+   "h": 165,
+   "w": 55,
+   "d": 65
+  },
+  "drawn": "front",
+  "main": "machine",
+  "tier": 2,
+  "aliases": [
+   "drill press",
+   "bench drill",
+   "column drill"
+  ]
+ },
+ "views": {
+  "front": {}
+ },
+ "description": "Simple pillar drill seen front-on: a green drill head with a belt cover, green and red buttons and a three-spoke feed handle on a steel column, the chuck and bit over a round-edged work table, a heavy base. Room fixture: stands in a floor slot."
+}

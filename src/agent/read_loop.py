@@ -20,7 +20,7 @@ from typing import Any, Callable, Dict, Iterable, List, Optional
 logger = logging.getLogger(__name__)
 
 # never offered here, whatever ``tools`` says
-NEVER = frozenset({"ask_lookout", "delegate_task", "lead_workers", "ask_user", "propose_plan",
+NEVER = frozenset({"ask_lookout", "delegate_task", "ask_user", "propose_plan",
                    "web_search", "web_fetch", "bash", "python"})
 
 

@@ -11,10 +11,10 @@ export async function startReview(slice, btn = null) {
     const name = data.slice?.name || '';
     const alone = data.tab === 'review';
     window.uiModule?.showToast?.((alone ? { started: `${data.pages} to go through. Stop any time; Review… carries on where you left off.`,
-      opened: `Back at your review of ${name}.` } : { started: `Review of ${name} started: the lead reads the slice, then writes a brief for your Start.`,
-      resumed: `Review of ${name} resumed.`, opened: `Review of ${name} is at work.` })[data.action] || 'Review');
+      opened: `Back at your review of ${name}.` } : { started: `Review of ${name} started: the agent reads the slice, then writes a plan for your Start.`,
+      resumed: `Review of ${name} goes on.`, opened: `Review of ${name} is at work.` })[data.action] || 'Review');
     const m = await import('../projects/index.js');
-    await m.openProject(data.project_id, data.tab || 'overview');
+    await m.openProject(data.project_id, data.tab || 'work');
     return data;
   } catch (e) {
     window.uiModule?.showToast?.('Review: ' + (e.message || e));

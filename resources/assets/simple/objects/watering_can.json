@@ -1,0 +1,709 @@
+{
+ "name": "Watering can",
+ "kind": "object",
+ "colours": {
+  "can": "#5cc46a",
+  "rose": "#ffd23f",
+  "holes": "#8a6414",
+  "inside": "#2c6b38",
+  "water": "#58b4ff",
+  "line": "#2f7a3a"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    -24.28,
+    0.0
+   ],
+   "shapes": [],
+   "std": "body",
+   "z": 0
+  },
+  {
+   "id": "can",
+   "joint": [
+    -44.28,
+    -134.0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -70.45,
+       -83.51
+      ],
+      [
+       -70.22,
+       -84.6
+      ],
+      [
+       -69.7,
+       -85.38
+      ],
+      [
+       -68.88,
+       -85.84
+      ],
+      [
+       -67.78,
+       -86.0
+      ],
+      [
+       19.22,
+       -86.0
+      ],
+      [
+       20.32,
+       -85.84
+      ],
+      [
+       21.14,
+       -85.38
+      ],
+      [
+       21.66,
+       -84.6
+      ],
+      [
+       21.89,
+       -83.51
+      ],
+      [
+       27.55,
+       -2.49
+      ],
+      [
+       27.47,
+       -1.4
+      ],
+      [
+       27.05,
+       -0.62
+      ],
+      [
+       26.3,
+       -0.16
+      ],
+      [
+       25.22,
+       0.0
+      ],
+      [
+       -73.78,
+       0.0
+      ],
+      [
+       -74.86,
+       -0.16
+      ],
+      [
+       -75.61,
+       -0.62
+      ],
+      [
+       -76.03,
+       -1.4
+      ],
+      [
+       -76.11,
+       -2.49
+      ]
+     ],
+     "fill": "$can",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       22.18,
+       -57.39
+      ],
+      [
+       26.22,
+       -1.5
+      ],
+      [
+       -21.54,
+       -1.5
+      ]
+     ],
+     "fill": "$can.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -62.28,
+       -83.0
+      ],
+      [
+       -0.28,
+       -83.0
+      ],
+      [
+       -6.28,
+       -75.0
+      ],
+      [
+       -57.28,
+       -75.0
+      ]
+     ],
+     "fill": "$inside",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": 0
+  },
+  {
+   "id": "handle",
+   "joint": [
+    3.72,
+    -82.0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       9.61,
+       -83.13
+      ],
+      [
+       -1.32,
+       -140.0
+      ],
+      [
+       -72.67,
+       -140.0
+      ],
+      [
+       -114.6,
+       -100.28
+      ],
+      [
+       -107.82,
+       -43.79
+      ],
+      [
+       -70.56,
+       -28.45
+      ],
+      [
+       -66.0,
+       -39.55
+      ],
+      [
+       -96.74,
+       -52.21
+      ],
+      [
+       -101.96,
+       -95.72
+      ],
+      [
+       -67.89,
+       -128.0
+      ],
+      [
+       -11.24,
+       -128.0
+      ],
+      [
+       -2.17,
+       -80.87
+      ]
+     ],
+     "fill": "$can.shade",
+     "smooth": false
+    }
+   ],
+   "parent": "can",
+   "z": -2
+  },
+  {
+   "id": "spout",
+   "joint": [
+    13.72,
+    -26.0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       20.5,
+       -14.91
+      ],
+      [
+       57.11,
+       -41.64
+      ],
+      [
+       93.31,
+       -108.68
+      ],
+      [
+       82.13,
+       -115.32
+      ],
+      [
+       42.33,
+       -54.36
+      ],
+      [
+       6.94,
+       -37.09
+      ]
+     ],
+     "fill": "$can.shade",
+     "smooth": false
+    }
+   ],
+   "parent": "can",
+   "z": -1
+  },
+  {
+   "id": "rose",
+   "joint": [
+    87.72,
+    -112.0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       80.44,
+       -110.51
+      ],
+      [
+       79.5,
+       -111.22
+      ],
+      [
+       78.84,
+       -112.09
+      ],
+      [
+       78.45,
+       -113.11
+      ],
+      [
+       78.34,
+       -114.28
+      ],
+      [
+       78.8,
+       -135.7
+      ],
+      [
+       78.97,
+       -136.84
+      ],
+      [
+       79.43,
+       -137.78
+      ],
+      [
+       80.18,
+       -138.51
+      ],
+      [
+       81.21,
+       -139.02
+      ],
+      [
+       82.66,
+       -139.53
+      ],
+      [
+       83.82,
+       -139.81
+      ],
+      [
+       84.96,
+       -139.83
+      ],
+      [
+       86.08,
+       -139.58
+      ],
+      [
+       87.17,
+       -139.08
+      ],
+      [
+       111.76,
+       -124.48
+      ],
+      [
+       112.72,
+       -123.76
+      ],
+      [
+       113.47,
+       -122.9
+      ],
+      [
+       114.0,
+       -121.89
+      ],
+      [
+       114.31,
+       -120.73
+      ],
+      [
+       114.56,
+       -119.22
+      ],
+      [
+       114.6,
+       -118.07
+      ],
+      [
+       114.32,
+       -117.06
+      ],
+      [
+       113.72,
+       -116.21
+      ],
+      [
+       112.8,
+       -115.51
+      ],
+      [
+       94.22,
+       -104.86
+      ],
+      [
+       93.13,
+       -104.4
+      ],
+      [
+       92.05,
+       -104.25
+      ],
+      [
+       90.97,
+       -104.41
+      ],
+      [
+       89.9,
+       -104.89
+      ]
+     ],
+     "fill": "$rose",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       89.784,
+       -110.775
+      ],
+      [
+       102.327,
+       -124.261
+      ],
+      [
+       113.161,
+       -117.828
+      ],
+      [
+       93.223,
+       -108.733
+      ]
+     ],
+     "fill": "$rose.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       88.58,
+       -131.89
+      ],
+      [
+       85.46,
+       -130.09
+      ],
+      [
+       82.34,
+       -131.89
+      ],
+      [
+       82.34,
+       -135.49
+      ],
+      [
+       85.46,
+       -137.29
+      ],
+      [
+       88.58,
+       -135.49
+      ]
+     ],
+     "fill": "$holes",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       99.77,
+       -125.25
+      ],
+      [
+       96.65,
+       -123.45
+      ],
+      [
+       93.54,
+       -125.25
+      ],
+      [
+       93.54,
+       -128.85
+      ],
+      [
+       96.65,
+       -130.65
+      ],
+      [
+       99.77,
+       -128.85
+      ]
+     ],
+     "fill": "$holes",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       110.97,
+       -118.6
+      ],
+      [
+       107.85,
+       -116.8
+      ],
+      [
+       104.73,
+       -118.6
+      ],
+      [
+       104.73,
+       -122.2
+      ],
+      [
+       107.85,
+       -124.0
+      ],
+      [
+       110.97,
+       -122.2
+      ]
+     ],
+     "fill": "$holes",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "spout",
+   "z": 1
+  },
+  {
+   "id": "grip",
+   "joint": [
+    -44.28,
+    -134.0
+   ],
+   "shapes": [],
+   "parent": "can",
+   "z": 3
+  },
+  {
+   "id": "water",
+   "joint": [
+    73.64,
+    -51.78
+   ],
+   "shapes": [],
+   "parent": "body",
+   "std": "prop",
+   "z": -3,
+   "emit": {
+    "preset": "rain",
+    "copies": 4,
+    "distance": 3.4,
+    "period": 0.7
+   },
+   "swaps": {
+    "drops": {
+     "shapes": [
+      {
+       "shape": "poly",
+       "points": [
+        [
+         68.09,
+         -62.37
+        ],
+        [
+         73.09,
+         -51.37
+        ],
+        [
+         68.09,
+         -46.87
+        ],
+        [
+         63.09,
+         -51.37
+        ]
+       ],
+       "fill": "$water",
+       "smooth": false,
+       "stroke": "none"
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         76.55,
+         -44.7
+        ],
+        [
+         81.55,
+         -33.7
+        ],
+        [
+         76.55,
+         -29.2
+        ],
+        [
+         71.55,
+         -33.7
+        ]
+       ],
+       "fill": "$water",
+       "smooth": false,
+       "stroke": "none"
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         85.01,
+         -35.03
+        ],
+        [
+         90.01,
+         -24.03
+        ],
+        [
+         85.01,
+         -19.53
+        ],
+        [
+         80.01,
+         -24.03
+        ]
+       ],
+       "fill": "$water",
+       "smooth": false,
+       "stroke": "none"
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "units": 2,
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "simple",
+  "size_cm": {
+   "h": 34.0,
+   "w": 55.7,
+   "d": 16
+  },
+  "id": "watering_can",
+  "name": "watering can",
+  "group": "objects",
+  "subgroup": "household",
+  "tags": [
+   "watering can",
+   "water",
+   "watering",
+   "garden",
+   "gardening",
+   "plant",
+   "pour",
+   "sprinkle"
+  ],
+  "kind": "object",
+  "template": "object_rigid",
+  "drawn": "side",
+  "main": "can",
+  "tier": 1,
+  "aliases": [
+   "garden can",
+   "watering pot",
+   "sprinkling can"
+  ],
+  "wear": {
+   "part": "hand_r",
+   "point": "centre",
+   "fit": "held",
+   "self": "grip"
+  }
+ },
+ "views": {
+  "side": {}
+ },
+ "states": {
+  "level": {
+   "body": {
+    "y": 0.0
+   },
+   "can": {
+    "rotate": 0
+   },
+   "water": {
+    "swap": "plain"
+   }
+  },
+  "pouring": {
+   "body": {
+    "y": -0.235143
+   },
+   "can": {
+    "rotate": 34.0
+   },
+   "water": {
+    "swap": "drops",
+    "delay": 0.7
+   }
+  }
+ },
+ "description": "Simple green watering can, handle at the left, spout up to the right with a yellow rose: a cut-card tank with a straight-sided loop. Parts: grip = the hand's place on top of the loop, spout, rose = the sprinkler head (the working end), water = the drops. States level, pouring (tipped about the grip, drops falling straight down from the rose). Holdable: attach {\"to\": \"<person>\"} puts it in the hand (asset.wear: its drawing-less grip part on the hand_r centre, fit held (its real size against the holder's); attach keys given override it: part hand_l, fit, behind ...); front view on a front-facing person. Standalone it keeps its own drawing."
+}

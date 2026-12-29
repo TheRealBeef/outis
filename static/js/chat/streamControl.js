@@ -46,7 +46,8 @@ export function _tryAutoRecover(holder, accumulated, sessionId) {
     const resumed = await resumeStream(sessionId, holder || null);
     if (!resumed && holder && holder.isConnected) {
       const body = holder.querySelector('.body');
-      if (body) typewriterInto(body, 'Connection lost. The existing run could not be resumed.');
+      holder.dataset.connectionLost = '1';
+      if (body) typewriterInto(body, 'Connection lost. This chat updates when Outis is back.');
     }
   }, 200);
   return true;

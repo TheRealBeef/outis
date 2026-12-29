@@ -5,7 +5,6 @@ import { icon } from '../ui/widgets/icons.js';
 import { errorText, loadingHtml, errorHtml } from '../ui/widgets/panelStates.js';
 import { fmtBytes } from '../ui/widgets/fmtBytes.js';
 import { categoryLabel } from './boardFilters.js';
-import { holdRemoteImages } from '../workspace/files.js';
 import { pickWikiFolder } from '../vault/folderPicker.js';
 
 const API = '/api/projects';
@@ -64,23 +63,16 @@ async function _newCategory() {
   return out.name || name;
 }
 
-/** Category / status / wiki folder bar of the Overview. ``onChange(row)`` after a PATCH. */
-/** What the bar shows: same key = nothing to redraw. */
-export function spotKey(detail, writable) {
-  const st = detail?.state || {};
-  return JSON.stringify([st.spot || detail?.spot || '', st.category ?? detail?.category ?? '', detail?.stage || 'active', st.path || '', !!writable]);
-}
-
+/** Category / status / wiki folder bar of Project settings. ``onChange(row)`` after a PATCH. */
 export async function renderSpotBar(host, { pid, detail, writable, onChange } = {}) {
   if (!host || !detail) return;
   const st = detail.state || {};
   const spot = st.spot || detail.spot || '';
   const category = st.category ?? detail.category ?? '';
   const stage = detail.stage || 'active';
-  host.dataset.key = spotKey(detail, writable);
   host.innerHTML = `
     <div class="project-repo-row project-spot-bar">
-      <label class="project-field-label">Category
+      <label class="project-field-label"${st.local ? ' hidden' : ''}>Category
         <select class="memory-sort-select" data-spot="category"${writable ? '' : ' disabled'}><option value="${esc(category)}">${esc(categoryLabel(category) || '…')}</option></select></label>
       <label class="project-field-label">Status
         <select class="memory-sort-select" data-spot="stage"${writable ? '' : ' disabled'}>${Object.entries(STATUS_WORDS)
@@ -132,46 +124,6 @@ export async function renderSpotBar(host, { pid, detail, writable, onChange } = 
 /** Library > Formats with this project picked. */
 export function openProjectFormats(pid) {
   try { window.libraryModule?.openFromHash?.(`#open=library&formats=1&project=${encodeURIComponent(pid)}`); } catch (_) { /* Library not ready */ }
-}
-
-/** Log section HTML (newest entries, Open Log, add entry). Remote images wait for "Load images": CI, email,
- * outside agents and the API write lines here, and loading tells their server the Log was opened. */
-export function logSectionHtml(state, { writable, md, showImages = false }) {
-  const log = String(state?.log || '').trim();
-  let html = log ? md(log) : '';
-  let held = 0;
-  if (html && !showImages) ({ html, held } = holdRemoteImages(html));
-  return `<section class="project-doc-section project-log-section"><h6>Log</h6>
-    ${held ? `<div class="todo-field-row trust-actions"><span class="todo-hint">Remote images held back: Log lines can come from outside sources, and loading them tells their server you opened it.</span>
-      <button type="button" class="memory-toolbar-btn" data-act="log-load-images">Load images</button></div>` : ''}
-    ${log ? `<div class="project-md">${html}</div>` : '<p class="project-muted">No entries yet. Recaps, plan steps, outside agents and you add dated lines.</p>'}
-    <div class="project-files-bar">
-      ${writable ? `<input class="styled-prompt-input project-log-input" maxlength="600" placeholder="Add an entry (decision, problem, measurement…)" aria-label="Add a Log entry">
-      <button type="button" class="memory-toolbar-btn" data-act="log-add">${_i('plus')}<span>Add</span></button>` : ''}
-      ${state?.log_path ? `<button type="button" class="memory-toolbar-btn" data-act="log-open" title="The whole Log in the wiki">${_i('book-open-text')}<span>Open Log</span></button>` : ''}
-    </div></section>`;
-}
-
-/** Wire the Log section inside ``host``; ``onAdded`` after an entry is saved; ``onLoadImages`` redraws it with
- * remote images shown. */
-export function wireLog(host, { pid, state, onAdded, onLoadImages } = {}) {
-  const input = host.querySelector('.project-log-input');
-  const add = async () => {
-    const text = (input?.value || '').trim();
-    if (!text) return;
-    input.disabled = true;
-    try {
-      await apiJson(`${_p(pid)}/log`, { method: 'POST', body: { text } });
-      input.value = '';
-      uiModule.showToast('Added to the Log');
-      await onAdded?.();
-    } catch (e) { _err(e, 'Not added'); }
-    input.disabled = false;
-  };
-  host.querySelector('[data-act="log-add"]')?.addEventListener('click', add);
-  input?.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); add(); } });
-  host.querySelector('[data-act="log-open"]')?.addEventListener('click', () => openWikiPath(state?.log_path));
-  host.querySelector('[data-act="log-load-images"]')?.addEventListener('click', () => onLoadImages());
 }
 
 /** Pull proposals of the agent: review list (approve the ticked pages / dismiss). */
@@ -298,11 +250,10 @@ export async function askDeleteProject(p) {
 }
 
 /** Archive dialog: the files' sorted list (kept before it is archived). Resolves true when confirmed (groups
- * saved). `lead`: its lead run is going (it pauses; Continue after Restore). */
+ * saved). */
 export async function askArchiveProject(p) {
   const body = document.createElement('div');
-  const lead = p.lead?.status === 'active' ? ' Its project lead and workers stop; after Restore, Continue picks the run up.' : '';
-  body.innerHTML = `<p id="project-archive-msg">Archive "${esc(p.name)}"? Its files are kept first (sorted as below); then it becomes read-only and leaves the chat list, its chats archived with it.${lead} Restore brings it back.</p>`;
+  body.innerHTML = `<p id="project-archive-msg">Archive "${esc(p.name)}"? Its files are kept first (sorted as below); then it becomes read-only and leaves the chat list, its chats archived with it. Restore brings it back.</p>`;
   const sort = purgeSortSection(p.id, 'archive');
   body.appendChild(sort.el);
   const dlg = uiModule.styledDialog({

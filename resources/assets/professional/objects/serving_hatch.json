@@ -1,0 +1,850 @@
+{
+ "name": "Serving hatch",
+ "kind": "object",
+ "colours": {
+  "frame": "#8a6040",
+  "inside": "#e6cd98",
+  "steel": "#aeb6bd",
+  "lamp": "#a83e34",
+  "glow": "#f6e9c0",
+  "ticket": "#fbfaf7",
+  "china": "#fbfaf7",
+  "food": "#5d9355",
+  "food2": "#cf7a3a",
+  "pan": "#5a5f67",
+  "line": "#33291f"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0.0,
+    0.0
+   ],
+   "shapes": [
+    {
+     "shape": "rect",
+     "x": -106.0,
+     "y": -120,
+     "w": 212,
+     "h": 113,
+     "r": 2.26,
+     "fill": "$frame"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -98.0,
+       -112
+      ],
+      [
+       98.0,
+       -112
+      ],
+      [
+       98.0,
+       -9
+      ],
+      [
+       -98.0,
+       -9
+      ]
+     ],
+     "fill": "$inside",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -96.5,
+       -110.5
+      ],
+      [
+       96.5,
+       -110.5
+      ],
+      [
+       96.5,
+       -96.5
+      ],
+      [
+       -96.5,
+       -96.5
+      ]
+     ],
+     "fill": "$inside.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -72.8,
+       -98
+      ],
+      [
+       -69.2,
+       -98
+      ],
+      [
+       -69.2,
+       -78
+      ],
+      [
+       -72.8,
+       -78
+      ]
+     ],
+     "fill": "$pan",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "circle",
+     "cx": -71,
+     "cy": -65,
+     "r": 13,
+     "fill": "$pan"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       69.2,
+       -98
+      ],
+      [
+       72.8,
+       -98
+      ],
+      [
+       72.8,
+       -78
+      ],
+      [
+       69.2,
+       -78
+      ]
+     ],
+     "fill": "$pan",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "circle",
+     "cx": 71,
+     "cy": -67,
+     "r": 11,
+     "fill": "$pan"
+    },
+    {
+     "shape": "rect",
+     "x": -93.0,
+     "y": -106.2,
+     "w": 186,
+     "h": 6.4,
+     "r": 0.13,
+     "fill": "$steel"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -92,
+       -103
+      ],
+      [
+       -76,
+       -103
+      ],
+      [
+       -76,
+       -77
+      ],
+      [
+       -92,
+       -77
+      ]
+     ],
+     "fill": "$ticket",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -88.5,
+       -93.64
+      ],
+      [
+       -79.5,
+       -93.64
+      ],
+      [
+       -79.5,
+       -90.04
+      ],
+      [
+       -88.5,
+       -90.04
+      ]
+     ],
+     "fill": "$steel.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -88.5,
+       -86.36
+      ],
+      [
+       -79.5,
+       -86.36
+      ],
+      [
+       -79.5,
+       -82.76
+      ],
+      [
+       -88.5,
+       -82.76
+      ]
+     ],
+     "fill": "$steel.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -17,
+       -103
+      ],
+      [
+       -1,
+       -103
+      ],
+      [
+       -1,
+       -79
+      ],
+      [
+       -17,
+       -79
+      ]
+     ],
+     "fill": "$ticket",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -13.5,
+       -94.36
+      ],
+      [
+       -4.5,
+       -94.36
+      ],
+      [
+       -4.5,
+       -90.76
+      ],
+      [
+       -13.5,
+       -90.76
+      ]
+     ],
+     "fill": "$steel.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -13.5,
+       -87.64
+      ],
+      [
+       -4.5,
+       -87.64
+      ],
+      [
+       -4.5,
+       -84.04
+      ],
+      [
+       -13.5,
+       -84.04
+      ]
+     ],
+     "fill": "$steel.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       3,
+       -103
+      ],
+      [
+       19,
+       -103
+      ],
+      [
+       19,
+       -73
+      ],
+      [
+       3,
+       -73
+      ]
+     ],
+     "fill": "$ticket",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       6.5,
+       -92.2
+      ],
+      [
+       15.5,
+       -92.2
+      ],
+      [
+       15.5,
+       -88.60000000000001
+      ],
+      [
+       6.5,
+       -88.60000000000001
+      ]
+     ],
+     "fill": "$steel.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       6.5,
+       -83.8
+      ],
+      [
+       15.5,
+       -83.8
+      ],
+      [
+       15.5,
+       -80.2
+      ],
+      [
+       6.5,
+       -80.2
+      ]
+     ],
+     "fill": "$steel.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       76,
+       -103
+      ],
+      [
+       92,
+       -103
+      ],
+      [
+       92,
+       -75
+      ],
+      [
+       76,
+       -75
+      ]
+     ],
+     "fill": "$ticket",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       79.5,
+       -92.92
+      ],
+      [
+       88.5,
+       -92.92
+      ],
+      [
+       88.5,
+       -89.32000000000001
+      ],
+      [
+       79.5,
+       -89.32000000000001
+      ]
+     ],
+     "fill": "$steel.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       79.5,
+       -85.08
+      ],
+      [
+       88.5,
+       -85.08
+      ],
+      [
+       88.5,
+       -81.48
+      ],
+      [
+       79.5,
+       -81.48
+      ]
+     ],
+     "fill": "$steel.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -52,
+       -72
+      ],
+      [
+       -20,
+       -72
+      ],
+      [
+       -13,
+       -10
+      ],
+      [
+       -59,
+       -10
+      ]
+     ],
+     "fill": "$glow",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -37.8,
+       -100
+      ],
+      [
+       -34.199999999999996,
+       -100
+      ],
+      [
+       -34.199999999999996,
+       -84
+      ],
+      [
+       -37.8,
+       -84
+      ]
+     ],
+     "fill": "$pan",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -42,
+       -87
+      ],
+      [
+       -30,
+       -87
+      ],
+      [
+       -20,
+       -72
+      ],
+      [
+       -52,
+       -72
+      ]
+     ],
+     "fill": "$lamp",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       20,
+       -72
+      ],
+      [
+       52,
+       -72
+      ],
+      [
+       59,
+       -10
+      ],
+      [
+       13,
+       -10
+      ]
+     ],
+     "fill": "$glow",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       34.2,
+       -100
+      ],
+      [
+       37.800000000000004,
+       -100
+      ],
+      [
+       37.800000000000004,
+       -84
+      ],
+      [
+       34.2,
+       -84
+      ]
+     ],
+     "fill": "$pan",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       30,
+       -87
+      ],
+      [
+       42,
+       -87
+      ],
+      [
+       52,
+       -72
+      ],
+      [
+       20,
+       -72
+      ]
+     ],
+     "fill": "$lamp",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -91,
+       -16
+      ],
+      [
+       -87,
+       -24
+      ],
+      [
+       -78,
+       -28
+      ],
+      [
+       -69,
+       -24
+      ],
+      [
+       -65,
+       -16
+      ]
+     ],
+     "fill": "$food",
+     "smooth": false
+    },
+    {
+     "shape": "ellipse",
+     "cx": -78,
+     "cy": -15,
+     "rx": 23,
+     "ry": 4.6,
+     "rotate": 0,
+     "fill": "$china"
+    },
+    {
+     "shape": "circle",
+     "cx": -20,
+     "cy": -42,
+     "r": 4,
+     "fill": "$steel"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -41,
+       -16
+      ],
+      [
+       -39,
+       -27
+      ],
+      [
+       -31,
+       -36
+      ],
+      [
+       -20,
+       -39
+      ],
+      [
+       -9,
+       -36
+      ],
+      [
+       -1,
+       -27
+      ],
+      [
+       1,
+       -16
+      ]
+     ],
+     "fill": "$steel",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -12,
+       -36
+      ],
+      [
+       -9,
+       -36
+      ],
+      [
+       -1,
+       -27
+      ],
+      [
+       1,
+       -17
+      ],
+      [
+       -8,
+       -17
+      ]
+     ],
+     "fill": "$steel.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "ellipse",
+     "cx": -20,
+     "cy": -15,
+     "rx": 25,
+     "ry": 4.2,
+     "rotate": 0,
+     "fill": "$china"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       19,
+       -16
+      ],
+      [
+       23,
+       -24
+      ],
+      [
+       32,
+       -28
+      ],
+      [
+       41,
+       -24
+      ],
+      [
+       45,
+       -16
+      ]
+     ],
+     "fill": "$food2",
+     "smooth": false
+    },
+    {
+     "shape": "ellipse",
+     "cx": 32,
+     "cy": -15,
+     "rx": 23,
+     "ry": 4.6,
+     "rotate": 0,
+     "fill": "$china"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       67,
+       -16
+      ],
+      [
+       71,
+       -24
+      ],
+      [
+       80,
+       -28
+      ],
+      [
+       89,
+       -24
+      ],
+      [
+       93,
+       -16
+      ]
+     ],
+     "fill": "$food",
+     "smooth": false
+    },
+    {
+     "shape": "ellipse",
+     "cx": 80,
+     "cy": -15,
+     "rx": 23,
+     "ry": 4.6,
+     "rotate": 0,
+     "fill": "$china"
+    },
+    {
+     "shape": "rect",
+     "x": -112.0,
+     "y": -9,
+     "w": 224,
+     "h": 9,
+     "r": 0.18,
+     "fill": "$steel"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -108.0,
+       -7
+      ],
+      [
+       26.400000000000006,
+       -7
+      ],
+      [
+       26.400000000000006,
+       -4.0
+      ],
+      [
+       -108.0,
+       -4.0
+      ]
+     ],
+     "fill": "$steel.light",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  }
+ ],
+ "units": 2,
+ "line": {
+  "colour": "$line",
+  "width": 2
+ },
+ "asset": {
+  "style": "professional",
+  "id": "serving_hatch",
+  "name": "serving hatch",
+  "group": "objects",
+  "subgroup": "household",
+  "tags": [
+   "serving hatch",
+   "kitchen pass",
+   "pass",
+   "restaurant kitchen",
+   "order tickets",
+   "heat lamp",
+   "restaurant",
+   "canteen",
+   "fixture"
+  ],
+  "kind": "object",
+  "template": "object_rigid",
+  "size_cm": {
+   "h": 102,
+   "w": 190,
+   "d": 20
+  },
+  "drawn": "front",
+  "main": "frame",
+  "tier": 2,
+  "aliases": [
+   "kitchen pass",
+   "kitchen hatch",
+   "pass-through window"
+  ]
+ },
+ "views": {
+  "front": {}
+ },
+ "description": "Professional serving hatch into a restaurant kitchen seen front-on: a wooden frame round a warm lit opening, order tickets on a rail, two pans, two red heat lamps, three full plates and a steel cloche on the ledge. Room fixture: wall slots."
+}

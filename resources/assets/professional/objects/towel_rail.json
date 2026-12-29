@@ -1,0 +1,252 @@
+{
+ "name": "Towel rail",
+ "kind": "object",
+ "colours": {
+  "metal": "#c3cad1",
+  "towel": "#c9786c",
+  "band": "#f0e4da",
+  "line": "#35424a"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0.0,
+    0.0
+   ],
+   "shapes": [
+    {
+     "shape": "rect",
+     "x": -44.5,
+     "y": -151.0,
+     "w": 89.0,
+     "h": 4.0,
+     "r": 2.0,
+     "fill": "$metal"
+    },
+    {
+     "shape": "rect",
+     "x": -44.5,
+     "y": -131.42857142857142,
+     "w": 89.0,
+     "h": 4.0,
+     "r": 2.0,
+     "fill": "$metal"
+    },
+    {
+     "shape": "rect",
+     "x": -44.5,
+     "y": -111.85714285714286,
+     "w": 89.0,
+     "h": 4.0,
+     "r": 2.0,
+     "fill": "$metal"
+    },
+    {
+     "shape": "rect",
+     "x": -44.5,
+     "y": -92.28571428571428,
+     "w": 89.0,
+     "h": 4.0,
+     "r": 2.0,
+     "fill": "$metal"
+    },
+    {
+     "shape": "rect",
+     "x": -44.5,
+     "y": -72.71428571428571,
+     "w": 89.0,
+     "h": 4.0,
+     "r": 2.0,
+     "fill": "$metal"
+    },
+    {
+     "shape": "rect",
+     "x": -44.5,
+     "y": -53.14285714285714,
+     "w": 89.0,
+     "h": 4.0,
+     "r": 2.0,
+     "fill": "$metal"
+    },
+    {
+     "shape": "rect",
+     "x": -44.5,
+     "y": -33.57142857142857,
+     "w": 89.0,
+     "h": 4.0,
+     "r": 2.0,
+     "fill": "$metal"
+    },
+    {
+     "shape": "rect",
+     "x": -44.5,
+     "y": -14.0,
+     "w": 89.0,
+     "h": 4.0,
+     "r": 2.0,
+     "fill": "$metal"
+    },
+    {
+     "shape": "rect",
+     "x": -45.0,
+     "y": -161.0,
+     "w": 5.0,
+     "h": 161.0,
+     "r": 2.5,
+     "fill": "$metal"
+    },
+    {
+     "shape": "rect",
+     "x": 40.0,
+     "y": -161.0,
+     "w": 5.0,
+     "h": 161.0,
+     "r": 2.5,
+     "fill": "$metal"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  },
+  {
+   "id": "towel",
+   "joint": [
+    0.0,
+    -129.4
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -22.0,
+       -129.92857142857142
+      ],
+      [
+       32.0,
+       -129.92857142857142
+      ],
+      [
+       32.0,
+       -38.928571428571416
+      ],
+      [
+       -22.0,
+       -38.928571428571416
+      ]
+     ],
+     "fill": "$towel.shade",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -27.0,
+       -133.92857142857142
+      ],
+      [
+       27.0,
+       -133.92857142857142
+      ],
+      [
+       27.0,
+       -47.928571428571416
+      ],
+      [
+       -27.0,
+       -47.928571428571416
+      ]
+     ],
+     "fill": "$towel",
+     "smooth": false
+    },
+    {
+     "shape": "rect",
+     "x": -25.5,
+     "y": -70.28857142857142,
+     "w": 51,
+     "h": 8.6,
+     "r": 0,
+     "fill": "$band",
+     "stroke": "none"
+    },
+    {
+     "shape": "line",
+     "points": [
+      [
+       -11.88,
+       -125.92857142857142
+      ],
+      [
+       -10.88,
+       -73.72857142857143
+      ]
+     ],
+     "stroke": "$towel.shade",
+     "width": 1.6,
+     "smooth": true
+    },
+    {
+     "shape": "line",
+     "points": [
+      [
+       10.8,
+       -125.92857142857142
+      ],
+      [
+       11.8,
+       -73.72857142857143
+      ]
+     ],
+     "stroke": "$towel.shade",
+     "width": 1.6,
+     "smooth": true
+    }
+   ],
+   "parent": "body",
+   "z": 1
+  }
+ ],
+ "units": 2,
+ "line": {
+  "colour": "$line",
+  "width": 2
+ },
+ "asset": {
+  "style": "professional",
+  "id": "towel_rail",
+  "name": "towel rail",
+  "group": "objects",
+  "subgroup": "household",
+  "tags": [
+   "towel rail",
+   "towel",
+   "radiator",
+   "towel warmer",
+   "bathroom",
+   "fixture"
+  ],
+  "kind": "object",
+  "template": "object_rigid",
+  "size_cm": {
+   "h": 100,
+   "w": 56,
+   "d": 12
+  },
+  "drawn": "front",
+  "main": "towel",
+  "tier": 2,
+  "aliases": [
+   "towel radiator",
+   "towel rack",
+   "heated towel rail"
+  ],
+  "shadow": "none"
+ },
+ "views": {
+  "front": {}
+ },
+ "description": "Professional towel rail seen front-on: a steel ladder radiator with a coral towel folded over an upper bar. Room fixture: hangs in a wall or side wall slot."
+}

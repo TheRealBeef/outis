@@ -47,6 +47,11 @@
   --select-option-fg: var(--fg);
   --select-option-active-bg: color-mix(in srgb, var(--accent) 24%, var(--panel));
   --accent-warm: #d19a66;
+  --label-shade: 0%;  /* black mixed into fixed label colours */
+  --fg-min: 0%;       /* least share of --fg in dimmed text */
+  --dim-min: 0;       /* least opacity of dimmed text; -toned: its colour is dimmed already */
+  --dim-min-toned: 0;
+  --icon-min: 0;
 
   --z-composer-bar: 5;
   --z-stripes: 290;
@@ -173,7 +178,26 @@ body { font-weight: var(--font-weight-base); }
   --select-option-active-bg: color-mix(in srgb, var(--red) 16%, var(--panel));
 }
 
-:root[data-scheme="light"] { --green: #1a7f37; }
+/* first paint; ui/theme/catalog.js statusColors fits them to the palette */
+:root[data-scheme="light"] {
+  --label-shade: 55%;
+  --fg-min: 74%;
+  --dim-min: .76;
+  --dim-min-toned: 1;
+  --icon-min: .75;
+  --green: #03671c;
+  --color-success: #2a612c;
+  --color-warning: #7c4d0a;
+  --color-error: #aa0000;
+  --color-error-light: #ad0000;
+  --color-blind-orange: #7a4900;
+  --accent-warm: #794e25;
+  --color-agent-active: #006400;
+  --color-accent: #005885;
+  --color-brand-blue: #094fc2;
+  --color-link-hover: #005b8f;
+  --color-subheader: #44585f;
+}
 
 * { box-sizing: border-box; }
 html, body { overflow-x: hidden; height: 100%; margin: 0; overscroll-behavior: none; }

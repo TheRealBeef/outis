@@ -25,8 +25,8 @@ import kotlinx.serialization.json.intOrNull
  * the others are ignored (logged at debug), never a crash.
  */
 sealed interface StreamEvent {
-    /** Client-side: the HTTP response arrived; [runId] is the `X-Outis-Run-Id` header (needed for Stop). */
-    data class Started(val runId: String?) : StreamEvent
+    /** Client-side: the HTTP response arrived; [runId] is the `X-Outis-Run-Id` header (needed for Stop); [stored] = the message is in the chat. */
+    data class Started(val runId: String?, val stored: Boolean = runId != null) : StreamEvent
     data class Delta(val text: String, val thinking: Boolean, val resetsTurn: Boolean) : StreamEvent
     data class TurnMode(val mode: String?) : StreamEvent
     /** `tool_start`, or `tool_pending` (a call shown while its approval is checked, chat/index.js:4238). */
@@ -87,7 +87,7 @@ sealed interface StreamEvent {
     data class Notice(val kind: String, val text: String) : StreamEvent
     /**
      * Card and marker events, kept raw: `ask_user`, `draft_card`, `draft_resolved`, `plan_card`, `plan_update`,
-     * `plan_change`, `persona_event`, `card_resumed`, `card_resume_skipped`, `tool_approval_resolved`,
+     * `plan_change`, `persona_event`, `chat_type`, `card_resumed`, `card_resume_skipped`, `tool_approval_resolved`,
      * `compacted`, `lookout_note`, `continuation_started`, `attachments` (src/chat/routes/chat.py:4040-4067).
      */
     data class CardEvent(val type: String, val data: JsonObject, val raw: JsonObject) : StreamEvent
@@ -97,7 +97,7 @@ sealed interface StreamEvent {
 
     companion object {
         val CARD_TYPES = setOf(
-            "ask_user", "draft_card", "draft_resolved", "plan_card", "plan_update", "plan_change", "persona_event",
+            "ask_user", "draft_card", "draft_resolved", "plan_card", "plan_update", "plan_change", "persona_event", "chat_type",
             "card_resumed", "card_resume_skipped", "tool_approval_resolved", "compacted", "lookout_note",
             "continuation_started", "attachments",
             // Drawn by feature/chat (LiveTurn): steer bubbles, injected context, document updates.

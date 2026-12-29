@@ -1,0 +1,825 @@
+{
+ "name": "Church",
+ "kind": "object",
+ "colours": {
+  "walls": "#fff3dc",
+  "roof": "#3d8bff",
+  "gold": "#ffd23f",
+  "door": "#e8443a",
+  "glass": "#a5d3ff",
+  "stain": "#ff8fa3",
+  "inside": "#2f4a7a",
+  "dark": "#2f4a7a",
+  "line": "#2b5596"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0,
+    0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -48,
+       -67
+      ],
+      [
+       82,
+       -67
+      ],
+      [
+       82,
+       0
+      ],
+      [
+       -48,
+       0
+      ]
+     ],
+     "fill": "$walls",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       82.0,
+       -49.02
+      ],
+      [
+       82,
+       0
+      ],
+      [
+       48.0,
+       0.0
+      ]
+     ],
+     "fill": "$walls.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -48,
+       -98
+      ],
+      [
+       77,
+       -98
+      ],
+      [
+       91,
+       -50
+      ],
+      [
+       -48,
+       -50
+      ]
+     ],
+     "fill": "$roof",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       60.0,
+       -98.0
+      ],
+      [
+       77,
+       -98
+      ],
+      [
+       91,
+       -50
+      ],
+      [
+       30.0,
+       -50.0
+      ]
+     ],
+     "fill": "$roof.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -80,
+       -106
+      ],
+      [
+       -16,
+       -106
+      ],
+      [
+       -16,
+       0
+      ],
+      [
+       -80,
+       0
+      ]
+     ],
+     "fill": "$walls",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -16.0,
+       -65.72
+      ],
+      [
+       -16,
+       0
+      ],
+      [
+       -44.8,
+       0.0
+      ]
+     ],
+     "fill": "$walls.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -88,
+       -106
+      ],
+      [
+       -48,
+       -156
+      ],
+      [
+       -8,
+       -106
+      ],
+      [
+       -12,
+       -98
+      ],
+      [
+       -84,
+       -98
+      ]
+     ],
+     "fill": "$roof",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -45.85,
+       -153.31
+      ],
+      [
+       -8,
+       -106
+      ],
+      [
+       -12,
+       -98
+      ],
+      [
+       -34.56,
+       -98.0
+      ]
+     ],
+     "fill": "$roof.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       0,
+       -13
+      ],
+      [
+       0,
+       -41.6
+      ],
+      [
+       4.4,
+       -46
+      ],
+      [
+       11.6,
+       -46
+      ],
+      [
+       16,
+       -41.6
+      ],
+      [
+       16,
+       -13
+      ]
+     ],
+     "fill": "$glass",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       8,
+       -37.7
+      ],
+      [
+       13.76,
+       -28.5
+      ],
+      [
+       8,
+       -19.3
+      ],
+      [
+       2.24,
+       -28.5
+      ]
+     ],
+     "fill": "$stain",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       27,
+       -13
+      ],
+      [
+       27,
+       -41.6
+      ],
+      [
+       31.4,
+       -46
+      ],
+      [
+       38.6,
+       -46
+      ],
+      [
+       43,
+       -41.6
+      ],
+      [
+       43,
+       -13
+      ]
+     ],
+     "fill": "$glass",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       35,
+       -37.7
+      ],
+      [
+       40.76,
+       -28.5
+      ],
+      [
+       35,
+       -19.3
+      ],
+      [
+       29.240000000000002,
+       -28.5
+      ]
+     ],
+     "fill": "$stain",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       54,
+       -13
+      ],
+      [
+       54,
+       -41.6
+      ],
+      [
+       58.4,
+       -46
+      ],
+      [
+       65.6,
+       -46
+      ],
+      [
+       70,
+       -41.6
+      ],
+      [
+       70,
+       -13
+      ]
+     ],
+     "fill": "$glass",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       62,
+       -37.7
+      ],
+      [
+       67.76,
+       -28.5
+      ],
+      [
+       62,
+       -19.3
+      ],
+      [
+       56.24,
+       -28.5
+      ]
+     ],
+     "fill": "$stain",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -62,
+       -61
+      ],
+      [
+       -62,
+       -86.3
+      ],
+      [
+       -54.3,
+       -94
+      ],
+      [
+       -41.7,
+       -94
+      ],
+      [
+       -34,
+       -86.3
+      ],
+      [
+       -34,
+       -61
+      ]
+     ],
+     "fill": "$dark",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -66,
+       0
+      ],
+      [
+       -66,
+       -36.1
+      ],
+      [
+       -56.1,
+       -46
+      ],
+      [
+       -39.9,
+       -46
+      ],
+      [
+       -30,
+       -36.1
+      ],
+      [
+       -30,
+       0
+      ]
+     ],
+     "fill": "$inside",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  },
+  {
+   "id": "cross",
+   "joint": [
+    -48,
+    -156
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -52.5,
+       -149
+      ],
+      [
+       -52.5,
+       -173.74
+      ],
+      [
+       -63.0,
+       -173.74
+      ],
+      [
+       -63.0,
+       -182.74
+      ],
+      [
+       -52.5,
+       -182.74
+      ],
+      [
+       -52.5,
+       -192
+      ],
+      [
+       -43.5,
+       -192
+      ],
+      [
+       -43.5,
+       -182.74
+      ],
+      [
+       -33.0,
+       -182.74
+      ],
+      [
+       -33.0,
+       -173.74
+      ],
+      [
+       -43.5,
+       -173.74
+      ],
+      [
+       -43.5,
+       -149
+      ]
+     ],
+     "fill": "$gold",
+     "smooth": false
+    }
+   ],
+   "parent": "body",
+   "z": 1
+  },
+  {
+   "id": "door_l",
+   "joint": [
+    -66,
+    0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -66,
+       0
+      ],
+      [
+       -66,
+       -36.1
+      ],
+      [
+       -56.1,
+       -46
+      ],
+      [
+       -48,
+       -46
+      ],
+      [
+       -48,
+       0
+      ]
+     ],
+     "fill": "$door",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -57.0,
+       -23
+      ],
+      [
+       -52.0,
+       -23
+      ],
+      [
+       -52.0,
+       -17.5
+      ],
+      [
+       -57.0,
+       -17.5
+      ]
+     ],
+     "fill": "$gold",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": 2
+  },
+  {
+   "id": "door_r",
+   "joint": [
+    -30,
+    0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -30,
+       0
+      ],
+      [
+       -30,
+       -36.1
+      ],
+      [
+       -39.9,
+       -46
+      ],
+      [
+       -48,
+       -46
+      ],
+      [
+       -48,
+       0
+      ]
+     ],
+     "fill": "$door.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -44.0,
+       -23
+      ],
+      [
+       -39.0,
+       -23
+      ],
+      [
+       -39.0,
+       -17.5
+      ],
+      [
+       -44.0,
+       -17.5
+      ]
+     ],
+     "fill": "$gold",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": 2
+  },
+  {
+   "id": "bell",
+   "joint": [
+    -48,
+    -90
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -50.6,
+       -75
+      ],
+      [
+       -45.4,
+       -75
+      ],
+      [
+       -45.4,
+       -69.5
+      ],
+      [
+       -50.6,
+       -69.5
+      ]
+     ],
+     "fill": "$door",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -45.62,
+       -90
+      ],
+      [
+       -42.22,
+       -87.62
+      ],
+      [
+       -41.2,
+       -81.5
+      ],
+      [
+       -37.46,
+       -75.38
+      ],
+      [
+       -37.46,
+       -73.0
+      ],
+      [
+       -58.54,
+       -73.0
+      ],
+      [
+       -58.54,
+       -75.38
+      ],
+      [
+       -54.8,
+       -81.5
+      ],
+      [
+       -53.78,
+       -87.62
+      ],
+      [
+       -50.38,
+       -90
+      ]
+     ],
+     "fill": "$gold",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": 3
+  }
+ ],
+ "units": 2,
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "simple",
+  "id": "church",
+  "name": "church",
+  "emoji": "26EA",
+  "group": "travel_places",
+  "subgroup": "place-religious",
+  "tags": [
+   "church",
+   "chapel",
+   "religion",
+   "christian",
+   "cross",
+   "bell",
+   "steeple",
+   "building",
+   "place"
+  ],
+  "kind": "place",
+  "template": "object_rigid",
+  "size_cm": {
+   "h": 1700,
+   "w": 1680
+  },
+  "drawn": "side",
+  "main": "walls",
+  "tier": 3,
+  "aliases": [
+   "village church",
+   "parish church"
+  ]
+ },
+ "views": {
+  "side": {}
+ },
+ "states": {
+  "closed": {
+   "door_l": {
+    "scale_x": 1,
+    "scale_y": 1
+   },
+   "door_r": {
+    "scale_x": 1,
+    "scale_y": 1
+   },
+   "bell": {
+    "rotate": 0
+   }
+  },
+  "open": {
+   "door_l": {
+    "scale_x": 0.2,
+    "scale_y": 0.8
+   },
+   "door_r": {
+    "scale_x": 0.2,
+    "scale_y": 0.8
+   },
+   "bell": {
+    "rotate": 0
+   }
+  },
+  "ringing": {
+   "door_l": {
+    "scale_x": 0.2,
+    "scale_y": 0.8
+   },
+   "door_r": {
+    "scale_x": 0.2,
+    "scale_y": 0.8
+   },
+   "bell": {
+    "rotate": 14
+   }
+  },
+  "ringing_back": {
+   "door_l": {
+    "scale_x": 0.2,
+    "scale_y": 0.8
+   },
+   "door_r": {
+    "scale_x": 0.2,
+    "scale_y": 0.8
+   },
+   "bell": {
+    "rotate": -14
+   }
+  }
+ },
+ "variants": {
+  "lights": {
+   "on": {
+    "colours": {
+     "glass": "#ffd23f",
+     "stain": "#ff9a2e",
+     "inside": "#ffd23f"
+    }
+   }
+  }
+ },
+ "description": "Simple church from its long side: cut-card blocks, faceted arches, one straight shade per block; a bell tower at the left end with a blue spire and a golden cross, a golden bell in the tower arch, red double doors, a long nave with a blue roof and stained-glass windows. States closed (rest), open (doors open), ringing and ringing_back (doors open, the bell swung one way and the other: play them in turn to ring it); variant lights on (warm windows and doorway). Large scenery: people stand in front of the tower doors."
+}

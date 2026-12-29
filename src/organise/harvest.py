@@ -436,7 +436,7 @@ def _known_projects(owner, chats: Dict[str, str]) -> List[str]:
     hold from ``chats`` {id: name}."""
     try:
         from src.projects import log_book, store as projects
-        rows = projects.list_projects(owner)
+        rows = [p for p in projects.list_projects(owner) if not p["one_off"]]
         logged = [(pid, e) for pid, entries in log_book.entries_of(owner, rows).items() for e in entries
                   if e["chat"] in chats]
     except Exception:
@@ -768,7 +768,7 @@ def _write_project(run: _Run, chat: Item, args: Dict[str, Any], trusted: bool) -
             pid, kind = ideas.loose(run.owner), "Idea"
         else:
             pid = projects.resolve(run.owner, ref or (maybe[0] if maybe else ""))
-        if any(spot._norm(text) in spot._norm(ln) for ln in spot.log_entries(run.owner, spot.spot_path(run.owner, pid))):
+        if any(spot._norm(text) in spot._norm(ln) for ln in spot.entries(run.owner, pid)):
             return None
         out = record.note(run.owner, pid, text, kind=kind, on=day, session_id=chat.id, mark=trusted,
                           trust=vault_trust.AGENT if trusted else vault_trust.AGENT_TAINTED)

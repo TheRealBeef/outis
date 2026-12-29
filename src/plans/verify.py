@@ -245,7 +245,7 @@ def disabled_tools() -> set:
     this set). Step ticks are refused by update_steps itself while the plan is verifying."""
     from src.constants import PLAN_TOOLS
     from src.trust.security import plan_mode_disabled_tools
-    return (set(plan_mode_disabled_tools()) | {"propose_plan", "schedule_wakeup"}) - PLAN_TOOLS
+    return (set(plan_mode_disabled_tools()) | {"propose_plan", "schedule_wakeup", "update_goal"}) - PLAN_TOOLS
 
 
 def arm(session_id: str, owner: Any, *, request: Any = None, authority: Any = None) -> Optional[str]:
@@ -286,6 +286,7 @@ def stop(session_id: str, owner: Any, *, by: str = "user") -> Optional[dict]:
 def verdict(owner: Any, session_id: Optional[str], parsed: dict) -> tuple:
     """report_plan_check -> (desc, result). Old field names (steps, items, text) read as aliases."""
     from src.plans import store as plans_store
+    from src.tools.execution import run_taint_seen
     from src.tools.utils import invalid_args
     plan = plans_store.verifying_plan(owner, session_id)
     if plan is None:
@@ -327,7 +328,8 @@ def verdict(owner: Any, session_id: Optional[str], parsed: dict) -> tuple:
     if isinstance(steps, int) and not isinstance(steps, bool):
         steps = [steps]
     card = plans_store.finish_verify(owner, plan["id"], passed=bool(raw), note=note, steps=steps,
-                                     mark="" if raw else progress_mark(owner, session_id, plan))
+                                     mark="" if raw else progress_mark(owner, session_id, plan),
+                                     outside=run_taint_seen())
     redo = ", ".join(str(n) for n in ((card or {}).get("verify") or {}).get("steps") or [])
     if raw:
         out = "Check passed; the plan is done."

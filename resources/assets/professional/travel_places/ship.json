@@ -2950,6 +2950,7 @@
    "z": 2
   }
  ],
+ "units": 2,
  "line": {
   "colour": "$line",
   "width": 2
@@ -2981,9 +2982,7 @@
   "main": "hull",
   "tier": 1,
   "aliases": [
-   "passenger ship",
    "ocean liner",
-   "cruise ship",
    "steamship"
   ]
  },
@@ -3006,6 +3005,5 @@
    }
   }
  },
- "description": "Professional ocean liner afloat, bow to the right: long low liner with three glazed decks, lifeboats, a raked funnel and gloss streaks; blue hull (variants green, black), red boot-top and funnel, cream cabins, yellow pennant. sail = bobs and rocks on the swell, pennant flutters, the wave line rolls by; part deck = the foredeck spot to stand things on.",
- "units": 2
+ "description": "Professional ocean liner afloat, bow to the right: long low liner with three glazed decks, lifeboats, a raked funnel and gloss streaks; blue hull (variants green, black), red boot-top and funnel, cream cabins, yellow pennant. sail = bobs and rocks on the swell, pennant flutters, the wave line rolls by; part deck = the foredeck spot to stand things on."
 }

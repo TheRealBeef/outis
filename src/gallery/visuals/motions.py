@@ -21,11 +21,13 @@ from src.gallery.visuals.rigs import KINDS as RIG_KINDS, STD, resolve_joint
 
 PROPS = ("rotate", "x", "y", "scale", "scale_x", "scale_y", "swap", "z",
          "spin", "pulse",
-         "ahead", "up", "to", "reach")
+         "ahead", "up", "to", "reach", "aim", "edge")
 TARGET_PROPS = ("ahead", "up", "to", "reach")
+LAYS_DEG = 45.0  # root turned this far in a clip: the trunk is laid down
 ROOT_PROPS = ("x", "y", "rotate", "spin", "pulse")
 SCALE_PROPS = ("scale", "scale_x", "scale_y")
 STEP_PROPS = ("swap", "z", "to")
+_AIMED = re.compile(r"^(wing|tail|ear)(_|$)")
 CLIP_KINDS = ("cycle", "once")
 EASES = ("linear", "in", "out", "in_out", "step", "back", "bounce", "expo")
 from src.constants import CUTOUT_MOTION_PARAMS as COMMON_PARAMS  # noqa: E402
@@ -33,8 +35,9 @@ from src.gallery.visuals.words import close as _close, snake as _snake  # noqa: 
 _CLIP_KEYS = {"name", "kind", "length", "travel", "advance", "additive", "for", "blend", "description", "params",
               "channels", "by_kind", "follow", "contacts", "label", "version", "builtin", "_id", "_path", "page_id",
               "path", "hold",
+              "air",
               "by_plan", "for_joints",
-              "for_plans"}
+              "for_plans", "not_plans"}
 
 
 def _num(v: Any) -> Optional[float]:
@@ -176,6 +179,66 @@ def _channel(c: _Chk, raw: Any, where: str, prop: str, cyclic: bool, params: Dic
     return Channel(keys=keys, step=step, cyclic=cyclic, src=raw)
 
 
+def _aim_channel(c: _Chk, raw: Any, where: str, cyclic: bool) -> Optional[Channel]:
+    """Keys of clock directions; "rest" (None in the keys) = as drawn."""
+    keys = sorted((k for k in raw if isinstance(k, (list, tuple)) and len(k) > 1), key=lambda k: _num(k[0]) or 0.0) \
+        if isinstance(raw, list) else [[0, raw]]
+    if any(isinstance(k[1], str) and k[1] != "rest" for k in keys):
+        c.err(where, '[[u, degrees | "rest"], ...]: where it points (0 up, 90 ahead, 180 down, 270 behind)')
+        return None
+    ch = _channel(c, [[k[0], 0.0 if k[1] == "rest" else k[1], *k[2:]] for k in keys], where, "aim", cyclic, {})
+    if ch is not None:
+        ch.keys, ch.src = [(u, None if k[1] == "rest" else v, e) for k, (u, v, e) in zip(keys, ch.keys)], raw
+    return ch
+
+
+def _drawn_tip(rig: Dict[str, Any], part: Dict[str, Any], T: Dict[str, Any], word: str
+               ) -> Optional[Tuple[float, float]]:
+    """The farthest drawn point of a part and what hangs off it under the same word (a whole wing), at rest."""
+    from src.gallery.visuals.rigs import _all_points, apply
+    ids = {part["id"]}
+    for q in rig["parts"]:  # parents first
+        if q["parent"] in ids and q["id"].split("_")[0] == word:
+            ids.add(q["id"])
+    at = apply(T[part["id"]], *part["joint"])
+    return max((apply(T[q["id"]], *z) for q in rig["parts"] if q["id"] in ids
+                for pts, _c in _all_points(q["drawing"]) for z in pts), key=lambda z: math.dist(z, at), default=None)
+
+
+class _Aimed:
+    """An ``aim`` channel as the rotate of one part: the turn from its drawn direction to the one asked as seen, less
+    the body's own turn (root) at that key and its aimed parent's. ``rest`` = the drawn direction: to the next joint of
+    the same word, or, where a wing is drawn far off that joint, to its farthest point."""
+
+    def __init__(self, ch: Channel, rig: Dict[str, Any], part: Dict[str, Any], above: Optional["_Aimed"],
+                 lean: Any = None, own_tip: bool = False):
+        from src.constants import VERB_WING_OFF_DEG
+        from src.gallery.visuals.rigs import apply, pose_transforms
+        T, word = pose_transforms(rig, {}), part["id"].split("_")[0]
+        x0, y0 = apply(T[part["id"]], *part["joint"])
+
+        def clock(q):
+            return math.degrees(math.atan2(q[0] - x0, y0 - q[1]))
+        kid = next((q for q in rig["parts"] if q["parent"] == part["id"] and q["id"].split("_")[0] == word), None)
+        far = _drawn_tip(rig, part, T, word) or (x0, y0)
+        rest = clock(apply(T[kid["id"]], *kid["joint"]) if kid is not None else far)
+        if kid is not None and word == "wing" and not own_tip \
+                and abs((clock(far) - rest + 180.0) % 360.0 - 180.0) > VERB_WING_OFF_DEG:
+            rest = clock(far)
+        side = -1.0 if rig.get("_view") == "front" and part["id"].endswith("_l") else 1.0
+        keys, was = [], 0.0
+        for u, v, e in ch.keys:
+            if v is None:
+                was = 0.0
+            else:
+                was += (v * side - (lean(u) if lean else 0.0) - rest - was + 180.0) % 360.0 - 180.0
+            keys.append((u, was, e))
+        self.rest, self.turn, self.above, self.step = rest, Channel(keys=keys, cyclic=ch.cyclic), above, False
+
+    def value(self, p: float, env: Dict[str, float]):
+        return self.turn.value(p, env) - (self.above.turn.value(p, env) if self.above else 0.0)
+
+
 def _joint_ok(name: str) -> bool:
     return name == "root" or name in STD or bool(re.match(r"^[a-z][a-z0-9_]{0,39}$", name))
 
@@ -210,6 +273,14 @@ def _channels(c: _Chk, raw: Any, where: str, cyclic: bool, params) -> Dict[str, 
                 c.err(f"{where}.{joint}.{prop}", f"{pr} places a hand / foot (hand_l, hand_r, foot_l, foot_r): the "
                       "limb above it bends to put it there (to: one of its own parts, else its shoulder / hip; "
                       "ahead / up: shares of the body's height from there; reach: 0 = its keyed turns .. 1 = there)")
+                continue
+            if pr == "aim":
+                if not _AIMED.match(j):
+                    c.err(f"{where}.{joint}.{prop}", "aim points a wing, tail or ear; other joints turn with rotate")
+                    continue
+                chan = _aim_channel(c, ch, f"{where}.{joint}.{prop}", cyclic)
+                if chan is not None:
+                    out.setdefault(j, {})[pr] = chan
                 continue
             if j == "root" and pr not in ROOT_PROPS:
                 c.err(f"{where}.root.{prop}", "root takes x, y (rig units, y down; \"NNpx\" = rig px), rotate (about the root joint), "
@@ -252,6 +323,8 @@ def validate_clip(raw: Any) -> Tuple[Dict[str, Any], List[str]]:
     clip["blend"] = blend if blend is not None and 0 <= blend <= 3 else None
     if low.get("hold"):
         clip["hold"] = True
+    if low.get("air") is not None:
+        clip["air"] = _air(c, low["air"], "air")
     fr = low.get("for") or []
     fr = [fr] if isinstance(fr, str) else fr
     clip["for"] = []
@@ -264,7 +337,14 @@ def validate_clip(raw: Any) -> Tuple[Dict[str, Any], List[str]]:
     fj = low.get("for_joints") or []
     clip["for_joints"] = [_snake(j) for j in ([fj] if isinstance(fj, str) else fj if isinstance(fj, list) else [])]
     fp = low.get("for_plans") or []
-    clip["for_plans"] = [_snake(j) for j in ([fp] if isinstance(fp, str) else fp if isinstance(fp, list) else [])]
+    clip["for_plans"], bad = plan_refs([fp] if isinstance(fp, str) else fp)
+    for b in bad:
+        c.err("for_plans", f"{b}: body plans: {', '.join(_plans())}, or one kind's: quadruped/hopping")
+    np_ = low.get("not_plans") or []
+    clip["not_plans"], bad = leave_refs([np_] if isinstance(np_, str) else np_)
+    for b in bad:
+        c.err("not_plans", f"{b}: body plans: {', '.join(_plans())}, or one kind's: quadruped/hopping, or a library "
+                           "item: ghost, rounded/ghost")
     params: Dict[str, Dict[str, float]] = {}
     for name, spec in (low.get("params") or {}).items():
         n = _snake(name)
@@ -320,13 +400,25 @@ def validate_clip(raw: Any) -> Tuple[Dict[str, Any], List[str]]:
     return clip, c.errors
 
 
+def _air(c: _Chk, raw: Any, where: str) -> List[List[float]]:
+    """Phase spans the whole body is off the ground on purpose: true (all of it), false (never) or spans."""
+    if isinstance(raw, bool):
+        return [[0.0, 1.0]] if raw else []
+    if isinstance(raw, (list, tuple)) and all(isinstance(s, (list, tuple)) and len(s) == 2
+                                              and all(_num(x) is not None for x in s) for s in raw):
+        return [[float(a), float(b)] for a, b in raw]
+    c.err(where, "true, false or [[u0, u1], ...] phase spans the body is off the ground on purpose (left out: "
+                 "where the root is keyed above rest, y < 0)")
+    return []
+
+
 def _plans() -> Tuple[str, ...]:
     from src.constants import ASSET_PLANS
     return tuple(dict.fromkeys(p for ps in ASSET_PLANS.values() for p in ps))
 
 
 def _by_plan(c: _Chk, raw: Any, cyc: bool, params: Dict[str, Any]) -> Dict[str, Dict[str, Any]]:
-    """Clean ``by_plan`` {plan: {use, length, travel, contacts, advance, params, channels}}."""
+    """Clean ``by_plan`` {plan: {use, length, travel, contacts, air, advance, params, channels}}."""
     out: Dict[str, Dict[str, Any]] = {}
     if raw in (None, {}):
         return out
@@ -334,12 +426,14 @@ def _by_plan(c: _Chk, raw: Any, cyc: bool, params: Dict[str, Any]) -> Dict[str, 
         c.err("by_plan", '{"hoofed": {"length": 1.3, "channels": {"neck": {"rotate": "3*sin(tau*2*p)"}}}}')
         return out
     plans = _plans()
-    keys = ("use", "length", "travel", "contacts", "advance", "params", "channels")
+    keys = ("use", "length", "travel", "contacts", "air", "advance", "params", "channels")
     for pk, spec in raw.items():
-        plan, where = _snake(pk), f"by_plan.{pk}"
-        if plan not in plans:
-            c.err(where, f"a body plan: {', '.join(plans)}" + _close(plan, plans))
+        where, (ref, _bad) = f"by_plan.{pk}", plan_refs(pk)
+        if not ref:
+            c.err(where, f"a body plan: {', '.join(plans)}, or one kind's: quadruped/hopping"
+                  + _close(_snake(pk), plans))
             continue
+        plan = ref[0]
         if not isinstance(spec, dict):
             c.err(where, '{"use", "length", "travel", "contacts", "params", "channels"}')
             continue
@@ -364,6 +458,8 @@ def _by_plan(c: _Chk, raw: Any, cyc: bool, params: Dict[str, Any]) -> Dict[str, 
                     c.err(f"{where}.contacts", "{joint: [[u0, u1], ...]}")
                 else:
                     e["contacts"] = {_snake(j): [[float(a), float(b)] for a, b in sp] for j, sp in v.items()}
+            elif kk == "air":
+                e["air"] = _air(c, v, f"{where}.air")
             elif kk == "advance":
                 ch = _channel(c, v, f"{where}.advance", "x", False, params)
                 if ch is not None:
@@ -388,6 +484,12 @@ def plan_of(rig: Dict[str, Any]) -> str:
     return AS.plan_of(rig)
 
 
+def _plan_ref(rig: Dict[str, Any], refs: Any) -> str:
+    """The rig's body plan as ``refs`` name it: "quadruped/hopping" before "hopping"; "" when neither is there."""
+    plan = plan_of(rig)
+    return next((r for r in (f"{rig.get('kind')}/{plan}", plan) if plan and r in refs), "")
+
+
 def kind_use(name: Any, rig: Optional[Dict[str, Any]]) -> str:
     return KIND_USE.get(_snake(name or ""), {}).get((rig or {}).get("kind") or "", "")
 
@@ -402,7 +504,9 @@ def for_rig(clip: Optional[Dict[str, Any]], rig: Optional[Dict[str, Any]]) -> Op
             return for_rig(used, rig)
     if not clip or not rig or not clip.get("by_plan") or clip.get("plan"):
         return clip
-    plan = plan_of(rig)
+    plan = _plan_ref(rig, clip["by_plan"])
+    if not plan and plan_of(rig) == "leaning":
+        plan = next((r for r in ("biped/upright", "upright") if r in clip["by_plan"]), "")
     e = clip["by_plan"].get(plan)
     if not e:
         return clip
@@ -417,10 +521,10 @@ def for_rig(clip: Optional[Dict[str, Any]], rig: Optional[Dict[str, Any]]) -> Op
     out = {k: v for k, v in base.items() if k != "_plan_cache"}
     out.update(name=clip["name"], plan=plan, by_plan={}, builtin=clip.get("builtin", False),
                description=(clip.get("description") or "") + f" ({plan} plan)")
-    for k in ("for", "for_plans", "additive", "blend", "hold"):
+    for k in ("for", "for_plans", "not_plans", "additive", "blend", "hold", "air"):
         if k in clip:
             out[k] = clip[k]
-    for k in ("length", "travel", "contacts", "advance"):
+    for k in ("length", "travel", "contacts", "air", "advance"):
         if k in e:
             out[k] = e[k]
     if e.get("params"):
@@ -434,9 +538,24 @@ def for_rig(clip: Optional[Dict[str, Any]], rig: Optional[Dict[str, Any]]) -> Op
     return out
 
 
+def pose_kind(clip: Dict[str, Any], rig: Dict[str, Any]) -> str:
+    """The ``by_kind`` row ``rig`` plays: its own kind, but a "leaning" biped (level trunk) takes the bird's (else
+    the quadruped's) row of a clip whose biped row lays an upright trunk down by turning the whole body."""
+    kind, rows = rig["kind"], clip.get("by_kind") or {}
+    if kind != "biped" or plan_of(rig) != "leaning" or kind not in rows:
+        return kind
+    turned = clip.get("_lays")
+    if turned is None:
+        ch = (rows[kind].get("root") or {}).get("rotate")
+        env = {**param_env(clip, {}), "px": 0.01, "t": 0.0, "dur": clip["length"]}
+        turned = clip["_lays"] = ch is not None and max(
+            abs(float(ch.value(i / 20, env))) for i in range(21)) >= LAYS_DEG
+    return next((k for k in ("bird", "quadruped") if k in rows), kind) if turned else kind
+
+
 def seam_notes(clip: Dict[str, Any], tol: float = 0.5) -> List[str]:
     """Cycles: channels whose value at the end differs from the start (the loop would jump)."""
-    env = {**param_env(clip, {}), "px": 0.01}
+    env = {**param_env(clip, {}), "px": 0.01, "t": 0.0, "dur": clip.get("length") or 1.0}  # t runs on over the loop
     out = []
     for joint, props in clip["channels"].items():
         for prop, ch in props.items():
@@ -489,6 +608,9 @@ def _in_template(rig: Dict[str, Any], joint: str) -> bool:
             | set(ASSET_STANDARD_JOINTS.get(tpl_name, ())))
     from src.constants import ASSET_PLAN_LACKS
     return joint in have and joint not in ASSET_PLAN_LACKS.get(plan_of(rig), ())
+
+
+_TORSO = re.compile(r"^(hips|spine|chest|belly|torso|body)$")
 
 
 class _Scaled:
@@ -551,10 +673,11 @@ def retarget(clip: Dict[str, Any], rig: Dict[str, Any], mapping: Optional[Dict[s
     index = joint_index(rig)
     clip = for_rig(clip, rig)
     chans: Dict[str, Dict[str, Channel]] = {j: dict(p) for j, p in clip["channels"].items()}
-    for j, props in (clip.get("by_kind") or {}).get(rig["kind"], {}).items():
-        chans.setdefault(j, {}).update(props)
-    for j, props in (clip.get("plan_channels") or {}).items():  # the plan's own channels win
-        chans.setdefault(j, {}).update(props)
+    for rows in ((clip.get("by_kind") or {}).get(pose_kind(clip, rig), {}), clip.get("plan_channels") or {}):
+        for j, props in rows.items():  # the plan's own channels win
+            if "rotate" in props:
+                chans.get(j, {}).pop("aim", None)
+            chans.setdefault(j, {}).update(props)
     held, mirrored = _held_side(rig), False
     if clip.get("name") in GESTURE_CLIPS and held:
         if held == "r":
@@ -589,6 +712,7 @@ def retarget(clip: Dict[str, Any], rig: Dict[str, Any], mapping: Optional[Dict[s
         for k, j in enumerate(f["chain"][1:], start=1):
             delays[j] = (f["delay"] * k, f["gain"] ** k, head)
     bindings = []
+    aims: Dict[str, Channel] = {}
     missing = []
     seen_parts = set()
     for joint, props in chans.items():
@@ -597,8 +721,21 @@ def retarget(clip: Dict[str, Any], rig: Dict[str, Any], mapping: Optional[Dict[s
             missing.append(joint)
             continue
         for prop, ch in props.items():
-            bindings.append((tuple(parts), prop, ch, 0.0, 1.0))
+            if prop != "aim" and not (prop == "rotate" and "aim" in props):
+                bindings.append((tuple(parts), prop, ch, 0.0, 1.0))
+        if "aim" in props:
+            aims.update({pid: props["aim"] for pid in parts})
         seen_parts.update(parts)
+    done: Dict[str, _Aimed] = {}
+    lean = None
+    if aims and "rotate" in root:
+        env = {**param_env(clip, {}), "px": 1.0 / float(rig.get("unit") or 1.0), "t": 0.0, "dur": clip["length"]}
+        lean = lambda u: float(root["rotate"].value(u, env) or 0.0)  # noqa: E731
+    for p in rig["parts"] if aims else ():  # parents first
+        if p["id"] in aims:
+            done[p["id"]] = _Aimed(aims[p["id"]], rig, p, done.get(p["parent"]), lean,
+                                   any(q["parent"] == p["id"] and q["id"] in aims for q in rig["parts"]))
+            bindings.append(((p["id"],), "rotate", done[p["id"]], 0.0, 1.0))
     for j, (delay, gain, head) in delays.items():
         parts = resolve_joint(index, j, mapping)
         if not parts or j in chans:
@@ -620,11 +757,72 @@ def retarget(clip: Dict[str, Any], rig: Dict[str, Any], mapping: Optional[Dict[s
     if missing:
         notes.append(f"{clip.get('name') or 'motion'} on {rig.get('name') or 'rig'}: no "
                      + ", ".join(sorted(missing)[:16]) + (" (skipped)" if len(missing) <= 16 else " ... (skipped)"))
-    out = Bound(clip, bindings, root, notes)
+    out = Bound(clip, _moor(rig, clip, bindings), root, notes)
     out.px = 1.0 / float(rig.get("unit") or 1.0)
     out.tail = tail_chain(rig, mapping)
     if held and clip.get("name") != "idle" and not clip.get("additive"):
         out.keep = _keep_level(rig, clip)
+    return out
+
+
+def _off_segment(q: Tuple[float, float], a: Tuple[float, float], b: Tuple[float, float]) -> float:
+    dx, dy = b[0] - a[0], b[1] - a[1]
+    n = dx * dx + dy * dy
+    t = max(0.0, min(1.0, ((q[0] - a[0]) * dx + (q[1] - a[1]) * dy) / n)) if n else 0.0
+    return math.hypot(q[0] - a[0] - t * dx, q[1] - a[1] - t * dy)
+
+
+def _moor(rig: Dict[str, Any], clip: Dict[str, Any], bindings: List[Tuple]) -> List[Tuple]:
+    """A clip that moves a whole arm / leg (x, y of its upper part) keeps its joint on the body's drawing: a move that
+    leaves a narrower body is scaled down to where the limb still overlaps it."""
+    moved: Dict[str, Dict[str, Channel]] = {}
+    for parts, prop, ch, _d, _g in bindings:
+        if prop in ("x", "y"):
+            for pid in parts:
+                if re.match(r"^(arm|leg)_upper(_|$)", pid):
+                    moved.setdefault(pid, {})[prop] = ch
+    if not moved:
+        return bindings
+    from src.gallery.visuals.motion_matrix import _hulls, _inside
+    from src.gallery.visuals.rigs import apply, pose_transforms
+    hulls, by_id, T = _hulls(rig), {p["id"]: p for p in rig["parts"]}, pose_transforms(rig, {})
+
+    def off(q, polys):
+        return 0.0 if any(_inside(*q, pp) for pp in polys) else min(
+            (_off_segment(q, pp[i - 1], pp[i]) for pp in polys for i in range(len(pp))), default=0.0)
+    unit = float(rig.get("unit") or 1.0)
+    env = {**param_env(clip, {}), "px": 1.0 / unit, "dur": clip["length"]}
+    share: Dict[str, float] = {}
+    for pid, chans in moved.items():
+        body, up = [], by_id[pid]["parent"]
+        while up:
+            body += [[apply(T[up], *q) for q in pp] for pp in hulls.get(up, ())]
+            up = by_id[up]["parent"]
+        body += [[apply(T[p["id"]], *q) for q in pp] for p in rig["parts"] if _TORSO.match(p["id"])
+                 for pp in hulls.get(p["id"], ())]
+        at, own = by_id[pid]["joint"], hulls.get(pid) or []
+        if not body or not own:
+            continue
+        x, y = apply(T[pid], *at)
+        slack = max([0.0] + [min(_off_segment(at, pp[i - 1], pp[i]) for i in range(len(pp))) for pp in own
+                             if _inside(*at, pp)]) / 2 + off((x, y), body)
+        ts = [i / 24 for i in range(25)]
+        dx, dy = ([float(chans[k].value(u, {**env, "t": u * clip["length"]})) * unit if k in chans else 0.0
+                   for u in ts] for k in ("x", "y"))
+        far = max(zip(dx, dy), key=lambda d: math.hypot(*d))
+        k = 1.0
+        while k > 0 and off((x + far[0] * k, y + far[1] * k), body) > slack:
+            k = round(k - 0.05, 2)
+        if k < 1.0:
+            share[pid] = max(0.0, k)
+    if not share:
+        return bindings
+    out = []
+    for parts, prop, ch, d, g in bindings:
+        cut = [pid for pid in parts if pid in share] if prop in ("x", "y") else []
+        rest = tuple(pid for pid in parts if pid not in cut)
+        out += ([(rest, prop, ch, d, g)] if rest else []) + [((pid,), prop, _Scaled(ch, share[pid], 0.0), d, g)
+                                                             for pid in cut]
     return out
 
 
@@ -1053,6 +1251,17 @@ def _engine_raw() -> Dict[str, Dict[str, Any]]:
                          "0", f"-{a_thigh * 0.7:g}*stride*sin(tau*{{ph}})",
                          f"{a_knee * 0.3:g}*stride*max(0, cos(tau*{{ph}}))^1.5", "0"))
         return out
+    def glide(tilt: float) -> Dict[str, Dict[str, str]]:
+        """No feet: leans into the way, bobs, arms and wisp trail."""
+        out = {f"{j}_{s}": {"rotate": "0"} for j in ("leg_upper", "leg_lower", "foot") for s in "lr"}
+        for s, off in (("l", 0.4), ("r", 0.0)):
+            out[f"arm_upper_{s}"] = {"rotate": f"{8 * tilt:g} + 5*amp*sin(tau*p + {off:g})"}
+            out[f"arm_lower_{s}"] = {"rotate": f"-14 + 4*amp*sin(tau*p + {off + 0.6:g})"}
+        out.update(hips={"rotate": "0"}, spine={"rotate": f"{2 * tilt:g} + lean"}, chest={"rotate": "0"},
+                   head={"rotate": f"{-4 * tilt:g} + 2*sin(tau*p + 0.8)"},
+                   tail_1={"rotate": f"{4 * tilt:g} + 6*amp*sin(tau*p - 0.6)"},
+                   root={"y": "-0.05*bounce*(0.5 + 0.5*sin(tau*p))", "rotate": f"{5 * tilt:g}", "x": "0"})
+        return out
     galumph = {"hips": {"rotate": "-3*stride*sin(tau*p)"},
                "tail_1": {"rotate": "-4*stride*sin(tau*p)"},
                "tail_2": {"rotate": "-3*stride*sin(tau*(p - 0.1))"},
@@ -1080,6 +1289,7 @@ def _engine_raw() -> Dict[str, Dict[str, Any]]:
                              "long_neck": {"length": 1.5, "travel": 1.8, "channels": pace_walk, "contacts": pace},
                              "hopping": {"use": "hop", "length": 0.95, "travel": 2.4, "params": {"bounce": 0.45}},
                              "perching": {"channels": {"head": {"rotate": "3*sin(tau*2*p + 0.6)"}}},
+                             "hovering": {"length": 2.0, "travel": 2.0, "contacts": {}, "channels": glide(1.0)},
                              "waddling": {"length": 0.8, "travel": 0.8, "channels": waddle}},
                  "description": "steady walk; diagonal legs together (biped: arms swing against the legs)",
                  "channels": walk, "follow": [_TAIL],
@@ -1097,6 +1307,7 @@ def _engine_raw() -> Dict[str, Dict[str, Any]]:
                             "long_neck": {"use": "gallop", "length": 0.8, "travel": 3.6,
                                           "channels": {"neck": {"rotate": "6*sin(tau*(p + 0.3))"}}},
                             "hopping": {"use": "hop", "length": 0.6, "travel": 5.6},
+                            "hovering": {"length": 1.2, "travel": 3.2, "contacts": {}, "channels": glide(2.2)},
                             "crawling": {"channels": crawl(24, 26)}},
                 "description": "fast trot / run with a flight phase", "channels": run, "follow": [_TAIL],
                 "by_kind": {"biped": {"arm_lower_l": {"rotate": "-70"}, "arm_lower_r": {"rotate": "-70"},
@@ -1177,7 +1388,9 @@ def _engine_raw() -> Dict[str, Dict[str, Any]]:
                           "follow": [_TAIL]},
         "jump": {"kind": "once", "length": 1.0, "travel": 0.0, "description": "crouch, spring straight up, land",
                  "channels": jump, "follow": [_TAIL], "by_kind": {"biped": jump_arms},
-                 "by_plan": {"heavy": {"length": 1.1, "channels": heavy_jump}},
+                 # Many legs: a level chest, or its leg pairs lever the planted ones away
+                 "by_plan": {"heavy": {"length": 1.1, "channels": heavy_jump},
+                             "crawling": {"channels": {"chest": {"rotate": [[0, 0], [1, 0]]}}}},
                  "contacts": {"foot_l": [[0.0, 0.42], [0.84, 1.0]], "foot_r": [[0.0, 0.44], [0.84, 1.0]]}},
         "wave": {"kind": "cycle", "length": 1.0, "blend": 0.35, "description": "raises the near front limb and waves",
                  "channels": {"arm_upper_r": {"rotate": "-58 + 4*amp*sin(tau*p)"},
@@ -1235,11 +1448,11 @@ def _engine_raw() -> Dict[str, Dict[str, Any]]:
                               "prop": {"rotate": "amp*5*sin(tau*2*p - 0.6)", "scale_x": "1 + 0.06*amp*sin(tau*2*p)"}},
                  "by_kind": {"object": {"root": {"rotate": "amp*1.6*sin(tau*p)"}}},
                  "follow": [_STEMS]},
-        "drift": {"kind": "cycle", "length": 8.0, "for": ["object", "vehicle", "plant", "bird"],
+        "drift": {"kind": "cycle", "length": 8.0, "air": True, "for": ["object", "vehicle", "plant", "bird"],
                   "description": "drifts slowly to and fro and rises a little (clouds, balloons, leaves)",
                   "channels": {"root": {"x": "0.35*amp*sin(tau*p)", "y": "-0.04*amp*sin(tau*2*p)",
                                         "rotate": "0.8*amp*sin(tau*p + 1)"}}},
-        "float": {"kind": "cycle", "length": 3.0, "for": ["object", "vehicle", "bird", "fish"],
+        "float": {"kind": "cycle", "length": 3.0, "air": True, "for": ["object", "vehicle", "bird", "fish"],
                   "description": "floats: bobs up and down with a slight tilt (balloons, bubbles, anything hovering)",
                   "channels": {"root": {"y": "-0.08*amp*(0.5 - 0.5*cos(tau*p))", "rotate": "1.4*amp*sin(tau*p + 0.8)"},
                                # A hanging prop part (a balloon's string) swings behind
@@ -1358,7 +1571,7 @@ def _engine_raw() -> Dict[str, Dict[str, Any]]:
                                  "root": {"y": "-0.012*amp*sin(tau*2*p)"}}},
         "swim": {"kind": "cycle", "length": 1.0, "travel": 1.8, "for": ["fish"],
                  "description": "swims forward: the tail sweeps, the wave runs to the fin, fins paddle, body bobs",
-                 "by_plan": {"flipper": {"length": 1.2, "travel": 1.6, "channels": {
+                 "by_plan": {"flipper": {"length": 1.2, "travel": 1.6, "air": True, "channels": {
                      "head": {"rotate": "6 - 2*amp*sin(tau*p + 1.2)"},
                      "fin_r": {"rotate": "8 + 6*amp*sin(tau*p)"}, "fin_l": {"rotate": "8 + 5*amp*sin(tau*p + 0.5)"}}}},
                  "channels": {"hips": {"rotate": "2*amp*sin(tau*p + 1.2)"},
@@ -1535,10 +1748,63 @@ def forget(name: str) -> None:
     _CACHE.pop(_snake(name), None)
 
 
+def plan_refs(raw: Any) -> Tuple[List[str], List[str]]:
+    """(clean, unknown) body plans (``for_plans``, ``not_plans``, ``by_plan``): "hoofed", or one rig kind's
+    "quadruped/hopping"."""
+    from src.constants import ASSET_PLANS
+    out, bad = [], []
+    for x in raw if isinstance(raw, list) else [raw]:
+        kind, _, plan = str(x).rpartition("/")
+        kind, plan = _snake(kind), _snake(plan)
+        if plan in (ASSET_PLANS.get(kind, ()) if kind else _plans()):
+            out.append(f"{kind}/{plan}" if kind else plan)
+        else:
+            bad.append(str(x))
+    return out, bad
+
+
+def leave_refs(raw: Any) -> Tuple[List[str], List[str]]:
+    """(clean, unknown) what ``not_plans`` leaves out: body plans (``plan_refs``) or one library item, "ghost" in every
+    style or "rounded/ghost"."""
+    out, bad = [], []
+    for x in raw if isinstance(raw, list) else [raw]:
+        plan, no = plan_refs([x])
+        if no:
+            from src.gallery.visuals import assets as AS
+            style, _, name = str(x).rpartition("/")
+            style, name = _snake(style), _snake(name)
+            if any(r["id"] == name and style in ("", r["style"]) for r in AS.rows()):
+                plan, no = [f"{style}/{name}" if style else name], []
+        out += plan
+        bad += no
+    return out, bad
+
+
+def item_refs(refs: Any) -> List[str]:
+    """The library items among ``not_plans``."""
+    return [r for r in refs or () if plan_refs([r])[1]]
+
+
+def _item_ref(rig: Dict[str, Any], refs: Any) -> str:
+    meta = rig.get("asset") or {}
+    name, style = _snake(meta.get("id") or ""), _snake(meta.get("style") or "")
+    return next((r for r in (f"{style}/{name}", name) if name and r in refs), "")
+
+
+def left_out(clip: Optional[Dict[str, Any]], rig: Optional[Dict[str, Any]]) -> str:
+    """The rig's body plan or item when the clip (or a verb's body) leaves it out (``not_plans``), else ""."""
+    names = (clip or {}).get("not_plans") or ()
+    if not names or not rig:
+        return ""
+    return plan_of(rig) if _plan_ref(rig, names) else _item_ref(rig, names).rpartition("/")[2]
+
+
 def suits(clip: Optional[Dict[str, Any]], rig: Optional[Dict[str, Any]]) -> bool:
+    if left_out(clip, rig):
+        return False
     if not clip or not rig or not clip.get("for") or rig.get("kind") in clip["for"]:
         return True
-    if clip.get("for_plans") and plan_of(rig) in clip["for_plans"]:
+    if clip.get("for_plans") and _plan_ref(rig, clip["for_plans"]):
         return True
     need = clip.get("for_joints") or []
     if not need:
@@ -1557,6 +1823,10 @@ def describe_clip(clip: Dict[str, Any]) -> str:
     if clip.get("for"):
         bits.append("for " + "/".join(clip["for"]) + (" or rigs with " + " + ".join(clip["for_joints"])
                                                       if clip.get("for_joints") else ""))
+    if clip.get("for_plans"):
+        bits.append("also " + "/".join(clip["for_plans"]))
+    if clip.get("not_plans"):
+        bits.append("not " + ", ".join(clip["not_plans"]))
     own = list(clip.get("params") or {})
     if clip.get("by_plan"):
         bits.append("own gait for " + "/".join(clip["by_plan"]))
@@ -1569,8 +1839,10 @@ def raw_of(clip: Dict[str, Any]) -> Dict[str, Any]:
     """JSON-able form of a clean clip (for saving / show)."""
     def ch(c: Channel):
         return c.src
-    out = {k: v for k, v in clip.items() if k in ("name", "kind", "length", "travel", "additive", "for", "blend",
-                                                    "description", "params", "contacts") and v not in (None, [], {})}
+    out = {k: v for k, v in clip.items() if k in ("name", "kind", "length", "travel", "additive", "for", "for_plans",
+                                                    "not_plans", "blend", "description", "params", "contacts") and v not in (None, [], {})}
+    if clip.get("air") is not None:
+        out["air"] = clip["air"]
     out["channels"] = {j: {p: ch(c) for p, c in props.items()} for j, props in clip["channels"].items()}
     if clip.get("by_kind"):
         out["by_kind"] = {k: {j: {p: ch(c) for p, c in props.items()} for j, props in v.items()}
@@ -1578,7 +1850,7 @@ def raw_of(clip: Dict[str, Any]) -> Dict[str, Any]:
     if clip.get("by_plan"):
         out["by_plan"] = {}
         for pl, e in clip["by_plan"].items():
-            r = {k: v for k, v in e.items() if k in ("use", "length", "travel", "contacts", "params")}
+            r = {k: v for k, v in e.items() if k in ("use", "length", "travel", "contacts", "air", "params")}
             if e.get("advance") is not None:
                 r["advance"] = e["advance"].src
             if e.get("channels"):

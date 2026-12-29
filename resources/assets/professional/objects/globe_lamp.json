@@ -1,0 +1,221 @@
+{
+ "name": "Globe lamp",
+ "kind": "object",
+ "colours": {
+  "globe": "#d3bd90",
+  "brass": "#b98f45",
+  "cord": "#5d5146",
+  "line": "#4d3c22"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0.0,
+    0.0
+   ],
+   "shapes": [
+    {
+     "shape": "rect",
+     "x": -1.4,
+     "y": -146.0,
+     "w": 2.8,
+     "h": 82.0,
+     "r": 0,
+     "fill": "$cord"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  },
+  {
+   "id": "ball",
+   "joint": [
+    0.0,
+    -34.0
+   ],
+   "shapes": [
+    {
+     "shape": "circle",
+     "cx": 0,
+     "cy": -34.0,
+     "r": 34.0,
+     "fill": "$globe"
+    },
+    {
+     "shape": "ellipse",
+     "cx": 10.2,
+     "cy": -14.28,
+     "rx": 14.28,
+     "ry": 6.800000000000001,
+     "rotate": -32,
+     "fill": "$globe.shade",
+     "stroke": "none"
+    },
+    {
+     "shape": "ellipse",
+     "cx": -14.28,
+     "cy": -48.28,
+     "rx": 7,
+     "ry": 3.4,
+     "rotate": -42,
+     "fill": "$globe.light",
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": 1,
+   "swaps": {
+    "lit": {
+     "shapes": [
+      {
+       "shape": "circle",
+       "cx": 0,
+       "cy": -34.0,
+       "r": 34.0,
+       "fill": "#ffe58a"
+      },
+      {
+       "shape": "ellipse",
+       "cx": 10.2,
+       "cy": -14.28,
+       "rx": 14.28,
+       "ry": 6.800000000000001,
+       "rotate": -32,
+       "fill": "#ffd866",
+       "stroke": "none"
+      },
+      {
+       "shape": "ellipse",
+       "cx": -14.28,
+       "cy": -48.28,
+       "rx": 7,
+       "ry": 3.4,
+       "rotate": -42,
+       "fill": "$globe.light",
+       "stroke": "none"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "cap",
+   "joint": [
+    0.0,
+    -68.0
+   ],
+   "shapes": [
+    {
+     "shape": "rect",
+     "x": -11,
+     "y": -75.0,
+     "w": 22,
+     "h": 12,
+     "r": 2,
+     "fill": "$brass"
+    }
+   ],
+   "parent": "body",
+   "z": 2
+  },
+  {
+   "id": "glow",
+   "joint": [
+    0.0,
+    -34.0
+   ],
+   "shapes": [],
+   "parent": "body",
+   "z": -5,
+   "swaps": {
+    "on": {
+     "shapes": [
+      {
+       "shape": "circle",
+       "cx": 0.0,
+       "cy": -34.0,
+       "r": 60.69,
+       "fill": "#ffe27a",
+       "opacity": 0.12,
+       "stroke": "none"
+      },
+      {
+       "shape": "circle",
+       "cx": 0.0,
+       "cy": -34.0,
+       "r": 49.98,
+       "fill": "#ffe27a",
+       "opacity": 0.18,
+       "stroke": "none"
+      },
+      {
+       "shape": "circle",
+       "cx": 0.0,
+       "cy": -34.0,
+       "r": 41.05,
+       "fill": "#ffe27a",
+       "opacity": 0.26,
+       "stroke": "none"
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "units": 2,
+ "line": {
+  "colour": "$line",
+  "width": 2
+ },
+ "asset": {
+  "style": "professional",
+  "group": "objects",
+  "subgroup": "household",
+  "kind": "object",
+  "template": "object_rigid",
+  "drawn": "front",
+  "tier": 2,
+  "id": "globe_lamp",
+  "name": "globe lamp",
+  "size_cm": {
+   "h": 75,
+   "w": 36,
+   "d": 36
+  },
+  "main": "globe",
+  "shadow": "none",
+  "tags": [
+   "globe lamp",
+   "pendant lamp",
+   "ball lamp",
+   "ceiling light",
+   "lamp",
+   "cafe",
+   "fixture"
+  ],
+  "aliases": [
+   "ball lamp",
+   "globe pendant"
+  ]
+ },
+ "description": "Professional globe pendant lamp seen front-on: a cream glass ball under a brass cap on a long cord; state on lights the ball and glows. Room fixture: the ceiling slot.",
+ "views": {
+  "front": {}
+ },
+ "states": {
+  "off": {
+   "ball": {
+    "swap": "plain"
+   }
+  },
+  "on": {
+   "ball": {
+    "swap": "lit"
+   },
+   "glow": {
+    "swap": "on"
+   }
+  }
+ }
+}

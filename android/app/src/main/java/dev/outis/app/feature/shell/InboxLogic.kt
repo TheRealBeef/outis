@@ -8,9 +8,9 @@ import dev.outis.app.feature.today.NeedsSource
 import dev.outis.app.feature.today.NeedsTarget
 import dev.outis.app.feature.today.NeedsYou
 
-/** The one inbox: Needs you on top (decisions and unread failures, `GET /api/needs-you`; its total is the only
- * badge number), read-only Notifications under it. What needs action is the server's call
- * (src/notify/attention.py: feed `attention` / `alert`); pure, unit-tested. */
+/** The one inbox, three tabs as on the web: Needs you (decisions and unread failures, `GET /api/needs-you`), Messages,
+ * read-only Notifications. The bell's badge = what waits; unread messages are on the Messages button. What needs action is the server's call
+ * (src/notify/attention.py: feed `attention` / `alert`); pure. */
 object InboxLogic {
     /** Needs-you rows in source order (sources with a count). */
     fun needsRows(n: NeedsYou?): List<Pair<NeedsSource, NeedsItem>> =
@@ -22,11 +22,26 @@ object InboxLogic {
     /** Unread notices the section counts: routine rows never count. */
     fun unread(rows: List<FeedRow>): Int = notes(rows).count { !it.read && !it.item.routine }
 
+    /** Tab to open on: [ARG_MESSAGES] or a message id → Messages, else Needs you. */
+    fun firstTab(arg: String?): Int = if (arg.isNullOrBlank()) TAB_NEEDS else TAB_MESSAGES
+
+    /** The message [arg] names, if any. */
+    fun messageId(arg: String?): String? = arg?.takeIf { it.isNotBlank() && it != ARG_MESSAGES }
+
+    /** `ctx.arg` of the Messages button. */
+    const val ARG_MESSAGES = "tab:messages"
+
+    const val TAB_NEEDS = 0
+    const val TAB_MESSAGES = 1
+    const val TAB_NOTES = 2
+
     /** The bell's spoken label: what waits (the number), then own toasts missed. */
     fun bellLabel(waiting: Int, missed: Int): String = buildList {
-        if (waiting > 0) add("$waiting waiting on you")
+        if (waiting > 0) add("$waiting waiting for you")
         if (missed > 0) add("$missed new")
     }.let { if (it.isEmpty()) "Inbox" else "Inbox, " + it.joinToString(", ") }
+
+    fun messagesLabel(unread: Int): String = if (unread > 0) "Messages, $unread unread" else "Messages"
 
     /** A Needs-you tap as a shell link (Today is the fallback: its cards answer in place). */
     fun link(open: NeedsOpen, known: Set<String>): DeepLink = when (val t = open.target) {

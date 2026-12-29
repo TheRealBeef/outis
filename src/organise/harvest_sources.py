@@ -298,7 +298,7 @@ class ChatSource(HarvestSource):
                 q = q.filter(Session.owner == owner)
             if wanted is not None:
                 q = q.filter(Session.id.in_(list(wanted) or [""]))
-            rows = [s for s in q.all() if (s.name or "").strip() != "Incognito"
+            rows = [s for s in q.all() if not s.incognito
                     and s.memory_extraction_enabled is not False]
             sids = [s.id for s in rows]
             last: Dict[str, Any] = {}

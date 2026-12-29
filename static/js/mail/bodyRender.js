@@ -142,7 +142,7 @@ export function _safeRenderEmailBody(data) {
     const plain = (typeof data?.body === 'string') ? data.body : '';
     if (plain) return _escLinkify(plain).replace(/\n/g, '<br>');
     if (data?.body_html) return _prepareEmailInlineImages(_sanitizeHtml(data.body_html));
-    return '<span style="opacity:.65">No body</span>';
+    return '<span style="opacity:max(.65, var(--dim-min))">No body</span>';
   }
 }
 

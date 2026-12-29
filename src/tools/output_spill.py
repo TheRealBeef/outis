@@ -23,10 +23,11 @@ from typing import Any, Iterator, Optional, Tuple
 
 from src.constants import (
     TOOL_MEDIA_MAX_FILE_BYTES, TOOL_MEDIA_MAX_TOTAL_BYTES,
-    LEGACY_TOOL_OUTPUT_SPILL_DIRNAME, TOOL_OUTPUT_FOLDER, TOOL_OUTPUT_LONG_LINE_CHARS, TOOL_OUTPUT_REUSE_MAX,
+    LEGACY_TOOL_OUTPUT_SPILL_DIRNAME, PRIVATE_FILES_MAX_BYTES, TOOL_OUTPUT_FOLDER, TOOL_OUTPUT_LONG_LINE_CHARS, TOOL_OUTPUT_REUSE_MAX,
     TOOL_OUTPUT_SPILL_DIR, TOOL_OUTPUT_SPILL_MAX_AGE_DAYS, TOOL_OUTPUT_SPILL_MAX_FILE_BYTES,
     TOOL_OUTPUT_SPILL_MAX_TOTAL_BYTES,
 )
+from core import private_chats
 from src.settings.read import setting_bool
 
 logger = logging.getLogger(__name__)
@@ -83,8 +84,15 @@ def _owner() -> str:
     return owner_folder_name(_raw_owner())
 
 
+def _private_dir(session_id: str) -> str | None:
+    from core import private_files
+    return private_files.folder(session_id, "output")
+
+
 def own_spill_dir() -> str | None:
-    """Active owner's server-only spill folder, if exists."""
+    """Active owner's server-only spill folder, if exists; an incognito chat's own one in memory."""
+    if private_chats.has(_raw_session()):
+        return _private_dir(_raw_session())
     path = os.path.join(os.path.realpath(TOOL_OUTPUT_SPILL_DIR), _owner())
     try:
         st = os.lstat(path)
@@ -142,7 +150,7 @@ def _agent_name(real: str) -> str:
         return real
 
 
-def _prune(folder_fd: int) -> None:
+def _prune(folder_fd: int, cap: int = TOOL_OUTPUT_SPILL_MAX_TOTAL_BYTES) -> None:
     now = time.time()
     entries = []
     media = []
@@ -172,7 +180,7 @@ def _prune(folder_fd: int) -> None:
                 pass
         else:
             keep.append((name, st))
-    _prune_total(folder_fd, keep, TOOL_OUTPUT_SPILL_MAX_TOTAL_BYTES)
+    _prune_total(folder_fd, keep, cap)
     _prune_total(folder_fd, media, TOOL_MEDIA_MAX_TOTAL_BYTES)
 
 
@@ -320,12 +328,19 @@ def _write(data: bytes, ext: str, raw_owner: str, sid: str, *, chat_only: bool =
     """New file in the chat's tool-output folder, else (not ``chat_only``) the server-only one."""
     stamp = datetime.now(timezone.utc).strftime("%Y%m%d-%H%M%S")
     name = f"{stamp}-{hashlib.sha256(data).hexdigest()[:8]}-{secrets.token_hex(4)}.{ext}"
-    place = _chat_location(raw_owner, sid)
+    private = private_chats.private_work(sid)
+    place = None if private else _chat_location(raw_owner, sid)
     if place is None and chat_only:
         return None
     fds: list[int] = []
     try:
-        if place is not None:
+        if private:
+            folder = _private_dir(sid)
+            if folder is None:
+                return None
+            fds.append(os.open(folder, _DIR_FLAGS))
+            mode = 0o600
+        elif place is not None:
             from src.workspace import files as wf
             root, parts = place
             fds.append(wf._open_dir(root, parts, create=True))
@@ -343,7 +358,7 @@ def _write(data: bytes, ext: str, raw_owner: str, sid: str, *, chat_only: bool =
             _share_new_file(fd, folder_fd)
         with os.fdopen(fd, "wb") as fh:
             fh.write(data)
-        _prune(folder_fd)
+        _prune(folder_fd, PRIVATE_FILES_MAX_BYTES if private else TOOL_OUTPUT_SPILL_MAX_TOTAL_BYTES)
     except Exception as exc:
         logger.warning("Tool output not saved to a file (%s)", exc)
         return None
@@ -622,15 +637,15 @@ def pinned_file_paths(text: str, *, owner: str | None, session_id: str | None,
     if not spill_enabled() or not session_id:
         return None
     raw_owner = str(owner) if owner else _raw_owner()
-    place = _chat_location(raw_owner, str(session_id))
-    if place is None:
+    private = _private_dir(str(session_id)) if private_chats.private_work(session_id) else ""
+    place = None if private else _chat_location(raw_owner, str(session_id))
+    if private is None or not (private or place):
         return None
     data = _file_bytes(_scrub(text))
     name = f"{stem}-{hashlib.sha256(data).hexdigest()[:12]}.md"
     from src.workspace import files as wf
-    root, parts = place
     try:
-        folder_fd = wf._open_dir(root, parts, create=True)
+        folder_fd = os.open(private, _DIR_FLAGS) if private else wf._open_dir(*place, create=True)
     except Exception as exc:
         logger.warning("Pinned file not saved (%s)", exc)
         return None
@@ -645,7 +660,8 @@ def pinned_file_paths(text: str, *, owner: str | None, session_id: str | None,
             except FileExistsError:
                 fd = None
             if fd is not None:
-                wf._share_new_file(fd, folder_fd)
+                if not private:
+                    wf._share_new_file(fd, folder_fd)
                 with os.fdopen(fd, "wb") as fh:
                     fh.write(data)
     except Exception as exc:
@@ -653,8 +669,8 @@ def pinned_file_paths(text: str, *, owner: str | None, session_id: str | None,
         return None
     finally:
         os.close(folder_fd)
-    real = os.path.join(root.path, *parts, name)
-    shown = _agent_name(real)
+    real = os.path.join(private, name) if private else os.path.join(place[0].path, *place[1], name)
+    shown = real if private else _agent_name(real)
     with _RECENT_LOCK:
         _RECENT[shown] = (real, raw_owner)
         _RECENT.move_to_end(shown)

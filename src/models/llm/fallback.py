@@ -1,4 +1,7 @@
+import contextlib
+import functools
 import json
+from core.jsonutil import clean_text, loads_or
 from src.models.context import get_context_length
 from typing import Dict, List, Optional
 from src.models.llm.call import (
@@ -264,6 +267,42 @@ async def _stream_candidate_with_context_recovery(
         return
 
 
+def _cleaned_chunk(chunk: str, half: Dict[bool, str]) -> str:
+    """``chunk`` without half surrogate pairs; the first half of one split over two chunks waits in ``half``."""
+    try:
+        data = json.loads(chunk[6:])
+    except ValueError:
+        return chunk
+    if not isinstance(data, dict):
+        return chunk
+    if isinstance(data.get("delta"), str):
+        kind = bool(data.get("thinking"))
+        text = half.pop(kind, "") + data["delta"]
+        if text and "\ud800" <= text[-1] <= "\udbff":
+            half[kind], text = text[-1], text[:-1]
+        data["delta"] = text
+    for call in data.get("calls") or [] if data.get("type") == "tool_calls" else []:
+        if isinstance(call, dict) and isinstance(call.get("arguments"), str):
+            args = loads_or(call["arguments"], None)
+            if args is not None and clean_text(args) is not args:
+                call["arguments"] = json.dumps(clean_text(args))
+    return f"data: {json.dumps(clean_text(data))}\n\n"
+
+
+def _whole_text(stream):
+    """Model text enters here."""
+    @functools.wraps(stream)
+    async def cleaned(*args, **kwargs):
+        half: Dict[bool, str] = {}
+        async with contextlib.aclosing(stream(*args, **kwargs)) as chunks:
+            async for chunk in chunks:
+                if (half or "\\ud" in chunk) and chunk.startswith("data: {"):
+                    chunk = _cleaned_chunk(chunk, half)
+                yield chunk
+    return cleaned
+
+
+@_whole_text
 async def stream_llm_with_fallback(candidates, messages, **kwargs):
     """stream_llm over ordered route chain; same SSE protocol.
 
@@ -494,7 +533,7 @@ async def stream_llm_with_fallback(candidates, messages, **kwargs):
         if retried:
             continue
         if not is_last and fallback_on_empty:
-            last_error = _server_error_event({"error": f"Model {model} returned no substantive output", "status": 502}, f"Model {model} returned no substantive output")
+            last_error = _server_error_event({"error": f"Model {model} returned no substantive output", "status": 502, "empty_answer": True}, f"Model {model} returned no substantive output")
             failures.append({
                 "candidate_index": i,
                 "model": model,
@@ -505,7 +544,7 @@ async def stream_llm_with_fallback(candidates, messages, **kwargs):
             logger.warning(f"[fallback] {tag} {model} returned no substantive output; trying next")
             continue
         if not is_last:
-            yield _server_error_event({"error": f"Model {model} returned no substantive output", "status": 502}, f"Model {model} returned no substantive output")
+            yield _server_error_event({"error": f"Model {model} returned no substantive output", "status": 502, "empty_answer": True}, f"Model {model} returned no substantive output")
             return
-        yield _server_error_event({"error": "All model candidates returned no substantive output", "status": 502}, "All model candidates returned no substantive output")
+        yield _server_error_event({"error": "All model candidates returned no substantive output", "status": 502, "empty_answer": True}, "All model candidates returned no substantive output")
         return

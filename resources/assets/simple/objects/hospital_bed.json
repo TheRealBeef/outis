@@ -1,0 +1,445 @@
+{
+ "name": "Hospital bed",
+ "kind": "object",
+ "colours": {
+  "blanket": "#45b3b0",
+  "sheet": "#ffffff",
+  "board": "#eef2f5",
+  "pillow": "#cfe5f7",
+  "metal": "#a9b3bd",
+  "wheel": "#5f6a76",
+  "line": "#3a4d57"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0.0,
+    0.0
+   ],
+   "shapes": [
+    {
+     "shape": "rect",
+     "x": -100.03999999999999,
+     "y": -26,
+     "w": 10,
+     "h": 12,
+     "r": 0,
+     "fill": "$metal"
+    },
+    {
+     "shape": "circle",
+     "cx": -95.03999999999999,
+     "cy": -10,
+     "r": 10,
+     "fill": "$wheel"
+    },
+    {
+     "shape": "circle",
+     "cx": -95.03999999999999,
+     "cy": -10,
+     "r": 4.2,
+     "fill": "$metal",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": 90.03999999999999,
+     "y": -26,
+     "w": 10,
+     "h": 12,
+     "r": 0,
+     "fill": "$metal"
+    },
+    {
+     "shape": "circle",
+     "cx": 95.03999999999999,
+     "cy": -10,
+     "r": 10,
+     "fill": "$wheel"
+    },
+    {
+     "shape": "circle",
+     "cx": 95.03999999999999,
+     "cy": -10,
+     "r": 4.2,
+     "fill": "$metal",
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -58.800000000000004,
+       -29
+      ],
+      [
+       -46.800000000000004,
+       -29
+      ],
+      [
+       -25.68,
+       -52
+      ],
+      [
+       -37.68,
+       -52
+      ]
+     ],
+     "fill": "$metal.shade",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       57.36,
+       -29
+      ],
+      [
+       69.36,
+       -29
+      ],
+      [
+       48.24,
+       -52
+      ],
+      [
+       36.24,
+       -52
+      ]
+     ],
+     "fill": "$metal.shade",
+     "smooth": false
+    },
+    {
+     "shape": "rect",
+     "x": -105.60000000000001,
+     "y": -33,
+     "w": 211.20000000000002,
+     "h": 10,
+     "r": 0.6,
+     "fill": "$metal"
+    },
+    {
+     "shape": "rect",
+     "x": -126.0,
+     "y": -58,
+     "w": 252,
+     "h": 12,
+     "r": 0.72,
+     "fill": "$metal"
+    },
+    {
+     "shape": "rect",
+     "x": -132.0,
+     "y": -138,
+     "w": 12,
+     "h": 98,
+     "r": 0.72,
+     "fill": "$board"
+    },
+    {
+     "shape": "rect",
+     "x": 120.0,
+     "y": -110,
+     "w": 12,
+     "h": 70,
+     "r": 0.72,
+     "fill": "$board"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  },
+  {
+   "id": "bedding",
+   "joint": [
+    0.0,
+    -56.0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -113.0,
+       -99
+      ],
+      [
+       -39.6,
+       -59
+      ],
+      [
+       -55.6,
+       -59
+      ],
+      [
+       -113.0,
+       -91
+      ]
+     ],
+     "fill": "$metal",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -117.0,
+       -100
+      ],
+      [
+       -39.6,
+       -58
+      ],
+      [
+       119.0,
+       -58
+      ],
+      [
+       119.0,
+       -80
+      ],
+      [
+       -32.6,
+       -80
+      ],
+      [
+       -108.0,
+       -122
+      ]
+     ],
+     "fill": "$sheet",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -103.60532478634562,
+       -117.61529251972243
+      ],
+      [
+       -59.65857264980179,
+       -93.76821771694671
+      ],
+      [
+       -56.21437370328662,
+       -106.40546399993194
+      ],
+      [
+       -73.52394328512996,
+       -120.63365084475947
+      ],
+      [
+       -93.60318026906711,
+       -127.6610431166403
+      ]
+     ],
+     "fill": "$pillow",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -23.6,
+       -85
+      ],
+      [
+       118.0,
+       -84
+      ],
+      [
+       118.0,
+       -44
+      ],
+      [
+       -20.6,
+       -44
+      ]
+     ],
+     "fill": "$blanket",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       46.4,
+       -45
+      ],
+      [
+       117.0,
+       -74
+      ],
+      [
+       117.0,
+       -45
+      ]
+     ],
+     "fill": "$blanket.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -29.6,
+       -86
+      ],
+      [
+       -10.600000000000001,
+       -86
+      ],
+      [
+       -8.600000000000001,
+       -43
+      ],
+      [
+       -26.6,
+       -43
+      ]
+     ],
+     "fill": "$sheet",
+     "smooth": false
+    }
+   ],
+   "parent": "body",
+   "z": 1
+  },
+  {
+   "id": "rail",
+   "joint": [
+    15.84,
+    -56.0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -7.92,
+       -100
+      ],
+      [
+       71.28,
+       -100
+      ],
+      [
+       71.28,
+       -52
+      ],
+      [
+       -7.92,
+       -52
+      ]
+     ],
+     "fill": "$metal",
+     "smooth": false,
+     "holes": [
+      [
+       [
+        -1.92,
+        -94
+       ],
+       [
+        16.480000000000004,
+        -94
+       ],
+       [
+        16.480000000000004,
+        -58
+       ],
+       [
+        -1.92,
+        -58
+       ]
+      ],
+      [
+       [
+        22.480000000000004,
+        -94
+       ],
+       [
+        40.88000000000001,
+        -94
+       ],
+       [
+        40.88000000000001,
+        -58
+       ],
+       [
+        22.480000000000004,
+        -58
+       ]
+      ],
+      [
+       [
+        46.88,
+        -94
+       ],
+       [
+        65.28,
+        -94
+       ],
+       [
+        65.28,
+        -58
+       ],
+       [
+        46.88,
+        -58
+       ]
+      ]
+     ]
+    }
+   ],
+   "parent": "body",
+   "z": 2
+  }
+ ],
+ "units": 2,
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "simple",
+  "id": "hospital_bed",
+  "name": "hospital bed",
+  "group": "objects",
+  "subgroup": "medical",
+  "tags": [
+   "hospital bed",
+   "bed",
+   "patient bed",
+   "ward",
+   "hospital",
+   "medical",
+   "patient",
+   "fixture"
+  ],
+  "kind": "object",
+  "template": "object_rigid",
+  "size_cm": {
+   "h": 112,
+   "w": 212,
+   "d": 95
+  },
+  "drawn": "front",
+  "main": "blanket",
+  "tier": 2,
+  "aliases": [
+   "patient bed",
+   "ward bed",
+   "adjustable bed"
+  ]
+ },
+ "views": {
+  "front": {}
+ },
+ "description": "Simple hospital bed seen from its long side, head end left: white head and foot boards, the backrest raised with a white pillow, a blue-green blanket over the mattress, a steel side rail, a lift frame on castors. Room fixture: stands in a floor_middle_* slot."
+}

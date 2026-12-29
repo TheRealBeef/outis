@@ -1,0 +1,403 @@
+{
+ "name": "Departure board",
+ "kind": "object",
+ "colours": {
+  "board": "#2f5aa8",
+  "row": "#1f3866",
+  "amber": "#ffc83d",
+  "white": "#f6f8fb",
+  "line": "#1c2a48"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0.0,
+    0.0
+   ],
+   "shapes": [
+    {
+     "shape": "rect",
+     "x": -220.0,
+     "y": -150.0,
+     "w": 440.0,
+     "h": 150.0,
+     "r": 9.0,
+     "fill": "$board"
+    },
+    {
+     "shape": "rect",
+     "x": -207.2,
+     "y": -143.0,
+     "w": 32.4,
+     "h": 31.499999999999996,
+     "r": 3.24,
+     "fill": "$white",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -202.016,
+     "y": -137.15,
+     "w": 22.032,
+     "h": 12.15,
+     "r": 1.2960000000000003,
+     "fill": "$board",
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -196.184,
+       -109.25
+      ],
+      [
+       -202.664,
+       -109.25
+      ],
+      [
+       -209.144,
+       -98.0
+      ],
+      [
+       -202.016,
+       -98.0
+      ]
+     ],
+     "fill": "$white",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -185.816,
+       -109.25
+      ],
+      [
+       -179.336,
+       -109.25
+      ],
+      [
+       -172.856,
+       -98.0
+      ],
+      [
+       -179.984,
+       -98.0
+      ]
+     ],
+     "fill": "$white",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -110.16,
+     "y": -125.0,
+     "w": 118.16000000000001,
+     "h": 9,
+     "r": 1,
+     "fill": "$white",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": 159.92000000000002,
+     "y": -125.0,
+     "w": 44.31,
+     "h": 9,
+     "r": 1,
+     "fill": "$white",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -211.0,
+     "y": -98.0,
+     "w": 422.0,
+     "h": 19.25,
+     "r": 1.5,
+     "fill": "$row",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -199.0,
+     "y": -93.1875,
+     "w": 22.296000000000006,
+     "h": 9.625,
+     "r": 0.8,
+     "fill": "$amber",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -165.55599999999998,
+     "y": -93.1875,
+     "w": 22.296000000000006,
+     "h": 9.625,
+     "r": 0.8,
+     "fill": "$amber",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -110.16,
+     "y": -93.1875,
+     "w": 85.358784,
+     "h": 9.625,
+     "r": 0.8,
+     "fill": "$white",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -16.671808,
+     "y": -93.1875,
+     "w": 109.74700800000002,
+     "h": 9.625,
+     "r": 0.8,
+     "fill": "$white",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": 171.48500000000004,
+     "y": -95.5,
+     "w": 19.95,
+     "h": 14.25,
+     "r": 1.5,
+     "fill": "$amber",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -211.0,
+     "y": -74.75,
+     "w": 422.0,
+     "h": 19.25,
+     "r": 1.5,
+     "fill": "$row",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -199.0,
+     "y": -69.9375,
+     "w": 22.296000000000006,
+     "h": 9.625,
+     "r": 0.8,
+     "fill": "$amber",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -165.55599999999998,
+     "y": -69.9375,
+     "w": 22.296000000000006,
+     "h": 9.625,
+     "r": 0.8,
+     "fill": "$amber",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -110.16,
+     "y": -69.9375,
+     "w": 84.980672,
+     "h": 9.625,
+     "r": 0.8,
+     "fill": "$white",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -19.318591999999995,
+     "y": -69.9375,
+     "w": 55.676992000000006,
+     "h": 9.625,
+     "r": 0.8,
+     "fill": "$white",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": 171.48500000000004,
+     "y": -72.25,
+     "w": 19.95,
+     "h": 14.25,
+     "r": 1.5,
+     "fill": "$amber",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -211.0,
+     "y": -51.5,
+     "w": 422.0,
+     "h": 19.25,
+     "r": 1.5,
+     "fill": "$row",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -199.0,
+     "y": -46.6875,
+     "w": 22.296000000000006,
+     "h": 9.625,
+     "r": 0.8,
+     "fill": "$amber",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -165.55599999999998,
+     "y": -46.6875,
+     "w": 22.296000000000006,
+     "h": 9.625,
+     "r": 0.8,
+     "fill": "$amber",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -110.16,
+     "y": -46.6875,
+     "w": 94.29168,
+     "h": 9.625,
+     "r": 0.8,
+     "fill": "$white",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -6.888159999999999,
+     "y": -46.6875,
+     "w": 121.23216000000002,
+     "h": 9.625,
+     "r": 0.8,
+     "fill": "$white",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": 171.48500000000004,
+     "y": -49.0,
+     "w": 19.95,
+     "h": 14.25,
+     "r": 1.5,
+     "fill": "$amber",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -211.0,
+     "y": -28.25,
+     "w": 422.0,
+     "h": 19.25,
+     "r": 1.5,
+     "fill": "$row",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -199.0,
+     "y": -23.4375,
+     "w": 22.296000000000006,
+     "h": 9.625,
+     "r": 0.8,
+     "fill": "$amber",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -165.55599999999998,
+     "y": -23.4375,
+     "w": 22.296000000000006,
+     "h": 9.625,
+     "r": 0.8,
+     "fill": "$amber",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -110.16,
+     "y": -23.4375,
+     "w": 95.94592,
+     "h": 9.625,
+     "r": 0.8,
+     "fill": "$white",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -7.59711999999999,
+     "y": -23.4375,
+     "w": 62.86112000000001,
+     "h": 9.625,
+     "r": 0.8,
+     "fill": "$white",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": 171.48500000000004,
+     "y": -25.75,
+     "w": 19.95,
+     "h": 14.25,
+     "r": 1.5,
+     "fill": "$amber",
+     "stroke": "none"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  }
+ ],
+ "units": 2,
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "simple",
+  "kind": "object",
+  "template": "object_rigid",
+  "drawn": "front",
+  "tier": 2,
+  "group": "objects",
+  "id": "departure_board",
+  "name": "departure board",
+  "subgroup": "household",
+  "main": "board",
+  "tags": [
+   "departure board",
+   "departures",
+   "timetable",
+   "train times",
+   "station",
+   "airport",
+   "sign",
+   "fixture"
+  ],
+  "size_cm": {
+   "h": 150,
+   "w": 440,
+   "d": 15
+  },
+  "aliases": [
+   "arrivals board",
+   "train board",
+   "flight board"
+  ],
+  "shadow": "none"
+ },
+ "views": {
+  "front": {}
+ },
+ "description": "Simple departure board seen front-on: a wide blue panel with a white train sign in its header and dark rows of yellow times, destinations and platform numbers. Room fixture: hangs high on a wall."
+}

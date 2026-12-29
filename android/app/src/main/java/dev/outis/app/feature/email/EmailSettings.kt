@@ -133,7 +133,7 @@ fun EmailSettingsScreen(vm: EmailViewModel, snackHost: SnackbarHostState, server
                     }
                 }
                 CardGroup("Mail") {
-                    ListRow("Scheduled", subtitle = "Scheduled sends and the agent's emails waiting for your OK", icon = EmailIcons.Clock, chevron = true, divider = true,
+                    ListRow("Scheduled", subtitle = "Scheduled sends and the agent's emails waiting for your approval", icon = EmailIcons.Clock, chevron = true, divider = true,
                         onClick = { vm.push(EmailScreen.Scheduled) })
                     ListRow("Newsletter Unsubscribe", subtitle = "Find newsletter and ad emails with unsubscribe options.", icon = EmailIcons.Unsubscribe, chevron = true, divider = true,
                         onClick = { vm.push(EmailScreen.Unsubscribe) })
@@ -197,7 +197,7 @@ internal fun accountRemovalNote(scheduled: Int, drafts: Int): String =
 private fun utc(ts: String): String = if (ts.isBlank() || ts.endsWith("Z") || ts.contains('+')) ts else "${ts}Z"
 
 /**
- * Scheduled: the agent's emails "Waiting for your OK" (Send / Edit in the composer / Discard, mail/index.js:4871-5090),
+ * Scheduled: the agent's emails "Waiting for your approval" (Send / Edit in the composer / Discard, mail/index.js:4871-5090),
  * then the scheduled-send queue (`GET /api/email/scheduled`); cancel asks first (no Undo on the server).
  */
 @OptIn(ExperimentalMaterial3Api::class)
@@ -248,7 +248,7 @@ fun ScheduledScreen(vm: EmailViewModel, snackHost: SnackbarHostState, onBack: ()
                 rows == null && pending.isEmpty() -> LoadingState()
                 else -> LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = Space.xxl)) {
                     if (pending.isNotEmpty()) {
-                        item("pending-h") { SectionHeader("Waiting for your OK", count = pending.size) }
+                        item("pending-h") { SectionHeader("Waiting for your approval", count = pending.size) }
                         items(pending, key = { "p-" + it.id }) { p ->
                             OutisCard(Modifier.padding(horizontal = Space.gutter, vertical = Space.xs)) {
                                 Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {

@@ -11,6 +11,8 @@ import threading
 from dataclasses import dataclass, field
 from typing import Any, Dict, List, Optional, Tuple
 
+from core import private_chats
+
 logger = logging.getLogger(__name__)
 
 KINDS = ("draft", "plan_change")
@@ -275,7 +277,9 @@ def _plan_change_outcome(change_id: str, owner: str, session_id: Optional[str]) 
     from core.database import ChatPlan, SessionLocal
     from src.plans import store as plans_store
     with SessionLocal() as db:
-        q = db.query(ChatPlan.id).filter(ChatPlan.pending_change.like(f'%"{change_id}"%'))
+        q = db.query(ChatPlan.id)
+        if not private_chats.has(session_id):  # its text is not in the database
+            q = q.filter(ChatPlan.pending_change.like(f'%"{change_id}"%'))
         q = q.filter(ChatPlan.owner == owner) if owner else q
         if session_id:
             q = q.filter(ChatPlan.session_id == session_id)

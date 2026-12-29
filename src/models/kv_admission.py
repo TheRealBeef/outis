@@ -24,12 +24,13 @@ import contextvars
 import itertools
 import logging
 import time
-from contextlib import asynccontextmanager
+from contextlib import asynccontextmanager, contextmanager
 from dataclasses import dataclass, field
 from typing import Any, Dict, List, Optional, Tuple
 
 from src import constants as C
 from core import hooks
+from src.models import conversation
 
 logger = logging.getLogger(__name__)
 
@@ -69,6 +70,7 @@ class _Endpoint:
 
 
 _TURNS: Dict[str, _Turn] = {}
+_WAITED_ON: Dict[str, int] = {}
 _ENDPOINTS: Dict[str, _Endpoint] = {}
 
 
@@ -93,6 +95,25 @@ def open_turn(owner: Optional[str], workload: str = "foreground") -> Optional[st
     return owner
 
 
+@contextmanager
+def waits_for_agents(chat: Optional[str]):
+    """The chat's turn stands still until agents inside it finish: they may go even where both caches can't fit
+    (waiting for the chat's turn to end would be a circle)."""
+    key = str(chat or "")
+    _WAITED_ON[key] = _WAITED_ON.get(key, 0) + 1
+    _wake_all()
+    try:
+        yield
+    finally:
+        _WAITED_ON[key] -= 1
+        if _WAITED_ON[key] <= 0:
+            _WAITED_ON.pop(key, None)
+
+
+def _blocks_its_chat(owner: str, req: _Req) -> bool:
+    return bool(req.owner) and req.owner != owner and owner in _WAITED_ON and conversation.chat_of(req.owner) == owner
+
+
 def close_turn(owner: Optional[str]) -> None:
     turn = _TURNS.get(str(owner or ""))
     if turn is None or turn.ended is not None:
@@ -101,6 +122,67 @@ def close_turn(owner: Optional[str]) -> None:
     if turn.depth <= 0:
         turn.ended = time.monotonic()
         _wake_all()
+
+
+def pause_turn(owner: Optional[str]) -> bool:
+    """``close_turn`` for an agent that waits; says whether it was a foreground turn."""
+    turn = _TURNS.get(str(owner or ""))
+    close_turn(owner)
+    return bool(turn and turn.foreground)
+
+
+def drop_turn(owner: Optional[str]) -> None:
+    """The agent is done: its cache is not kept warm for a next turn."""
+    if _TURNS.pop(str(owner or ""), None) is None:
+        return
+    for ep in _ENDPOINTS.values():
+        ep.resident.pop(str(owner), None)
+    _wake_all()
+
+
+def _need(url: str, model: str, cap_url: str, messages, tools, max_tokens, *,
+          unseen: int = 0) -> Tuple[int, int, bool, str]:
+    """(tokens the server must have free, prompt tokens, output grows by lease, purpose) of an agent request.
+    ``unseen``: prompt tokens not in ``messages`` yet."""
+    from src.models import output_cap
+    from src.models.generation_budget import estimate_request_tokens
+    lease = _is_ninfer(cap_url, model) and bool(_engine_facts(url, model).get("kv_lease_growth"))
+    purpose = output_cap.current_purpose(stream=True)
+    cap = output_cap.resolve(cap_url, model, messages, tools, max_tokens, purpose=purpose)
+    prompt = int(estimate_request_tokens(messages, tools)) + unseen
+    out = cap or C.KV_ADMISSION_UNKNOWN_OUTPUT
+    return int(prompt + (min(out, C.KV_LEASE_GROWTH_STEP_TOKENS) if lease else out)), prompt, lease, purpose
+
+
+def need_tokens(url: str, model: str, messages: List[Dict[str, Any]], tools: Optional[List[Dict]] = None, *,
+                max_tokens: int = 0, unseen: int = 0) -> int:
+    """What ``admit`` will ask for a conversation that has not started yet."""
+    return _need(url, model, url, messages, tools, max_tokens, unseen=unseen)[0]
+
+
+async def usable_tokens(url: str, model: str) -> Optional[int]:
+    """The pool less its safety part, None = unknown."""
+    pool = await pool_tokens(url, model)
+    return pool - int(pool * C.KV_ADMISSION_SAFETY_FRACTION) if pool > 0 else None
+
+
+def longest_wait(url: str) -> float:
+    """Seconds a request of this host waits for room at most; 0 = it does not wait."""
+    on, seconds = _wait_options(url)
+    return seconds if on else 0.0
+
+
+async def free_tokens(url: str, model: str, owners: Dict[str, int]) -> Optional[int]:
+    """Pool left beside the caches of running turns; one of ``owners`` not booked yet counts with its value.
+    None = pool unknown."""
+    limit = await usable_tokens(url, model)
+    if limit is None:
+        return None
+    now = time.monotonic()
+    ep = _ENDPOINTS.get(_endpoint_key(url, model, _is_ninfer(url, model)))
+    booked = {o: t for o, t in list(ep.resident.items() if ep else ()) if _live_turn(o, now) is not None}
+    used = sum(booked.values()) + sum(n for o, n in owners.items() if o and str(o) not in booked)
+    return limit - used
 
 
 def _live_turn(owner: Optional[str], now: float) -> Optional[_Turn]:
@@ -238,6 +320,8 @@ def _check(ep: _Endpoint, req: _Req, pool: int, now: float) -> Tuple[bool, Optio
             if holder_rank is None:
                 holder, holder_rank = owner, _turn_rank(turn)
             continue
+        if tokens + req.need > limit and _blocks_its_chat(owner, req):
+            continue
         orank = _turn_rank(turn)
         if orank < rank:
             used += tokens
@@ -263,7 +347,7 @@ def run_anyway(owner: Optional[str]) -> int:
     count = 0
     for ep in _ENDPOINTS.values():
         for req in ep.waiters:
-            if req.owner and req.owner == str(owner or "") and not req.run_anyway:
+            if req.owner and conversation.chat_of(req.owner) == str(owner or "") and not req.run_anyway:
                 req.run_anyway = True
                 count += 1
         if count:
@@ -272,16 +356,33 @@ def run_anyway(owner: Optional[str]) -> int:
 
 
 def waiting(owner: Optional[str]) -> bool:
-    return any(r.owner == str(owner or "") and not r.run_anyway
+    return any(conversation.chat_of(r.owner) == str(owner or "") and not r.run_anyway
                for ep in _ENDPOINTS.values() for r in ep.waiters)
 
 
 def _status_wait(req: _Req, holder: Optional[str]) -> bool:
-    return any(hooks.run("kv.cache_wait", req.owner, holder))
+    return any(hooks.run("kv.cache_wait", conversation.chat_of(req.owner) or None, conversation.chat_of(holder) or None))
 
 
 def _status_clear() -> None:
     hooks.run("kv.cache_wait_clear")
+
+
+class WouldWait(Exception):
+    """The request would queue for the pool and its caller asked not to."""
+
+
+_NO_WAIT: contextvars.ContextVar[bool] = contextvars.ContextVar("outis_kv_no_wait", default=False)
+
+
+@contextmanager
+def no_wait():
+    """Model calls in this block go now or raise ``WouldWait``."""
+    token = _NO_WAIT.set(True)
+    try:
+        yield
+    finally:
+        _NO_WAIT.reset(token)
 
 
 @asynccontextmanager
@@ -296,7 +397,7 @@ async def admit(url: str, model: str, messages: List[Dict[str, Any]], tools: Opt
     ep = None
     try:
         req, ep = await _wait(url, model, messages, tools, max_tokens, session_id, workload, cap_url or url)
-    except asyncio.CancelledError:
+    except (asyncio.CancelledError, WouldWait):
         raise
     except Exception:
         logger.warning("kv admission skipped", exc_info=True)
@@ -326,8 +427,8 @@ def unbind_owner(token: contextvars.Token) -> None:
 
 
 def _owner(session_id: Optional[str]) -> Optional[str]:
-    if session_id:
-        return str(session_id)
+    if conversation.current() or session_id:
+        return conversation.resolve(session_id)
     if _BOUND_OWNER.get():
         return _BOUND_OWNER.get()
     found = [s for s in hooks.run("kv.current_session") if s]
@@ -345,17 +446,10 @@ async def _wait(url, model, messages, tools, max_tokens, session_id, workload, c
     if pool <= 0:
         return None, None
     ninfer = _is_ninfer(cap_url, model)
-    lease = ninfer and bool(_engine_facts(url, model).get("kv_lease_growth"))
-    from src.models import output_cap
-    from src.models.generation_budget import estimate_request_tokens
-    purpose = output_cap.current_purpose(stream=True)
-    cap = output_cap.resolve(cap_url, model, messages, tools, max_tokens, purpose=purpose)
-    prompt = estimate_request_tokens(messages, tools)
-    out = cap or C.KV_ADMISSION_UNKNOWN_OUTPUT
-    need = prompt + (min(out, C.KV_LEASE_GROWTH_STEP_TOKENS) if lease else out)
+    need, prompt, lease, purpose = _need(url, model, cap_url, messages, tools, max_tokens)
     now = time.monotonic()
     req = _Req(owner=_owner(session_id), workload="background" if str(workload).lower() == "background"
-               else "foreground", need=int(need), prompt=int(prompt), purpose=purpose, arrived=now, seq=next(_SEQ),
+               else "foreground", need=need, prompt=prompt, purpose=purpose, arrived=now, seq=next(_SEQ),
                lease=lease)
     ep = _ENDPOINTS.setdefault(_endpoint_key(url, model, ninfer), _Endpoint())
     loop = asyncio.get_running_loop()
@@ -364,6 +458,8 @@ async def _wait(url, model, messages, tools, max_tokens, session_id, workload, c
     ok, holder = _check(ep, req, pool, now)
     if ok:
         return req, ep
+    if _NO_WAIT.get():
+        raise WouldWait(f"the model's cache pool is taken by {holder or 'another request'}")
     ep.waiters.append(req)
     logger.info("[kv-admission] %s (%s, %s) waits: need=%s pool=%s holder=%s", req.owner or "-", req.purpose,
                 req.workload, req.need, pool, holder or "-")
@@ -407,7 +503,8 @@ async def _wait(url, model, messages, tools, max_tokens, session_id, workload, c
 def _ledger_wait(req: _Req, holder: Optional[str], start: float, waited: float, outcome: str) -> None:
     try:
         from src.models import time_ledger
-        time_ledger.record_wait(f"keeping {holder or 'a chat'} cache", start, waited, chat_id=req.owner,
+        time_ledger.record_wait(f"keeping {conversation.chat_of(holder) or 'a chat'} cache", start, waited,
+                                chat_id=conversation.chat_of(req.owner) or None,
                                 outcome="ok" if outcome == "fits" else outcome)
         span = time_ledger.current_call()
         if span is not None:
@@ -442,4 +539,5 @@ def _note_resident(ep: _Endpoint, req: _Req) -> None:
 def reset() -> None:
     """Tests: forget turns, endpoints and pool sizes."""
     _TURNS.clear()
+    _WAITED_ON.clear()
     _ENDPOINTS.clear()

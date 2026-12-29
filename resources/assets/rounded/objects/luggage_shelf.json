@@ -1,0 +1,370 @@
+{
+ "name": "Luggage shelf",
+ "kind": "object",
+ "colours": {
+  "metal": "#aab6c4",
+  "red": "#f0645a",
+  "teal": "#2fae9b",
+  "yellow": "#ffc93f",
+  "bag": "#8a6bd0",
+  "canvas": "#c98a4b",
+  "dark": "#5a6675",
+  "line": "#33404f"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0.0,
+    0.0
+   ],
+   "shapes": [
+    {
+     "shape": "rect",
+     "x": -58.0,
+     "y": -226,
+     "w": 116,
+     "h": 216,
+     "r": 4,
+     "fill": "$metal.shade"
+    },
+    {
+     "shape": "rect",
+     "x": -41.5,
+     "y": -86,
+     "w": 22,
+     "h": 10,
+     "r": 1.6,
+     "fill": "$dark"
+    },
+    {
+     "shape": "rect",
+     "x": -50.5,
+     "y": -79,
+     "w": 40,
+     "h": 58,
+     "r": 9,
+     "fill": "$red"
+    },
+    {
+     "shape": "rect",
+     "x": -40.166666666666664,
+     "y": -72,
+     "w": 6,
+     "h": 44,
+     "r": 3.0,
+     "fill": "$red.shade",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -26.833333333333332,
+     "y": -72,
+     "w": 6,
+     "h": 44,
+     "r": 3.0,
+     "fill": "$red.shade",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": 11.0,
+     "y": -74,
+     "w": 22,
+     "h": 10,
+     "r": 1.6,
+     "fill": "$dark"
+    },
+    {
+     "shape": "rect",
+     "x": -5.5,
+     "y": -67,
+     "w": 55,
+     "h": 46,
+     "r": 9,
+     "fill": "$teal"
+    },
+    {
+     "shape": "rect",
+     "x": 9.833333333333332,
+     "y": -60,
+     "w": 6,
+     "h": 32,
+     "r": 3.0,
+     "fill": "$teal.shade",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": 28.166666666666664,
+     "y": -60,
+     "w": 6,
+     "h": 32,
+     "r": 3.0,
+     "fill": "$teal.shade",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -38.5,
+     "y": -157,
+     "w": 16,
+     "h": 9,
+     "r": 1.44,
+     "fill": "$dark"
+    },
+    {
+     "shape": "path",
+     "d": "M -49.5 -99 L -49.5 -127.6 Q -49.5 -151 -30.5 -151 Q -11.5 -151 -11.5 -127.6 L -11.5 -99 Z",
+     "fill": "$bag"
+    },
+    {
+     "shape": "rect",
+     "x": -43.5,
+     "y": -123.96000000000001,
+     "w": 26,
+     "h": 21.84,
+     "r": 6,
+     "fill": "$yellow"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -40.5,
+       -117.72
+      ],
+      [
+       -20.5,
+       -117.72
+      ],
+      [
+       -20.5,
+       -111.72
+      ],
+      [
+       -40.5,
+       -111.72
+      ]
+     ],
+     "fill": "$dark",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": 10.0,
+     "y": -144,
+     "w": 22,
+     "h": 10,
+     "r": 1.6,
+     "fill": "$dark"
+    },
+    {
+     "shape": "rect",
+     "x": -5.5,
+     "y": -137,
+     "w": 53,
+     "h": 38,
+     "r": 9,
+     "fill": "$yellow"
+    },
+    {
+     "shape": "rect",
+     "x": 9.166666666666668,
+     "y": -130,
+     "w": 6,
+     "h": 24,
+     "r": 3.0,
+     "fill": "$yellow.shade",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": 26.833333333333336,
+     "y": -130,
+     "w": 6,
+     "h": 24,
+     "r": 3.0,
+     "fill": "$yellow.shade",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -42.5,
+     "y": -207,
+     "w": 83,
+     "h": 36,
+     "r": 15.12,
+     "fill": "$canvas"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -22.580000000000002,
+       -206
+      ],
+      [
+       -16.580000000000002,
+       -206
+      ],
+      [
+       -16.580000000000002,
+       -172
+      ],
+      [
+       -22.580000000000002,
+       -172
+      ]
+     ],
+     "fill": "$dark",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       15.599999999999994,
+       -206
+      ],
+      [
+       21.599999999999994,
+       -206
+      ],
+      [
+       21.599999999999994,
+       -172
+      ],
+      [
+       15.599999999999994,
+       -172
+      ]
+     ],
+     "fill": "$dark",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -13.450000000000003,
+     "y": -213,
+     "w": 24.9,
+     "h": 7,
+     "r": 1.12,
+     "fill": "$dark"
+    },
+    {
+     "shape": "rect",
+     "x": -60.5,
+     "y": -23,
+     "w": 121,
+     "h": 9,
+     "r": 1.44,
+     "fill": "$metal"
+    },
+    {
+     "shape": "rect",
+     "x": -60.5,
+     "y": -101,
+     "w": 121,
+     "h": 9,
+     "r": 1.44,
+     "fill": "$metal"
+    },
+    {
+     "shape": "rect",
+     "x": -60.5,
+     "y": -173,
+     "w": 121,
+     "h": 9,
+     "r": 1.44,
+     "fill": "$metal"
+    },
+    {
+     "shape": "capsule",
+     "a": [
+      -58.0,
+      -4.5
+     ],
+     "b": [
+      -58.0,
+      -227.5
+     ],
+     "r": 4.5,
+     "r2": 4.5,
+     "fill": "$metal"
+    },
+    {
+     "shape": "capsule",
+     "a": [
+      58.0,
+      -4.5
+     ],
+     "b": [
+      58.0,
+      -227.5
+     ],
+     "r": 4.5,
+     "r2": 4.5,
+     "fill": "$metal"
+    },
+    {
+     "shape": "rect",
+     "x": -58.0,
+     "y": -232,
+     "w": 116,
+     "h": 9,
+     "r": 1.44,
+     "fill": "$metal"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  }
+ ],
+ "units": 2,
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "rounded",
+  "id": "luggage_shelf",
+  "name": "luggage shelf",
+  "group": "objects",
+  "subgroup": "household",
+  "tags": [
+   "luggage shelf",
+   "train luggage rack",
+   "baggage rack",
+   "suitcases",
+   "backpack",
+   "railway",
+   "train",
+   "airport",
+   "travel",
+   "fixture"
+  ],
+  "kind": "object",
+  "template": "object_rigid",
+  "size_cm": {
+   "h": 172,
+   "w": 92,
+   "d": 50
+  },
+  "drawn": "front",
+  "main": "metal",
+  "tier": 2,
+  "aliases": [
+   "carriage luggage rack",
+   "baggage shelf",
+   "train luggage rack"
+  ]
+ },
+ "views": {
+  "front": {}
+ },
+ "description": "Rounded luggage rack of a train carriage: a grey tube frame with three tiers, a red and a teal suitcase below, a purple backpack and a yellow case in the middle, a brown duffel bag on top. Room fixture: a floor item."
+}

@@ -1,0 +1,89 @@
+{
+ "id": "hotel_room",
+ "name": "Hotel room",
+ "about": "a hotel room: the made double bed against the back wall with a bedside table and a picture over it, the writing desk with telephone and tea tray under the curtained window, its chair, the door in the left wall, the television on the right wall, a suitcase on the luggage rack under it, a snake plant by the door",
+ "size": "hotel_room",
+ "walls": {
+  "material": "wallpaper",
+  "colour": "#ecd6a6"
+ },
+ "floor": {
+  "material": "carpet",
+  "colour": "#8f5a6b"
+ },
+ "ceiling": {
+  "colour": "white"
+ },
+ "slots": {
+  "wall_centre": {
+   "item": "wall_picture",
+   "size_cm": 60,
+   "shift_cm": [
+    -62,
+    0
+   ]
+  },
+  "wall_right": {
+   "item": "curtained_window",
+   "mount_cm": 94,
+   "shift_cm": [
+    -12,
+    0
+   ]
+  },
+  "side_left": {
+   "item": "door"
+  },
+  "side_right": {
+   "item": "wall_tv",
+   "state": "on"
+  },
+  "ceiling": {
+   "item": "ceiling_lamp",
+   "state": "on",
+   "shift_cm": [
+    -20,
+    0
+   ]
+  },
+  "floor_back_left": {
+   "item": "nightstand",
+   "state": "on",
+   "shift_cm": [
+    -37,
+    0
+   ]
+  },
+  "floor_back_centre": {
+   "item": "double_bed",
+   "shift_cm": [
+    -62,
+    0
+   ]
+  },
+  "floor_back_right": {
+   "item": "writing_desk",
+   "shift_cm": [
+    -7,
+    0
+   ]
+  },
+  "floor_middle_centre": {
+   "item": "chair",
+   "shift_cm": [
+    92,
+    -65
+   ]
+  },
+  "floor_middle_right": {
+   "item": "luggage_rack",
+   "shift_cm": [
+    25,
+    55
+   ]
+  },
+  "floor_front_left": {
+   "item": "snake_plant"
+  }
+ }
+}

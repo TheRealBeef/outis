@@ -39,6 +39,7 @@ import androidx.compose.ui.unit.sp
 import dev.outis.app.core.ui.FiraCode
 import dev.outis.app.core.ui.accent
 import dev.outis.app.core.ui.isLightScheme
+import dev.outis.app.core.ui.label
 import dev.outis.app.core.ui.muted
 import dev.outis.app.core.ui.success
 import dev.outis.app.core.ui.warn
@@ -64,9 +65,9 @@ object GraphColors {
         "--hl-params" -> hex(0xFFA8C0D4, 0xFF4A4F5C, c)
         "--hl-comment" -> hex(0xFF828997, 0xFF6A737D, c)
         "--hl-number" -> hex(0xFFD19A66, 0xFF986801, c)
-        "--accent-warm" -> Color(0xFFD19A66)
-        "--color-accent" -> Color(0xFF00AAFF)
-        "--color-blind-orange" -> Color(0xFFFF9800)
+        "--accent-warm" -> c.label(Color(0xFFD19A66))
+        "--color-accent" -> c.label(Color(0xFF00AAFF))
+        "--color-blind-orange" -> c.label(Color(0xFFFF9800))
         "--green" -> c.success
         "--warn" -> c.warn
         "--red" -> c.accent

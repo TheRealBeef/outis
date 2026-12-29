@@ -264,9 +264,52 @@ def compact_section(text: str) -> str:
     return _section_line(text)
 
 
+# ── text-mode instructions from the schemas ───────────────────────────────
+
+def _shape(spec: dict) -> str:
+    """JSON sketch of one parameter: "a|b", string, [integer], {"text": string}."""
+    if spec.get("enum"):
+        return json.dumps("|".join(str(v) for v in spec["enum"]), ensure_ascii=False)
+    if isinstance(spec.get("properties"), dict):
+        return "{" + ", ".join(f'"{k}": {_shape(v)}' for k, v in spec["properties"].items()) + "}"
+    if spec.get("type") == "array":
+        return f"[{_shape(spec.get('items') or {})}]"
+    return str(spec.get("type") or "value")
+
+
+def section_from_schema(schema: dict) -> str:
+    """Text-mode instructions with everything the tool's schema says."""
+    fn = schema["function"]
+    params = fn.get("parameters") or {}
+    notes = [" ".join(line.split()) for line in _param_lines(params, notes_only=True)]
+    return (f"- ```{fn['name']}``` — {' '.join(fn['description'].split())} Args (JSON): {_shape(params)}."
+            + (f" Required: {', '.join(params['required'])}." if params.get("required") else "")
+            + (" Arguments: " + " ".join(notes) if notes else ""))
+
+
+def _unnamed(name: str, section: str) -> tuple:
+    from src.tools.schemas import FUNCTION_TOOL_SCHEMAS
+    schema = next((s for s in FUNCTION_TOOL_SCHEMAS if schema_name(s) == name), None)
+    params = ((schema or {}).get("function") or {}).get("parameters") or {}
+    return params, {k: v for k, v in (params.get("properties") or {}).items()
+                    if not re.search(rf"\b{re.escape(k)}\b", section)}
+
+
+def missing_names(name: str, section: str) -> list[str]:
+    return list(_unnamed(name, section)[1])
+
+
+def missing_args(name: str, section: str) -> str:
+    """Line with the schema's arguments a hand-written section doesn't name; '' = none."""
+    params, left = _unnamed(name, section)
+    lines = [line.strip().removeprefix("- ") for line in _param_lines({**params, "properties": left})] if left else []
+    return ("Also: " + "; ".join(line.rstrip(".") for line in lines) + ".") if lines else ""
+
+
 # ── usage ─────────────────────────────────────────────────────────────────
 
-def _param_lines(params: dict, indent: str = "") -> list[str]:
+def _param_lines(params: dict, indent: str = "", notes_only: bool = False) -> list[str]:
+    """One line per parameter, nested ones below; ``notes_only``: "name: description" of those that have one."""
     props = params.get("properties") if isinstance(params, dict) else None
     if not isinstance(props, dict):
         return []
@@ -285,13 +328,15 @@ def _param_lines(params: dict, indent: str = "") -> list[str]:
         if "default" in spec:
             bits.append(f"default {json.dumps(spec['default'], ensure_ascii=False)}")
         desc = " ".join(str(spec.get("description") or "").split())
-        line = f"{indent}- {name} ({', '.join(bits)})" + (f": {desc}" if desc else "")
-        lines.append(line)
+        if notes_only:
+            lines += [f"{name}: {desc.rstrip('.')}."] if desc else []
+        else:
+            lines.append(f"{indent}- {name} ({', '.join(bits)})" + (f": {desc}" if desc else ""))
         items = spec.get("items")
         nested = (items if isinstance(items, dict) and isinstance(items.get("properties"), dict)
                   else spec if isinstance(spec.get("properties"), dict) else None)
         if nested is not None:
-            lines.extend(_param_lines(nested, indent + "  "))
+            lines.extend(_param_lines(nested, indent + "  ", notes_only))
     return lines
 
 
@@ -336,7 +381,9 @@ def text_section(name: str) -> Optional[str]:
         return None
     for key, default in TOOL_SECTIONS.items():
         if name == key or (isinstance(key, tuple) and name in key):
-            return _section_text(name, default)
+            text = _section_text(name, default)
+            tail = missing_args(name, text) if text == default else ""
+            return f"{text}\n{tail}" if tail else text
     return None
 
 

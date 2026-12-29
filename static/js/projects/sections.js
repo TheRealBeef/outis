@@ -13,11 +13,9 @@ const API = '/api/projects';
 const FRESH_MS = 5000;
 const THUMBS = 8;
 const _cache = new Map();
-const _open = new Map();
 const _slots = new Set();
 const _edit = new Map();
 
-const SUBS = { build: 'Parts, purchases, budget', place: 'Place, dates, people', media: 'Photos, measurements, specs, datasheets' };
 const STATE_WORDS = { need: 'Need', ordered: 'Ordered', have: 'Have' };
 const _i = (name, size = 12) => icon(name, { size });
 const _url = (pid, tail = '') => `${API}/${encodeURIComponent(pid)}/sections${tail}`;
@@ -57,10 +55,7 @@ function _cancelEdit(slot) {
   if (!_cache.has(pid)) _refresh(slot);
 }
 
-/** Sections on from the cache (null = not loaded). */
-export function sectionsOn(pid) { return _cache.get(pid)?.data?.on || null; }
-
-/** Overview slot. `ctx`: {pid, writable, onOn(on)} (onOn: the on list changed, e.g. to show the Code fold). */
+/** `ctx`: {pid, writable, only, onOn(on)}. `only`: 'bar' = the on / off chips, a section key = that section's editor. */
 export function renderSections(slot, ctx) {
   if (!slot) return;
   slot._secCtx = ctx;
@@ -68,7 +63,7 @@ export function renderSections(slot, ctx) {
   const hit = _cache.get(ctx.pid);
   if (hit) _draw(slot, hit.data);
   else slot.innerHTML = '<p class="project-muted">Loading…</p>';
-  loadSections(ctx.pid).then(d => { if (slot.isConnected && slot._secCtx === ctx) _draw(slot, d); })
+  loadSections(ctx.pid).then(d => { if (!slot.isConnected || slot._secCtx !== ctx) return; _draw(slot, d); ctx.onReady?.(); })
     .catch(e => { if (slot.isConnected && !hit) slot.innerHTML = `<p class="project-muted">${esc(errorText(e))}</p>`; });
 }
 
@@ -81,16 +76,25 @@ async function _send(slot, method, tail, body) {
   return data;
 }
 
-function _money(v, cur) {
+/** Section on or off. */
+export async function setSection(pid, sec, on) {
+  const now = await loadSections(pid);
+  const keys = on ? [...new Set([...now.on, sec])] : now.on.filter(k => k !== sec);
+  const data = await apiJson(_url(pid), { method: 'PUT', body: { on: keys } });
+  _cache.set(pid, { data, at: Date.now() });
+  return data;
+}
+
+export function money(v, cur) {
   if (v === null || v === undefined || v === '') return '';
   const n = Number(v);
   const txt = Number.isFinite(n) ? n.toLocaleString(undefined, { maximumFractionDigits: 2 }) : String(v);
   return cur ? `${txt} ${cur}` : txt;
 }
 
-function _day(iso) { return iso ? fmtDate(`${iso}T12:00:00`, { year: true }) : ''; }
+export function secDay(iso) { return iso ? fmtDate(`${iso}T12:00:00`, { year: true }) : ''; }
 
-function _entLink(ref) {
+export function entLink(ref) {
   if (!ref) return '';
   return `<button type="button" class="project-link-btn" data-ent="${esc(ref.id)}"${ref.missing ? ' title="This entity is gone"' : ''}>${esc(ref.name || ref.id)}</button>`;
 }
@@ -157,14 +161,14 @@ const TABLES = {
 
 function _cellView(col, row, cur) {
   const v = row[col.k];
-  if (col.type === 'entity') return _entLink(v);
+  if (col.type === 'entity') return entLink(v);
   if (col.type === 'state') return esc(STATE_WORDS[v] || v || '');
   if (col.type === 'url') return v ? `<a href="${esc(safeUrl(v))}" target="_blank" rel="noopener noreferrer" title="${esc(v)}">${_i('external-link', 11)}</a>` : '';
-  if (col.type === 'date') return esc(_day(v));
+  if (col.type === 'date') return esc(secDay(v));
   if (col.type === 'check') return v ? _i('check', 12) : '';
   if (col.type === 'links') return (v || []).map(_linkChip).join(' ');
   if (col.type === 'wiki') return `<button type="button" class="project-link-btn" data-wiki="${esc(v)}">${esc(String(v).replace(/\.md$/, ''))}</button>`;
-  if (col.money) return esc(_money(v, cur));
+  if (col.money) return esc(money(v, cur));
   return esc(v ?? '');
 }
 
@@ -211,19 +215,12 @@ function _editRow(key, editing, states) {
 
 // ── draw ────────────────────────────────────────────────────────
 
-function _folds(pid) {
-  if (!_open.has(pid)) _open.set(pid, {});
-  return _open.get(pid);
-}
-
-function _hasData(sec, data) {
+export function hasData(sec, data) {
   if (sec === 'build') return !!((data.build?.parts || []).length || (data.build?.purchases || []).length || data.totals?.budget != null);
   if (sec === 'place') return !!(data.place?.place || (data.place?.people || []).length || Object.values(data.place?.dates || {}).some(Boolean));
   const m = data.media || {};
   return !!(m.album_id || m.specs || (m.measurements || []).length || (m.datasheets || []).length);
 }
-
-function _isOpen(pid, sec, data) { return _folds(pid)[sec] ?? _hasData(sec, data); }
 
 function _draw(slot, data) {
   const { pid, writable } = slot._secCtx;
@@ -231,41 +228,17 @@ function _draw(slot, data) {
   const on = new Set(data.on || []);
   const ed = _edit.get(pid) || null;
   const chips = (data.keys || []).map(k => `<button type="button" class="memory-cat-chip project-board-chip${on.has(k) ? ' active' : ''}" data-sec="${k}" aria-pressed="${on.has(k)}"${writable ? '' : ' disabled'}>${esc(data.words?.[k] || k)}</button>`).join('');
-  const fold = (sec, body) => on.has(sec) ? `
-    <details class="project-sec-fold" data-fold="${sec}"${_isOpen(pid, sec, data) ? ' open' : ''}>
-      <summary class="project-code-fold-head"><span class="project-field-label">${esc(data.words?.[sec] || sec)}</span><span class="project-muted project-code-fold-sub">${esc(SUBS[sec])}</span>${_summaryOf(sec, data)}</summary>
-      <div class="project-sec-body">${body}${data.pages?.[sec] ? `<p class="project-muted project-sec-page">Copy in the wiki: <button type="button" class="project-link-btn" data-wiki="${esc(data.pages[sec])}">${esc(data.pages[sec].replace(/\.md$/, ''))}</button></p>` : ''}</div>
-    </details>` : '';
+  const only = slot._secCtx.only;
+  const part = (sec, html) => (only === sec ? `
+      <div class="project-sec-body">${html(data, writable, ed)}${data.pages?.[sec] ? `<p class="project-muted project-sec-page">Copy in the wiki: <button type="button" class="project-link-btn" data-wiki="${esc(data.pages[sec])}">${esc(data.pages[sec].replace(/\.md$/, ''))}</button></p>` : ''}</div>` : '');
   slot.innerHTML = `
     <div class="project-sections">
-      <div class="project-sec-bar" role="group" aria-label="Sections"><span class="project-field-label">Sections</span>${chips}<span class="project-muted" title="The project's Log is always kept in its wiki spot">+ Log</span></div>
-      ${fold('build', _buildHtml(data, writable, ed))}
-      ${fold('place', _placeHtml(data, writable, ed))}
-      ${fold('media', _mediaHtml(data, writable, ed))}
+      ${only === 'bar' ? `<div class="project-sec-bar" role="group" aria-label="Sections">${chips}</div>` : ''}
+      ${part('build', _buildHtml)}${part('place', _placeHtml)}${part('media', _mediaHtml)}
     </div>`;
   _wire(slot, data);
   _upgradeDates(slot);
-  if (on.has('media') && data.media?.album_id && _isOpen(pid, 'media', data)) _thumbs(slot, data.media.album_id);
-}
-
-function _summaryOf(sec, data) {
-  if (sec === 'build') {
-    const t = data.totals || {};
-    const bits = [];
-    if ((data.build?.parts || []).length) bits.push(`${t.parts?.have || 0}/${data.build.parts.length} parts`);
-    if (t.spent) bits.push(`spent ${_money(t.spent, t.currency)}${t.budget != null ? ` of ${_money(t.budget, t.currency)}` : ''}`);
-    return bits.length ? `<span class="project-badge">${esc(bits.join(' · '))}</span>` : '';
-  }
-  if (sec === 'place') {
-    const p = data.place || {};
-    const target = p.dates?.done ? `done ${_day(p.dates.done)}` : p.dates?.target ? `target ${_day(p.dates.target)}` : '';
-    const bits = [p.place?.name, target].filter(Boolean);
-    return bits.length ? `<span class="project-badge">${esc(bits.join(' · '))}</span>` : '';
-  }
-  const m = data.media || {};
-  const n = (rows, one) => (rows || []).length ? `${rows.length} ${one}${rows.length === 1 ? '' : 's'}` : '';
-  const bits = [n(m.measurements, 'measurement'), m.specs ? 'specs' : '', n(m.datasheets, 'datasheet')].filter(Boolean);
-  return bits.length ? `<span class="project-badge">${esc(bits.join(' · '))}</span>` : '';
+  if (only === 'media' && data.media?.album_id) _thumbs(slot, data.media.album_id);
 }
 
 function _buildHtml(data, w, ed) {
@@ -281,10 +254,10 @@ function _buildHtml(data, w, ed) {
       <button type="button" class="memory-toolbar-btn" data-act="fields-cancel">Cancel</button>
     </div>` : `
     <p class="project-repo-line project-sec-totals">
-      <span>Budget <b>${esc(_money(t.budget, cur) || 'not set')}</b></span>
-      <span>Planned <b>${esc(_money(t.planned, cur) || '0')}</b></span>
-      <span>Spent <b>${esc(_money(t.spent, cur) || '0')}</b></span>
-      ${t.left != null ? `<span${t.left < 0 ? ' class="project-status-warn"' : ''}>Left <b>${esc(_money(t.left, cur))}</b></span>` : ''}
+      <span>Budget <b>${esc(money(t.budget, cur) || 'not set')}</b></span>
+      <span>Planned <b>${esc(money(t.planned, cur) || '0')}</b></span>
+      <span>Spent <b>${esc(money(t.spent, cur) || '0')}</b></span>
+      ${t.left != null ? `<span${t.left < 0 ? ' class="project-status-warn"' : ''}>Left <b>${esc(money(t.left, cur))}</b></span>` : ''}
       ${w ? `<button type="button" class="memory-toolbar-btn" data-act="fields-edit" data-form="build:fields">${_i('square-pen')}<span>Budget</span></button>` : ''}
     </p>`;
   const ctx = (key) => ({ writable: w, cur, states: data.part_states || ['need', 'ordered', 'have'], editing: ed?.key === key ? ed : null });
@@ -301,10 +274,11 @@ function _placeHtml(data, w, ed) {
     <div class="project-main-edit project-sec-fields" data-form="place:fields">
       <span class="project-field-label">Place</span>${_cellEdit({ k: 'place', label: 'Place', type: 'entity' }, ed.draft)}
       <div class="project-repo-row">${['start', 'target', 'done'].map(k => `<label class="project-field-label">${k[0].toUpperCase() + k.slice(1)} <input type="date" class="styled-prompt-input" data-f="${k}" value="${esc(ed.draft.dates?.[k] || '')}"></label>`).join('')}</div>
+      <p class="project-muted project-date-note" role="status" hidden>The start is after the target.</p>
       <div class="project-actions"><button type="button" class="memory-toolbar-btn" data-act="fields-cancel">Cancel</button><button type="button" class="memory-toolbar-btn project-primary" data-act="fields-save">Save</button></div>
     </div>` : `
-    <p class="project-repo-line">${_i('map-pin')}${p.place ? _entLink(p.place) : '<span class="project-muted">No place set.</span>'}
-      ${['start', 'target', 'done'].map(k => d[k] ? `<span class="project-badge" title="${k}">${k} ${esc(_day(d[k]))}</span>` : '').join('')}
+    <p class="project-repo-line">${_i('map-pin')}${p.place ? entLink(p.place) : '<span class="project-muted">No place set.</span>'}
+      ${['start', 'target', 'done'].map(k => d[k] ? `<span class="project-badge" title="${k}">${k} ${esc(secDay(d[k]))}</span>` : '').join('')}
       ${w ? `<button type="button" class="memory-toolbar-btn" data-act="fields-edit" data-form="place:fields">${_i('square-pen')}<span>Edit</span></button>` : ''}</p>`;
   return `${head}<section class="project-doc-section"><h6>People</h6>${_tableHtml('place:people', p.people || [], { writable: w, cur: '', states: [], editing: ed?.key === 'place:people' ? ed : null })}</section>`;
 }
@@ -412,13 +386,9 @@ function _wire(slot, data) {
   const { pid } = slot._secCtx;
   const redraw = () => _draw(slot, data);
   const fail = (e) => uiModule.showError(errorText(e));
-  slot.querySelectorAll('.project-sec-fold').forEach(f => f.addEventListener('toggle', () => {
-    if (f.open !== _isOpen(pid, f.dataset.fold, data)) _folds(pid)[f.dataset.fold] = f.open;
-    if (f.open && f.dataset.fold === 'media' && data.media?.album_id) _thumbs(slot, data.media.album_id);
-  }));
   slot.querySelectorAll('[data-sec]').forEach(b => b.addEventListener('click', async () => {
     const on = new Set(data.on || []);
-    if (on.has(b.dataset.sec)) on.delete(b.dataset.sec); else { on.add(b.dataset.sec); _folds(pid)[b.dataset.sec] = true; }
+    if (on.has(b.dataset.sec)) on.delete(b.dataset.sec); else on.add(b.dataset.sec);
     b.disabled = true;
     try {
       const out = await _send(slot, 'PUT', '', { on: [...on] });
@@ -465,6 +435,14 @@ function _wire(slot, data) {
       _readRow(tr, ed.key, ed.draft);
       ed.draft.links.splice(+b.dataset.unlink, 1); redraw();
     }));
+    const note = host.querySelector('.project-date-note');
+    if (note) {
+      const at = (f) => host.querySelector(`[data-f="${f}"]`).value;
+      const check = () => { note.hidden = !(at('start') && at('target') && at('start') > at('target')); };
+      host.addEventListener('input', check);
+      host.addEventListener('change', check);
+      check();
+    }
     host.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') { e.preventDefault(); _cancelEdit(slot); }
       else if (e.key === 'Enter' && e.target.matches('input:not([data-ent-input])')) { e.preventDefault(); host.querySelector('[data-act="row-save"], [data-act="fields-save"]')?.click(); }
@@ -545,4 +523,4 @@ document.addEventListener('change', async (e) => {
   }
 });
 
-export default { renderSections, loadSections, forgetSections, sectionsOn };
+export default { renderSections, loadSections, forgetSections };

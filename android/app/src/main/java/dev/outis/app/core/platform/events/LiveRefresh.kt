@@ -44,9 +44,12 @@ object LiveRefresh {
     /** Chat rows; only seen-mark pings (`what` "seen": a chat read on another device) reach the app. */
     const val CHATS = "chats"
     const val SEEN = "seen"
+    const val CHAT_LIST = "chat_list"
 
-    /** Chat read marks changed (seen list `chats`): the chat list's done dots reload. */
-    fun chatsSeen(e: AppEvent.Live): Boolean = e.area == CHATS && e.what?.contains(SEEN) == true
+    /** The chat list reloads: read marks changed (seen list `chats`), or a chat was archived, trashed or restored
+     * (src/data/lifecycle.py). */
+    fun chatListChanged(e: AppEvent.Live): Boolean =
+        (e.area == CHATS && e.what?.contains(SEEN) == true) || (e.area == STATUS && e.what?.contains(CHAT_LIST) == true)
 
     /** A `status` ping that touches chat [sid] (or names no ids). */
     fun touchesChat(e: AppEvent.Live, sid: String?): Boolean = e.area == STATUS && touches(e.ids, sid)

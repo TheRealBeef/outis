@@ -46,6 +46,7 @@ PROPS = {
 GLOW = {"rounded": "#fffbe6", "simple": "#fff8dc", "professional": "#fffbe6"}
 GLOW_RAYS = {"rounded": 8, "simple": 8, "professional": 12}
 LAMP_R = {"rounded": 7.5, "simple": 7, "professional": 5.5}
+GLOW_R = {"rounded": 7.5, "simple": 7, "professional": 7.5}
 FRONT_LAMP_Y = {"rounded": -80, "simple": -78, "professional": -80}
 
 
@@ -291,7 +292,7 @@ def build(style: str) -> Rig:
     r.state("off@front", {"lamp": {"swap": "front"}})
     r.state("on@front", {"lamp": {"swap": "lit@front"}})
     lx, ly = P["lamp"]
-    r.glow((lx + 1, ly), LAMP_R[style], GLOW[style], states=("on",), rays=GLOW_RAYS[style], parent="body", z=1)
+    r.glow((lx + 1, ly), GLOW_R[style], GLOW[style], states=("on",), rays=GLOW_RAYS[style], parent="body", z=1)
     r.glow((0, FRONT_LAMP_Y[style]), LAMP_R[style] + 1, GLOW[style], states=("on",), rays=GLOW_RAYS[style],
            view="front")
     for name, per in VARIANTS.items():

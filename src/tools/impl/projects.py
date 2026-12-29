@@ -20,7 +20,8 @@ def _status_text(p: Dict[str, Any]) -> str:
     if p.get("delete_on"):
         lines.append(f"To the Trash on {p['delete_on'][:10]} unless restored.")
     st = p.get("state") or {}
-    lines += ["", f"Wiki folder {st.get('spot') or '(wiki off)'}/ (category {st.get('category') or '-'}); "
+    lines += ["", "One-off project: no wiki folder or page." if st.get("local") else
+              f"Wiki folder {st.get('spot') or '(wiki off)'}/ (category {st.get('category') or '-'}); "
               f"project page {st.get('path') or '-'}:",
               "Goals:", (st.get("goals") or "").strip() or "(none)",
               "Rules:", (st.get("rules") or "").strip() or "(none)",
@@ -115,21 +116,16 @@ async def do_manage_project(content: str, owner: Optional[str] = None,
             return {"output": text, "exit_code": 0, "projects": [{"id": p["id"], "name": p["name"]} for p in rows]}
         info = projects.project_of_session(session_id, owner)
         if action in ("timeline", "ideas"):
-            if info is not None and projects.is_worker_chat(session_id):
-                return _err(_WORKER_ONLY)
             return await (_thread(_timeline, owner, args) if action == "timeline" else _thread(_ideas, owner))
-        worker = info is not None and projects.is_worker_chat(session_id)
-        if action == "create" or (action == "update_card" and args.get("projects")):
-            if worker:
-                return _err(_WORKER_ONLY)
+        if action in ("create", "delete") or (action == "update_card" and args.get("projects")):
             return await _many(owner, action, args, session_id)
         pid = projects.resolve(owner, args["id"]) if str(args.get("id") or "").strip() else ""
         if info is not None:
-            if pid and pid != info["id"] and worker:
-                return _err(_WORKER_ONLY)
             pid = pid or info["id"]
         elif not pid:
             return invalid_args("manage_project: this chat is in no project; pass id (see action=list).")
+        if action == "delete_preview":
+            return await _thread(_delete_preview, owner, pid)
         if action == "status":
             return {"output": _status_text(projects.get(owner, pid)), "exit_code": 0, "project_id": pid}
         if action == "update_main":
@@ -140,8 +136,6 @@ async def do_manage_project(content: str, owner: Optional[str] = None,
             return {"output": f"Project page {st['path']} updated.\nGoals:\n{st['goals'] or '(none)'}",
                     "exit_code": 0, "project_id": pid}
         if action in ("change_log", "sort_idea", "keep"):
-            if worker and (action == "sort_idea" or args.get("target")):
-                return _err(_WORKER_ONLY)
             return _with_undo(owner, action, _log_action(owner, pid, action, args, session_id))
         if action == "story":
             from src.projects import story
@@ -188,9 +182,9 @@ async def do_manage_project(content: str, owner: Optional[str] = None,
         if action == "update_card":
             return _with_undo(owner, action, _card_action(owner, pid, args, session_id))
         if action == "move_chats":
-            return _with_undo(owner, action, _chats_action(owner, pid, args, session_id, worker))
+            return _with_undo(owner, action, _chats_action(owner, pid, args, session_id))
         if action == "start_lead":
-            return _start_lead(owner, args, session_id)
+            return _err(_NO_LEAD)
         if action in ("link", "tags"):
             return _nav_action(owner, pid, action, args)
     except (projects.ProjectError, spot.SpotError) as exc:
@@ -308,8 +302,9 @@ def _spot_action(owner: str, pid: str, action: str, args: Dict[str, Any],
         return _err(f"manage_project {action}: {exc}")
 
 
-_WORKER_ONLY = ("manage_project: a worker chat reaches only its own project; ask the lead (lead_workers message_lead) "
-                "for anything outside it.")
+_NO_LEAD = ("manage_project start_lead was removed with the project lead; nothing started. A larger goal is worked on in a "
+            "normal chat: propose_plan here (wait_for_start for work the user must release), hand parts to helpers "
+            "with delegate_task, or tell the user to press \"Start a chat with this goal\" on the project page.")
 
 
 def _with_undo(owner: str, action: str, result: Dict[str, Any]) -> Dict[str, Any]:
@@ -339,6 +334,8 @@ async def _many(owner: str, action: str, args: Dict[str, Any], session_id: Optio
         try:
             if action == "create":
                 return await _create(owner, single, session_id, links)
+            if action == "delete":
+                return await _thread(_delete, owner, single, session_id)
             return _card_action(owner, projects.resolve(owner, single.get("id")), single, session_id)
         except projects.ProjectError as exc:
             return _err(str(exc))
@@ -352,6 +349,61 @@ async def _many(owner: str, action: str, args: Dict[str, Any], session_id: Optio
     if notes:
         out["output"] += "\n" + "\n".join(notes)
     return out
+
+
+def _delete_preview(owner: str, pid: str) -> Dict[str, Any]:
+    """What a delete would do: its chats, wiki folder and files with where each goes."""
+    from src.constants import PROJECT_DELETE_PREVIEW_ITEMS as CAP, PROJECT_PURGE_GROUP_LABELS as LABELS
+    from src.projects import spot, store as projects
+    p, view = projects.get(owner, pid), projects.purge_sort_view(owner, pid)
+    folder = spot.spot_path(owner, pid, create=False)
+    out = [f"Delete of {p['name']} (id {pid}); nothing is deleted yet.",
+           f"To the Trash with it: {len(p.get('chats') or [])} chats, {p['file_count']} files.",
+           f"Wiki folder: {folder}/ (wiki = keep | archive | delete)" if folder else "Wiki folder: none (wiki = keep)."]
+    if view["items"]:
+        out.append("Files, and where each goes when it is deleted for good (change with files = {path: group}):")
+        out += [f"- {i['path']}{'/' if i['dir'] else ''} ({i['files']} files, {i['size']} bytes): {i['group']} = "
+                f"{LABELS[i['group']]}" + (" (unclear, a guess)" if i.get("unclear") and not i["chosen"] else "")
+                for i in view["items"][:CAP]]
+        if len(view["items"]) > CAP:
+            out.append(f"- ... {len(view['items']) - CAP} more")
+        out.append(f"Zips go to {view['archive']}/" + (f", kept documents to {view['wiki']}/." if view["wiki"] else "."))
+    return {"output": "\n".join(out), "exit_code": 0, "project_id": pid}
+
+
+def _delete(owner: str, single: Dict[str, Any], session_id: Optional[str]) -> Dict[str, Any]:
+    from src.constants import PROJECT_WIKI_ON_DELETE as WIKI
+    from src.projects import store as projects
+    if not str(single.get("id") or "").strip():
+        return invalid_args("manage_project delete needs id (see action=list).")
+    pid = projects.resolve(owner, single["id"])
+    here = projects.project_of_session(session_id, owner)
+    if here is not None and here["id"] == pid:
+        return _err("manage_project delete: this chat is in that project and would go to the Trash with it. Take the "
+                    'chat out first (move_chats chats ["current"] remove=true) or do it from another chat.')
+    wiki = str(single.get("wiki") or "").strip().lower()
+    if wiki not in WIKI:
+        return invalid_args(f"manage_project delete needs wiki: {', '.join(WIKI)} (what happens to the project's wiki "
+                            "folder). Ask the user when they did not say.")
+    name, plan = projects_name(owner, pid), single.get("files")
+    if plan:
+        if not isinstance(plan, dict):
+            return invalid_args("manage_project delete: files = {path: group}.")
+        items = {i["path"]: i for i in projects.purge_sort_view(owner, pid)["items"]}
+        plan = {str(k).strip("/"): v for k, v in plan.items()}
+        lost = [k for k in plan if k not in items and not any(i.startswith(k + "/") for i in items)]
+        if lost:
+            return invalid_args(f"manage_project delete: not in delete_preview: {', '.join(lost[:5])}.")
+        repo = [k for k, v in plan.items() if v == "code" and k in items and not items[k]["repo"]]
+        if repo:
+            return invalid_args(f"manage_project delete: code is for repositories only: {', '.join(repo[:5])}.")
+        projects.set_purge_plan(owner, pid, plan)
+    done = projects.delete_project(owner, pid, wiki=wiki)["wiki"]
+    spot = done.get("spot") or ""
+    said = {"keep": f"its wiki folder {spot}/ stays" if spot else "it had no wiki folder",
+            "archive": "its wiki folder is in the wiki's archive now", "delete": f"its wiki folder {spot}/ is in the wiki Trash"}
+    return {"output": f"{name} is in the Trash with its chats and files; {said[done['wiki']]}.", "exit_code": 0,
+            "project_id": pid, "undo_label": name, "undo_steps": [{"op": "trash", "source": "projects", "id": pid}]}
 
 
 def _unknown(single: Dict[str, Any]) -> str:
@@ -462,11 +514,8 @@ def _card_action(owner: str, pid: str, args: Dict[str, Any], session_id: Optiona
             "undo_label": now["name"]}
 
 
-def _chats_action(owner: str, pid: str, args: Dict[str, Any], session_id: Optional[str],
-                  worker: bool) -> Dict[str, Any]:
+def _chats_action(owner: str, pid: str, args: Dict[str, Any], session_id: Optional[str]) -> Dict[str, Any]:
     from src.projects import compose
-    if worker:
-        return _err(_WORKER_ONLY)
     raw = args.get("chats")
     ids = [str(c or "").strip().removeprefix("#session-") for c in (raw if isinstance(raw, list) else [raw])]
     ids = [session_id if c.lower() == "current" else c for c in ids if c]
@@ -483,17 +532,6 @@ def _chats_action(owner: str, pid: str, args: Dict[str, Any], session_id: Option
         text += ("\nThis chat " + ("left the project" if out else "works in the project's folder, with its rules,")
                  + " from the next message on.")
     return {"output": text, "exit_code": 0, "project_id": pid, "undo_steps": got["steps"], "undo_label": name}
-
-
-def _start_lead(owner: str, args: Dict[str, Any], session_id: Optional[str]) -> Dict[str, Any]:
-    """Reached only when no card could be made (src/agent/draft_cards/adapters.py ``LeadAdapter``): say why."""
-    from src.projects import lead_request, store as projects
-    try:
-        lead_request.check(owner, args, session_id)
-    except projects.ProjectError as exc:
-        return invalid_args(f"manage_project start_lead: {exc}")
-    return _err("manage_project start_lead: a lead starts only from a card the user clicks in their own chat; not from "
-                "automations, helpers or background runs. Say in your result that a lead would fit.")
 
 
 def _nav_action(owner: str, pid: str, action: str, args: Dict[str, Any]) -> Dict[str, Any]:

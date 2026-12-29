@@ -407,12 +407,12 @@ def build(style: str) -> Rig:
     for st in ("off", "on", "open"):
         r.state(f"{st}@front", {"door": {"swap": "front", "scale_x": 1}})
     (lx, ly), lr = lamp_side(P)
-    r.glow((lx + dx, ly + dy), lr * 1.5, GLOW[style], states=("on",), rays=0, parent="body", z=-5)
-    g = next(q for q in r.data["parts"] if q["id"] == "glow")
+    r.glow((lx + dx, ly + dy), lr * 1.6, GLOW[style], states=("on",), rays=0, parent="body", z=4)
     (pa, pb), flr = lamp_front(P)
-    g["swaps"]["on@front"] = {"shapes": _glow_shapes(pa[0] + dx, pa[1] + dy, flr * 1.3, GLOW[style], 0)
-                              + _glow_shapes(pb[0] + dx, pb[1] + dy, flr * 1.3, GLOW[style], 0)}
-    r.data["states"]["on@front"]["glow"] = {"swap": "on@front"}
+    r.glow((pa[0] + dx, pa[1] + dy), flr * 1.6, GLOW[style], states=("on",), rays=0, view="front", z=4)
+    g = next(q for q in r.data["parts"] if q["id"] == "glow")
+    g["swaps"]["on@front"]["shapes"] += _glow_shapes(pb[0] + dx, pb[1] + dy, flr * 1.6, GLOW[style], 0)
+    r.data["views"]["front"]["glow"]["joint_x"] = dx  # both lamps flicker about the middle
     for name, per in VARIANTS.items():
         fill, ink = per[style]
         r.variant("colour", name, colours={"body": fill, "line": ink})

@@ -1,0 +1,411 @@
+{
+ "name": "Conductor's baton",
+ "kind": "object",
+ "colours": {
+  "stick": "#f7f5f2",
+  "cork": "#e0934a",
+  "line": "#3f3630"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    1.05,
+    -65.28
+   ],
+   "shapes": [
+    {
+     "shape": "capsule",
+     "a": [
+      -45.64000000000001,
+      -32.58
+     ],
+     "b": [
+      82.64,
+      -122.41
+     ],
+     "r": 4.8,
+     "r2": 3.4,
+     "fill": "$stick"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  },
+  {
+   "id": "handle",
+   "joint": [
+    -37.45,
+    -38.32
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -84.47,
+       -7.84
+      ],
+      [
+       -86.03,
+       -10.4
+      ],
+      [
+       -86.04,
+       -13.38
+      ],
+      [
+       -85.81,
+       -16.37
+      ],
+      [
+       -85.16,
+       -19.29
+      ],
+      [
+       -83.84,
+       -21.97
+      ],
+      [
+       -82.01,
+       -24.35
+      ],
+      [
+       -79.96,
+       -26.54
+      ],
+      [
+       -77.72,
+       -28.53
+      ],
+      [
+       -75.32,
+       -30.33
+      ],
+      [
+       -72.78,
+       -31.93
+      ],
+      [
+       -70.09,
+       -33.25
+      ],
+      [
+       -67.29,
+       -34.31
+      ],
+      [
+       -64.43,
+       -35.24
+      ],
+      [
+       -61.55,
+       -36.08
+      ],
+      [
+       -58.67,
+       -36.89
+      ],
+      [
+       -55.78,
+       -37.71
+      ],
+      [
+       -52.93,
+       -38.65
+      ],
+      [
+       -50.14,
+       -39.76
+      ],
+      [
+       -47.41,
+       -41.0
+      ],
+      [
+       -44.74,
+       -42.35
+      ],
+      [
+       -42.08,
+       -43.74
+      ],
+      [
+       -39.95,
+       -41.87
+      ],
+      [
+       -38.22,
+       -39.42
+      ],
+      [
+       -36.5,
+       -36.97
+      ],
+      [
+       -34.79,
+       -34.5
+      ],
+      [
+       -34.16,
+       -31.91
+      ],
+      [
+       -36.38,
+       -29.89
+      ],
+      [
+       -38.55,
+       -27.82
+      ],
+      [
+       -40.65,
+       -25.68
+      ],
+      [
+       -42.63,
+       -23.42
+      ],
+      [
+       -44.47,
+       -21.05
+      ],
+      [
+       -46.23,
+       -18.62
+      ],
+      [
+       -47.98,
+       -16.19
+      ],
+      [
+       -49.76,
+       -13.77
+      ],
+      [
+       -51.61,
+       -11.41
+      ],
+      [
+       -53.6,
+       -9.17
+      ],
+      [
+       -55.78,
+       -7.11
+      ],
+      [
+       -58.16,
+       -5.29
+      ],
+      [
+       -60.68,
+       -3.67
+      ],
+      [
+       -63.34,
+       -2.27
+      ],
+      [
+       -66.11,
+       -1.12
+      ],
+      [
+       -68.98,
+       -0.26
+      ],
+      [
+       -71.96,
+       0.0
+      ],
+      [
+       -74.92,
+       -0.45
+      ],
+      [
+       -77.8,
+       -1.28
+      ],
+      [
+       -80.52,
+       -2.44
+      ],
+      [
+       -82.35,
+       -4.81
+      ]
+     ],
+     "fill": "$cork",
+     "smooth": true
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -79.14,
+       -5.46
+      ],
+      [
+       -40.27,
+       -35.37
+      ],
+      [
+       -37.27,
+       -31.09
+      ],
+      [
+       -37.84,
+       -30.6
+      ],
+      [
+       -39.5,
+       -29.11
+      ],
+      [
+       -41.29,
+       -27.42
+      ],
+      [
+       -43.15,
+       -25.54
+      ],
+      [
+       -45.14,
+       -23.3
+      ],
+      [
+       -47.32,
+       -20.66
+      ],
+      [
+       -49.64,
+       -17.82
+      ],
+      [
+       -52.03,
+       -14.99
+      ],
+      [
+       -54.43,
+       -12.34
+      ],
+      [
+       -56.78,
+       -10.14
+      ],
+      [
+       -59.13,
+       -8.29
+      ],
+      [
+       -61.57,
+       -6.64
+      ],
+      [
+       -64.0,
+       -5.2
+      ],
+      [
+       -66.39,
+       -3.98
+      ],
+      [
+       -68.68,
+       -3.0
+      ],
+      [
+       -70.8,
+       -2.27
+      ],
+      [
+       -72.84,
+       -1.89
+      ],
+      [
+       -74.88,
+       -1.88
+      ],
+      [
+       -76.79,
+       -2.1
+      ],
+      [
+       -76.79,
+       -2.1
+      ]
+     ],
+     "fill": "$cork.shade",
+     "smooth": true,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": 1
+  },
+  {
+   "id": "tip",
+   "joint": [
+    85.43,
+    -124.36
+   ],
+   "shapes": [],
+   "parent": "body",
+   "z": 2
+  },
+  {
+   "id": "grip",
+   "joint": [
+    -63.66,
+    -19.97
+   ],
+   "shapes": [],
+   "parent": "handle",
+   "z": 2
+  }
+ ],
+ "units": 2,
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "rounded",
+  "size_cm": {
+   "h": 23.2,
+   "w": 31.7,
+   "d": 2.5
+  },
+  "id": "baton",
+  "name": "conductor's baton",
+  "group": "objects",
+  "subgroup": "music",
+  "tags": [
+   "baton",
+   "conductor",
+   "conducting",
+   "conduct",
+   "orchestra",
+   "choir",
+   "music",
+   "stick"
+  ],
+  "kind": "object",
+  "template": "object_rigid",
+  "drawn": "side",
+  "main": "stick",
+  "tier": 2,
+  "aliases": [
+   "baton",
+   "conducting baton",
+   "conductor baton",
+   "conductors baton"
+  ],
+  "wear": {
+   "part": "hand_r",
+   "point": "centre",
+   "fit": "held",
+   "self": "grip"
+  }
+ },
+ "description": "Rounded conductor's baton, cork bulb at the lower left, white point up to the right: a fat toy stick on a round bulb. Parts: body = the stick, tip = its point (the working end), handle = the bulb, grip = the palm on it. Holdable: attach {\"to\": \"<person>\"} puts it in the hand (asset.wear: its drawing-less grip part on the hand_r centre, fit held (its real size against the holder's); attach keys given override it: part hand_l, fit, behind ...); front view on a front-facing person. Standalone it keeps its own drawing."
+}

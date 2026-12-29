@@ -1,0 +1,153 @@
+{
+ "name": "Wall picture",
+ "kind": "object",
+ "colours": {
+  "wood": "#c98a4b",
+  "mat": "#f6f1e7",
+  "sky": "#a5d8f3",
+  "hill": "#5aa356",
+  "far": "#8cc77f",
+  "sun": "#ffc93d",
+  "line": "#4a3a2c"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0.0,
+    0.0
+   ],
+   "shapes": [
+    {
+     "shape": "rect",
+     "x": -80.0,
+     "y": -120,
+     "w": 160,
+     "h": 120,
+     "r": 7.2,
+     "fill": "$wood"
+    },
+    {
+     "shape": "rect",
+     "x": -71.0,
+     "y": -111,
+     "w": 142,
+     "h": 102,
+     "r": 6.12,
+     "fill": "$mat"
+    },
+    {
+     "shape": "rect",
+     "x": -61.0,
+     "y": -101,
+     "w": 122,
+     "h": 82,
+     "r": 4.92,
+     "fill": "$sky"
+    },
+    {
+     "shape": "circle",
+     "cx": 29.28,
+     "cy": -76.4,
+     "r": 12.299999999999999,
+     "fill": "$sun",
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -59.5,
+       -50.160000000000004
+      ],
+      [
+       -24.4,
+       -76.4
+      ],
+      [
+       19.52000000000001,
+       -43.6
+      ],
+      [
+       19.52000000000001,
+       -20.5
+      ],
+      [
+       -59.5,
+       -20.5
+      ]
+     ],
+     "fill": "$far",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -36.599999999999994,
+       -20.5
+      ],
+      [
+       19.52000000000001,
+       -58.36
+      ],
+      [
+       59.5,
+       -41.96
+      ],
+      [
+       59.5,
+       -20.5
+      ]
+     ],
+     "fill": "$hill",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  }
+ ],
+ "units": 2,
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "simple",
+  "id": "wall_picture",
+  "name": "wall picture",
+  "group": "objects",
+  "subgroup": "household",
+  "tags": [
+   "wall picture",
+   "picture",
+   "painting",
+   "framed picture",
+   "landscape",
+   "decoration",
+   "fixture"
+  ],
+  "kind": "object",
+  "template": "object_rigid",
+  "size_cm": {
+   "h": 45,
+   "w": 60,
+   "d": 3
+  },
+  "drawn": "front",
+  "main": "wood",
+  "tier": 2,
+  "aliases": [
+   "painting on the wall",
+   "framed landscape"
+  ],
+  "shadow": "none"
+ },
+ "views": {
+  "front": {}
+ },
+ "description": "Simple framed picture seen front-on: a wooden frame and cream mat round a landscape of green hills under a yellow sun. Room fixture: wall and side wall slots."
+}

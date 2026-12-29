@@ -486,6 +486,7 @@ def _row(label: str, tiles: List[Tuple[str, Any]], bg: str, k: float, nearest: b
 def check_sheet(raw: Dict[str, Any], *, width: int = 1600) -> Tuple[Any, List[str]]:
     """(PIL picture, self-check list) for one asset (a raw rig, as saved)."""
     from PIL import Image, ImageDraw
+    from src.gallery.visuals import assets as AS
     from src.gallery.visuals import rig_render as RR
     rig, found = issues(raw)
     if rig is None:
@@ -542,6 +543,9 @@ def check_sheet(raw: Dict[str, Any], *, width: int = 1600) -> Tuple[Any, List[st
         kp = min(k, max(k * 0.5, (width - 24 - 18 * len(pairs)) / max(1, sum(im.width for _c, im in pairs))))
         rows.append(_row("State changes (every pair: halfway, done)", pairs, L, kp, nearest, th, width))
     var_tiles, cross = _variant_tiles(raw, rig, p)
+    seen = [dict(states)] + [{s: im for (s, im) in ((c[:-len(f" ({v})")], im) for c, im in cross
+                                                    if c.endswith(f" ({v})"))} for v in p["views"][1:]]
+    found = found + AS.state_picture_issues(seen)
     for v in p["views"]:
         vt = [(c, im) for c, im, vv in var_tiles if vv == v]
         if vt:
@@ -665,18 +669,44 @@ def recheck(root: Optional[str] = None, *, full: bool = False, style: str = "", 
 
 
 def _closeups(raw: Dict[str, Any], rig: Dict[str, Any], p: Dict[str, Any]) -> List[Tuple[str, Any]]:
-    """The top of each view's rest pose (head and shoulders of a character or creature), rendered large: faces and
-    front views are too small to judge on the views row. [] without a head part."""
+    """The face of each view's rest pose, rendered large (faces and front views are too small to judge on the views
+    row): the top of the body (head and shoulders), moved down to a face drawn lower. [] without a head part."""
+    from src.gallery.visuals import assets as AS
     if not any(q.get("std") == "head" for q in rig["parts"]):
         return []
     out = []
     side = C.ASSET_SHEET_CLOSEUP_PX
     for v in p["views"]:
-        im, _n = _shot(raw, extra=None if v == p["views"][0] else {"view": v}, px=side * 3)
-        top = im.crop((0, 0, im.width, max(1, int(im.height * C.ASSET_SHEET_CLOSEUP_SHARE))))
+        first = v == p["views"][0]
+        im, _n = _shot(raw, extra={"shadow": False, **({} if first else {"view": v})}, px=side * 3)
+        a, b = _face_span(rig if first else AS.prepare(rig, {"view": v}, "sheet")[0])
+        top = im.crop((0, int(im.height * a), im.width, max(int(im.height * a) + 1, int(im.height * b))))
         k = min(side / max(1, top.height), C.ASSET_SHEET_CLOSEUP_PX * 1.6 / max(1, top.width))
         out.append((v, _scaled(top, k, _nearest(rig))))
     return out
+
+
+def _face_span(vr: Dict[str, Any]) -> Tuple[float, float]:
+    """(from, to) shares of a view's height that show the face: the top ASSET_SHEET_CLOSEUP_SHARE when eyes and
+    mouth lie in it, else that much (more for a taller face) down to just under them."""
+    from src.gallery.visuals import face_rig as FR
+    from src.gallery.visuals import rigs as R
+    share = C.ASSET_SHEET_CLOSEUP_SHARE
+    fp = FR.face_parts(vr)
+    ids = [q["id"] for q in fp["eyes"] + fp["mouth"]]
+    T = R.pose_transforms(vr, {})
+    boxes = [b for b in (_part_box(vr, T, i) for i in ids) if b]
+    _x0, y0, _x1, y1 = R.bounds(vr)
+    H = max(1e-6, y1 - y0)
+    if not boxes:
+        return 0.0, share
+    top, low = (min(b[1] for b in boxes) - y0) / H, (max(b[3] for b in boxes) - y0) / H
+    pad = C.ASSET_SHEET_CLOSEUP_PAD
+    if low + pad <= share:
+        return 0.0, share
+    share = min(1.0, max(share, low - top + 2 * pad))
+    a = max(0.0, min(1.0, low + pad) - share)
+    return a, a + share
 
 
 def _face_rows(raw: Dict[str, Any], rig: Dict[str, Any], p: Dict[str, Any], bg: str, nearest: bool,

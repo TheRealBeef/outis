@@ -6,6 +6,7 @@ import inspect
 import json
 import time
 from fastapi import HTTPException
+from core.jsonutil import clean_text
 from src.models import time_ledger as _time_ledger
 from src.models.context import get_context_length
 from src.models.vision_images import (
@@ -342,7 +343,7 @@ def llm_call(*args, **kwargs):
     try:
         while True:
             try:
-                out = _llm_call_once(*bound.args, **bound.kwargs)
+                out = clean_text(_llm_call_once(*bound.args, **bound.kwargs))
                 outcome = None
                 return out
             except HTTPException as exc:
@@ -861,7 +862,7 @@ async def llm_call_async(*args, **kwargs):
     try:
         while True:
             try:
-                out = await _llm_call_async_once(*bound.args, **bound.kwargs)
+                out = clean_text(await _llm_call_async_once(*bound.args, **bound.kwargs))
                 outcome = None
                 return out
             except HTTPException as exc:

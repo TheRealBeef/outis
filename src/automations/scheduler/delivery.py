@@ -420,7 +420,7 @@ class _DeliveryMixin:
         except Exception:
             _info = None
         if _info is not None and _info.get("status") != "active":
-            return "the chat's project is archived"
+            return _projects.hold_reason(_info)
         text = f"**[Automation] {automation.name}**\n\n{result or '(no output)'}"
         # Answer may carry outside content: wrap untrusted (arms tool gate; not authorization)
         meta = {"source": "automation output", "trusted": False, "tool_gate_untrusted": True,

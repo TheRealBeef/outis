@@ -1,0 +1,892 @@
+{
+ "name": "Bus window",
+ "kind": "object",
+ "colours": {
+  "frame": "#63718b",
+  "glass": "#93cdfb",
+  "house": "#e8925a",
+  "house2": "#f0c95a",
+  "pane": "#e2f1fb",
+  "tree": "#57ad58",
+  "kerb": "#d0cabd",
+  "stop": "#d93f3f",
+  "plate": "#f2c43c",
+  "line": "#39445c"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0.0,
+    0.0
+   ],
+   "shapes": [
+    {
+     "shape": "rect",
+     "x": -142.5,
+     "y": -130,
+     "w": 285,
+     "h": 130,
+     "r": 7.8,
+     "fill": "$frame"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -135.5,
+       -123
+      ],
+      [
+       -10.5,
+       -123
+      ],
+      [
+       -10.5,
+       -7
+      ],
+      [
+       -135.5,
+       -7
+      ]
+     ],
+     "fill": "$glass",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -128.0,
+       -88.2
+      ],
+      [
+       -85.5,
+       -88.2
+      ],
+      [
+       -85.5,
+       -25.560000000000002
+      ],
+      [
+       -128.0,
+       -25.560000000000002
+      ]
+     ],
+     "fill": "$house",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -85.5,
+       -74.28
+      ],
+      [
+       -48.0,
+       -74.28
+      ],
+      [
+       -48.0,
+       -25.560000000000002
+      ],
+      [
+       -85.5,
+       -25.560000000000002
+      ]
+     ],
+     "fill": "$house2",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -121.75,
+       -78.92
+      ],
+      [
+       -111.75,
+       -78.92
+      ],
+      [
+       -111.75,
+       -65.0
+      ],
+      [
+       -121.75,
+       -65.0
+      ]
+     ],
+     "fill": "$pane",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -121.75,
+       -55.72
+      ],
+      [
+       -111.75,
+       -55.72
+      ],
+      [
+       -111.75,
+       -41.8
+      ],
+      [
+       -121.75,
+       -41.8
+      ]
+     ],
+     "fill": "$pane",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -79.25,
+       -62.68
+      ],
+      [
+       -70.5,
+       -62.68
+      ],
+      [
+       -70.5,
+       -48.76
+      ],
+      [
+       -79.25,
+       -48.76
+      ]
+     ],
+     "fill": "$pane",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -104.25,
+       -78.92
+      ],
+      [
+       -94.25,
+       -78.92
+      ],
+      [
+       -94.25,
+       -65.0
+      ],
+      [
+       -104.25,
+       -65.0
+      ]
+     ],
+     "fill": "$pane",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -104.25,
+       -55.72
+      ],
+      [
+       -94.25,
+       -55.72
+      ],
+      [
+       -94.25,
+       -41.8
+      ],
+      [
+       -104.25,
+       -41.8
+      ]
+     ],
+     "fill": "$pane",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -64.24999999999999,
+       -62.68
+      ],
+      [
+       -55.499999999999986,
+       -62.68
+      ],
+      [
+       -55.499999999999986,
+       -48.76
+      ],
+      [
+       -64.24999999999999,
+       -48.76
+      ]
+     ],
+     "fill": "$pane",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -36.7,
+       -59.199999999999996
+      ],
+      [
+       -29.300000000000004,
+       -59.199999999999996
+      ],
+      [
+       -29.300000000000004,
+       -24.4
+      ],
+      [
+       -36.7,
+       -24.4
+      ]
+     ],
+     "fill": "$frame",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "circle",
+     "cx": -33.0,
+     "cy": -65.0,
+     "r": 19.720000000000002,
+     "fill": "$tree",
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -135.5,
+       -25.560000000000002
+      ],
+      [
+       -10.5,
+       -25.560000000000002
+      ],
+      [
+       -10.5,
+       -7.0000000000000036
+      ],
+      [
+       -135.5,
+       -7.0000000000000036
+      ]
+     ],
+     "fill": "$kerb",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -73.0,
+       -93
+      ],
+      [
+       -60.499999999999986,
+       -93
+      ],
+      [
+       -85.5,
+       -9
+      ],
+      [
+       -98.0,
+       -9
+      ]
+     ],
+     "fill": "#ffffff",
+     "smooth": false,
+     "opacity": 0.3,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -54.25,
+       -93
+      ],
+      [
+       -49.25,
+       -93
+      ],
+      [
+       -74.25,
+       -9
+      ],
+      [
+       -79.25,
+       -9
+      ]
+     ],
+     "fill": "#ffffff",
+     "smooth": false,
+     "opacity": 0.3,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -135.5,
+       -123
+      ],
+      [
+       -10.5,
+       -123
+      ],
+      [
+       -10.5,
+       -7
+      ],
+      [
+       -135.5,
+       -7
+      ]
+     ],
+     "fill": "none",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -135.5,
+       -98
+      ],
+      [
+       -10.5,
+       -98
+      ],
+      [
+       -10.5,
+       -90.6
+      ],
+      [
+       -135.5,
+       -90.6
+      ]
+     ],
+     "fill": "$frame",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -76.7,
+       -122
+      ],
+      [
+       -69.3,
+       -122
+      ],
+      [
+       -69.3,
+       -97
+      ],
+      [
+       -76.7,
+       -97
+      ]
+     ],
+     "fill": "$frame",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       10.5,
+       -123
+      ],
+      [
+       135.5,
+       -123
+      ],
+      [
+       135.5,
+       -7
+      ],
+      [
+       10.5,
+       -7
+      ]
+     ],
+     "fill": "$glass",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       18.0,
+       -88.2
+      ],
+      [
+       60.5,
+       -88.2
+      ],
+      [
+       60.5,
+       -25.560000000000002
+      ],
+      [
+       18.0,
+       -25.560000000000002
+      ]
+     ],
+     "fill": "$house2",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       60.5,
+       -74.28
+      ],
+      [
+       98.0,
+       -74.28
+      ],
+      [
+       98.0,
+       -25.560000000000002
+      ],
+      [
+       60.5,
+       -25.560000000000002
+      ]
+     ],
+     "fill": "$house",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       24.25,
+       -78.92
+      ],
+      [
+       34.25,
+       -78.92
+      ],
+      [
+       34.25,
+       -65.0
+      ],
+      [
+       24.25,
+       -65.0
+      ]
+     ],
+     "fill": "$pane",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       24.25,
+       -55.72
+      ],
+      [
+       34.25,
+       -55.72
+      ],
+      [
+       34.25,
+       -41.8
+      ],
+      [
+       24.25,
+       -41.8
+      ]
+     ],
+     "fill": "$pane",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       66.75,
+       -62.68
+      ],
+      [
+       75.5,
+       -62.68
+      ],
+      [
+       75.5,
+       -48.76
+      ],
+      [
+       66.75,
+       -48.76
+      ]
+     ],
+     "fill": "$pane",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       41.75,
+       -78.92
+      ],
+      [
+       51.75,
+       -78.92
+      ],
+      [
+       51.75,
+       -65.0
+      ],
+      [
+       41.75,
+       -65.0
+      ]
+     ],
+     "fill": "$pane",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       41.75,
+       -55.72
+      ],
+      [
+       51.75,
+       -55.72
+      ],
+      [
+       51.75,
+       -41.8
+      ],
+      [
+       41.75,
+       -41.8
+      ]
+     ],
+     "fill": "$pane",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       81.75000000000001,
+       -62.68
+      ],
+      [
+       90.50000000000001,
+       -62.68
+      ],
+      [
+       90.50000000000001,
+       -48.76
+      ],
+      [
+       81.75000000000001,
+       -48.76
+      ]
+     ],
+     "fill": "$pane",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       109.3,
+       -59.199999999999996
+      ],
+      [
+       116.7,
+       -59.199999999999996
+      ],
+      [
+       116.7,
+       -24.4
+      ],
+      [
+       109.3,
+       -24.4
+      ]
+     ],
+     "fill": "$frame",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "circle",
+     "cx": 113.0,
+     "cy": -65.0,
+     "r": 19.720000000000002,
+     "fill": "$tree",
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       10.5,
+       -25.560000000000002
+      ],
+      [
+       135.5,
+       -25.560000000000002
+      ],
+      [
+       135.5,
+       -7.0000000000000036
+      ],
+      [
+       10.5,
+       -7.0000000000000036
+      ]
+     ],
+     "fill": "$kerb",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       73.0,
+       -93
+      ],
+      [
+       85.50000000000001,
+       -93
+      ],
+      [
+       60.5,
+       -9
+      ],
+      [
+       48.0,
+       -9
+      ]
+     ],
+     "fill": "#ffffff",
+     "smooth": false,
+     "opacity": 0.3,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       91.75,
+       -93
+      ],
+      [
+       96.75,
+       -93
+      ],
+      [
+       71.75,
+       -9
+      ],
+      [
+       66.75,
+       -9
+      ]
+     ],
+     "fill": "#ffffff",
+     "smooth": false,
+     "opacity": 0.3,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       10.5,
+       -123
+      ],
+      [
+       135.5,
+       -123
+      ],
+      [
+       135.5,
+       -7
+      ],
+      [
+       10.5,
+       -7
+      ]
+     ],
+     "fill": "none",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       10.5,
+       -98
+      ],
+      [
+       135.5,
+       -98
+      ],
+      [
+       135.5,
+       -90.6
+      ],
+      [
+       10.5,
+       -90.6
+      ]
+     ],
+     "fill": "$frame",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       69.3,
+       -122
+      ],
+      [
+       76.7,
+       -122
+      ],
+      [
+       76.7,
+       -97
+      ],
+      [
+       69.3,
+       -97
+      ]
+     ],
+     "fill": "$frame",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  },
+  {
+   "id": "button",
+   "joint": [
+    0.0,
+    -54.6
+   ],
+   "shapes": [
+    {
+     "shape": "rect",
+     "x": -8,
+     "y": -67.6,
+     "w": 16,
+     "h": 26,
+     "r": 0.96,
+     "fill": "$plate"
+    },
+    {
+     "shape": "circle",
+     "cx": 0,
+     "cy": -54.6,
+     "r": 5.2,
+     "fill": "$stop"
+    }
+   ],
+   "parent": "body",
+   "z": 2
+  }
+ ],
+ "units": 2,
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "simple",
+  "id": "bus_window",
+  "name": "bus window",
+  "group": "objects",
+  "subgroup": "transport-ground",
+  "tags": [
+   "bus window",
+   "side window",
+   "stop button",
+   "bell button",
+   "bus",
+   "coach",
+   "street view",
+   "fixture"
+  ],
+  "kind": "object",
+  "template": "object_rigid",
+  "size_cm": {
+   "h": 98,
+   "w": 215,
+   "d": 8
+  },
+  "drawn": "front",
+  "main": "frame",
+  "tier": 2,
+  "aliases": [
+   "coach window",
+   "bus side window"
+  ],
+  "shadow": "none"
+ },
+ "views": {
+  "front": {}
+ },
+ "description": "Simple bus side window seen from inside: two wide panes with sliding vents, houses and trees outside, a yellow plate with the red stop button on the pillar. Room fixture: a wall or side wall slot."
+}

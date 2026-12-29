@@ -6,7 +6,7 @@ import { loadUpcoming, entryTitle, entryMeta, openSubject, ordered as comingOrde
 import uiModule from '../widgets/ui.js?v=20261027b9';
 import { scopedKey, dropUnscoped } from './userScope.js';
 import { subscribe as liveSubscribe, debounce as liveDebounce } from '../live.js';
-import { holdRedraw as holdLeadRedraw } from '../../projects/questions.js';
+import { holdRedraw as holdQuestions } from '../../projects/questions.js';
 import { relTime } from '../widgets/relTime.js';
 import { fmtTime, fmtDate, localDay } from '../widgets/fmtTime.js';
 import { icon as drawIcon } from '../widgets/icons.js';
@@ -972,18 +972,44 @@ export async function showTaskFilter(id) {
   return ok;
 }
 
+function _pausedRow(c) {
+  const why = [c.head, c.reason].filter(Boolean).join(' · ');
+  const row = _row({ title: c.title || 'Chat', meta: why, cls: 'home-row-paused', onOpen: () => followStatus(c.href) });
+  row.dataset.key = `paused:${c.session_id}`;
+  row.querySelector('.home-row-meta').title = why;
+  const go = btn(c.action.label, 'home-dash-btn', _stopped(async () => {
+    go.disabled = true;
+    try {
+      await apiJson(c.action.url, { method: 'POST', body: {}, fallback: 'Not continued' });
+      uiModule.showToast?.(`Going on: ${c.title || 'the chat'}`);
+      _refreshWidgets(['running']);
+    } catch (e) {
+      go.disabled = false;
+      uiModule.showError?.(errorText(e, 'Not continued.'));
+    }
+  }));
+  go.setAttribute('aria-label', `${c.action.label}: ${c.title || 'chat'}`);
+  row.appendChild(go);
+  return row;
+}
+
+const AT_WORK = ['running', 'preparing', 'waiting_you'];
+
 RENDERERS.running = (card, body, count, data, o) => {
-  const recs = mergeStatus(Array.isArray(data.records) ? data.records : []);
-  const n = recs.filter(r => Chip.isLive(r.state)).length;
+  const paused = Array.isArray(data.paused_chats) ? data.paused_chats : [];
+  const held = new Set(paused.map(c => c.session_id));
+  const recs = mergeStatus((Array.isArray(data.records) ? data.records : []).filter(r => !held.has(r.session_id) || AT_WORK.includes(r.state)));
+  const n = recs.filter(r => Chip.isLive(r.state) && r.state !== 'paused').length;
   const waiting = recs.filter(r => r.state === 'waiting_you').length;
   count.textContent = String(n);
   body.querySelectorAll('.status-elapsed').forEach(x => x.remove());
   body.textContent = '';
   if (o.detail === 'counts') {
-    _stat(body, [{ value: n, label: 'running' }, { value: waiting, label: 'waiting on you', warn: waiting > 0 }]);
+    _stat(body, [{ value: n, label: 'running' }, { value: waiting, label: 'waiting for you', warn: waiting > 0 },
+      { value: paused.length, label: 'paused' }]);
     return;
   }
-  if (!recs.length) { _empty(body, 'Nothing is running.'); return; }
+  if (!recs.length && !paused.length) { _empty(body, 'Nothing is running.'); return; }
   const shown = recs.slice(0, o.rows);
   for (const r of shown) {
     const row = _row({ title: r.title || r.label || 'Work', warn: r.state === 'waiting_you', cls: 'home-row-status',
@@ -995,6 +1021,8 @@ RENDERERS.running = (card, body, count, data, o) => {
   }
   Chip.mount(body);
   if (recs.length > shown.length) body.appendChild(el('div', 'home-more', `and ${recs.length - shown.length} more`));
+  for (const c of paused.slice(0, o.rows)) body.appendChild(_pausedRow(c));
+  if (paused.length > o.rows) body.appendChild(el('div', 'home-more', `and ${paused.length - o.rows} more paused`));
 };
 
 RENDERERS.projects = (card, body, count, data, o) => {
@@ -1004,18 +1032,18 @@ RENDERERS.projects = (card, body, count, data, o) => {
   body.textContent = '';
   if (o.detail === 'counts') {
     const waiting = Number(data.waiting) || 0;
-    _stat(body, [{ value: n, label: 'active' }, { value: Number(data.lead_running) || 0, label: 'lead running' },
-      { value: waiting, label: 'waiting on you', warn: waiting > 0 }]);
+    _stat(body, [{ value: n, label: 'active' }, { value: Number(data.running) || 0, label: 'running' },
+      { value: waiting, label: 'waiting for you', warn: waiting > 0 }]);
     return;
   }
   if (!items.length) { _empty(body, 'No active projects.'); return; }
   for (const p of items) {
     const chats = Number(p.chats) || 0;
     const row = _row({ title: p.name || 'Project', meta: [`${chats} ${chats === 1 ? 'chat' : 'chats'}`, _ago(p.last_activity)].filter(Boolean).join(' · '),
-      warn: p.lead?.state === 'waiting_you', onOpen: () => followStatus(`#open=projects&id=${encodeURIComponent(p.id)}${p.lead?.state === 'waiting_you' ? '&tab=lead' : ''}`) });
-    if (p.lead?.state) {
+      warn: p.goal?.state === 'waiting_you', onOpen: () => followStatus(`#open=projects&id=${encodeURIComponent(p.id)}`) });
+    if (p.goal?.state) {
       const chip = el('span', 'home-row-meta');
-      chip.innerHTML = Chip.badgeHtml(p.lead);
+      chip.innerHTML = Chip.badgeHtml(p.goal);
       row.querySelector('.home-row-main').appendChild(chip);
     }
     body.appendChild(row);
@@ -1288,7 +1316,7 @@ function _renderNeedsYou(card) {
   const state = needsYouState() || { total: 0, sources: [] };
   const o = _opts('needs_you');
   count.textContent = String(state.total || 0);
-  if (holdLeadRedraw(body, { only: true })) return;
+  if (holdQuestions(body, { only: true })) return;
   const typed = {};
   body.querySelectorAll('.entity-q').forEach(c => { const v = c.querySelector('.entity-q-input')?.value; if (v) typed[c.dataset.questionId] = v; });
   const focused = body.contains(document.activeElement) ? document.activeElement.closest('.entity-q')?.dataset.questionId : null;
@@ -1299,7 +1327,7 @@ function _renderNeedsYou(card) {
   if (!live.length) {
     const status = needsYouStatus();
     if (!status.loaded && status.failed) {
-      body.appendChild(errorState({ text: "Couldn't check what is waiting on you.", onRetry: () => needsYouRefresh() }));
+      body.appendChild(errorState({ text: "Couldn't check what is waiting for you.", onRetry: () => needsYouRefresh() }));
       return;
     }
     if (!status.loaded) {
@@ -1307,7 +1335,7 @@ function _renderNeedsYou(card) {
       if (_active()) needsYouRefresh();
       return;
     }
-    _empty(body, 'Nothing is waiting on you.');
+    _empty(body, 'Nothing is waiting for you.');
     body.dataset.nyEmpty = '1';
     return;
   }

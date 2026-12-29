@@ -70,6 +70,9 @@ def is_read_call(tool: str, content: Any) -> bool:
         except Exception:
             return False
     try:
+        from src.mcp_host.policy import trusted_read
+        if trusted_read(tool):
+            return True
         from src.trust.capabilities import ToolEffect, capabilities_for_action
         caps = capabilities_for_action(tool, content)
         reads = {ToolEffect.READ_PUBLIC, ToolEffect.READ_WORKSPACE, ToolEffect.READ_PRIVATE,
@@ -79,13 +82,31 @@ def is_read_call(tool: str, content: Any) -> bool:
         return False
 
 
+def _ticked_work(st, result: dict) -> bool:
+    """The tick is this turn's work: it judges a helper's report, follows this turn's reading, or closes the plan."""
+    from src.agent import subagents
+    card = (result.get("plan_update") or {}).get("plan_card") or {}
+    done = [bool(s.get("done")) for s in card.get("steps") or []]
+    if any(done) and (all(done) or int(getattr(st, "_approval_reads", 0) or 0) > 0):
+        return True
+    sid = str(getattr(st, "session_id", "") or "")
+    if not sid or not card.get("id"):
+        return False
+    ended = subagents.step_helpers(sid, card["id"], statuses=subagents.TERMINAL)
+    return any(s.get("done") and n in ended for n, s in enumerate(card.get("steps") or [], 1))
+
+
 def note_call(st, tool: str, content: Any, result: dict, *, read_only: bool) -> None:
     """Count the call for the guards: a successful non-read call = acted."""
     from src.agent.chat_evidence import NOT_EVIDENCE
-    if not getattr(st, "_approval", None) or tool in NOT_EVIDENCE:
+    if not getattr(st, "_approval", None):
         return
     ok = isinstance(result, dict) and result.get("exit_code") in (None, 0) and not result.get("error")
     if not ok:
+        return
+    if tool == "update_steps" and _ticked_work(st, result):
+        st._approval_acted = True
+    if tool in NOT_EVIDENCE:
         return
     if read_only:
         st._approval_reads = int(getattr(st, "_approval_reads", 0) or 0) + 1
@@ -115,14 +136,58 @@ def hold_call(st, tool: str, content: Any) -> Optional[dict]:
     return {"error": text, "exit_code": 1, "policy": "approval_act_first"}
 
 
+def _helpers_work(st) -> bool:
+    """The chat's helpers are doing the approved work."""
+    from src.agent import subagents
+    sid = str(getattr(st, "session_id", "") or "")
+    return bool(sid) and any(h["status"] in subagents.WORKING for h in subagents.list_for_chat(sid, live_only=True))
+
+
+def _reported_step(st) -> Optional[tuple]:
+    """(step, helper number, helper id) of an open plan step whose helper ended: its report waits to be judged. One not
+    nudged about yet comes first."""
+    from src.agent import subagents
+    from src.plans import store
+    sid = str(getattr(st, "session_id", "") or "")
+    plan = store.active_plan(getattr(st, "owner", None), sid) if sid else None
+    if not plan:
+        return None
+    ended = subagents.step_helpers(sid, plan.get("id"), statuses=subagents.TERMINAL)
+    waits = [(n, ended[n]["number"], ended[n]["id"]) for n, s in enumerate(plan.get("steps") or [], 1)
+             if not s.get("done") and n in ended]
+    return min(waits, key=lambda w: w[2] in _JUDGED, default=None)
+
+
+_JUDGED: dict = {}  # helpers whose report was nudged about once
+
+
+def _first_nudge(step: tuple) -> bool:
+    """The report was not nudged about yet (noted now)."""
+    if step[2] in _JUDGED:
+        return False
+    if len(_JUDGED) > 1000:
+        _JUDGED.clear()
+    _JUDGED[step[2]] = True
+    return True
+
+
+def _judge_text(step: tuple) -> str:
+    return (f"Helper #{step[1]} reported on step {step[0]}, still open: check the report, then tick the step with its "
+            "result (update_steps), or say what is missing (delegate_task action=continue, or do it yourself).")
+
+
 def answer_note(st) -> str:
     """One nudge when the turn would end without a change after an approval ("" = none)."""
     ap = getattr(st, "_approval", None)
     if (not ap or getattr(st, "_approval_acted", False) or getattr(st, "_approval_nudged", False)
             or getattr(st, "_force_answer", False) or getattr(st, "_awaiting_user", False)
-            or getattr(st, "guide_only", False) or getattr(st, "_round_finish_reason", "") == "length"):
+            or getattr(st, "guide_only", False) or getattr(st, "_round_finish_reason", "") == "length"
+            or _helpers_work(st)):
         return ""
     st._approval_nudged = True
+    reported = _reported_step(st)
+    if reported:
+        return _judge_text(reported) + " " + ANSWER_STAYS if _first_nudge(reported) else ""
     return (f"{ap['what'][:1].upper() + ap['what'][1:]}, and this turn changed nothing yet. Do the step now "
             "(the call that makes the approved change). If you cannot, your answer names the concrete "
             "blocker (what failed or what is missing) in one or two sentences; no new questions or re-proposals "
@@ -137,6 +202,9 @@ def breaker_note(st) -> str:
             or int(getattr(st, "_approval_reads", 0) or 0) < APPROVAL_IDLE_READS_MAX):
         return ""
     st._approval_breaker_sent = True
+    reported = _reported_step(st)
+    if reported and _first_nudge(reported):
+        return f"{st._approval_reads} read-only calls so far. " + _judge_text(reported)
     return (f"{st._approval_reads} read-only calls since the approval ({ap['what']}) and no change yet. "
             "Stop investigating: make the change now, or end the turn naming the concrete blocker.")
 

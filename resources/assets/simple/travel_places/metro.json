@@ -1,0 +1,1712 @@
+{
+ "name": "Metro",
+ "kind": "vehicle",
+ "colours": {
+  "body": "#cbd2da",
+  "red": "#e8443a",
+  "blue": "#3d8bff",
+  "window": "#bfe3ff",
+  "dark": "#4a4f5a",
+  "bogie": "#a3acb8",
+  "tyre": "#737c89",
+  "lamp": "#fff3dc",
+  "yellow": "#ffd23f",
+  "line": "#4d5a6b"
+ },
+ "parts": [
+  {
+   "id": "bogie_1",
+   "joint": [
+    -132,
+    -14
+   ],
+   "shapes": [
+    {
+     "shape": "rect",
+     "x": -160,
+     "y": -23,
+     "w": 56,
+     "h": 15,
+     "r": 2,
+     "fill": "$bogie"
+    }
+   ],
+   "parent": "body",
+   "z": -3,
+   "swaps": {
+    "front": {
+     "shapes": [
+      {
+       "shape": "rect",
+       "x": -41,
+       "y": -24,
+       "w": 82,
+       "h": 16,
+       "r": 2,
+       "fill": "$bogie"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "bogie_2",
+   "joint": [
+    132,
+    -14
+   ],
+   "shapes": [
+    {
+     "shape": "rect",
+     "x": 104,
+     "y": -23,
+     "w": 56,
+     "h": 15,
+     "r": 2,
+     "fill": "$bogie"
+    }
+   ],
+   "parent": "body",
+   "z": -3,
+   "swaps": {
+    "front": {
+     "shapes": []
+    }
+   }
+  },
+  {
+   "id": "body",
+   "joint": [
+    0.0,
+    0.0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -193.0,
+       -21.0
+      ],
+      [
+       -194.31,
+       -21.19
+      ],
+      [
+       -195.25,
+       -21.75
+      ],
+      [
+       -195.81,
+       -22.69
+      ],
+      [
+       -196.0,
+       -24.0
+      ],
+      [
+       -196.0,
+       -115.0
+      ],
+      [
+       -195.87,
+       -116.45
+      ],
+      [
+       -195.47,
+       -117.78
+      ],
+      [
+       -194.81,
+       -119.01
+      ],
+      [
+       -193.88,
+       -120.12
+      ],
+      [
+       -188.12,
+       -125.88
+      ],
+      [
+       -187.01,
+       -126.81
+      ],
+      [
+       -185.78,
+       -127.47
+      ],
+      [
+       -184.45,
+       -127.87
+      ],
+      [
+       -183.0,
+       -128.0
+      ],
+      [
+       154.0,
+       -128.0
+      ],
+      [
+       155.95,
+       -127.86
+      ],
+      [
+       157.82,
+       -127.43
+      ],
+      [
+       159.59,
+       -126.71
+      ],
+      [
+       161.28,
+       -125.71
+      ],
+      [
+       174.72,
+       -116.29
+      ],
+      [
+       176.23,
+       -115.05
+      ],
+      [
+       177.49,
+       -113.62
+      ],
+      [
+       178.48,
+       -112.0
+      ],
+      [
+       179.22,
+       -110.19
+      ],
+      [
+       194.78,
+       -61.81
+      ],
+      [
+       195.31,
+       -59.89
+      ],
+      [
+       195.69,
+       -57.95
+      ],
+      [
+       195.92,
+       -55.99
+      ],
+      [
+       196.0,
+       -54.0
+      ],
+      [
+       196.0,
+       -24.0
+      ],
+      [
+       195.81,
+       -22.69
+      ],
+      [
+       195.25,
+       -21.75
+      ],
+      [
+       194.31,
+       -21.19
+      ],
+      [
+       193.0,
+       -21.0
+      ]
+     ],
+     "fill": "$body",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       146.0,
+       -35.0
+      ],
+      [
+       146.0,
+       -128.0
+      ],
+      [
+       154.0,
+       -128.0
+      ],
+      [
+       155.95,
+       -127.86
+      ],
+      [
+       157.82,
+       -127.43
+      ],
+      [
+       159.59,
+       -126.71
+      ],
+      [
+       161.28,
+       -125.71
+      ],
+      [
+       174.72,
+       -116.29
+      ],
+      [
+       176.23,
+       -115.05
+      ],
+      [
+       177.49,
+       -113.62
+      ],
+      [
+       178.48,
+       -112.0
+      ],
+      [
+       179.22,
+       -110.19
+      ],
+      [
+       194.78,
+       -61.81
+      ],
+      [
+       195.31,
+       -59.89
+      ],
+      [
+       195.69,
+       -57.95
+      ],
+      [
+       195.92,
+       -55.99
+      ],
+      [
+       196.0,
+       -54.0
+      ],
+      [
+       196.0,
+       -35.0
+      ]
+     ],
+     "fill": "$red",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -193.0,
+       -21.0
+      ],
+      [
+       -194.31,
+       -21.19
+      ],
+      [
+       -195.25,
+       -21.75
+      ],
+      [
+       -195.81,
+       -22.69
+      ],
+      [
+       -196.0,
+       -24.0
+      ],
+      [
+       -196.0,
+       -35.0
+      ],
+      [
+       196.0,
+       -35.0
+      ],
+      [
+       196.0,
+       -24.0
+      ],
+      [
+       195.81,
+       -22.69
+      ],
+      [
+       195.25,
+       -21.75
+      ],
+      [
+       194.31,
+       -21.19
+      ],
+      [
+       193.0,
+       -21.0
+      ]
+     ],
+     "fill": "$blue",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       146.0,
+       -51.13
+      ],
+      [
+       146.0,
+       -35.0
+      ],
+      [
+       70.36,
+       -35.0
+      ]
+     ],
+     "fill": "$body.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       146.0,
+       -35.0
+      ],
+      [
+       146.0,
+       -51.13
+      ],
+      [
+       194.85,
+       -61.54
+      ],
+      [
+       195.31,
+       -59.89
+      ],
+      [
+       195.69,
+       -57.95
+      ],
+      [
+       195.92,
+       -55.99
+      ],
+      [
+       196.0,
+       -54.0
+      ],
+      [
+       196.0,
+       -35.0
+      ]
+     ],
+     "fill": "$red.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       4.69,
+       -21.0
+      ],
+      [
+       70.36,
+       -35.0
+      ],
+      [
+       196.0,
+       -35.0
+      ],
+      [
+       196.0,
+       -24.0
+      ],
+      [
+       195.81,
+       -22.69
+      ],
+      [
+       195.25,
+       -21.75
+      ],
+      [
+       194.31,
+       -21.19
+      ],
+      [
+       193.0,
+       -21.0
+      ]
+     ],
+     "fill": "$blue.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -186,
+       -104
+      ],
+      [
+       176.22857142857143,
+       -104
+      ],
+      [
+       188.25714285714287,
+       -66
+      ],
+      [
+       -186,
+       -66
+      ]
+     ],
+     "fill": "$dark",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -179.0,
+     "y": -99,
+     "w": 58.0,
+     "h": 28,
+     "r": 2,
+     "fill": "$window",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -63.0,
+     "y": -99,
+     "w": 41.0,
+     "h": 28,
+     "r": 2,
+     "fill": "$window",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -16.0,
+     "y": -99,
+     "w": 41.0,
+     "h": 28,
+     "r": 2,
+     "fill": "$window",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": 83.0,
+     "y": -99,
+     "w": 58.0,
+     "h": 28,
+     "r": 2,
+     "fill": "$window",
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       153,
+       -99
+      ],
+      [
+       171.94285714285715,
+       -99
+      ],
+      [
+       181.54285714285714,
+       -71
+      ],
+      [
+       153,
+       -71
+      ]
+     ],
+     "fill": "$window",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -117,
+     "y": -110,
+     "w": 50,
+     "h": 85,
+     "r": 2,
+     "fill": "$dark",
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -107,
+       -107
+      ],
+      [
+       -97,
+       -107
+      ],
+      [
+       -97,
+       -28
+      ],
+      [
+       -107,
+       -28
+      ]
+     ],
+     "fill": "$yellow",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": 29,
+     "y": -110,
+     "w": 50,
+     "h": 85,
+     "r": 2,
+     "fill": "$dark",
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       39,
+       -107
+      ],
+      [
+       49,
+       -107
+      ],
+      [
+       49,
+       -28
+      ],
+      [
+       39,
+       -28
+      ]
+     ],
+     "fill": "$yellow",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": 180,
+     "y": -54,
+     "w": 12,
+     "h": 10,
+     "r": 1,
+     "fill": "$lamp",
+     "stroke": "none"
+    }
+   ],
+   "std": "body",
+   "z": 0,
+   "swaps": {
+    "front": {
+     "shapes": [
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -44.0,
+         -21.0
+        ],
+        [
+         -45.31,
+         -21.19
+        ],
+        [
+         -46.25,
+         -21.75
+        ],
+        [
+         -46.81,
+         -22.69
+        ],
+        [
+         -47.0,
+         -24.0
+        ],
+        [
+         -47.0,
+         -90.0
+        ],
+        [
+         -46.9,
+         -91.98
+        ],
+        [
+         -46.61,
+         -93.92
+        ],
+        [
+         -46.11,
+         -95.82
+        ],
+        [
+         -45.42,
+         -97.68
+        ],
+        [
+         -39.58,
+         -111.32
+        ],
+        [
+         -38.68,
+         -113.07
+        ],
+        [
+         -37.57,
+         -114.65
+        ],
+        [
+         -36.24,
+         -116.04
+        ],
+        [
+         -34.7,
+         -117.26
+        ],
+        [
+         -22.3,
+         -125.74
+        ],
+        [
+         -20.61,
+         -126.73
+        ],
+        [
+         -18.83,
+         -127.44
+        ],
+        [
+         -16.96,
+         -127.86
+        ],
+        [
+         -15.0,
+         -128.0
+        ],
+        [
+         15.0,
+         -128.0
+        ],
+        [
+         16.96,
+         -127.86
+        ],
+        [
+         18.83,
+         -127.44
+        ],
+        [
+         20.61,
+         -126.73
+        ],
+        [
+         22.3,
+         -125.74
+        ],
+        [
+         34.7,
+         -117.26
+        ],
+        [
+         36.24,
+         -116.04
+        ],
+        [
+         37.57,
+         -114.65
+        ],
+        [
+         38.68,
+         -113.07
+        ],
+        [
+         39.58,
+         -111.32
+        ],
+        [
+         45.42,
+         -97.68
+        ],
+        [
+         46.11,
+         -95.82
+        ],
+        [
+         46.61,
+         -93.92
+        ],
+        [
+         46.9,
+         -91.98
+        ],
+        [
+         47.0,
+         -90.0
+        ],
+        [
+         47.0,
+         -24.0
+        ],
+        [
+         46.81,
+         -22.69
+        ],
+        [
+         46.25,
+         -21.75
+        ],
+        [
+         45.31,
+         -21.19
+        ],
+        [
+         44.0,
+         -21.0
+        ]
+       ],
+       "fill": "$body",
+       "smooth": false
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -39,
+         -35
+        ],
+        [
+         -39,
+         -91
+        ],
+        [
+         -31,
+         -109
+        ],
+        [
+         -15,
+         -120
+        ],
+        [
+         15,
+         -120
+        ],
+        [
+         31,
+         -109
+        ],
+        [
+         39,
+         -91
+        ],
+        [
+         39,
+         -35
+        ]
+       ],
+       "fill": "$red",
+       "smooth": false,
+       "stroke": "none"
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -44.0,
+         -21.0
+        ],
+        [
+         -45.31,
+         -21.19
+        ],
+        [
+         -46.25,
+         -21.75
+        ],
+        [
+         -46.81,
+         -22.69
+        ],
+        [
+         -47.0,
+         -24.0
+        ],
+        [
+         -47.0,
+         -35.0
+        ],
+        [
+         47.0,
+         -35.0
+        ],
+        [
+         47.0,
+         -24.0
+        ],
+        [
+         46.81,
+         -22.69
+        ],
+        [
+         46.25,
+         -21.75
+        ],
+        [
+         45.31,
+         -21.19
+        ],
+        [
+         44.0,
+         -21.0
+        ]
+       ],
+       "fill": "$blue",
+       "smooth": false,
+       "stroke": "none"
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         6.22,
+         -35.0
+        ],
+        [
+         39.0,
+         -59.32
+        ],
+        [
+         39,
+         -35
+        ]
+       ],
+       "fill": "$red.shade",
+       "smooth": false,
+       "stroke": "none"
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -12.65,
+         -21.0
+        ],
+        [
+         6.22,
+         -35.0
+        ],
+        [
+         47.0,
+         -35.0
+        ],
+        [
+         47.0,
+         -24.0
+        ],
+        [
+         46.81,
+         -22.69
+        ],
+        [
+         46.25,
+         -21.75
+        ],
+        [
+         45.31,
+         -21.19
+        ],
+        [
+         44.0,
+         -21.0
+        ]
+       ],
+       "fill": "$blue.shade",
+       "smooth": false,
+       "stroke": "none"
+      },
+      {
+       "shape": "rect",
+       "x": -19,
+       "y": -116,
+       "w": 38,
+       "h": 8,
+       "r": 1,
+       "fill": "$yellow",
+       "stroke": "none"
+      },
+      {
+       "shape": "rect",
+       "x": -35,
+       "y": -104,
+       "w": 70,
+       "h": 40,
+       "r": 4,
+       "fill": "$dark",
+       "stroke": "none"
+      },
+      {
+       "shape": "rect",
+       "x": -31,
+       "y": -100,
+       "w": 19,
+       "h": 32,
+       "r": 2,
+       "fill": "$window",
+       "stroke": "none"
+      },
+      {
+       "shape": "rect",
+       "x": -8,
+       "y": -100,
+       "w": 16,
+       "h": 32,
+       "r": 2,
+       "fill": "$window",
+       "stroke": "none"
+      },
+      {
+       "shape": "rect",
+       "x": 12,
+       "y": -100,
+       "w": 19,
+       "h": 32,
+       "r": 2,
+       "fill": "$window",
+       "stroke": "none"
+      },
+      {
+       "shape": "rect",
+       "x": -35,
+       "y": -56,
+       "w": 14,
+       "h": 10,
+       "r": 1.5,
+       "fill": "$lamp",
+       "stroke": "none"
+      },
+      {
+       "shape": "rect",
+       "x": 21,
+       "y": -56,
+       "w": 14,
+       "h": 10,
+       "r": 1.5,
+       "fill": "$lamp",
+       "stroke": "none"
+      },
+      {
+       "shape": "rect",
+       "x": -8,
+       "y": -33,
+       "w": 16,
+       "h": 11,
+       "r": 2,
+       "fill": "$dark",
+       "stroke": "none"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "door",
+   "joint": [
+    -104.0,
+    -65.5
+   ],
+   "shapes": [
+    {
+     "shape": "rect",
+     "x": -115.25,
+     "y": -110,
+     "w": 22.5,
+     "h": 85,
+     "r": 2,
+     "fill": "$red",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -110.25,
+     "y": -101,
+     "w": 12.5,
+     "h": 34,
+     "r": 1.5,
+     "fill": "$window",
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "std": "door",
+   "z": 1,
+   "swaps": {
+    "front": {
+     "shapes": []
+    }
+   }
+  },
+  {
+   "id": "door_2",
+   "joint": [
+    -80.0,
+    -65.5
+   ],
+   "shapes": [
+    {
+     "shape": "rect",
+     "x": -91.25,
+     "y": -110,
+     "w": 22.5,
+     "h": 85,
+     "r": 2,
+     "fill": "$red",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -86.25,
+     "y": -101,
+     "w": 12.5,
+     "h": 34,
+     "r": 1.5,
+     "fill": "$window",
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": 1,
+   "swaps": {
+    "front": {
+     "shapes": []
+    }
+   }
+  },
+  {
+   "id": "door_3",
+   "joint": [
+    42.0,
+    -65.5
+   ],
+   "shapes": [
+    {
+     "shape": "rect",
+     "x": 30.75,
+     "y": -110,
+     "w": 22.5,
+     "h": 85,
+     "r": 2,
+     "fill": "$red",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": 35.75,
+     "y": -101,
+     "w": 12.5,
+     "h": 34,
+     "r": 1.5,
+     "fill": "$window",
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": 1,
+   "swaps": {
+    "front": {
+     "shapes": []
+    }
+   }
+  },
+  {
+   "id": "door_4",
+   "joint": [
+    66.0,
+    -65.5
+   ],
+   "shapes": [
+    {
+     "shape": "rect",
+     "x": 54.75,
+     "y": -110,
+     "w": 22.5,
+     "h": 85,
+     "r": 2,
+     "fill": "$red",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": 59.75,
+     "y": -101,
+     "w": 12.5,
+     "h": 34,
+     "r": 1.5,
+     "fill": "$window",
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": 1,
+   "swaps": {
+    "front": {
+     "shapes": []
+    }
+   }
+  },
+  {
+   "id": "wheel_1",
+   "joint": [
+    -154,
+    -14
+   ],
+   "shapes": [
+    {
+     "shape": "circle",
+     "cx": -154,
+     "cy": -14,
+     "r": 14,
+     "fill": "$tyre"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -162.4,
+       -14
+      ],
+      [
+       -154,
+       -22.4
+      ],
+      [
+       -145.6,
+       -14
+      ],
+      [
+       -154,
+       -5.6
+      ]
+     ],
+     "fill": "$body",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "std": "wheel_1",
+   "z": -1,
+   "swaps": {
+    "front": {
+     "shapes": [
+      {
+       "shape": "rect",
+       "x": -32,
+       "y": -16,
+       "w": 12,
+       "h": 16,
+       "r": 2,
+       "fill": "$tyre"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "wheel_2",
+   "joint": [
+    -110,
+    -14
+   ],
+   "shapes": [
+    {
+     "shape": "circle",
+     "cx": -110,
+     "cy": -14,
+     "r": 14,
+     "fill": "$tyre"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -118.4,
+       -14
+      ],
+      [
+       -110,
+       -22.4
+      ],
+      [
+       -101.6,
+       -14
+      ],
+      [
+       -110,
+       -5.6
+      ]
+     ],
+     "fill": "$body",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "std": "wheel_2",
+   "z": -1,
+   "swaps": {
+    "front": {
+     "shapes": []
+    }
+   }
+  },
+  {
+   "id": "wheel_3",
+   "joint": [
+    110,
+    -14
+   ],
+   "shapes": [
+    {
+     "shape": "circle",
+     "cx": 110,
+     "cy": -14,
+     "r": 14,
+     "fill": "$tyre"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       101.6,
+       -14
+      ],
+      [
+       110,
+       -22.4
+      ],
+      [
+       118.4,
+       -14
+      ],
+      [
+       110,
+       -5.6
+      ]
+     ],
+     "fill": "$body",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "std": "wheel_3",
+   "z": -1,
+   "swaps": {
+    "front": {
+     "shapes": []
+    }
+   }
+  },
+  {
+   "id": "wheel_4",
+   "joint": [
+    154,
+    -14
+   ],
+   "shapes": [
+    {
+     "shape": "circle",
+     "cx": 154,
+     "cy": -14,
+     "r": 14,
+     "fill": "$tyre"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       145.6,
+       -14
+      ],
+      [
+       154,
+       -22.4
+      ],
+      [
+       162.4,
+       -14
+      ],
+      [
+       154,
+       -5.6
+      ]
+     ],
+     "fill": "$body",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "std": "wheel_4",
+   "z": -1,
+   "swaps": {
+    "front": {
+     "shapes": [
+      {
+       "shape": "rect",
+       "x": 20,
+       "y": -16,
+       "w": 12,
+       "h": 16,
+       "r": 2,
+       "fill": "$tyre"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "glow",
+   "joint": [
+    187,
+    -49
+   ],
+   "shapes": [],
+   "parent": "body",
+   "z": 3,
+   "swaps": {
+    "on": {
+     "shapes": [
+      {
+       "shape": "circle",
+       "cx": 187,
+       "cy": -49,
+       "r": 17.0,
+       "fill": "#ffcf3a",
+       "opacity": 0.12,
+       "stroke": "none"
+      },
+      {
+       "shape": "circle",
+       "cx": 187,
+       "cy": -49,
+       "r": 14.0,
+       "fill": "#ffcf3a",
+       "opacity": 0.18,
+       "stroke": "none"
+      },
+      {
+       "shape": "circle",
+       "cx": 187,
+       "cy": -49,
+       "r": 11.5,
+       "fill": "#ffcf3a",
+       "opacity": 0.26,
+       "stroke": "none"
+      }
+     ]
+    },
+    "on@front": {
+     "shapes": [
+      {
+       "shape": "circle",
+       "cx": -28,
+       "cy": -51,
+       "r": 17.0,
+       "fill": "#ffcf3a",
+       "opacity": 0.12,
+       "stroke": "none"
+      },
+      {
+       "shape": "circle",
+       "cx": -28,
+       "cy": -51,
+       "r": 14.0,
+       "fill": "#ffcf3a",
+       "opacity": 0.18,
+       "stroke": "none"
+      },
+      {
+       "shape": "circle",
+       "cx": -28,
+       "cy": -51,
+       "r": 11.5,
+       "fill": "#ffcf3a",
+       "opacity": 0.26,
+       "stroke": "none"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "glow_2",
+   "joint": [
+    197,
+    -49
+   ],
+   "shapes": [],
+   "parent": "body",
+   "z": -5,
+   "swaps": {
+    "on": {
+     "shapes": [
+      {
+       "shape": "circle",
+       "cx": 197,
+       "cy": -49,
+       "r": 17.0,
+       "fill": "#ffcf3a",
+       "opacity": 0.12,
+       "stroke": "none"
+      },
+      {
+       "shape": "circle",
+       "cx": 197,
+       "cy": -49,
+       "r": 14.0,
+       "fill": "#ffcf3a",
+       "opacity": 0.18,
+       "stroke": "none"
+      },
+      {
+       "shape": "circle",
+       "cx": 197,
+       "cy": -49,
+       "r": 11.5,
+       "fill": "#ffcf3a",
+       "opacity": 0.26,
+       "stroke": "none"
+      }
+     ]
+    },
+    "on@front": {
+     "shapes": [
+      {
+       "shape": "circle",
+       "cx": 28,
+       "cy": -51,
+       "r": 17.0,
+       "fill": "#ffcf3a",
+       "opacity": 0.12,
+       "stroke": "none"
+      },
+      {
+       "shape": "circle",
+       "cx": 28,
+       "cy": -51,
+       "r": 14.0,
+       "fill": "#ffcf3a",
+       "opacity": 0.18,
+       "stroke": "none"
+      },
+      {
+       "shape": "circle",
+       "cx": 28,
+       "cy": -51,
+       "r": 11.5,
+       "fill": "#ffcf3a",
+       "opacity": 0.26,
+       "stroke": "none"
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "units": 2,
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "simple",
+  "id": "metro",
+  "name": "metro",
+  "emoji": "1F687",
+  "group": "travel_places",
+  "subgroup": "transport-ground",
+  "tags": [
+   "metro",
+   "subway",
+   "underground",
+   "tube",
+   "rapid transit",
+   "train",
+   "rail",
+   "transport",
+   "vehicle",
+   "city"
+  ],
+  "kind": "vehicle",
+  "template": "vehicle_wheeled",
+  "size_cm": {
+   "h": 365,
+   "w": 1150,
+   "d": 270
+  },
+  "drawn": "side",
+  "main": "body",
+  "tier": 2,
+  "aliases": [
+   "subway",
+   "underground",
+   "subway train",
+   "tube train"
+  ]
+ },
+ "views": {
+  "side": {},
+  "front": {
+   "body": {
+    "swap": "front"
+   },
+   "bogie_1": {
+    "swap": "front"
+   },
+   "bogie_2": {
+    "swap": "front"
+   },
+   "wheel_1": {
+    "swap": "front"
+   },
+   "wheel_2": {
+    "swap": "front"
+   },
+   "wheel_3": {
+    "swap": "front"
+   },
+   "wheel_4": {
+    "swap": "front"
+   },
+   "door": {
+    "swap": "front"
+   },
+   "door_2": {
+    "swap": "front"
+   },
+   "door_3": {
+    "swap": "front"
+   },
+   "door_4": {
+    "swap": "front"
+   },
+   "glow": {
+    "joint_x": -28,
+    "joint_y": -51,
+    "z": 3
+   },
+   "glow_2": {
+    "joint_x": 28,
+    "joint_y": -51,
+    "z": 3
+   }
+  }
+ },
+ "states": {
+  "off": {
+   "door": {
+    "x": 0.0
+   },
+   "door_2": {
+    "x": 0.0
+   },
+   "door_3": {
+    "x": 0.0
+   },
+   "door_4": {
+    "x": 0.0
+   }
+  },
+  "on": {
+   "door": {
+    "x": 0.0
+   },
+   "door_2": {
+    "x": 0.0
+   },
+   "door_3": {
+    "x": 0.0
+   },
+   "door_4": {
+    "x": 0.0
+   },
+   "glow": {
+    "swap": "on"
+   },
+   "glow_2": {
+    "swap": "on"
+   }
+  },
+  "open": {
+   "door": {
+    "x": -0.3225
+   },
+   "door_2": {
+    "x": 0.3225
+   },
+   "door_3": {
+    "x": -0.3225
+   },
+   "door_4": {
+    "x": 0.3225
+   }
+  },
+  "on@front": {
+   "door": {
+    "x": 0.0
+   },
+   "door_2": {
+    "x": 0.0
+   },
+   "door_3": {
+    "x": 0.0
+   },
+   "door_4": {
+    "x": 0.0
+   },
+   "glow": {
+    "swap": "on@front"
+   },
+   "glow_2": {
+    "swap": "on@front"
+   }
+  }
+ },
+ "description": "Simple metro car (subway / underground train): a long low silver car with a red cab end, a dark window band, two red double doors, a blue skirt band and two bogies of small wheels, no pantograph; side view facing right; front view of the arched cab end (windscreen round a middle door, lit destination strip, two headlamps); rolls with spinning wheels (drive); states off / on (headlamps glow) / open (both double doors slide apart: dark doorway with a yellow pole)."
+}

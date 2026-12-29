@@ -61,6 +61,7 @@ export async function _cmdDemo(args, ctx) {
       { sel: '#top-new-chat', text: 'Start a new chat here. <b>Click it.</b> You can do it!', click: 'only' },
       { sel: '#model-picker-btn', text: 'Pick your LLM, Local or API.', click: 'also', event: 'outis:model-picked' },
       { sel: '#persona-chip', text: '<b>Personas</b> decide how ' + BRAND_NAME + ' works: most can use tools (create a theme, download a model, make a daily automation, organise things), some only talk. Edit them in Settings &gt; Personas.', click: 'also' },
+      { sel: '#chat-type-btn', text: 'What should this chat do? <b>Auto</b> lets the agent pick; <b>Ask</b> only looks and answers; <b>Plan</b> makes a plan first; <b>Goal</b> keeps working until it is done; <b>Research</b> writes a report.', click: 'also' },
       { sel: '#web-toggle-btn', text: 'Toggle tools like <b>web search</b>. ' + BRAND_NAME + ' comes with private built-in <b>SearXNG</b> search.', click: 'only' },
       { sel: '#overflow-plus-btn', text: 'More tools can be found here, or on the stripes at the window edges. <b>Click to peek.</b>',
         click: 'also', pulseNext: true, afterDelay: 2200 },

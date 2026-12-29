@@ -56,8 +56,8 @@ function _depsHtml(d, err) {
   const out = (d.outdated || []).map(o => `<li>${esc(o.name)} ${esc(o.pinned)} &rarr; ${esc(o.latest)}</li>`).join('');
   const vul = (d.vulns || []).map(v => `<li class="project-status-warn">${esc(v.name)} ${esc(v.version)}: ${safeUrl(v.link, { allow: WEB }) ? `<a href="${esc(safeUrl(v.link, { allow: WEB }))}" target="_blank" rel="noopener noreferrer">${esc(v.id)}</a>` : esc(v.id)}${v.fixed_in?.length ? ` · fixed in ${esc(v.fixed_in[0])}` : ''}${v.summary ? ` <span class="project-muted">${esc(v.summary)}</span>` : ''}</li>`).join('');
   return `<p class="project-muted">${head}${err ? ` · <span class="project-status-warn">${esc(err)}</span>` : ''}</p>
-    ${vul ? `<details class="lead-report-fold" open><summary class="project-status-warn">${d.vulns.length} security finding${d.vulns.length === 1 ? '' : 's'}</summary><ul class="project-forge-list">${vul}</ul></details>` : ''}
-    ${out ? `<details class="lead-report-fold"><summary class="project-muted">${d.outdated.length} outdated</summary><ul class="project-forge-list">${out}</ul></details>` : ''}
+    ${vul ? `<details class="project-fold" open><summary class="project-status-warn">${d.vulns.length} security finding${d.vulns.length === 1 ? '' : 's'}</summary><ul class="project-forge-list">${vul}</ul></details>` : ''}
+    ${out ? `<details class="project-fold"><summary class="project-muted">${d.outdated.length} outdated</summary><ul class="project-forge-list">${out}</ul></details>` : ''}
     ${!vul && !out && d.pinned ? '<p class="project-muted">All pinned packages current, no known findings.</p>' : ''}`;
 }
 

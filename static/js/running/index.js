@@ -31,7 +31,7 @@ const KIND = {
   chat_turn: ['message-square', 'Chat turn'], helper: [CONCEPT.helper, 'Helper'], wakeup: ['alarm-clock', 'Continuation'],
   bg_job: ['terminal', 'Background job'], queue_item: [CONCEPT.queued, 'Queued chat'], goal: [CONCEPT.goal, 'Goal'],
   plan: [CONCEPT.plan, 'Plan'], research: [CONCEPT.research, 'Research'], automation_run: [CONCEPT.automations, 'Automation'],
-  lead_run: [CONCEPT.lead, 'Project lead'], lookout_review: [CONCEPT.lookout, 'Lookout'],
+  lookout_review: [CONCEPT.lookout, 'Lookout'],
   item_talk: [CONCEPT.ai, 'Answer check'], automation_reply: [CONCEPT.automations, 'Automation reply'],
   model_host: [CONCEPT.model_settings, 'Model server'],
   ticktick_sync: [CONCEPT.sync, 'TickTick sync'], doc_import: [CONCEPT.documents, 'Document conversion'],
@@ -84,8 +84,8 @@ let _focusKey = '';
 
 
 function _badge() {
-  const waitingYou = _rows.some(r => r.state === 'waiting_you');
-  setWindowBadge(KEY, _count ? { count: _count, dot: waitingYou ? 'fail' : 'run', title: `${_count} running` } : null, BADGE_SOURCE);
+  const waitingYou = _rows.some(Chip.asksYou);
+  setWindowBadge(KEY, _count || waitingYou ? { count: _count, dot: waitingYou ? 'fail' : 'run', title: Chip.countWords(_rows) } : null, BADGE_SOURCE);
 }
 
 /** GET /api/status; one at a time, a call during a fetch runs once more after it. */
@@ -96,7 +96,7 @@ export function refresh() {
       const out = await apiJson('/api/status', { fallback: 'Could not read what is running' });
       _records = Array.isArray(out?.records) ? out.records : [];
       _rows = mergeRecords(_records);
-      _count = _rows.filter(r => Chip.isLive(r.state)).length;
+      _count = _rows.filter(r => Chip.isLive(r.state) && !['paused', 'queued'].includes(r.state) && !Chip.asksYou(r)).length;
       _error = '';
     } catch (e) {
       _error = friendlyError(e, 'Could not read what is running.');
@@ -313,7 +313,7 @@ function _go(href) {
 }
 
 async function _onAction(ctx) {
-  if (ctx.action === 'open') { _go(ctx.href); return; }
+  if (ctx.action === 'open' || ctx.action === 'answer') { _go(ctx.href); return; }
   ctx.button.disabled = true;
   try {
     const rec = await Chip.runAction(ctx);
@@ -379,7 +379,7 @@ function _tabsHtml(cls) {
         <button type="button" class="${cls.tab} running-tab" role="tab" data-tab="running" id="running-tab-running" aria-controls="running-panel-body">
           ${icon('loader-circle', { size: 12 })}<span>Running</span><span id="running-tab-count" class="${cls.count}" aria-label="running now"></span>
         </button>
-        <button type="button" class="${cls.tab} running-tab" role="tab" data-tab="activity" id="running-tab-activity" aria-controls="running-panel-body" title="What finished: automation runs, background jobs, and chat work that ended (helpers, goals, plans, research, project leads)">
+        <button type="button" class="${cls.tab} running-tab" role="tab" data-tab="activity" id="running-tab-activity" aria-controls="running-panel-body" title="What finished: automation runs, background jobs, and chat work that ended (helpers, goals, plans, research)">
           ${icon('activity', { size: 12 })}<span>Activity</span><span id="running-tab-new" class="${cls.count}" aria-label="new"></span>
         </button>
       </div>`;

@@ -2132,6 +2132,7 @@
    "z": 4
   }
  ],
+ "units": 2,
  "line": {
   "colour": "$line",
   "width": 2
@@ -2159,8 +2160,6 @@
   "tier": 1,
   "aliases": [
    "speed boat",
-   "motorboat",
-   "motor boat",
    "powerboat",
    "runabout"
   ],
@@ -2206,6 +2205,5 @@
    }
   }
  },
- "description": "Professional speedboat afloat, side view facing right: long low runabout with a stripe, raked framed windshield, detailed outboard, gloss streak and a foam-crested wave line; red hull, colour variants blue, yellow, white. Part deck = the cockpit spot a rider attaches to; states motor_down / motor_up tilt the outboard; sail = bobbing on the swell (pennant sways, wave line rolls by).",
- "units": 2
+ "description": "Professional speedboat afloat, side view facing right: long low runabout with a stripe, raked framed windshield, detailed outboard, gloss streak and a foam-crested wave line; red hull, colour variants blue, yellow, white. Part deck = the cockpit spot a rider attaches to; states motor_down / motor_up tilt the outboard; sail = bobbing on the swell (pennant sways, wave line rolls by)."
 }

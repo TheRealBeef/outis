@@ -9,7 +9,7 @@ import { renderPlanChangeCard } from '../../plans/change.js';
 import { buildRefCards } from '../contextRefs.js';
 import { buildSummaryMarker, buildCompactionMarker } from '../summaries.js';
 import { stripAskAnswersJson } from '../../agent/askUserForm.js';
-import { isLeadAnswer, leadAnswersHtml } from '../../projects/answerBubble.js';
+import { hasAnswers, answersHtml } from '../../projects/answerBubble.js';
 import { fmtTime, fmtDateTime, parseTime } from '../../ui/widgets/fmtTime.js';
 import { icon as svgIcon } from '../../ui/widgets/icons.js';
 import { USER_MODE_AGENT_ICON, USER_MODE_CHAT_ICON, _lazy } from './shared.js';
@@ -439,6 +439,12 @@ function _addMessageCore(role, content, modelName, metadata) {
       return card;
     }
 
+    if (role === 'system' && metadata?.chat_type && window.chatType) {
+      const line = window.chatType.buildLine({ ...metadata.chat_type, _db_id: metadata._db_id });
+      box.appendChild(line);
+      return line;
+    }
+
     if (role === 'system' && metadata?.research_spinoff_from) {
       const wrap = document.createElement('div');
       wrap.className = 'msg msg-ai';
@@ -571,7 +577,7 @@ function _addMessageCore(role, content, modelName, metadata) {
 		      b.innerHTML = sourcesPrefix + _renderAssistantBody(text, role === 'assistant' ? metadata : null) + findingsSuffix;
 		    }
 	    b.dataset.raw = text;
-    if (role === 'user' && isLeadAnswer(metadata)) b.innerHTML = leadAnswersHtml(metadata);
+    if (role === 'user' && hasAnswers(metadata)) b.innerHTML = answersHtml(metadata);
 
     void _visionBlocks;
 

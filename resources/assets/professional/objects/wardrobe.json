@@ -1,0 +1,360 @@
+{
+ "name": "Wardrobe",
+ "kind": "object",
+ "colours": {
+  "wood": "#a8714a",
+  "metal": "#c9d0d7",
+  "plinth": "#5d4a3e",
+  "line": "#3d2f24"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0.0,
+    0.0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -74.0,
+       -10
+      ],
+      [
+       74.0,
+       -10
+      ],
+      [
+       74.0,
+       0
+      ],
+      [
+       -74.0,
+       0
+      ]
+     ],
+     "fill": "$plinth",
+     "smooth": false
+    },
+    {
+     "shape": "rect",
+     "x": -78.0,
+     "y": -279,
+     "w": 156,
+     "h": 269,
+     "r": 3.12,
+     "fill": "$wood.shade"
+    },
+    {
+     "shape": "rect",
+     "x": -75.0,
+     "y": -276,
+     "w": 73.5,
+     "h": 216,
+     "r": 1.47,
+     "fill": "$wood"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -6.6450000000000005,
+       -270.855
+      ],
+      [
+       -1.5,
+       -276
+      ],
+      [
+       -1.5,
+       -60
+      ],
+      [
+       -75.0,
+       -60
+      ],
+      [
+       -69.855,
+       -65.145
+      ],
+      [
+       -6.6450000000000005,
+       -65.145
+      ]
+     ],
+     "fill": "$wood.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -70.59,
+       -271.59
+      ],
+      [
+       -54.42,
+       -271.59
+      ],
+      [
+       -66.18,
+       -267.18
+      ],
+      [
+       -66.18,
+       -168.0
+      ],
+      [
+       -70.59,
+       -157.2
+      ]
+     ],
+     "fill": "$wood.light",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -66.0,
+       -267
+      ],
+      [
+       -18.5,
+       -267
+      ],
+      [
+       -18.5,
+       -69
+      ],
+      [
+       -66.0,
+       -69
+      ]
+     ],
+     "fill": "$wood",
+     "smooth": false,
+     "stroke": "$wood.shade",
+     "stroke_width": 1.2
+    },
+    {
+     "shape": "rect",
+     "x": -15.5,
+     "y": -178.8,
+     "w": 8,
+     "h": 36,
+     "r": 0.16,
+     "fill": "$metal"
+    },
+    {
+     "shape": "rect",
+     "x": 1.5,
+     "y": -276,
+     "w": 73.5,
+     "h": 216,
+     "r": 1.47,
+     "fill": "$wood"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       69.855,
+       -270.855
+      ],
+      [
+       75.0,
+       -276
+      ],
+      [
+       75.0,
+       -60
+      ],
+      [
+       1.5,
+       -60
+      ],
+      [
+       6.6450000000000005,
+       -65.145
+      ],
+      [
+       69.855,
+       -65.145
+      ]
+     ],
+     "fill": "$wood.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       5.91,
+       -271.59
+      ],
+      [
+       22.080000000000002,
+       -271.59
+      ],
+      [
+       10.32,
+       -267.18
+      ],
+      [
+       10.32,
+       -168.0
+      ],
+      [
+       5.91,
+       -157.2
+      ]
+     ],
+     "fill": "$wood.light",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       10.5,
+       -267
+      ],
+      [
+       58.0,
+       -267
+      ],
+      [
+       58.0,
+       -69
+      ],
+      [
+       10.5,
+       -69
+      ]
+     ],
+     "fill": "$wood",
+     "smooth": false,
+     "stroke": "$wood.shade",
+     "stroke_width": 1.2
+    },
+    {
+     "shape": "rect",
+     "x": 7.5,
+     "y": -178.8,
+     "w": 8,
+     "h": 36,
+     "r": 0.16,
+     "fill": "$metal"
+    },
+    {
+     "shape": "rect",
+     "x": -75.0,
+     "y": -57,
+     "w": 150,
+     "h": 44,
+     "r": 0.88,
+     "fill": "$wood"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       71.92,
+       -53.92
+      ],
+      [
+       75.0,
+       -57
+      ],
+      [
+       75.0,
+       -13
+      ],
+      [
+       -75.0,
+       -13
+      ],
+      [
+       -71.92,
+       -16.08
+      ],
+      [
+       71.92,
+       -16.08
+      ]
+     ],
+     "fill": "$wood.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -18,
+     "y": -39.0,
+     "w": 36,
+     "h": 8,
+     "r": 0.16,
+     "fill": "$metal"
+    },
+    {
+     "shape": "rect",
+     "x": -83.0,
+     "y": -290,
+     "w": 166,
+     "h": 11,
+     "r": 0.22,
+     "fill": "$wood"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  }
+ ],
+ "units": 2,
+ "line": {
+  "colour": "$line",
+  "width": 2
+ },
+ "asset": {
+  "style": "professional",
+  "id": "wardrobe",
+  "name": "wardrobe",
+  "group": "objects",
+  "subgroup": "household",
+  "tags": [
+   "wardrobe",
+   "closet",
+   "clothes cupboard",
+   "armoire",
+   "bedroom",
+   "furniture",
+   "fixture"
+  ],
+  "kind": "object",
+  "template": "object_rigid",
+  "size_cm": {
+   "h": 200,
+   "w": 110,
+   "d": 60
+  },
+  "drawn": "front",
+  "main": "wood",
+  "tier": 2,
+  "aliases": [
+   "closet",
+   "armoire",
+   "clothes cupboard"
+  ]
+ },
+ "views": {
+  "front": {}
+ },
+ "description": "Professional wooden wardrobe seen front-on: two tall doors with steel handles by the middle, a long drawer under them, a cornice and a dark plinth. Room fixture: floor_back_* slots."
+}

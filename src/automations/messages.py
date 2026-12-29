@@ -17,6 +17,8 @@ import uuid
 from datetime import datetime, timezone
 from typing import Any, Dict, List, Optional
 
+from core import private_chats
+
 logger = logging.getLogger(__name__)
 
 MESSAGE_JOIN = "\n\n"
@@ -168,6 +170,8 @@ def _record_chat(args: dict, ctx: Optional[dict]) -> Dict[str, Any]:
     pictures, error = _pictures(args, owner, ctx)
     if error:
         return error
+    if private_chats.private_work(sid):
+        return {"error": private_chats.NO_MESSAGE, "exit_code": 1}
     from src.messages import store as message_store
     name = ""
     try:

@@ -30,7 +30,7 @@ from outis_anim import Rig, chord_split, even  # noqa: E402
 
 META = dict(id="bug", name="bug", emoji="1F41B", group="animals_nature", subgroup="animal-bug",
             tags=["bug", "caterpillar", "larva", "insect", "animal", "garden", "crawl"], kind="creature",
-            template="snake", drawn="side", main="body", tier=3)
+            template="snake", plan="creeping", drawn="side", main="body", tier=3)
 
 SKELETON = {
     "hips": (None, 0), "tail_1": ("hips", -2), "tail_2": ("tail_1", -3), "tail_3": ("tail_2", -4),

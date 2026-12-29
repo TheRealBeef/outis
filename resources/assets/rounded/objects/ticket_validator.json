@@ -1,0 +1,214 @@
+{
+ "name": "Ticket validator",
+ "kind": "object",
+ "colours": {
+  "case": "#ff9d4d",
+  "screen": "#2f4a6b",
+  "ok": "#7fe08a",
+  "pad": "#eaf7ff",
+  "wave": "#4f86e0",
+  "post": "#ffd23f",
+  "line": "#46301f"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0.0,
+    0.0
+   ],
+   "shapes": [
+    {
+     "shape": "rect",
+     "x": -6.0,
+     "y": -100,
+     "w": 12,
+     "h": 96,
+     "r": 1,
+     "fill": "$post"
+    },
+    {
+     "shape": "rect",
+     "x": -22.0,
+     "y": -9,
+     "w": 44,
+     "h": 9,
+     "r": 1.44,
+     "fill": "$post"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  },
+  {
+   "id": "case",
+   "joint": [
+    0.0,
+    -96
+   ],
+   "shapes": [
+    {
+     "shape": "rect",
+     "x": -23.0,
+     "y": -172,
+     "w": 46,
+     "h": 76,
+     "r": 7.36,
+     "fill": "$case"
+    },
+    {
+     "shape": "rect",
+     "x": -16.0,
+     "y": -164,
+     "w": 32,
+     "h": 20,
+     "r": 3.2,
+     "fill": "$screen",
+     "stroke": "none"
+    },
+    {
+     "shape": "line",
+     "points": [
+      [
+       -7,
+       -154
+      ],
+      [
+       -2,
+       -149
+      ],
+      [
+       8,
+       -159
+      ]
+     ],
+     "stroke": "$ok",
+     "width": 4.0,
+     "smooth": false
+    },
+    {
+     "shape": "circle",
+     "cx": 0,
+     "cy": -125,
+     "r": 13,
+     "fill": "$pad"
+    },
+    {
+     "shape": "line",
+     "points": [
+      [
+       -2.0,
+       -129.0
+      ],
+      [
+       1.5,
+       -125
+      ],
+      [
+       -2.0,
+       -121.0
+      ]
+     ],
+     "stroke": "$wave",
+     "width": 3.0,
+     "smooth": true
+    },
+    {
+     "shape": "line",
+     "points": [
+      [
+       2.0,
+       -133.0
+      ],
+      [
+       7.5,
+       -125
+      ],
+      [
+       2.0,
+       -117.0
+      ]
+     ],
+     "stroke": "$wave",
+     "width": 3.0,
+     "smooth": true
+    },
+    {
+     "shape": "circle",
+     "cx": -5.5,
+     "cy": -125,
+     "r": 2.6,
+     "fill": "$wave",
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -12.88,
+       -107
+      ],
+      [
+       12.88,
+       -107
+      ],
+      [
+       12.88,
+       -102
+      ],
+      [
+       -12.88,
+       -102
+      ]
+     ],
+     "fill": "$screen",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": 2
+  }
+ ],
+ "units": 2,
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "rounded",
+  "id": "ticket_validator",
+  "name": "ticket validator",
+  "group": "objects",
+  "subgroup": "transport-ground",
+  "tags": [
+   "ticket validator",
+   "card reader",
+   "fare box",
+   "ticket machine",
+   "tap in",
+   "bus",
+   "tram",
+   "fixture"
+  ],
+  "kind": "object",
+  "template": "object_rigid",
+  "size_cm": {
+   "h": 112,
+   "w": 30,
+   "d": 24
+  },
+  "drawn": "front",
+  "main": "case",
+  "tier": 2,
+  "aliases": [
+   "fare reader",
+   "ticket reader",
+   "ticket puncher"
+  ]
+ },
+ "views": {
+  "front": {}
+ },
+ "description": "Rounded ticket validator: an orange card reader with a dark screen showing a green tick, a round tap pad and a ticket slot, on a yellow post. Room fixture: a floor slot."
+}

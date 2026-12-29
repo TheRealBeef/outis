@@ -82,7 +82,7 @@ def _register(
 
 _register(
     {"ask_user", "request_tools", "use_tool", "propose_plan", "suggest_persona", "set_delivery",
-     "send_user", "update_goal", "continue_later"} | PLAN_TOOLS,
+     "send_user", "update_goal", "ask_main", "continue_later"} | PLAN_TOOLS,
     ToolEffect.USER_INTERACTION,
 )
 _register(
@@ -212,7 +212,6 @@ _register(
     ToolEffect.EXTERNAL_SIDE_EFFECT,
 )
 _register({"schedule_wakeup"}, ToolEffect.USER_INTERACTION)
-_register({"lead_workers"}, ToolEffect.USER_INTERACTION)
 _register(
     {"delegate_task"},
     ToolEffect.NETWORK_EGRESS,
@@ -332,7 +331,7 @@ _PRIVATE_ACTION_READS: Mapping[str, frozenset[str]] = MappingProxyType(
         "manage_research": frozenset({"list", "read", "open", "view", "get", "status", "sources",
                                       "findings", "proposals"}),
         "manage_project": PROJECT_TOOL_READ_ACTIONS,
-        "manage_review": frozenset({"queue", "pack", "issues"}),
+        "manage_review": frozenset({"queue", "pack", "issues", "guide", "table"}),
         "manage_open_items": frozenset({"query"}),
         "manage_timeline": frozenset({"list"}),
         "manage_gallery": frozenset({"albums", "list"}),
@@ -424,6 +423,7 @@ _ACTION_DESTRUCTIVE: Mapping[str, frozenset[str]] = MappingProxyType(
         "manage_memory": frozenset({"delete"}),
         "manage_mcp": frozenset({"delete"}),
         "organise_wiki": frozenset({"delete"}),
+        "manage_project": frozenset({"delete"}),
         "change_task": frozenset({"delete"}),
         "organise_tasks": frozenset({"delete_list", "delete_template", "delete_folder", "delete_filter"}),
         "manage_open_items": frozenset({"unschedule"}),
@@ -538,8 +538,8 @@ def _reply_is_public(content: Any) -> bool:
 
 
 def _visual_help_call(content: Any) -> bool:
-    """Visual tool reference call: template=help (list / templates / ?), or ``about`` with nothing to render
-    (shared with src/tools/impl/visuals.is_help_call)."""
+    """Visual tool reference call: template=help (list / templates / ?), or ``about`` with nothing to render;
+    never one with an ``action`` (shared with src/tools/impl/visuals.is_help_call)."""
     from src.constants import VISUAL_BUILD_KEYS, VISUAL_HELP_TEMPLATES
     payload = content
     if isinstance(content, str):
@@ -547,7 +547,7 @@ def _visual_help_call(content: Any) -> bool:
             payload = json.loads(content) if content.strip() else {}
         except (TypeError, ValueError):
             return False
-    if not isinstance(payload, Mapping):
+    if not isinstance(payload, Mapping) or str(payload.get("action") or "").strip():
         return False
     if str(payload.get("template") or "").strip().lower() in VISUAL_HELP_TEMPLATES:
         return True
@@ -607,9 +607,18 @@ def project_tasks_call(content: Any) -> bool:
                for p in [payload, *(many if isinstance(many, list) else [])])
 
 
+def undoes(content: Any) -> bool:
+    """Non-empty ``undo`` argument: tools run it before their action."""
+    from src.tools.wiki_actions import payload
+    return payload(content).get("undo") not in (None, "", False, [], {})
+
+
 def capabilities_for_action(tool_name: Any, content: Any) -> ToolCapabilities:
-    """Classify sealed multiplexed action; ambiguous fails high."""
+    """Classify sealed multiplexed action; ambiguous fails high. ``undo`` = a write, whatever the action."""
     caps = _action_capabilities(tool_name, content)
+    if isinstance(tool_name, str) and undoes(content):
+        caps = ToolCapabilities(frozenset(set(caps.effects) | {ToolEffect.WRITE_PRIVATE}), caps.result_integrity,
+                                known=caps.known)
     if tool_name in ("change_task", "organise_tasks") or tool_name == "manage_project" and project_tasks_call(content):
         payload = content
         if isinstance(payload, str):
@@ -649,7 +658,8 @@ def _action_capabilities(tool_name: Any, content: Any) -> ToolCapabilities:
         _sync = isinstance(payload, Mapping) and (payload.get("wait") is True
                                                   or str(payload.get("wait") or "").lower() == "true")
         _integrity = ResultIntegrity.EXTERNAL_UNTRUSTED if _sync else ResultIntegrity.SYSTEM
-        if _act in ("status", "wait", "stop", "result", "list", "check", "cancel", "get", "show"):
+        if _act in ("status", "wait", "stop", "result", "list", "check", "cancel", "get", "show", "steer", "answer",
+                    "message", "continue", "resume"):
             return ToolCapabilities(frozenset({ToolEffect.USER_INTERACTION}), ResultIntegrity.SYSTEM,
                                     known=base.known)
         tools = (payload or {}).get("tools") if isinstance(payload, Mapping) else None
@@ -662,20 +672,6 @@ def _action_capabilities(tool_name: Any, content: Any) -> ToolCapabilities:
         for name in names:
             effects |= set(capabilities_for_tool(name).effects)
         return ToolCapabilities(frozenset(effects), _integrity, known=base.known)
-
-    if tool_name == "lead_workers":
-        # Read returns worker chats' words: untrusted data.
-        payload = content
-        if isinstance(payload, str):
-            try:
-                payload = json.loads(payload) if payload.strip().startswith("{") else {}
-            except (TypeError, ValueError):
-                payload = {}
-        _act = str((payload or {}).get("action") or "").strip().lower() if isinstance(payload, Mapping) else ""
-        if _act == "read":
-            return ToolCapabilities(frozenset({ToolEffect.USER_INTERACTION}), ResultIntegrity.EXTERNAL_UNTRUSTED,
-                                    known=base.known)
-        return base
 
     if tool_name == "ask_lookout":
         payload = content
@@ -1417,6 +1413,7 @@ class ToolRunSecurityContext:
     user_approved: set = field(default_factory=set)
     review_source: str = "chat"
     plan_mode: bool = False
+    ask_only: bool = False  # Ask chat: shell only reads
     approval_gate_bypassed: bool = False
     # Bearer-token run: privileged tools refused, no approval lifts.
     delegated_credential: bool = False

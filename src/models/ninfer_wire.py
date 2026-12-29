@@ -34,7 +34,7 @@ from typing import Any, Dict, List, Optional
 
 from src.models import wire_media
 from src.constants import (NINFER_FORK_MAX_CHATS, NINFER_FORK_TTL_SECONDS, NINFER_WIRE_KEY,
-                           NINFER_WIRE_MAX_CHARS, NINFER_WIRE_VERSION)
+                           NINFER_WIRE_MAX_CHARS, NINFER_WIRE_VERSION, SAID_ONCE_KEY)
 
 logger = logging.getLogger(__name__)
 
@@ -98,6 +98,8 @@ def _clean(message: Dict[str, Any]) -> Optional[Dict[str, Any]]:
         return None
     if "content" in out:
         out["content"] = content
+    if message.get(SAID_ONCE_KEY):  # what the row says in short: whole again on replay once its earlier copy is gone
+        out[SAID_ONCE_KEY] = [list(piece) for piece in message[SAID_ONCE_KEY]]
     meta = message.get("metadata")
     if isinstance(meta, dict):
         kept = {k: meta[k] for k in _META_KEEP if k in meta}
@@ -215,6 +217,9 @@ def _valid(md: Any) -> Optional[Dict[str, Any]]:
 
 
 def restore_unchanged(messages: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
+    """Shortened rows whole again when the copy they point at has left the context."""
+    from src.agent.context.said_once import restore
+    messages = restore(messages)
     if not any(isinstance(m, dict) and UNCHANGED_FULL_KEY in m for m in messages or ()):
         return messages
     have = set()
@@ -264,14 +269,18 @@ def _anchor(messages: List[Dict[str, Any]], index: int, user_text: Any) -> Optio
 def _continuation_anchor(messages: List[Dict[str, Any]], index: int, wire: Dict[str, Any]) -> bool:
     """Continuation turn (no user row of its own): signed wire with its frame on a server-written continuation
     answer right after an earlier answer or a saved user row the turn woke on (lead steer, walk click,
-    question answer: saved, then a wakeup; the row was in the request before the late context)."""
+    question answer: saved, then a wakeup; the row was in the request before the late context), or as the first turn
+    a compaction kept."""
     if "row" not in wire or not _signed(wire):
         return False
     md = messages[index].get("metadata") or {}
     if not isinstance(md.get("continuation"), dict):
         return False
     prev = next((m for m in reversed(messages[:index]) if not _is_untrusted(m)), None)
-    return prev is not None and prev.get("role") in ("assistant", "user")
+    if prev is None:
+        return False
+    from src.agent.context.compactor import is_compaction_summary
+    return prev.get("role") in ("assistant", "user") or is_compaction_summary(prev)
 
 
 def _anchored(messages: List[Dict[str, Any]], index: int, wire: Dict[str, Any]) -> bool:
@@ -427,7 +436,8 @@ def remember_request(url: str, model: str, messages: List[Dict[str, Any]], tools
         from src.models.reasoning_effort import is_ninfer_route
         if not is_ninfer_route(url, model):
             return False
-        key = str(session_id)
+        from src.models import conversation
+        key = str(conversation.resolve(session_id))
         _LAST[key] = {"url": url, "model": model, "at": time.monotonic(),
                       "messages": [dict(m) if isinstance(m, dict) else m for m in messages],
                       "tools": list(tools)}
@@ -464,7 +474,10 @@ def fork_request(session_id: Optional[str], url: str, model: str, ask: str) -> O
 
 def forget_session(session_id: Optional[str]) -> None:
     """Drop the chat's kept request (chat trashed or deleted: it may hold what the chat held)."""
-    _LAST.pop(str(session_id or ""), None)
+    from src.models.conversation import chat_of
+    sid = str(session_id or "")
+    for key in [k for k in _LAST if chat_of(k) == sid]:
+        _LAST.pop(key, None)
 
 
 def forget_requests() -> None:

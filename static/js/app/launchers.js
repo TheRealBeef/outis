@@ -123,12 +123,6 @@ export function wireUserBar() {
           const docsBtn = document.getElementById('chat-docs-btn');
           if (docsBtn) docsBtn.style.display = 'none';
         }
-        if (!p.can_use_research) {
-          const resBtn = document.getElementById('research-toggle-btn');
-          if (resBtn) resBtn.style.display = 'none';
-          const resOverflow = document.getElementById('overflow-research-btn');
-          if (resOverflow) resOverflow.style.display = 'none';
-        }
 
       }
     })

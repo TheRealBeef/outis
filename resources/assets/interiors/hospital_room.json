@@ -1,0 +1,90 @@
+{
+ "id": "hospital_room",
+ "name": "Hospital room",
+ "about": "a patient's room on a hospital ward: a bed with a raised back, a bedside cabinet with flowers at its head, the patient monitor and a drip stand behind it, a window with a blind, a washbasin under the clock, a visitor's chair, the privacy curtain on the left wall and a glazed door in the right wall, a strip light",
+ "size": "hospital_room",
+ "walls": {
+  "material": "paint",
+  "colour": "#cfe6ee"
+ },
+ "floor": {
+  "material": "tiles",
+  "colour": "#b9c7cc"
+ },
+ "ceiling": {
+  "colour": "white"
+ },
+ "slots": {
+  "wall_left": {
+   "item": "patient_monitor",
+   "shift_cm": [
+    -22,
+    0
+   ]
+  },
+  "wall_centre": {
+   "item": "office_window",
+   "mount_cm": 118,
+   "size_cm": 88,
+   "shift_cm": [
+    22,
+    0
+   ]
+  },
+  "wall_right": {
+   "item": "wall_clock",
+   "shift_cm": [
+    28,
+    0
+   ]
+  },
+  "side_left": {
+   "item": "privacy_curtain"
+  },
+  "side_right": {
+   "item": "glazed_door"
+  },
+  "ceiling": {
+   "item": "strip_light",
+   "state": "on"
+  },
+  "floor_back_left": {
+   "item": "drip_stand",
+   "shift_cm": [
+    65,
+    0
+   ]
+  },
+  "floor_back_centre": {
+   "item": "chair",
+   "shift_cm": [
+    103,
+    0
+   ]
+  },
+  "floor_back_right": {
+   "item": "washbasin",
+   "shift_cm": [
+    28,
+    0
+   ]
+  },
+  "floor_middle_left": {
+   "item": "bedside_cabinet",
+   "shift_cm": [
+    -45,
+    0
+   ]
+  },
+  "floor_middle_centre": {
+   "item": "hospital_bed",
+   "shift_cm": [
+    -55,
+    0
+   ]
+  },
+  "floor_front_left": {
+   "item": "wastebasket"
+  }
+ }
+}

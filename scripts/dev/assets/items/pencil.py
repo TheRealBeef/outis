@@ -39,6 +39,7 @@ META = dict(id="pencil", name="pencil", emoji="270F FE0F", group="objects", subg
 SKELETON = {"body": (None, 0)}
 
 ANGLE = 45.0
+GRIP = 0.32  # of its length from the point
 
 PROPS = {
     "rounded": {"L": 168, "T": 40, "g": 15, "c": 46, "fe": 20, "er": 26, "rad": (5, 7, 16)},
@@ -200,6 +201,8 @@ def _make(style, off):
     F = Frame(off)
     r.part("body", F([(0, 0)])[0], parent=parent, std="body", z=z)
     DRAW[style](r, P, F)
+    r.part("tip", F([(0, 0)])[0], parent="body", z=1)
+    r.wear("hand_r", "centre", spot=F([(P["L"] * GRIP, 0)])[0])
     return r
 
 
@@ -215,7 +218,7 @@ def build(style: str) -> Rig:
     r.asset(style=style, **meta)
     look = {"rounded": "chunky soft toy", "simple": "crisp cut-card", "professional": "clean real-ratio hexagonal"}
     r.data["description"] = (f"{style.capitalize()} {look[style]} pencil at 45 degrees, point down on the ground at "
-                             "the left: yellow barrel, bare wood cone, graphite point, silver ferrule, pink eraser.")
+                             "the left: yellow barrel, bare wood cone, graphite point, silver ferrule, pink eraser. " + r.wear_text())
     return r
 
 

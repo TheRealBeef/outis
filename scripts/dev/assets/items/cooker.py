@@ -57,10 +57,13 @@ def build(style: str) -> Rig:
     handle(r, style, 0.0, oy - 5, W * 0.6, False, "$metal")
     poly(r, style, [[ox, oy], [ox + ow, oy], [ox + ow, oy + oh], [ox, oy + oh]], "$glass", rad=6.0, stroke="none")
     r.part("light", [0.0, oy + oh / 2], parent="body", z=1)
-    r.glow([0.0, oy + oh / 2], min(ow, oh) * 0.42, "#ffb347", states=("on",), parent="light", rays=0)
+    r.draw("lit")
+    poly(r, style, [[ox, oy], [ox + ow, oy], [ox + ow, oy + oh], [ox, oy + oh]], "#e8842c", rad=6.0, stroke="none")
+    r.draw(None)
+    r.glow([0.0, oy + oh / 2], min(ow, oh) * 0.26, "#ffe08a", states=("on",), parent="light", rays=0, z=2)
     r.view("front", {})
-    r.state("off", {})
-    r.state("on", {})
+    r.state("off", {"light": {"swap": "plain"}})
+    r.state("on", {"light": {"swap": "lit"}})
     r.data["description"] = (f"{style.capitalize()} white enamel cooker seen front-on: four dark hob rings on top "
                              "(a thin band), a control strip with knobs, the oven door with a dark window and a "
                              "bar handle; state on lights the oven window. Room fixture: floor_back_* slot.")

@@ -326,6 +326,8 @@ async def compact_now(session, owner) -> Dict[str, Any]:
                           summary_model_name(owner, session.endpoint_url, session.model, session.headers))
     rid = apply_summary(session, archived, text, mode="manual", taint=taint, summarized_count=count,
                         stats=stats, task=plan.task, before=plan.before)
+    from src.mcp_host import chat_servers
+    chat_servers.forget_catalog(session.id)
     kept = sum(1 for m in session.history if not (getattr(m, "metadata", None) or {}).get("compaction_event"))
     return {"summary_id": rid, "summarized": count, "kept": kept - 1}
 
@@ -366,6 +368,8 @@ def use_recap(session, summary_id: str) -> Dict[str, Any]:
     rid = apply_summary(session, archived, record["content"], mode="recap", taint=taint,
                         summarized_count=count, record_id=summary_id, stats=stats, task=plan.task,
                         before=plan.before)
+    from src.mcp_host import chat_servers
+    chat_servers.forget_catalog(session.id)
     return {"summary_id": rid, "summarized": count}
 
 

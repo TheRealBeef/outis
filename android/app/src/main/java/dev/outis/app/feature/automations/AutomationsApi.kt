@@ -100,6 +100,8 @@ data class Automation(
     @SerialName("needs_you") val needsYou: Boolean = true,
     @SerialName("is_builtin") val isBuiltin: Boolean = false,
     @SerialName("is_modified") val isModified: Boolean = false,
+    /** daily / weekly / custom for a built-in that has the switch, else null. */
+    val cadence: String? = null,
     val category: String? = null,
     val tags: List<String> = emptyList(),
     @SerialName("uses_model") val usesModel: Boolean? = null,
@@ -352,7 +354,7 @@ data class QueueState(
 
 /**
  * One chat-side ending (`GET /api/activity/log`, core/activity_log.py `public`): a helper, goal, plan, research
- * or project lead run that finished, failed or stopped. Seen id `ev:<id>`.
+ * or old project lead run that finished, failed or stopped. Seen id `ev:<id>`.
  */
 data class ActivityEvent(
     val id: String,
@@ -734,6 +736,11 @@ class AutomationsApi(private val api: OutisApi) {
 
     /** "Revert to default": `POST /{id}/revert` (src/automations/routes/automations.py:2091-2141). */
     suspend fun revert(automationId: String) { api.postJson("${t(automationId)}/revert") }
+
+    /** `POST /{id}/cadence {cadence}`: a built-in runs daily or weekly. */
+    suspend fun setCadence(automationId: String, cadence: String) {
+        api.postJson("${t(automationId)}/cadence", buildJsonObject { put("cadence", cadence) })
+    }
 
     /** "Clear cache": `POST /{id}/clear-cache` -> `{ok, cleared:{table:n}, files?}` (src/automations/routes/automations.py:1468). */
     suspend fun clearCache(automationId: String): JsonObject = api.postJson("${t(automationId)}/clear-cache").jsonOrEmpty()

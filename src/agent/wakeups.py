@@ -4,6 +4,7 @@ budget; authority = sealed ∩ current.
 from __future__ import annotations
 
 import asyncio
+import contextlib
 import contextvars
 import json
 import logging
@@ -16,7 +17,10 @@ import uuid
 from dataclasses import dataclass, field
 from datetime import datetime, timedelta, timezone
 from typing import Any, Dict, List, Optional, Tuple
+from sqlalchemy import or_
 from core.jsonutil import loads_or
+from core import private_chats
+from src.constants import GUIDED_RUN_ORIGIN
 from src.settings.read import setting_int
 
 logger = logging.getLogger(__name__)
@@ -40,9 +44,11 @@ _FIRING: set = set()
 _TASKS: set = set()
 _TICKETS: Dict[str, dict] = {}
 _TICKET_LOCK = threading.Lock()
+_ADD_LOCK = threading.Lock()
 
 FRAME = ("[Wakeup] You asked to continue {trigger} (set {at}). Your note: {note}\n{status}")
-HELPER_FRAME = ("[Wakeup] {trigger}; the result follows. Continue the task with it.\n{status}")
+SERVER_FRAME = "[Wakeup] {note}\n{status}"  # the user or the server started the turn, not the agent's own wakeup
+HELPER_FRAME = "[Wakeup] {trigger}\n{status}"
 LOOP_STATUS = ("Continuation {k} of {n} (pre-armed loop): the next one is armed already, don't re-arm. "
                "Done early: schedule_wakeup action=cancel (kills the remaining continuations), then report.")
 LOOP_LAST_STATUS = ("Last pre-armed continuation ({k} of {n}): if work remains, re-arm (schedule_wakeup "
@@ -50,23 +56,49 @@ LOOP_LAST_STATUS = ("Last pre-armed continuation ({k} of {n}): if work remains, 
                     "with a short report for the user.")
 SINGLE_STATUS = ("Single continuation: if more work remains, re-arm with schedule_wakeup when=turn_end repeat=N; "
                  "done: end with a short report for the user.")
+GOAL_STATUS = "The server continues the goal after this turn until it is confirmed; don't arm wakeups."
+PLAN_STATUS = ("The plan's next open step continues by itself after this turn as long as the work moves on; don't arm "
+               "wakeups. Stuck: say what blocks the step, or ask_user.")
+PLAN_HELPERS_STATUS = ("Every other open step of the plan is with a helper: each report continues you by itself; don't arm "
+                       "wakeups.")
+HELPERS_STATUS = ("Helpers still work: each report continues you by itself; don't arm a wakeup for them. Work of your own "
+                  "left over: schedule_wakeup when=turn_end repeat=N.")
+SLEEP_STATUS = "Do what this asks, then end the turn: the work goes on when the user acts."
 
 
 def loop_status(k: Any, n: Any) -> str:
-    """Continuation turn status line (hop k of n, or single)."""
+    """Status line of the agent's own continuation (hop k of n, or single)."""
     k, n = int(k or 0), int(n or 0)
     if not (k and n):
         return SINGLE_STATUS
     return (LOOP_LAST_STATUS if k >= n else LOOP_STATUS).format(k=k, n=n)
 
 
+def next_turn_status(session_id: Optional[str], owner: Any = None, *, origin: str = "", k: Any = 0, n: Any = 0) -> str:
+    """What follows this continuation turn, from the chat's state: the one rule on arming wakeups it reads."""
+    if origin == "agent" and k and n:
+        return loop_status(k, n)
+    from src.agent import autonomy, goals
+    from src.projects import guided
+    if guided.sleeps(session_id):
+        return SLEEP_STATUS
+    if goals.active(session_id) is not None:
+        return GOAL_STATUS
+    plan = autonomy.plan_flow(session_id, owner)
+    if plan:
+        return PLAN_STATUS if plan == autonomy.GOES_ON else PLAN_HELPERS_STATUS
+    from src.agent import subagents
+    return HELPERS_STATUS if subagents.any_working(session_id) else loop_status(0, 0)
+
+
 def loop_cap(repeat: Any) -> int:
-    """``repeat`` clamped to 1..``wakeup_loop_max``."""
+    """``repeat`` clamped to 1..``WAKEUP_REPEAT_MAX``."""
+    from src.constants import WAKEUP_REPEAT_MAX
     try:
         n = int(repeat)
     except (TypeError, ValueError):
         n = 1
-    return max(1, min(n, max(1, setting_int("wakeup_loop_max"))))
+    return max(1, min(n, WAKEUP_REPEAT_MAX))
 
 
 def _utcnow() -> datetime:
@@ -235,6 +267,30 @@ def list_for_chat(session_id: str, *, pending_only: bool = True, limit: int = 20
         db.close()
 
 
+def _move(expect: tuple, values: dict, *where) -> int:
+    """Rows still in one of the ``expect`` statuses get ``values``, in one statement: what the user cancelled
+    meanwhile stays cancelled."""
+    from core.database import ChatWakeup
+    with contextlib.closing(_db()) as db:
+        n = db.query(ChatWakeup).filter(ChatWakeup.status.in_(expect), *where).update(
+            values, synchronize_session=False)
+        db.commit()
+    return int(n or 0)
+
+
+def waits_for_helper(session_id: str, number: int) -> bool:
+    """A wakeup not fired yet was set for this helper's end (one that fires now has read the chat already)."""
+    from core.database import ChatWakeup
+    db = _db()
+    try:
+        rows = db.query(ChatWakeup.kind, ChatWakeup.arg).filter(
+            ChatWakeup.session_id == session_id, ChatWakeup.status.in_(_QUEUED),
+            ChatWakeup.kind.in_(("helpers", "helper"))).all()
+        return any(kind == "helpers" or str(arg) == str(number) for kind, arg in rows)
+    finally:
+        db.close()
+
+
 def get(wakeup_id: str) -> Optional[Dict[str, Any]]:
     from core.database import ChatWakeup
     db = _db()
@@ -262,14 +318,17 @@ def _authority_json(authority: Any) -> Optional[str]:
         return None
 
 
-def _request_json(request: Optional[dict]) -> Optional[str]:
+def _request_json(request: Optional[dict], session_id: Optional[str] = None) -> Optional[str]:
     if request is None:
         from src.agent.autonomy import TURN_REQUEST
         request = TURN_REQUEST.get()
+    private = private_chats.has(session_id)
     if not isinstance(request, dict):
-        return None
+        return json.dumps({private_chats.FIELD: "true"}) if private else None
     from src.agent.autonomy import REQUEST_FIELDS
     clean = {k: str(v) for k, v in request.items() if k in REQUEST_FIELDS and v not in (None, "")}
+    if private:
+        clean[private_chats.FIELD] = "true"
     return json.dumps(clean)
 
 
@@ -300,24 +359,16 @@ def add(session_id: str, owner: Any, *, when: Any = None, note: str = "", origin
     if autonomy.paused(session_id):
         return {"error": "The user stopped background work in this chat; it starts again when they write. "
                          "Finish this turn with a short status instead."}
-    left_today = autonomy.budget_left(session_id)
-    if left_today <= 0:
-        return {"error": "This chat used today's wakeups (Settings > Agent Tools > Long runs). "
-                         "Finish with a report for the user."}
     notes: List[str] = []
     loop_k = loop_n = None
     if kind == "turn_end":
-        cap = max(1, setting_int("wakeup_loop_max"))
         try:
             asked = int(repeat) if repeat not in (None, "") else 1
         except (TypeError, ValueError):
-            return {"error": "repeat must be a whole number of turns (1.." + str(cap) + ")."}
+            return {"error": "repeat must be a whole number of turns (1, 2, ...)."}
         n = loop_cap(asked)
-        if asked > cap:
-            notes.append(f"repeat lowered to {n} (the most one loop may arm); re-arm on the last turn.")
-        if n > left_today:
-            n = left_today
-            notes.append(f"repeat lowered to {n}: {left_today} wakeups left today.")
+        if asked > n:
+            notes.append(f"repeat lowered to {n}; re-arm on the last turn.")
         loop_k, loop_n = 1, max(1, n)
     now = _utcnow()
     if kind == "time":
@@ -373,7 +424,7 @@ def add(session_id: str, owner: Any, *, when: Any = None, note: str = "", origin
                              "(schedule_wakeup action=cancel id=...) or wait."}
         row = ChatWakeup(id=uuid.uuid4().hex[:12], session_id=session_id, owner=_owner(owner) or None,
                          kind=kind, arg=arg, due_at=due, note=note, origin=origin, status="pending",
-                         authority_json=auth_json, request_json=_request_json(request),
+                         authority_json=auth_json, request_json=_request_json(request, session_id),
                          baseline=baseline, turn_id=turn_id, loop_k=loop_k, loop_n=loop_n)
         db.add(row)
         db.commit()
@@ -389,31 +440,82 @@ def add(session_id: str, owner: Any, *, when: Any = None, note: str = "", origin
 def add_server(session_id: str, owner: Any, *, kind: str, origin: str, note: str,
                arg: Optional[str] = None, request: Optional[dict] = None, authority: Any = None,
                dedupe: bool = True, loop_k: Optional[int] = None, loop_n: Optional[int] = None,
-               due: bool = False, baseline: Optional[str] = None) -> Optional[str]:
-    """Server-added wakeup; only daily budget applies, at firing. ``due``: fires at the next pass."""
+               due: bool = False, baseline: Optional[str] = None, once: bool = False) -> Optional[str]:
+    """Server-added wakeup. ``due``: fires at the next pass. ``once``: one for this ``arg``, also while it fires."""
     from core.database import ChatWakeup
+    _ADD_LOCK.acquire()
     db = _db()
     try:
-        exists = None if not dedupe else db.query(ChatWakeup).filter(
-            ChatWakeup.session_id == session_id, ChatWakeup.status.in_(_QUEUED),
-            ChatWakeup.kind == kind, ChatWakeup.origin == origin).first()
+        same = db.query(ChatWakeup).filter(
+            ChatWakeup.session_id == session_id, ChatWakeup.status.in_(_LIVE if once else _QUEUED),
+            ChatWakeup.kind == kind, ChatWakeup.origin == origin)
+        if once:
+            same = same.filter(ChatWakeup.arg == arg)
+        exists = same.first() if dedupe or once else None
         if exists is not None:
             return exists.id
         row = ChatWakeup(id=uuid.uuid4().hex[:12], session_id=session_id, owner=_owner(owner) or None,
                          kind=kind, arg=arg, note=note, origin=origin, status="due" if due else "pending",
                          due_at=_utcnow() if due else None, baseline=baseline,
-                         authority_json=_authority_json(authority), request_json=_request_json(request),
+                         authority_json=_authority_json(authority), request_json=_request_json(request, session_id),
                          loop_k=loop_k, loop_n=loop_n)
         db.add(row)
         db.commit()
         wid = row.id
     finally:
         db.close()
+        _ADD_LOCK.release()
     from src.agent import autonomy
     autonomy.log(session_id, owner, "wakeup_added", ref=wid, by="server",
                  detail=f"{origin}{f' {loop_k}/{loop_n}' if loop_n else ''}: {note[:200]}")
     kick()
     return wid
+
+
+def prune(days: Optional[int] = None) -> int:
+    """Drop finished rows past their age; waiting and paused ones stay."""
+    from core.database import ChatWakeup
+    from src.constants import WAKEUP_KEEP_DAYS
+    cut = _utcnow() - timedelta(days=days or WAKEUP_KEEP_DAYS)
+    db = _db()
+    try:
+        n = db.query(ChatWakeup).filter(ChatWakeup.status.in_(("fired", "failed", "cancelled", "missed")),
+                                        ChatWakeup.created_at < cut).delete(synchronize_session=False)
+        db.commit()
+        return int(n or 0)
+    finally:
+        db.close()
+
+
+JOB_ORIGIN = "job"
+
+
+def add_job_result(session_id: str, owner: Any, job_id: str, *, note: str, result: str, authority: Any) -> str:
+    """A finished background job continues the chat with its output, once per job: the agent's own ``job:<id>``
+    wakeup carries it, else a row of the server's."""
+    from core.database import ChatWakeup
+    from src.agent import autonomy
+    db = _db()
+    try:
+        rows = db.query(ChatWakeup).filter(ChatWakeup.session_id == session_id, ChatWakeup.kind == "job",
+                                           ChatWakeup.arg == str(job_id)).all()
+        told = next((r.id for r in rows if r.baseline), None)
+        own = [r for r in rows if r.status in ("pending", "paused")]
+        if told is None and own:
+            told = own[0].id
+            for r in own:
+                r.baseline = result
+                if r.status == "pending":
+                    r.status, r.due_at = "due", _utcnow()
+            db.commit()
+    finally:
+        db.close()
+    if told is None:
+        told = add_server(session_id, owner, kind="job", origin=JOB_ORIGIN, arg=str(job_id), note=note,
+                          request=autonomy.last_sealed(session_id)[0], authority=authority, dedupe=False, due=True,
+                          baseline=result or "(no output)")
+    kick()
+    return told
 
 
 def cancel(session_id: str, owner: Any, wakeup_id: Optional[str] = None, *, by: str = "agent",
@@ -448,23 +550,29 @@ def cancel(session_id: str, owner: Any, wakeup_id: Optional[str] = None, *, by: 
     return out
 
 
+def goal_stopped(session_id: str, numbers: List[int]) -> None:
+    """The goal's helpers (``numbers``) stopped with it: no turn follows for their results, or for the runs its
+    pause held."""
+    from core.database import ChatWakeup as W
+    from sqlalchemy import and_, or_
+    from src.agent import subagents
+    done = [and_(W.kind == "helper", W.arg.in_([str(n) for n in numbers])),
+            and_(W.status == "paused", W.reason == CHAT_PAUSED_REASON, W.kind.in_(("turn_end", "helper_result")))]
+    if numbers and not [h for h in subagents.list_for_chat(session_id, live_only=True) if h["number"] not in numbers]:
+        done.append(W.kind.in_(("helper_result", "helpers")))
+    _move(_CANCELLABLE, {"status": "cancelled", "reason": "the goal was stopped"}, W.session_id == session_id,
+          or_(*done))
+
+
 def cancel_where(session_id: str, *, kind: Optional[str] = None, origin: Optional[str] = None,
                  reason: str = "") -> int:
     from core.database import ChatWakeup
-    db = _db()
-    try:
-        q = db.query(ChatWakeup).filter(ChatWakeup.session_id == session_id, ChatWakeup.status.in_(_CANCELLABLE))
-        if kind:
-            q = q.filter(ChatWakeup.kind == kind)
-        if origin:
-            q = q.filter(ChatWakeup.origin == origin)
-        rows = q.all()
-        for r in rows:
-            r.status, r.reason = "cancelled", reason or "cancelled"
-        db.commit()
-        n = len(rows)
-    finally:
-        db.close()
+    where = [ChatWakeup.session_id == session_id]
+    if kind:
+        where.append(ChatWakeup.kind == kind)
+    if origin:
+        where.append(ChatWakeup.origin == origin)
+    n = _move(_CANCELLABLE, {"status": "cancelled", "reason": reason or "cancelled"}, *where)
     if n:
         from src.agent import autonomy
         autonomy.log(session_id, None, "wakeup_cancelled", by="server", detail=f"{n}: {reason}")
@@ -496,14 +604,7 @@ def mark_fired(wakeup_id: str, *, errored: bool = False, stopped: bool = False) 
         _TURN_ERRORED[str(wakeup_id)] = True
         if len(_TURN_ERRORED) > 500:
             _TURN_ERRORED.clear()
-    db = _db()
-    try:
-        row = db.query(ChatWakeup).filter(ChatWakeup.id == wakeup_id).first()
-        if row is not None and row.status == "firing":
-            row.status = "fired"
-            db.commit()
-    finally:
-        db.close()
+    _move(("firing",), {"status": "fired"}, ChatWakeup.id == wakeup_id)
 
 
 def _held_filter(q, held: bool):
@@ -533,16 +634,7 @@ def list_paused(session_id: str, *, include_held: bool = False) -> List[Dict[str
 def pause_where(session_id: str, *, reason: str) -> int:
     """Archive / Trash: waiting rows hold (``paused`` with ``reason``), not cancelled. Returns held rows."""
     from core.database import ChatWakeup
-    db = _db()
-    try:
-        rows = db.query(ChatWakeup).filter(ChatWakeup.session_id == session_id,
-                                           ChatWakeup.status.in_(_QUEUED)).all()
-        for r in rows:
-            r.status, r.reason = "paused", reason
-        db.commit()
-        n = len(rows)
-    finally:
-        db.close()
+    n = _move(_QUEUED, {"status": "paused", "reason": reason}, ChatWakeup.session_id == session_id)
     if n:
         from src.agent import autonomy
         autonomy.log(session_id, None, "wakeup_held", by="server", detail=f"{n}: {reason}")
@@ -565,6 +657,7 @@ def unpause_where(session_id: str, *, reason: Any = None) -> int:
                 r.status, r.due_at, r.reason = "due", now, "restored"
             else:
                 r.status, r.reason = "pending", "restored"
+                r.due_at = r.due_at if r.kind == "time" else now
         db.commit()
         n = len(rows)
     finally:
@@ -576,14 +669,23 @@ def unpause_where(session_id: str, *, reason: Any = None) -> int:
     return n
 
 
+REVIEW_WAIT_REASON = "waiting for the progress review"
+CHAT_PAUSED_REASON = "the chat is paused"
+
+
 def unpause(session_id: str, *, user_turn: bool) -> int:
-    """Paused rows wait again (not archive / Trash-held ones). Returns re-waiting rows."""
+    """Paused rows wait again (not archive / Trash-held ones), a row that waited for its progress review fires now.
+    Returns re-waiting rows."""
     from core.database import ChatWakeup
     db = _db()
     try:
+        late = db.query(ChatWakeup).filter(ChatWakeup.session_id == session_id, ChatWakeup.status == "due",
+                                           ChatWakeup.reason == REVIEW_WAIT_REASON).all()
+        for r in late:
+            r.due_at, r.reason = _utcnow(), None
         rows = _held_filter(db.query(ChatWakeup).filter(ChatWakeup.session_id == session_id,
                                                         ChatWakeup.status == "paused"), False).all()
-        n = 0
+        n = len(late)
         for r in rows:
             if r.kind in ("turn_end", "helper_result"):
                 if user_turn:
@@ -592,6 +694,7 @@ def unpause(session_id: str, *, user_turn: bool) -> int:
                 r.status, r.due_at, r.reason = "due", _utcnow(), "resumed by you"
             else:
                 r.status, r.reason = "pending", "resumed"
+                r.due_at = r.due_at if r.kind == "time" else _utcnow()  # waits from now
             n += 1
         db.commit()
     finally:
@@ -661,17 +764,8 @@ _CANCELLED_AT: Dict[str, float] = {}
 def fire_turn_end(session_id: str, *, turn_id: Optional[str] = None) -> int:
     """Chat turn ended: its turn_end wakeups become due."""
     from core.database import ChatWakeup
-    db = _db()
-    try:
-        rows = db.query(ChatWakeup).filter(ChatWakeup.session_id == session_id, ChatWakeup.status == "pending",
-                                           ChatWakeup.kind == "turn_end").all()
-        for r in rows:
-            r.status = "due"
-            r.due_at = _utcnow()
-        db.commit()
-        n = len(rows)
-    finally:
-        db.close()
+    n = _move(("pending",), {"status": "due", "due_at": _utcnow()}, ChatWakeup.session_id == session_id,
+              ChatWakeup.kind == "turn_end")
     if n:
         kick()
     return n
@@ -680,17 +774,8 @@ def fire_turn_end(session_id: str, *, turn_id: Optional[str] = None) -> int:
 def trigger(session_id: str, kind: str, arg: Optional[str] = None) -> int:
     """Chat event (approval answered, helper finished): matching wakeups due."""
     from core.database import ChatWakeup
-    db = _db()
-    try:
-        q = db.query(ChatWakeup).filter(ChatWakeup.session_id == session_id, ChatWakeup.status == "pending",
-                                        ChatWakeup.kind == kind)
-        rows = [r for r in q.all() if arg is None or (r.arg or "") == str(arg)]
-        for r in rows:
-            r.status, r.due_at = "due", _utcnow()
-        db.commit()
-        n = len(rows)
-    finally:
-        db.close()
+    n = _move(("pending",), {"status": "due", "due_at": _utcnow()}, ChatWakeup.session_id == session_id,
+              ChatWakeup.kind == kind, *([] if arg is None else [ChatWakeup.arg == str(arg)]))
     if n:
         kick()
     return n
@@ -770,6 +855,8 @@ def trigger_data(kind: str, arg: Optional[str], baseline: Optional[str]) -> str:
                 return f"Event {info.get('event') or arg}: {info['data']}"[:TRIGGER_DATA_MAX_CHARS]
             return ""
         if kind == "job":
+            if baseline:
+                return str(baseline)
             from src.sandbox import bg_jobs
             rec = bg_jobs.peek(str(arg or "")) or {}
             if not rec:
@@ -870,6 +957,7 @@ class Continuation:
     loop_n: Optional[int] = None
     trigger_label: str = ""
     session_id: str = ""
+    owner: str = ""
     card: Dict[str, Any] = field(default_factory=dict)
 
     @property
@@ -883,21 +971,20 @@ class Continuation:
 
     def messages(self) -> List[Dict[str, Any]]:
         at = _local_clock(self.created_at) if self.created_at else "earlier"
-        if self.kind == "helper_result":
-            text = HELPER_FRAME.format(trigger="A helper you started finished",
-                                       status=loop_status(self.loop_k, self.loop_n))
+        if self.origin == "verify":
+            text = "[Wakeup] Server continuation: the plan check (frame follows)."
+        elif self.origin == "goal":
+            from src.agent.goals import FRAME as text
         else:
-            note = json.dumps(self.note, ensure_ascii=False)
-            trigger = "with the approved plan" if self.origin == "plan" else self.trigger
-            text = FRAME.format(trigger=trigger, at=at, note=note, status=loop_status(self.loop_k, self.loop_n))
-            if self.origin == "verify":
-                text = "[Wakeup] Server continuation: the plan check (frame follows)."
-            elif self.origin == "goal":
-                from src.agent.goals import FRAME as GOAL_FRAME
-                text = GOAL_FRAME
-            if self.origin in ("goal", "lead", "worker") and self.session_id:
-                from src.agent import lead
-                text = lead.frame_for(self.session_id, self.origin, self.note) or text
+            status = next_turn_status(self.session_id, self.owner, origin=self.origin, k=self.loop_k, n=self.loop_n)
+            if self.kind == "helper_result":
+                from src.agent.subagents import wake_text
+                text = HELPER_FRAME.format(trigger=wake_text(self.session_id), status=status)
+            elif self.origin == "agent":
+                text = FRAME.format(trigger=self.trigger, at=at, note=json.dumps(self.note, ensure_ascii=False),
+                                    status=status)
+            else:
+                text = SERVER_FRAME.format(note=self.note, status=status)
         out = [{"role": "system", "content": text, "metadata": {"wakeup": self.id}}]
         if self.trigger_data:
             from src.trust.prompt_security import untrusted_context_message
@@ -907,9 +994,10 @@ class Continuation:
 
     def tool_ceiling(self, owner: Any) -> Optional[Tuple[frozenset, bool]]:
         """(tool names, MCP off) sealed turn allows, or None if unsealed. Route withholds the rest so request_tools
-        never exceeds seal.
+        never exceeds seal. What only Ask / Plan refused stays listed, as in the turn before (prompt cache); the
+        authority refuses it.
         """
-        from src.tools.runtime.authority import RequestAuthority, drop_turn_local, runnable_tools
+        from src.tools.runtime.authority import RequestAuthority, drop_turn_local, mode_refused, runnable_tools
         from src.constants import TURN_LOCAL_TOOLS
         if not self.authority_json:
             return None
@@ -922,14 +1010,14 @@ class Continuation:
         sealed = drop_turn_local(sealed)
         if sealed.block_all:
             return frozenset(), True
-        return frozenset(runnable_tools(sealed) | TURN_LOCAL_TOOLS), bool(sealed.disable_mcp)
+        return frozenset(runnable_tools(sealed) | mode_refused(sealed) | TURN_LOCAL_TOOLS), bool(sealed.disable_mcp)
 
     def seal(self, fresh):
         """Turn authority: chat's current ∩ scheduling turn's. File roots intersected; never a root scheduling turn
         lacked.
         """
         from dataclasses import replace
-        from src.tools.runtime.authority import RequestAuthority, drop_turn_local
+        from src.tools.runtime.authority import RequestAuthority, drop_turn_local, reattach
         from src.tools.runtime.resources import intersect_roots
         if not self.authority_json:
             return fresh
@@ -938,7 +1026,7 @@ class Continuation:
         except Exception:
             logger.warning("wakeup %s: sealed authority unreadable; the turn gets no tool grants", self.id)
             return RequestAuthority.empty(owner=fresh.owner, session_id=fresh.session_id, workspace=fresh.workspace)
-        sealed = drop_turn_local(sealed, fresh)
+        sealed = reattach(drop_turn_local(sealed, fresh))
         if (sealed.owner, sealed.session_id, sealed.workspace) == (fresh.owner, fresh.session_id, fresh.workspace):
             return fresh.intersect(sealed)
         if sealed.owner != fresh.owner:
@@ -986,7 +1074,7 @@ def claim_for_request(request: Any, *, session_id: str, owner: Any, wakeup_id: s
                             request=req if isinstance(req, dict) else {}, created_at=row.created_at,
                             trigger_data=data, tainted=bool(data) and not _label_trusted(label),
                             trigger_label=label, user_gen=user_generation(session_id),
-                            loop_k=row.loop_k, loop_n=row.loop_n, session_id=str(session_id),
+                            loop_k=row.loop_k, loop_n=row.loop_n, session_id=str(session_id), owner=row.owner or "",
                             card=_card_of(row))
     finally:
         db.close()
@@ -1058,6 +1146,11 @@ def bind_app(app) -> None:
     _APP = app
 
 
+def app_loop() -> Optional[asyncio.AbstractEventLoop]:
+    """The loop background work runs in; None before start."""
+    return _LOOP if _LOOP is not None and not _LOOP.is_closed() else None
+
+
 def kick() -> None:
     if _KICK is not None:
         try:
@@ -1086,6 +1179,11 @@ def start() -> Optional[asyncio.Task]:
     except Exception:
         logger.warning("wakeup recovery failed", exc_info=True)
     try:
+        from src.chat import open_turns
+        open_turns.recover()
+    except Exception:
+        logger.warning("cut turns not shown", exc_info=True)
+    try:
         from src.agent import autonomy
         autonomy.pause_after_restart()
     except Exception:
@@ -1103,6 +1201,9 @@ async def stop() -> None:
         except (asyncio.CancelledError, Exception):
             pass
     _RUNNER = None
+    # a turn cut off by the shutdown keeps its row ``firing``: the next start finds it
+    for task in list(_TASKS):
+        task.cancel()
 
 
 def recover(now: Optional[datetime] = None) -> Dict[str, int]:
@@ -1110,12 +1211,16 @@ def recover(now: Optional[datetime] = None) -> Dict[str, int]:
     from core.database import ChatWakeup
     now = now or _utcnow()
     catchup = max(0, setting_int("automation_catchup_max_minutes"))
-    out = {"paused": 0, "failed": 0, "missed": 0}
+    out, missed = {"paused": 0, "failed": 0, "missed": 0}, []
     db = _db()
     try:
+        for row in db.query(ChatWakeup).filter(ChatWakeup.status.in_(("firing", *_QUEUED, "paused"))).all():
+            if loads_or(row.request_json, {}).get(private_chats.FIELD):
+                row.status, row.reason = "cancelled", "its Nobody chat ended with the restart"
+        db.flush()
         for row in db.query(ChatWakeup).filter(ChatWakeup.status == "firing").all():
-            if int(row.attempts or 0) >= 2:
-                row.status, row.reason = "failed", "interrupted by a restart twice"
+            if int(row.attempts or 0) >= _tries(row.kind, row.baseline):
+                row.status, row.reason = "failed", f"interrupted by a restart, try {int(row.attempts)}"
                 out["failed"] += 1
             else:
                 row.status, row.reason = "paused", "its turn was cut off by a restart"
@@ -1127,11 +1232,45 @@ def recover(now: Optional[datetime] = None) -> Dict[str, int]:
         for row in db.query(ChatWakeup).filter(ChatWakeup.status == "pending", ChatWakeup.kind == "time").all():
             if row.due_at and row.due_at < now - timedelta(minutes=catchup):
                 row.status, row.reason = "missed", "Outis was not running at that time"
-                out["missed"] += 1
+                missed.append(row)
+        out["missed"] = len(missed)
         db.commit()
+        for row in missed:
+            _tell_missed(row, "did not fire: Outis was not running then")
     finally:
         db.close()
+    out["results"] = _tell_results(now)
     return out
+
+
+def _tell_results(now: datetime) -> int:
+    """A helper ended and Outis went down before its wakeup was written: the result waits for Continue as others."""
+    from core.database import ChatHelper, ChatWakeup
+    from src.agent import autonomy, subagents
+    from src.constants import WAKEUP_KEEP_DAYS
+    chats: Dict[str, Any] = {}
+    with contextlib.closing(_db()) as db:
+        # older wakeup rows are pruned, so nothing is known about older ends
+        for h in db.query(ChatHelper).filter(ChatHelper.status.in_(subagents.TERMINAL), ChatHelper.delivered.is_(False),
+                                             ChatHelper.finished_at >= now - timedelta(days=WAKEUP_KEEP_DAYS)).all():
+            if h.status == "interrupted" or h.session_id in chats:
+                continue
+            told = db.query(ChatWakeup.id).filter(
+                ChatWakeup.session_id == h.session_id, ChatWakeup.kind.in_(("helper_result", "helper", "helpers")),
+                or_(ChatWakeup.status.in_((*_QUEUED, "paused")), ChatWakeup.created_at >= h.finished_at,
+                    ChatWakeup.fired_at >= h.finished_at)).first()
+            if told is None:
+                authority = (loads_or(h.run_state, None) or {}).get("authority")
+                chats[h.session_id] = (h.owner, json.dumps(authority) if authority else None)
+    n = 0
+    for sid, (owner, authority) in chats.items():
+        if autonomy.chat_usable(sid):
+            continue
+        request, sealed = last_sealed(sid)
+        wid = add_server(sid, owner, kind="helper_result", origin="helper", note=subagents.WAKE_NOTE,
+                         request=request or {}, authority=sealed or authority)
+        n += _move(_QUEUED, {"status": "paused", "reason": "paused after a restart"}, ChatWakeup.id == wid)
+    return n
 
 
 async def _loop() -> None:
@@ -1150,50 +1289,55 @@ async def _loop() -> None:
         _KICK.clear()
 
 
+_CAN_EXPIRE = ("helpers", "helper", "job", "file", "approval", "event")  # what they wait for may never come
+
+
 def _due_rows(now: datetime) -> List[Any]:
     from core.database import ChatWakeup
     from src.constants import WAKEUP_MAX_DELAY_DAYS
-    db = _db()
-    try:
-        rows = db.query(ChatWakeup).filter(ChatWakeup.status.in_(("pending", "due"))).all()
-        due = []
-        for r in rows:
-            if r.created_at and r.created_at < now - timedelta(days=WAKEUP_MAX_DELAY_DAYS):
-                r.status, r.reason = "missed", "waited too long"
-                continue
-            if r.status == "due":
-                if r.due_at is None or r.due_at <= now:
-                    due.append(r)
-                continue
-            if r.kind == "time" and r.due_at and r.due_at <= now:
-                r.status = "due"
-                due.append(r)
-            elif r.kind in ("helpers", "helper", "helper_result") and _helpers_done(r):
-                r.status, r.due_at = "due", now
-                due.append(r)
-            elif r.kind == "job" and _job_done(r.arg):
-                r.status, r.due_at = "due", now
-                due.append(r)
-            elif r.kind == "file" and _file_changed(r):
-                r.status, r.due_at = "due", now
-                due.append(r)
-        out = [{"id": r.id, "session_id": r.session_id, "kind": r.kind, "at": r.due_at or r.created_at or now}
-               for r in due]
-        db.commit()
-        return out
-    finally:
-        db.close()
+    with contextlib.closing(_db()) as db:
+        rows = db.query(ChatWakeup).filter(ChatWakeup.status.in_(_QUEUED)).all()
+        db.expunge_all()
+    out, missed = [], []
+    for r in rows:
+        if r.status == "due":
+            if r.due_at is None or r.due_at <= now:
+                out.append(r)
+            continue
+        hit = (r.due_at is not None and r.due_at <= now if r.kind == "time" else
+               _helpers_done(r) if r.kind in ("helpers", "helper", "helper_result") else
+               _job_done(r.arg) if r.kind == "job" else
+               _file_changed(r) if r.kind == "file" else False)
+        if hit:
+            at = r.due_at if r.kind == "time" else now
+            if _move(("pending",), {"status": "due", "due_at": at}, ChatWakeup.id == r.id):
+                r.due_at = at
+                out.append(r)
+        elif (r.kind in _CAN_EXPIRE
+              and max(r.created_at or now, r.due_at or r.created_at or now) < now - timedelta(days=WAKEUP_MAX_DELAY_DAYS)
+              and _move(("pending",), {"status": "missed", "reason": "waited too long"}, ChatWakeup.id == r.id)):
+            missed.append(r)
+    for r in missed:
+        _tell_missed(r, f"waited {WAKEUP_MAX_DELAY_DAYS} days in vain and is off")
+    return [{"id": r.id, "session_id": r.session_id, "kind": r.kind, "at": r.due_at or r.created_at or now}
+            for r in out]
+
+
+def _tell_missed(row, what: str) -> None:
+    from src.agent import autonomy
+    when = describe(row.kind, row.arg, row.due_at)
+    autonomy.log(row.session_id, row.owner, "wakeup_missed", ref=row.id, by="server", detail=f"{when}: {what}")
+    autonomy.chat_notice(row.session_id, f"The wakeup {when} {what}. Its note: {row.note or '-'}", kind="wakeup_missed")
 
 
 def _helpers_done(row) -> bool:
     from src.agent import subagents
     if row.kind == "helper":
         h = subagents.get_by_number(row.session_id, int(row.arg or 0))
-        return h is None or h["status"] in subagents.TERMINAL
-    live = subagents.list_for_chat(row.session_id, live_only=True, limit=50)
+        return h is None or h["status"] in (*subagents.TERMINAL, "paused")
     if row.kind == "helper_result":
-        return not live and subagents.undelivered(row.session_id)
-    return not live
+        return subagents.undelivered(row.session_id) and not subagents.reports_wait(row.session_id, row.owner)
+    return not subagents.any_working(row.session_id)
 
 
 def _job_done(job_id: Optional[str]) -> bool:
@@ -1229,34 +1373,22 @@ async def tick() -> int:
     except Exception:
         logger.debug("approval card timeout sweep failed", exc_info=True)
     try:
-        from src.agent import lead
-        await asyncio.to_thread(lead.report_sweep)
-        await asyncio.to_thread(lead.wait_sweep)
-        await asyncio.to_thread(lead.host_sweep)
-        await asyncio.to_thread(lead.time_sweep)
+        from src.agent import autonomy
+        await autonomy.host_sweep()
     except Exception:
-        logger.debug("lead report sweep failed", exc_info=True)
+        logger.debug("model host sweep failed", exc_info=True)
+    from src.data import maintenance as data_maintenance
+    if data_maintenance.active():
+        return 0
     rows = await asyncio.to_thread(_due_rows, _utcnow())
     started = 0
     seen = set()
-    first = {}
-    try:
-        from src.agent import lead
-        first = await asyncio.to_thread(lead.lead_first, sorted({r["session_id"] for r in rows}))
-    except Exception:
-        logger.debug("lead priority not read", exc_info=True)
     from core import app_pause
-    for row in sorted(rows, key=lambda r: (first.get(r["session_id"], 1), r["at"])):
+    for row in sorted(rows, key=lambda r: r["at"]):
         if row["session_id"] in seen or row["session_id"] in _FIRING:
             continue
         if app_pause.blocks(row["session_id"]):
             continue
-        try:
-            from src.agent import lead
-            if await lead.hold_for_lead(row["session_id"]):
-                continue
-        except Exception:
-            logger.debug("lead hold check failed", exc_info=True)
         seen.add(row["session_id"])
         if row.get("kind") == "time":
             from src.agent import chat_queue
@@ -1290,12 +1422,6 @@ def _spawn_fire(wakeup_id: str, session_id: str) -> bool:
             return False
     except Exception:
         pass
-    try:
-        from src.sandbox import bg_monitor
-        if bg_monitor.is_following_up(session_id):
-            return False
-    except Exception:
-        pass
     _FIRING.add(session_id)
     from core.off_loop import spawn
     spawn(_fire(wakeup_id, session_id), keep=_TASKS, context=contextvars.Context())
@@ -1310,17 +1436,10 @@ async def _fire(wakeup_id: str, session_id: str) -> str:
         kick()
 
 
-def _set(wakeup_id: str, **values) -> None:
+def _set(wakeup_id: str, *expect: str, **values) -> bool:
+    """False: the row left the ``expect`` statuses meanwhile (cancelled, paused) and stays as it is."""
     from core.database import ChatWakeup
-    db = _db()
-    try:
-        row = db.query(ChatWakeup).filter(ChatWakeup.id == wakeup_id).first()
-        if row is not None:
-            for k, v in values.items():
-                setattr(row, k, v)
-            db.commit()
-    finally:
-        db.close()
+    return bool(_move(expect, values, ChatWakeup.id == wakeup_id))
 
 
 def _note_wakeup_delay(session_id: str, due_at: Optional[datetime]) -> None:
@@ -1335,6 +1454,11 @@ def _note_wakeup_delay(session_id: str, due_at: Optional[datetime]) -> None:
         logger.debug("wakeup delay not recorded", exc_info=True)
 
 
+def _end(wakeup_id: str, expect: str, status: str, reason: str) -> str:
+    _set(wakeup_id, expect, status=status, reason=reason)
+    return _status(wakeup_id)
+
+
 async def fire(wakeup_id: str) -> str:
     """Run one due wakeup as continuation turn. Returns new status."""
     from core.database import ChatWakeup
@@ -1345,7 +1469,7 @@ async def fire(wakeup_id: str) -> str:
         if row is None or row.status != "due":
             return getattr(row, "status", "gone")
         session_id, owner = row.session_id, row.owner or autonomy.chat_owner(row.session_id)
-        kind, request_json, origin = row.kind, row.request_json, row.origin
+        kind, request_json, origin, baseline = row.kind, row.request_json, row.origin, row.baseline
         _note_wakeup_delay(session_id, row.due_at)
         sealed_authority = row.authority_json
         attempts = int(row.attempts or 0)
@@ -1353,46 +1477,39 @@ async def fire(wakeup_id: str) -> str:
         db.close()
     why = autonomy.chat_usable(session_id)
     if not why and autonomy.paused(session_id):
+        if autonomy.state(session_id)["pause"] or (kind == "job" and baseline):
+            return _end(wakeup_id, "due", "paused", CHAT_PAUSED_REASON)
         why = "you stopped background work in this chat"
     if not why and kind == "helper_result":
         from src.agent import subagents
-        if not subagents.undelivered(session_id):
-            _set(wakeup_id, status="cancelled", reason="the results were already delivered")
-            return "cancelled"
-    if not why:
-        from src.agent import lead
-        why = lead.before_fire(session_id, owner, origin or "")
-    if not why and origin in ("goal", "lead", "worker"):
+        # its own turn failed after it read them: that turn is done again
+        if not attempts and not subagents.undelivered(session_id):
+            status = _end(wakeup_id, "due", "cancelled", "the results were already delivered")
+            autonomy.carry_on(session_id, owner)
+            return status
+    if not why and origin == "goal":
         from src.agent import goals
         why = goals.before_fire(session_id, owner)
-    from src.agent.lead import HOLD as _lead_hold
-    from src.constants import LEAD_WAIT_HOLD
-    if why and why in (_lead_hold, LEAD_WAIT_HOLD):
-        _set(wakeup_id, status="paused", reason=why)
-        return "paused"
     if autonomy.held(why):
-        _set(wakeup_id, status="paused", reason=why)
-        return "paused"
+        return _end(wakeup_id, "due", "paused", why)
     if why:
-        _set(wakeup_id, status="cancelled", reason=why)
+        if not _set(wakeup_id, "due", status="cancelled", reason=why):
+            return _status(wakeup_id)
         autonomy.log(session_id, owner, "wakeup_cancelled", ref=wakeup_id, by="server", detail=why)
         _check_dropped(origin, session_id, owner)
         return "cancelled"
-    budgeted = origin not in ("goal", "lead", "worker")
-    ok = autonomy.take_budget(session_id, owner, "wakeup")[0] if budgeted else True
-    if not ok:
-        _set(wakeup_id, status="cancelled", reason="today's wakeup budget is used up")
-        autonomy.log(session_id, owner, "wakeup_cancelled", ref=wakeup_id, by="server", detail="budget")
-        _check_dropped(origin, session_id, owner)
-        cancel_where(session_id, reason="today's wakeup budget is used up")
-        autonomy.chat_notice(session_id, "Background work ended: this chat used today's wakeups "
-                                         "(Settings > Agent Tools > Long runs). Write to continue.")
-        autonomy.notify(session_id, owner, f"Wakeups used up in {autonomy.chat_title(session_id)}",
-                        "The chat's daily wakeup budget is reached; background work ended.")
-        from src.agent import goals
-        goals.arm(session_id, owner, request=_request_of(request_json), authority=sealed_authority)
-        return "cancelled"
-    _set(wakeup_id, status="firing", fired_at=_utcnow(), attempts=attempts + 1)
+    held = await autonomy.review_runs(session_id, owner)
+    if _status(wakeup_id) != "due":
+        return _status(wakeup_id)
+    if held == "wait":
+        _set(wakeup_id, "due", due_at=_utcnow() + timedelta(seconds=autonomy.review_retry_seconds(session_id)),
+             reason=REVIEW_WAIT_REASON)
+        return _status(wakeup_id)
+    if held or autonomy.paused(session_id):
+        return _end(wakeup_id, "due", "paused", CHAT_PAUSED_REASON)
+    if not _set(wakeup_id, "due", status="firing", fired_at=_utcnow(), attempts=attempts + 1):
+        return _status(wakeup_id)
+    autonomy.count_run(session_id, owner)
     try:
         status, stream_errored = await _post(session_id, owner, wakeup_id, request_json)
     except Exception as exc:
@@ -1401,19 +1518,17 @@ async def fire(wakeup_id: str) -> str:
     from src.constants import WAKEUP_BUSY_RETRY_SECONDS, WAKEUP_RETRY_SECONDS
     current = _status(wakeup_id)
     if status in (403, 409):
-        if budgeted:
-            autonomy.refund_budget(session_id, owner, "wakeup")
+        autonomy.count_run(session_id, owner, -1)
         if current == "firing":
             if status == 409:
-                _set(wakeup_id, status="due", attempts=attempts,
+                _set(wakeup_id, "firing", status="due", attempts=attempts,
                      due_at=_utcnow() + timedelta(seconds=WAKEUP_BUSY_RETRY_SECONDS),
                      reason="the chat was busy; after its turn")
-                return "due"
-            _set(wakeup_id, status="failed", reason="the continuation was refused (HTTP 403)")
-            if origin in ("goal", "lead", "worker"):
-                from src.agent import goals, lead
-                if not lead.turn_failed(session_id, owner, "its continuation was refused (HTTP 403)", refused=True):
-                    goals.finish(session_id, owner, "stopped", "its continuation was refused (HTTP 403)")
+                return _status(wakeup_id)
+            _set(wakeup_id, "firing", status="failed", reason="the continuation was refused (HTTP 403)")
+            if origin in ("goal", GUIDED_RUN_ORIGIN):
+                from src.agent import goals
+                goals.finish(session_id, owner, "stopped", "its continuation was refused (HTTP 403)")
             return "failed"
         return current
     if _TURN_STOPPED.pop(wakeup_id, False):
@@ -1423,34 +1538,42 @@ async def fire(wakeup_id: str) -> str:
     autonomy.log(session_id, owner, "wakeup_fired", ref=wakeup_id, by="server", detail=f"{kind}/{origin}")
     errored = bool(_TURN_ERRORED.pop(wakeup_id, False) or stream_errored)
     if 200 <= status < 300 and not errored:
-        if current == "firing":
-            _set(wakeup_id, status="fired")
-        return "fired"
+        autonomy.goal_turn_went_well(session_id)
+        _set(wakeup_id, "firing", status="fired")
+        return _status(wakeup_id)
     if current not in ("firing", "fired"):
         return current
     why_text = f"the turn could not start (HTTP {status})" if not 200 <= status < 300 else "the turn ended in an error"
-    if attempts + 1 < 2:
-        _set(wakeup_id, status="due", due_at=_utcnow() + timedelta(seconds=WAKEUP_RETRY_SECONDS),
+    if attempts + 1 < TRIES:
+        _set(wakeup_id, "firing", "fired", status="due", due_at=_utcnow() + timedelta(seconds=WAKEUP_RETRY_SECONDS),
              reason=f"{why_text}; trying once more")
-        return "due"
-    _set(wakeup_id, status="failed", reason=why_text)
+        return _status(wakeup_id)
+    if not _set(wakeup_id, "firing", "fired", **_after_failures(kind, baseline, attempts + 1, why_text)):
+        return _status(wakeup_id)
     autonomy.log(session_id, owner, "wakeup_failed", ref=wakeup_id, by="server", detail=why_text)
-    if origin in ("goal", "lead", "worker"):
-        from src.agent import goals, lead  # Nothing would continue it
-        if not lead.turn_failed(session_id, owner, f"its turn failed twice ({why_text})"):
-            goals.finish(session_id, owner, "stopped", f"its turn failed twice ({why_text})")
-        return "failed"
-    autonomy.notify(session_id, owner, f"A wakeup failed in {autonomy.chat_title(session_id)}",
-                    f"The continuation failed twice ({why_text}).")
-    return "failed"
+    if await autonomy.pause_failing_goal(session_id, owner, why_text):
+        return _status(wakeup_id)
+    if attempts + 1 == TRIES:
+        autonomy.notify(session_id, owner, f"A wakeup failed in {autonomy.chat_title(session_id)}",
+                        f"The continuation failed twice ({why_text}).")
+    return _status(wakeup_id)
 
 
-def _request_of(request_json: Optional[str]) -> Optional[dict]:
-    try:
-        data = loads_or(request_json, {})
-    except ValueError:
-        return None
-    return data if isinstance(data, dict) else None
+TRIES = 2
+
+
+def _tries(kind: str, baseline: Any) -> int:
+    """How often a turn is tried. A background job's output is not lost to a failing model or restarts."""
+    from src.constants import JOB_RESULT_TRIES
+    return JOB_RESULT_TRIES if kind == "job" and baseline else TRIES
+
+
+def _after_failures(kind: str, baseline: Any, tries: int, why: str) -> dict:
+    from src.constants import GOAL_FAILED_RETRY_MAX_SECONDS, GOAL_FAILED_RETRY_SECONDS
+    if tries >= _tries(kind, baseline):
+        return {"status": "failed", "reason": why}
+    wait = min(GOAL_FAILED_RETRY_SECONDS * 2 ** max(tries - 2, 0), GOAL_FAILED_RETRY_MAX_SECONDS)
+    return {"status": "due", "due_at": _utcnow() + timedelta(seconds=wait), "reason": f"{why}; tried again later"}
 
 
 def _check_dropped(origin: Any, session_id: str, owner: Any) -> None:

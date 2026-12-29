@@ -1,0 +1,374 @@
+{
+ "name": "Patient monitor",
+ "kind": "object",
+ "colours": {
+  "casing": "#d3dade",
+  "screen": "#4a5763",
+  "ecg": "#82cf93",
+  "pulse": "#dcc05a",
+  "breath": "#8fbfdf",
+  "heart": "#cf5550",
+  "metal": "#b7bfc7",
+  "button": "#6d929d",
+  "line": "#35424a"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0.0,
+    0.0
+   ],
+   "shapes": [
+    {
+     "shape": "line",
+     "points": [
+      [
+       -43.199999999999996,
+       -44
+      ],
+      [
+       -42.199999999999996,
+       -19.0
+      ],
+      [
+       -23.04,
+       -2.25
+      ],
+      [
+       -3.88,
+       -19.0
+      ],
+      [
+       -2.88,
+       -44
+      ]
+     ],
+     "stroke": "$button",
+     "width": 4.5,
+     "smooth": true
+    },
+    {
+     "shape": "line",
+     "points": [
+      [
+       11.52,
+       -44
+      ],
+      [
+       12.52,
+       -19.0
+      ],
+      [
+       27.36,
+       -11
+      ],
+      [
+       42.199999999999996,
+       -19.0
+      ],
+      [
+       43.199999999999996,
+       -44
+      ]
+     ],
+     "stroke": "$heart",
+     "width": 4.5,
+     "smooth": true
+    },
+    {
+     "shape": "rect",
+     "x": -31.68,
+     "y": -149,
+     "w": 63.36,
+     "h": 22,
+     "r": 0.44,
+     "fill": "$metal"
+    },
+    {
+     "shape": "rect",
+     "x": -72.0,
+     "y": -136,
+     "w": 144,
+     "h": 98,
+     "r": 1.96,
+     "fill": "$casing"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       65.14,
+       -129.14
+      ],
+      [
+       72.0,
+       -136
+      ],
+      [
+       72.0,
+       -38
+      ],
+      [
+       -72.0,
+       -38
+      ],
+      [
+       -65.14,
+       -44.86
+      ],
+      [
+       65.14,
+       -44.86
+      ]
+     ],
+     "fill": "$casing.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -64.0,
+     "y": -128,
+     "w": 110,
+     "h": 82,
+     "r": 3,
+     "fill": "$screen"
+    },
+    {
+     "shape": "circle",
+     "cx": 59.0,
+     "cy": -113.24,
+     "r": 5.2,
+     "fill": "$heart"
+    },
+    {
+     "shape": "circle",
+     "cx": 59.0,
+     "cy": -88.64,
+     "r": 5.2,
+     "fill": "$button"
+    },
+    {
+     "shape": "circle",
+     "cx": 59.0,
+     "cy": -64.03999999999999,
+     "r": 5.2,
+     "fill": "$button"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  },
+  {
+   "id": "trace",
+   "joint": [
+    0.0,
+    -87.0
+   ],
+   "shapes": [
+    {
+     "shape": "line",
+     "points": [
+      [
+       -56.0,
+       -100.94
+      ],
+      [
+       -39.28,
+       -100.94
+      ],
+      [
+       -33.2,
+       -105.94
+      ],
+      [
+       -27.12,
+       -96.94
+      ],
+      [
+       -19.520000000000003,
+       -116.94
+      ],
+      [
+       -10.399999999999999,
+       -86.94
+      ],
+      [
+       -4.319999999999993,
+       -100.94
+      ],
+      [
+       20.0,
+       -100.94
+      ]
+     ],
+     "stroke": "$ecg",
+     "width": 3.6,
+     "smooth": false
+    },
+    {
+     "shape": "line",
+     "points": [
+      [
+       -56.0,
+       -71.69999999999999
+      ],
+      [
+       -45.36,
+       -80.69999999999999
+      ],
+      [
+       -33.2,
+       -71.69999999999999
+      ],
+      [
+       -18.0,
+       -71.69999999999999
+      ],
+      [
+       -7.359999999999999,
+       -80.69999999999999
+      ],
+      [
+       4.800000000000004,
+       -71.69999999999999
+      ],
+      [
+       20.0,
+       -71.69999999999999
+      ]
+     ],
+     "stroke": "$pulse",
+     "width": 3.06,
+     "smooth": true
+    },
+    {
+     "shape": "line",
+     "points": [
+      [
+       -56.0,
+       -54.66
+      ],
+      [
+       -37.0,
+       -60.66
+      ],
+      [
+       -18.0,
+       -54.66
+      ],
+      [
+       1.0,
+       -60.66
+      ],
+      [
+       20.0,
+       -54.66
+      ]
+     ],
+     "stroke": "$breath",
+     "width": 3.06,
+     "smooth": true
+    },
+    {
+     "shape": "path",
+     "d": "M 32.0 -98.36 L 24.5 -106.61 C 22.25 -112.61 29.75 -114.86 32.0 -108.86 C 34.25 -114.86 41.75 -112.61 39.5 -106.61 Z",
+     "fill": "$heart",
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       25.0,
+       -79.80000000000001
+      ],
+      [
+       39.0,
+       -79.80000000000001
+      ],
+      [
+       39.0,
+       -73.80000000000001
+      ],
+      [
+       25.0,
+       -73.80000000000001
+      ]
+     ],
+     "fill": "$pulse",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       25.0,
+       -61.760000000000005
+      ],
+      [
+       39.0,
+       -61.760000000000005
+      ],
+      [
+       39.0,
+       -55.760000000000005
+      ],
+      [
+       25.0,
+       -55.760000000000005
+      ]
+     ],
+     "fill": "$breath",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": 1
+  }
+ ],
+ "units": 2,
+ "line": {
+  "colour": "$line",
+  "width": 2
+ },
+ "asset": {
+  "style": "professional",
+  "id": "patient_monitor",
+  "name": "patient monitor",
+  "group": "objects",
+  "subgroup": "medical",
+  "tags": [
+   "patient monitor",
+   "heart monitor",
+   "ecg",
+   "vital signs",
+   "hospital",
+   "medical",
+   "screen",
+   "fixture"
+  ],
+  "kind": "object",
+  "template": "object_rigid",
+  "size_cm": {
+   "h": 60,
+   "w": 62,
+   "d": 18
+  },
+  "drawn": "front",
+  "main": "casing",
+  "tier": 2,
+  "aliases": [
+   "heart monitor",
+   "vital signs monitor",
+   "ecg monitor"
+  ]
+ },
+ "views": {
+  "front": {}
+ },
+ "description": "Professional patient monitor seen front-on: a light grey casing on a wall rail, a dark screen with a green heart trace, a yellow and a blue wave and a red heart, two sensor leads hanging below. Room fixture: hangs on a wall over a bed."
+}

@@ -163,11 +163,11 @@ def build_report(db, owner: Optional[str], *, now: Optional[datetime] = None,
                  days: int = AUTOMATION_AUDIT_WINDOW_DAYS, quiet_runs: int = AUTOMATION_AUDIT_QUIET_RUNS) -> dict:
     from core.database import Automation, AutomationRun
     from src.automations.scheduler import (_resolve_automation_timezone, automation_timezone_for,
-                                          default_automation_timezone, is_quiet_run)
+                                          default_automation_timezone, is_quiet_run, listed)
     now = _naive(now) or _utcnow()
     since = now - timedelta(days=days)
-    automations = _owner_filter(db.query(Automation), Automation.owner, owner) \
-        .order_by(Automation.name.asc()).all()
+    automations = listed(_owner_filter(db.query(Automation), Automation.owner, owner)
+                         .order_by(Automation.name.asc()).all())
     try:
         from src.automations import incidents as automation_incidents
         incidents = automation_incidents.open_incidents()

@@ -1,7 +1,7 @@
 ---
 area: entities
 title: Entities
-size_goal_exceeded: "The Tidy and Review… verbs (U10, 2026-11-17) added on top of a page already at the goal; every other line holds a fact a shorter text would lose."
+size_goal_exceeded: "every line holds a fact a shorter text would lose."
 summary: "Map of your world: people, organisations, groups, places, services, online identities, vehicles, devices, domains, pets; fields, facts, relations, links, @ mentions, auto-extraction, vCard/JSON. Things, works, topics are wiki pages."
 ---
 # Entities
@@ -25,7 +25,7 @@ Map of your world: people, organisations, groups, places, services, online ident
 - Middle: title and count, **+ New entity**, Search, Select, **Review…**, **Tidy** (`entities_tidy`: harvest wiki pages, update timelines), `...` (exports, import, Phone contacts (CardDAV)).
 - Right: the entity, tabs **Details**, **Timeline**, **History**. Reopens on the view and tab you last used.
 - Elsewhere: Entities row in the Notes editor and the Tasks detail panel; `@` picker in the chat composer and notes; entity chips in chat; Ctrl+K finds entities.
-- Made or changed by extraction / Fold since you last looked: **New** / **Changed** chip, a **New** filter, "N new since 14:05 · Mark all seen" (Undo). Opening clears it. Phone app: same badges.
+- Made or changed by extraction / Fold since you last looked: **New** / **Changed** chip, a **New** filter, "N new since 14:05 · Mark all read" (Undo). Opening clears it. Phone app: same badges.
 
 ## What you can do
 
@@ -99,7 +99,7 @@ Map of your world: people, organisations, groups, places, services, online ident
 
 - With `entity_extraction` on, the background memory pass (after every 4 new chat messages) also lists the named entities talked about, in the same model call. Things, works, topics, projects and events are never extracted; a place only when named, an online identity only when the handle is written; an unclear kind is a question.
 - Exact name / alias match: facts added to it (a fact it already holds, also reworded: same numbers, no other negation, is not added again; facts you type are compared as text only). Several matches: resolver picks by context, else a new entity. Near match only: new entity marked as possible duplicate (Merge offered). One notification per run.
-- Needs Auto-extract memories on too ([[Manual/Memory#Auto-extraction]]); never in incognito or chats with Memory extraction off.
+- Needs Auto-extract memories on too ([[Manual/Memory#Auto-extraction]]); never in Nobody mode or chats with Memory extraction off.
 - Tasks and notes: scanned when saved (text 20+ chars, changed, once per 5 min per item, max 20 scans per hour).
 - Outis's own feature names (Lookout, Automations, Research, ...) never become entities.
 - Wiki pages win: a name a wiki page already has (its file name, title or alias, in any folder, any case) never gets a new entity. An entity extraction made with that name goes to the Trash (Restore there) when the page is written or renamed, on the next extraction, and at the next Organise harvest. The harvest report lists each one. Entities you or the assistant made on purpose stay.

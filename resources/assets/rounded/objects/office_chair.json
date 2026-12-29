@@ -1,0 +1,248 @@
+{
+ "name": "Office chair",
+ "kind": "object",
+ "colours": {
+  "cloth": "#3f8fd2",
+  "frame": "#6b7785",
+  "metal": "#b8c2cc",
+  "line": "#2b333c"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0.0,
+    0.0
+   ],
+   "shapes": [
+    {
+     "shape": "capsule",
+     "a": [
+      0,
+      -22.0
+     ],
+     "b": [
+      -40,
+      -15.0
+     ],
+     "r": 4.0,
+     "r2": 3.2,
+     "fill": "$frame"
+    },
+    {
+     "shape": "capsule",
+     "a": [
+      0,
+      -22.0
+     ],
+     "b": [
+      40,
+      -15.0
+     ],
+     "r": 4.0,
+     "r2": 3.2,
+     "fill": "$frame"
+    },
+    {
+     "shape": "capsule",
+     "a": [
+      0,
+      -22.0
+     ],
+     "b": [
+      -20.0,
+      -15.0
+     ],
+     "r": 4.0,
+     "r2": 3.2,
+     "fill": "$frame"
+    },
+    {
+     "shape": "capsule",
+     "a": [
+      0,
+      -22.0
+     ],
+     "b": [
+      20.0,
+      -15.0
+     ],
+     "r": 4.0,
+     "r2": 3.2,
+     "fill": "$frame"
+    },
+    {
+     "shape": "circle",
+     "cx": -40,
+     "cy": -7.5,
+     "r": 7.5,
+     "fill": "$frame.shade"
+    },
+    {
+     "shape": "circle",
+     "cx": 40,
+     "cy": -7.5,
+     "r": 7.5,
+     "fill": "$frame.shade"
+    },
+    {
+     "shape": "circle",
+     "cx": -20.0,
+     "cy": -7.5,
+     "r": 7.5,
+     "fill": "$frame.shade"
+    },
+    {
+     "shape": "circle",
+     "cx": 20.0,
+     "cy": -7.5,
+     "r": 7.5,
+     "fill": "$frame.shade"
+    },
+    {
+     "shape": "rect",
+     "x": -6.0,
+     "y": -46.0,
+     "w": 12,
+     "h": 26.0,
+     "r": 1.92,
+     "fill": "$metal"
+    },
+    {
+     "shape": "rect",
+     "x": -10.8,
+     "y": -28.0,
+     "w": 21.6,
+     "h": 12,
+     "r": 1.92,
+     "fill": "$frame"
+    },
+    {
+     "shape": "rect",
+     "x": -8,
+     "y": -88.0,
+     "w": 16,
+     "h": 30,
+     "r": 2.56,
+     "fill": "$frame"
+    },
+    {
+     "shape": "rect",
+     "x": -35.0,
+     "y": -140.0,
+     "w": 70,
+     "h": 62,
+     "r": 9.92,
+     "fill": "$cloth"
+    },
+    {
+     "shape": "rect",
+     "x": -32.0,
+     "y": -91.64,
+     "w": 64,
+     "h": 10.64,
+     "r": 5.952,
+     "fill": "$cloth.shade",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -45.3,
+     "y": -87.0,
+     "w": 9,
+     "h": 30,
+     "r": 2,
+     "fill": "$frame"
+    },
+    {
+     "shape": "rect",
+     "x": -50.699999999999996,
+     "y": -93.0,
+     "w": 19.8,
+     "h": 10,
+     "r": 1.6,
+     "fill": "$frame"
+    },
+    {
+     "shape": "rect",
+     "x": 36.3,
+     "y": -87.0,
+     "w": 9,
+     "h": 30,
+     "r": 2,
+     "fill": "$frame"
+    },
+    {
+     "shape": "rect",
+     "x": 30.9,
+     "y": -93.0,
+     "w": 19.8,
+     "h": 10,
+     "r": 1.6,
+     "fill": "$frame"
+    },
+    {
+     "shape": "rect",
+     "x": -39.0,
+     "y": -62.0,
+     "w": 78,
+     "h": 20,
+     "r": 3.2,
+     "fill": "$cloth"
+    },
+    {
+     "shape": "rect",
+     "x": -34.0,
+     "y": -49.6,
+     "w": 68,
+     "h": 4.8,
+     "r": 2.0,
+     "fill": "$cloth.shade",
+     "stroke": "none"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  }
+ ],
+ "units": 2,
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "rounded",
+  "id": "office_chair",
+  "name": "office chair",
+  "group": "objects",
+  "subgroup": "household",
+  "tags": [
+   "office chair",
+   "swivel chair",
+   "desk chair",
+   "chair",
+   "office",
+   "castors",
+   "seat",
+   "fixture"
+  ],
+  "kind": "object",
+  "template": "object_rigid",
+  "size_cm": {
+   "h": 105,
+   "w": 64,
+   "d": 60
+  },
+  "drawn": "front",
+  "main": "cloth",
+  "tier": 2,
+  "aliases": [
+   "swivel chair",
+   "desk chair"
+  ]
+ },
+ "views": {
+  "front": {}
+ },
+ "description": "Rounded office swivel chair seen front-on: a padded back and seat, two armrests, a gas column and a star base on castors. Room fixture: stands on the floor at a desk."
+}

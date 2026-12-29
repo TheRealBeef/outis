@@ -1,0 +1,692 @@
+{
+ "name": "Oil lamp stand",
+ "kind": "object",
+ "colours": {
+  "brass": "#ffc83a",
+  "oil": "#b96a24",
+  "flame": "#ff7a2e",
+  "core": "#fff0a0",
+  "line": "#8a5a12"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0.0,
+    0.0
+   ],
+   "shapes": [
+    {
+     "shape": "rect",
+     "x": -4.6,
+     "y": -138.0,
+     "w": 9.2,
+     "h": 128.0,
+     "r": 0,
+     "fill": "$brass"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -33.0,
+       0
+      ],
+      [
+       -33.0,
+       -5.5
+      ],
+      [
+       -27.5,
+       -11
+      ],
+      [
+       27.5,
+       -11
+      ],
+      [
+       33.0,
+       -5.5
+      ],
+      [
+       33.0,
+       0
+      ]
+     ],
+     "fill": "$brass",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -21.78,
+       -10
+      ],
+      [
+       -21.78,
+       -15.0
+      ],
+      [
+       -16.78,
+       -20
+      ],
+      [
+       16.78,
+       -20
+      ],
+      [
+       21.78,
+       -15.0
+      ],
+      [
+       21.78,
+       -10
+      ]
+     ],
+     "fill": "$brass.shade",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -13.0,
+       -19
+      ],
+      [
+       -13.0,
+       -25.5
+      ],
+      [
+       -7.8,
+       -32
+      ],
+      [
+       7.8,
+       -32
+      ],
+      [
+       13.0,
+       -25.5
+      ],
+      [
+       13.0,
+       -19
+      ]
+     ],
+     "fill": "$brass",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -11.5,
+       -62
+      ],
+      [
+       -11.5,
+       -68.0
+      ],
+      [
+       -6.8999999999999995,
+       -74
+      ],
+      [
+       6.8999999999999995,
+       -74
+      ],
+      [
+       11.5,
+       -68.0
+      ],
+      [
+       11.5,
+       -62
+      ]
+     ],
+     "fill": "$brass.shade",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -13.0,
+       -112.0
+      ],
+      [
+       -13.0,
+       -117.5
+      ],
+      [
+       -7.8,
+       -123.0
+      ],
+      [
+       7.8,
+       -123.0
+      ],
+      [
+       13.0,
+       -117.5
+      ],
+      [
+       13.0,
+       -112.0
+      ]
+     ],
+     "fill": "$brass.shade",
+     "smooth": false
+    },
+    {
+     "shape": "ellipse",
+     "cx": 0,
+     "cy": -138.0,
+     "rx": 36.0,
+     "ry": 7.5,
+     "rotate": 0,
+     "fill": "$brass"
+    },
+    {
+     "shape": "ellipse",
+     "cx": 0,
+     "cy": -138.0,
+     "rx": 29.0,
+     "ry": 4.4,
+     "rotate": 0,
+     "fill": "$oil",
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -36.0,
+       -138.0
+      ],
+      [
+       36.0,
+       -138.0
+      ],
+      [
+       22.32,
+       -125.0
+      ],
+      [
+       7.2,
+       -120.0
+      ],
+      [
+       -7.2,
+       -120.0
+      ],
+      [
+       -22.32,
+       -125.0
+      ]
+     ],
+     "fill": "$brass",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       3.6,
+       -120.0
+      ],
+      [
+       14.4,
+       -136.5
+      ],
+      [
+       34.0,
+       -136.5
+      ],
+      [
+       22.32,
+       -125.0
+      ],
+      [
+       7.2,
+       -120.0
+      ]
+     ],
+     "fill": "$brass.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -4.6,
+       -135.0
+      ],
+      [
+       -7.6,
+       -154.0
+      ],
+      [
+       -4.6,
+       -162.0
+      ],
+      [
+       0,
+       -190
+      ],
+      [
+       4.6,
+       -162.0
+      ],
+      [
+       7.6,
+       -154.0
+      ],
+      [
+       4.6,
+       -135.0
+      ]
+     ],
+     "fill": "$brass",
+     "smooth": false
+    }
+   ],
+   "std": "body",
+   "z": 0
+  },
+  {
+   "id": "flames",
+   "joint": [
+    0.0,
+    -138.0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -30.54,
+       -137.0
+      ],
+      [
+       -33.14,
+       -146.72
+      ],
+      [
+       -26.64,
+       -164.0
+      ],
+      [
+       -20.14,
+       -146.72
+      ],
+      [
+       -22.740000000000002,
+       -137.0
+      ]
+     ],
+     "fill": "$flame",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -28.560000000000002,
+       -138.0
+      ],
+      [
+       -29.84,
+       -142.68
+      ],
+      [
+       -26.64,
+       -151.0
+      ],
+      [
+       -23.44,
+       -142.68
+      ],
+      [
+       -24.72,
+       -138.0
+      ]
+     ],
+     "fill": "$core",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       22.740000000000002,
+       -137.0
+      ],
+      [
+       20.14,
+       -146.72
+      ],
+      [
+       26.64,
+       -164.0
+      ],
+      [
+       33.14,
+       -146.72
+      ],
+      [
+       30.54,
+       -137.0
+      ]
+     ],
+     "fill": "$flame",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       24.72,
+       -138.0
+      ],
+      [
+       23.44,
+       -142.68
+      ],
+      [
+       26.64,
+       -151.0
+      ],
+      [
+       29.84,
+       -142.68
+      ],
+      [
+       28.560000000000002,
+       -138.0
+      ]
+     ],
+     "fill": "$core",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -16.002,
+       -137.0
+      ],
+      [
+       -18.03,
+       -144.5816
+      ],
+      [
+       -12.959999999999999,
+       -158.06
+      ],
+      [
+       -7.889999999999999,
+       -144.5816
+      ],
+      [
+       -9.918,
+       -137.0
+      ]
+     ],
+     "fill": "$flame",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       9.918,
+       -137.0
+      ],
+      [
+       7.889999999999999,
+       -144.5816
+      ],
+      [
+       12.959999999999999,
+       -158.06
+      ],
+      [
+       18.03,
+       -144.5816
+      ],
+      [
+       16.002,
+       -137.0
+      ]
+     ],
+     "fill": "$flame",
+     "smooth": false
+    }
+   ],
+   "parent": "body",
+   "z": 2,
+   "swaps": {
+    "out": {
+     "shapes": []
+    }
+   }
+  },
+  {
+   "id": "glow",
+   "joint": [
+    -26.64,
+    -148.0
+   ],
+   "shapes": [
+    {
+     "shape": "circle",
+     "cx": -26.64,
+     "cy": -148.0,
+     "r": 17.0,
+     "fill": "#ffc24a",
+     "opacity": 0.12,
+     "stroke": "none"
+    },
+    {
+     "shape": "circle",
+     "cx": -26.64,
+     "cy": -148.0,
+     "r": 14.0,
+     "fill": "#ffc24a",
+     "opacity": 0.18,
+     "stroke": "none"
+    },
+    {
+     "shape": "circle",
+     "cx": -26.64,
+     "cy": -148.0,
+     "r": 11.5,
+     "fill": "#ffc24a",
+     "opacity": 0.26,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": 1,
+   "swaps": {
+    "on": {
+     "shapes": [
+      {
+       "shape": "circle",
+       "cx": -26.64,
+       "cy": -148.0,
+       "r": 17.0,
+       "fill": "#ffc24a",
+       "opacity": 0.12,
+       "stroke": "none"
+      },
+      {
+       "shape": "circle",
+       "cx": -26.64,
+       "cy": -148.0,
+       "r": 14.0,
+       "fill": "#ffc24a",
+       "opacity": 0.18,
+       "stroke": "none"
+      },
+      {
+       "shape": "circle",
+       "cx": -26.64,
+       "cy": -148.0,
+       "r": 11.5,
+       "fill": "#ffc24a",
+       "opacity": 0.26,
+       "stroke": "none"
+      }
+     ]
+    },
+    "off": {
+     "shapes": []
+    }
+   }
+  },
+  {
+   "id": "glow_2",
+   "joint": [
+    26.64,
+    -148.0
+   ],
+   "shapes": [
+    {
+     "shape": "circle",
+     "cx": 26.64,
+     "cy": -148.0,
+     "r": 17.0,
+     "fill": "#ffc24a",
+     "opacity": 0.12,
+     "stroke": "none"
+    },
+    {
+     "shape": "circle",
+     "cx": 26.64,
+     "cy": -148.0,
+     "r": 14.0,
+     "fill": "#ffc24a",
+     "opacity": 0.18,
+     "stroke": "none"
+    },
+    {
+     "shape": "circle",
+     "cx": 26.64,
+     "cy": -148.0,
+     "r": 11.5,
+     "fill": "#ffc24a",
+     "opacity": 0.26,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": 1,
+   "swaps": {
+    "on": {
+     "shapes": [
+      {
+       "shape": "circle",
+       "cx": 26.64,
+       "cy": -148.0,
+       "r": 17.0,
+       "fill": "#ffc24a",
+       "opacity": 0.12,
+       "stroke": "none"
+      },
+      {
+       "shape": "circle",
+       "cx": 26.64,
+       "cy": -148.0,
+       "r": 14.0,
+       "fill": "#ffc24a",
+       "opacity": 0.18,
+       "stroke": "none"
+      },
+      {
+       "shape": "circle",
+       "cx": 26.64,
+       "cy": -148.0,
+       "r": 11.5,
+       "fill": "#ffc24a",
+       "opacity": 0.26,
+       "stroke": "none"
+      }
+     ]
+    },
+    "off": {
+     "shapes": []
+    }
+   }
+  }
+ ],
+ "units": 2,
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "simple",
+  "id": "oil_lamp_stand",
+  "name": "oil lamp stand",
+  "group": "objects",
+  "subgroup": "light & video",
+  "tags": [
+   "oil lamp",
+   "diya",
+   "standing lamp",
+   "brass lamp",
+   "temple",
+   "flame",
+   "diwali",
+   "fixture"
+  ],
+  "kind": "object",
+  "template": "object_rigid",
+  "size_cm": {
+   "h": 135,
+   "w": 52,
+   "d": 52
+  },
+  "drawn": "front",
+  "main": "brass",
+  "tier": 2,
+  "aliases": [
+   "kuthuvilakku",
+   "samai",
+   "temple lamp"
+  ]
+ },
+ "views": {
+  "front": {}
+ },
+ "states": {
+  "lit": {
+   "flames": 0,
+   "glow": {
+    "swap": "on"
+   },
+   "glow_2": {
+    "swap": "on"
+   }
+  },
+  "out": {
+   "flames": {
+    "swap": "out"
+   },
+   "glow": {
+    "swap": "off"
+   },
+   "glow_2": {
+    "swap": "off"
+   }
+  }
+ },
+ "description": "Simple brass temple oil lamp seen front-on: a stepped round foot, a turned stem, a wide oil dish with four small flames, a pointed finial; states lit (as drawn, glows) / out. Room fixture: any floor slot."
+}

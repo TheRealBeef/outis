@@ -20,6 +20,23 @@ function _minifyJson(text) {
   return out;
 }
 
+const MESSAGE_KEYS = { to: 'To', cc: 'Cc', bcc: 'Bcc', subject: 'Subject', body: 'Text', text: 'Text', message: 'Text', content: 'Text' };
+
+/** A held call for a decision row: { lines: [{label, value}] of a message (To, Subject, Text), rest: the other
+ * arguments, same shape }. null = no message, or text that is not one plain JSON object: show the call itself. */
+export function messageCall(tool, content) {
+  if (!/(^|_)(send|reply|email|message)(_|$)/.test(String(tool || ''))) return null;
+  const fields = heldCallFields(content);
+  if (!fields) return null;
+  const lines = [], rest = [];
+  for (const f of fields) {
+    const label = MESSAGE_KEYS[f.label.toLowerCase()];
+    if (label && f.value) lines.push({ label, value: f.value });
+    else if (f.value) rest.push({ label: f.label, value: f.value });
+  }
+  return lines.length ? { lines, rest } : null;
+}
+
 /** Held tool call fields, or null (show raw call). Security: only when whole text is one JSON object
  * re-serializing to its exact source; every key listed, so fields cover the call. */
 export function heldCallFields(content) {

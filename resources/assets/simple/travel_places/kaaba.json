@@ -1,0 +1,897 @@
+{
+ "name": "Kaaba",
+ "kind": "object",
+ "colours": {
+  "kiswa": "#383b45",
+  "gold": "#ffd23f",
+  "marble": "#f1ece2",
+  "wall": "#b4b8bf",
+  "strip": "#fbfaf6",
+  "silver": "#dfe5ec",
+  "dark": "#1d1f25",
+  "line": "#30333b"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    1.0,
+    0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -77.0,
+       -70.5
+      ],
+      [
+       -29.0,
+       -74.0
+      ],
+      [
+       77.0,
+       -70.5
+      ],
+      [
+       77.0,
+       -8.58
+      ],
+      [
+       -29.0,
+       -2.96
+      ],
+      [
+       -77.0,
+       -8.58
+      ]
+     ],
+     "fill": "$wall",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -29.0,
+       -71.04
+      ],
+      [
+       76.68,
+       -67.93
+      ],
+      [
+       76.68,
+       -11.14
+      ],
+      [
+       -29.0,
+       -5.92
+      ]
+     ],
+     "fill": "$wall.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -78.0,
+       -17
+      ],
+      [
+       -29.0,
+       -11
+      ],
+      [
+       78.0,
+       -17
+      ],
+      [
+       82.0,
+       -6
+      ],
+      [
+       -29.0,
+       0
+      ],
+      [
+       -82.0,
+       -6
+      ]
+     ],
+     "fill": "$marble",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -29.0,
+       -11
+      ],
+      [
+       78.0,
+       -17
+      ],
+      [
+       82.0,
+       -6
+      ],
+      [
+       -29.0,
+       0
+      ]
+     ],
+     "fill": "$marble.shade",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  },
+  {
+   "id": "kiswa",
+   "joint": [
+    -29.0,
+    -148
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -77.0,
+       -135.0
+      ],
+      [
+       -29.0,
+       -148
+      ],
+      [
+       77.0,
+       -135.0
+      ],
+      [
+       77.0,
+       -15.03
+      ],
+      [
+       -29.0,
+       -10.36
+      ],
+      [
+       -77.0,
+       -15.03
+      ]
+     ],
+     "fill": "$kiswa",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -29.0,
+       -148
+      ],
+      [
+       77.0,
+       -135
+      ],
+      [
+       77.0,
+       -15.03
+      ],
+      [
+       -29.0,
+       -10.36
+      ]
+     ],
+     "fill": "$kiswa.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -76.52,
+       -108.0
+      ],
+      [
+       -29.0,
+       -116.92
+      ],
+      [
+       75.94,
+       -108.0
+      ],
+      [
+       75.94,
+       -92.5
+      ],
+      [
+       -29.0,
+       -99.16
+      ],
+      [
+       -76.52,
+       -92.5
+      ]
+     ],
+     "fill": "$gold",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -63.56,
+       -107.21
+      ],
+      [
+       -57.8,
+       -103.32
+      ],
+      [
+       -63.56,
+       -97.54
+      ],
+      [
+       -69.32,
+       -101.43
+      ]
+     ],
+     "fill": "$kiswa",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -42.44,
+       -110.97
+      ],
+      [
+       -36.68,
+       -106.78
+      ],
+      [
+       -42.44,
+       -100.7
+      ],
+      [
+       -48.2,
+       -104.89
+      ]
+     ],
+     "fill": "$kiswa",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -14.16,
+       -112.17
+      ],
+      [
+       -7.8,
+       -106.47
+      ],
+      [
+       -14.16,
+       -101.71
+      ],
+      [
+       -20.52,
+       -107.41
+      ]
+     ],
+     "fill": "$kiswa",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       11.28,
+       -110.12
+      ],
+      [
+       17.64,
+       -104.58
+      ],
+      [
+       11.28,
+       -99.98
+      ],
+      [
+       4.92,
+       -105.52
+      ]
+     ],
+     "fill": "$kiswa",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       36.72,
+       -108.06
+      ],
+      [
+       43.08,
+       -102.69
+      ],
+      [
+       36.72,
+       -98.26
+      ],
+      [
+       30.36,
+       -103.63
+      ]
+     ],
+     "fill": "$kiswa",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       62.16,
+       -106.01
+      ],
+      [
+       68.52,
+       -100.8
+      ],
+      [
+       62.16,
+       -96.53
+      ],
+      [
+       55.8,
+       -101.74
+      ]
+     ],
+     "fill": "$kiswa",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": 1,
+   "swaps": {
+    "raised": {
+     "shapes": [
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -77.0,
+         -53.73
+        ],
+        [
+         -29.0,
+         -54.76
+        ],
+        [
+         77.0,
+         -53.73
+        ],
+        [
+         77.0,
+         -38.25
+        ],
+        [
+         -29.0,
+         -37.0
+        ],
+        [
+         -77.0,
+         -38.25
+        ]
+       ],
+       "fill": "$strip",
+       "smooth": false
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -29.0,
+         -51.8
+        ],
+        [
+         75.94,
+         -51.16
+        ],
+        [
+         75.94,
+         -38.24
+        ],
+        [
+         -29.0,
+         -37.0
+        ]
+       ],
+       "fill": "$strip.shade",
+       "smooth": false,
+       "stroke": "none"
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -77.0,
+         -135.0
+        ],
+        [
+         -29.0,
+         -148
+        ],
+        [
+         77.0,
+         -135.0
+        ],
+        [
+         77.0,
+         -51.15
+        ],
+        [
+         -29.0,
+         -51.8
+        ],
+        [
+         -77.0,
+         -51.15
+        ]
+       ],
+       "fill": "$kiswa",
+       "smooth": false
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -29.0,
+         -148
+        ],
+        [
+         77.0,
+         -135
+        ],
+        [
+         77.0,
+         -51.15
+        ],
+        [
+         -29.0,
+         -51.8
+        ]
+       ],
+       "fill": "$kiswa.shade",
+       "smooth": false,
+       "stroke": "none"
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -76.52,
+         -108.0
+        ],
+        [
+         -29.0,
+         -116.92
+        ],
+        [
+         75.94,
+         -108.0
+        ],
+        [
+         75.94,
+         -92.5
+        ],
+        [
+         -29.0,
+         -99.16
+        ],
+        [
+         -76.52,
+         -92.5
+        ]
+       ],
+       "fill": "$gold",
+       "smooth": false,
+       "stroke": "none"
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -63.56,
+         -107.21
+        ],
+        [
+         -57.8,
+         -103.32
+        ],
+        [
+         -63.56,
+         -97.54
+        ],
+        [
+         -69.32,
+         -101.43
+        ]
+       ],
+       "fill": "$kiswa",
+       "smooth": false,
+       "stroke": "none"
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -42.44,
+         -110.97
+        ],
+        [
+         -36.68,
+         -106.78
+        ],
+        [
+         -42.44,
+         -100.7
+        ],
+        [
+         -48.2,
+         -104.89
+        ]
+       ],
+       "fill": "$kiswa",
+       "smooth": false,
+       "stroke": "none"
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -14.16,
+         -112.17
+        ],
+        [
+         -7.8,
+         -106.47
+        ],
+        [
+         -14.16,
+         -101.71
+        ],
+        [
+         -20.52,
+         -107.41
+        ]
+       ],
+       "fill": "$kiswa",
+       "smooth": false,
+       "stroke": "none"
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         11.28,
+         -110.12
+        ],
+        [
+         17.64,
+         -104.58
+        ],
+        [
+         11.28,
+         -99.98
+        ],
+        [
+         4.92,
+         -105.52
+        ]
+       ],
+       "fill": "$kiswa",
+       "smooth": false,
+       "stroke": "none"
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         36.72,
+         -108.06
+        ],
+        [
+         43.08,
+         -102.69
+        ],
+        [
+         36.72,
+         -98.26
+        ],
+        [
+         30.36,
+         -103.63
+        ]
+       ],
+       "fill": "$kiswa",
+       "smooth": false,
+       "stroke": "none"
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         62.16,
+         -106.01
+        ],
+        [
+         68.52,
+         -100.8
+        ],
+        [
+         62.16,
+         -96.53
+        ],
+        [
+         55.8,
+         -101.74
+        ]
+       ],
+       "fill": "$kiswa",
+       "smooth": false,
+       "stroke": "none"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "door",
+   "joint": [
+    7.04,
+    -30.35
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -7.8,
+       -76.18
+      ],
+      [
+       21.88,
+       -75.1
+      ],
+      [
+       21.88,
+       -30.66
+      ],
+      [
+       -7.8,
+       -30.04
+      ]
+     ],
+     "fill": "$gold",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -3.56,
+       -70.29
+      ],
+      [
+       5.45,
+       -70.03
+      ],
+      [
+       5.45,
+       -35.28
+      ],
+      [
+       -3.56,
+       -35.15
+      ]
+     ],
+     "fill": "$gold.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       8.63,
+       -69.93
+      ],
+      [
+       17.64,
+       -69.67
+      ],
+      [
+       17.64,
+       -35.46
+      ],
+      [
+       8.63,
+       -35.32
+      ]
+     ],
+     "fill": "$gold.shade",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": 2
+  },
+  {
+   "id": "stone",
+   "joint": [
+    -29.0,
+    -23.68
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -32.75,
+       -33.68
+      ],
+      [
+       -25.25,
+       -33.68
+      ],
+      [
+       -21.5,
+       -28.68
+      ],
+      [
+       -21.5,
+       -18.68
+      ],
+      [
+       -25.25,
+       -13.68
+      ],
+      [
+       -32.75,
+       -13.68
+      ],
+      [
+       -36.5,
+       -18.68
+      ],
+      [
+       -36.5,
+       -28.68
+      ]
+     ],
+     "fill": "$silver",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -30.9,
+       -29.28
+      ],
+      [
+       -27.1,
+       -29.28
+      ],
+      [
+       -25.2,
+       -26.48
+      ],
+      [
+       -25.2,
+       -20.88
+      ],
+      [
+       -27.1,
+       -18.08
+      ],
+      [
+       -30.9,
+       -18.08
+      ],
+      [
+       -32.8,
+       -20.88
+      ],
+      [
+       -32.8,
+       -26.48
+      ]
+     ],
+     "fill": "$dark",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": 3
+  }
+ ],
+ "units": 2,
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "simple",
+  "id": "kaaba",
+  "name": "Kaaba",
+  "emoji": "1F54B",
+  "group": "travel_places",
+  "subgroup": "place-religious",
+  "tags": [
+   "kaaba",
+   "mecca",
+   "makkah",
+   "islam",
+   "muslim",
+   "mosque",
+   "pilgrimage",
+   "hajj",
+   "umrah",
+   "religion",
+   "building"
+  ],
+  "kind": "place",
+  "template": "object_rigid",
+  "drawn": "side",
+  "main": "kiswa",
+  "tier": 3,
+  "size_cm": {
+   "h": 1310,
+   "w": 1450.0,
+   "d": 1290
+  }
+ },
+ "views": {
+  "side": {}
+ },
+ "states": {
+  "draped": {
+   "kiswa": {
+    "swap": "plain"
+   }
+  },
+  "raised": {
+   "kiswa": {
+    "swap": "raised"
+   }
+  }
+ },
+ "description": "Simple Kaaba seen from its stone corner (crisp cut-card faces with a straight fold and a square door): a cube under black cloth with a gold band round the upper third, a golden door set above the ground on the right face, the silver-framed stone at the corner, a white marble base. States draped (rest) / raised (the cloth's lower part lifted over a white strip, grey stone walls showing, as in the pilgrimage season). Large scenery (stays put)."
+}

@@ -1,0 +1,80 @@
+{
+ "id": "hotel_lobby",
+ "name": "Hotel lobby",
+ "about": "a hotel lobby: the reception desk in the middle with standing room for the clerk before the key rack on the back wall, the lift on the left with a loaded luggage trolley and an indoor tree beside it, a sofa with a floor lamp and a coffee table on the right under a picture, the entrance door in the right wall, an arched window in the left, a chandelier",
+ "size": "lobby",
+ "walls": {
+  "material": "wallpaper",
+  "colour": "#efd9a7"
+ },
+ "floor": {
+  "material": "stone",
+  "colour": "#d8c7b0"
+ },
+ "ceiling": {
+  "colour": "white"
+ },
+ "slots": {
+  "wall_left": {
+   "item": "lift_doors"
+  },
+  "wall_centre": {
+   "item": "key_rack"
+  },
+  "wall_right": {
+   "item": "framed_picture",
+   "size_cm": 75,
+   "mount_cm": 170
+  },
+  "side_left": {
+   "item": "arched_window",
+   "size_cm": 220,
+   "mount_cm": 100
+  },
+  "side_right": {
+   "item": "entrance_doors"
+  },
+  "ceiling": {
+   "item": "chandelier",
+   "state": "on"
+  },
+  "floor_back_left": {
+   "item": "indoor_tree",
+   "shift_cm": [
+    128,
+    0
+   ]
+  },
+  "floor_back_centre": {
+   "item": "reception_desk",
+   "shift_cm": [
+    0,
+    110
+   ]
+  },
+  "floor_back_right": {
+   "item": "couch_and_lamp"
+  },
+  "floor_middle_left": {
+   "item": "luggage_trolley",
+   "shift_cm": [
+    -11,
+    0
+   ]
+  },
+  "floor_middle_right": {
+   "item": "coffee_table",
+   "shift_cm": [
+    -64,
+    0
+   ]
+  },
+  "floor_front_right": {
+   "item": "luggage",
+   "shift_cm": [
+    29,
+    0
+   ]
+  }
+ }
+}

@@ -20,7 +20,7 @@ object RunningLogic {
     val KIND_NAMES: Map<String, String> = mapOf(
         "chat_turn" to "Chat turn", "helper" to "Helper", "wakeup" to "Continuation", "bg_job" to "Background job",
         "queue_item" to "Queued chat", "goal" to "Goal", "plan" to "Plan", "research" to "Research",
-        "automation_run" to "Automation", "lead_run" to "Project lead", "lookout_review" to "Lookout",
+        "automation_run" to "Automation", "lookout_review" to "Lookout",
         "item_talk" to "Answer check", "automation_reply" to "Automation reply", "model_host" to "Model server",
         "ticktick_sync" to "TickTick sync", "doc_import" to "Document conversion", "image_gen" to "Image generation",
         "gallery_tag" to "Gallery tagging", "reference_shelf" to "Reference shelf", "skill_test" to "Skill test",
@@ -97,12 +97,9 @@ object RunningLogic {
             .sortedWith(compareBy<Group> { rank(it.kind) }.thenBy { if (it.kind == "project") it.title.lowercase() else "" })
     }
 
-    /** A row needs its title when the heading above does not already name it (a chat's turn, a lead under its project). */
+    /** A row needs its title when the heading above does not already name it (a chat's turn, a review under its project). */
     fun named(rec: StatusRecord, inChat: Boolean, heads: List<String>): Boolean =
         (inChat && rec.kind == "chat_turn") || (rec.title.isNotBlank() && rec.title in heads)
-
-    /** Record actions that run in place; the rest (answer, open) follow the record's link. */
-    val IN_PLACE_ACTIONS: Set<String> = setOf("stop", "cancel", "resume", "pause")
 
     /** Where a row tap goes: the record's link, else its chat (`#open=chat:<sid>`), else nowhere. */
     fun target(rec: StatusRecord): String? =

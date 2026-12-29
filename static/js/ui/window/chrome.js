@@ -43,7 +43,7 @@ const ICON_SEND = icon('arrow-up', { size: 14 });
 const _CSS = `
 .tool-fs-btn {
   background: transparent;
-  color: color-mix(in srgb, var(--fg) 58%, transparent);
+  color: color-mix(in srgb, var(--fg) max(58%, var(--fg-min)), transparent);
   border: 1px solid transparent;
   cursor: pointer;
   width: 24px; height: 24px; padding: 0;
@@ -112,7 +112,7 @@ body.chat-messenger-on .chat-messenger { display: flex; }
 .chat-messenger .cm-bar-title { font-weight: 600; flex-shrink: 0; }
 .chat-messenger .cm-snippet {
   flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
-  color: color-mix(in srgb, var(--fg) 65%, transparent);
+  color: color-mix(in srgb, var(--fg) max(65%, var(--fg-min)), transparent);
 }
 .chat-messenger .cm-dot {
   width: 8px; height: 8px; border-radius: 50%; background: var(--red); flex-shrink: 0;
@@ -142,7 +142,7 @@ body.chat-messenger-on .chat-messenger { display: flex; }
 }
 .chat-messenger .cm-head-title { flex: 1; min-width: 0; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .chat-messenger .cm-icon-btn {
-  background: transparent; border: 1px solid transparent; color: color-mix(in srgb, var(--fg) 70%, transparent);
+  background: transparent; border: 1px solid transparent; color: color-mix(in srgb, var(--fg) max(70%, var(--fg-min)), transparent);
   border-radius: 999px; height: 26px; min-width: 26px; padding: 0 6px;
   display: inline-flex; align-items: center; justify-content: center; gap: 4px;
   cursor: pointer; font: inherit; font-size: var(--text-sm);
@@ -153,7 +153,7 @@ body.chat-messenger-on .chat-messenger { display: flex; }
   padding: 8px 10px; display: flex; flex-direction: column; gap: 8px;
 }
 .chat-messenger .cm-msg { line-height: 1.45; white-space: pre-wrap; overflow-wrap: anywhere; }
-.chat-messenger .cm-msg-role { display: block; font-size: var(--text-xs); color: color-mix(in srgb, var(--fg) 55%, transparent); margin-bottom: 2px; }
+.chat-messenger .cm-msg-role { display: block; font-size: var(--text-xs); color: color-mix(in srgb, var(--fg) max(55%, var(--fg-min)), transparent); margin-bottom: 2px; }
 .chat-messenger .cm-msg-user {
   align-self: flex-end; max-width: 85%;
   background: color-mix(in srgb, var(--fg) 9%, transparent);
@@ -165,10 +165,10 @@ body.chat-messenger-on .chat-messenger { display: flex; }
   background: var(--red); vertical-align: middle; animation: cm-pulse 1s ease-in-out infinite;
 }
 @keyframes cm-pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.25; } }
-.chat-messenger .cm-empty { color: color-mix(in srgb, var(--fg) 55%, transparent); padding: 6px 2px; }
+.chat-messenger .cm-empty { color: color-mix(in srgb, var(--fg) max(55%, var(--fg-min)), transparent); padding: 6px 2px; }
 .chat-messenger .cm-pending {
   padding: 4px 10px; font-size: var(--text-xs); border-top: 1px solid var(--border);
-  color: color-mix(in srgb, var(--fg) 60%, transparent);
+  color: color-mix(in srgb, var(--fg) max(60%, var(--fg-min)), transparent);
 }
 .chat-messenger .cm-pending[hidden], .chat-messenger .cm-msg-role[hidden] { display: none; }
 .chat-messenger .cm-compose {

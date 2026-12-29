@@ -1,6 +1,5 @@
 package dev.outis.app.feature.projects
 
-import dev.outis.app.core.network.decode
 import dev.outis.app.core.ui.components.FoldLine
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -28,15 +27,12 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import dev.outis.app.core.network.OutisApi
-import dev.outis.app.core.network.OutisJson
 import dev.outis.app.core.ui.OutisIcons
 import dev.outis.app.core.ui.Space
 import dev.outis.app.core.ui.border
 import dev.outis.app.core.ui.components.Badge
 import dev.outis.app.core.ui.components.BadgeTone
 import dev.outis.app.core.ui.components.GhostButton
-import dev.outis.app.core.ui.components.OutisCard
 import dev.outis.app.core.ui.components.OutisTextField
 import dev.outis.app.core.ui.components.PrimaryButton
 import dev.outis.app.core.ui.components.SegmentedTabs
@@ -45,7 +41,6 @@ import dev.outis.app.core.ui.muted
 import dev.outis.app.core.ui.success
 import dev.outis.app.core.ui.warn
 import dev.outis.app.feature.notes.NotesIcons
-import io.ktor.client.statement.bodyAsText
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.JsonObject
@@ -96,7 +91,7 @@ data class RsRewrite(val i: Int = 0, val page: String = "", val status: String =
 data class RsIssue(val kind: String = "", val blocking: Boolean = false, val text: String = "",
                    val paths: List<String> = emptyList(), val count: Int = 0)
 
-/** Execution instruction the workers follow (subfolder | merge | rename). */
+/** Execution instruction the agent follows (subfolder | merge | rename). */
 @Serializable
 data class RsInstruction(val kind: String = "", val from: String = "", val to: String = "", val text: String = "")
 
@@ -127,7 +122,7 @@ data class RsTree(
     @SerialName("clipped_pages") val clippedPages: Int = 0,
 )
 
-/** One Exclude tick (POST .../lead/{rid}/change exclude). kind: move | merge | folder | page | compact | remove | rewrite. */
+/** One Exclude tick (POST .../review/run/change exclude). kind: move | merge | folder | page | compact | remove | rewrite. */
 data class RsExclude(val kind: String, val from: String = "", val to: String = "", val into: String = "", val path: String = "") {
     val key: String get() = "$kind:${from.ifBlank { path.ifBlank { into } }}"
     fun json(): JsonObject = buildJsonObject {
@@ -139,14 +134,8 @@ data class RsExclude(val kind: String, val from: String = "", val to: String = "
     }
 }
 
-class RsApi(private val api: OutisApi) {
-    suspend fun tree(pid: String, rid: String): RsTree =
-        api.get("${LeadPaths.run(pid, rid)}/tree").decode(RsTree.serializer())
-}
-
 /** Pure text and rules (unit-tested; web restructure.js mirrors them). */
 object RsText {
-    private val START_KINDS = setOf("wiki_structure") + REVIEW_KINDS
     val STATUS = mapOf("new" to "new", "renamed" to "renamed", "moved" to "moved", "merged" to "merged",
         "emptied" to "emptied", "trimmed" to "trimmed", "moved_in" to "moved in", "moved_out" to "moved out",
         "unchanged" to "unchanged")
@@ -154,10 +143,8 @@ object RsText {
     val LEAVES = mapOf("merge" to "consolidated", "compact" to "compacted", "remove" to "removed")
     const val SEARCH_MAX = 60
 
-    fun isStartKind(run: LeadRun?): Boolean = run?.projectKind in START_KINDS
-
-    /** 1 Questions, 2 Proposal, 3 Start, 4 Restructuring, 5 Done; 6 = finished. */
-    fun stepOf(run: LeadRun): Int = when {
+    /** 1 Questions, 2 Plan, 3 Start, 4 Restructuring, 5 Done; 6 = finished. */
+    fun stepOf(run: GuidedRun): Int = when {
         run.status == "done" -> 6
         run.phase == "working" -> 4
         run.phase == "awaiting_start" -> when (run.start?.block) { "questions" -> 1; "revising" -> 2; else -> 3 }
@@ -165,19 +152,18 @@ object RsText {
         else -> 2
     }
 
-    fun labels(run: LeadRun): List<String> {
+    fun labels(run: GuidedRun): List<String> {
         val review = run.projectKind in REVIEW_KINDS
-        return listOf("Questions", if (review) "Brief" else "Proposal", "Start", if (review) "Reviewing" else "Restructuring", "Done")
+        return listOf("Questions", "Plan", "Start", if (review) "Reviewing" else "Restructuring", "Done")
     }
 
-    fun hint(run: LeadRun): String {
+    fun hint(run: GuidedRun): String {
         WalkText.summaryLine(run.reviewWalk)?.let { return it }
         val cur = stepOf(run)
-        val what = if (run.projectKind in REVIEW_KINDS) "brief" else "proposal"
         val held = if (run.phase == "awaiting_start") run.start?.block else null
-        val hints = listOf(if (held == "questions") "Follow-up questions · round ${maxOf(run.round, 2)}" else "The lead asks what it can’t place",
-            if (held == "revising") "The lead revises the $what after what you sent" else "The lead writes the $what",
-            "Your turn: check the $what, then Start", "Workers carry it out", "Finished")
+        val hints = listOf(if (held == "questions") "Follow-up questions · round ${maxOf(run.round, 2)}" else "The agent asks what it can’t place",
+            if (held == "revising") "The agent revises the plan after what you sent" else "The agent writes the plan",
+            "Waiting for you: check the plan, then press Start", "The agent and its helpers carry it out", "Finished")
         val n = minOf(cur, 5)
         val text = when {
             cur > 5 -> hints[4]
@@ -277,16 +263,16 @@ object RsText {
     fun countText(r: RsFolder): String = "${if (r.path.isEmpty()) r.pages else r.total}" +
         (if (r.movedIn > 0) " +${r.movedIn}" else "") + (if (r.movedOut > 0) " −${r.movedOut}" else "")
 
-    fun hasProposal(b: LeadBrief?): Boolean = b?.proposal != null || b?.slice?.moves?.isNotEmpty() == true ||
+    fun hasProposal(b: RunBrief?): Boolean = b?.proposal != null || b?.slice?.moves?.isNotEmpty() == true ||
         b?.slice?.merges?.isNotEmpty() == true
 
-    fun exclText(n: Int): String = if (n > 0) "$n left out: send them so the lead revises the proposal (Start waits until then)"
+    fun exclText(n: Int): String = if (n > 0) "$n left out: send them so the agent revises the plan (Start waits until then)"
     else "Tick Exclude on a move, folder or page to leave it out."
 }
 
 /** Step indicator: numbered dots, the current step's label, "Step 3 of 5 · …". */
 @Composable
-internal fun RsStepper(run: LeadRun) {
+internal fun RsStepper(run: GuidedRun) {
     val c = MaterialTheme.colorScheme
     val cur = RsText.stepOf(run)
     val labels = RsText.labels(run)
@@ -392,7 +378,7 @@ internal fun RestructurePanel(tree: RsTree?, error: String?, wait: Boolean, excl
         }
         if (tree.instructions.isNotEmpty()) {
             val n = tree.instructions.size
-            FoldLine("Done when running: $n step${if (n == 1) "" else "s"} the workers carry out as written", stepsOpen, { stepsOpen = !stepsOpen },
+            FoldLine("Done when running: $n step${if (n == 1) "" else "s"} the agent carries out as written", stepsOpen, { stepsOpen = !stepsOpen },
                 color = MaterialTheme.colorScheme.onSurface)
             if (stepsOpen) tree.instructions.forEach { i ->
                 Text(i.text, Modifier.padding(start = Space.md), style = MaterialTheme.typography.labelSmall)

@@ -1,0 +1,255 @@
+{
+ "name": "Hanging straps",
+ "kind": "object",
+ "colours": {
+  "rail": "#ffd23f",
+  "strap": "#48577a",
+  "grip": "#f4f7fb",
+  "line": "#26304a"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0.0,
+    0.0
+   ],
+   "shapes": [
+    {
+     "shape": "rect",
+     "x": -133.71999999999997,
+     "y": -100,
+     "w": 10.4,
+     "h": 21,
+     "r": 1,
+     "fill": "$rail"
+    },
+    {
+     "shape": "rect",
+     "x": -141.51999999999998,
+     "y": -100,
+     "w": 26,
+     "h": 8,
+     "r": 3,
+     "fill": "$rail"
+    },
+    {
+     "shape": "rect",
+     "x": 123.31999999999998,
+     "y": -100,
+     "w": 10.4,
+     "h": 21,
+     "r": 1,
+     "fill": "$rail"
+    },
+    {
+     "shape": "rect",
+     "x": 115.51999999999998,
+     "y": -100,
+     "w": 26,
+     "h": 8,
+     "r": 3,
+     "fill": "$rail"
+    },
+    {
+     "shape": "capsule",
+     "a": [
+      -146.5,
+      -79
+     ],
+     "b": [
+      146.5,
+      -79
+     ],
+     "r": 6.5,
+     "r2": 6.5,
+     "fill": "$rail"
+    }
+   ],
+   "std": "body",
+   "z": 1
+  },
+  {
+   "id": "strap_1",
+   "joint": [
+    -91.8,
+    -79
+   ],
+   "shapes": [
+    {
+     "shape": "circle",
+     "cx": -91.8,
+     "cy": -21,
+     "r": 20,
+     "fill": "$grip"
+    },
+    {
+     "shape": "circle",
+     "cx": -91.8,
+     "cy": -21,
+     "r": 12,
+     "fill": "$strap.light",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -97.8,
+     "y": -87.5,
+     "w": 12,
+     "h": 55.5,
+     "r": 3,
+     "fill": "$strap"
+    }
+   ],
+   "parent": "body",
+   "z": 2
+  },
+  {
+   "id": "strap_2",
+   "joint": [
+    -30.6,
+    -79
+   ],
+   "shapes": [
+    {
+     "shape": "circle",
+     "cx": -30.6,
+     "cy": -21,
+     "r": 20,
+     "fill": "$grip"
+    },
+    {
+     "shape": "circle",
+     "cx": -30.6,
+     "cy": -21,
+     "r": 12,
+     "fill": "$strap.light",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -36.6,
+     "y": -87.5,
+     "w": 12,
+     "h": 55.5,
+     "r": 3,
+     "fill": "$strap"
+    }
+   ],
+   "parent": "body",
+   "z": 2
+  },
+  {
+   "id": "strap_3",
+   "joint": [
+    30.6,
+    -79
+   ],
+   "shapes": [
+    {
+     "shape": "circle",
+     "cx": 30.6,
+     "cy": -21,
+     "r": 20,
+     "fill": "$grip"
+    },
+    {
+     "shape": "circle",
+     "cx": 30.6,
+     "cy": -21,
+     "r": 12,
+     "fill": "$strap.light",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": 24.6,
+     "y": -87.5,
+     "w": 12,
+     "h": 55.5,
+     "r": 3,
+     "fill": "$strap"
+    }
+   ],
+   "parent": "body",
+   "z": 2
+  },
+  {
+   "id": "strap_4",
+   "joint": [
+    91.8,
+    -79
+   ],
+   "shapes": [
+    {
+     "shape": "circle",
+     "cx": 91.8,
+     "cy": -21,
+     "r": 20,
+     "fill": "$grip"
+    },
+    {
+     "shape": "circle",
+     "cx": 91.8,
+     "cy": -21,
+     "r": 12,
+     "fill": "$strap.light",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": 85.8,
+     "y": -87.5,
+     "w": 12,
+     "h": 55.5,
+     "r": 3,
+     "fill": "$strap"
+    }
+   ],
+   "parent": "body",
+   "z": 2
+  }
+ ],
+ "units": 2,
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "rounded",
+  "id": "hanging_straps",
+  "name": "hanging straps",
+  "group": "objects",
+  "subgroup": "transport-ground",
+  "tags": [
+   "hanging straps",
+   "strap handles",
+   "grab handles",
+   "ceiling rail",
+   "bus",
+   "train",
+   "metro",
+   "fixture"
+  ],
+  "kind": "object",
+  "template": "object_rigid",
+  "size_cm": {
+   "h": 36,
+   "w": 110,
+   "d": 8
+  },
+  "drawn": "front",
+  "main": "rail",
+  "tier": 2,
+  "aliases": [
+   "strap hangers",
+   "grab straps",
+   "ceiling handles"
+  ],
+  "shadow": "none"
+ },
+ "views": {
+  "front": {}
+ },
+ "description": "Rounded yellow ceiling rail with four dark straps and pale grips for standing passengers. Room fixture: the ceiling slot."
+}

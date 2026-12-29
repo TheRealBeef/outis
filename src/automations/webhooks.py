@@ -14,6 +14,7 @@ from urllib.parse import urlparse
 
 import httpx
 
+from core import private_chats
 from core.database import SessionLocal, Webhook
 from src.trust.net_class import is_blocked_ip, ssrf_blocked
 from core.pinned_http import PinnedAsyncTransport
@@ -154,7 +155,7 @@ class WebhookManager:
 
     def fire_and_forget(self, event: str, payload: dict):
         """Schedule fire from sync or async context. Never blocks."""
-        if event not in ALLOWED_EVENTS:
+        if event not in ALLOWED_EVENTS or private_chats.private_work(payload.get("session_id")):
             return
         try:
             asyncio.get_running_loop()

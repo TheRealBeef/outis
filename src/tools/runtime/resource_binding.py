@@ -65,7 +65,7 @@ class BoundFilesystemOperation:
                 "execution_input": self.execution_input,
                 "bindings": [{"role": b.role, "resource": b.resource.to_dict()} for b in self.bindings]}
 
-    def resolve_path(self, selector, *, search=False):
+    def resolve_path(self, selector, *, search=False, snapshot=None):
         """Consume declared canonical targets; allow bounded search descendants."""
         if not isinstance(selector, str):
             raise ValueError("Resource selector must be a string")
@@ -73,16 +73,16 @@ class BoundFilesystemOperation:
         for binding in self.bindings:
             resource = binding.resource
             if value == resource.path or (search and not value and binding.role == "search_root"):
-                resource.validate()
+                resource.validate(snapshot=snapshot)
                 return resource.path
         if not search:
             for binding in self.bindings:
                 resource = binding.resource
                 if binding.role == "search_root" and resource.identity.kind == "directory":
-                    resource.validate()
+                    resource.validate(snapshot=snapshot)
                     try:
                         path = confine(resource.path, value)
-                        return FilesystemResource.resolve(resource.root, path).path
+                        return FilesystemResource.resolve(resource.root, path, snapshot=snapshot).path
                     except (ValueError, OSError, RuntimeError):
                         continue
         raise ValueError("Path is not declared by the resource-bound operation")

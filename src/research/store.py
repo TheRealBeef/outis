@@ -13,6 +13,7 @@ from typing import Any, Dict, Iterable, List, Optional, Tuple
 
 from sqlalchemy import func
 
+from core import private_chats
 from core.database import (
     Document, DocumentComment, DocumentFolder, DocumentVersion, ResearchDraft, ResearchEvent,
     ResearchFinding, ResearchProject, ResearchSource, SessionLocal, contains_words, utcnow_naive,
@@ -310,6 +311,8 @@ def create_project(owner: str, question: str, spec: ResearchSpec, *, title: str 
 
     Other owner's project_id -> ValueError (ids global).
     """
+    if private_chats.private_work(session_id):
+        raise ValueError(private_chats.NO_RESEARCH)
     question = (question or "").strip()
     title = (title or "").strip() or (question[:80] + ("…" if len(question) > 80 else "")) or "Untitled research"
     with SessionLocal() as db:

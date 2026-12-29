@@ -60,6 +60,22 @@ def _picture(image_id: Any) -> Optional[Dict[str, str]]:
     return {"id": image_id, "url": stable_url(image_id) + "?thumb=1"} if image_id else None
 
 
+def sized(rows: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
+    """``width`` / ``height`` on each project dict's picture, where the Gallery knows them."""
+    pics: Dict[str, List[Dict[str, Any]]] = {}
+    for r in rows:
+        if r.get("picture"):
+            pics.setdefault(r["picture"]["id"], []).append(r["picture"])
+    from core import database
+    img = database.GalleryImage
+    with database.SessionLocal() as db:
+        for chunk in database.in_chunks(list(pics)):
+            for iid, w, h in db.query(img.id, img.width, img.height).filter(img.id.in_(chunk)).all():
+                for p in pics[iid] if w and h else ():
+                    p.update(width=w, height=h)
+    return rows
+
+
 def picture(owner: Any, ref: Any) -> Optional[Dict[str, str]]:
     """One of the owner's Gallery images (id, ``gallery:<id>`` or its wiki path); None for empty, refuses videos."""
     ref = str(ref or "").strip().removeprefix("gallery:").removeprefix("wiki:").lstrip("/")

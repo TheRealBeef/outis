@@ -602,6 +602,16 @@
    ],
    "parent": "body",
    "z": 1
+  },
+  {
+   "id": "grip",
+   "joint": [
+    -49.72,
+    -32.03
+   ],
+   "shapes": [],
+   "parent": "body",
+   "z": 2
   }
  ],
  "line": {
@@ -642,8 +652,14 @@
    "chef knife",
    "hocho",
    "cooking knife"
-  ]
+  ],
+  "wear": {
+   "part": "hand_r",
+   "point": "centre",
+   "fit": "held",
+   "self": "grip"
+  }
  },
- "description": "Professional chef's kitchen knife leaning at 40 degrees, handle butt on the ground, point up and right: slim real-ratio chef knife with a bolster, ground bevel, three rivets and a gloss streak; silver steel blade, brown wooden handle.",
+ "description": "Professional chef's kitchen knife leaning at 40 degrees, handle butt on the ground, point up and right: slim real-ratio chef knife with a bolster, ground bevel, three rivets and a gloss streak; silver steel blade, brown wooden handle. Holdable: attach {\"to\": \"<person>\"} puts it in the hand (asset.wear: its drawing-less grip part on the hand_r centre, fit held (its real size against the holder's); attach keys given override it: part hand_l, fit, behind ...); front view on a front-facing person. Standalone it keeps its own drawing.",
  "units": 2
 }

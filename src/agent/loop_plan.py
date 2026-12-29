@@ -3,7 +3,7 @@
 from typing import Optional
 from src.settings.read import setting, setting_bool
 from src.agent.loop_common import _INVISIBLE_RESPONSE_CHARS
-from src.constants import ACCEPTANCE_DRAFT_RULE, ANSWER_STAYS, EVIDENCE_RULE, PLAN_TOOLS
+from src.constants import ACCEPTANCE_DRAFT_RULE, ANSWER_STAYS, PLAN_TOOLS
 
 
 ACCEPTANCE_RULE = (
@@ -18,18 +18,27 @@ PLAN_MODE_DIRECTIVE = (
     "created, wrote, ran, sent or changed anything.\n"
     "Reads only: every read action of the enabled tools works (files, web_search, "
     "web_fetch, wiki, notes, tasks, calendar, email, memory, entities, documents, "
-    "research, chats; request_tools for more). Writes, sends and code (bash/python) are "
+    "research, chats, read-only tools of trusted MCP servers; request_tools for more). Writes, sends and code (bash/python) are "
     "refused: put them in the plan as steps.\n"
     "Questions for the user (a choice or detail that changes the result and has no sensible default): "
     "all on one ask_user card, then stop; plan after the answers. Never put questions in the plan.\n"
     "OUTPUT: finish with `propose_plan`: short title, goal, steps in order (each one "
-    "concrete action: object or file it changes, command, side effect, tools it uses), "
+    "concrete action: object or file it changes, command, side effect, tools it uses; independent "
+    "steps that need many calls: `delegate` true, next to each other, so helpers run them side by side), "
     "risks if any, and the points the user will check the result against (`acceptance` = "
     "the user's, `proposed_acceptance` = your drafts): " + ACCEPTANCE_DRAFT_RULE + ". "
     "With a persona list in your prompt: `persona` = the one whose area "
     "fits the work (omit to keep yours). The card is where the user approves, edits or drops it; your turn "
     "ends there. At most two sentences around it. Only if `propose_plan` is unavailable, "
     "end with a checklist (`- [ ] step`, one action per line)."
+)
+
+
+ASK_DIRECTIVE = (
+    "## ASK: OVERRIDES EVERYTHING ELSE IN THIS PROMPT\n"
+    "The user set this chat to Ask: look and answer, change nothing. Every read action works, also read-only tools "
+    "of trusted MCP servers (request_tools for more); writes, sends, plans and shell commands that change anything are refused, for helpers too. Asked for a "
+    "change: say what it would be, and that the user can pick another type (Auto, Plan, Goal) beside the persona."
 )
 
 
@@ -117,36 +126,64 @@ def long_output_to_page() -> bool:
     return setting_bool("long_output_to_page")
 
 
-def build_active_plan_note(approved_plan: str) -> str:
-    """System note pinning approved plan during execution; "" for empty input."""
-    if not approved_plan or not approved_plan.strip():
+def has_steps_to_do(st) -> bool:
+    """The chat already has a plan or checklist with steps (bare acceptance points are none)."""
+    if not (st.approved_plan and st.approved_plan.strip()):
+        return False
+    plan = getattr(st, "_pinned_plan", None)
+    return plan is None or bool(plan.get("steps"))
+
+
+_LOG_RULE = (
+    "Hit a problem, took a workaround, left something over: `log_plan_item` {\"kind\": \"issue\" | \"workaround\" | "
+    "\"todo\", \"text\": \"...\", \"step\": N} (no card) before you go on or stop; a finding about the whole plan: "
+    "{\"kind\": \"note\", \"text\": \"...\"}; fix your own earlier note or result: {\"id\": \"...\", \"text\": \"...\"}."
+)
+_POINTS_RULE = (
+    "Acceptance points are what the result is checked against: tick one when a tool result proves it "
+    "(`update_acceptance`); none yet, or the user states a requirement or corrects you: record it there first; reword "
+    "or drop a (proposed) one when the work shows a better bar."
+)
+_PLAN_HEAD = (
+    "## ACTIVE PLAN (approved by the user: carry it out)\n"
+    "The whole plan is below, pinned every turn (kept by the chat, not in tasks, notes, memory or files). The user may "
+    "have edited it: follow it as it stands. Do its open steps in order. Open neighbouring steps marked (helper) run "
+    "side by side: start them together, one delegate_task plan_step=[n] each. A step with a working helper is that "
+    "helper's: leave it, go on with the next open one. After each step: `update_steps` {\"step\": N, \"done\": true, "
+    "\"result\": \"<its result>\"}. The plan must change: `update_steps` {\"steps\": [the whole list]}. Never skip or invent "
+    "a step; one that can't be done: say why and stop. "
+)
+_CHECKLIST_HEAD = (
+    "## YOUR CHECKLIST\n"
+    "The steps you set yourself in this chat, pinned every turn; the user may have edited them. Tick each when done: "
+    "`update_steps` {\"step\": N, \"done\": true, \"result\": \"<its result>\"}; changed work: send the whole new list in "
+    "`steps`. "
+)
+_POINTS_HEAD = (
+    "## ACCEPTANCE POINTS\n"
+    "What this chat's result is checked against; it has no plan or steps. "
+)
+
+
+_RULES_AGAIN = "Same rules as sent with it before; the current state is below."
+
+
+def plan_note_pieces() -> list:
+    """The note's fixed rules, for a continued turn whose context already holds them."""
+    from src.agent.context.said_once import Piece
+    return [Piece(head.split("\n", 1)[1] + _LOG_RULE + " " + _POINTS_RULE, _RULES_AGAIN)
+            for head in (_PLAN_HEAD, _CHECKLIST_HEAD)]
+
+
+def build_active_plan_note(approved_plan: str, plan: Optional[dict] = None) -> str:
+    """Turn note with the chat's plan, own checklist or bare acceptance points (``plan`` = its row); "" for none."""
+    text = (approved_plan or "").strip()
+    if not text:
         return ""
-    return (
-        "## ACTIVE PLAN (approved — execute this)\n"
-        "You are executing a plan the user already approved; the full plan is below, pinned every "
-        "turn (it is not stored in tasks, notes, memory or files). Work through it IN ORDER. After "
-        "finishing each step, call "
-        "`update_steps` {\"step\": N, \"done\": true, \"result\": \"<its result>\"} so progress "
-        "stays visible in the chat's plan rail. The user may "
-        "have edited the plan: follow it as written below. If the user "
-        "asks to change the plan, call `update_steps` with the revised list {\"steps\": [...]}. "
-        "Do the next unchecked item until all are done. Do not skip, reorder, or "
-        "invent steps; if a step is genuinely impossible, say so and stop. "
-        # Live runs never logged unprompted.
-        "Hit a problem, took a workaround, left something over: `log_plan_item` "
-        "{\"kind\": \"issue\" | \"workaround\" | \"todo\", \"text\": \"...\", \"step\": N} (no card) before "
-        "you go on or stop; a finding about the whole plan: {\"kind\": \"note\", \"text\": \"...\"}; "
-        "fix your own earlier note or result: {\"id\": \"...\", \"text\": \"...\"}. "
-        "Acceptance points (listed below when there are any) are what the result is checked against; "
-        "(proposed) ones are your own drafts, reword or drop them when the work shows a better bar; none "
-        "yet: `update_acceptance` {\"acceptance\": [...]} (the user's) / {\"proposed_acceptance\": [...]} "
-        "(yours): " + ACCEPTANCE_DRAFT_RULE
-        + "; a new requirement or correction from the user = {\"acceptance\": [...], \"correction\": true} "
-        "first. Tick a point only with evidence ids ({\"ticks\": [{\"item\": \"<id>\", \"met\": true, "
-        "\"evidence\": [\"ev...\"]}]}); " + EVIDENCE_RULE + ".\n\n"
-        "Current plan:\n"
-        + approved_plan.strip()
-    )
+    if plan is not None and not plan.get("steps"):
+        return _POINTS_HEAD + _POINTS_RULE + "\n\n" + text
+    own = plan is not None and plan.get("kind") == "checklist"
+    return (_CHECKLIST_HEAD if own else _PLAN_HEAD) + _LOG_RULE + " " + _POINTS_RULE + "\n\n" + text
 
 
 _PLAN_CHECK_SKIP_TOOLS = frozenset({"request_tools", "propose_plan", "ask_user"}) | PLAN_TOOLS
@@ -175,6 +212,9 @@ def _continues(session_id: Optional[str], owner) -> bool:
         k, n = int(cont.get("loop_k") or 0), int(cont.get("loop_n") or 0)
         if k and n and k < n:
             return True
+        last_hop = cont.get("origin") == "plan" and k and k == n
+        if not last_hop and autonomy.plan_flow(session_id, owner) == autonomy.GOES_ON:
+            return True
     except Exception:
         pass
     if not session_id:
@@ -198,18 +238,36 @@ def _goal(session_id: Optional[str], owner) -> Optional[dict]:
         return None
 
 
+def stored_plan(session_id: Optional[str], owner) -> Optional[dict]:
+    """The chat's plan or checklist as it is now (ticks made this turn included); None when the store has none."""
+    if not session_id:
+        return None
+    try:
+        from src.plans import store as plans_store
+        return plans_store.active_plan(owner, session_id) or plans_store.verifying_plan(owner, session_id)
+    except Exception:
+        return None
+
+
 def _plan_steps(approved_plan: str, session_id: Optional[str], owner) -> list:
-    """Live steps (ticks made this turn included); pinned plan text when the store has none."""
-    if session_id:
-        try:
-            from src.plans import store as plans_store
-            plan = plans_store.active_plan(owner, session_id) or plans_store.verifying_plan(owner, session_id)
-            if plan and plan.get("steps"):
-                return list(plan["steps"])
-        except Exception:
-            pass
+    """Live steps; the pinned text's only when the store has no plan."""
+    plan = stored_plan(session_id, owner)
+    if plan is not None:
+        return list(plan.get("steps") or [])
     from src.plans.store import parse_steps
     return parse_steps(approved_plan)
+
+
+def _helper_steps(session_id: Optional[str], owner) -> set:
+    """Steps a helper works on now."""
+    plan = stored_plan(session_id, owner)
+    if plan is None:
+        return set()
+    try:
+        from src.agent import subagents
+        return set(subagents.step_helpers(str(session_id), plan.get("id")))
+    except Exception:
+        return set()
 
 
 def plan_check_note(approved_plan: Optional[str], tool_events: list, offered, *,
@@ -225,7 +283,8 @@ def plan_check_note(approved_plan: Optional[str], tool_events: list, offered, *,
     if _continues(session_id, owner):
         return ""
     steps = _plan_steps(approved_plan, session_id, owner)
-    open_steps = [i for i, s in enumerate(steps, 1) if not s.get("done")]
+    busy = _helper_steps(session_id, owner)
+    open_steps = [i for i, s in enumerate(steps, 1) if not s.get("done") and i not in busy]
     if not open_steps:
         return ""
     return (f"Before you finish: the approved plan is not met yet; open steps: {', '.join(map(str, open_steps))} "
@@ -246,8 +305,7 @@ def plan_check_for(st) -> str:
                            session_id=st.session_id, owner=st.owner)
 
 
-PLAN_RETRY_NOTE = ("Your propose_plan call failed: {error} Fix it and call propose_plan again now "
-                   "(title + steps); do not answer without the plan. Attempt {n} of {cap}.")
+PLAN_RETRY_NOTE = "Fix that and call propose_plan again now; do not answer without the plan. Attempt {n} of {cap}."
 PLAN_RETRY_ANSWER_NOTE = ("The plan was not proposed: the last propose_plan call failed. Call propose_plan "
                           "again now with a valid title and steps. Attempt {n} of {cap}.")
 PLAN_RETRY_GAVE_UP_NOTE = ("propose_plan failed {cap} times; stop retrying. Tell the user in one or two "
@@ -266,15 +324,15 @@ def plan_retry_after_call(st) -> None:
     if result.get("policy") or result.get("ask_first") or not st._interactive_chat_turn:
         return
     st._plan_retry_count = int(getattr(st, "_plan_retry_count", 0) or 0) + 1
-    error = " ".join(str(result.get("error") or result.get("output") or "invalid call.").split())[:400]
+    error = str(result.get("error") or result.get("output") or "Invalid call.").strip()
     result["plan_retry"] = True
     if st._plan_retry_count > PLAN_PROPOSE_RETRY_MAX:
         st._plan_retry_due = False
         note = PLAN_RETRY_GAVE_UP_NOTE.format(cap=PLAN_PROPOSE_RETRY_MAX)
     else:
         st._plan_retry_due = True
-        note = PLAN_RETRY_NOTE.format(error=error, n=st._plan_retry_count, cap=PLAN_PROPOSE_RETRY_MAX)
-    result["error"] = f"{result.get('error') or error}\n{note}".strip()
+        note = PLAN_RETRY_NOTE.format(n=st._plan_retry_count, cap=PLAN_PROPOSE_RETRY_MAX)
+    result["error"] = f"{error}\n{note}"
     result["output"] = result["error"]
 
 

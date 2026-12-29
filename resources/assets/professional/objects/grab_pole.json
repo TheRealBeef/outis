@@ -1,0 +1,143 @@
+{
+ "name": "Grab pole",
+ "kind": "object",
+ "colours": {
+  "pole": "#d9ae3e",
+  "box": "#4a5464",
+  "stop": "#b8443f",
+  "lit": "#f0dca0",
+  "line": "#34301f"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0.0,
+    0.0
+   ],
+   "shapes": [
+    {
+     "shape": "rect",
+     "x": -3.0,
+     "y": -215,
+     "w": 6,
+     "h": 212,
+     "r": 1,
+     "fill": "$pole"
+    },
+    {
+     "shape": "rect",
+     "x": -10.0,
+     "y": -6,
+     "w": 20,
+     "h": 6,
+     "r": 0.12,
+     "fill": "$pole"
+    },
+    {
+     "shape": "rect",
+     "x": -10.0,
+     "y": -218,
+     "w": 20,
+     "h": 6,
+     "r": 0.12,
+     "fill": "$pole"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  },
+  {
+   "id": "button",
+   "joint": [
+    0.0,
+    -128
+   ],
+   "shapes": [
+    {
+     "shape": "rect",
+     "x": -8.0,
+     "y": -141.0,
+     "w": 16,
+     "h": 26,
+     "r": 0.32,
+     "fill": "$box"
+    },
+    {
+     "shape": "circle",
+     "cx": 0,
+     "cy": -123,
+     "r": 4.8,
+     "fill": "$stop"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -4.8,
+       -138.4
+      ],
+      [
+       4.8,
+       -138.4
+      ],
+      [
+       4.8,
+       -132.8
+      ],
+      [
+       -4.8,
+       -132.8
+      ]
+     ],
+     "fill": "$lit",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": 2
+  }
+ ],
+ "units": 2,
+ "line": {
+  "colour": "$line",
+  "width": 2
+ },
+ "asset": {
+  "style": "professional",
+  "id": "grab_pole",
+  "name": "grab pole",
+  "group": "objects",
+  "subgroup": "transport-ground",
+  "tags": [
+   "grab pole",
+   "stop button",
+   "bell button",
+   "handrail",
+   "bus",
+   "tram",
+   "metro",
+   "fixture"
+  ],
+  "kind": "object",
+  "template": "object_rigid",
+  "size_cm": {
+   "h": 218,
+   "w": 20,
+   "d": 14
+  },
+  "drawn": "front",
+  "main": "pole",
+  "tier": 2,
+  "aliases": [
+   "bus pole",
+   "handrail pole",
+   "bell button"
+  ]
+ },
+ "views": {
+  "front": {}
+ },
+ "description": "Professional yellow grab pole from floor to ceiling with a dark box and the red stop button at hand height. Room fixture: a floor slot."
+}

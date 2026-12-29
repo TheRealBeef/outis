@@ -221,6 +221,8 @@ fun ServerImage(
     baseUrl: String? = null,
     /** Play an animated WebP / GIF / APNG; off = the first frame. */
     animate: Boolean = false,
+    /** Shown instead of "Image not available". */
+    fallback: (@Composable () -> Unit)? = null,
 ) {
     val base by produceState(baseUrl, api, baseUrl) { if (value == null) value = api.baseUrlNow() }
     val context = LocalContext.current
@@ -239,7 +241,8 @@ fun ServerImage(
         modifier = modifier, contentScale = contentScale,
         loading = { Box(Modifier.heightIn(min = 48.dp).fillMaxWidth(), contentAlignment = Alignment.Center) { CircularProgressIndicator(Modifier.size(20.dp)) } },
         error = {
-            Text("Image not available", Modifier.padding(8.dp), color = MaterialTheme.colorScheme.onSurfaceVariant,
+            if (fallback != null) fallback()
+            else Text("Image not available", Modifier.padding(8.dp), color = MaterialTheme.colorScheme.onSurfaceVariant,
                 style = MaterialTheme.typography.bodySmall)
         },
     )

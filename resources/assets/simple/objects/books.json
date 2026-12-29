@@ -335,6 +335,7 @@
    "z": 2
   }
  ],
+ "units": 2,
  "line": {
   "colour": "$line",
   "width": 3
@@ -371,10 +372,8 @@
   "tier": 1,
   "aliases": [
    "book stack",
-   "stack of books",
-   "library"
+   "stack of books"
   ]
  },
- "description": "Simple stack of three books, side view: crisp cut-card red, blue and green books with cream page edges and spine bands; the top one a little askew.",
- "units": 2
+ "description": "Simple stack of three books, side view: crisp cut-card red, blue and green books with cream page edges and spine bands; the top one a little askew."
 }

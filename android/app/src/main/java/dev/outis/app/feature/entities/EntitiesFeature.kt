@@ -218,7 +218,7 @@ private fun EntitiesScreen(ctx: FeatureContext) {
                                 if (s.view != EntityView.Archived && s.view != EntityView.New) {
                                     OutisIconButton(OutisIcons.Plus, contentDescription = "Add", onClick = { showAdd = true })
                                 }
-                                dev.outis.app.feature.projects.ListReviewButton("entities", ctx.container.api, openProject = { ctx.openFeature("projects", "$it/overview") })
+                                dev.outis.app.feature.projects.ListReviewButton("entities", ctx.container.api, openProject = { ctx.openFeature("projects", "$it/work") })
                                 OutisIconButton(EntityIcons.More, contentDescription = "More actions", onClick = { portMenu = true })
                             }
                         },

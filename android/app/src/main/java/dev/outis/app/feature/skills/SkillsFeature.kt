@@ -49,7 +49,7 @@ private fun SkillsRoot(ctx: FeatureContext) {
     model.openFeature = ctx.openFeature
     val reviewPicked = dev.outis.app.feature.projects.rememberReviewPicked(ctx.container.api) { ctx.openFeature("projects", "$it/overview") }
     val review: @Composable () -> Unit = {
-        dev.outis.app.feature.projects.ListReviewButton("skills", ctx.container.api, openProject = { ctx.openFeature("projects", "$it/overview") },
+        dev.outis.app.feature.projects.ListReviewButton("skills", ctx.container.api, openProject = { ctx.openFeature("projects", "$it/work") },
             onUpdates = { ctx.openFeature("automations", "review:skills") })
     }
     val draftArg = ctx.arg?.takeIf { it.startsWith("draft:") }?.removePrefix("draft:")

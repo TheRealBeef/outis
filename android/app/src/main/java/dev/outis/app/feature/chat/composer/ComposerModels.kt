@@ -2,6 +2,7 @@ package dev.outis.app.feature.chat.composer
 
 import dev.outis.app.core.network.PlanState
 import kotlinx.serialization.json.JsonArray
+import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.put
 
@@ -139,11 +140,10 @@ object UploadRules {
     fun mb(bytes: Long): String = if (bytes >= 1024 * 1024) "%.1f MB".format(bytes / 1048576.0) else "${(bytes + 1023) / 1024} KB"
 }
 
-/** The tool toggles the composer shows (the web's Web / Shell / Research / Group / Workspace controls). */
+/** The tool toggles the composer shows (the web's Web / Shell / Group / Workspace controls). */
 data class ToolToggles(
     val web: Boolean = true,
     val shell: Boolean = true,
-    val research: Boolean = false,
 )
 
 /** What the server lets this user use (`GET /api/auth/status` `privileges`, core/auth.py:24-39). */
@@ -171,88 +171,109 @@ data class SendInputs(
     val thinkingForNewChat: String? = null,
 )
 
-/** Plan events from the chat (its plan card was approved: the server turned that chat's plan into auto). */
-object PlanEvents {
-    val approved = kotlinx.coroutines.flow.MutableSharedFlow<String>(extraBufferCapacity = 8)
+/** The chat's type as the server sees it (`GET /api/plans/state`, the snapshot's `chat_type`; src/plans/state.py `view`). */
+data class ChatTypeView(
+    val state: PlanState = PlanState.AUTO,
+    /** Who approves a plan here: `ask` (the user) or `auto` (auto-review); "" = not known yet. */
+    val approval: String = "",
+    /** [approval] was picked for this chat (else it follows the approval setting). */
+    val approvalSet: Boolean = false,
+    /** A goal runs: the type stays until it ends. */
+    val running: Boolean = false,
+    /** Marker id -> what became of the agent's switch (`undone`, `approved`, `ended`…); only switches that are over. */
+    val lines: Map<String, String> = emptyMap(),
+) {
+    companion object {
+        fun from(o: JsonObject?): ChatTypeView? {
+            val state = PlanState.fromWire(o?.str("state")) ?: return null
+            return ChatTypeView(state, o?.str("approval").orEmpty(), o?.bool("approval_set") == true, o?.bool("running") == true,
+                (o?.get("lines") as? JsonObject)?.mapNotNull { (k, v) -> (v as? kotlinx.serialization.json.JsonPrimitive)?.content?.takeIf { it.isNotBlank() }?.let { k to it } }.orEmpty().toMap())
+        }
+    }
 }
 
-/** How the Plan control follows personas and taps (agent/personaChooser.js `_applyMode`). Pure, unit-tested. */
+/** What the chat screen learned about a chat's type, for the composer. */
+object ChatTypes {
+    /** A live snapshot asked for at [at] (elapsed ms): a change made after that wins. */
+    data class Snapshot(val sessionId: String, val view: ChatTypeView, val at: Long)
+
+    val snapshots = kotlinx.coroutines.flow.MutableSharedFlow<Snapshot>(extraBufferCapacity = 8)
+    /** The server changed this chat's type (a plan approved, the agent's switch, Undo): read it again. */
+    val changed = kotlinx.coroutines.flow.MutableSharedFlow<String>(extraBufferCapacity = 8)
+}
+
+/** How the chat's type follows personas, steps and slash commands. Pure. */
 object PlanRules {
-    /** A chat opened: a locked persona forces Plan; else the chat's remembered state; else Plan for a new chat whose persona defaults to it. */
-    fun onLoad(p: Persona?, remembered: PlanState?, newChat: Boolean): PlanState = when {
-        p?.planLocked == true -> PlanState.PLAN
-        remembered != null -> remembered
-        newChat && p?.planDefault == true -> PlanState.PLAN
-        else -> PlanState.AUTO
+    /** A chat opened: a locked persona means Plan; else the chat's own type; else Plan for a new chat whose persona defaults to it. */
+    fun onLoad(p: Persona?, known: ChatTypeView?, newChat: Boolean): ChatTypeView {
+        val v = known ?: ChatTypeView()
+        return when {
+            v.running -> v
+            p?.planLocked == true -> v.copy(state = PlanState.PLAN)
+            newChat && p?.planDefault == true && v.state == PlanState.AUTO -> v.copy(state = PlanState.PLAN)
+            else -> v
+        }
     }
 
     /**
-     * The chat's state once its load finished: a change made while loading ([before] -> [now]) wins;
-     * otherwise the server's [stored] state; the cache [now] when the read failed.
+     * The chat's type once its load finished: a change made while loading ([before] -> [now]) wins;
+     * otherwise the server's [stored] one; the cache [now] when the read failed.
      */
-    fun loaded(before: PlanState?, now: PlanState?, stored: PlanState?): PlanState? = if (now != before) now else stored ?: now
+    fun loaded(before: ChatTypeView?, now: ChatTypeView?, stored: ChatTypeView?): ChatTypeView? = if (now != before) now else stored ?: now
 
-    /** A persona was picked: its default (or lock) sets Plan; a non-default one leaves Plan for Auto and keeps the others. */
-    fun onPick(p: Persona, current: PlanState): PlanState = when {
-        p.planLocked || p.planDefault -> PlanState.PLAN
-        current == PlanState.PLAN -> PlanState.AUTO
+    /** A persona was picked: its lock or default means Plan; leaving such a persona turns Plan back into Auto. */
+    fun onPick(from: Persona?, to: Persona, current: PlanState): PlanState = when {
+        to.planLocked -> PlanState.PLAN
+        to.planDefault -> if (current == PlanState.AUTO) PlanState.PLAN else current
+        (from?.planLocked == true || from?.planDefault == true) && current == PlanState.PLAN -> PlanState.AUTO
         else -> current
     }
 
-    /** A tap on the Plan pill: the next state, or Plan again while the persona locks it. */
-    fun onTap(current: PlanState, locked: Boolean): PlanState = if (locked) PlanState.PLAN else current.next()
+    fun types(research: Boolean): List<PlanState> = PlanState.entries.filter { it != PlanState.RESEARCH || research }
 
-    /** `/plan` usage (the hint for an unknown first word). */
-    const val USAGE = "Usage: /plan [plan|autoplan|goal|auto|off] [request]"
-
-    /**
-     * `/plan [plan|autoplan|goal|auto|off] [request]`: the state (no argument or `plan` = plan, `autoplan`, `goal`, `auto` / `off` = auto)
-     * and the request after it ("" when none). Any other first word starts the request itself, sent in Plan mode
-     * (the old `/plan <request>`); never null (kept nullable for callers).
-     */
-    fun parseArg(arg: String): Pair<PlanState, String>? {
-        val t = arg.trim()
-        if (t.isEmpty()) return PlanState.PLAN to ""
-        val parts = t.split(Regex("\\s+"), limit = 2)
-        val word = parts[0]
-        val rest = parts.getOrNull(1)?.trim().orEmpty()
-        val s = when (word.lowercase()) {
-            "plan" -> PlanState.PLAN
-            "autoplan" -> PlanState.AUTOPLAN
-            "goal" -> PlanState.GOAL
-            "auto", "off" -> PlanState.AUTO
-            else -> return PlanState.PLAN to t
-        }
-        return s to rest
+    /** Why a Nobody chat can't have the type, or null (web chatType.js `blocked`). */
+    fun privateRefusal(t: PlanState): String? = when (t) {
+        PlanState.AUTO -> null
+        PlanState.GOAL -> "Not in a Nobody chat: nothing of it is saved, so it can't keep working by itself"
+        PlanState.RESEARCH -> "Not in a Nobody chat: nothing of it is saved, a report would be"
+        else -> "Not in a Nobody chat: only Web works there"
     }
 
-    /** The pill's accessibility line for [s] (what it does now, and what a tap does). */
-    fun describe(s: PlanState, locked: Boolean): String = when {
-        locked -> "Plan (locked)"
-        s == PlanState.AUTO -> "Plan: agent decides (tap: plan first)"
-        s == PlanState.PLAN -> "Plan first: proposes a plan and stops (tap: automatic planning)"
-        s == PlanState.AUTOPLAN -> "Automatic planning: plans first, auto-review approves, runs on (tap: goal)"
-        else -> "Goal: keeps working turn after turn until it is met (tap: agent decides)"
+    /** The swipe's next type; [back] = the one before. */
+    fun next(current: PlanState, research: Boolean, back: Boolean = false): PlanState =
+        types(research).let { it[(it.indexOf(current) + if (back) it.size - 1 else 1) % it.size] }
+
+    /** `/plan [type] [request]`: the type (none = plan) and the request after it; any other first word starts the request. */
+    fun parseArg(arg: String): Pair<PlanState, String> {
+        val t = arg.trim()
+        val parts = t.split(Regex("\\s+"), limit = 2)
+        val word = parts[0].lowercase()
+        val state = if (word == "off") PlanState.AUTO else PlanState.entries.firstOrNull { it.wire == word }
+        return if (state == null) PlanState.PLAN to t else state to parts.getOrNull(1)?.trim().orEmpty()
+    }
+
+    /** What a slash command without a request answers. */
+    fun said(s: PlanState): String = when (s) {
+        PlanState.AUTO -> "Auto: the agent picks what fits."
+        PlanState.ASK -> "Ask: the chat only looks and answers; it changes nothing."
+        PlanState.PLAN -> "Plan: the agent makes a plan before it changes anything."
+        PlanState.GOAL -> "Goal: your next message is the goal; the chat keeps working until it is done and checked."
+        PlanState.RESEARCH -> "Research: your next message is the question; many sources are read and a report is written."
     }
 }
 
 /**
- * The Plan state each chat had in this composer: a cache of the server's per-chat state
- * (`/api/plans/state`). A new chat's state is kept under [NEW] and moves to the session id the
- * chat gets on its first send (that send's `plan_state` saves it on the server).
+ * The type each chat had in this composer: a cache of the server's (`/api/plans/state`). A new chat's is kept
+ * under [NEW] and moves to the session id the chat gets on its first send (that send's `plan_state` saves it).
  */
 class PlanMemory {
-    private val states = HashMap<String, PlanState>()
+    private val views = HashMap<String, ChatTypeView>()
 
-    fun get(sessionId: String?): PlanState? = states[sessionId ?: NEW]
+    fun get(sessionId: String?): ChatTypeView? = views[sessionId ?: NEW]
 
-    fun put(sessionId: String?, s: PlanState) { states[sessionId ?: NEW] = s }
+    fun put(sessionId: String?, v: ChatTypeView) { views[sessionId ?: NEW] = v }
 
-    /** The new chat got [sessionId]: its state now belongs to that chat. */
-    fun adopt(sessionId: String) { states.remove(NEW)?.let { states[sessionId] = it } }
-
-    /** The server turned an approved plan's chat from plan into auto. */
-    fun planApproved(sessionId: String) { if (states[sessionId] == PlanState.PLAN) states[sessionId] = PlanState.AUTO }
+    fun adopt(sessionId: String) { views.remove(NEW)?.let { views[sessionId] = it } }
 
     companion object { const val NEW = "new" }
 }
@@ -265,12 +286,14 @@ class PlanMemory {
  */
 object TurnFields {
     fun effectiveAgent(i: SendInputs): Boolean =
-        i.privileges.agent && !researchOn(i) && (i.agentMode || i.planState != PlanState.AUTO)
+        !i.incognito && i.privileges.agent && (i.agentMode || i.planState == PlanState.PLAN || i.planState == PlanState.GOAL)
 
-    fun researchOn(i: SendInputs): Boolean = i.toggles.research && i.privileges.research
-
-    /** The `plan_state` sent: [PlanState.AUTO] with Research on or without the agent privilege. Any other state forces agent mode. */
-    fun effectivePlan(i: SendInputs): PlanState = if (researchOn(i) || !i.privileges.agent) PlanState.AUTO else i.planState
+    /** The type sent: Auto in a private chat; Goal and Plan need the agent. */
+    fun effectivePlan(i: SendInputs): PlanState = when {
+        i.incognito -> PlanState.AUTO
+        !i.privileges.agent && (i.planState == PlanState.PLAN || i.planState == PlanState.GOAL) -> PlanState.AUTO
+        else -> i.planState
+    }
 
     fun build(i: SendInputs): Map<String, String> {
         val agent = effectiveAgent(i)
@@ -280,7 +303,6 @@ object TurnFields {
         if (i.toggles.web && !agent) out["use_web"] = "true"
         // Shell is an agent tool; chat mode never offers it (app.js:1808).
         out["allow_bash"] = (i.toggles.shell && agent && i.privileges.bash).toString()
-        if (researchOn(i)) out["use_research"] = "true"
         if (i.incognito) out["incognito"] = "true"
         i.workspace?.trim()?.takeIf { it.isNotEmpty() }?.let { out["workspace"] = it }
         if (i.refs.isNotEmpty()) {

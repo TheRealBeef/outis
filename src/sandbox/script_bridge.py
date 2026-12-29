@@ -43,10 +43,9 @@ logger = logging.getLogger(__name__)
 # Never from scripts: exec / sub-agents / ask_user (would skip script review).  request_tools / plan tools
 # change turn contract or plan.
 DENIED_TOOLS = frozenset({"bash", "python", "host_shell", "delegate_task", "ask_user",
-                          "schedule_wakeup",
+                          "schedule_wakeup", "ask_main",
                           "request_tools", *PLAN_TOOLS, "set_delivery", "send_user", "continue_later",
-                          "update_goal",
-                          "lead_workers"})
+                          "update_goal"})
 _CLIENT_SOURCE_PATH = Path(__file__).with_name("tools_client.py")
 REMOTE_CONFIG_FD = 9
 _BASH_CLIENT_FD = 197
@@ -493,6 +492,9 @@ class ScriptToolBridge:
         return {"ok": True, "result": payload, "untrusted": True}
 
     def _refusal(self, tool: str) -> Optional[str]:
+        from src.constants import TOOL_RETIRED
+        if tool in TOOL_RETIRED:
+            return TOOL_RETIRED[tool]
         if not tool:
             return "tool name is required"
         if tool in DENIED_TOOLS:
@@ -512,7 +514,7 @@ class ScriptToolBridge:
             contract = None
         if contract is not None:
             if not self._context.run(contract.admit, tool):
-                return self._noted(tool) or f"{tool} is not available in this turn (not offered to it)"
+                return self._context.run(contract.mcp_refusal, tool) or self._noted(tool) or f"{tool} is not available in this turn (not offered to it)"
             return None
         try:
             from src.tools.execution import _offered_tool_names

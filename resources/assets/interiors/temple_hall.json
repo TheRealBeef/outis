@@ -1,0 +1,93 @@
+{
+ "id": "temple_hall",
+ "name": "Temple hall",
+ "about": "the worship hall of a Hindu temple: the shrine with a golden Ganesha in the middle of the back wall between two oil lamps and two lattice windows, a pillar each side, an offering table in front of it, a hanging brass bell, floor cushions in front, the door in the left wall, a lotus wall hanging on the right",
+ "size": {
+  "kind": "hall",
+  "width": 8,
+  "height": 4.2,
+  "depth": 5
+ },
+ "walls": {
+  "material": "paint",
+  "colour": "#f4dfae"
+ },
+ "floor": {
+  "material": "stone",
+  "colour": "#d8c7ad"
+ },
+ "ceiling": {
+  "colour": "#fff3dc"
+ },
+ "slots": {
+  "wall_left": {
+   "item": "lattice_window"
+  },
+  "wall_right": {
+   "item": "lattice_window"
+  },
+  "side_left": {
+   "item": "door"
+  },
+  "side_right": {
+   "item": "wall_hanging"
+  },
+  "ceiling": {
+   "item": "temple_bell",
+   "shift_cm": [
+    165,
+    0
+   ]
+  },
+  "floor_back_left": {
+   "item": "oil_lamp_stand",
+   "state": "lit",
+   "shift_cm": [
+    90,
+    0
+   ]
+  },
+  "floor_back_centre": {
+   "item": "temple_shrine"
+  },
+  "floor_back_right": {
+   "item": "oil_lamp_stand",
+   "state": "lit",
+   "shift_cm": [
+    -90,
+    0
+   ]
+  },
+  "floor_middle_left": {
+   "item": "stone_pillar",
+   "shift_cm": [
+    0,
+    -70
+   ]
+  },
+  "floor_middle_centre": {
+   "item": "offering_table"
+  },
+  "floor_middle_right": {
+   "item": "stone_pillar",
+   "shift_cm": [
+    0,
+    -70
+   ]
+  },
+  "floor_front_left": {
+   "item": "floor_cushion",
+   "shift_cm": [
+    -35,
+    0
+   ]
+  },
+  "floor_front_right": {
+   "item": "floor_cushion",
+   "shift_cm": [
+    35,
+    0
+   ]
+  }
+ }
+}

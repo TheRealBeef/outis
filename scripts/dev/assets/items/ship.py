@@ -35,7 +35,7 @@ from outis_anim import Rig, chord_split, clip, even, fillet, thick  # noqa: E402
 META = dict(id="ship", name="ship", emoji="1F6A2", group="travel_places", subgroup="transport-water",
             tags=["ship", "boat", "liner", "cruise", "ferry", "sea", "travel", "transport"], kind="vehicle",
             template="object_rigid", drawn="side", main="hull", tier=1,
-            aliases=["passenger ship", "ocean liner", "cruise ship", "steamship"])
+            aliases=["ocean liner", "steamship"])
 
 SKELETON = {
     "body": (None, "body", 0),

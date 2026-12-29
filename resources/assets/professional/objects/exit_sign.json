@@ -1,0 +1,346 @@
+{
+ "name": "Exit sign",
+ "kind": "object",
+ "colours": {
+  "box": "#2a7d4f",
+  "letter": "#f6faf7",
+  "metal": "#7f8993",
+  "line": "#21402f"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0.0,
+    0.0
+   ],
+   "shapes": [
+    {
+     "shape": "rect",
+     "x": -70.0,
+     "y": -119,
+     "w": 8,
+     "h": 35,
+     "r": 0,
+     "fill": "$metal"
+    },
+    {
+     "shape": "rect",
+     "x": 62.0,
+     "y": -119,
+     "w": 8,
+     "h": 35,
+     "r": 0,
+     "fill": "$metal"
+    },
+    {
+     "shape": "rect",
+     "x": -110.0,
+     "y": -90,
+     "w": 220,
+     "h": 90,
+     "r": 3,
+     "fill": "$box"
+    },
+    {
+     "shape": "rect",
+     "x": -104.0,
+     "y": -84,
+     "w": 208,
+     "h": 78,
+     "r": 2,
+     "fill": "$box",
+     "stroke": "$letter",
+     "stroke_width": 2
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -101.0,
+       -81
+      ],
+      [
+       -66.0,
+       -81
+      ],
+      [
+       -101.0,
+       -49.50000000000001
+      ]
+     ],
+     "fill": "$box.light",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  },
+  {
+   "id": "letters",
+   "joint": [
+    0.0,
+    -45.0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -76.5,
+       -71.0
+      ],
+      [
+       -76.5,
+       -19.0
+      ],
+      [
+       -67.5,
+       -19.0
+      ],
+      [
+       -67.5,
+       -71.0
+      ]
+     ],
+     "fill": "$letter",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -76.5,
+       -62.0
+      ],
+      [
+       -44.5,
+       -62.0
+      ],
+      [
+       -44.5,
+       -71.0
+      ],
+      [
+       -76.5,
+       -71.0
+      ]
+     ],
+     "fill": "$letter",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -76.5,
+       -40.5
+      ],
+      [
+       -50.260000000000005,
+       -40.5
+      ],
+      [
+       -50.260000000000005,
+       -49.5
+      ],
+      [
+       -76.5,
+       -49.5
+      ]
+     ],
+     "fill": "$letter",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -76.5,
+       -19.0
+      ],
+      [
+       -44.5,
+       -19.0
+      ],
+      [
+       -44.5,
+       -28.0
+      ],
+      [
+       -76.5,
+       -28.0
+      ]
+     ],
+     "fill": "$letter",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -30.09046601522334,
+       -68.34559576218889
+      ],
+      [
+       -2.8455957621888897,
+       -17.409533984776665
+      ],
+      [
+       5.090466015223335,
+       -21.654404237811107
+      ],
+      [
+       -22.15440423781111,
+       -72.59046601522333
+      ]
+     ],
+     "fill": "$letter",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -2.8455957621888897,
+       -72.59046601522333
+      ],
+      [
+       -30.09046601522334,
+       -21.654404237811107
+      ],
+      [
+       -22.15440423781111,
+       -17.409533984776665
+      ],
+      [
+       5.090466015223335,
+       -68.34559576218889
+      ]
+     ],
+     "fill": "$letter",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       19.5,
+       -71.0
+      ],
+      [
+       19.5,
+       -19.0
+      ],
+      [
+       28.5,
+       -19.0
+      ],
+      [
+       28.5,
+       -71.0
+      ]
+     ],
+     "fill": "$letter",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       44.5,
+       -62.0
+      ],
+      [
+       76.5,
+       -62.0
+      ],
+      [
+       76.5,
+       -71.0
+      ],
+      [
+       44.5,
+       -71.0
+      ]
+     ],
+     "fill": "$letter",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       56.0,
+       -71.0
+      ],
+      [
+       56.0,
+       -19.0
+      ],
+      [
+       65.0,
+       -19.0
+      ],
+      [
+       65.0,
+       -71.0
+      ]
+     ],
+     "fill": "$letter",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": 1
+  }
+ ],
+ "units": 2,
+ "line": {
+  "colour": "$line",
+  "width": 2
+ },
+ "asset": {
+  "style": "professional",
+  "id": "exit_sign",
+  "name": "exit sign",
+  "group": "objects",
+  "subgroup": "household",
+  "tags": [
+   "exit sign",
+   "exit",
+   "way out",
+   "emergency exit",
+   "fire exit",
+   "fixture"
+  ],
+  "kind": "object",
+  "template": "object_rigid",
+  "size_cm": {
+   "h": 26,
+   "w": 48,
+   "d": 8
+  },
+  "drawn": "front",
+  "main": "box",
+  "tier": 2,
+  "aliases": [
+   "emergency exit sign",
+   "fire exit sign"
+  ]
+ },
+ "views": {
+  "front": {}
+ },
+ "description": "Professional exit sign seen front-on: a green lit box with white EXIT letters on two short rods from the ceiling. Room fixture: the ceiling slot."
+}

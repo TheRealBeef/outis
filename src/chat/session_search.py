@@ -12,7 +12,7 @@ from sqlalchemy import text
 
 from core.database import ChatMessage as DBChatMessage
 from core.database import Session as DBSession
-from core.database import SessionLocal, contains
+from core.database import SessionLocal, contains, contains_words, phrase_first
 
 logger = logging.getLogger(__name__)
 
@@ -286,7 +286,7 @@ def search_session_titles(
     try:
         from src.documents import item_tags
         tag_like = item_tags.like_pattern(query)
-        name_cond = contains(DBSession.name, query)
+        name_cond = contains_words(query, DBSession.name)
         if tag_like:
             name_cond = name_cond | DBSession.tags.ilike(tag_like, escape="\\")
         sessions = db.query(DBSession).filter(
@@ -296,7 +296,7 @@ def search_session_titles(
         if not include_archived:
             sessions = sessions.filter(DBSession.archived == False)
         sessions = _owner_filter(sessions, owner, include_legacy_owner)
-        sessions = sessions.order_by(DBSession.updated_at.desc()).limit(limit).all()
+        sessions = sessions.order_by(phrase_first(query, DBSession.name), DBSession.updated_at.desc()).limit(limit).all()
 
         rows = []
         for session in sessions:

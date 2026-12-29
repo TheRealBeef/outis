@@ -6,6 +6,7 @@ from collections import Counter
 from pathlib import Path
 from typing import Dict, Any
 
+from core import private_chats
 from src.constants import DATA_DIR
 
 from .cache import cache_metrics
@@ -82,6 +83,8 @@ def _save_analytics(data: Dict[str, Any]) -> None:
 
 
 def _record_query(query: str, success: bool, cache_hit: bool) -> None:
+    if private_chats.private_work():
+        return
     analytics = _load_analytics()
     analytics["total_queries"] += 1
     if success:

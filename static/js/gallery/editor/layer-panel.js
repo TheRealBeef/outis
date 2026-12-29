@@ -1947,7 +1947,7 @@ export function createLayerPanelRenderer(deps) {
           sName.className = 'ge-layer-name ge-adj-sub-name';
           const maskIcon = icon('ge-mask-eye', { size: 12 });
           const mkName = String(mk.name || (mk.mode === 'layer' ? 'Layer Mask' : 'AI Mask')).replace(/[<>&]/g, '');
-          const mkEmpty = isMaskCanvasEmpty(mk.canvas) ? ' <span style="opacity:0.55;">(empty)</span>' : '';
+          const mkEmpty = isMaskCanvasEmpty(mk.canvas) ? ' <span style="opacity:max(0.55, var(--dim-min));">(empty)</span>' : '';
           sName.innerHTML = `<span class="ge-adj-sub-icon">${maskIcon}</span><span>${mkName}${mkEmpty}</span>`;
           const sControls = document.createElement('div');
           sControls.className = 'ge-layer-controls';

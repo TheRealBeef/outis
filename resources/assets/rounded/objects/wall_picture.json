@@ -1,0 +1,309 @@
+{
+ "name": "Wall picture",
+ "kind": "object",
+ "colours": {
+  "wood": "#c98a4b",
+  "mat": "#fff3dc",
+  "sky": "#a9dcf7",
+  "hill": "#5aa356",
+  "far": "#8cc77f",
+  "sun": "#ffc93d",
+  "line": "#3a2c22"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0.0,
+    0.0
+   ],
+   "shapes": [
+    {
+     "shape": "rect",
+     "x": -80.0,
+     "y": -120,
+     "w": 160,
+     "h": 120,
+     "r": 14.0,
+     "fill": "$wood"
+    },
+    {
+     "shape": "rect",
+     "x": -69.0,
+     "y": -109,
+     "w": 138,
+     "h": 98,
+     "r": 14.0,
+     "fill": "$mat"
+    },
+    {
+     "shape": "rect",
+     "x": -59.0,
+     "y": -99,
+     "w": 118,
+     "h": 78,
+     "r": 12.48,
+     "fill": "$sky"
+    },
+    {
+     "shape": "circle",
+     "cx": 28.319999999999993,
+     "cy": -75.6,
+     "r": 11.7,
+     "fill": "$sun",
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -57.5,
+       -47.2
+      ],
+      [
+       -54.0,
+       -55.45
+      ],
+      [
+       -47.28,
+       -61.75
+      ],
+      [
+       -39.67,
+       -66.8
+      ],
+      [
+       -30.76,
+       -69.15
+      ],
+      [
+       -21.67,
+       -70.02
+      ],
+      [
+       -12.86,
+       -67.37
+      ],
+      [
+       -4.31,
+       -63.97
+      ],
+      [
+       3.16,
+       -58.6
+      ],
+      [
+       10.46,
+       -52.97
+      ],
+      [
+       17.76,
+       -47.34
+      ],
+      [
+       23.31,
+       -40.29
+      ],
+      [
+       23.6,
+       -31.1
+      ],
+      [
+       21.02,
+       -22.94
+      ],
+      [
+       11.86,
+       -22.5
+      ],
+      [
+       2.65,
+       -22.5
+      ],
+      [
+       -6.57,
+       -22.5
+      ],
+      [
+       -15.78,
+       -22.5
+      ],
+      [
+       -25.0,
+       -22.5
+      ],
+      [
+       -34.21,
+       -22.5
+      ],
+      [
+       -43.43,
+       -22.5
+      ],
+      [
+       -52.64,
+       -22.51
+      ],
+      [
+       -57.5,
+       -28.77
+      ],
+      [
+       -57.5,
+       -37.98
+      ]
+     ],
+     "fill": "$far",
+     "smooth": true,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -39.84,
+       -22.5
+      ],
+      [
+       -37.79,
+       -27.56
+      ],
+      [
+       -30.03,
+       -33.13
+      ],
+      [
+       -22.27,
+       -38.7
+      ],
+      [
+       -14.14,
+       -43.67
+      ],
+      [
+       -5.26,
+       -47.18
+      ],
+      [
+       3.65,
+       -50.62
+      ],
+      [
+       12.77,
+       -53.34
+      ],
+      [
+       22.3,
+       -53.13
+      ],
+      [
+       31.84,
+       -52.56
+      ],
+      [
+       41.19,
+       -50.81
+      ],
+      [
+       50.08,
+       -47.33
+      ],
+      [
+       57.18,
+       -41.65
+      ],
+      [
+       57.5,
+       -32.13
+      ],
+      [
+       55.53,
+       -23.24
+      ],
+      [
+       46.12,
+       -22.5
+      ],
+      [
+       36.57,
+       -22.5
+      ],
+      [
+       27.01,
+       -22.5
+      ],
+      [
+       17.46,
+       -22.5
+      ],
+      [
+       7.91,
+       -22.5
+      ],
+      [
+       -1.64,
+       -22.5
+      ],
+      [
+       -11.19,
+       -22.5
+      ],
+      [
+       -20.74,
+       -22.5
+      ],
+      [
+       -30.29,
+       -22.5
+      ]
+     ],
+     "fill": "$hill",
+     "smooth": true,
+     "stroke": "none"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  }
+ ],
+ "units": 2,
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "rounded",
+  "id": "wall_picture",
+  "name": "wall picture",
+  "group": "objects",
+  "subgroup": "household",
+  "tags": [
+   "wall picture",
+   "picture",
+   "painting",
+   "framed picture",
+   "landscape",
+   "decoration",
+   "fixture"
+  ],
+  "kind": "object",
+  "template": "object_rigid",
+  "size_cm": {
+   "h": 45,
+   "w": 60,
+   "d": 3
+  },
+  "drawn": "front",
+  "main": "wood",
+  "tier": 2,
+  "aliases": [
+   "painting on the wall",
+   "framed landscape"
+  ],
+  "shadow": "none"
+ },
+ "views": {
+  "front": {}
+ },
+ "description": "Rounded framed picture seen front-on: a wooden frame and cream mat round a landscape of green hills under a yellow sun. Room fixture: wall and side wall slots."
+}

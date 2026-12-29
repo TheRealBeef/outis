@@ -1,0 +1,1450 @@
+{
+ "name": "Shinto shrine",
+ "kind": "object",
+ "colours": {
+  "gate": "#e8503a",
+  "cap": "#5b6270",
+  "stone": "#aab3bd",
+  "rope": "#ffd23f",
+  "paper": "#ffffff",
+  "gold": "#ffd23f",
+  "window": "#4a4f5a",
+  "light": "#ffe27a",
+  "line": "#8c2a1c"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0,
+    0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       106,
+       -16
+      ],
+      [
+       106,
+       -8
+      ],
+      [
+       114,
+       -8
+      ],
+      [
+       114,
+       0
+      ],
+      [
+       -114,
+       0
+      ],
+      [
+       -114,
+       -8
+      ],
+      [
+       -106,
+       -8
+      ],
+      [
+       -106,
+       -16
+      ]
+     ],
+     "fill": "$stone",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -114,
+       -5.7
+      ],
+      [
+       114,
+       -5.7
+      ],
+      [
+       114,
+       0
+      ],
+      [
+       -114,
+       0
+      ]
+     ],
+     "fill": "$stone.shade",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "z": 0
+  },
+  {
+   "id": "gate",
+   "joint": [
+    0,
+    -16
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -54.0,
+       -137
+      ],
+      [
+       -40.0,
+       -137
+      ],
+      [
+       -44.0,
+       -16
+      ],
+      [
+       -60.0,
+       -16
+      ]
+     ],
+     "fill": "$gate",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       40.0,
+       -137
+      ],
+      [
+       54.0,
+       -137
+      ],
+      [
+       60.0,
+       -16
+      ],
+      [
+       44.0,
+       -16
+      ]
+     ],
+     "fill": "$gate",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -70,
+       -112
+      ],
+      [
+       70,
+       -112
+      ],
+      [
+       70,
+       -100
+      ],
+      [
+       -70,
+       -100
+      ]
+     ],
+     "fill": "$gate",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -8,
+       -137
+      ],
+      [
+       8,
+       -137
+      ],
+      [
+       8,
+       -109
+      ],
+      [
+       -8,
+       -109
+      ]
+     ],
+     "fill": "$gate",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -45.6,
+       -137
+      ],
+      [
+       -40.0,
+       -137
+      ],
+      [
+       -44.0,
+       -16
+      ],
+      [
+       -50.4,
+       -16
+      ]
+     ],
+     "fill": "$gate.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -59.35537190082645,
+       -29
+      ],
+      [
+       -43.570247933884296,
+       -29
+      ],
+      [
+       -44.0,
+       -16
+      ],
+      [
+       -60.0,
+       -16
+      ]
+     ],
+     "fill": "$cap",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       48.4,
+       -137
+      ],
+      [
+       54.0,
+       -137
+      ],
+      [
+       60.0,
+       -16
+      ],
+      [
+       53.6,
+       -16
+      ]
+     ],
+     "fill": "$gate.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       43.570247933884296,
+       -29
+      ],
+      [
+       59.35537190082645,
+       -29
+      ],
+      [
+       60.0,
+       -16
+      ],
+      [
+       44.0,
+       -16
+      ]
+     ],
+     "fill": "$cap",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       45.1,
+       -146
+      ],
+      [
+       82,
+       -151
+      ],
+      [
+       82,
+       -139
+      ],
+      [
+       45.1,
+       -134
+      ],
+      [
+       -45.1,
+       -134
+      ],
+      [
+       -82,
+       -139
+      ],
+      [
+       -82,
+       -151
+      ],
+      [
+       -45.1,
+       -146
+      ]
+     ],
+     "fill": "$gate",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       45.1,
+       -139.5
+      ],
+      [
+       82,
+       -144.5
+      ],
+      [
+       82,
+       -139
+      ],
+      [
+       45.1,
+       -134
+      ],
+      [
+       -45.1,
+       -134
+      ],
+      [
+       -45.1,
+       -139.5
+      ]
+     ],
+     "fill": "$gate.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       51.7,
+       -159
+      ],
+      [
+       98,
+       -168
+      ],
+      [
+       94,
+       -154
+      ],
+      [
+       51.7,
+       -145
+      ],
+      [
+       -51.7,
+       -145
+      ],
+      [
+       -94,
+       -154
+      ],
+      [
+       -98,
+       -168
+      ],
+      [
+       -51.7,
+       -159
+      ]
+     ],
+     "fill": "$cap",
+     "smooth": false
+    },
+    {
+     "shape": "rect",
+     "x": -10,
+     "y": -137,
+     "w": 20,
+     "h": 25,
+     "r": 1.5,
+     "fill": "$gold",
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -4,
+       -131
+      ],
+      [
+       4,
+       -131
+      ],
+      [
+       4,
+       -118
+      ],
+      [
+       -4,
+       -118
+      ]
+     ],
+     "fill": "$cap",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": 1
+  },
+  {
+   "id": "shide_1",
+   "joint": [
+    -17,
+    -94
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -16.1,
+       -94.0
+      ],
+      [
+       -16.1,
+       -81.33333333333333
+      ],
+      [
+       -12.799999999999999,
+       -81.33333333333333
+      ],
+      [
+       -12.799999999999999,
+       -70.66666666666666
+      ],
+      [
+       -9.499999999999998,
+       -70.66666666666667
+      ],
+      [
+       -9.499999999999998,
+       -60.00000000000001
+      ],
+      [
+       -17.9,
+       -62.00000000000001
+      ],
+      [
+       -17.9,
+       -72.66666666666667
+      ],
+      [
+       -21.2,
+       -72.66666666666666
+      ],
+      [
+       -21.2,
+       -83.33333333333333
+      ],
+      [
+       -24.5,
+       -83.33333333333333
+      ],
+      [
+       -24.5,
+       -94.0
+      ]
+     ],
+     "fill": "$paper",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -21.2,
+       -81.33333333333333
+      ],
+      [
+       -12.799999999999999,
+       -81.33333333333333
+      ],
+      [
+       -12.799999999999999,
+       -72.66666666666666
+      ],
+      [
+       -21.2,
+       -72.66666666666666
+      ]
+     ],
+     "fill": "$paper.shade",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": 3
+  },
+  {
+   "id": "shide_2",
+   "joint": [
+    17,
+    -94
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       17.9,
+       -94.0
+      ],
+      [
+       17.9,
+       -81.33333333333333
+      ],
+      [
+       21.200000000000003,
+       -81.33333333333333
+      ],
+      [
+       21.200000000000003,
+       -70.66666666666666
+      ],
+      [
+       24.5,
+       -70.66666666666667
+      ],
+      [
+       24.5,
+       -60.00000000000001
+      ],
+      [
+       16.1,
+       -62.00000000000001
+      ],
+      [
+       16.1,
+       -72.66666666666667
+      ],
+      [
+       12.8,
+       -72.66666666666666
+      ],
+      [
+       12.8,
+       -83.33333333333333
+      ],
+      [
+       9.5,
+       -83.33333333333333
+      ],
+      [
+       9.5,
+       -94.0
+      ]
+     ],
+     "fill": "$paper",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       12.8,
+       -81.33333333333333
+      ],
+      [
+       21.200000000000003,
+       -81.33333333333333
+      ],
+      [
+       21.200000000000003,
+       -72.66666666666666
+      ],
+      [
+       12.8,
+       -72.66666666666666
+      ]
+     ],
+     "fill": "$paper.shade",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": 3
+  },
+  {
+   "id": "rope",
+   "joint": [
+    0,
+    -100
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -46,
+       -107
+      ],
+      [
+       0,
+       -104
+      ],
+      [
+       46,
+       -107
+      ],
+      [
+       46,
+       -97
+      ],
+      [
+       0,
+       -93
+      ],
+      [
+       -46,
+       -97
+      ]
+     ],
+     "fill": "$rope",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -31,
+       -104
+      ],
+      [
+       -25,
+       -104
+      ],
+      [
+       -30,
+       -96
+      ],
+      [
+       -36,
+       -96
+      ]
+     ],
+     "fill": "$rope.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -16,
+       -104
+      ],
+      [
+       -10,
+       -104
+      ],
+      [
+       -15,
+       -96
+      ],
+      [
+       -21,
+       -96
+      ]
+     ],
+     "fill": "$rope.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       0,
+       -104
+      ],
+      [
+       6,
+       -104
+      ],
+      [
+       1,
+       -96
+      ],
+      [
+       -5,
+       -96
+      ]
+     ],
+     "fill": "$rope.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       16,
+       -104
+      ],
+      [
+       22,
+       -104
+      ],
+      [
+       17,
+       -96
+      ],
+      [
+       11,
+       -96
+      ]
+     ],
+     "fill": "$rope.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       31,
+       -104
+      ],
+      [
+       37,
+       -104
+      ],
+      [
+       32,
+       -96
+      ],
+      [
+       26,
+       -96
+      ]
+     ],
+     "fill": "$rope.shade",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": 4
+  },
+  {
+   "id": "lantern_l",
+   "joint": [
+    -91,
+    -16
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -86,
+       -45.0
+      ],
+      [
+       -84.5,
+       -16
+      ],
+      [
+       -97.5,
+       -16
+      ],
+      [
+       -96,
+       -45.0
+      ]
+     ],
+     "fill": "$stone",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -82,
+       -24
+      ],
+      [
+       -79,
+       -16
+      ],
+      [
+       -103,
+       -16
+      ],
+      [
+       -100,
+       -24
+      ]
+     ],
+     "fill": "$stone",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -82,
+       -62.400000000000006
+      ],
+      [
+       -82,
+       -42.68
+      ],
+      [
+       -79,
+       -42.68
+      ],
+      [
+       -82,
+       -36.879999999999995
+      ],
+      [
+       -100,
+       -36.879999999999995
+      ],
+      [
+       -103,
+       -42.68
+      ],
+      [
+       -100,
+       -42.68
+      ],
+      [
+       -100,
+       -62.400000000000006
+      ]
+     ],
+     "fill": "$stone",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -90.5,
+       -77
+      ],
+      [
+       -86,
+       -71
+      ],
+      [
+       -88,
+       -65
+      ],
+      [
+       -94,
+       -65
+      ],
+      [
+       -96,
+       -71
+      ],
+      [
+       -91.5,
+       -77
+      ]
+     ],
+     "fill": "$stone",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -87,
+       -68
+      ],
+      [
+       -76,
+       -59.5
+      ],
+      [
+       -77,
+       -54.28
+      ],
+      [
+       -105,
+       -54.28
+      ],
+      [
+       -106,
+       -59.5
+      ],
+      [
+       -95,
+       -68
+      ]
+     ],
+     "fill": "$stone",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -87,
+       -68
+      ],
+      [
+       -76,
+       -59.5
+      ],
+      [
+       -77,
+       -54.28
+      ],
+      [
+       -93,
+       -54.28
+      ]
+     ],
+     "fill": "$stone.shade",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": 2
+  },
+  {
+   "id": "lamp_l",
+   "joint": [
+    -91,
+    -50.8
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -96,
+       -52.8
+      ],
+      [
+       -86,
+       -52.8
+      ],
+      [
+       -86,
+       -42.8
+      ],
+      [
+       -96,
+       -42.8
+      ]
+     ],
+     "fill": "$window",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "lantern_l",
+   "z": 3,
+   "swaps": {
+    "on": {
+     "shapes": [
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -96,
+         -52.8
+        ],
+        [
+         -86,
+         -52.8
+        ],
+        [
+         -86,
+         -42.8
+        ],
+        [
+         -96,
+         -42.8
+        ]
+       ],
+       "fill": "$light",
+       "smooth": false,
+       "stroke": "none"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "lantern_r",
+   "joint": [
+    91,
+    -16
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       96,
+       -45.0
+      ],
+      [
+       97.5,
+       -16
+      ],
+      [
+       84.5,
+       -16
+      ],
+      [
+       86,
+       -45.0
+      ]
+     ],
+     "fill": "$stone",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       100,
+       -24
+      ],
+      [
+       103,
+       -16
+      ],
+      [
+       79,
+       -16
+      ],
+      [
+       82,
+       -24
+      ]
+     ],
+     "fill": "$stone",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       100,
+       -62.400000000000006
+      ],
+      [
+       100,
+       -42.68
+      ],
+      [
+       103,
+       -42.68
+      ],
+      [
+       100,
+       -36.879999999999995
+      ],
+      [
+       82,
+       -36.879999999999995
+      ],
+      [
+       79,
+       -42.68
+      ],
+      [
+       82,
+       -42.68
+      ],
+      [
+       82,
+       -62.400000000000006
+      ]
+     ],
+     "fill": "$stone",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       91.5,
+       -77
+      ],
+      [
+       96,
+       -71
+      ],
+      [
+       94,
+       -65
+      ],
+      [
+       88,
+       -65
+      ],
+      [
+       86,
+       -71
+      ],
+      [
+       90.5,
+       -77
+      ]
+     ],
+     "fill": "$stone",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       95,
+       -68
+      ],
+      [
+       106,
+       -59.5
+      ],
+      [
+       105,
+       -54.28
+      ],
+      [
+       77,
+       -54.28
+      ],
+      [
+       76,
+       -59.5
+      ],
+      [
+       87,
+       -68
+      ]
+     ],
+     "fill": "$stone",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       95,
+       -68
+      ],
+      [
+       106,
+       -59.5
+      ],
+      [
+       105,
+       -54.28
+      ],
+      [
+       89,
+       -54.28
+      ]
+     ],
+     "fill": "$stone.shade",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": 2
+  },
+  {
+   "id": "lamp_r",
+   "joint": [
+    91,
+    -50.8
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       86,
+       -52.8
+      ],
+      [
+       96,
+       -52.8
+      ],
+      [
+       96,
+       -42.8
+      ],
+      [
+       86,
+       -42.8
+      ]
+     ],
+     "fill": "$window",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "lantern_r",
+   "z": 3,
+   "swaps": {
+    "on": {
+     "shapes": [
+      {
+       "shape": "poly",
+       "points": [
+        [
+         86,
+         -52.8
+        ],
+        [
+         96,
+         -52.8
+        ],
+        [
+         96,
+         -42.8
+        ],
+        [
+         86,
+         -42.8
+        ]
+       ],
+       "fill": "$light",
+       "smooth": false,
+       "stroke": "none"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "glow",
+   "joint": [
+    -91,
+    -48.8
+   ],
+   "shapes": [],
+   "parent": "body",
+   "z": -5,
+   "swaps": {
+    "on": {
+     "shapes": [
+      {
+       "shape": "circle",
+       "cx": -91,
+       "cy": -48.8,
+       "r": 30.6,
+       "fill": "#ffe27a",
+       "opacity": 0.12,
+       "stroke": "none"
+      },
+      {
+       "shape": "circle",
+       "cx": -91,
+       "cy": -48.8,
+       "r": 25.2,
+       "fill": "#ffe27a",
+       "opacity": 0.18,
+       "stroke": "none"
+      },
+      {
+       "shape": "circle",
+       "cx": -91,
+       "cy": -48.8,
+       "r": 20.7,
+       "fill": "#ffe27a",
+       "opacity": 0.26,
+       "stroke": "none"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "glow_2",
+   "joint": [
+    91,
+    -48.8
+   ],
+   "shapes": [],
+   "parent": "body",
+   "z": -5,
+   "swaps": {
+    "on": {
+     "shapes": [
+      {
+       "shape": "circle",
+       "cx": 91,
+       "cy": -48.8,
+       "r": 30.6,
+       "fill": "#ffe27a",
+       "opacity": 0.12,
+       "stroke": "none"
+      },
+      {
+       "shape": "circle",
+       "cx": 91,
+       "cy": -48.8,
+       "r": 25.2,
+       "fill": "#ffe27a",
+       "opacity": 0.18,
+       "stroke": "none"
+      },
+      {
+       "shape": "circle",
+       "cx": 91,
+       "cy": -48.8,
+       "r": 20.7,
+       "fill": "#ffe27a",
+       "opacity": 0.26,
+       "stroke": "none"
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "units": 2,
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "simple",
+  "id": "shinto_shrine",
+  "name": "Shinto shrine",
+  "emoji": "26E9 FE0F",
+  "group": "travel_places",
+  "subgroup": "place-religious",
+  "kind": "place",
+  "template": "object_rigid",
+  "size_cm": {
+   "h": 600,
+   "w": 800
+  },
+  "drawn": "side",
+  "main": "gate",
+  "tier": 3,
+  "tags": [
+   "shrine",
+   "shinto",
+   "torii",
+   "gate",
+   "japan",
+   "japanese",
+   "religion",
+   "kami",
+   "building",
+   "place"
+  ],
+  "aliases": [
+   "torii",
+   "torii gate",
+   "jinja",
+   "japanese shrine"
+  ]
+ },
+ "views": {
+  "side": {}
+ },
+ "states": {
+  "off": {
+   "lamp_l": {
+    "swap": "plain"
+   },
+   "lamp_r": {
+    "swap": "plain"
+   },
+   "shide_1": {
+    "rotate": 0
+   },
+   "shide_2": {
+    "rotate": 0
+   }
+  },
+  "on": {
+   "lamp_l": {
+    "swap": "on"
+   },
+   "lamp_r": {
+    "swap": "on"
+   },
+   "shide_1": {
+    "rotate": 0
+   },
+   "shide_2": {
+    "rotate": 0
+   },
+   "glow": {
+    "swap": "on"
+   },
+   "glow_2": {
+    "swap": "on"
+   }
+  },
+  "breeze": {
+   "lamp_l": {
+    "swap": "plain"
+   },
+   "lamp_r": {
+    "swap": "plain"
+   },
+   "shide_1": {
+    "rotate": -20
+   },
+   "shide_2": {
+    "rotate": -14
+   }
+  }
+ },
+ "description": "Simple Shinto shrine entrance, seen face-on: cut-card beams of straight facets, one straight-chord shade per block; a vermilion torii gate with a dark cap beam and a gold-framed plaque, a straw rope with two white zigzag paper streamers, two grey stone lanterns, low stone steps. States off (rest) / on (both lanterns lit and glowing) / breeze (the paper streamers blow aside)."
+}

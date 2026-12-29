@@ -10,8 +10,9 @@ from sqlalchemy import func
 
 from .database import Session as DbSession, ChatMessage as DbChatMessage, Document as DbDocument, SessionLocal, utcnow_naive
 from .models import Session, ChatMessage
-from core import hooks
+from core import hooks, private_chats, private_rows
 from core.attachment_refs import persistable_message_content
+from core.jsonutil import clean_text
 
 from .models import set_session_manager_instance, get_session_manager_instance
 
@@ -225,7 +226,14 @@ class SessionManager:
 
     def _persist_message(self, session_id: str, message: ChatMessage) -> Optional[bool]:
         """Persist one message. True = saved; False = save failed (caller drops it from memory);
-        None = no session row to save into (in-memory or deleted session: kept as is)."""
+        None = no session row to save into (in-memory or deleted session: kept as is), or an incognito chat's."""
+        if private_chats.has(session_id):
+            private_rows.keep_message(session_id, message.role, message.content, message.metadata)
+            session = self.sessions.get(session_id)
+            if session is not None:  # its history is the one in memory, not this list
+                session.history = session._history = [m for m in session.history if m is not message]
+                session.message_count = len(session.history)
+            return None
         with SessionLocal() as db:
             try:
                 db_session = db.query(DbSession).filter(DbSession.id == session_id).first()
@@ -243,8 +251,8 @@ class SessionManager:
 
                 msg_id = str(uuid.uuid4())
                 msg_time = datetime.utcnow()
-                if message.metadata is None:
-                    message.metadata = {}
+                message.content = clean_text(message.content)
+                message.metadata = clean_text(message.metadata) if message.metadata is not None else {}
                 message.metadata.setdefault('timestamp', _message_timestamp_iso(msg_time))
                 _content = persistable_message_content(message.content, message.metadata)
                 db_message = DbChatMessage(
@@ -263,6 +271,8 @@ class SessionManager:
                 _now = datetime.now(timezone.utc)
                 db_session.last_accessed = _now
                 db_session.last_message_at = _now
+                for settle in hooks.callbacks("message.saving"):
+                    settle(db, session_id, message)
 
                 db.commit()
 
@@ -293,6 +303,8 @@ class SessionManager:
                 ).order_by(DbChatMessage.timestamp).all()
 
                 deleted = 0
+                for fn in hooks.callbacks("messages.removing"):
+                    fn(db, session_id, db_messages[keep_count:])
                 for msg in db_messages[keep_count:]:
                     db.delete(msg)
                     deleted += 1
@@ -643,8 +655,11 @@ class SessionManager:
         cwd: str = None,
         headers: Optional[Dict[str, str]] = None,
         endpoint_id: Optional[str] = None,
+        incognito: bool = False,
     ) -> Session:
         """Create session and persist."""
+        if incognito:
+            private_chats.begin(session_id, temp=True)
         session_headers = dict(headers or {})
         endpoint_id = (endpoint_id or "").strip() or None
         with SessionLocal() as db:
@@ -658,6 +673,8 @@ class SessionManager:
                     owner=owner,
                     cwd=cwd or None,
                     endpoint_id=endpoint_id,
+                    incognito=True if incognito else None,
+                    incognito_temp=True if incognito else None,
                     created_at=datetime.now(timezone.utc),
                     updated_at=datetime.now(timezone.utc)
                 )
@@ -684,7 +701,9 @@ class SessionManager:
                 raise
 
     def delete_session(self, session_id: str) -> bool:
-        """Delete session and its messages. Images stay ."""
+        """Delete session and its messages. Images stay. ``session.ending`` (may write on its own connections)
+        runs before the delete's transaction opens; ``session.deleting`` writes on ``db`` only."""
+        hooks.run("session.ending", session_id)
         with SessionLocal() as db:
             try:
                 after_commit = [fn for fn in hooks.run("session.deleting", session_id, db) if callable(fn)]

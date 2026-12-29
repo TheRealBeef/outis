@@ -17,7 +17,7 @@
   border: var(--border-width) solid color-mix(in srgb, var(--fg) 45%, transparent); box-sizing: border-box; }
 
 .status-meta, .status-progress { display: inline-flex; align-items: center; flex-wrap: wrap; gap: var(--space-1);
-  color: color-mix(in srgb, var(--fg) 65%, transparent); min-width: 0; }
+  color: color-mix(in srgb, var(--fg) max(65%, var(--fg-min)), transparent); min-width: 0; }
 .status-elapsed { font-variant-numeric: tabular-nums; }
 .status-claim { font-style: italic; }
 .status-action { display: inline-flex; align-items: center; gap: var(--space-1); }
@@ -25,3 +25,22 @@
 
 .status-work { display: inline-flex; align-items: center; margin-left: var(--space-2); vertical-align: middle; }
 .status-work:empty { display: none; }
+
+.connection-line {
+  position: fixed; left: 50%; transform: translateX(-50%);
+  display: inline-flex; align-items: center; gap: var(--space-2); padding: var(--space-1) var(--space-3);
+  border: var(--border-width) solid var(--warn); border-radius: var(--radius-pill);
+  background: var(--panel); color: var(--fg); font-size: var(--text-sm); white-space: nowrap;
+  z-index: var(--z-top-bar); pointer-events: none;
+}
+.connection-line:empty { display: none; }
+.connection-room { display: none; flex: none; height: 32px; }
+.connection-lost .connection-room { display: block; }
+.connection-line > svg { color: var(--warn); }
+.connection-lost :is(.status-badge, .run-badge, .cn-tag-run) { color: var(--color-muted); border-color: currentColor; }
+.connection-lost :is(.status-badge .status-dot, .cn-dot) { opacity: 0.45; filter: grayscale(1); }
+.connection-lost :is(.status-spin, .status-dot, .cn-dot),
+.connection-lost .top-bar-btn[data-rail-dot]::before { animation: none; }
+.connection-lost #top-running::before, .connection-lost #top-running > .needs-you-badge { display: none; }
+.connection-lost .dock-stripe-btn[data-key="running"] > .needs-you-badge,
+.connection-lost .dock-stripe-btn[data-key="running"]::before { display: none; }

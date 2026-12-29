@@ -148,7 +148,7 @@ data class DefaultChat(
     @SerialName("endpoint_name") val endpointName: String? = null,
 )
 
-/** `POST /api/session` -> `SessionResponse` (src/app/request_models.py:104-109). */
+/** `POST /api/session` -> `SessionResponse` (src/chat/request_models.py). */
 @Serializable
 data class CreatedSession(
     val id: String,

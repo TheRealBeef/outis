@@ -4,38 +4,54 @@ import { esc } from '../ui/widgets/escape.js';
 import { renderLoading, renderError, emptyHtml } from '../ui/widgets/panelStates.js';
 import { fmtDate } from '../ui/widgets/fmtTime.js';
 import Storage from '../ui/boot/storage.js';
+import { picHtml } from '../ui/widgets/picPreview.js';
+import { initials } from './boardFilters.js';
 import { openListReview } from './reviewStart.js';
 import { btn, day, entryMenu, fail, fixEntry, legendHtml, lookWord, mark, menuAt, moreBtn, moveEntry, pickOne, rowHtml, send, small } from './logBits.js';
 
 const PREFS_KEY = 'outis-project-pages';
 const WEEK = 7 * 86400000;
 const FOLD_OVER = 15;
-const G = { view: '', host: null, ctx: null, data: {}, seq: 0, prefs: { q: '', area: '', mode: 'rows', back: 0, folded: null } };
+const G = { view: '', host: null, ctx: null, data: {}, seq: 0, prefs: { q: '', area: '', mode: 'rows', show: 'open', back: 0, folded: null }, opened: new Set() };
 const _at = (d) => new Date(`${d}T12:00:00`);
 const _count = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
-const _area = (p) => p.category || 'No area';
+const _area = (p) => p.category || (p.one_off ? 'One-off' : 'No area');
 const _areas = (rows) => [...new Set(rows.map(_area))].sort((a, b) => a.localeCompare(b));
-const _save = () => { const { mode, folded } = G.prefs; Storage.setJSON(PREFS_KEY, { mode, folded }); };
+const _save = () => { const { mode, show, folded } = G.prefs; Storage.setJSON(PREFS_KEY, { mode, show, folded }); };
 const _link = (pid, name) => `<button type="button" class="project-card-link" data-pg="open" data-pid="${esc(pid)}" title="${esc(name)}">${esc(name)}</button>`;
 
 
 const _hit = (text) => String(text || '').toLowerCase().includes(G.prefs.q.trim().toLowerCase());
 
+const _kind = (p) => (p.one_off ? 'one-off' : p.status);
+const KIND_WORDS = { done: 'done', archived: 'archived', 'one-off': 'one-off' };
+
 /** Projects of the page's filters; a search keeps only the entries it finds unless the name matches. */
-function _shown(d) {
+function _all(d) {
   return d.projects.filter(p => !p.topic && (!G.prefs.area || _area(p) === G.prefs.area))
     .map(p => (_hit(p.name) ? p : { ...p, entries: p.entries.filter(e => _hit(e.text)), found: true }))
-    .filter(p => p.entries.length || (!p.found && (p.status === 'active' || p.status === 'paused')));
+    .filter(p => p.entries.length || !p.found);
+}
+const _open = (p) => !KIND_WORDS[_kind(p)] || (_kind(p) === 'done' && p.entries.length > 0);
+const _shown = (d) => (G.prefs.show === 'all' ? _all(d) : _all(d).filter(_open));
+
+function _hiddenHtml(d) {
+  if (G.prefs.show === 'all') return '';
+  const out = _all(d).filter(p => !_open(p) && (G.prefs.mode === 'rows' || p.entries.length));
+  if (!out.length) return '';
+  const bits = Object.keys(KIND_WORDS).map(k => [k, out.filter(p => _kind(p) === k).length]).filter(([, n]) => n).map(([k, n]) => `${n} ${KIND_WORDS[k]}`);
+  return `<button type="button" class="memory-toolbar-btn log-hidden" data-pg="show-all" title="Done projects with nothing logged in this time, archived and one-off projects. Click to show them">${small('eye')}<span>${out.length} hidden: ${bits.join(', ')}</span></button>`;
 }
 
 const _folded = (shown) => new Set(G.prefs.folded ?? (shown.length > FOLD_OVER ? _areas(shown) : []));
 
 function _timelineHead(d) {
-  const { mode, q, area, back } = G.prefs;
+  const { mode, show, q, area, back } = G.prefs;
   const chip = (m, label, ic) => `<button type="button" class="memory-cat-chip project-board-chip${mode === m ? ' active' : ''}" data-pg="mode" data-v="${m}" aria-pressed="${mode === m}">${icon(ic, { size: 13 })}<span>${label}</span></button>`;
   return `<div class="todos-toolbar project-head project-board-head">
     <label class="todos-search project-board-search${q ? ' has-q' : ''}">${small('search')}<input type="search" data-pgf="q" value="${esc(q)}" placeholder="Search projects and entries" aria-label="Search projects and entries" autocomplete="off"></label>
-    <label class="project-board-sel${area ? ' is-set' : ''}"><span class="project-muted">Area</span><select class="memory-sort-select" data-pgf="area" aria-label="Area"><option value="">Any</option>${_areas(d.projects.filter(p => !p.topic)).map(a => `<option${a === area ? ' selected' : ''}>${esc(a)}</option>`).join('')}</select></label>
+    <label class="project-board-sel${area ? ' is-set' : ''}"><span class="project-muted">Area</span><select class="memory-sort-select" data-pgf="area" aria-label="Area"><option value="">Any</option>${_areas(d.projects.filter(p => !p.topic && (show === 'all' || _open(p) || _area(p) === area))).map(a => `<option${a === area ? ' selected' : ''}>${esc(a)}</option>`).join('')}</select></label>
+    <label class="project-board-sel${show === 'all' ? ' is-set' : ''}"><span class="project-muted">Show</span><select class="memory-sort-select" data-pgf="show" aria-label="Show projects"><option value="open">Active and paused</option><option value="all"${show === 'all' ? ' selected' : ''}>All</option></select></label>
     <span class="project-board-group" role="group" aria-label="Show as">${chip('rows', 'Rows', 'list')}${chip('journal', 'Journal', 'file-text')}</span>
     <span class="log-range">${btn('earlier', 'Earlier', { ic: 'chevron-left', attrs: d.older ? '' : 'disabled ' })}<span class="project-muted">${esc(day(d.start, { year: true }))} to ${esc(day(d.end, { year: true }))}</span>${back ? btn('later', 'Later', { ic: 'chevron-right' }) : ''}</span>
   </div>`;
@@ -67,7 +83,7 @@ function _rowsHtml(d) {
       const words = esc(`${lookWord(e)}: ${e.text} (${day(e.day)})`);
       return `<button type="button" class="log-hit" data-pg="entry" ${_entryAttrs(p, e)} title="${words}" aria-label="${words}">${mark(e.look)}</button>`;
     }).join('')}</span>`).join('');
-    return `<button type="button" class="log-name" data-pg="open" data-pid="${esc(p.id)}" title="${esc(p.name)}"><span>${esc(p.name)}</span></button>${track(wait + marks)}`;
+    return `<button type="button" class="log-name" data-pg="open" data-pid="${esc(p.id)}" title="${esc(p.name)}"><span>${esc(p.name)}</span>${KIND_WORDS[p.status] && !p.one_off ? `<span class="project-muted">${KIND_WORDS[p.status]}</span>` : ''}</button>${track(wait + marks)}`;
   };
   const html = areas.map(({ a, rows, counts, made }) => {
     const shut = folded.has(a) && !G.prefs.q;
@@ -95,8 +111,8 @@ function _journalHtml(d) {
 }
 
 const timeline = {
-  load: () => send('GET', `/timeline?back=${G.prefs.back}`),
-  html: (d) => _timelineHead(d) + (G.prefs.mode === 'journal' ? _journalHtml(d) : _rowsHtml(d)),
+  load: () => send('GET', `/timeline?one_off=true&back=${G.prefs.back}`),
+  html: (d) => _timelineHead(d) + _hiddenHtml(d) + (G.prefs.mode === 'journal' ? _journalHtml(d) : _rowsHtml(d)),
   after: (el) => { const s = el.querySelector('.log-lines'); if (s) s.scrollLeft = s.scrollWidth; },
   act: {
     mode: (el) => { G.prefs.mode = el.dataset.v; _save(); _draw(); },
@@ -105,6 +121,7 @@ const timeline = {
       if (!set.delete(el.dataset.v)) set.add(el.dataset.v);
       G.prefs.folded = [...set]; _save(); _draw();
     },
+    'show-all': () => { G.prefs.show = 'all'; _save(); _draw(); G.host.querySelector('[data-pgf="show"]')?.focus({ preventScroll: true }); },
     earlier: () => { G.prefs.back += G.data.timeline.weeks; _load(); },
     later: () => { G.prefs.back = Math.max(0, G.prefs.back - G.data.timeline.weeks); _load(); },
     entry: (el) => {
@@ -196,25 +213,53 @@ async function _makeProject(t, keys = null) {
 }
 
 
-function _quietHtml(q) {
+const _reviewPic = (p) => `<span class="log-review-pic">${p.picture ? picHtml(p.picture, { max: [64, 44], cls: 'project-card-pic' }) : `<span class="project-tile" aria-hidden="true">${esc(initials(p.name))}</span>`}</span>`;
+
+/** One project of the review: `text` (HTML), its entries behind the count, `tail` (buttons). */
+function _reviewRow(p, entries, text, tail = '') {
+  const open = G.opened.has(p.id) && entries.length > 0;
+  const pid = `data-pid="${esc(p.id)}"`;
+  const toggle = entries.length ? `<button type="button" class="memory-toolbar-btn log-review-open" data-pg="entries" ${pid} aria-expanded="${open}" aria-label="${esc(`${_count(entries.length, 'entry', 'entries')} of ${p.name}`)}">${small(open ? 'chevron-down' : 'chevron-right')}<span>${_count(entries.length, 'entry', 'entries')}</span></button>` : '<span class="log-review-open"></span>';
+  const rows = open ? `<div class="log-entries">${entries.map(e => rowHtml(e, { tail: `<span class="log-btns">${btn('fix', 'Fix', { attrs: `data-n="${e.n}"` })}${btn('wrong', 'Wrong project', { attrs: `data-n="${e.n}"` })}</span>` })).join('')}</div>` : '';
+  return `<div class="log-review${entries.length ? '' : ' is-plain'}"${entries.length ? ` data-pg="entries" ${pid}` : ''}>${_reviewPic(p)}<span class="log-review-name">${_link(p.id, p.name)}</span><span class="log-review-text">${text}</span>${toggle}${tail}</div>${rows}`;
+}
+
+function _quietHtml(q, entries) {
   const pid = `data-pid="${esc(q.id)}"`;
   const when = esc(fmtDate(q.since, { year: true }));
-  return `<div class="log-row"><div class="log-row-text">${_link(q.id, q.name)}
-    <span class="project-muted">${q.progress ? `Last progress ${when}` : `No progress marked; last activity ${when}`}${q.waiting ? ` · waiting on ${esc(q.waiting.text)}` : ''}</span>
-    ${q.last ? `<span class="project-muted">Last in the Log: ${esc(q.last.text)}</span>` : ''}</div>
-    <span class="log-btns">${btn('keep', 'Keep', { attrs: pid, title: 'Stays active; not asked again for a while' })}${btn('stage', 'Pause', { attrs: `${pid} data-v="paused"` })}${btn('stage', 'Done', { attrs: `${pid} data-v="done"` })}</span></div>`;
+  return _reviewRow(q, entries, `<span>${q.progress ? `Last progress ${when}${q.progress.note ? `: ${esc(q.progress.note)}` : ''}` : `No progress marked; last activity ${when}`}${q.waiting ? ` · waiting on ${esc(q.waiting.text)}` : ''}</span>
+    ${q.last ? `<span class="project-muted">Last in the Log, ${esc(day(q.last.day))}: ${esc(q.last.text)}</span>` : ''}`,
+  `<span class="log-btns">${btn('keep', 'Keep', { attrs: pid, title: 'Stays active; not asked again for a while' })}${btn('stage', 'Pause', { attrs: `${pid} data-v="paused"` })}${btn('stage', 'Done', { attrs: `${pid} data-v="done"` })}</span>`);
+}
+
+const _loggedHtml = (p, entries) => _reviewRow(p, entries, `<span>${mark(entries[0].look)} ${esc(entries[0].text)}</span><span class="project-muted">${esc(lookWord(entries[0]))}, ${esc(day(entries[0].day))}</span>`);
+
+function _weeklyHtml(d) {
+  const by = new Map();
+  d.entries.forEach((e, n) => { const got = by.get(e.project.id) || { p: e.project, entries: [] }; got.entries.push({ ...e, n }); by.set(e.project.id, got); });
+  const still = new Set(d.quiet.map(q => q.id));
+  const rest = [...by.values()].filter(x => !still.has(x.p.id));
+  const some = d.quiet_total > d.quiet.length ? `${d.quiet.length} of ${d.quiet_total}, quiet the longest` : _count(d.quiet_total, 'project');
+  return `<div class="log-weekly">
+    <section><h6>Quiet, decide on these</h6><p class="project-muted">${d.quiet.length ? `${some}. No progress for ${d.stale_days} days or more.` : `No active project has been without progress for ${d.stale_days} days.`}</p>
+      ${d.quiet.map(q => _quietHtml(q, by.get(q.id)?.entries || [])).join('')}</section>
+    <section><h6>Logged since ${esc(day(d.since))}</h6><p class="project-muted">${d.entries.length ? `${_count(d.entries.length, 'entry', 'entries')} in ${_count(by.size, 'project')}. Open a project to see them; correct only what is wrong.` : 'Nothing was logged.'}</p>
+      ${rest.map(x => _loggedHtml(x.p, x.entries)).join('')}</section></div>`;
 }
 
 const weekly = {
   load: () => send('GET', '/weekly'),
   html: (d) => `<div class="todos-toolbar project-head project-board-head"><h5 class="todos-view-title project-title">Weekly review</h5>
       ${btn('review', 'Review projects one by one', { ic: 'circle-check', title: 'Go through the projects one at a time: fix the card, answer a question or two, next' })}<span class="project-muted">${d.done_at ? `Last done ${esc(fmtDate(d.done_at, { year: true }))}` : 'Not done yet'}</span>${btn('week-done', 'Review done', { ic: 'check', primary: !d.done_at || Date.now() - Date.parse(d.done_at) > 86400000 })}</div>
-    <div class="log-weekly"><section><h6>Logged since ${esc(day(d.since))}</h6><p class="project-muted">${_count(d.entries.length, 'entry', 'entries')}. Correct only what is wrong.</p>
-      ${d.entries.map((e, n) => rowHtml(e, { where: _link(e.project.id, e.project.name), tail: `<span class="log-btns">${btn('fix', 'Fix', { attrs: `data-n="${n}"` })}${btn('wrong', 'Wrong project', { attrs: `data-n="${n}"` })}</span>` })).join('')}</section>
-    <section><h6>Quiet, decide on these</h6><p class="project-muted">${d.quiet.length ? `${d.quiet_total > d.quiet.length ? `${d.quiet.length} of ${d.quiet_total}, quiet the longest` : _count(d.quiet_total, 'project')}. No progress for ${d.stale_days} days or more.` : `No active project has been without progress for ${d.stale_days} days.`}</p>
-      ${d.quiet.map(_quietHtml).join('')}</section></div>`,
+    ${_weeklyHtml(d)}`,
   act: {
     review: () => openListReview('projects'),
+    entries: (el) => {
+      const { pid } = el.dataset;
+      if (!G.opened.delete(pid)) G.opened.add(pid);
+      _draw();
+      G.host.querySelector(`button[data-pg="entries"][data-pid="${CSS.escape(pid)}"]`)?.focus({ preventScroll: true });
+    },
     fix: (el) => { const e = G.data.weekly.entries[el.dataset.n]; fixEntry(e.project.id, e, _load); },
     wrong: (el) => { const e = G.data.weekly.entries[el.dataset.n]; moveEntry(e.project.id, e, G.ctx.projects(), _load); },
     keep: (el) => _decide(el, 'stays active', (on) => send('POST', `/${el.dataset.pid}/keep`, { on })),
@@ -242,14 +287,14 @@ export const PAGE_VIEWS = [['timeline', 'Timeline', 'calendar-range', 'What happ
 export function renderPage(main, view, ctx) {
   G.ctx = ctx;
   if (G.view !== view || !G.host?.isConnected) {
-    const { mode, folded } = Storage.getJSON(PREFS_KEY, {}) || {};
-    Object.assign(G.prefs, { q: '', area: '', back: 0, mode: mode === 'journal' ? 'journal' : 'rows', folded: Array.isArray(folded) ? folded : null });
+    const { mode, show, folded } = Storage.getJSON(PREFS_KEY, {}) || {};
+    Object.assign(G.prefs, { q: '', area: '', back: 0, mode: mode === 'journal' ? 'journal' : 'rows', show: show === 'all' ? 'all' : 'open', folded: Array.isArray(folded) ? folded : null });
   }
   G.view = view;
   main.innerHTML = '<div class="project-page"></div>';
   G.host = main.firstElementChild;
   G.host.addEventListener('click', _onClick);
-  G.host.addEventListener('input', (e) => { const k = e.target.dataset?.pgf; if (k) { G.prefs[k] = e.target.value; _draw(); } });
+  G.host.addEventListener('input', (e) => { const k = e.target.dataset?.pgf; if (k) { G.prefs[k] = e.target.value; if (k === 'show') _save(); _draw(); } });
   if (G.data[view]) _draw(); else renderLoading(G.host);
   return _load();
 }

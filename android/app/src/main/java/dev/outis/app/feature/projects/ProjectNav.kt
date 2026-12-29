@@ -76,8 +76,9 @@ data class PlaceRef(val id: String = "", val name: String = "")
 @Serializable
 data class LinksResp(val links: List<NavLink> = emptyList())
 
-/** A saved board view (the web's Views menu): name + the board prefs it sets; [raw] = as stored, sent back untouched. */
-data class BoardView(val name: String, val prefs: BoardPrefs, val raw: JsonObject? = null) {
+/** A saved board view (the web's Views menu): name + the board prefs it sets; [raw] = as stored, sent back untouched;
+ * [was] = the stored view this one replaces: its fields unknown here are kept. */
+data class BoardView(val name: String, val prefs: BoardPrefs, val raw: JsonObject? = null, val was: JsonObject? = null) {
     /** Prefs after picking it; a layout / detail it does not name stays as in [cur]. */
     fun on(cur: BoardPrefs): BoardPrefs = prefs.copy(layout = if (raw != null && "layout" !in raw) cur.layout else prefs.layout,
         detail = if (raw != null && "detail" !in raw) cur.detail else prefs.detail)
@@ -222,13 +223,24 @@ object ProjectNavLogic {
             stale = (f["stale"] as? JsonPrimitive)?.booleanOrNull == true, waiting = (f["waiting"] as? JsonPrimitive)?.booleanOrNull == true, type = s("type"), category = s("category"),
             status = s("status").ifBlank { "open" }, place = s("place"), tag = s("tag"),
             group = (o["group"] as? JsonPrimitive)?.contentOrNull.orEmpty(),
-            layout = (o["layout"] as? JsonPrimitive)?.contentOrNull ?: "cards", detail = (o["detail"] as? JsonPrimitive)?.contentOrNull ?: "simple"), raw = o)
+            layout = (o["layout"] as? JsonPrimitive)?.contentOrNull ?: "cards", detail = (o["detail"] as? JsonPrimitive)?.contentOrNull ?: "simple",
+            pictures = (o["pictures"] as? JsonPrimitive)?.booleanOrNull != false), raw = o)
     }
+
+    /** [all] with [prefs] saved as [name], in place of a view of that name. */
+    fun saveView(all: List<BoardView>, name: String, prefs: BoardPrefs): List<BoardView> {
+        val (same, rest) = all.partition { it.name.equals(name, ignoreCase = true) }
+        return rest + BoardView(name, prefs, was = same.firstOrNull()?.raw)
+    }
+
+    private val VIEW_FILTERS = setOf("type", "category", "machine", "place", "size", "tag", "status", "stale", "waiting")
 
     fun viewsJson(views: List<BoardView>): JsonElement = JsonArray(views.map { v ->
         v.raw ?: buildJsonObject {
+            v.was?.forEach { (k, x) -> put(k, x) }
             put("name", v.name)
             put("filters", buildJsonObject {
+                (v.was?.get("filters") as? JsonObject)?.forEach { (k, x) -> if (k !in VIEW_FILTERS) put(k, x) }
                 listOf("type" to v.prefs.type, "category" to v.prefs.category, "machine" to v.prefs.machine,
                     "place" to v.prefs.place, "size" to v.prefs.size, "tag" to v.prefs.tag)
                     .filter { it.second.isNotEmpty() }.forEach { (k, x) -> put(k, x) }
@@ -240,6 +252,7 @@ object ProjectNavLogic {
             put("sort", v.prefs.sort)
             put("layout", v.prefs.layout)
             put("detail", v.prefs.detail)
+            put("pictures", v.prefs.pictures)
         }
     })
 }
@@ -270,7 +283,7 @@ class ProjectNavApi(private val api: OutisApi) {
 
 /** A pill that opens a menu of choices; [value] '' = the first ("All …") choice. */
 @Composable
-private fun MenuPill(label: String, value: String, choices: List<Pair<String, String>>, onPick: (String) -> Unit) {
+internal fun MenuPill(label: String, value: String, choices: List<Pair<String, String>>, onPick: (String) -> Unit) {
     var open by remember { mutableStateOf(false) }
     val picked = choices.firstOrNull { it.first == value && value.isNotEmpty() }?.second
     Box {
@@ -306,6 +319,7 @@ internal fun BoardNavFilters(rows: List<BoardProject>, prefs: BoardPrefs, views:
         }
         if (prefs.layout == "cards") Pill("Detailed", selected = prefs.detail == "detailed",
             onClick = { onChange(prefs.copy(detail = if (prefs.detail == "detailed") "simple" else "detailed")) })
+        if (prefs.layout == "wall") Pill("Pictures", selected = prefs.pictures, onClick = { onChange(prefs.copy(pictures = !prefs.pictures)) })
         MenuPill("Group", prefs.group, ProjectNavLogic.GROUPS) { onChange(prefs.copy(group = it)) }
         var viewsOpen by remember { mutableStateOf(false) }
         Box {
@@ -324,7 +338,7 @@ internal fun BoardNavFilters(rows: List<BoardProject>, prefs: BoardPrefs, views:
             }
         }
         if (ProjectNavLogic.active(prefs) > 0)
-            Pill("Clear", icon = OutisIcons.X, onClick = { onChange(BoardPrefs(sort = prefs.sort, group = prefs.group, layout = prefs.layout, detail = prefs.detail)) })
+            Pill("Clear", icon = OutisIcons.X, onClick = { onChange(BoardPrefs(sort = prefs.sort, group = prefs.group, layout = prefs.layout, detail = prefs.detail, pictures = prefs.pictures)) })
     }
     if (naming) {
         androidx.compose.material3.AlertDialog(onDismissRequest = { naming = false },

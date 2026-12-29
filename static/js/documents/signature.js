@@ -333,9 +333,9 @@ export function capture(opts = {}) {
       body: `
           <canvas class="sig-canvas" width="900" height="280" data-no-swipe-dismiss></canvas>
           <div style="margin-top:10px;display:flex;align-items:center;gap:10px;font-size:0.78rem;">
-            <label for="sig-smoothness" style="white-space:nowrap;opacity:0.8;">Smoothness</label>
+            <label for="sig-smoothness" style="white-space:nowrap;opacity:max(0.8, var(--dim-min));">Smoothness</label>
             <input id="sig-smoothness" class="sig-smoothness preset-range" type="range" min="0" max="10" step="1" value="${initialSmooth}" style="flex:1;">
-            <span class="sig-smoothness-val" style="width:18px;text-align:right;font-variant-numeric:tabular-nums;opacity:0.7;">${initialSmooth}</span>
+            <span class="sig-smoothness-val" style="width:18px;text-align:right;font-variant-numeric:tabular-nums;opacity:max(0.7, var(--dim-min));">${initialSmooth}</span>
           </div>
           <input class="sig-name" type="text" placeholder="Name (optional, e.g. 'Full' or 'Initials')" style="margin-top:10px;">`,
       buttons: [
@@ -405,7 +405,7 @@ export function pick(opts = {}) {
       return `
       <div class="sig-tile" data-id="${_esc(s.id)}">
         <img src="${_esc(dataUrl)}"/>
-        <div style="margin-top:4px;font-size:0.72rem;color:var(--fg);opacity:0.85;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${_esc(s.name || '')}</div>
+        <div style="margin-top:4px;font-size:0.72rem;color:var(--fg);opacity:max(0.85, var(--dim-min));text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${_esc(s.name || '')}</div>
         <button class="sig-tile-del" data-id="${_esc(s.id)}" title="Delete">${CLOSE_ICON}</button>
       </div>
     `;
@@ -415,7 +415,7 @@ export function pick(opts = {}) {
       title: 'Choose a signature',
       body: `
           <button class="sig-new-tile confirm-btn confirm-btn-primary" style="width:100%;margin-bottom:12px;padding:8px;">+ Draw new signature</button>
-          ${tiles ? `<div style="display:grid;grid-template-columns:repeat(3, 1fr);gap:10px;">${tiles}</div>` : '<div style="opacity:0.6;font-size:0.8rem;text-align:center;padding:8px 0;">No saved signatures yet — draw one above.</div>'}`,
+          ${tiles ? `<div style="display:grid;grid-template-columns:repeat(3, 1fr);gap:10px;">${tiles}</div>` : '<div style="opacity:max(0.6, var(--dim-min));font-size:0.8rem;text-align:center;padding:8px 0;">No saved signatures yet — draw one above.</div>'}`,
     });
     const box = dlg.box;
     let drawing = false;

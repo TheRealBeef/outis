@@ -1,7 +1,6 @@
 import { tidyControl } from '../data/windowTidy.js';
 import uiModule from '../ui/widgets/ui.js?v=20261027b9';
 import { undoToast, moveManyToTrash, openTrash } from '../data/trash.js';
-import * as spinnerModule from '../ui/widgets/spinner.js';
 import { openWindow } from '../ui/window/registry.js';
 import { errorText, renderEmpty } from '../ui/widgets/panelStates.js';
 import { leftoverList, renderTestSteps } from './testLog.js';
@@ -19,6 +18,7 @@ import {
 } from './metrics.js?v=20260908autonomousskills1';
 import { icon } from '../ui/widgets/icons.js';
 import { esc } from '../ui/widgets/escape.js';
+import { actionFacts, callBody } from '../ui/widgets/callBody.js';
 import { apiJson, detailText } from '../ui/boot/http.js';
 import { btn } from '../ui/widgets/dom.js';
 import Storage from '../ui/boot/storage.js';
@@ -530,13 +530,8 @@ function _renderTestLog(box, job, name) {
     q.textContent = a.question || 'Allow this exact action once?';
     wrap.appendChild(q);
     if (a.action) {
-      const pre = document.createElement('pre');
-      pre.className = 'skill-test-out';
-      pre.textContent = [a.action.tool || 'tool', a.action.content || '',
-        Array.isArray(a.action.effects) ? `Effects: ${a.action.effects.join(', ')}` : '',
-        a.action.workspace ? `Workspace: ${a.action.workspace}` : '',
-        a.action.digest ? `Approval fingerprint: ${a.action.digest}` : ''].filter(Boolean).join('\n');
-      wrap.appendChild(pre);
+      if (a.summary) wrap.appendChild(Object.assign(document.createElement('div'), { className: 'skill-test-meta', textContent: a.summary }));
+      wrap.appendChild(callBody(a.action, { more: actionFacts(a.action) }));
     }
     const row = document.createElement('div');
     row.className = 'modal-footer';
@@ -1019,13 +1014,13 @@ function _ensureKit() {
         ] },
       { key: 'trash', label: 'Trash', icon: 'trash-2', title: 'Skills in the Trash', run: () => openTrash('skills') },
     ],
-    review: { title: 'Review: walk the skills one by one with a lead, or check them for updates',
+    review: { title: 'Review: walk the skills one by one with the agent, or check them for updates',
       run: () => import('../projects/reviewStart.js').then(m => m.openListReview('skills')) },
     tidy: () => tidyControl('skills', { id: 'skills-audit-btn', run: () => _startAuditRun() }),
     select: {
       actions: [
         { key: 'audit', id: 'skills-bulk-audit', label: 'Audit selected', icon: 'circle-check', title: 'Audit the selected skills now (a Skills Tidy run)', run: ids => _bulkAudit(ids) },
-        { key: 'review', id: 'skills-bulk-review', label: 'Review picked', icon: 'circle-check', title: 'Walk through the picked ones with a lead', run: ids => _bulkReview(ids) },
+        { key: 'review', id: 'skills-bulk-review', label: 'Review picked', icon: 'circle-check', title: 'Walk through the picked ones with the agent', run: ids => _bulkReview(ids) },
         { key: 'nonpassing', id: 'skills-bulk-delete-nonpassing', label: 'Move non-passing to Trash', icon: 'trash-2', danger: true,
           title: 'Move selected duplicates, failed audits and low-confidence skills to Trash', run: ids => _bulkNonPassing(ids) },
         { key: 'trash', id: 'skills-bulk-delete', label: 'Move to Trash', icon: 'trash-2', danger: true, title: 'Move selected skills to Trash', run: ids => _binMany(ids) },

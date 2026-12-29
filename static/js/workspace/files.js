@@ -112,9 +112,10 @@ export function holdRemoteImages(html) {
     const srcset = img.getAttribute('srcset');
     if (srcset) { img.removeAttribute('srcset'); held++; }
     if (remote(img.getAttribute('src'))) {
-      img.dataset.heldSrc = img.getAttribute('src');
-      img.removeAttribute('src');
-      img.classList.add('ws-held-img');
+      const note = document.createElement('span');
+      note.className = 'project-muted ws-held-img';
+      note.textContent = `[image${img.alt ? `: ${img.alt}` : ''}]`;
+      img.replaceWith(note);
       held++;
     }
   }

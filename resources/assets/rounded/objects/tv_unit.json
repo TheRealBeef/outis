@@ -1,0 +1,460 @@
+{
+ "name": "TV unit",
+ "kind": "object",
+ "colours": {
+  "wood": "#c98a4b",
+  "front": "#fff3dc",
+  "plinth": "#5a4636",
+  "case": "#565d69",
+  "sky": "#8fd0ff",
+  "hill": "#5cc468",
+  "sun": "#ffd23f",
+  "glass": "#2b313b",
+  "line": "#3a2c22"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0.0,
+    0.0
+   ],
+   "shapes": [
+    {
+     "shape": "rect",
+     "x": -81.0,
+     "y": -10,
+     "w": 162.0,
+     "h": 10,
+     "r": 3.0,
+     "fill": "$plinth"
+    },
+    {
+     "shape": "rect",
+     "x": -83.0,
+     "y": -43,
+     "w": 166,
+     "h": 35,
+     "r": 5.6,
+     "fill": "$wood"
+    },
+    {
+     "shape": "rect",
+     "x": -78.0,
+     "y": -39,
+     "w": 51.46,
+     "h": 27,
+     "r": 4.32,
+     "fill": "$front"
+    },
+    {
+     "shape": "capsule",
+     "a": [
+      -61.275499999999994,
+      -25.5
+     ],
+     "b": [
+      -43.2645,
+      -25.5
+     ],
+     "r": 3.0,
+     "r2": 3.0,
+     "fill": "$plinth"
+    },
+    {
+     "shape": "rect",
+     "x": 26.54,
+     "y": -39,
+     "w": 51.46,
+     "h": 27,
+     "r": 4.32,
+     "fill": "$front"
+    },
+    {
+     "shape": "capsule",
+     "a": [
+      43.2645,
+      -25.5
+     ],
+     "b": [
+      61.275499999999994,
+      -25.5
+     ],
+     "r": 3.0,
+     "r2": 3.0,
+     "fill": "$plinth"
+    },
+    {
+     "shape": "rect",
+     "x": -21.54,
+     "y": -39,
+     "w": 43.08,
+     "h": 27,
+     "r": 4,
+     "fill": "$plinth"
+    },
+    {
+     "shape": "rect",
+     "x": -15.54,
+     "y": -24,
+     "w": 31.08,
+     "h": 12,
+     "r": 1.92,
+     "fill": "$case"
+    },
+    {
+     "shape": "circle",
+     "cx": 8.54,
+     "cy": -18,
+     "r": 2.6,
+     "fill": "$hill",
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -83.61,
+       -54.32
+      ],
+      [
+       -71.58,
+       -52.0
+      ],
+      [
+       -57.17,
+       -52.0
+      ],
+      [
+       -42.76,
+       -52.0
+      ],
+      [
+       -28.35,
+       -52.0
+      ],
+      [
+       -13.94,
+       -52.0
+      ],
+      [
+       0.47,
+       -52.0
+      ],
+      [
+       14.88,
+       -52.0
+      ],
+      [
+       29.29,
+       -52.0
+      ],
+      [
+       43.69,
+       -52.0
+      ],
+      [
+       58.1,
+       -52.0
+      ],
+      [
+       72.51,
+       -52.0
+      ],
+      [
+       83.13,
+       -55.12
+      ],
+      [
+       71.58,
+       -61.0
+      ],
+      [
+       57.17,
+       -61.0
+      ],
+      [
+       42.76,
+       -61.0
+      ],
+      [
+       28.35,
+       -61.0
+      ],
+      [
+       13.94,
+       -61.0
+      ],
+      [
+       -0.47,
+       -61.0
+      ],
+      [
+       -14.88,
+       -61.0
+      ],
+      [
+       -29.29,
+       -61.0
+      ],
+      [
+       -43.69,
+       -61.0
+      ],
+      [
+       -58.1,
+       -61.0
+      ],
+      [
+       -72.51,
+       -61.0
+      ]
+     ],
+     "fill": "$wood",
+     "smooth": true
+    },
+    {
+     "shape": "rect",
+     "x": -85.0,
+     "y": -52,
+     "w": 170,
+     "h": 9,
+     "r": 1.44,
+     "fill": "$wood"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -22.25,
+       -56.12
+      ],
+      [
+       -20.29,
+       -55.15
+      ],
+      [
+       -16.34,
+       -55.15
+      ],
+      [
+       -12.38,
+       -55.15
+      ],
+      [
+       -8.43,
+       -55.15
+      ],
+      [
+       -4.47,
+       -55.15
+      ],
+      [
+       -0.52,
+       -55.15
+      ],
+      [
+       3.44,
+       -55.15
+      ],
+      [
+       7.39,
+       -55.15
+      ],
+      [
+       11.35,
+       -55.15
+      ],
+      [
+       15.3,
+       -55.15
+      ],
+      [
+       19.25,
+       -55.15
+      ],
+      [
+       23.03,
+       -55.47
+      ],
+      [
+       19.7,
+       -57.54
+      ],
+      [
+       16.24,
+       -59.44
+      ],
+      [
+       12.38,
+       -60.15
+      ],
+      [
+       8.43,
+       -60.15
+      ],
+      [
+       4.47,
+       -60.15
+      ],
+      [
+       0.52,
+       -60.15
+      ],
+      [
+       -3.44,
+       -60.15
+      ],
+      [
+       -7.39,
+       -60.15
+      ],
+      [
+       -11.35,
+       -60.15
+      ],
+      [
+       -15.27,
+       -59.81
+      ],
+      [
+       -18.79,
+       -58.04
+      ]
+     ],
+     "fill": "$case",
+     "smooth": true
+    },
+    {
+     "shape": "rect",
+     "x": -7,
+     "y": -66,
+     "w": 14,
+     "h": 6.850000000000001,
+     "r": 2,
+     "fill": "$case"
+    },
+    {
+     "shape": "rect",
+     "x": -68.0,
+     "y": -144,
+     "w": 136,
+     "h": 80,
+     "r": 9,
+     "fill": "$case"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  },
+  {
+   "id": "screen",
+   "joint": [
+    0.0,
+    -104.0
+   ],
+   "shapes": [
+    {
+     "shape": "rect",
+     "x": -61.0,
+     "y": -137,
+     "w": 122,
+     "h": 66,
+     "r": 6,
+     "fill": "$sky"
+    },
+    {
+     "shape": "circle",
+     "cx": 29.28,
+     "cy": -117.2,
+     "r": 9.24,
+     "fill": "$sun",
+     "stroke": "none"
+    },
+    {
+     "shape": "path",
+     "d": "M -12.199999999999996 -72.5 C 6.1000000000000085 -107.3 36.60000000000001 -107.3 58.5 -89.48 L 58.5 -75.0 L 56.0 -72.5 Z",
+     "fill": "$hill.shade",
+     "stroke": "none"
+    },
+    {
+     "shape": "path",
+     "d": "M -56.0 -72.5 L -58.5 -75.0 L -58.5 -93.44 C -36.599999999999994 -106.64 0.0 -100.69999999999999 26.840000000000003 -72.5 Z",
+     "fill": "$hill",
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "std": "screen",
+   "z": 2,
+   "swaps": {
+    "off": {
+     "shapes": [
+      {
+       "shape": "rect",
+       "x": -61.0,
+       "y": -137,
+       "w": 122,
+       "h": 66,
+       "r": 6,
+       "fill": "$glass",
+       "stroke": "none"
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "units": 2,
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "rounded",
+  "id": "tv_unit",
+  "name": "TV unit",
+  "group": "objects",
+  "subgroup": "household",
+  "tags": [
+   "tv unit",
+   "television",
+   "tv stand",
+   "flat screen",
+   "screen",
+   "living room",
+   "furniture",
+   "fixture"
+  ],
+  "kind": "object",
+  "template": "object_rigid",
+  "size_cm": {
+   "h": 118,
+   "w": 140,
+   "d": 40
+  },
+  "drawn": "front",
+  "main": "wood",
+  "tier": 2,
+  "aliases": [
+   "tv stand",
+   "flat screen tv",
+   "tv cabinet",
+   "media unit"
+  ]
+ },
+ "views": {
+  "front": {}
+ },
+ "states": {
+  "on": {
+   "screen": 0
+  },
+  "off": {
+   "screen": {
+    "swap": "off"
+   }
+  }
+ },
+ "description": "Rounded television on a low cabinet seen front-on: a dark-framed flat screen (state on, as drawn: sky, sun and green hills; off: dark glass) on a wooden unit with two cream drawers and an open bay with a player. Room furniture: a floor_back_* slot."
+}

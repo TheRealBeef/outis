@@ -28,7 +28,7 @@ The Workspace window: browse, preview, upload (files, folders, .zip), rename, mo
 ### Chat folders
 
 - `Chats/<chat name> (<id8>)/`: one per chat, made on first use (first attachment or first file / shell call). Its agent starts there: relative paths, `ls` / `grep` without a path, the shell's working directory (local and sandbox). The name stays when the chat is renamed (a `.outis-chat` marker names the chat; a not yet titled chat gets `Chat (<id8>)`).
-- Attachments of a message are stored once, in `Chats/<chat>/Uploads/` (project chat: `Projects/<id>/Uploads/<chat> (<id8>)/`): previews, downloads and history show that file (same id). Renaming or moving it there breaks its preview in the chat. Incognito turns keep them in the app's upload folder.
+- Attachments of a message are stored once, in `Chats/<chat>/Uploads/` (project chat: `Projects/<id>/Uploads/<chat> (<id8>)/`): previews, downloads and history show that file (same id). Renaming or moving it there breaks its preview in the chat. Nobody turns keep them in the app's upload folder.
 - Oversized tool output of a chat is saved next to its uploads, in `Chats/<chat>/tool-output/` (project chat: `Projects/<id>/tool-output/<chat> (<id8>)/`), kept 7 days ([[Manual/Files and shell#Oversized tool output]]). Not uploads: "Unused uploads" never touches them.
 - `Projects/<id>/`: the project's folder, home of all its chats ([[Manual/Projects]]). `Shared/`: for every chat, no limit.
 - Another chat's or project's folder: the agent may read it (logged); a change there is reviewed and runs when the agent says why (`reason`); approved once, it stays open for that chat ([[Manual/Safety and approvals#Chat folders]]). You in this window are never limited.

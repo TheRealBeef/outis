@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import logging
-from core.database import contains
+from core.database import contains_words, phrase_first
 from src.constants import LEGACY_ENTITY_FM_KEY
 from typing import Any, Callable, Dict, List, Optional
 
@@ -34,11 +34,23 @@ def _snippet(text: str, q: str, radius: int = 70) -> str:
     text = " ".join(str(text or "").split())
     if not q:
         return text[:radius * 2]
-    i = text.lower().find(q.lower())
-    if i < 0:
+    low = text.lower()
+    hit = next((t for t in (q.lower(), *q.lower().split()) if t in low), "")
+    if not hit:
         return text[:radius * 2]
+    i = low.find(hit)
     start = max(0, i - radius)
-    return ("…" if start else "") + text[start:i + len(q) + radius]
+    return ("…" if start else "") + text[start:i + len(hit) + radius]
+
+
+def _has(q: str, *texts: Any) -> bool:
+    """Every word of ``q`` is in at least one of ``texts`` (any order)."""
+    lows = [str(t or "").lower() for t in texts]
+    return all(any(w in t for t in lows) for w in q.lower().split())
+
+
+def _phrase_rank(q: str, *texts: Any) -> int:
+    return 0 if any(q.lower() in str(t or "").lower() for t in texts) else 1
 
 
 def _tag_detail(raw: Any, q: str) -> str:
@@ -64,6 +76,8 @@ def _chats(owner, q, limit):
                        .join(database.Project, database.Project.id == database.ProjectChat.project_id)
                        .filter(database.ProjectChat.session_id.in_(set(state)),
                                database.Project.status == "active").all()) if state else {}
+        from src.data.lifecycle_reads import parked_project_chats
+        parked = parked_project_chats(db) if state else set()
         from src.vault import page_review
         review = page_review.marks(db, list(state)) if state else {}
     live, archived, seen = [], [], set()
@@ -72,7 +86,7 @@ def _chats(owner, q, limit):
             continue
         seen.add(r.session_id)
         is_archived, trashed = state.get(r.session_id, (False, False))
-        if trashed:
+        if trashed or r.session_id in parked:
             continue
         snippet = r.content_snippet or ""
         who = "You" if r.role == "user" else "AI" if r.role == "assistant" else ""
@@ -101,10 +115,10 @@ def _pages(owner, q, limit):
 def _memories(owner, q, limit):
     """Saved memories (list items on Memory/ pages)."""
     from src.vault import memories as vault_memories
-    low = q.lower()
     rows = [m for m in vault_memories.load(owner if owner else vault_memories.ANY)
-            if not m.get("archived") and low in (m.get("text") or "").lower()]
+            if not m.get("archived") and _has(q, m.get("text"))]
     rows.reverse()
+    rows.sort(key=lambda m: _phrase_rank(q, m.get("text")))
     out = []
     for m in rows[:limit]:
         page = vault_memories.page_of(m["id"]) or {}
@@ -127,11 +141,13 @@ def _todos(owner, q, limit):
     from core.database import SessionLocal, TaskItem
     from src.agent.context.refs import _owner_filter
     low = q.lower()
+    cols = (TaskItem.title, TaskItem.content)
     with SessionLocal() as db:
         rows = _owner_filter(db.query(TaskItem), TaskItem, owner).filter(
             TaskItem.deleted_at.is_(None), TaskItem.draft_at.is_(None))
-        rows = rows.filter(contains(TaskItem.title, low) | contains(TaskItem.content, low))
-        rows = rows.order_by(TaskItem.status.asc(), TaskItem.updated_at.desc()).limit(limit).all()
+        rows = rows.filter(contains_words(low, *cols))
+        rows = rows.order_by(TaskItem.status.asc(), phrase_first(low, *cols),
+                             TaskItem.updated_at.desc()).limit(limit).all()
         return [_row("todo", t.id, t.title or "Untitled",
                      snippet=_snippet(t.content or "", q) if t.content else "",
                      detail="done" if t.status else "", ref_kind="todo") for t in rows]
@@ -144,13 +160,14 @@ def _docs(owner, q, limit):
         rows = _owner_filter(db.query(Document), Document, owner).filter(Document.is_active.isnot(False))
         from src.documents import item_tags
         tag_like = item_tags.like_pattern(q)
-        cond = contains(Document.title, q) | contains(Document.current_content, q)
+        cols = (Document.title, Document.current_content)
+        cond = contains_words(q, *cols)
         if tag_like:
             cond = cond | Document.tags.ilike(tag_like, escape="\\")
         rows = rows.filter(cond)
-        rows = rows.order_by(Document.updated_at.desc()).limit(limit).all()
+        rows = rows.order_by(phrase_first(q, *cols), Document.updated_at.desc()).limit(limit).all()
         return [_row("doc", d.id, d.title or "Untitled",
-                     snippet="" if q.lower() in (d.title or "").lower() else _snippet(d.current_content or "", q),
+                     snippet="" if _has(q, d.title) else _snippet(d.current_content or "", q),
                      detail=_tag_detail(d.tags, q) or d.language or "", ref_kind="doc") for d in rows]
 
 
@@ -167,10 +184,12 @@ def _automations(owner, q, limit):
         rows = db.query(Automation)
         if owner:
             rows = rows.filter(Automation.owner == owner)
-        rows = rows.filter(contains(Automation.name, q) | contains(Automation.prompt, q))
-        rows = rows.order_by(Automation.updated_at.desc()).limit(limit).all()
+        cols = (Automation.name, Automation.prompt)
+        rows = rows.filter(contains_words(q, *cols))
+        from src.automations.scheduler import listed
+        rows = listed(rows.order_by(phrase_first(q, *cols), Automation.updated_at.desc()).all())[:limit]
         return [_row("automation", t.id, t.name or "Untitled",
-                     snippet="" if q.lower() in (t.name or "").lower() else _snippet(t.prompt or "", q),
+                     snippet="" if _has(q, t.name) else _snippet(t.prompt or "", q),
                      detail=t.status or "") for t in rows]
 
 
@@ -199,12 +218,13 @@ def _projects(owner, q, limit):
         rows = db.query(Project).filter(Project.status.in_(("active", "archived")))
         if owner:
             rows = rows.filter(Project.owner == owner)
-        cond = contains(Project.name, q)
+        cond = contains_words(q, Project.name)
         if goal_hit:
             cond = cond | Project.id.in_(list(goal_hit))
-        rows = rows.filter(cond).order_by(Project.status.asc(), Project.last_activity.desc()).limit(limit).all()
+        rows = rows.filter(cond).order_by(Project.status.asc(), phrase_first(q, Project.name),
+                                           Project.last_activity.desc()).limit(limit).all()
         return [_row("project", p.id, p.name or "Untitled project",
-                     snippet="" if q.lower() in (p.name or "").lower() else _snippet(goal_hit.get(p.id, ""), q),
+                     snippet="" if _has(q, p.name) else _snippet(goal_hit.get(p.id, ""), q),
                      detail="archived" if p.status == "archived" else "",
                      href=f"#open=projects&id={quote(str(p.id), safe='')}") for p in rows]
 
@@ -214,13 +234,13 @@ def _skills(owner, q, limit):
     from urllib.parse import quote
     from src.constants import DATA_DIR
     from src.skills.store import SkillsManager
-    low = q.lower()
     rows = [s for s in SkillsManager(DATA_DIR).load(owner or None)
             if s.get("status") != "binned"
-            and (low in str(s.get("name") or "").lower() or low in str(s.get("description") or "").lower())]
-    rows.sort(key=lambda s: (low not in str(s.get("name") or "").lower(), str(s.get("name") or "").lower()))
+            and _has(q, s.get("name"), s.get("description"))]
+    rows.sort(key=lambda s: (not _has(q, s.get("name")), _phrase_rank(q, s.get("name"), s.get("description")),
+                             str(s.get("name") or "").lower()))
     return [_row("skill", s["name"], s["name"],
-                 snippet="" if low in str(s["name"]).lower() else _snippet(s.get("description") or "", q),
+                 snippet="" if _has(q, s["name"]) else _snippet(s.get("description") or "", q),
                  detail=s.get("category") or "", href="#skill-" + quote(str(s["name"]), safe=""))
             for s in rows[:limit]]
 
@@ -243,7 +263,9 @@ def _emails(owner, q, limit):
     if not names or not db_path.is_file():
         return []
     keys = list(names) + ["default"]
-    like = "%" + like_escape(q) + "%"
+    fields = ("subject", "from_name", "from_address")
+    any_field = "(" + " OR ".join(f"{f} LIKE ? ESCAPE '\\'" for f in fields) + ")"
+    likes = ["%" + like_escape(t) + "%" for t in (*q.split(), q)]
     marks = ",".join("?" * len(keys))
     conn = sqlite3.connect(db_path.resolve().as_uri() + "?mode=ro", uri=True)
     try:
@@ -251,9 +273,9 @@ def _emails(owner, q, limit):
             f"""SELECT account_key, folder, uid, subject, from_name, from_address, date_iso
                 FROM email_message_index
                 WHERE owner=? AND account_key IN ({marks})
-                  AND (subject LIKE ? ESCAPE '\\' OR from_name LIKE ? ESCAPE '\\' OR from_address LIKE ? ESCAPE '\\')
-                ORDER BY date_epoch DESC LIMIT ?""",
-            [owner or "", *keys, like, like, like, limit]).fetchall()
+                  AND {" AND ".join([any_field] * (len(likes) - 1))}
+                ORDER BY {any_field} DESC, date_epoch DESC LIMIT ?""",
+            [owner or "", *keys, *(p for p in likes for _ in fields), limit]).fetchall()
         previews = {}
         if rows:
             for key, folder, uid, payload in conn.execute(
@@ -280,19 +302,19 @@ def _images(owner, q, limit):
     """Gallery images by caption or tags (user and AI)."""
     from urllib.parse import quote
     from core.database import GalleryImage, SessionLocal
-    low = q.lower()
+    words = q.lower().split()
     with SessionLocal() as db:
         rows = db.query(GalleryImage).filter(GalleryImage.is_active.isnot(False))
         if owner:
             rows = rows.filter(GalleryImage.owner == owner)
-        rows = rows.filter(contains(GalleryImage.caption, q) | contains(GalleryImage.tags, q)
-                           | contains(GalleryImage.ai_tags, q))
-        rows = rows.order_by(GalleryImage.created_at.desc()).limit(limit).all()
+        cols = (GalleryImage.caption, GalleryImage.tags, GalleryImage.ai_tags)
+        rows = rows.filter(contains_words(q, *cols))
+        rows = rows.order_by(phrase_first(q, *cols), GalleryImage.created_at.desc()).limit(limit).all()
         out = []
         for g in rows:
             caption = " ".join(str(g.caption or "").split())
             tags = [t.strip() for t in f"{g.tags or ''},{g.ai_tags or ''}".split(",") if t.strip()]
-            hit_tags = [t for t in dict.fromkeys(tags) if low in t.lower()][:3]
+            hit_tags = [t for t in dict.fromkeys(tags) if any(w in t.lower() for w in words)][:3]
             out.append(_row("image", g.id, caption[:120] or g.filename,
                             snippet=_snippet(caption, q) if len(caption) > 120 else "",
                             detail=" ".join("#" + t for t in hit_tags) or (g.created_at.date().isoformat()

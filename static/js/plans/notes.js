@@ -16,7 +16,7 @@ const HISTORY_LABEL = {
   tick: 'ticked steps', add: 'added steps', change: 'changed steps', edit: 'edited',
   propose: 'proposed a step change', change_approved: 'change approved', change_rejected: 'change rejected',
   change_stale: 'change out of date', change_undone: 'change undone',
-  approved: 'approved', done: 'done', dropped: 'dropped', proposed: 'proposed',
+  approved: 'approved', done: 'done', goal_met: 'done: the goal is met', dropped: 'dropped', proposed: 'proposed',
   verifying: 'started the check', verify_passed: 'check passed', verify_failed: 'check failed, steps reopened',
   verify_stopped: 'check stopped', verify_unchecked: 'check ended without a verdict',
   accept_add: 'added acceptance points', accept_met: 'marked a point met', accept_failed: 'marked a point not met',

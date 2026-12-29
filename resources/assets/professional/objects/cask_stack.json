@@ -1,0 +1,670 @@
+{
+ "name": "Stack of casks",
+ "kind": "object",
+ "colours": {
+  "wood": "#936238",
+  "iron": "#555a63",
+  "tap": "#cfa443",
+  "beam": "#5d402a",
+  "line": "#33241a"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0.0,
+    0.0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -49.0,
+       -59.0
+      ],
+      [
+       49.0,
+       -59.0
+      ],
+      [
+       0,
+       -140.55301327026166
+      ]
+     ],
+     "fill": "$beam.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -60,
+       -59.0
+      ],
+      [
+       60,
+       -59.0
+      ],
+      [
+       60,
+       -10.0
+      ],
+      [
+       -60,
+       -10.0
+      ]
+     ],
+     "fill": "$beam.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "circle",
+     "cx": 0,
+     "cy": -140.55301327026166,
+     "r": 48.0,
+     "fill": "$iron"
+    },
+    {
+     "shape": "circle",
+     "cx": 0,
+     "cy": -140.55301327026166,
+     "r": 43.0,
+     "fill": "$wood.shade"
+    },
+    {
+     "shape": "circle",
+     "cx": 0,
+     "cy": -140.55301327026166,
+     "r": 38.0,
+     "fill": "$wood",
+     "stroke_width": 1.8
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -24.1,
+       -165.95301327026166
+      ],
+      [
+       -21.5,
+       -165.95301327026166
+      ],
+      [
+       -21.5,
+       -115.15301327026167
+      ],
+      [
+       -24.1,
+       -115.15301327026167
+      ]
+     ],
+     "fill": "$wood.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -8.9,
+       -172.78525736056596
+      ],
+      [
+       -6.300000000000001,
+       -172.78525736056596
+      ],
+      [
+       -6.300000000000001,
+       -108.32076917995735
+      ],
+      [
+       -8.9,
+       -108.32076917995735
+      ]
+     ],
+     "fill": "$wood.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       6.300000000000001,
+       -172.78525736056596
+      ],
+      [
+       8.9,
+       -172.78525736056596
+      ],
+      [
+       8.9,
+       -108.32076917995735
+      ],
+      [
+       6.300000000000001,
+       -108.32076917995735
+      ]
+     ],
+     "fill": "$wood.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       21.5,
+       -165.95301327026166
+      ],
+      [
+       24.1,
+       -165.95301327026166
+      ],
+      [
+       24.1,
+       -115.15301327026167
+      ],
+      [
+       21.5,
+       -115.15301327026167
+      ]
+     ],
+     "fill": "$wood.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -33.66060555964672,
+       -155.05301327026166
+      ],
+      [
+       33.66060555964672,
+       -155.05301327026166
+      ],
+      [
+       33.66060555964672,
+       -146.05301327026166
+      ],
+      [
+       -33.66060555964672,
+       -146.05301327026166
+      ]
+     ],
+     "fill": "$wood.light",
+     "smooth": false,
+     "stroke_width": 1.8
+    },
+    {
+     "shape": "circle",
+     "cx": -49.0,
+     "cy": -59.0,
+     "r": 48.0,
+     "fill": "$iron"
+    },
+    {
+     "shape": "circle",
+     "cx": -49.0,
+     "cy": -59.0,
+     "r": 43.0,
+     "fill": "$wood.shade"
+    },
+    {
+     "shape": "circle",
+     "cx": -49.0,
+     "cy": -59.0,
+     "r": 38.0,
+     "fill": "$wood",
+     "stroke_width": 1.8
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -73.1,
+       -84.4
+      ],
+      [
+       -70.5,
+       -84.4
+      ],
+      [
+       -70.5,
+       -33.60000000000001
+      ],
+      [
+       -73.1,
+       -33.60000000000001
+      ]
+     ],
+     "fill": "$wood.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -57.9,
+       -91.2322440903043
+      ],
+      [
+       -55.3,
+       -91.2322440903043
+      ],
+      [
+       -55.3,
+       -26.767755909695694
+      ],
+      [
+       -57.9,
+       -26.767755909695694
+      ]
+     ],
+     "fill": "$wood.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -42.699999999999996,
+       -91.2322440903043
+      ],
+      [
+       -40.099999999999994,
+       -91.2322440903043
+      ],
+      [
+       -40.099999999999994,
+       -26.767755909695694
+      ],
+      [
+       -42.699999999999996,
+       -26.767755909695694
+      ]
+     ],
+     "fill": "$wood.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -27.5,
+       -84.4
+      ],
+      [
+       -24.9,
+       -84.4
+      ],
+      [
+       -24.9,
+       -33.60000000000001
+      ],
+      [
+       -27.5,
+       -33.60000000000001
+      ]
+     ],
+     "fill": "$wood.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -82.66060555964671,
+       -73.5
+      ],
+      [
+       -15.339394440353274,
+       -73.5
+      ],
+      [
+       -15.339394440353274,
+       -64.5
+      ],
+      [
+       -82.66060555964671,
+       -64.5
+      ]
+     ],
+     "fill": "$wood.light",
+     "smooth": false,
+     "stroke_width": 1.8
+    },
+    {
+     "shape": "rect",
+     "x": -54.0,
+     "y": -50.04,
+     "w": 10,
+     "h": 18,
+     "r": 2,
+     "fill": "$tap",
+     "stroke_width": 2
+    },
+    {
+     "shape": "rect",
+     "x": -60.0,
+     "y": -55.04,
+     "w": 22,
+     "h": 7,
+     "r": 2,
+     "fill": "$tap",
+     "stroke_width": 2
+    },
+    {
+     "shape": "circle",
+     "cx": 49.0,
+     "cy": -59.0,
+     "r": 48.0,
+     "fill": "$iron"
+    },
+    {
+     "shape": "circle",
+     "cx": 49.0,
+     "cy": -59.0,
+     "r": 43.0,
+     "fill": "$wood.shade"
+    },
+    {
+     "shape": "circle",
+     "cx": 49.0,
+     "cy": -59.0,
+     "r": 38.0,
+     "fill": "$wood",
+     "stroke_width": 1.8
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       24.9,
+       -84.4
+      ],
+      [
+       27.5,
+       -84.4
+      ],
+      [
+       27.5,
+       -33.60000000000001
+      ],
+      [
+       24.9,
+       -33.60000000000001
+      ]
+     ],
+     "fill": "$wood.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       40.1,
+       -91.2322440903043
+      ],
+      [
+       42.7,
+       -91.2322440903043
+      ],
+      [
+       42.7,
+       -26.767755909695694
+      ],
+      [
+       40.1,
+       -26.767755909695694
+      ]
+     ],
+     "fill": "$wood.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       55.300000000000004,
+       -91.2322440903043
+      ],
+      [
+       57.900000000000006,
+       -91.2322440903043
+      ],
+      [
+       57.900000000000006,
+       -26.767755909695694
+      ],
+      [
+       55.300000000000004,
+       -26.767755909695694
+      ]
+     ],
+     "fill": "$wood.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       70.5,
+       -84.4
+      ],
+      [
+       73.1,
+       -84.4
+      ],
+      [
+       73.1,
+       -33.60000000000001
+      ],
+      [
+       70.5,
+       -33.60000000000001
+      ]
+     ],
+     "fill": "$wood.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       15.339394440353281,
+       -73.5
+      ],
+      [
+       82.66060555964671,
+       -73.5
+      ],
+      [
+       82.66060555964671,
+       -64.5
+      ],
+      [
+       15.339394440353281,
+       -64.5
+      ]
+     ],
+     "fill": "$wood.light",
+     "smooth": false,
+     "stroke_width": 1.8
+    },
+    {
+     "shape": "rect",
+     "x": 44.0,
+     "y": -50.04,
+     "w": 10,
+     "h": 18,
+     "r": 2,
+     "fill": "$tap",
+     "stroke_width": 2
+    },
+    {
+     "shape": "rect",
+     "x": 38.0,
+     "y": -55.04,
+     "w": 22,
+     "h": 7,
+     "r": 2,
+     "fill": "$tap",
+     "stroke_width": 2
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -94,
+       -11
+      ],
+      [
+       94,
+       -11
+      ],
+      [
+       94,
+       0
+      ],
+      [
+       -94,
+       0
+      ]
+     ],
+     "fill": "$beam",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -101,
+       -9
+      ],
+      [
+       -71,
+       -9
+      ],
+      [
+       -82,
+       -25
+      ],
+      [
+       -96,
+       -25
+      ]
+     ],
+     "fill": "$beam.light",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -17,
+       -9
+      ],
+      [
+       17,
+       -9
+      ],
+      [
+       4,
+       -25
+      ],
+      [
+       -4,
+       -25
+      ]
+     ],
+     "fill": "$beam.light",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       71,
+       -9
+      ],
+      [
+       101,
+       -9
+      ],
+      [
+       96,
+       -25
+      ],
+      [
+       82,
+       -25
+      ]
+     ],
+     "fill": "$beam.light",
+     "smooth": false
+    }
+   ],
+   "std": "body",
+   "z": 0
+  }
+ ],
+ "units": 2,
+ "line": {
+  "colour": "$line",
+  "width": 2
+ },
+ "asset": {
+  "style": "professional",
+  "group": "objects",
+  "subgroup": "household",
+  "kind": "object",
+  "template": "object_rigid",
+  "drawn": "front",
+  "tier": 2,
+  "id": "cask_stack",
+  "name": "stack of casks",
+  "main": "wood",
+  "size_cm": {
+   "h": 178,
+   "w": 192,
+   "d": 100
+  },
+  "tags": [
+   "casks",
+   "barrels",
+   "wine barrels",
+   "ale",
+   "cellar",
+   "castle",
+   "tavern",
+   "pub",
+   "medieval",
+   "fixture"
+  ],
+  "aliases": [
+   "stacked barrels",
+   "wine casks",
+   "beer barrels",
+   "barrel stack"
+  ]
+ },
+ "description": "Professional stack of three wine casks seen front-on: round oak heads with iron hoops, two on a wooden cradle with brass taps, one on top. Room fixture: a floor slot.",
+ "views": {
+  "front": {}
+ }
+}

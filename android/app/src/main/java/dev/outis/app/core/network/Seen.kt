@@ -113,7 +113,7 @@ class SeenApi(private val api: OutisApi) {
         return ((o as? JsonObject)?.get("viewed") as? JsonPrimitive)?.intOrNull ?: 0
     }
 
-    /** `POST /api/seen/{list} {all: true}` (Mark all as read) -> Undo token. */
+    /** `POST /api/seen/{list} {all: true}` (Mark all read) -> Undo token. */
     suspend fun markAll(key: String): SeenAll = Seen.all(api.postJson(path(key), buildJsonObject { put("all", true) }).jsonElement())
 
     /** `POST /api/seen/{list} {ids, undo: true}` (Mark as read) -> Undo token. */

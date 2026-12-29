@@ -143,10 +143,10 @@ object PageReviewText {
     /** First message of a new review chat (web vault/pageReview.js `KICKOFF`). */
     const val KICKOFF = "Review this page with me: ask me what you need to know first."
 
-    /** Resume-or-new question for an old / finished review chat (web vault/pageReview.js). */
+    /** Continue-or-new question for an old / finished review chat (web vault/pageReview.js). */
     fun offerLine(o: ReviewOffer): String =
         "The last review chat of this page (${o.messages} message${if (o.messages == 1) "" else "s"}) is " +
-            (if (o.finished) "finished" else "old") + ". Resume it or start a new one?"
+            (if (o.finished) "finished" else "old") + ". Continue it or start a new one?"
 }
 
 class PageReviewApi(private val api: OutisApi) {

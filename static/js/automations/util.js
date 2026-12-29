@@ -197,6 +197,13 @@ export function matchesStatusFilter(automation, filter) {
   return true;
 }
 
+/** Daily | Weekly of a built-in that takes both; '' for the rest. */
+export function cadenceHtml(automation) {
+  if (!automation.cadence) return '';
+  const b = (key, label) => `<button type="button" class="automation-toggle-btn${automation.cadence === key ? ' active' : ''}" data-cadence="${key}" aria-pressed="${automation.cadence === key}">${label}</button>`;
+  return `<span class="automation-cadence" role="group" aria-label="How often">${b('daily', 'Daily')}${b('weekly', 'Weekly')}${automation.cadence === 'custom' ? '<span class="automation-dim" title="Its schedule was set by hand; Daily or Weekly replaces it">Custom</span>' : ''}</span>`;
+}
+
 export const RUN_STATUS_LABELS = {
   success: 'Success', partial: 'Partial', needs_approval: 'Needs approval', error: 'Failed',
   failed: 'Failed', running: 'Running', queued: 'Queued', aborted: 'Stopped', skipped: 'Skipped',

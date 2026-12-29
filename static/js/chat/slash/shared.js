@@ -34,6 +34,8 @@ export async function _persistMsg(role, content, metadata) {
   });
 }
 
+export { REFUSED } from '../chatState.js';
+
 export function slashReply(text) {
   _hideWelcomeScreen();
   const chatBox = document.getElementById('chat-history');
@@ -87,6 +89,7 @@ function _submitComposedMessage(text) {
   const form = document.getElementById('chat-form');
   if (!msgInput || !form) return false;
   setTimeout(() => {
+    window.__outisQueueStreamingSubmit = Date.now();  // a running turn gets it queued, not stopped
     msgInput.value = text;
     msgInput.dispatchEvent(new Event('input', { bubbles: true }));
     form.dispatchEvent(new Event('submit', { cancelable: true, bubbles: true }));
@@ -187,16 +190,11 @@ export function typewriterReply(text, options = {}) {
 
 function _syncToggleUI(name, state) {
   const btnMap = { web: 'web-toggle-btn', bash: 'bash-toggle-btn', incognito: 'incognito-btn' };
-  if (name === 'research' && window._syncResearchIndicator) {
-    window._syncResearchIndicator(state);
-  } else {
-    const btn = document.getElementById(btnMap[name]);
-    if (btn) btn.classList.toggle('active', state);
-  }
+  document.getElementById(btnMap[name])?.classList.toggle('active', state);
 }
 
 export async function _quickToggle(name) {
-  const toggleMap = { web: 'web-toggle', bash: 'bash-toggle', research: 'research-toggle' };
+  const toggleMap = { web: 'web-toggle', bash: 'bash-toggle' };
   const chk = document.getElementById(toggleMap[name]);
   if (!chk) return false;
   chk.checked = !chk.checked;
@@ -207,7 +205,7 @@ export async function _quickToggle(name) {
 }
 
 export async function _applyToggle(name, val) {
-  const toggleMap = { web: 'web-toggle', bash: 'bash-toggle', research: 'research-toggle' };
+  const toggleMap = { web: 'web-toggle', bash: 'bash-toggle' };
   const chk = document.getElementById(toggleMap[name]);
   if (!chk) return;
   const newState = val === 'on' ? true : val === 'off' ? false : !chk.checked;

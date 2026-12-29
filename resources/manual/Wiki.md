@@ -1,7 +1,7 @@
 ---
 area: wiki
 title: Wiki
-size_goal_exceeded: "query tables, side page, mind map and draw pad (2026-11-27) joined a page already at the goal; the editor's tools read best on one page."
+size_goal_exceeded: "query tables, side page, mind map and draw pad are the editor's tools; they read best on one page."
 summary: "Wiki: Obsidian-style markdown pages linked with [[ ]], the agent's long-term knowledge base; editor, history, graph, daily notes, filing chats/email, tidy, bulk edit, import/export, Gallery images."
 ---
 # Wiki
@@ -25,7 +25,7 @@ Wiki: Obsidian-style markdown pages linked with [[ ]], the agent's long-term kno
 - Tree, each folder's map of contents first; search, tag or **New** list pages flat. Untrusted pages marked. Internal folders ([[Manual/Wiki structure]]) hidden unless toggled on.
 - Library > Graph: link graph.
 - `[[Page]]` in chat answers opens it; one name, several pages: picker ([[Manual/Wiki structure#Ambiguous links]]).
-- Changed by a background job since your last look: **New** / **Changed** in the tree, count on the Library row; opening the page tints those lines and clears it. **Mark all seen** (Undo).
+- Changed by a background job since your last look: **New** / **Changed** in the tree, count on the Library row; opening the page tints those lines and clears it. **Mark all read** (Undo).
 
 ## What you can do
 
@@ -166,12 +166,12 @@ Wiki: Obsidian-style markdown pages linked with [[ ]], the agent's long-term kno
 
 Built-ins ([[Manual/Reference/Automations built-ins]]):
 
-- `notebook_file_chats` Wiki: File chats: nightly in the overnight queue, paused
-- `notebook_file_email` Wiki: File email: on demand, paused
-- `notebook_file_research` Wiki: File research: on demand, paused
+- `notebook_file_chats` Wiki: File chats: on demand (`/file`)
+- `notebook_file_email` Wiki: File email: on demand
+- `notebook_file_research` Wiki: File research: on demand
 - `vault_enrich` Wiki: Enrich metadata: every 5 min, utility model
 - `organise_tidy`, `organise_cards`, `organise_harvest` Organise: Tidy / Cards / Harvest: Sundays / nightly, in the overnight queue: [[Manual/Organise#Automations]]
-- On-demand runs work while paused ([[Manual/Automations and wizards]]).
+- On-demand runs are in Activity, not in the Automations list ([[Manual/Automations and wizards]]).
 
 ## Tips & limits
 

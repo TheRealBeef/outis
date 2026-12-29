@@ -142,7 +142,7 @@ function _row(s, m, { proj = true, tag = false } = {}) {
   const cur = s.id === m.current;
   const t = s.archived ? '<span class="cn-tag">archived</span>'
     : tag && st?.running ? '<span class="cn-tag cn-tag-run">running</span>'
-      : tag && st?.needs ? '<span class="cn-tag cn-tag-need">needs you</span>' : '';
+      : tag && st?.needs ? '<span class="cn-tag cn-tag-need">waiting for you</span>' : '';
   return `<div class="cn-row${cur ? ' cn-cur' : ''}" role="option" id="cn-row-${++_rowSeq}" tabindex="-1" data-sid="${_esc(s.id)}"${s.archived ? ' data-archived="1"' : ''} aria-selected="false"${cur ? ' aria-current="true"' : ''} title="${_esc(s.name || 'Untitled chat')}">`
     + `${_stateMark(s, st)}<span class="cn-t">${_esc(s.name || 'Untitled chat')}</span>${t}${proj ? _projTag(m.projectOf.get(s.id)) : ''}${_pageTag(s)}`
     + `<span class="cn-tm">${_esc(agoShort(s.last_message_at || s.updated_at || s.created_at))}</span></div>`;
@@ -501,7 +501,7 @@ function _renderChats(m) {
     const opened = m.opened.map((id) => byId.get(id)).filter((s) => s && !att.has(s.id) && !fav.has(s.id)).slice(0, OPENED_ROWS);
     const recent = m.plain.filter((s) => !att.has(s.id) && !fav.has(s.id)).sort((a, b) => lastActive(b) - lastActive(a)).slice(0, RECENT_ROWS);
     const days = groupByDay(recent).map((g) => _head(g.label) + g.items.map((s) => _row(s, m)).join('')).join('');
-    const attHtml = attention.length ? _head('Running · needs you') + attention.map((s) => _row(s, m, { tag: sheet })).join('') : '';
+    const attHtml = attention.length ? _head('Running · waiting for you') + attention.map((s) => _row(s, m, { tag: sheet })).join('') : '';
     const favHtml = favs.length ? _head('Favourites') + favs.map((s) => _row(s, m)).join('') : '';
     if (sheet) {
       html = `<div class="cn-cols cn-one"><div class="cn-col" role="listbox" aria-label="Chats">${attHtml}${favHtml}${days || '<div class="cn-empty">No chats yet.</div>'}</div></div>`;
@@ -550,14 +550,13 @@ function _renderProjects(m) {
   const body = el.querySelector('.cn-body');
   const scroll = body.scrollTop;
   _morph(body, cards.length ? `<div class="cn-cards">${cards.map(({ p, chats, shown, at }) => {
-    const lead = p.lead && p.lead.status === 'active';
     const needs = ps.needIds.has(p.id);
     const n = chats.length;
     const ago = agoShort(at ? new Date(at).toISOString() : '');
     const more = n > PROJECT_CHATS_SHOWN ? `<button type="button" class="cn-link" data-act="project" data-pid="${_esc(p.id)}" data-tab="chats">All ${n} chats</button><span class="cn-muted">·</span>` : '';
     return `<div class="cn-card" data-project-id="${_esc(p.id)}" tabindex="0" aria-label="Open project ${_esc(p.name)}" title="Open project ${_esc(p.name)}" style="--cn-pc:${projectColor(p.id)}">`
       + `<div class="cn-card-h"><span class="cn-ic">${navIcon('project')}</span><button type="button" class="cn-card-name" data-act="project" data-pid="${_esc(p.id)}" tabindex="-1">${_esc(p.name)}</button>`
-      + `${lead ? '<span class="cn-tag cn-tag-run">lead running</span>' : ''}${needs ? '<span class="cn-tag cn-tag-need">needs you</span>' : ''}</div>`
+      + `${needs ? '<span class="cn-tag cn-tag-need">waiting for you</span>' : ''}</div>`
       + `<div class="cn-card-sub">${n} chat${n === 1 ? '' : 's'}${ago ? ` · active ${ago === 'now' ? 'now' : ago + ' ago'}` : ''}</div>`
       + `<div role="listbox" aria-label="Chats in ${_esc(p.name)}">${shown.slice(0, PROJECT_CHATS_SHOWN).map((s) => _row(s, m, { proj: false })).join('')}</div>`
       + `<div class="cn-card-foot">${more}<button type="button" class="cn-link" data-act="project-chat" data-pid="${_esc(p.id)}">${navIcon('plus', 12)}New chat</button><span class="cn-muted">·</span>`
@@ -604,7 +603,7 @@ function _syncBar(m = null) {
     + (need ? `<span class="cn-dot cn-need"></span><span class="tcm-n">${need}</span>` : '')
     + (ready && !run && !need ? '<span class="cn-dot cn-ready"></span>' : '');
   if (cnt && cnt.innerHTML !== html) cnt.innerHTML = html;
-  const label = `Chats${run ? `, ${run} running` : ''}${need ? `, ${need} need${need === 1 ? 's' : ''} you` : ''}${ready ? ', a chat is ready' : ''} (Ctrl+E)`;
+  const label = `Chats${run ? `, ${run} running` : ''}${need ? `, ${need} waiting for you` : ''}${ready ? ', a chat is ready' : ''} (Ctrl+E)`;
   if (chatsBtn.getAttribute('aria-label') !== label) { chatsBtn.setAttribute('aria-label', label); chatsBtn.title = label; }
   const ps = projectStates(m);
   const prun = ps.running;
@@ -612,7 +611,7 @@ function _syncBar(m = null) {
   const pc = projBtn.querySelector('.tcm-counts');
   const phtml = (prun ? '<span class="cn-dot cn-run"></span>' : '') + (pneed ? '<span class="cn-dot cn-need"></span>' : '');
   if (pc && pc.innerHTML !== phtml) pc.innerHTML = phtml;
-  const plabel = `Projects${prun ? `, ${prun} running` : ''}${pneed ? `, ${pneed} need${pneed === 1 ? 's' : ''} you` : ''}`;
+  const plabel = `Projects${prun ? `, ${prun} running` : ''}${pneed ? `, ${pneed} waiting for you` : ''}`;
   if (projBtn.getAttribute('aria-label') !== plabel) { projBtn.setAttribute('aria-label', plabel); projBtn.title = plabel; }
 }
 

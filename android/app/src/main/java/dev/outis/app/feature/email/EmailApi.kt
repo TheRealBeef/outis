@@ -44,20 +44,20 @@ sealed interface AiReplyEvent {
     data class Failed(val message: String) : AiReplyEvent
 }
 
-/** Endpoint calls for Email. All paths are under `/api/email` (src/mail/routes.py:1933). */
+/** Endpoint calls for Email. All paths are under `/api/email` (src/mail/routes/). */
 class EmailApi(private val api: OutisApi) {
 
     private fun loc(folder: String, accountId: String?, extra: Map<String, Any?> = emptyMap()): Map<String, Any?> =
         mapOf("folder" to folder, "account_id" to accountId?.ifBlank { null }) + extra
 
-    /** `GET /api/email/accounts` (src/mail/routes.py:7222). */
+    /** `GET /api/email/accounts` (src/mail/routes/). */
     suspend fun accounts(): AccountsResponse = api.get("/api/email/accounts").decode()
 
-    /** `GET /api/email/folders` (src/mail/routes.py:5283). */
+    /** `GET /api/email/folders` (src/mail/routes/). */
     suspend fun folders(accountId: String?): FoldersResponse =
         api.get("/api/email/folders", mapOf("account_id" to accountId?.ifBlank { null })).decode()
 
-    /** `GET /api/email/list` (src/mail/routes.py:2998-3094). The web pages by 100 (mail/index.js:1191). */
+    /** `GET /api/email/list` (src/mail/routes/). The web pages by 100 (mail/index.js:1191). */
     suspend fun list(folder: String, accountId: String?, filter: String, offset: Int, limit: Int = PAGE, refresh: Boolean = false,
                      options: SearchOptions = SearchOptions()): EmailListResponse =
         api.get(
@@ -65,23 +65,23 @@ class EmailApi(private val api: OutisApi) {
             loc(folder, accountId, mapOf("filter" to filter, "offset" to offset, "limit" to limit, "refresh" to if (refresh) 1 else null) + options.params()),
         ).decode()
 
-    /** `GET /api/email/search` (src/mail/routes.py:3667): subject, from and body; `scope=all` widens to All Mail. */
+    /** `GET /api/email/search` (src/mail/routes/): subject, from and body; `scope=all` widens to All Mail. */
     suspend fun search(q: String, folder: String, accountId: String?, limit: Int = PAGE): EmailListResponse =
         api.get("/api/email/search", loc(folder, accountId, mapOf("q" to q, "limit" to limit, "scope" to "all"))).decode()
 
-    /** `GET /api/email/unread-state` (src/mail/routes.py:3096). */
+    /** `GET /api/email/unread-state` (src/mail/routes/). */
     suspend fun unreadState(accountId: String?, folder: String = "INBOX"): UnreadState =
         api.get("/api/email/unread-state", loc(folder, accountId)).decode()
 
-    /** `GET /api/email/read/{uid}` (src/mail/routes.py:4127); marks seen by default. */
+    /** `GET /api/email/read/{uid}` (src/mail/routes/); marks seen by default. */
     suspend fun read(uid: String, folder: String, accountId: String?, full: Boolean = false): ReadEmail =
         api.get("/api/email/read/$uid", loc(folder, accountId, mapOf("full" to if (full) "true" else null))).decode()
 
-    /** `GET /api/email/attachments/{uid}` (src/mail/routes.py:4236), when the read was deferred. */
+    /** `GET /api/email/attachments/{uid}` (src/mail/routes/), when the read was deferred. */
     suspend fun attachments(uid: String, folder: String, accountId: String?): AttachmentsResponse =
         api.get("/api/email/attachments/$uid", loc(folder, accountId)).decode()
 
-    /** `GET /api/email/attachment/{uid}/{index}` (src/mail/routes.py:4264): the file bytes. */
+    /** `GET /api/email/attachment/{uid}/{index}` (src/mail/routes/): the file bytes. */
     suspend fun attachmentBytes(uid: String, index: Int, folder: String, accountId: String?): ByteArray {
         val resp = api.get("/api/email/attachment/$uid/$index", loc(folder, accountId))
         val ct = resp.headers["Content-Type"].orEmpty()
@@ -92,7 +92,7 @@ class EmailApi(private val api: OutisApi) {
         return resp.readRawBytes()
     }
 
-    /** `GET /api/email/inline-image/{uid}?cid=` (src/mail/routes.py:4493): bytes and type. */
+    /** `GET /api/email/inline-image/{uid}?cid=` (src/mail/routes/): bytes and type. */
     suspend fun inlineImage(uid: String, cid: String, folder: String, accountId: String?): Pair<ByteArray, String> {
         val resp = api.get("/api/email/inline-image/$uid", loc(folder, accountId, mapOf("cid" to cid)))
         return resp.readRawBytes() to (resp.headers["Content-Type"] ?: "image/png")
@@ -101,27 +101,27 @@ class EmailApi(private val api: OutisApi) {
     private suspend fun mutate(method: HttpMethod, path: String, params: Map<String, Any?>): MutationResult =
         api.send(method, path, params = params).decode()
 
-    /** `POST mark-read` / `mark-unread` (src/mail/routes.py:4941-4993). */
+    /** `POST mark-read` / `mark-unread` (src/mail/routes/). */
     suspend fun setRead(uid: String, folder: String, accountId: String?, read: Boolean): MutationResult =
         mutate(HttpMethod.Post, "/api/email/${if (read) "mark-read" else "mark-unread"}/$uid", loc(folder, accountId))
 
-    /** `POST /api/email/flag/{uid}?on=` (src/mail/routes.py:4956): Favorite. */
+    /** `POST /api/email/flag/{uid}?on=` (src/mail/routes/): Favorite. */
     suspend fun setFlag(uid: String, folder: String, accountId: String?, on: Boolean): MutationResult =
         mutate(HttpMethod.Post, "/api/email/flag/$uid", loc(folder, accountId, mapOf("on" to on)))
 
-    /** `POST mark-answered` / `clear-answered` (src/mail/routes.py:5360-5389): Done / Not done. */
+    /** `POST mark-answered` / `clear-answered` (src/mail/routes/): Done / Not done. */
     suspend fun setDone(uid: String, folder: String, accountId: String?, done: Boolean): MutationResult =
         mutate(HttpMethod.Post, "/api/email/${if (done) "mark-answered" else "clear-answered"}/$uid", loc(folder, accountId))
 
-    /** `POST /api/email/archive/{uid}` (src/mail/routes.py:4995); no Undo run is recorded. */
+    /** `POST /api/email/archive/{uid}` (src/mail/routes/); no Undo run is recorded. */
     suspend fun archive(uid: String, folder: String, accountId: String?): MutationResult =
         mutate(HttpMethod.Post, "/api/email/archive/$uid", loc(folder, accountId))
 
-    /** `DELETE /api/email/delete/{uid}` (src/mail/routes.py:5015): to Trash; `run` carries the Undo. */
+    /** `DELETE /api/email/delete/{uid}` (src/mail/routes/): to Trash; `run` carries the Undo. */
     suspend fun delete(uid: String, folder: String, accountId: String?, messageId: String?): MutationResult =
         mutate(HttpMethod.Delete, "/api/email/delete/$uid", loc(folder, accountId, mapOf("message_id" to messageId?.ifBlank { null })))
 
-    /** `POST /api/email/delete-bulk` (src/mail/routes.py:5085): `allow_permanent` only after the user confirmed. */
+    /** `POST /api/email/delete-bulk` (src/mail/routes/): `allow_permanent` only after the user confirmed. */
     suspend fun deleteBulk(uids: List<String>, folder: String, accountId: String?, allowPermanent: Boolean): BulkDeleteResult =
         api.postJson("/api/email/delete-bulk", buildJsonObject {
             put("folder", folder)
@@ -135,12 +135,12 @@ class EmailApi(private val api: OutisApi) {
         api.postJson("/api/automations/housekeeping-runs/$runId/undo")
     }
 
-    /** `GET /api/email/locate?ref=email:<Message-ID>` (src/mail/routes.py:3659) -> account, folder, uid. */
+    /** `GET /api/email/locate?ref=email:<Message-ID>` (src/mail/routes/) -> account, folder, uid. */
     suspend fun locate(ref: String): EmailTarget.Location {
         return EmailTarget.locationOf(api.get("/api/email/locate", mapOf("ref" to ref)).decode<JsonObject>())
     }
 
-    /** `POST /api/email/summarize` (src/mail/routes.py:6368), body as the web sends it (mail/reader.js:481-495). */
+    /** `POST /api/email/summarize` (src/mail/routes/), body as the web sends it (mail/reader.js:481-495). */
     suspend fun summarize(mail: ReadEmail, folder: String, accountId: String?): SummaryResult =
         api.postJson("/api/email/summarize", buildJsonObject {
             put("body", mail.body ?: Quoting.originalText(null, mail.bodyHtml))
@@ -152,7 +152,7 @@ class EmailApi(private val api: OutisApi) {
             put("account_id", accountId.orEmpty())
         }).decode()
 
-    /** `POST /api/email/translate` (src/mail/routes.py:6485). */
+    /** `POST /api/email/translate` (src/mail/routes/). */
     suspend fun translate(mail: ReadEmail, targetLanguage: String): TranslateResult =
         api.postJson("/api/email/translate", buildJsonObject {
             put("body", Quoting.originalText(mail.body, mail.bodyHtml))
@@ -161,11 +161,11 @@ class EmailApi(private val api: OutisApi) {
             put("target_language", targetLanguage)
         }).decode()
 
-    /** `GET /api/email/ai-ready` (src/mail/routes.py:6632). */
+    /** `GET /api/email/ai-ready` (src/mail/routes/). */
     suspend fun aiReady(): AiReady = api.get("/api/email/ai-ready").decode()
 
     /**
-     * `POST /api/email/ai-reply` with `stream: true` (src/mail/routes.py:6666-6687): frames
+     * `POST /api/email/ai-reply` with `stream: true` (src/mail/routes/): frames
      * `{"type":"reply","text":...}` then `{"type":"result",...}` (src/mail/reply_stream.py:34-64).
      * Body fields as static/js/documents/index.js:6884-6900.
      */
@@ -225,28 +225,28 @@ class EmailApi(private val api: OutisApi) {
         return api.postJson("/api/email/send", body).decode()
     }
 
-    /** `POST /api/email/draft` (src/mail/routes.py:6177): IMAP APPEND, replacing `draft_uid` when given. */
+    /** `POST /api/email/draft` (src/mail/routes/): IMAP APPEND, replacing `draft_uid` when given. */
     suspend fun saveDraft(m: OutgoingMail): DraftResult = api.postJson("/api/email/draft", mailJson(m)).decode()
 
-    /** `POST /api/email/schedule` (src/mail/routes.py:5666); [sendAtUtc] ISO8601. */
+    /** `POST /api/email/schedule` (src/mail/routes/); [sendAtUtc] ISO8601. */
     suspend fun schedule(m: OutgoingMail, sendAtUtc: String): ScheduleResult =
         api.postJson("/api/email/schedule", JsonObject(mailJson(m) + mapOf("send_at" to JsonPrimitive(sendAtUtc)))).decode()
 
-    /** `GET /api/email/scheduled` (src/mail/routes.py:5732). */
+    /** `GET /api/email/scheduled` (src/mail/routes/). */
     suspend fun scheduled(): ScheduledResponse = api.get("/api/email/scheduled").decode()
 
-    /** `DELETE /api/email/scheduled/{sid}` (src/mail/routes.py:5755). */
+    /** `DELETE /api/email/scheduled/{sid}` (src/mail/routes/). */
     suspend fun cancelScheduled(id: String) { api.delete("/api/email/scheduled/$id") }
 
-    /** `POST /api/email/compose-upload` multipart `file` (src/mail/routes.py:5391). */
+    /** `POST /api/email/compose-upload` multipart `file` (src/mail/routes/). */
     suspend fun upload(name: String, mime: String, bytes: ByteArray): UploadResult =
         api.postMultipart("/api/email/compose-upload", files = listOf(OutisApi.FilePart("file", name, mime, bytes))).decode()
 
-    /** `POST /api/email/compose-from-attachment/{uid}/{index}` (src/mail/routes.py:5564): Forward keeps real attachments. */
+    /** `POST /api/email/compose-from-attachment/{uid}/{index}` (src/mail/routes/): Forward keeps real attachments. */
     suspend fun stageAttachment(uid: String, index: Int, folder: String, accountId: String?): UploadResult =
         api.send(HttpMethod.Post, "/api/email/compose-from-attachment/$uid/$index", params = loc(folder, accountId)).decode()
 
-    /** `DELETE /api/email/compose-upload/{token}` (src/mail/routes.py:5604). */
+    /** `DELETE /api/email/compose-upload/{token}` (src/mail/routes/). */
     suspend fun removeUpload(token: String) { attempt { api.delete("/api/email/compose-upload/$token") } }
 
     /** People for recipient chips: person entities (static/js/mail/shared.js:36-45). */
@@ -265,21 +265,21 @@ class EmailApi(private val api: OutisApi) {
         return true
     }
 
-    /** `GET /api/email/config?account_id=` (src/mail/routes.py:7058): preferences such as inline images and translate language. */
+    /** `GET /api/email/config?account_id=` (src/mail/routes/): preferences such as inline images and translate language. */
     suspend fun config(accountId: String?): JsonObject =
         api.get("/api/email/config", mapOf("account_id" to accountId?.ifBlank { null })).decode()
 
-    /** `PUT /api/email/config?account_id=` (src/mail/routes.py:7099). */
+    /** `PUT /api/email/config?account_id=` (src/mail/routes/). */
     suspend fun putConfig(accountId: String?, values: JsonObject) {
         api.send(HttpMethod.Put, "/api/email/config", values, mapOf("account_id" to accountId?.ifBlank { null }))
     }
 
-    /** `PUT /api/email/accounts/{id}` `{enabled}` (src/mail/routes.py:7334). */
+    /** `PUT /api/email/accounts/{id}` `{enabled}` (src/mail/routes/). */
     suspend fun setAccountEnabled(id: String, enabled: Boolean) {
         api.putJson("/api/email/accounts/$id", buildJsonObject { put("enabled", enabled) })
     }
 
-    /** `POST /api/email/accounts/{id}/set-default` (src/mail/routes.py:7649). */
+    /** `POST /api/email/accounts/{id}/set-default` (src/mail/routes/). */
     suspend fun setDefaultAccount(id: String) { api.postJson("/api/email/accounts/$id/set-default") }
 
     /** Automations (`GET /api/automations`, src/automations/routes/automations.py:1029), filtered to email rules by [isEmailRule]. */
@@ -291,29 +291,29 @@ class EmailApi(private val api: OutisApi) {
         api.postJson("/api/automations/$id/${if (active) "resume" else "pause"}")
     }
 
-    /** `POST /api/email/move/{uid}?folder=&dest=` (src/mail/routes.py:5263): Move to Spam sends `dest=Junk` (mail/menus.js:266-274). */
+    /** `POST /api/email/move/{uid}?folder=&dest=` (src/mail/routes/): Move to Spam sends `dest=Junk` (mail/menus.js:266-274). */
     suspend fun move(uid: String, folder: String, accountId: String?, dest: String): MutationResult =
         mutate(HttpMethod.Post, "/api/email/move/$uid", loc(folder, accountId, mapOf("dest" to dest)))
 
-    /** `DELETE /api/email/delete-permanent/{uid}` (src/mail/routes.py:5069): no Trash, the web confirms first (menus.js:296-320). */
+    /** `DELETE /api/email/delete-permanent/{uid}` (src/mail/routes/): no Trash, the web confirms first (menus.js:296-320). */
     suspend fun deletePermanent(uid: String, folder: String, accountId: String?): MutationResult =
         mutate(HttpMethod.Delete, "/api/email/delete-permanent/$uid", loc(folder, accountId))
 
-    /** `POST /api/email/{uid}/unflag-spam` (src/mail/routes.py:3193): clears the AI spam verdict; the mail stays where it is. */
+    /** `POST /api/email/{uid}/unflag-spam` (src/mail/routes/): clears the AI spam verdict; the mail stays where it is. */
     suspend fun unflagSpam(uid: String, folder: String, accountId: String?) {
         api.send(HttpMethod.Post, "/api/email/$uid/unflag-spam", params = loc(folder, accountId))
     }
 
-    /** `GET /api/email/pending` (src/mail/routes.py:5781): the agent's emails waiting for the user's OK. */
+    /** `GET /api/email/pending` (src/mail/routes/): the agent's emails waiting for the user's OK. */
     suspend fun pending(): PendingResponse = api.get("/api/email/pending").decode()
 
-    /** `POST /api/email/pending/{id}/approve` (src/mail/routes.py:5790): send it now. */
+    /** `POST /api/email/pending/{id}/approve` (src/mail/routes/): send it now. */
     suspend fun approvePending(id: String): MutationResult = api.send(HttpMethod.Post, "/api/email/pending/$id/approve").decode()
 
-    /** `DELETE /api/email/pending/{id}` (src/mail/routes.py:5824): Discard, and Edit after the composer took it over. */
+    /** `DELETE /api/email/pending/{id}` (src/mail/routes/): Discard, and Edit after the composer took it over. */
     suspend fun deletePending(id: String): MutationResult = api.send(HttpMethod.Delete, "/api/email/pending/$id").decode()
 
-    /** `POST /api/email/pending/{id}/restore` (src/mail/routes.py:5845): the Undo of Discard. */
+    /** `POST /api/email/pending/{id}/restore` (src/mail/routes/): the Undo of Discard. */
     suspend fun restorePending(id: String): MutationResult = api.send(HttpMethod.Post, "/api/email/pending/$id/restore").decode()
 
     /**
@@ -333,11 +333,11 @@ class EmailApi(private val api: OutisApi) {
         })
     }
 
-    /** `GET /api/email/unsubscribe/scan` (src/mail/routes.py:3379): newsletters with List-Unsubscribe headers. */
+    /** `GET /api/email/unsubscribe/scan` (src/mail/routes/): newsletters with List-Unsubscribe headers. */
     suspend fun unsubscribeScan(accountId: String?, folder: String = "INBOX"): UnsubscribeScan =
         api.get("/api/email/unsubscribe/scan", loc(folder, accountId, mapOf("limit" to 25, "max_scan" to 500))).decode()
 
-    /** `POST /api/email/unsubscribe/execute` (src/mail/routes.py:3398): sends the mailto unsubscribe, then the mail goes to Trash (`run` = Undo). */
+    /** `POST /api/email/unsubscribe/execute` (src/mail/routes/): sends the mailto unsubscribe, then the mail goes to Trash (`run` = Undo). */
     suspend fun unsubscribeExecute(uid: String, folder: String, accountId: String?, methodIndex: Int): UnsubscribeResult =
         api.postJson("/api/email/unsubscribe/execute", buildJsonObject {
             put("uid", uid); put("folder", folder)
@@ -345,16 +345,16 @@ class EmailApi(private val api: OutisApi) {
             put("method_index", methodIndex); put("move_to_spam", false)
         }).decode()
 
-    /** `GET /api/email/style?account_id=` (src/mail/routes.py:7031): Email Reply Writing Style. */
+    /** `GET /api/email/style?account_id=` (src/mail/routes/): Email Reply Writing Style. */
     suspend fun style(accountId: String?): String =
         (api.get("/api/email/style", mapOf("account_id" to accountId?.ifBlank { null })).decode<JsonObject>()["style"] as? JsonPrimitive)?.content.orEmpty()
 
-    /** `PUT /api/email/style?account_id=` (src/mail/routes.py:7042). */
+    /** `PUT /api/email/style?account_id=` (src/mail/routes/). */
     suspend fun putStyle(accountId: String?, style: String) {
         api.send(HttpMethod.Put, "/api/email/style", buildJsonObject { put("style", style) }, mapOf("account_id" to accountId?.ifBlank { null }))
     }
 
-    /** `POST /api/email/extract-style` `{sample_count: 15}` (src/mail/routes.py:6258, settingsPage.js:854): the style text, or throws. */
+    /** `POST /api/email/extract-style` `{sample_count: 15}` (src/mail/routes/, settingsPage.js:854): the style text, or throws. */
     suspend fun extractStyle(accountId: String?): String {
         val o = api.send(HttpMethod.Post, "/api/email/extract-style", buildJsonObject { put("sample_count", 15) },
             mapOf("account_id" to accountId?.ifBlank { null }), timeoutMs = dev.outis.app.core.network.HttpTimeouts.LONG_CALL_MS).decode<JsonObject>()
@@ -364,18 +364,18 @@ class EmailApi(private val api: OutisApi) {
         return style
     }
 
-    /** `DELETE /api/email/outis/reminders?permanent=1` (src/mail/routes.py:5184): the Reminders filter's Clear; returns how many. */
+    /** `DELETE /api/email/outis/reminders?permanent=1` (src/mail/routes/): the Reminders filter's Clear; returns how many. */
     suspend fun clearReminderMails(accountId: String?): Int {
         val o = api.send(HttpMethod.Delete, "/api/email/outis/reminders", params = mapOf("permanent" to 1, "account_id" to accountId?.ifBlank { null })).decode<JsonObject>()
         return (o["deleted"] as? JsonPrimitive)?.content?.toIntOrNull() ?: 0
     }
 
-    /** `GET /api/email/attachments-download/{uid}` (src/mail/routes.py:4305): every visible attachment as one zip. */
+    /** `GET /api/email/attachments-download/{uid}` (src/mail/routes/): every visible attachment as one zip. */
     suspend fun attachmentsZip(uid: String, folder: String, accountId: String?): ByteArray =
         api.get("/api/email/attachments-download/$uid", loc(folder, accountId)).readRawBytes()
 
     /**
-     * `POST /api/email/attachments-download-bulk` (src/mail/routes.py:4358): the selected mails' attachments as one zip, body as
+     * `POST /api/email/attachments-download-bulk` (src/mail/routes/): the selected mails' attachments as one zip, body as
      * mail/index.js:969-984 + 1038-1046. Returns (file name from Content-Disposition, bytes).
      */
     suspend fun attachmentsZipBulk(items: List<MailItem>, category: String): Pair<String, ByteArray> {
@@ -393,7 +393,7 @@ class EmailApi(private val api: OutisApi) {
         return (name ?: "selected-email-attachments.zip") to resp.readRawBytes()
     }
 
-    /** `POST /api/email/attachment-as-doc/{uid}/{index}` (src/mail/routes.py:4544): the attachment as a Library document; its id. */
+    /** `POST /api/email/attachment-as-doc/{uid}/{index}` (src/mail/routes/): the attachment as a Library document; its id. */
     suspend fun attachmentAsDoc(uid: String, index: Int, folder: String, accountId: String?): String {
         val o = api.send(HttpMethod.Post, "/api/email/attachment-as-doc/$uid/$index", params = loc(folder, accountId),
             timeoutMs = 55_000L).decode<JsonObject>()
@@ -435,11 +435,11 @@ class EmailApi(private val api: OutisApi) {
 
     suspend fun deleteTodo(id: String) { api.delete("/api/todos/items/$id") }
 
-    /** `POST /api/email/accounts` (src/mail/routes.py:7278) / `PUT /api/email/accounts/{id}` (7334): `{ok, id}` or `{ok:false, error}`. */
+    /** `POST /api/email/accounts` (src/mail/routes/) / `PUT /api/email/accounts/{id}`: `{ok, id}` or `{ok:false, error}`. */
     suspend fun saveAccount(id: String?, body: JsonObject): JsonObject =
         if (id == null) api.postJson("/api/email/accounts", body).decode() else api.putJson("/api/email/accounts/$id", body).decode()
 
-    /** `GET /api/email/oauth/google/authorize?client=app` (src/mail/routes.py:7683): the Google sign-in URL
+    /** `GET /api/email/oauth/google/authorize?client=app` (src/mail/routes/): the Google sign-in URL
      * for the browser; the server callback then returns to `outis://email/oauth/<status>`. */
     suspend fun googleAuthorizeUrl(accountId: String): String =
         (api.get("/api/email/oauth/google/authorize", mapOf("account_id" to accountId, "client" to "app")).decode<JsonObject>()["url"] as? JsonPrimitive)
@@ -464,10 +464,10 @@ class EmailApi(private val api: OutisApi) {
         return n("scheduled") to n("drafts")
     }
 
-    /** `DELETE /api/email/accounts/{id}` (src/mail/routes.py:7373). */
+    /** `DELETE /api/email/accounts/{id}` (src/mail/routes/). */
     suspend fun deleteAccount(id: String) { api.delete("/api/email/accounts/$id") }
 
-    /** `POST /api/email/accounts/test` (src/mail/routes.py:7565): `{ok, imap:{ok,error}, smtp:{ok,error}?}`. */
+    /** `POST /api/email/accounts/test` (src/mail/routes/): `{ok, imap:{ok,error}, smtp:{ok,error}?}`. */
     suspend fun testAccount(body: JsonObject): JsonObject =
         api.send(HttpMethod.Post, "/api/email/accounts/test", body, timeoutMs = dev.outis.app.core.network.HttpTimeouts.LONG_CALL_MS).decode()
 
@@ -476,7 +476,7 @@ class EmailApi(private val api: OutisApi) {
         (api.get("/api/email/accounts").decode<JsonObject>()["accounts"] as? JsonArray)?.mapNotNull { it as? JsonObject }.orEmpty()
 
     /**
-     * `POST /api/email/unsubscribe/cleanup` (src/mail/routes.py:3513): `junk`, `delete` or `junk_delete` the reviewed mails
+     * `POST /api/email/unsubscribe/cleanup` (src/mail/routes/): `junk`, `delete` or `junk_delete` the reviewed mails
      * (unsubscribe.js:518-565). Returns (changed, Undo run id).
      */
     suspend fun unsubscribeCleanup(action: String, uids: List<String>, folder: String, accountId: String?): Pair<Int, String?> {

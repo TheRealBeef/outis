@@ -173,6 +173,7 @@ export async function refreshOutsideContentLine(sid = _sid()) {
   const shown = document.getElementById('outside-content-line');
   if (!sid || (shown && shown.dataset.sid !== sid)) clearOutsideContentLine();
   if (!sid) return;
+  if (window.sessionModule?.isPrivateSession?.(sid)) { clearOutsideContentLine(); return; }
   let info = null;
   try {
     const res = await fetch(`${API}${encodeURIComponent(sid)}/outside-content`, { credentials: 'same-origin' });

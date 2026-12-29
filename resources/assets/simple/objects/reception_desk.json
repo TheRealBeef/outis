@@ -1,0 +1,608 @@
+{
+ "name": "Reception desk",
+ "kind": "object",
+ "colours": {
+  "wood": "#ad6238",
+  "top": "#f6efdf",
+  "brass": "#f5c93a",
+  "plinth": "#633d2b",
+  "shade": "#4fa862",
+  "book": "#d9483b",
+  "paper": "#fffaf0",
+  "line": "#54301f"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0.0,
+    0.0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -134.0,
+       -12
+      ],
+      [
+       134.0,
+       -12
+      ],
+      [
+       134.0,
+       0
+      ],
+      [
+       -134.0,
+       0
+      ]
+     ],
+     "fill": "$plinth",
+     "smooth": false
+    },
+    {
+     "shape": "rect",
+     "x": -138.0,
+     "y": -111,
+     "w": 276,
+     "h": 99,
+     "r": 5.94,
+     "fill": "$wood"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -128.0,
+       -90
+      ],
+      [
+       -84.8,
+       -90
+      ],
+      [
+       -84.8,
+       -22
+      ],
+      [
+       -128.0,
+       -22
+      ]
+     ],
+     "fill": "$wood.light",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -84.8,
+       -59.4
+      ],
+      [
+       -84.8,
+       -22
+      ],
+      [
+       -115.03999999999999,
+       -22
+      ]
+     ],
+     "fill": "$wood.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -74.8,
+       -90
+      ],
+      [
+       -31.599999999999994,
+       -90
+      ],
+      [
+       -31.599999999999994,
+       -22
+      ],
+      [
+       -74.8,
+       -22
+      ]
+     ],
+     "fill": "$wood.light",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -31.599999999999994,
+       -59.4
+      ],
+      [
+       -31.599999999999994,
+       -22
+      ],
+      [
+       -61.839999999999996,
+       -22
+      ]
+     ],
+     "fill": "$wood.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -21.599999999999994,
+       -90
+      ],
+      [
+       21.60000000000001,
+       -90
+      ],
+      [
+       21.60000000000001,
+       -22
+      ],
+      [
+       -21.599999999999994,
+       -22
+      ]
+     ],
+     "fill": "$wood.light",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       21.60000000000001,
+       -59.4
+      ],
+      [
+       21.60000000000001,
+       -22
+      ],
+      [
+       -8.639999999999993,
+       -22
+      ]
+     ],
+     "fill": "$wood.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       31.600000000000023,
+       -90
+      ],
+      [
+       74.80000000000003,
+       -90
+      ],
+      [
+       74.80000000000003,
+       -22
+      ],
+      [
+       31.600000000000023,
+       -22
+      ]
+     ],
+     "fill": "$wood.light",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       74.80000000000003,
+       -59.4
+      ],
+      [
+       74.80000000000003,
+       -22
+      ],
+      [
+       44.560000000000024,
+       -22
+      ]
+     ],
+     "fill": "$wood.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       84.80000000000001,
+       -90
+      ],
+      [
+       128.0,
+       -90
+      ],
+      [
+       128.0,
+       -22
+      ],
+      [
+       84.80000000000001,
+       -22
+      ]
+     ],
+     "fill": "$wood.light",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       128.0,
+       -59.4
+      ],
+      [
+       128.0,
+       -22
+      ],
+      [
+       97.76000000000002,
+       -22
+      ]
+     ],
+     "fill": "$wood.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -136.5,
+       -105
+      ],
+      [
+       136.5,
+       -105
+      ],
+      [
+       136.5,
+       -97
+      ],
+      [
+       -136.5,
+       -97
+      ]
+     ],
+     "fill": "$brass",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -144.0,
+       -122
+      ],
+      [
+       144.0,
+       -122
+      ],
+      [
+       135.0,
+       -137
+      ],
+      [
+       -135.0,
+       -137
+      ]
+     ],
+     "fill": "$top",
+     "smooth": false
+    },
+    {
+     "shape": "rect",
+     "x": -144.0,
+     "y": -122,
+     "w": 288,
+     "h": 11,
+     "r": 0.66,
+     "fill": "$top"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  },
+  {
+   "id": "lamp",
+   "joint": [
+    -92.0,
+    -126.5
+   ],
+   "shapes": [
+    {
+     "shape": "rect",
+     "x": -105.0,
+     "y": -134.75,
+     "w": 26,
+     "h": 8,
+     "r": 0.48,
+     "fill": "$brass"
+    },
+    {
+     "shape": "rect",
+     "x": -96.0,
+     "y": -154.75,
+     "w": 8,
+     "h": 22,
+     "r": 0.48,
+     "fill": "$brass"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -119.0,
+       -149.75
+      ],
+      [
+       -112.0,
+       -165.75
+      ],
+      [
+       -72.0,
+       -165.75
+      ],
+      [
+       -65.0,
+       -149.75
+      ]
+     ],
+     "fill": "$shade",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -84.0,
+       -164.75
+      ],
+      [
+       -73.0,
+       -164.75
+      ],
+      [
+       -67.0,
+       -150.75
+      ],
+      [
+       -78.0,
+       -150.75
+      ]
+     ],
+     "fill": "$shade.shade",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": 2
+  },
+  {
+   "id": "bell",
+   "joint": [
+    12.0,
+    -126.5
+   ],
+   "shapes": [
+    {
+     "shape": "rect",
+     "x": 8.0,
+     "y": -154.5,
+     "w": 8,
+     "h": 11,
+     "r": 0.48,
+     "fill": "$brass"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -5.0,
+       -130.5
+      ],
+      [
+       -2.5,
+       -139.5
+      ],
+      [
+       4.0,
+       -146.0
+      ],
+      [
+       12.0,
+       -148.0
+      ],
+      [
+       20.0,
+       -146.0
+      ],
+      [
+       26.5,
+       -139.5
+      ],
+      [
+       29.0,
+       -130.5
+      ]
+     ],
+     "fill": "$brass",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       17.0,
+       -145.5
+      ],
+      [
+       25.0,
+       -139.5
+      ],
+      [
+       27.5,
+       -132.0
+      ],
+      [
+       19.0,
+       -132.0
+      ]
+     ],
+     "fill": "$brass.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -8.0,
+     "y": -132.5,
+     "w": 40,
+     "h": 8,
+     "r": 0.48,
+     "fill": "$plinth"
+    }
+   ],
+   "parent": "body",
+   "z": 3
+  },
+  {
+   "id": "book",
+   "joint": [
+    84.0,
+    -126.5
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       50.0,
+       -133.0
+      ],
+      [
+       118.0,
+       -133.0
+      ],
+      [
+       112.0,
+       -143.0
+      ],
+      [
+       56.0,
+       -143.0
+      ]
+     ],
+     "fill": "$book",
+     "smooth": false
+    },
+    {
+     "shape": "rect",
+     "x": 50.0,
+     "y": -134.0,
+     "w": 68,
+     "h": 10,
+     "r": 0.6,
+     "fill": "$book.shade"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       54.0,
+       -132.6
+      ],
+      [
+       115.0,
+       -132.6
+      ],
+      [
+       115.0,
+       -125.19999999999999
+      ],
+      [
+       54.0,
+       -125.19999999999999
+      ]
+     ],
+     "fill": "$paper",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": 2
+  }
+ ],
+ "units": 2,
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "simple",
+  "id": "reception_desk",
+  "name": "reception desk",
+  "group": "objects",
+  "subgroup": "household",
+  "tags": [
+   "reception desk",
+   "reception",
+   "front desk",
+   "hotel",
+   "lobby",
+   "check in",
+   "counter",
+   "bell",
+   "fixture"
+  ],
+  "kind": "object",
+  "template": "object_rigid",
+  "size_cm": {
+   "h": 141,
+   "w": 240,
+   "d": 75
+  },
+  "drawn": "front",
+  "main": "wood",
+  "tier": 2,
+  "aliases": [
+   "front desk",
+   "hotel reception",
+   "check-in desk"
+  ]
+ },
+ "views": {
+  "front": {}
+ },
+ "description": "Simple hotel reception desk seen from the guest's side: a long panelled wooden counter with a brass line and a cream stone top, a green banker's lamp, a brass call bell and a red guest book on it. Room fixture: a floor slot."
+}

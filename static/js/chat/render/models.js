@@ -189,9 +189,8 @@ export function replyModelPair(modelName, metadata) {
 }
 
 /**
- * Generate a consistent HSL color for a model name.
- * Returns an hsl() string. The hue is derived from a string hash,
- * saturation and lightness are fixed for readability on dark/light themes.
+ * A fixed colour for a model name.
+ * The hue comes from a string hash; light themes darken it through --label-shade.
  */
 export function modelColor(name) {
   if (!name) return null;
@@ -201,7 +200,7 @@ export function modelColor(name) {
     hash = ((hash << 5) - hash + key.charCodeAt(i)) | 0;
   }
   const hue = ((hash % 360) + 360) % 360;
-  return `hsl(${hue}, 55%, 65%)`;
+  return `color-mix(in srgb, #000 var(--label-shade, 0%), hsl(${hue}, 55%, 65%))`;
 }
 
 /** Look up model info (pricing + context) by substring match */
@@ -248,7 +247,7 @@ export function applyModelColor(roleEl, modelName) {
       const popup = document.createElement('div');
       popup.className = 'ctx-popup';
       let html = '<div style="font-weight:600;margin-bottom:6px;color:var(--fg);display:flex;align-items:center;gap:6px;">';
-      if (logoHtml) html += '<span class="role-provider-logo" style="opacity:0.7">' + logoHtml + '</span>';
+      if (logoHtml) html += '<span class="role-provider-logo" style="opacity:max(0.7, var(--dim-min))">' + logoHtml + '</span>';
       html += uiModule.esc(short) + '</div>';
       html += '<div><span class="ctx-label">Model</span> ' + uiModule.esc(modelName.split('/').pop()) + '</div>';
       const _epUrl = (window.sessionModule && window.sessionModule.getCurrentEndpointUrl)
@@ -258,7 +257,7 @@ export function applyModelColor(roleEl, modelName) {
       const _realCtx = window._realContextLengths && window._realContextLengths[modelName];
       if (_realCtx) {
         html += '<div><span class="ctx-label">Context</span> ' + _fmtCtx(_realCtx) + ' tokens';
-        if (info && info.ctx && info.ctx !== _realCtx) html += ' <span style="opacity:0.35">(spec: ' + _fmtCtx(info.ctx) + ')</span>';
+        if (info && info.ctx && info.ctx !== _realCtx) html += ' <span style="opacity:max(0.35, var(--dim-min))">(spec: ' + _fmtCtx(info.ctx) + ')</span>';
         html += '</div>';
       } else if (info && info.ctx) {
         html += '<div><span class="ctx-label">Context</span> <span id="_ctx-val">' + _fmtCtx(info.ctx) + ' tokens</span></div>';
@@ -274,7 +273,7 @@ export function applyModelColor(roleEl, modelName) {
               if (el) {
                 el.innerHTML = _fmtCtx(d.context_length) + ' tokens';
                 if (info && info.ctx && info.ctx !== d.context_length) {
-                  el.innerHTML += ' <span style="opacity:0.35">(spec: ' + _fmtCtx(info.ctx) + ')</span>';
+                  el.innerHTML += ' <span style="opacity:max(0.35, var(--dim-min))">(spec: ' + _fmtCtx(info.ctx) + ')</span>';
                 }
               }
             }

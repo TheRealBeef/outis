@@ -67,12 +67,12 @@ export async function resumeStream(sessionId, replaceHolder = null) {
 
   let res;
   try {
-    res = await fetch(`${chatState.API_BASE}/api/chat/resume/${sessionId}`);
+    res = await fetch(`${chatState.API_BASE}/api/chat/resume/${sessionId}?idle=204`);
   } catch (e) {
     _resumingStreams.delete(sessionId);
     return false;
   }
-  if (!res.ok || !res.body) { _resumingStreams.delete(sessionId); return false; }
+  if (!res.ok || res.status === 204 || !res.body) { _resumingStreams.delete(sessionId); return false; }
   if (sessionModule.getCurrentSessionId?.() !== sessionId) {
     _resumingStreams.delete(sessionId);
     try { res.body.cancel(); } catch (_) {}
@@ -431,9 +431,7 @@ export async function resumeStream(sessionId, replaceHolder = null) {
           if (metricsData) displayMetrics(holder, metricsData);
         } else if (json.type === 'tool_start' || json.type === 'tool_output' ||
                    json.type === 'tool_progress' || json.type === 'agent_step' ||
-                   json.type === 'web_sources' ||
-                   json.type === 'research_progress' || json.type === 'research_sources' ||
-                   json.type === 'research_findings' || json.type === 'research_done') {
+                   json.type === 'web_sources') {
           rich = true;
           if (json.type === 'tool_start') {
             startReplayTool(json);
@@ -743,10 +741,6 @@ export async function checkPendingResearch(sessionId) {
         settled = true;
         teardown();
         if (holder.parentNode) holder.remove();
-        if (_researchingStreamIds.size === 0) {
-          var _rToggleP = document.getElementById('research-toggle-btn');
-          if (_rToggleP) _rToggleP.classList.remove('research-running');
-        }
         return;
       }
       const j = researchJobs.job(sessionId);

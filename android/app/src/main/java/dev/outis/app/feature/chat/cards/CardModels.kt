@@ -91,6 +91,8 @@ sealed interface Card {
         val notePath: String?,
         val reviewLine: String?,
         val raw: JsonObject,
+        /** The plan of a review or Restructure: Start sets the run going. */
+        val brief: Boolean = false,
     ) : Card {
         override val key get() = "plan-$planId"
         override val pending get() = status == "proposed"
@@ -100,6 +102,12 @@ sealed interface Card {
     data class PlanChange(val planId: String, val changeId: String, val raw: JsonObject) : Card {
         override val key get() = "planchange-$changeId"
         override val pending get() = true
+    }
+
+    /** `chat_type`: the agent's switch of the chat's type (Undo) or its suggestion (Switch); src/plans/chat_type.py. */
+    data class ChatType(val suggested: Boolean, val to: dev.outis.app.core.network.PlanState, val line: String, val markerId: String?, val done: String?) : Card {
+        override val key get() = "chattype-" + (markerId ?: line)
+        override val pending get() = false
     }
 
     /** `persona_event` switch (handoff card with Undo) or suggestion (src/agent/personas/handoff.py:286-293). */
@@ -260,7 +268,13 @@ object CardParser {
                 }
             },
             raw = d,
+            brief = d.o("brief") != null,
         )
+    }
+
+    fun chatType(d: JsonObject, markerId: String? = null): Card.ChatType? {
+        val to = dev.outis.app.core.network.PlanState.fromWire(d.s("to")) ?: return null
+        return Card.ChatType(d.s("kind") == "suggested", to, d.s("line") ?: return null, d.s("marker_id") ?: markerId, d.s("done"))
     }
 
     fun persona(d: JsonObject): Card.Persona? {
@@ -320,6 +334,7 @@ object CardParser {
             "plan_update" -> d.o("plan_card")?.let(::plan)
             "plan_change" -> d.s("plan_id")?.let { p -> d.s("change_id")?.let { c -> Card.PlanChange(p, c, d) } }
             "persona_event" -> persona(d)
+            "chat_type" -> chatType(d)
             "card_resumed" -> Card.Line("resumed-${d.s("id")}", "resumed", "Picked up where it stopped")
             "card_resume_skipped" -> Card.Line("skipped-${d.s("id")}", "skipped", "Nothing to resume: the turn had moved on")
             "tool_approval_resolved" -> Card.Line("resolved-${d.s("decision")}", "resolved", if (d.s("decision") == "deny") "Denied" else "Answered")

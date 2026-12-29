@@ -21,14 +21,14 @@ object ThemeCatalog {
         "beef" to arrayOf("#1c2a38", "#d0e4e1", "#111a23", "#717981", "#ff7449"),
         "dark" to arrayOf("#282c34", "#9cdef2", "#111111", "#62808d", "#f28b93"),
         "light" to arrayOf("#f3f5f7", "#1f2a33", "#ffffff", "#7d8995", "#a52f42"),
-        "paper" to arrayOf("#f4eee1", "#2f2519", "#fbf7ee", "#8c7b60", "#a1401f"),
+        "paper" to arrayOf("#f4eee1", "#2f2519", "#fbf7ee", "#8c7b60", "#953a1b"),
         "contrast" to arrayOf("#000000", "#ffffff", "#0d0d0d", "#9a9a9a", "#ff6b5e"),
         "terminal" to arrayOf("#0b1110", "#b8e6c1", "#060a09", "#3f7a55", "#2fb35f"),
         "gpt" to arrayOf("#212121", "#ececec", "#171717", "#7a7a7a", "#a0a0a0"),
         "claude" to arrayOf("#1f1e1b", "#f5f1e8", "#2b2926", "#7a7166", "#ea8a6b"),
         "cyberpunk" to arrayOf("#140f22", "#e6dcff", "#1d1530", "#7a5fb0", "#f2559f"),
         "blueprint" to arrayOf("#10263b", "#e8f1f5", "#0b1d2e", "#5f8ba3", "#e8a33a"),
-        "cute" to arrayOf("#fff4f7", "#5a2c41", "#fffafc", "#b07a91", "#a8325c"),
+        "cute" to arrayOf("#fff4f7", "#5a2c41", "#fffafc", "#b07a91", "#a2305a"),
     )
     private val LABELS = mapOf("beef" to "Real Beef", "dark" to "Original", "gpt" to "GPT", "contrast" to "High contrast")
 

@@ -282,7 +282,7 @@ export function _filtersRowHTML() {
   if (calState._filtersCollapsed) return notice;
   const { calFilters, listFilters } = _filtersData();
   if (_filterChipCount(calFilters, listFilters) < 2) return notice;
-  const sepHtml = '<span class="tab-ovf-sep" aria-hidden="true" style="opacity:0.3;margin:0 4px">·</span>';
+  const sepHtml = '<span class="tab-ovf-sep" aria-hidden="true" style="opacity:max(0.3, var(--dim-min));margin:0 4px">·</span>';
   const parts = [calFilters, listFilters].filter(Boolean);
   return `<div class="cal-filters">${parts.join(sepHtml)}</div>${notice}`;
 }

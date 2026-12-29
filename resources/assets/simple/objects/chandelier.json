@@ -1,0 +1,622 @@
+{
+ "name": "Chandelier",
+ "kind": "object",
+ "colours": {
+  "brass": "#f5c93a",
+  "shade": "#fbf1da",
+  "drop": "#9bd3ec",
+  "line": "#6b4c1a"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0.0,
+    0.0
+   ],
+   "shapes": [
+    {
+     "shape": "rect",
+     "x": -17,
+     "y": -176,
+     "w": 34,
+     "h": 9,
+     "r": 0.54,
+     "fill": "$brass"
+    },
+    {
+     "shape": "rect",
+     "x": -4.0,
+     "y": -170,
+     "w": 8,
+     "h": 58.0,
+     "r": 0.48,
+     "fill": "$brass"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       0,
+       -116.8
+      ],
+      [
+       0,
+       -107.2
+      ],
+      [
+       -78.4,
+       -36.0
+      ],
+      [
+       -89.6,
+       -36.0
+      ]
+     ],
+     "fill": "$brass",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       0,
+       -116.8
+      ],
+      [
+       0,
+       -107.2
+      ],
+      [
+       78.4,
+       -36.0
+      ],
+      [
+       89.6,
+       -36.0
+      ]
+     ],
+     "fill": "$brass",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -84.0,
+       -28.0
+      ],
+      [
+       -78.42,
+       -19.0
+      ],
+      [
+       -84.0,
+       -10.0
+      ],
+      [
+       -89.58,
+       -19.0
+      ]
+     ],
+     "fill": "$drop",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -44.0,
+       -28.0
+      ],
+      [
+       -38.42,
+       -19.0
+      ],
+      [
+       -44.0,
+       -10.0
+      ],
+      [
+       -49.58,
+       -19.0
+      ]
+     ],
+     "fill": "$drop",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       0.0,
+       -28.0
+      ],
+      [
+       8.68,
+       -14.0
+      ],
+      [
+       0.0,
+       0.0
+      ],
+      [
+       -8.68,
+       -14.0
+      ]
+     ],
+     "fill": "$drop",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       0.0,
+       -26.0
+      ],
+      [
+       7.0,
+       -14.0
+      ],
+      [
+       0.0,
+       -2.0
+      ]
+     ],
+     "fill": "$drop.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       44.0,
+       -28.0
+      ],
+      [
+       49.58,
+       -19.0
+      ],
+      [
+       44.0,
+       -10.0
+      ],
+      [
+       38.42,
+       -19.0
+      ]
+     ],
+     "fill": "$drop",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       84.0,
+       -28.0
+      ],
+      [
+       89.58,
+       -19.0
+      ],
+      [
+       84.0,
+       -10.0
+      ],
+      [
+       78.42,
+       -19.0
+      ]
+     ],
+     "fill": "$drop",
+     "smooth": false
+    },
+    {
+     "shape": "rect",
+     "x": -94,
+     "y": -38.0,
+     "w": 188,
+     "h": 13,
+     "r": 0.78,
+     "fill": "$brass"
+    },
+    {
+     "shape": "circle",
+     "cx": 0.0,
+     "cy": -112.0,
+     "r": 11,
+     "fill": "$brass"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  },
+  {
+   "id": "light",
+   "joint": [
+    0.0,
+    -36.0
+   ],
+   "shapes": [
+    {
+     "shape": "rect",
+     "x": -88.0,
+     "y": -49.0,
+     "w": 8,
+     "h": 13,
+     "r": 0.48,
+     "fill": "$brass"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -100.0,
+       -46.0
+      ],
+      [
+       -94.0,
+       -70.0
+      ],
+      [
+       -74.0,
+       -70.0
+      ],
+      [
+       -68.0,
+       -46.0
+      ]
+     ],
+     "fill": "$shade",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -81.0,
+       -69.0
+      ],
+      [
+       -75.0,
+       -69.0
+      ],
+      [
+       -69.5,
+       -47.0
+      ],
+      [
+       -77.0,
+       -47.0
+      ]
+     ],
+     "fill": "$shade.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -48.0,
+     "y": -49.0,
+     "w": 8,
+     "h": 13,
+     "r": 0.48,
+     "fill": "$brass"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -60.0,
+       -46.0
+      ],
+      [
+       -54.0,
+       -70.0
+      ],
+      [
+       -34.0,
+       -70.0
+      ],
+      [
+       -28.0,
+       -46.0
+      ]
+     ],
+     "fill": "$shade",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -41.0,
+       -69.0
+      ],
+      [
+       -35.0,
+       -69.0
+      ],
+      [
+       -29.5,
+       -47.0
+      ],
+      [
+       -37.0,
+       -47.0
+      ]
+     ],
+     "fill": "$shade.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -4.0,
+     "y": -49.0,
+     "w": 8,
+     "h": 13,
+     "r": 0.48,
+     "fill": "$brass"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -16.0,
+       -46.0
+      ],
+      [
+       -10.0,
+       -70.0
+      ],
+      [
+       10.0,
+       -70.0
+      ],
+      [
+       16.0,
+       -46.0
+      ]
+     ],
+     "fill": "$shade",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       3.0,
+       -69.0
+      ],
+      [
+       9.0,
+       -69.0
+      ],
+      [
+       14.5,
+       -47.0
+      ],
+      [
+       7.0,
+       -47.0
+      ]
+     ],
+     "fill": "$shade.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": 40.0,
+     "y": -49.0,
+     "w": 8,
+     "h": 13,
+     "r": 0.48,
+     "fill": "$brass"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       28.0,
+       -46.0
+      ],
+      [
+       34.0,
+       -70.0
+      ],
+      [
+       54.0,
+       -70.0
+      ],
+      [
+       60.0,
+       -46.0
+      ]
+     ],
+     "fill": "$shade",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       47.0,
+       -69.0
+      ],
+      [
+       53.0,
+       -69.0
+      ],
+      [
+       58.5,
+       -47.0
+      ],
+      [
+       51.0,
+       -47.0
+      ]
+     ],
+     "fill": "$shade.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": 80.0,
+     "y": -49.0,
+     "w": 8,
+     "h": 13,
+     "r": 0.48,
+     "fill": "$brass"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       68.0,
+       -46.0
+      ],
+      [
+       74.0,
+       -70.0
+      ],
+      [
+       94.0,
+       -70.0
+      ],
+      [
+       100.0,
+       -46.0
+      ]
+     ],
+     "fill": "$shade",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       87.0,
+       -69.0
+      ],
+      [
+       93.0,
+       -69.0
+      ],
+      [
+       98.5,
+       -47.0
+      ],
+      [
+       91.0,
+       -47.0
+      ]
+     ],
+     "fill": "$shade.shade",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": 1
+  },
+  {
+   "id": "glow",
+   "joint": [
+    0.0,
+    -56.0
+   ],
+   "shapes": [],
+   "parent": "light",
+   "z": -5,
+   "swaps": {
+    "on": {
+     "shapes": [
+      {
+       "shape": "circle",
+       "cx": 0.0,
+       "cy": -56.0,
+       "r": 170.0,
+       "fill": "#ffe27a",
+       "opacity": 0.12,
+       "stroke": "none"
+      },
+      {
+       "shape": "circle",
+       "cx": 0.0,
+       "cy": -56.0,
+       "r": 140.0,
+       "fill": "#ffe27a",
+       "opacity": 0.18,
+       "stroke": "none"
+      },
+      {
+       "shape": "circle",
+       "cx": 0.0,
+       "cy": -56.0,
+       "r": 115.0,
+       "fill": "#ffe27a",
+       "opacity": 0.26,
+       "stroke": "none"
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "units": 2,
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "simple",
+  "id": "chandelier",
+  "name": "chandelier",
+  "group": "objects",
+  "subgroup": "household",
+  "tags": [
+   "chandelier",
+   "ceiling light",
+   "lamp",
+   "light",
+   "hotel",
+   "lobby",
+   "ballroom",
+   "castle",
+   "fixture"
+  ],
+  "kind": "object",
+  "template": "object_rigid",
+  "size_cm": {
+   "h": 110,
+   "w": 130
+  },
+  "drawn": "front",
+  "main": "brass",
+  "tier": 2,
+  "aliases": [
+   "candelabra lamp",
+   "crystal lamp",
+   "grand ceiling lamp"
+  ],
+  "shadow": "none"
+ },
+ "views": {
+  "front": {}
+ },
+ "states": {
+  "off": {},
+  "on": {
+   "glow": {
+    "swap": "on"
+   }
+  }
+ },
+ "description": "Simple chandelier seen front-on: a brass rod from the ceiling to a wide ring with cream shades on it and glass drops under it; state on glows. Room fixture: the ceiling slot."
+}

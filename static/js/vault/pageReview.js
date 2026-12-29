@@ -54,8 +54,8 @@ export async function openPageReview({ path = '', id = '', from = null, fresh = 
   if (out.offer) {
     const o = out.offer;
     const pick = await styledConfirm(
-      `The last review chat of this page (${reviewLine(o)}) is ${o.finished ? 'finished' : 'old'}. Resume it or start a new one?`,
-      { title: 'Review chat', confirmText: 'Start a new one', alternateText: 'Resume', cancelText: 'Cancel' });
+      `The last review chat of this page (${reviewLine(o)}) is ${o.finished ? 'finished' : 'old'}. Continue it or start a new one?`,
+      { title: 'Review chat', confirmText: 'Start a new one', alternateText: 'Continue', cancelText: 'Cancel' });
     if (!pick) return null;
     if (pick === 'alternate') { await _show(o.session_id, { from }); return o.session_id; }
     out = await _api('/page-review', { path, id, new: true });

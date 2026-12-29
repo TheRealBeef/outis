@@ -300,8 +300,9 @@
          -34
         ]
        ],
-       "fill": "$under",
-       "smooth": true
+       "fill": "$leg",
+       "smooth": true,
+       "stroke": "none"
       }
      ]
     }

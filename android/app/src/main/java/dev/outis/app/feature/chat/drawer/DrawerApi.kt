@@ -49,6 +49,9 @@ class DrawerApi(private val api: OutisApi) {
     /** `POST /api/autonomy/chat/{sid}/stop` → `{helpers, wakeups, run}` (:73). */
     suspend fun stopChat(sid: String): JsonObject = api.postJson("/api/autonomy/chat/$sid/stop").jsonOrEmpty()
 
+    /** `POST /api/autonomy/chat/{sid}/goal/pause`: the running turn ends, helpers hold; [resumeChat] goes on. */
+    suspend fun pauseGoal(sid: String): JsonObject = api.postJson("/api/autonomy/chat/$sid/goal/pause").jsonOrEmpty()
+
     /** `POST /api/autonomy/chat/{sid}/goal/stop` → `{goal, run}`; 409 when no goal is active (src/agent/routes/autonomy.py). */
     suspend fun stopGoal(sid: String): JsonObject = api.postJson("/api/autonomy/chat/$sid/goal/stop").jsonOrEmpty()
 
@@ -72,6 +75,14 @@ class DrawerApi(private val api: OutisApi) {
     suspend fun helper(hid: String): JsonObject = api.get("/api/autonomy/helpers/$hid").jsonOrEmpty()
 
     suspend fun helperStop(hid: String): JsonObject = api.postJson("/api/autonomy/helpers/$hid/stop").jsonOrEmpty()
+    /** `POST /api/autonomy/helpers/{hid}/continue` `{text}`: goes on where it was; [text] is read first. */
+    suspend fun helperContinue(hid: String, text: String = ""): JsonObject =
+        api.postJson("/api/autonomy/helpers/$hid/continue", buildJsonObject { put("text", text) }).jsonOrEmpty()
+
+    /** `GET /api/autonomy/helpers/{hid}/steps?before=` → `{steps}`: the page of steps before step [before]. */
+    suspend fun helperSteps(hid: String, before: Int): JsonObject =
+        api.get("/api/autonomy/helpers/$hid/steps", mapOf("before" to before.toString())).jsonOrEmpty()
+
     suspend fun helperRetry(hid: String): JsonObject = api.postJson("/api/autonomy/helpers/$hid/retry").jsonOrEmpty()
 
     /** `POST /api/autonomy/helpers/{hid}/steer` `{text}` → `{ok, queued}`; 409 once finished (:132). */
@@ -169,7 +180,7 @@ class DrawerApi(private val api: OutisApi) {
             }
         }).jsonOrEmpty()
 
-    /** [ChatEndpoints] resume of a chat paused by a restart (`POST /api/autonomy/chat/{sid}/resume`, src/agent/routes/autonomy.py:104). */
+    /** Continue of a paused chat (`POST /api/autonomy/chat/{sid}/resume`, src/agent/routes/autonomy.py:104). */
     suspend fun resumeChat(sid: String): JsonObject = api.postJson("/api/autonomy/chat/$sid/resume", buildJsonObject { }).jsonOrEmpty()
 
     /** `POST /api/personas/switch {session_id, persona}` (src/chat/routes/presets.py:346): Lookout "Switch". */
@@ -181,14 +192,14 @@ class DrawerApi(private val api: OutisApi) {
 }
 
 /**
- * The Background tab's rows from status records (pure, JVM-tested): helpers waiting on you (`needs_you`), other
+ * The Background tab's rows from status records (pure, JVM-tested): helpers waiting for you (`needs_you`), other
  * live helpers (`running`), wakeups (`waiting`). Row fields as the tab reads them (id, session_id, label / note,
  * status, current, rounds, loop_text, when_text = the record's words, chat = that chat's turn title when live).
  */
 object BackgroundRecords {
     private fun helperStatus(state: String): String = when (state) {
         "running", "preparing" -> "running"
-        "queued" -> "queued"
+        "queued", "paused" -> state
         else -> "waiting"
     }
 
@@ -205,8 +216,9 @@ object BackgroundRecords {
             r to row(r) {
                 if (r.title.isNotBlank()) put("label", r.title)
                 put("status", helperStatus(r.state))
+                if (r.state in setOf("paused", "waiting_you", "waiting")) put("why", r.text())
                 r.steps?.current?.takeIf { it.isNotBlank() }?.let { put("current", it) }
-                r.progress.firstOrNull { it.unit == "rounds" }?.done?.let { put("rounds", it.toInt()) }
+                r.steps?.let { put("rounds", it.n) }
             }
         }
         val waiting = live.filter { it.kind == "wakeup" }.map { r ->

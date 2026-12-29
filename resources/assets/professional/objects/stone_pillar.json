@@ -1,0 +1,351 @@
+{
+ "name": "Stone pillar",
+ "kind": "object",
+ "colours": {
+  "stone": "#dca06c",
+  "band": "#dcb24a",
+  "petal": "#f1e7d3",
+  "line": "#5a3216"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0.0,
+    0.0
+   ],
+   "shapes": [
+    {
+     "shape": "rect",
+     "x": -12.5,
+     "y": -188.0,
+     "w": 25,
+     "h": 170.0,
+     "r": 0,
+     "fill": "$stone"
+    },
+    {
+     "shape": "rect",
+     "x": 4.0,
+     "y": -186.0,
+     "w": 7.5,
+     "h": 164.0,
+     "r": 0,
+     "fill": "$stone.shade",
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -8.5,
+       -180.0
+      ],
+      [
+       -5.1,
+       -180.0
+      ],
+      [
+       -5.1,
+       -32.0
+      ],
+      [
+       -8.5,
+       -32.0
+      ]
+     ],
+     "fill": "$stone.light",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -21.0,
+     "y": -14,
+     "w": 42,
+     "h": 14,
+     "r": 0.28,
+     "fill": "$stone"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       19.0,
+       -12.0
+      ],
+      [
+       21.0,
+       -14
+      ],
+      [
+       21.0,
+       0
+      ],
+      [
+       -21.0,
+       0
+      ],
+      [
+       -19.0,
+       -2.0
+      ],
+      [
+       19.0,
+       -2.0
+      ]
+     ],
+     "fill": "$stone.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -17.0,
+     "y": -26,
+     "w": 34,
+     "h": 12,
+     "r": 0.24,
+     "fill": "$stone"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       15.0,
+       -24.0
+      ],
+      [
+       17.0,
+       -26
+      ],
+      [
+       17.0,
+       -14
+      ],
+      [
+       -17.0,
+       -14
+      ],
+      [
+       -15.0,
+       -16.0
+      ],
+      [
+       15.0,
+       -16.0
+      ]
+     ],
+     "fill": "$stone.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -15.5,
+     "y": -34,
+     "w": 31,
+     "h": 6.0,
+     "r": 0.12,
+     "fill": "$band"
+    },
+    {
+     "shape": "rect",
+     "x": -15.5,
+     "y": -98.69999999999999,
+     "w": 31,
+     "h": 6.0,
+     "r": 0.12,
+     "fill": "$band"
+    },
+    {
+     "shape": "rect",
+     "x": -15.5,
+     "y": -147.0,
+     "w": 31,
+     "h": 6.0,
+     "r": 0.12,
+     "fill": "$band"
+    },
+    {
+     "shape": "rect",
+     "x": -15.5,
+     "y": -176.0,
+     "w": 31,
+     "h": 6.0,
+     "r": 0.12,
+     "fill": "$band"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -13.25,
+       -98.69999999999999
+      ],
+      [
+       -13.25,
+       -106.69999999999999
+      ],
+      [
+       -8.25,
+       -115.69999999999999
+      ],
+      [
+       -3.25,
+       -106.69999999999999
+      ],
+      [
+       -3.25,
+       -98.69999999999999
+      ]
+     ],
+     "fill": "$petal",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -5.0,
+       -98.69999999999999
+      ],
+      [
+       -5.0,
+       -106.69999999999999
+      ],
+      [
+       0.0,
+       -115.69999999999999
+      ],
+      [
+       5.0,
+       -106.69999999999999
+      ],
+      [
+       5.0,
+       -98.69999999999999
+      ]
+     ],
+     "fill": "$petal",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       3.25,
+       -98.69999999999999
+      ],
+      [
+       3.25,
+       -106.69999999999999
+      ],
+      [
+       8.25,
+       -115.69999999999999
+      ],
+      [
+       13.25,
+       -106.69999999999999
+      ],
+      [
+       13.25,
+       -98.69999999999999
+      ]
+     ],
+     "fill": "$petal",
+     "smooth": false
+    },
+    {
+     "shape": "path",
+     "d": "M -12.5 -176.0 C -12.5 -188.0 -25.0 -184.0 -25.0 -201.0 L 25.0 -201.0 C 25.0 -184.0 12.5 -188.0 12.5 -176.0 Z",
+     "fill": "$stone"
+    },
+    {
+     "shape": "rect",
+     "x": -25.0,
+     "y": -210.0,
+     "w": 50,
+     "h": 11,
+     "r": 0.22,
+     "fill": "$stone"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       23.0,
+       -208.0
+      ],
+      [
+       25.0,
+       -210.0
+      ],
+      [
+       25.0,
+       -199.0
+      ],
+      [
+       -25.0,
+       -199.0
+      ],
+      [
+       -23.0,
+       -201.0
+      ],
+      [
+       23.0,
+       -201.0
+      ]
+     ],
+     "fill": "$stone.shade",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  }
+ ],
+ "units": 2,
+ "line": {
+  "colour": "$line",
+  "width": 2
+ },
+ "asset": {
+  "style": "professional",
+  "id": "stone_pillar",
+  "name": "stone pillar",
+  "group": "objects",
+  "subgroup": "household",
+  "tags": [
+   "stone pillar",
+   "column",
+   "pillar",
+   "temple",
+   "carved",
+   "hall",
+   "palace",
+   "fixture"
+  ],
+  "kind": "object",
+  "template": "object_rigid",
+  "size_cm": {
+   "h": 420,
+   "w": 101,
+   "d": 60
+  },
+  "drawn": "front",
+  "main": "stone",
+  "tier": 2,
+  "aliases": [
+   "column",
+   "carved column"
+  ]
+ },
+ "views": {
+  "front": {}
+ },
+ "description": "Professional carved sandstone pillar seen front-on: a square stepped base, a shaft with golden bands and a belt of cream lotus petals, a bracket capital. Room fixture: a floor slot; size_cm = the ceiling height makes it carry the ceiling."
+}

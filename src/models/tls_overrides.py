@@ -1,6 +1,6 @@
 """Extra CA trust (``LLM_CA_BUNDLE``) for private-CA LLM providers.
 
-No verify=off knob (MITM). Scope allowlisted in tests/core/test_tls_overrides_scope.py.
+No verify=off knob (MITM).
 """
 
 import logging

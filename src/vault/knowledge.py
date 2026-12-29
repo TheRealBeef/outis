@@ -1213,6 +1213,19 @@ def write_target(owner, args: Dict[str, Any]) -> Tuple[Optional[str], str, str]:
     return None, folded, title
 
 
+def write_args(args: Dict[str, Any]) -> Dict[str, Any]:
+    """``write`` args with a blank ``folder`` read as the default folder."""
+    if args.get("folder") is not None and not str(args.get("folder")).strip():
+        return {**args, "folder": new_page_folder()}
+    return args
+
+
+def edit_page_args(owner, args: Dict[str, Any]) -> Tuple[Dict[str, Any], str]:
+    """(args naming the page of a partial edit, heading in its link)."""
+    page, heading = _read_args(owner, args)
+    return {**args, **{k: page[k] for k in ("path", "target") if k in page}}, heading
+
+
 def target_path(owner, action: str, args: Dict[str, Any]) -> Optional[str]:
     """Write destination for permission split; None if unknown."""
     try:
@@ -1590,15 +1603,20 @@ def _refuse_taken(owner, rel: str, folder: Optional[str], new_title: Optional[st
                          f"(merge into={taken!r}) or pick another title.")
 
 
+def merge_pages(owner, args: Dict[str, Any]) -> List[Tuple[str, str]]:
+    """[(path, id) of the page merged away, (path, id) of the page kept]."""
+    source = locate(owner, args)
+    into = str(args.get("into") or "").strip()
+    if not into:
+        raise VaultError("merge needs `into`: the page to keep.")
+    return [source, locate(owner, {"target": into} if not into.lower().endswith(".md") else {"path": into})]
+
+
 def merge(owner, args: Dict[str, Any]) -> Dict[str, Any]:
     """Merge page into ``into``; merged page trashed."""
     from src.vault import maintenance as vault_maintenance
     owner = _owner(owner)
-    rel, _pid = locate(owner, args)
-    into = str(args.get("into") or "").strip()
-    if not into:
-        raise VaultError("merge needs `into`: the page to keep.")
-    found = locate(owner, {"target": into} if not into.lower().endswith(".md") else {"path": into})
+    (rel, _pid), found = merge_pages(owner, args)
     _refuse_internal(rel, _pid)
     _refuse_internal(found[0], found[1])
     _refuse_special(owner, rel, "merge")
@@ -1617,15 +1635,28 @@ def _page_ref(value: Any) -> Dict[str, str]:
     return {"path": v} if ("/" in v or v.lower().endswith(".md")) else {"target": v}
 
 
+def folded_in(args: Dict[str, Any]) -> List[Any]:
+    """Pages a consolidation folds in, as named."""
+    raw = args.get("paths") or args.get("pages") or []
+    return [x for x in (raw if isinstance(raw, list) else [raw]) if str(x or "").strip()]
+
+
+def host_path(owner, into: str) -> Tuple[str, bool]:
+    """(path of the page ``into`` names, it exists)."""
+    found = locate(owner, _page_ref(into), required=False)
+    if found:
+        return found[0], True
+    if "/" not in into:
+        raise VaultError(f"No page {into}: give the new page's full path (Folder/Name).")
+    return into if into.lower().endswith(".md") else into + ".md", False
+
+
 def _host(owner, into: str, *, body: str = "") -> Tuple[str, bool]:
     """Path of the page ``into`` names; created (with ``body``) when no page has it. -> (path, created)."""
     from src.vault import editor as vault_editor, structure as vault_structure
-    found = locate(owner, _page_ref(into), required=False)
-    if found:
-        return found[0], False
-    if "/" not in into:
-        raise VaultError(f"No page {into}: give the new page's full path (Folder/Name).")
-    rel = into if into.lower().endswith(".md") else into + ".md"
+    rel, exists = host_path(owner, into)
+    if exists:
+        return rel, False
     folder, title = rel.rsplit("/", 1)
     _refuse_internal(rel)
     vault_structure.refuse_fixed(rel, "merge")
@@ -1637,7 +1668,7 @@ def consolidate(owner, args: Dict[str, Any]) -> Dict[str, Any]:
     """Several pages -> one rewritten page (``content`` = its whole body); sources trashed, their links and aliases
     follow. ``into`` may be a new page (Folder/Name)."""
     owner = _owner(owner)
-    raw = [x for x in (args.get("paths") or args.get("pages") or []) if str(x or "").strip()]
+    raw = folded_in(args)
     into = str(args.get("into") or "").strip()
     content = str(args.get("content") or "")
     if not raw or not into:
@@ -1892,8 +1923,8 @@ def write(owner, action: str, args: Dict[str, Any], session_id: Optional[str] = 
         return consolidate(owner, args)
     if action == "compact":
         return compact(owner, args)
-    if action == "write" and args.get("folder") is not None and not str(args.get("folder")).strip():
-        args = {**args, "folder": new_page_folder()}
+    if action == "write":
+        args = write_args(args)
     qualified: List[Dict[str, Any]] = []
     partial = args.get(PARTIAL_KEY) if isinstance(args.get(PARTIAL_KEY), dict) else None
     if partial is not None:

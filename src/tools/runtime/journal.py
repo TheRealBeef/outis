@@ -11,6 +11,8 @@ import logging
 from typing import Any
 from uuid import uuid4
 
+from core.jsonutil import clean_text
+
 from .identity import artifact_identity, artifact_version, digest
 
 
@@ -92,6 +94,16 @@ class ActionJournal:
                 'artifact_changes': changes.get(assessment.action_id),
             })
         return entries
+
+    def changed_paths(self, action_id: str) -> list[str]:
+        """Files an action's settled, successful effect claim names; [] when it claims none (or unknown scope)."""
+        if self.effects is None or not action_id:
+            return []
+        history, effect_id = self.effects.history(), f'{action_id}:effect'
+        claim, outcome = history.claim(effect_id), history.latest_outcome(effect_id)
+        if claim is None or outcome is None or outcome.execution.value != 'reported_success':
+            return []
+        return [ref.location[-1] for ref in claim.impact_scope if ref.kind.value == 'filesystem']
 
     def partial_reads(self) -> tuple[str, ...]:
         """Read actions here with partial admitted observation."""
@@ -284,7 +296,7 @@ def record_action(func):
                 if journal is not None and journal.workspace:
                     journal.capture_versions(action)
                     before = dict(action.artifact_versions)
-            description, result = await func(*args, **kwargs)
+            description, result = clean_text(await func(*args, **kwargs))
             from src.trust.keyvault import bound_values
             if bound_values.active_scrubber() is not None:
                 description, result = bound_values.scrub_result(description), bound_values.scrub_result(result)

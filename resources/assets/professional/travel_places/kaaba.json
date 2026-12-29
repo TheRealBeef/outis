@@ -1,0 +1,1629 @@
+{
+ "name": "Kaaba",
+ "kind": "object",
+ "colours": {
+  "kiswa": "#343740",
+  "gold": "#e2b843",
+  "marble": "#ebe7de",
+  "wall": "#a9acb1",
+  "strip": "#f8f6f0",
+  "silver": "#c4cad1",
+  "dark": "#1c1f26",
+  "line": "#20232a"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    3.0,
+    0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -77.0,
+       -71.5
+      ],
+      [
+       -25.0,
+       -76.0
+      ],
+      [
+       77.0,
+       -71.5
+      ],
+      [
+       77.0,
+       -8.62
+      ],
+      [
+       -25.0,
+       -3.04
+      ],
+      [
+       -77.0,
+       -8.62
+      ]
+     ],
+     "fill": "$wall",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -25.0,
+       -72.96
+      ],
+      [
+       76.69,
+       -68.89
+      ],
+      [
+       76.69,
+       -9.91
+      ],
+      [
+       -25.0,
+       -4.56
+      ]
+     ],
+     "fill": "$wall.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -78.0,
+       -14
+      ],
+      [
+       -25.0,
+       -8
+      ],
+      [
+       78.0,
+       -14
+      ],
+      [
+       81.0,
+       -6
+      ],
+      [
+       -25.0,
+       0
+      ],
+      [
+       -81.0,
+       -6
+      ]
+     ],
+     "fill": "$marble",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -25.0,
+       -8
+      ],
+      [
+       78.0,
+       -14
+      ],
+      [
+       81.0,
+       -6
+      ],
+      [
+       -25.0,
+       0
+      ]
+     ],
+     "fill": "$marble.shade",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  },
+  {
+   "id": "kiswa",
+   "joint": [
+    -25.0,
+    -152
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -77.0,
+       -137.0
+      ],
+      [
+       -25.0,
+       -152
+      ],
+      [
+       77.0,
+       -137.0
+      ],
+      [
+       77.0,
+       -13.21
+      ],
+      [
+       -25.0,
+       -8.36
+      ],
+      [
+       -77.0,
+       -13.21
+      ]
+     ],
+     "fill": "$kiswa",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -25.0,
+       -151.24
+      ],
+      [
+       76.49,
+       -136.42
+      ],
+      [
+       76.49,
+       -13.71
+      ],
+      [
+       -25.0,
+       -8.97
+      ]
+     ],
+     "fill": "$kiswa.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -61.09,
+       -97.61
+      ],
+      [
+       -58.59,
+       -98.01
+      ],
+      [
+       -58.59,
+       -12.87
+      ],
+      [
+       -61.09,
+       -13.1
+      ]
+     ],
+     "fill": "$kiswa.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -43.41,
+       -100.43
+      ],
+      [
+       -40.91,
+       -100.83
+      ],
+      [
+       -40.91,
+       -11.3
+      ],
+      [
+       -43.41,
+       -11.52
+      ]
+     ],
+     "fill": "$kiswa.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       30.95,
+       -98.82
+      ],
+      [
+       33.29,
+       -98.63
+      ],
+      [
+       33.29,
+       -12.53
+      ],
+      [
+       30.95,
+       -12.42
+      ]
+     ],
+     "fill": "$kiswa",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       53.39,
+       -97.0
+      ],
+      [
+       55.73,
+       -96.81
+      ],
+      [
+       55.73,
+       -13.55
+      ],
+      [
+       53.39,
+       -13.44
+      ]
+     ],
+     "fill": "$kiswa",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -73.36,
+       -133.41
+      ],
+      [
+       -51.0,
+       -139.97
+      ],
+      [
+       -54.12,
+       -135.89
+      ],
+      [
+       -73.36,
+       -130.1
+      ]
+     ],
+     "fill": "$kiswa.light",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -76.74,
+       -106.27
+      ],
+      [
+       -25.0,
+       -116.28
+      ],
+      [
+       76.49,
+       -106.27
+      ],
+      [
+       76.49,
+       -95.12
+      ],
+      [
+       -25.0,
+       -103.36
+      ],
+      [
+       -76.74,
+       -95.12
+      ]
+     ],
+     "fill": "$gold",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -25.0,
+       -106.1
+      ],
+      [
+       76.49,
+       -97.48
+      ],
+      [
+       76.49,
+       -95.12
+      ],
+      [
+       -25.0,
+       -103.36
+      ]
+     ],
+     "fill": "$gold.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -66.6,
+       -106.27
+      ],
+      [
+       -61.92,
+       -103.86
+      ],
+      [
+       -66.6,
+       -99.78
+      ],
+      [
+       -71.28,
+       -102.19
+      ]
+     ],
+     "fill": "$kiswa",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -51.0,
+       -109.2
+      ],
+      [
+       -46.32,
+       -106.63
+      ],
+      [
+       -51.0,
+       -102.4
+      ],
+      [
+       -55.68,
+       -104.97
+      ]
+     ],
+     "fill": "$kiswa",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -35.4,
+       -112.12
+      ],
+      [
+       -30.72,
+       -109.41
+      ],
+      [
+       -35.4,
+       -105.03
+      ],
+      [
+       -40.08,
+       -107.74
+      ]
+     ],
+     "fill": "$kiswa",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -14.8,
+       -113.1
+      ],
+      [
+       -10.21,
+       -109.09
+      ],
+      [
+       -14.8,
+       -105.9
+      ],
+      [
+       -19.39,
+       -109.92
+      ]
+     ],
+     "fill": "$kiswa",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       1.52,
+       -111.54
+      ],
+      [
+       6.11,
+       -107.6
+      ],
+      [
+       1.52,
+       -104.5
+      ],
+      [
+       -3.07,
+       -108.44
+      ]
+     ],
+     "fill": "$kiswa",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       17.84,
+       -109.98
+      ],
+      [
+       22.43,
+       -106.12
+      ],
+      [
+       17.84,
+       -103.1
+      ],
+      [
+       13.25,
+       -106.96
+      ]
+     ],
+     "fill": "$kiswa",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       34.16,
+       -108.41
+      ],
+      [
+       38.75,
+       -104.64
+      ],
+      [
+       34.16,
+       -101.7
+      ],
+      [
+       29.57,
+       -105.48
+      ]
+     ],
+     "fill": "$kiswa",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       50.48,
+       -106.85
+      ],
+      [
+       55.07,
+       -103.16
+      ],
+      [
+       50.48,
+       -100.3
+      ],
+      [
+       45.89,
+       -103.99
+      ]
+     ],
+     "fill": "$kiswa",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       66.8,
+       -105.29
+      ],
+      [
+       71.39,
+       -101.68
+      ],
+      [
+       66.8,
+       -98.9
+      ],
+      [
+       62.21,
+       -102.51
+      ]
+     ],
+     "fill": "$kiswa",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -68.16,
+       -92.05
+      ],
+      [
+       -63.74,
+       -88.33
+      ],
+      [
+       -68.16,
+       -83.43
+      ],
+      [
+       -72.58,
+       -87.15
+      ]
+     ],
+     "fill": "$gold",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -51.0,
+       -94.55
+      ],
+      [
+       -46.58,
+       -90.61
+      ],
+      [
+       -51.0,
+       -85.49
+      ],
+      [
+       -55.42,
+       -89.43
+      ]
+     ],
+     "fill": "$gold",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -33.84,
+       -97.05
+      ],
+      [
+       -29.42,
+       -92.89
+      ],
+      [
+       -33.84,
+       -87.55
+      ],
+      [
+       -38.26,
+       -91.72
+      ]
+     ],
+     "fill": "$gold",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       43.34,
+       -93.26
+      ],
+      [
+       48.95,
+       -88.47
+      ],
+      [
+       43.34,
+       -84.43
+      ],
+      [
+       37.73,
+       -89.23
+      ]
+     ],
+     "fill": "$gold",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       65.78,
+       -91.59
+      ],
+      [
+       71.39,
+       -86.95
+      ],
+      [
+       65.78,
+       -83.06
+      ],
+      [
+       60.17,
+       -87.71
+      ]
+     ],
+     "fill": "$gold",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": 1,
+   "swaps": {
+    "raised": {
+     "shapes": [
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -77.0,
+         -47.92
+        ],
+        [
+         -25.0,
+         -48.64
+        ],
+        [
+         77.0,
+         -47.92
+        ],
+        [
+         77.0,
+         -36.13
+        ],
+        [
+         -25.0,
+         -34.96
+        ],
+        [
+         -77.0,
+         -36.13
+        ]
+       ],
+       "fill": "$strip",
+       "smooth": false
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -25.0,
+         -47.12
+        ],
+        [
+         76.49,
+         -46.61
+        ],
+        [
+         76.49,
+         -36.12
+        ],
+        [
+         -25.0,
+         -34.96
+        ]
+       ],
+       "fill": "$strip.shade",
+       "smooth": false,
+       "stroke": "none"
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -77.0,
+         -137.0
+        ],
+        [
+         -25.0,
+         -152
+        ],
+        [
+         77.0,
+         -137.0
+        ],
+        [
+         77.0,
+         -46.61
+        ],
+        [
+         -25.0,
+         -47.12
+        ],
+        [
+         -77.0,
+         -46.61
+        ]
+       ],
+       "fill": "$kiswa",
+       "smooth": false
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -25.0,
+         -151.24
+        ],
+        [
+         76.49,
+         -136.42
+        ],
+        [
+         76.49,
+         -47.14
+        ],
+        [
+         -25.0,
+         -47.73
+        ]
+       ],
+       "fill": "$kiswa.shade",
+       "smooth": false,
+       "stroke": "none"
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -61.09,
+         -97.61
+        ],
+        [
+         -58.59,
+         -98.01
+        ],
+        [
+         -58.59,
+         -48.17
+        ],
+        [
+         -61.09,
+         -48.14
+        ]
+       ],
+       "fill": "$kiswa.shade",
+       "smooth": false,
+       "stroke": "none"
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -43.41,
+         -100.43
+        ],
+        [
+         -40.91,
+         -100.83
+        ],
+        [
+         -40.91,
+         -48.42
+        ],
+        [
+         -43.41,
+         -48.39
+        ]
+       ],
+       "fill": "$kiswa.shade",
+       "smooth": false,
+       "stroke": "none"
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         30.95,
+         -98.82
+        ],
+        [
+         33.29,
+         -98.63
+        ],
+        [
+         33.29,
+         -48.23
+        ],
+        [
+         30.95,
+         -48.25
+        ]
+       ],
+       "fill": "$kiswa",
+       "smooth": false,
+       "stroke": "none"
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         53.39,
+         -97.0
+        ],
+        [
+         55.73,
+         -96.81
+        ],
+        [
+         55.73,
+         -48.07
+        ],
+        [
+         53.39,
+         -48.09
+        ]
+       ],
+       "fill": "$kiswa",
+       "smooth": false,
+       "stroke": "none"
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -73.36,
+         -133.41
+        ],
+        [
+         -51.0,
+         -139.97
+        ],
+        [
+         -54.12,
+         -135.89
+        ],
+        [
+         -73.36,
+         -130.1
+        ]
+       ],
+       "fill": "$kiswa.light",
+       "smooth": false,
+       "stroke": "none"
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -76.74,
+         -106.27
+        ],
+        [
+         -25.0,
+         -116.28
+        ],
+        [
+         76.49,
+         -106.27
+        ],
+        [
+         76.49,
+         -95.12
+        ],
+        [
+         -25.0,
+         -103.36
+        ],
+        [
+         -76.74,
+         -95.12
+        ]
+       ],
+       "fill": "$gold",
+       "smooth": false,
+       "stroke": "none"
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -25.0,
+         -106.1
+        ],
+        [
+         76.49,
+         -97.48
+        ],
+        [
+         76.49,
+         -95.12
+        ],
+        [
+         -25.0,
+         -103.36
+        ]
+       ],
+       "fill": "$gold.shade",
+       "smooth": false,
+       "stroke": "none"
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -66.6,
+         -106.27
+        ],
+        [
+         -61.92,
+         -103.86
+        ],
+        [
+         -66.6,
+         -99.78
+        ],
+        [
+         -71.28,
+         -102.19
+        ]
+       ],
+       "fill": "$kiswa",
+       "smooth": false,
+       "stroke": "none"
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -51.0,
+         -109.2
+        ],
+        [
+         -46.32,
+         -106.63
+        ],
+        [
+         -51.0,
+         -102.4
+        ],
+        [
+         -55.68,
+         -104.97
+        ]
+       ],
+       "fill": "$kiswa",
+       "smooth": false,
+       "stroke": "none"
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -35.4,
+         -112.12
+        ],
+        [
+         -30.72,
+         -109.41
+        ],
+        [
+         -35.4,
+         -105.03
+        ],
+        [
+         -40.08,
+         -107.74
+        ]
+       ],
+       "fill": "$kiswa",
+       "smooth": false,
+       "stroke": "none"
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -14.8,
+         -113.1
+        ],
+        [
+         -10.21,
+         -109.09
+        ],
+        [
+         -14.8,
+         -105.9
+        ],
+        [
+         -19.39,
+         -109.92
+        ]
+       ],
+       "fill": "$kiswa",
+       "smooth": false,
+       "stroke": "none"
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         1.52,
+         -111.54
+        ],
+        [
+         6.11,
+         -107.6
+        ],
+        [
+         1.52,
+         -104.5
+        ],
+        [
+         -3.07,
+         -108.44
+        ]
+       ],
+       "fill": "$kiswa",
+       "smooth": false,
+       "stroke": "none"
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         17.84,
+         -109.98
+        ],
+        [
+         22.43,
+         -106.12
+        ],
+        [
+         17.84,
+         -103.1
+        ],
+        [
+         13.25,
+         -106.96
+        ]
+       ],
+       "fill": "$kiswa",
+       "smooth": false,
+       "stroke": "none"
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         34.16,
+         -108.41
+        ],
+        [
+         38.75,
+         -104.64
+        ],
+        [
+         34.16,
+         -101.7
+        ],
+        [
+         29.57,
+         -105.48
+        ]
+       ],
+       "fill": "$kiswa",
+       "smooth": false,
+       "stroke": "none"
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         50.48,
+         -106.85
+        ],
+        [
+         55.07,
+         -103.16
+        ],
+        [
+         50.48,
+         -100.3
+        ],
+        [
+         45.89,
+         -103.99
+        ]
+       ],
+       "fill": "$kiswa",
+       "smooth": false,
+       "stroke": "none"
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         66.8,
+         -105.29
+        ],
+        [
+         71.39,
+         -101.68
+        ],
+        [
+         66.8,
+         -98.9
+        ],
+        [
+         62.21,
+         -102.51
+        ]
+       ],
+       "fill": "$kiswa",
+       "smooth": false,
+       "stroke": "none"
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -68.16,
+         -92.05
+        ],
+        [
+         -63.74,
+         -88.33
+        ],
+        [
+         -68.16,
+         -83.43
+        ],
+        [
+         -72.58,
+         -87.15
+        ]
+       ],
+       "fill": "$gold",
+       "smooth": false,
+       "stroke": "none"
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -51.0,
+         -94.55
+        ],
+        [
+         -46.58,
+         -90.61
+        ],
+        [
+         -51.0,
+         -85.49
+        ],
+        [
+         -55.42,
+         -89.43
+        ]
+       ],
+       "fill": "$gold",
+       "smooth": false,
+       "stroke": "none"
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -33.84,
+         -97.05
+        ],
+        [
+         -29.42,
+         -92.89
+        ],
+        [
+         -33.84,
+         -87.55
+        ],
+        [
+         -38.26,
+         -91.72
+        ]
+       ],
+       "fill": "$gold",
+       "smooth": false,
+       "stroke": "none"
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         43.34,
+         -93.26
+        ],
+        [
+         48.95,
+         -88.47
+        ],
+        [
+         43.34,
+         -84.43
+        ],
+        [
+         37.73,
+         -89.23
+        ]
+       ],
+       "fill": "$gold",
+       "smooth": false,
+       "stroke": "none"
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         65.78,
+         -91.59
+        ],
+        [
+         71.39,
+         -86.95
+        ],
+        [
+         65.78,
+         -83.06
+        ],
+        [
+         60.17,
+         -87.71
+        ]
+       ],
+       "fill": "$gold",
+       "smooth": false,
+       "stroke": "none"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "door",
+   "joint": [
+    5.6,
+    -29.48
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -8.17,
+       -94.57
+      ],
+      [
+       19.37,
+       -92.61
+      ],
+      [
+       19.37,
+       -29.75
+      ],
+      [
+       -8.17,
+       -29.21
+      ]
+     ],
+     "fill": "$gold",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -5.82,
+       -91.74
+      ],
+      [
+       17.02,
+       -90.2
+      ],
+      [
+       17.02,
+       -29.71
+      ],
+      [
+       -5.82,
+       -29.26
+      ]
+     ],
+     "fill": "$dark",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       5.6,
+       -87.03
+      ],
+      [
+       13.25,
+       -78.64
+      ],
+      [
+       5.6,
+       -71.01
+      ],
+      [
+       -2.05,
+       -79.41
+      ]
+     ],
+     "fill": "$gold",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -4.6,
+       -66.23
+      ],
+      [
+       15.8,
+       -65.58
+      ],
+      [
+       15.8,
+       -29.68
+      ],
+      [
+       -4.6,
+       -29.28
+      ]
+     ],
+     "fill": "$gold",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -2.36,
+       -44.8
+      ],
+      [
+       4.58,
+       -44.78
+      ],
+      [
+       4.58,
+       -32.38
+      ],
+      [
+       -2.36,
+       -32.27
+      ]
+     ],
+     "fill": "$gold.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -2.36,
+       -62.48
+      ],
+      [
+       4.58,
+       -62.29
+      ],
+      [
+       4.58,
+       -47.7
+      ],
+      [
+       -2.36,
+       -47.74
+      ]
+     ],
+     "fill": "$gold.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       6.62,
+       -44.78
+      ],
+      [
+       13.56,
+       -44.77
+      ],
+      [
+       13.56,
+       -32.52
+      ],
+      [
+       6.62,
+       -32.41
+      ]
+     ],
+     "fill": "$gold.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       6.62,
+       -62.24
+      ],
+      [
+       13.56,
+       -62.05
+      ],
+      [
+       13.56,
+       -47.65
+      ],
+      [
+       6.62,
+       -47.69
+      ]
+     ],
+     "fill": "$gold.shade",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": 2
+  },
+  {
+   "id": "stone",
+   "joint": [
+    -25.0,
+    -24.32
+   ],
+   "shapes": [
+    {
+     "shape": "ellipse",
+     "cx": -25.0,
+     "cy": -24.32,
+     "rx": 5,
+     "ry": 7,
+     "rotate": 0,
+     "fill": "$silver",
+     "stroke": "none"
+    },
+    {
+     "shape": "ellipse",
+     "cx": -24.8,
+     "cy": -24.12,
+     "rx": 2.6,
+     "ry": 4,
+     "rotate": 0,
+     "fill": "$dark",
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": 3
+  }
+ ],
+ "units": 2,
+ "line": {
+  "colour": "$line",
+  "width": 2
+ },
+ "asset": {
+  "style": "professional",
+  "id": "kaaba",
+  "name": "Kaaba",
+  "emoji": "1F54B",
+  "group": "travel_places",
+  "subgroup": "place-religious",
+  "tags": [
+   "kaaba",
+   "mecca",
+   "makkah",
+   "islam",
+   "muslim",
+   "mosque",
+   "pilgrimage",
+   "hajj",
+   "umrah",
+   "religion",
+   "building"
+  ],
+  "kind": "place",
+  "template": "object_rigid",
+  "drawn": "side",
+  "main": "kiswa",
+  "tier": 3,
+  "size_cm": {
+   "h": 1310,
+   "w": 1400.0,
+   "d": 1290
+  }
+ },
+ "views": {
+  "side": {}
+ },
+ "states": {
+  "draped": {
+   "kiswa": {
+    "swap": "plain"
+   }
+  },
+  "raised": {
+   "kiswa": {
+    "swap": "raised"
+   }
+  }
+ },
+ "description": "Professional Kaaba seen from its stone corner (real ratios, cloth seams, a gold-framed curtain over the door and small gold panels): a cube under black cloth with a gold band round the upper third, a golden door set above the ground on the right face, the silver-framed stone at the corner, a white marble base. States draped (rest) / raised (the cloth's lower part lifted over a white strip, grey stone walls showing, as in the pilgrimage season). Large scenery (stays put)."
+}

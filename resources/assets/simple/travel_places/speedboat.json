@@ -942,6 +942,7 @@
    "z": 4
   }
  ],
+ "units": 2,
  "line": {
   "colour": "$line",
   "width": 3
@@ -969,8 +970,6 @@
   "tier": 1,
   "aliases": [
    "speed boat",
-   "motorboat",
-   "motor boat",
    "powerboat",
    "runabout"
   ],
@@ -1016,6 +1015,5 @@
    }
   }
  },
- "description": "Simple speedboat afloat, side view facing right: straight-sided cut-card hull with a chord shade, trapezoid windshield, block motor and a zigzag wave band; red hull, colour variants blue, yellow, white. Part deck = the cockpit spot a rider attaches to; states motor_down / motor_up tilt the outboard; sail = bobbing on the swell (pennant sways, wave line rolls by).",
- "units": 2
+ "description": "Simple speedboat afloat, side view facing right: straight-sided cut-card hull with a chord shade, trapezoid windshield, block motor and a zigzag wave band; red hull, colour variants blue, yellow, white. Part deck = the cockpit spot a rider attaches to; states motor_down / motor_up tilt the outboard; sail = bobbing on the swell (pennant sways, wave line rolls by)."
 }

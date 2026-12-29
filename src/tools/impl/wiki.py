@@ -36,30 +36,6 @@ def wiki_actions() -> frozenset:
             | BULK_ACTIONS | OKF_ACTIONS | {ATTACH_ACTION, REHOME_ACTION, CANVAS_ACTION, CANVAS_EDIT_ACTION})
 
 
-def _named_folder(owner: Optional[str], args: Dict[str, Any]) -> str:
-    """Folder a ``path`` / ``target`` / ``title`` names exactly while no page has that path; '' = none."""
-    from src.vault import knowledge as vault_knowledge, store as vs
-    if args.get("id"):
-        return ""
-    name = next((str(args[k]).strip() for k in ("path", "target", "title") if str(args.get(k) or "").strip()), "")
-    rel = name.removeprefix("[[").removesuffix("]]").strip().strip("/")
-    if not rel or rel.lower().endswith(".md"):
-        return ""
-    root = vs.owner_root(owner)
-    try:
-        path = vs.confine(root, rel)
-    except vs.VaultError:
-        return ""
-    if not path.is_dir() or path.is_symlink():
-        return ""
-    page = vault_knowledge.locate(owner, {"path": rel}, required=False)
-    if page and page[0].lower() == rel.lower() + ".md":
-        return ""
-    if "/" not in rel and not name.endswith("/") and vault_knowledge.locate(owner, args, required=False):
-        return ""
-    return rel
-
-
 def _delete_folder(owner: Optional[str], folder: str, *, empty_only: bool = False) -> Dict[str, Any]:
     """Empty folder removed; one with files to the wiki Trash (restorable). ``empty_only``: named like a page, so
     one with files is refused with the call that takes it."""
@@ -91,22 +67,20 @@ def _delete_folder(owner: Optional[str], folder: str, *, empty_only: bool = Fals
 
 def _delete(owner: Optional[str], args: Dict[str, Any]) -> Dict[str, Any]:
     """Move wiki page to trash (restorable); ``folder`` alone = the folder."""
-    if args.get("folder") and not any(args.get(k) for k in ("path", "target", "id", "title")):
-        return _delete_folder(owner, str(args["folder"]))
-    named = _named_folder(owner, args)
-    if named:
-        return _delete_folder(owner, named, empty_only=named != str(args.get("folder") or "").strip().strip("/"))
-    from src.vault import knowledge as vault_knowledge
-    from src.vault import notes as vn
+    from src.vault import knowledge as vault_knowledge, notes as vn, targets as vault_targets
     from src.vault.store import VaultError
+    try:
+        folder, page = vault_targets.deleted(owner, args)
+    except VaultError as exc:
+        return {"error": str(exc), "exit_code": 1}
+    if page is None:
+        return _delete_folder(owner, folder, empty_only=folder.strip().strip("/")
+                              != str(args.get("folder") or "").strip().strip("/"))
+    rel, pid = page
     from src.tools.runtime.owned_resources import active_owned_operation
     bound = active_owned_operation()
     if bound is not None:
         bound.validate()
-    try:
-        rel, pid = vault_knowledge.locate(owner, vault_knowledge.page_args(owner, args, "delete"))
-    except VaultError as exc:
-        return {"error": str(exc), "exit_code": 1}
     try:
         vault_knowledge._refuse_internal(rel, pid)
         from src.vault import structure as vault_structure
@@ -244,11 +218,9 @@ async def _okf_import(owner: Optional[str], args: Dict[str, Any], session_id: Op
 
 def _attach_page(owner: Optional[str], args: Dict[str, Any]) -> Optional[str]:
     """Page ``to`` names, else the page this turn last wrote, else None (media folder)."""
-    from src.vault import history as vault_history, knowledge as vault_knowledge
-    ref = str(args.get("to") or "").strip()
-    if ref:
-        key = {"path": ref} if ref.lower().endswith(".md") else {"target": ref}
-        return vault_knowledge.locate(owner, key)[0]
+    from src.vault import history as vault_history, targets as vault_targets
+    if str(args.get("to") or "").strip():
+        return vault_targets.attach_page(owner, args["to"])
     if args.get("folder"):
         return None
     job = vault_history.current().get("job")
@@ -434,8 +406,7 @@ def _partial_edit(owner: Optional[str], args: Dict[str, Any]):
     if isinstance(pairs, str):
         return invalid_args(pairs)
     try:
-        page_args, link_heading = vault_knowledge._read_args(owner, args)
-        page_args = {**args, **{k: page_args[k] for k in ("path", "target") if k in page_args}}
+        page_args, link_heading = vault_knowledge.edit_page_args(owner, args)
         if raw == "replace_section":
             if body is None:
                 return invalid_args("replace_section needs `heading` and `content` (the section's new text; "
@@ -617,9 +588,9 @@ def _with_confirmed(out: Any, confirmed: Dict[str, Any]) -> Any:
 def _source_paths(owner: Optional[str], action: str, args: Dict[str, Any]) -> list:
     """Paths of the pages an action takes out of their folder; [] when unknown."""
     from src.vault import knowledge as vault_knowledge
-    refs = (args.get("paths") or args.get("pages") or []) if action == "consolidate" else [None]
+    refs = vault_knowledge.folded_in(args) if action == "consolidate" else [None]
     out = []
-    for ref in refs if isinstance(refs, list) else [refs]:
+    for ref in refs:
         try:
             found = vault_knowledge.locate(owner, vault_knowledge.page_args(owner, args, action) if ref is None
                                            else vault_knowledge._page_ref(ref), required=False)
@@ -647,7 +618,7 @@ def _also_texts(owner: Optional[str], args: Dict[str, Any]) -> list:
 def _old_texts(owner: Optional[str], action: str, args: Dict[str, Any]) -> Dict[str, Any]:
     """{"texts": old page texts, "stems": their names, "error": ""} for a no-loss check."""
     from src.vault import knowledge as vault_knowledge, store as vs
-    refs = (args.get("paths") or args.get("pages") or []) if action == "consolidate" else [None]
+    refs = vault_knowledge.folded_in(args) if action == "consolidate" else [None]
     if action == "consolidate":
         into = vault_knowledge.locate(owner, vault_knowledge._page_ref(args.get("into")), required=False)
         refs = list(refs) + ([into[0]] if into else [])

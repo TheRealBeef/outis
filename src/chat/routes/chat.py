@@ -3,6 +3,7 @@
 Turn code lives in src/chat/turn/ (prepare.py builds the turn, relay.py streams it); this module
 re-exports those names and forwards patches to them (core/split_module.py).
 """
+from core import private_chats
 from core.off_loop import off_loop
 import asyncio
 import json
@@ -28,6 +29,7 @@ from src.models.llm_core import (
 )
 from src.agent.loop import stream_agent_loop
 from src.agent import runs as agent_runs
+from src.chat import received
 from src.models.context import estimate_tokens
 from src.agent.context.compactor import (
     apply_compaction_state, compacted_event, maybe_compact, trim_for_context,
@@ -146,6 +148,9 @@ def setup_chat_routes(
 
         verify_session_owner(request, session)
         await _require_open_project_chat(request, session)
+        private = private_chats.has(session)
+        if private:
+            private_chats.hide_log_text()
         if use_web is None:
             if is_internal_tool_request(request):
                 use_web = False
@@ -203,6 +208,7 @@ def setup_chat_routes(
             allow_tool_preprocessing=allow_tool_preprocessing,
             defer_context_shaping=foreground_policy.enabled,
             persist_user_message=not is_internal_tool_request(request),
+            incognito=private,
         )
         if is_internal_tool_request(request):
             _append_internal_chat_context(ctx, message)
@@ -212,7 +218,7 @@ def setup_chat_routes(
             or tool_policy.blocks("manage_research")
             or not web_search_enabled_for_turn(None, use_web)
         )
-        if use_research and not research_blocked_by_policy:
+        if use_research and not private and not research_blocked_by_policy:
             try:
                 _r_ep, _r_model, _r_headers = _resolve_research_endpoint(sess)
                 research_ctx = await research_handler.call_research_service(
@@ -313,6 +319,7 @@ def setup_chat_routes(
             ctx.uprefs, memory_manager, memory_vector, webhook_manager,
             owner=ctx.user,
             allow_background_extraction=not tool_policy.block_all_tool_calls,
+            incognito=private,
         )
 
         return {
@@ -325,12 +332,25 @@ def setup_chat_routes(
             "endpoint_label": actual_route.get("endpoint_label"),
         }
 
+    def _session_or_none(session_id: str) -> Any:
+        try:
+            return session_manager.get_session(session_id)
+        except (KeyError, SessionNotFoundError):
+            return None
+
     @router.post("/api/chat_stream", dependencies=[Depends(refuse_writes_during)])
     async def chat_stream(request: Request) -> StreamingResponse:
         prep: list = []
+        resp = None
         try:
-            return await _chat_stream(request, prep)
+            resp = await _chat_stream(request, prep)
+            return resp
         finally:
+            _taken = getattr(request.state, "outis_client_message", None)
+            if _taken:
+                _state = received.settle(*_taken, _session_or_none(_taken[0]))
+                if resp is not None:
+                    resp.headers[received.HEADER] = _state or "none"
             for sid in prep:
                 agent_runs.end_preparing(sid)
             _switch = getattr(request.state, "outis_image_switch", None)
@@ -349,8 +369,15 @@ def setup_chat_routes(
         skills_manager=skills_manager,
     )
 
+    @router.get("/api/chat/received/{session_id}")
+    async def chat_received(request: Request, session_id: str, id: str = "") -> Dict[str, Any]:
+        """Did the message with this client id reach the chat?"""
+        verify_session_owner(request, session_id)
+        state = received.state(session_id, received.clean_id(id), _session_or_none(session_id))
+        return {"received": state == received.STORED, "preparing": state == received.PREPARING}
+
     @router.get("/api/chat/resume/{session_id}")
-    async def chat_resume(request: Request, session_id: str) -> StreamingResponse:
+    async def chat_resume(request: Request, session_id: str) -> Response:
         verify_session_owner(request, session_id)
         _after = _resume_after_param(request)
         if _after is None:
@@ -361,6 +388,8 @@ def setup_chat_routes(
             if _active_run is not None and _wanted_run and _wanted_run != _active_run.run_id:
                 _after = 0
         if _active_run is None:
+            if request.query_params.get("idle") == "204":  # the web asks on every chat it opens
+                return Response(status_code=204)
             raise HTTPException(404, "No active run for this session")
         return StreamingResponse(
             agent_runs.subscribe(session_id, _active_run, after=_after, ids=True),

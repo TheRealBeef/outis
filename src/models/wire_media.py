@@ -16,6 +16,7 @@ import re
 import tempfile
 from typing import Any, Dict, List, Optional, Tuple
 
+from core import private_chats
 from src.constants import NINFER_WIRE_IMAGE_REF, NINFER_WIRE_MEDIA_DIR
 
 logger = logging.getLogger(__name__)
@@ -65,6 +66,8 @@ def _save(digest: str, raw: bytes) -> bool:
     path = _path(digest)
     if os.path.exists(path):
         return True
+    if private_chats.private_work():
+        return False
     try:
         os.makedirs(os.path.dirname(path), exist_ok=True)
         fd, tmp = tempfile.mkstemp(dir=os.path.dirname(path), prefix=".part-")
@@ -169,15 +172,28 @@ def same(content: Any, packed: Any) -> bool:
 _REF_DIGEST = re.compile(r'"sha256"\s*:\s*"([0-9a-f]{64})"')
 
 
-def _tables():
-    from core.database import ChatMessage, ChatMessageArchive
-    return (ChatMessage, ChatMessageArchive)
+def _columns():
+    from core.database import ChatHelperMessage, ChatMessage, ChatMessageArchive
+    return (ChatMessage.meta_data, ChatMessageArchive.meta_data, ChatHelperMessage.data)
+
+
+def helper_digests(db, helper_ids) -> set:
+    """Image digests the saved messages of these helpers name."""
+    from core.database import ChatHelperMessage
+    out: set = set()
+    for hid in helper_ids or ():
+        rows = (db.query(ChatHelperMessage.data).filter(ChatHelperMessage.helper_id == hid)
+                .filter(ChatHelperMessage.data.like(f"%{NINFER_WIRE_IMAGE_REF}%")))
+        for (raw,) in rows.yield_per(200):
+            out.update(_REF_DIGEST.findall(raw or ""))
+    return out
 
 
 def session_digests(db, session_id: str) -> set:
     """Image digests the chat's saved turns name (live and archived rows; read before delete)."""
-    out: set = set()
-    for table in _tables():
+    from core.database import ChatHelper, ChatMessage, ChatMessageArchive
+    out = helper_digests(db, [r[0] for r in db.query(ChatHelper.id).filter(ChatHelper.session_id == session_id)])
+    for table in (ChatMessage, ChatMessageArchive):
         rows = (db.query(table.meta_data).filter(table.session_id == session_id)
                 .filter(table.meta_data.like(f"%{NINFER_WIRE_IMAGE_REF}%")))
         for (raw,) in rows.yield_per(200):
@@ -193,8 +209,8 @@ def purge_unreferenced(candidates) -> int:
     from core.database import SessionLocal
     try:
         with SessionLocal() as db:
-            for table in _tables():
-                rows = db.query(table.meta_data).filter(table.meta_data.like(f"%{NINFER_WIRE_IMAGE_REF}%"))
+            for column in _columns():
+                rows = db.query(column).filter(column.like(f"%{NINFER_WIRE_IMAGE_REF}%"))
                 for (raw,) in rows.yield_per(500):
                     text = raw if isinstance(raw, str) else str(raw or "")
                     left.difference_update([d for d in left if d in text])

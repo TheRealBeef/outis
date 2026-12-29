@@ -179,7 +179,7 @@ export function subjectOnScreen(n) {
   const ref = String(n?.ref || n?.item_id || '');
   const arg = key => _linkArg(link, key);
   const pid = arg('id');
-  if (pid && (ref.startsWith('lead-q:') || link.includes('open=projects'))) {
+  if (pid && link.includes('open=projects')) {
     const panel = document.getElementById('project-panel');
     if (panel && panel.offsetParent !== null && panel.dataset.projectId === pid) return true;
   }
@@ -250,13 +250,12 @@ export function renderFeed(body, { close } = {}) {
   box.dataset.section = 'notes';
   box.setAttribute('aria-label', 'Notifications');
   const head = el('div', 'needs-you-group-head inbox-section-head');
-  head.appendChild(el('span', null, 'Notifications'));
   const unread = list.filter(r => !r.read && attentionOf(r) !== 'routine').length;
   if (unread) {
     head.appendChild(el('span', 'needs-you-group-count', `${unread} unread`));
     head.appendChild(markAllButton());
+    box.appendChild(head);
   }
-  box.appendChild(head);
   const rowsBox = el('div', 'inbox-feed-list');
   rowsBox.setAttribute('role', 'list');
   if (!_loaded && _failed) {
@@ -285,7 +284,7 @@ export function renderFeed(body, { close } = {}) {
     }
     title.appendChild(document.createTextNode(r.title || 'Notification'));
     btn.appendChild(title);
-    const detail = rowDetail(r);
+    const detail = String(r.body || r.summary || '').trim();
     if (detail) btn.appendChild(el('span', 'needs-you-item-detail', detail));
     const meta = [_when(r.created_at)];
     if (!_isNotify(r)) meta.push(notificationKind(r.status).title);

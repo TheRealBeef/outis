@@ -152,7 +152,9 @@ class AITTSManager {
             response = await fetch('/api/tts/synthesize', {
                 method: 'POST', credentials: 'same-origin',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ text: plainText, format: 'audio' }),
+                body: JSON.stringify({
+                    text: plainText, format: 'audio', session: window.sessionModule?.getCurrentSessionId?.() || '',
+                }),
             });
         } catch (_) {
             throw new Error('The server is unreachable.');

@@ -2,7 +2,7 @@
 
 Stored per atom: ``session_id`` (page comment ``session:``), ``source_ref`` (``ref:``) and ``origin``
 (index row only: ``{kind, id?, title?}``; title = snapshot at capture, refreshed when the chat is deleted for good
-(:func:`keep_chat_title`, hook ``session.deleting``), recovered at startup for chats already gone
+(:func:`keep_chat_title`, hook ``session.ending``), recovered at startup for chats already gone
 (:func:`backfill_titles`)). Read side:
 one group key per atom (``chat:<sid>``, ``research:<id>``, ``skill:<name>``, ``manual``, ``import``, ...,
 ``unknown``), resolved in batch to a live title, kind (an automation's chat reads as the automation) and
@@ -345,7 +345,7 @@ def _write_origins(sid_titles: Dict[str, Dict[str, Any]], *, only_missing: bool)
 
 
 def keep_chat_title(sid: str) -> int:
-    """Hook ``session.deleting`` (row still there): the chat's current title (an automation's chat: the
+    """Hook ``session.ending`` (row still there): the chat's current title (an automation's chat: the
     automation's name) becomes the snapshot of every memory from it, so it outlives the chat. -> rows changed."""
     sid = str(sid or "").strip()
     row = _chat_rows([sid]).get(sid) if sid else None

@@ -37,6 +37,7 @@ import os
 import re
 import shutil
 import time
+import warnings
 
 from PIL import Image
 
@@ -447,20 +448,35 @@ class Rig:
         if line:
             self.data["line"] = line
         self._cur = None
+        self._glows = {}
 
-    def part(self, pid, joint, parent=None, std=None, z=None, lag=None, emit=None, steady=None):
+    def part(self, pid, joint, parent=None, std=None, z=None, lag=None, emit=None, steady=None, edge=None):
         """Add a part (joint = [x, y] pivot); following shape calls draw on it. emit = "rain" | "snow" | "steam" (or
         {preset, dir, copies, period, distance, drift, grow, fade}): the part's drawing (one row of drops,
         flakes or puffs at the start of their path) spawns copies that fall / rise and loop by themselves .
         steady=True: the part keeps its turn while the spin clip turns the whole drawing (a gear's shade
-        crescent and gloss stay lower right / top left)."""
+        crescent and gloss stay lower right / top left).
+        edge = 1: its outline also shows where it lies over other parts of the same body (open at its joints);
+        2 = all round (loops of a coil)."""
         p = {"id": pid, "joint": list(joint), "shapes": []}
-        for k, v in (("parent", parent), ("std", std), ("z", z), ("lag", lag), ("emit", emit), ("steady", steady)):
+        for k, v in (("parent", parent), ("std", std), ("z", z), ("lag", lag), ("emit", emit), ("steady", steady), ("edge", edge)):
             if v is not None:
                 p[k] = v
         self.data["parts"].append(p)
         self._cur = p
         self._into = None
+        return self
+
+    def mark(self, pid, still=None, use=None, faces=None):
+        """What an existing part is for. still = "place" (keeps its place while the thing moves: rail, column, cable,
+        hill; the car over it is the part with std body, or still = "car", or the root) | "level" (goes along, never tilts: a water
+        line; a boat's std leaf is one by itself). use = "stand" (a deck) | "astride" (a saddle) | "sit" | "hold" (a
+        handlebar: a rider's hands go there) | "feet" (a floor or foot rest for who sits) | "over" (drawn in front of whoever rides: an arm rest, a door edge).
+        faces = "front" | "back": which way a rider on this seat looks."""
+        p = next((q for q in self.data["parts"] if q["id"] == pid), None)
+        if p is None:
+            raise ValueError(f"mark({pid!r}): no such part")
+        p.update({k: v for k, v in (("still", still), ("use", use), ("faces", faces)) if v is not None})
         return self
 
     def _shape(self, sh):
@@ -573,18 +589,23 @@ class Rig:
         self._cur.setdefault("swaps", {})[name] = {"shapes": list(shapes)}
         return self
 
-    def glow(self, at, r, colour="#ffe27a", states=("on",), rays=8, parent=None, z=-5, ray_width=0.0, rest=False,
-             pid="glow", view=None):
+    def glow(self, at, r, colour="#ffe27a", states=("on",), rays=8, parent=None, z=None, ray_width=0.0,
+             rest=False, pid="glow", view=None):
         """A light's glow: a part "glow" (empty main drawing) whose "on" drawing is soft halo discs plus ``rays`` short
         rays round ``at`` (radius ``r`` = the lit glass), all stroke none; shown in ``states`` (other states
-        keep it hidden). Call after the light's own states; flicker wavers it. ``pid`` = "glow_2", "glow_3"
-        ... for more lights in one rig (each candle on a cake)."""
+        keep it hidden). Before or after the light's own states; flicker wavers it. ``pid`` = "glow_2",
+        "glow_3" ... for more lights in one rig (each candle on a cake). ``z``: -5 (behind the body: only what stands
+        out past it shows) unless given; with ``view`` it is that view's own order (a lamp in the front face: 3)."""
         from_cur = self._cur
+        if not view:
+            self._glows[pid] = (tuple(states), bool(rest))
         cx, cy = at
         if view:
+            if z is not None:
+                self.data.setdefault("views", {}).setdefault(view, {}).setdefault(pid, {})["z"] = z
             return self._glow_view(pid, view, cx, cy, _glow_shapes(cx, cy, r, colour, rays, ray_width), states,
                                    rest, from_cur)
-        self.part(pid, [cx, cy], parent=parent, z=z)
+        self.part(pid, [cx, cy], parent=parent, z=-5 if z is None else z)
         shapes = _glow_shapes(cx, cy, r, colour, rays, ray_width)
         self._cur["swaps"] = {"on": {"shapes": shapes}}
         sts = self.data.setdefault("states", {})
@@ -600,6 +621,28 @@ class Rig:
             self.data.pop("states")
         self._cur = from_cur
         self._into = None
+        return self
+
+    def beam(self, at, reach, colour="#ffe27a", width=(5, 17), angle=0.0, pid="glow", drawing="on"):
+        """A lamp's cone of light in an existing part's drawing (call glow(...) first): from ``at``, ``reach`` long,
+        half widths ``width`` at the lamp and at the far end, ``angle`` degrees (0 = right, 90 = down). It thins out
+        to nothing, with no edge at its far end."""
+        from_cur, into = self._cur, getattr(self, "_into", None)
+        self.on(pid, drawing)
+        a = math.radians(angle)
+        (x, y), (w0, w1) = at, width
+        n, lit = 9, 0.0  # few layers: faint ones add up to a flat cone in 8 bits
+        for i in range(n):
+            k = 1.0 - 0.85 * i / n
+            want = 0.03 + 0.55 * (i / (n - 1)) ** 1.5
+            alpha, lit = round((want - lit) / (1.0 - lit), 4), want
+            far, w = reach * k, w0 + (w1 - w0) * k
+            cap = [(far - w * 0.6 + w * 0.6 * math.cos(t), w * math.sin(t))
+                   for t in (math.pi * (i / 10 - 0.5) for i in range(11))]
+            pts = [(0.0, w0), (0.0, -w0), *cap]
+            self.poly([[round(x + u * math.cos(a) - v * math.sin(a), 2), round(y + u * math.sin(a) + v * math.cos(a), 2)]
+                       for u, v in pts], colour, stroke="none", opacity=alpha)
+        self._cur, self._into = from_cur, into
         return self
 
     def _glow_view(self, pid, view, cx, cy, shapes, states, rest, from_cur):
@@ -620,7 +663,7 @@ class Rig:
 
     def asset(self, **meta):
         """Asset metadata: id, name (CLDR), emoji, group, subgroup, tags, style, kind, template, size_cm, ground,
-        drawn, aliases, main. Later calls add to it."""
+        drawn, aliases, main, motion, no_motion (clips it must not be offered: ["float"]). Later calls add to it."""
         self.data.setdefault("asset", {}).update(meta)
         return self
 
@@ -679,8 +722,16 @@ class Rig:
         screen on); beats use it as do "<name>". x, y are rig units (1 = the rig's unit, its hip height, as
         in motions); in_px(v) writes a drawing-px offset ("-40px"), turned into units when the pack is
         saved. States are absolute: what one state sets, every state sets (missing ones are filled with the
-        rest value). A hinge seen from the front folds with scale_y about the hinge joint ."""
-        self.data.setdefault("states", {})[name] = dict(pose)
+        rest value). A hinge seen from the front folds with scale_y about the hinge joint . Setting a state again
+        replaces it, but what glow() wrote stays unless ``pose`` names that glow. How a part gets there: delay (0-0.9:
+        the share of the change it waits, a spill once the opening is low), arc (units or in_px: how high it goes over
+        on its way, a lid), fade true (a changed drawing fades). Going back runs in reverse."""
+        sts = self.data.setdefault("states", {})
+        kept = {k: v for k, v in (sts.get(name) or {}).items() if _is_glow(k)}
+        for pid, (lit, rest) in self._glows.items():
+            if rest and name not in lit and "@" not in name:
+                kept.setdefault(pid, {"swap": "off"})
+        sts[name] = {**kept, **pose}
         return self
 
     def view(self, name, pose):
@@ -869,9 +920,14 @@ def fillet(points, rad, n=4):
     return out
 
 
-def spline(points, per=6, closed=True):
+def spline(points, per=6, closed=None):
     """A Catmull-Rom curve through the given corner points, ``per`` samples per span (a smooth contour from a few
-    control points; draw it smooth=False, nothing overshoots)."""
+    control points; draw it smooth=False, nothing overshoots). Say closed=True (a ring: the last point joins the
+    first) or closed=False (an open curve: a stem, one edge of a shape); left out it closes, with a warning."""
+    if closed is None:
+        warnings.warn("spline(): closed not given, drawn as a ring (last point joined to the first); say closed=True, "
+                      "or closed=False for an open curve", stacklevel=2)
+        closed = True
     pts = [tuple(p) for p in points]
     n = len(pts)
     if n < 3:

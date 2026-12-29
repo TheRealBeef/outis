@@ -21,6 +21,7 @@ export const rerunRun = (runId, dryRun = false) => request(`/runs/${encodeURICom
 export const adjustAutomation = (id, runId = '') => request(`/${encodeURIComponent(id)}/adjust`, { method: 'POST', body: runId ? { run_id: runId } : {}, fallback: 'Could not open the Adjust chat' });
 export const stopAutomation = (id) => request(`/${encodeURIComponent(id)}/stop`, { method: 'POST', fallback: 'Could not stop automation' });
 export const revertAutomation = (id) => request(`/${encodeURIComponent(id)}/revert`, { method: 'POST', fallback: 'Could not revert automation' });
+export const setCadence = (id, cadence) => request(`/${encodeURIComponent(id)}/cadence`, { method: 'POST', body: { cadence }, fallback: 'Could not change the schedule' });
 export const undoNotebookRun = (runId) => request(`/notebook-runs/${encodeURIComponent(runId)}/undo`, { method: 'POST', fallback: 'Could not undo the run' });
 export const undoHousekeepingRun = (runId) => request(`/housekeeping-runs/${encodeURIComponent(runId)}/undo`, { method: 'POST', fallback: 'Could not undo the run' });
 export const undoOrganiseOp = (runId, n) => request(`/housekeeping-runs/${encodeURIComponent(runId)}/undo-op/${encodeURIComponent(n)}`, { method: 'POST', fallback: 'Could not undo the change' });

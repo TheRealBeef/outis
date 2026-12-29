@@ -2,7 +2,7 @@
 
 Guides are manual pages (``resources/manual/Agent/Guides/<Name>.md``, installed as ``Manual/Agent/Guides/...``):
 step-by-step procedures per agent level with calls to copy (every ``json <tool>`` block is one tool call's
-arguments, run by tests/gallery/test_agent_guides.py). about= returns the whole guide (they stay short); a guide
+arguments). about= returns the whole guide (they stay short); a guide
 over ``GUIDE_FULL_CHARS`` returns its first section plus one line per other section and the read call.
 """
 from __future__ import annotations

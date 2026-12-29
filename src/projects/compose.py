@@ -268,8 +268,8 @@ def undo_card(owner, *, project_id: str, field: str, before: Any, after: Any) ->
 
 
 def _chat_now(owner: Optional[str], sid: str) -> Tuple[Optional[str], str]:
-    """(project id or None, title) of one of the owner's live chats; refuses a chat a lead run uses."""
-    from core.database import LeadRun, LeadWorker, ProjectChat, Session as DbSession, SessionLocal
+    """(project id or None, title) of one of the owner's live chats; refuses the chat of a running review."""
+    from core.database import ProjectChat, Session as DbSession, SessionLocal
     with SessionLocal() as db:
         q = db.query(DbSession).filter(DbSession.id == sid, DbSession.trashed_at.is_(None))
         if owner:
@@ -277,10 +277,9 @@ def _chat_now(owner: Optional[str], sid: str) -> Tuple[Optional[str], str]:
         chat = q.first()
         if chat is None:
             raise projects.ProjectError("no such chat (list_sessions shows them)", 404)
-        active = db.query(LeadRun.id).filter(LeadRun.status == "active")
-        if active.filter(LeadRun.session_id == sid).first() is not None or db.query(LeadWorker.id).filter(
-                LeadWorker.session_id == sid, LeadWorker.lead_id.in_(active)).first() is not None:
-            raise projects.ProjectError("a running project lead uses this chat; it stays where it is", 409)
+        from src.projects import guided
+        if (guided.of_chat(sid) or {}).get("status") == guided.ACTIVE:
+            raise projects.ProjectError("a running review uses this chat; it stays where it is", 409)
         link = db.get(ProjectChat, sid)
         return (link.project_id if link is not None else None), chat.name or "Untitled"
 

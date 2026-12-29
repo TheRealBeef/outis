@@ -33,7 +33,7 @@ from outis_anim import Rig, clip, even, fillet, shade_split, thick, in_px  # noq
 META = dict(id="tram", name="tram", emoji="1F68A", group="travel_places", subgroup="transport-ground",
             tags=["tram", "streetcar", "trolley", "light rail", "rail", "vehicle", "transport", "city"],
             kind="vehicle", template="vehicle_wheeled", size_cm={"h": 380, "w": 1000, "d": 265}, drawn="side",
-            main="body", tier=1, aliases=["streetcar", "trolley car", "light rail car"])
+            main="body", tier=1, aliases=["streetcar", "light rail car"])
 
 SKELETON = {"body": (None, 0, "body"), "bogie_1": ("body", -3, None), "bogie_2": ("body", -3, None),
             "wheel_1": ("body", -1, "wheel_1"), "wheel_2": ("body", -1, "wheel_2"),

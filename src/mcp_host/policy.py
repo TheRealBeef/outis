@@ -128,6 +128,58 @@ def read_only(row: Optional[Dict[str, Any]]) -> bool:
     return isinstance(row, dict) and _hint(row.get("annotations"), "readOnlyHint") is True
 
 
+def reads(server_id: Any, tool_name: Any, mgr: Any = None) -> bool:
+    """A trusted server marks this tool read-only now. An untrusted server's own mark never counts."""
+    mgr = mgr if mgr is not None else _manager()
+    if not is_trusted_server(server_id, mgr):
+        return False
+    row = _tool_row(str(server_id), str(tool_name), mgr)
+    return read_only(row) and _hint(row.get("annotations"), "destructiveHint") is not True
+
+
+def trusted_read(name: Any) -> bool:
+    """``mcp__<server>__<tool>`` is a read of a trusted server now. Errors = no."""
+    try:
+        split = split_qualified(name)
+        return split is not None and reads(*split)
+    except Exception:
+        logger.debug("MCP read-only mark of %s not read", name, exc_info=True)
+        return False
+
+
+def of_added_server(name: Any) -> bool:
+    """An MCP tool of a server the user added (not a built-in one)."""
+    split = split_qualified(name)
+    return split is not None and can_be_trusted(split[0])
+
+
+def reads_only_refusal(name: str) -> str:
+    """Ask, Plan, before Start, read-only helpers: why ``mcp__<server>__<tool>`` is not a read of a trusted server ("" = it is), with the reads that
+    would do."""
+    mgr, split = _manager(), split_qualified(name)
+    if split is not None and reads(*split, mgr=mgr):
+        return ""
+    from src.constants import MCP_LINE_LIST_MAX
+    if split is None or not is_trusted_server(split[0], mgr):
+        shown = server_display_name(split[0], mgr) if split else name
+        others = _trusted_with_reads()
+        return (f"tools of {shown} can't be used (only a trusted server's read-only tools; its own marks don't count)"
+                + (f". Servers whose reads work: {', '.join(others[:MCP_LINE_LIST_MAX])}" if others else ""))
+    names = sorted(f"mcp__{split[0]}__{r['name']}" for r in (getattr(mgr, "_tools", None) or {}).get(split[0]) or ()
+                   if isinstance(r, dict) and r.get("name") and reads(split[0], r["name"], mgr))
+    more = f" +{len(names) - MCP_LINE_LIST_MAX} more" if len(names) > MCP_LINE_LIST_MAX else ""
+    return f"{name} can't be used: {server_display_name(split[0], mgr)} does not mark it read-only" + (
+        f". Its read-only tools: {', '.join(names[:MCP_LINE_LIST_MAX])}{more}" if names else "")
+
+
+def _trusted_with_reads() -> list:
+    """``mcp:<id> (name)`` of the servers this chat may use for reads."""
+    from src.tools.turn_contract import active_turn_contract
+    view = getattr(active_turn_contract(), "mcp", None)
+    return [f"mcp:{s.id} ({s.name})" for s in view.servers.values()
+            if s.reads and s.state in ("connected", "available") and is_trusted_server(s.id, name=s.name)] if view is not None else []
+
+
 def annotation_policy(row: Optional[Dict[str, Any]]) -> str:
     """R1 from one tool row's annotations / _meta; unclear = "ask" (fail closed)."""
     if not isinstance(row, dict):

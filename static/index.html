@@ -80,8 +80,7 @@
         // Derive syntax highlighting colors from theme.
         // the same formula as ui/theme/catalog.js deriveSyntaxColors (each token
         // lifted to 4.5:1 on the code bg, bg, panel and the inline-code tints),
-        // so the first paint matches what ui/theme/index.js sets
-        // (tests/ui/test_theme_first_paint_browser.py).
+        // so the first paint matches what ui/theme/index.js sets.
         function rgb(hex) {
           var x = String(hex || '').trim().replace(/^#/, '');
           if (x.length === 3) x = x.split('').map(function (q) { return q + q; }).join('');
@@ -322,7 +321,7 @@
 <body>
   <!-- Loading overlay — hides all flashing until app is ready -->
   <div id="app-loader" style="position:fixed;inset:0;z-index:99999;background:var(--bg,#1c2a38);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;transition:opacity .3s">
-    <div id="loader-wave" style="color:color-mix(in srgb, var(--fg,#d0e4e1) 62%, var(--brand-color,var(--red,#ff7449)));font-family:monospace;font-size:11px;opacity:.5;position:relative;padding-top:10px;line-height:1;white-space:pre">▁▂▃</div>
+    <div id="loader-wave" style="color:color-mix(in srgb, var(--fg,#d0e4e1) 62%, var(--brand-color,var(--red,#ff7449)));font-family:monospace;font-size:11px;opacity:max(.5, var(--dim-min));position:relative;padding-top:10px;line-height:1;white-space:pre">▁▂▃</div>
   </div>
   <script nonce="{{CSP_NONCE}}">
   (function(){
@@ -469,12 +468,12 @@
     <!-- Tab: Browse themes -->
     <div id="theme-tab-browse" class="theme-tab-panel">
       <div class="admin-card">
-        <h2><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-icon="palette" style="vertical-align:-2px;margin-right:6px;opacity:0.6"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>Built-in themes</h2>
+        <h2><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-icon="palette" style="vertical-align:-2px;margin-right:6px;opacity:max(0.6, var(--icon-min))"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>Built-in themes</h2>
         <div class="theme-grid" id="themeGrid"></div>
       </div>
       <!-- built-ins stay fixed; edits are kept as the user's presets (static/js/ui/theme/presets.js). -->
       <div class="admin-card" id="themeUserCard">
-        <h2><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-icon="user" style="vertical-align:-2px;margin-right:6px;opacity:0.6"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>Custom presets</h2>
+        <h2><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-icon="user" style="vertical-align:-2px;margin-right:6px;opacity:max(0.6, var(--icon-min))"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>Custom presets</h2>
         <div class="theme-grid" id="themeUserGrid"></div>
         <div class="theme-preset-selected" id="theme-preset-selected"></div>
         <div class="theme-io-row theme-preset-actions" id="theme-preset-actions">
@@ -510,7 +509,7 @@
         <div class="theme-preview-composer">Message...</div>
       </div>
       <div class="admin-card" data-theme-section="colors">
-        <h2><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-icon="pipette" style="vertical-align:-2px;margin-right:6px;opacity:0.6"><path d="m2 22 1-1h3l9-9"/><path d="M3 21v-3l9-9"/><path d="m15 6 3.4-3.4a2.1 2.1 0 1 1 3 3L18 9l.4.4a2.1 2.1 0 1 1-3 3l-3.8-3.8a2.1 2.1 0 1 1 3-3l.4.4Z"/></svg>Colours</h2>
+        <h2><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-icon="pipette" style="vertical-align:-2px;margin-right:6px;opacity:max(0.6, var(--icon-min))"><path d="m2 22 1-1h3l9-9"/><path d="M3 21v-3l9-9"/><path d="m15 6 3.4-3.4a2.1 2.1 0 1 1 3 3L18 9l.4.4a2.1 2.1 0 1 1-3 3l-3.8-3.8a2.1 2.1 0 1 1 3-3l.4.4Z"/></svg>Colours</h2>
         <div class="theme-custom" id="themeCustom">
           <div class="color-row"><label>Background</label><input type="color" id="clr-bg"><button class="color-reset-btn" data-reset="bg" title="Reset this colour" aria-label="Reset colour">&#x21BA;</button></div>
           <div class="color-row"><label>Text</label><input type="color" id="clr-fg"><button class="color-reset-btn" data-reset="fg" title="Reset this colour" aria-label="Reset colour">&#x21BA;</button></div>
@@ -563,7 +562,7 @@
         </div>
         <div class="theme-adv-group">
           <div class="theme-adv-group-label">Custom fonts</div>
-          <div class="theme-fd-label" style="opacity:0.4;">Drop <code>.woff2</code>, <code>.ttf</code>, or <code>.otf</code> files into <code>$OUTIS_DATA_DIR/custom_fonts/</code> and reload — they'll appear in the Font dropdown above.</div>
+          <div class="theme-fd-label" style="opacity:max(0.4, var(--dim-min));">Drop <code>.woff2</code>, <code>.ttf</code>, or <code>.otf</code> files into <code>$OUTIS_DATA_DIR/custom_fonts/</code> and reload — they'll appear in the Font dropdown above.</div>
         </div>
         <button class="theme-adv-clear-btn" id="theme-adv-clear">Clear advanced overrides</button>
       </div>
@@ -575,7 +574,7 @@
             <label class="theme-fd-label">Accent colour</label>
             <div class="color-row" style="justify-content:flex-start;gap:8px;">
               <input type="color" id="harmony-accent" value="#ff7449">
-              <span id="harmony-accent-hex" style="font-size:11px;opacity:0.65;font-family:ui-monospace,monospace;letter-spacing:0.02em;">#ff7449</span>
+              <span id="harmony-accent-hex" style="font-size:11px;opacity:max(0.65, var(--dim-min));font-family:ui-monospace,monospace;letter-spacing:0.02em;">#ff7449</span>
             </div>
           </div>
           <div class="theme-fd-group">
@@ -603,7 +602,7 @@
         <div id="harmony-preview" class="harmony-preview"></div>
       </div>
       <div class="admin-card" data-theme-section="style">
-        <h2><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-icon="type" style="vertical-align:-2px;margin-right:6px;opacity:0.6"><polyline points="4 7 4 4 20 4 20 7"/><line x1="9" x2="15" y1="20" y2="20"/><line x1="12" x2="12" y1="4" y2="20"/></svg>Type</h2>
+        <h2><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-icon="type" style="vertical-align:-2px;margin-right:6px;opacity:max(0.6, var(--icon-min))"><polyline points="4 7 4 4 20 4 20 7"/><line x1="9" x2="15" y1="20" y2="20"/><line x1="12" x2="12" y1="4" y2="20"/></svg>Type</h2>
         <div class="theme-fd-row">
           <div class="theme-fd-group">
             <label class="theme-fd-label">Font</label>
@@ -645,7 +644,7 @@
         </div>
       </div>
       <div class="admin-card" data-theme-section="style">
-        <h2><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-icon="squircle" style="vertical-align:-2px;margin-right:6px;opacity:0.6"><path d="M12 3c7.2 0 9 1.8 9 9s-1.8 9-9 9-9-1.8-9-9 1.8-9 9-9"/></svg>Shape &amp; density</h2>
+        <h2><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-icon="squircle" style="vertical-align:-2px;margin-right:6px;opacity:max(0.6, var(--icon-min))"><path d="M12 3c7.2 0 9 1.8 9 9s-1.8 9-9 9-9-1.8-9-9 1.8-9 9-9"/></svg>Shape &amp; density</h2>
         <div class="theme-fd-row">
           <div class="theme-fd-group">
             <label class="theme-fd-label">Density</label>
@@ -694,7 +693,7 @@
         </div>
       </div>
       <div class="admin-card" data-theme-section="style">
-        <h2><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-icon="images" style="vertical-align:-2px;margin-right:6px;opacity:0.6"><path d="M18 22H4a2 2 0 0 1-2-2V6"/><path d="m22 13-1.296-1.296a2.41 2.41 0 0 0-3.408 0L11 18"/><circle cx="12" cy="8" r="2"/><rect width="16" height="16" x="6" y="2" rx="2"/></svg>Background</h2>
+        <h2><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-icon="images" style="vertical-align:-2px;margin-right:6px;opacity:max(0.6, var(--icon-min))"><path d="M18 22H4a2 2 0 0 1-2-2V6"/><path d="m22 13-1.296-1.296a2.41 2.41 0 0 0-3.408 0L11 18"/><circle cx="12" cy="8" r="2"/><rect width="16" height="16" x="6" y="2" rx="2"/></svg>Background</h2>
         <div class="theme-fd-row">
           <div class="theme-fd-group" style="flex:1 1 0;">
             <label class="theme-fd-label">Background / Effect</label>
@@ -737,7 +736,7 @@
       </div>
       <!-- Admin Custom CSS for the active theme (server-side, scoped under :root.outis-theme-<name>). -->
       <div class="admin-card hidden" id="theme-css-card" data-theme-section="style">
-        <h2><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-icon="code" style="vertical-align:-2px;margin-right:6px;opacity:0.6"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>Custom CSS <span class="theme-fd-label" id="theme-css-theme"></span></h2>
+        <h2><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-icon="code" style="vertical-align:-2px;margin-right:6px;opacity:max(0.6, var(--icon-min))"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>Custom CSS <span class="theme-fd-label" id="theme-css-theme"></span></h2>
         <textarea id="theme-css-area" class="theme-css-area theme-import-area" spellcheck="false" placeholder=".msg-ai { letter-spacing: 0.01em; }"></textarea>
         <div class="theme-css-meta">
           <span id="theme-css-count"></span>
@@ -749,7 +748,7 @@
         <div class="theme-save-error" id="theme-css-error"></div>
       </div>
       <div class="admin-card" style="margin-top:8px;" data-theme-section="colors style">
-        <h2><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-icon="save" style="vertical-align:-2px;margin-right:6px;opacity:0.6"><path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7"/><path d="M7 3v4a1 1 0 0 0 1 1h7"/></svg>Save as custom preset</h2>
+        <h2><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-icon="save" style="vertical-align:-2px;margin-right:6px;opacity:max(0.6, var(--icon-min))"><path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7"/><path d="M7 3v4a1 1 0 0 0 1 1h7"/></svg>Save as custom preset</h2>
         <div class="theme-save-hint" id="theme-save-hint"></div>
         <div class="theme-save-row" id="theme-save-row">
           <input type="text" id="theme-save-name" placeholder="Preset name..." maxlength="32" aria-label="Preset name">
@@ -774,9 +773,9 @@
     <div class="top-bar-group top-bar-end">
       <!-- Running + Activity popover (js/running/index.js; the dockable window opens from its stripe icon). -->
       <button type="button" class="top-bar-btn" id="top-running" data-top-icon="activity" aria-haspopup="dialog" aria-expanded="false" title="Running" aria-label="Running"></button>
-      <!-- Messages window (js/messages/index.js); unread count from window badge `messages`. -->
-      <button type="button" class="top-bar-btn" id="top-messages" data-top-icon="messages" data-window-key="messages" title="Messages" aria-label="Messages"></button>
-      <button type="button" class="top-bar-btn" id="top-inbox" data-top-icon="bell" aria-haspopup="dialog" aria-expanded="false" title="Inbox" aria-label="Inbox"></button>
+      <!-- Inbox window (js/messages/index.js): Needs you, Messages, Notifications; Messages has its own button. -->
+      <button type="button" class="top-bar-btn" id="top-messages" data-top-icon="messages" aria-pressed="false" title="Messages" aria-label="Messages"></button>
+      <button type="button" class="top-bar-btn" id="top-inbox" data-top-icon="bell" data-window-key="messages" title="Inbox" aria-label="Inbox"></button>
       <button type="button" class="top-bar-btn" id="top-lookout" aria-haspopup="dialog" aria-pressed="false" title="Lookout: a view of the window you are working in" aria-label="Lookout"><span data-lookout-cow="16" aria-hidden="true"></span></button>
       <button type="button" class="top-bar-btn" id="top-settings" data-top-icon="settings" aria-haspopup="menu" aria-expanded="false" title="Settings" aria-label="Settings"></button>
       <button type="button" class="top-bar-btn" id="top-windows" data-top-icon="layout-grid" aria-haspopup="menu" aria-expanded="false" title="Windows" aria-label="Windows"></button>
@@ -835,7 +834,7 @@
             <span id="chats-notif-dot" class="section-notif-dot" style="display:none"></span>
           </div>
           <div id="session-bulk-bar" class="session-bulk-bar hidden">
-            <span id="session-select-all-dot" style="cursor:pointer;font-size:14px;opacity:0.4;user-select:none;">○</span><input type="checkbox" id="session-select-all" style="display:none;"><span style="font-size:10px;cursor:pointer;opacity:0.5;" id="session-select-all-label">All</span>
+            <span id="session-select-all-dot" style="cursor:pointer;font-size:14px;opacity:max(0.4, var(--dim-min));user-select:none;">○</span><input type="checkbox" id="session-select-all" style="display:none;"><span style="font-size:10px;cursor:pointer;opacity:max(0.5, var(--dim-min));" id="session-select-all-label">All</span>
             <div style="margin-left:auto;display:flex;gap:2px;align-items:center;">
               <button class="session-bulk-btn" id="session-bulk-archive" title="Archive selected"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-icon="archive"><rect width="20" height="5" x="2" y="3" rx="1"/><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8"/><path d="M10 12h4"/></svg></button>
               <button class="session-bulk-btn session-bulk-btn-danger" id="session-bulk-delete" title="Delete selected"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-icon="trash-2"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/></svg></button>
@@ -905,7 +904,6 @@
     <div id="attach-strip" class="attach-strip"></div>
 
     <!-- Hidden elements for form logic -->
-    <input type="checkbox" id="research-toggle" style="display:none;">
     <input type="checkbox" id="incognito-toggle" style="display:none;">
     <input type="file" id="file-input" class="hidden" multiple />
 
@@ -996,10 +994,6 @@
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-icon="file-text"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>
                 <span>Documents</span>
               </button>
-              <!-- Inline "deep research mode" toggle removed (superseded by the
-                   Deep Research sidebar / trigger_research). The hidden
-                   #research-toggle checkbox is kept inert so existing JS refs
-                   don't break; without this entry point it can't be enabled. -->
               <!-- Group Chat moved to Characters modal Group tab -->
               <!-- TTS Mode (read answers aloud); shown when Settings > Voice > Text to speech is on. -->
               <button type="button" class="overflow-menu-item" id="overflow-tts-btn" hidden style="display:none">
@@ -1015,6 +1009,12 @@
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-icon="folder"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg>
                 <span>Agent folder</span>
                 <span class="overflow-active-dot"></span>
+              </button>
+              <!-- static/js/chat/connections.js -->
+              <button type="button" class="overflow-menu-item" id="overflow-mcp-btn" aria-haspopup="dialog" hidden>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-icon="plug"><path d="M12 22v-5"/><path d="M9 8V2"/><path d="M15 8V2"/><path d="M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z"/></svg>
+                <span>Connections</span>
+                <span class="mcp-entry-count"></span>
               </button>
             </div>
           </div>
@@ -1032,13 +1032,7 @@
             <span style="font-size:11px;margin-left:2px;max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" id="workspace-indicator-name"></span>
             <svg class="tool-indicator-x" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-icon="x"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
           </button>
-          <!-- 6. Deep Research (hidden until active) -->
-          <button type="button" class="input-icon-btn tool-indicator" title="Research active — click to deactivate" id="research-toggle-btn" style="display:none;">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-icon="microscope"><path d="M6 18h8"/><path d="M3 22h18"/><path d="M14 22a7 7 0 1 0 0-14h-1"/><path d="M9 14h2"/><path d="M9 12a2 2 0 0 1-2-2V6h6v4a2 2 0 0 1-2 2Z"/><path d="M12 6V3a1 1 0 0 0-1-1H9a1 1 0 0 0-1 1v3"/></svg>
-            <span style="font-size:11px;margin-left:2px;">Research</span>
-            <svg class="tool-indicator-x" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-icon="x"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
-          </button>
-          <!-- 7. Group Chat (hidden until active) -->
+          <!-- Group Chat (hidden until active) -->
           <button type="button" class="input-icon-btn tool-indicator" title="Group Chat active — click to deactivate" id="group-toggle-btn" style="display:none;">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-icon="users"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
             <span style="font-size:11px;margin-left:2px;">Group</span>
@@ -1053,7 +1047,7 @@
           </button>
         </div>
         <div class="chat-input-right">
-          <!-- No Agent / Plan / Chat buttons; the persona chip and its Plan button (js/agent/personaChooser.js) are inserted here. -->
+          <!-- The persona chip (js/agent/personaChooser.js) and the chat type (js/agent/chatType.js) are inserted here. -->
           <!-- Thinking chip (js/models/picker.js fills it; hidden when the model has no control). -->
           <div class="reasoning-effort-wrap thinking-chip-wrap" id="thinking-chip-wrap" data-thinking-control="composer" style="display:none;">
             <button type="button" class="input-icon-btn reasoning-effort-btn thinking-chip-btn" id="thinking-chip-btn" title="Thinking" aria-label="Thinking" aria-haspopup="listbox" aria-expanded="false">
@@ -1073,7 +1067,6 @@
       <!-- Hidden checkboxes for state -->
       <input type="checkbox" id="web-toggle" style="display:none;">
       <input type="checkbox" id="bash-toggle" style="display:none;">
-      <input type="checkbox" id="plan-toggle" style="display:none;">
     </div>
     <form id="chat-form" autocomplete="off" action="javascript:void(0);" style="display:none;"></form>
     <!-- Retain the bound control while the Chat Context popup is closed. -->
@@ -1117,7 +1110,7 @@
                 </button>
               </div>
               <div id="group-participants" style="display:flex;flex-direction:column;gap:4px;margin-bottom:0;max-height:220px;overflow-y:auto;"></div>
-              <button type="button" id="group-add-btn" class="preset-save-btn" style="width:100%;background:none;border:1px dashed var(--border);color:var(--fg);opacity:0.6;font-size:11px;padding:4px;margin-top:0;">+ Add participant</button>
+              <button type="button" id="group-add-btn" class="preset-save-btn" style="width:100%;background:none;border:1px dashed var(--border);color:var(--fg);opacity:max(0.6, var(--dim-min));font-size:11px;padding:4px;margin-top:0;">+ Add participant</button>
             </div>
           </div>
         </div>
@@ -1419,7 +1412,7 @@
         <!-- ═══ PERSONAS : the persona editor renders here (js/agent/personaEditor.js) ═══ -->
         <div data-settings-panel="personas" class="hidden">
           <div class="admin-card">
-            <h2><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-icon="user" style="vertical-align:-2px;margin-right:5px;opacity:0.6"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>Personas</h2>
+            <h2><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-icon="user" style="vertical-align:-2px;margin-right:5px;opacity:max(0.6, var(--icon-min))"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>Personas</h2>
             <div class="admin-toggle-sub" style="margin-bottom:8px">Who the assistant is in a chat: name, intro, tone, what to avoid, a greeting, chat or agent mode, the tools it reaches for first and its usual skills. Pick one with the persona chip in the composer.</div>
             <div id="set-personas-editor"></div>
           </div>
@@ -1427,7 +1420,7 @@
           <!-- Agent manual as sections (src/agent/prompt/system_prompt.py, static/js/settings/promptSections.js) -->
           <div class="admin-card sp-card" id="set-sysPromptCard" style="margin-bottom:12px;">
             <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:32px">
-              <h2 style="margin:0"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-icon="file-text" style="vertical-align:-2px;margin-right:5px;opacity:0.6"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>Agent manual</h2>
+              <h2 style="margin:0"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-icon="file-text" style="vertical-align:-2px;margin-right:5px;opacity:max(0.6, var(--icon-min))"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>Agent manual</h2>
               <span id="set-sysPromptEnabledWrap" class="sp-enabled">
                 <span class="admin-toggle-sub" aria-hidden="true">Send to the agent</span>
                 <label class="admin-switch" style="flex-shrink:0" title="Off = only the short built-in tool rules"><input type="checkbox" id="set-sysPromptEnabled" checked aria-label="Send the agent manual to the agent" /><span class="admin-slider"></span></label>
@@ -1518,7 +1511,7 @@
           <!-- System review (src/lookout/review.py), card "lookout.review" (settings/cards.js); its lens list = settings/tidyPage.js REVIEW_STEPS. -->
           <div class="admin-card" id="set-lookout-review-card" data-settings-card="lookout.review"></div>
           <div class="admin-card" id="set-lookout-log-card">
-            <h2 style="display:flex;align-items:center;gap:6px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-icon="bot" style="vertical-align:-2px;opacity:0.6"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></svg>Lookout log<span style="flex:1"></span><span id="set-lookout-msg" class="set-status" role="status" aria-live="polite"></span></h2>
+            <h2 style="display:flex;align-items:center;gap:6px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-icon="bot" style="vertical-align:-2px;opacity:max(0.6, var(--icon-min))"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></svg>Lookout log<span style="flex:1"></span><span id="set-lookout-msg" class="set-status" role="status" aria-live="polite"></span></h2>
             <div class="admin-toggle-sub" style="margin-bottom:8px">What Lookout said or suggested and what you did with it. Types you mostly dismiss are worth turning off or rewording.</div>
             <div id="set-lookout-log-tally" class="lookout-set-tally"></div>
             <!-- Weekly effects table (src/lookout/effects.py) -->
@@ -1552,7 +1545,7 @@
           <div class="admin-card" id="set-vault-rules-card" data-settings-card="trust.vault"></div>
           <!-- Approval log (was Agent Tools > Approval reviews). -->
           <div class="admin-card" id="set-approvalLog-card">
-            <h2><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-icon="circle-check" style="vertical-align:-2px;margin-right:5px;opacity:0.6"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>Approval log</h2>
+            <h2><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-icon="circle-check" style="vertical-align:-2px;margin-right:5px;opacity:max(0.6, var(--icon-min))"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>Approval log</h2>
             <div class="admin-toggle-sub" style="margin-bottom:8px">Recent auto-review verdicts and your answers on approval cards, across chats, automations and skill tests.</div>
             <div id="set-reviewLog" class="admin-user-list"></div>
             <div style="text-align:right;padding:8px 0 0;">
@@ -1703,7 +1696,7 @@
         <div data-settings-panel="appearance" class="settings-appearance-panel hidden">
           <!-- Four cards, Theme, Layout, Windows, Chat (settings/appearance.js, ui/window/layoutCard.js, ui/theme/mode.js). Toasts: Notifications. -->
           <div class="admin-card" id="appearance-theme-card" style="padding-bottom:6px;">
-            <h2 style="display:flex;align-items:center;gap:8px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-icon="palette" style="vertical-align:-2px;margin-right:5px;opacity:0.6"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>Theme</h2>
+            <h2 style="display:flex;align-items:center;gap:8px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-icon="palette" style="vertical-align:-2px;margin-right:5px;opacity:max(0.6, var(--icon-min))"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>Theme</h2>
             <div class="set-theme-head">
               <span class="settings-label">Current theme</span>
               <strong id="appearance-theme-name" class="set-theme-name"></strong>
@@ -1718,7 +1711,7 @@
           </div>
           <!-- Layout presets and dock areas (one card). -->
           <div class="admin-card" id="appearance-layout-card" style="padding-bottom:6px;">
-            <h2 style="display:flex;align-items:center;gap:8px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-icon="columns-3" style="vertical-align:-2px;margin-right:5px;opacity:0.6"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/><path d="M15 3v18"/></svg>Layout</h2>
+            <h2 style="display:flex;align-items:center;gap:8px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-icon="columns-3" style="vertical-align:-2px;margin-right:5px;opacity:max(0.6, var(--icon-min))"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/><path d="M15 3v18"/></svg>Layout</h2>
             <p class="admin-toggle-sub set-card-note">A layout is its own choice: picking a colour theme keeps it. A preset sets the chat column, messages, composer and where windows dock.</p>
             <div class="layout-preset-grid" id="layout-preset-grid" role="list" aria-label="Layout presets"></div>
             <div class="theme-save-row layout-save-row">
@@ -1729,14 +1722,14 @@
             <div class="layout-saved-list" id="layout-saved-list" role="list" aria-label="Saved layouts"></div>
             <div class="vis-toggles">
               <label class="vis-row">
-                <span class="vis-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-icon="columns-3" style="vertical-align:-2px;margin-right:5px;opacity:0.6"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/><path d="M15 3v18"/></svg></span>
+                <span class="vis-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-icon="columns-3" style="vertical-align:-2px;margin-right:5px;opacity:max(0.6, var(--icon-min))"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/><path d="M15 3v18"/></svg></span>
                 <span class="vis-label">A layout per screen size <span class="vis-hint" id="layout-per-size-status"></span></span>
                 <input type="checkbox" id="layout-per-size" data-vis-default="off"><span class="vis-switch"></span>
               </label>
             </div>
             <!-- Dock areas and stripes (ui/window/dockColumns.js, window_layout). -->
             <div class="set-subgroup" id="appearance-layout-dock">
-              <h3 class="set-subhead"><span>Dock areas</span><button type="button" class="vis-reset-btn" data-dock-reset title="Reset this section to defaults" aria-label="Reset Dock areas to defaults" style="background:none;border:none;padding:2px 4px;cursor:pointer;color:inherit;opacity:0.55;display:inline-flex;align-items:center;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-icon="rotate-ccw"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg></button></h3>
+              <h3 class="set-subhead"><span>Dock areas</span><button type="button" class="vis-reset-btn" data-dock-reset title="Reset this section to defaults" aria-label="Reset Dock areas to defaults" style="background:none;border:none;padding:2px 4px;cursor:pointer;color:inherit;opacity:max(0.55, var(--dim-min));display:inline-flex;align-items:center;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-icon="rotate-ccw"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg></button></h3>
               <div class="vis-toggles">
                 <label class="vis-row">
                 <span class="vis-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-icon="panel-right"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M15 3v18"/></svg></span>
@@ -1764,12 +1757,12 @@
           </div>
           <!-- Appearance > Windows: every window's stripe, opening, size, visibility, Open (settings/appearance.js). -->
           <div class="admin-card" id="appearance-windows-card" style="padding-bottom:6px;">
-            <h2 style="display:flex;align-items:center;gap:8px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-icon="app-window" style="vertical-align:-2px;margin-right:5px;opacity:0.6"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M10 4v4"/><path d="M2 8h20"/><path d="M6 4v4"/></svg>Windows<span style="flex:1"></span><button type="button" class="vis-reset-btn" data-windows-reset title="Reset every window's stripe, opening, size and visibility" aria-label="Reset Windows to defaults" style="background:none;border:none;padding:2px 4px;cursor:pointer;color:inherit;opacity:0.55;display:inline-flex;align-items:center;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-icon="rotate-ccw"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg></button></h2>
+            <h2 style="display:flex;align-items:center;gap:8px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-icon="app-window" style="vertical-align:-2px;margin-right:5px;opacity:max(0.6, var(--icon-min))"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M10 4v4"/><path d="M2 8h20"/><path d="M6 4v4"/></svg>Windows<span style="flex:1"></span><button type="button" class="vis-reset-btn" data-windows-reset title="Reset every window's stripe, opening, size and visibility" aria-label="Reset Windows to defaults" style="background:none;border:none;padding:2px 4px;cursor:pointer;color:inherit;opacity:max(0.55, var(--dim-min));display:inline-flex;align-items:center;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-icon="rotate-ccw"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg></button></h2>
             <p class="admin-toggle-sub set-card-note">Each window: its stripe icon, how it opens, its size when floating, and whether it shows on the stripes, menus and Ctrl+K (a hidden window still opens with /open). The stripe right-click menu changes the same values.</p>
             <div id="appearance-window-list" class="set-windows-table"></div>
             <!-- quick-switch bar + pinned chat pane (window_layout.switchBar / chatPane). -->
             <div class="set-subgroup" id="appearance-layout-windows">
-              <h3 class="set-subhead"><span>Open-windows bar and pinned chat</span><button type="button" class="vis-reset-btn" data-switchbar-reset title="Reset this section to defaults" aria-label="Reset the open-windows bar and pinned chat to defaults" style="background:none;border:none;padding:2px 4px;cursor:pointer;color:inherit;opacity:0.55;display:inline-flex;align-items:center;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-icon="rotate-ccw"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg></button></h3>
+              <h3 class="set-subhead"><span>Open-windows bar and pinned chat</span><button type="button" class="vis-reset-btn" data-switchbar-reset title="Reset this section to defaults" aria-label="Reset the open-windows bar and pinned chat to defaults" style="background:none;border:none;padding:2px 4px;cursor:pointer;color:inherit;opacity:max(0.55, var(--dim-min));display:inline-flex;align-items:center;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-icon="rotate-ccw"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg></button></h3>
               <div class="vis-toggles">
                 <label class="vis-row">
                 <span class="vis-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-icon="panel-bottom"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 15h18"/></svg></span>
@@ -1811,7 +1804,7 @@
           </div>
           <!-- Chat area + chat bar + message / composer style. -->
           <div class="admin-card" id="appearance-chat-card" style="padding-bottom:6px;">
-            <h2 style="display:flex;align-items:center;gap:8px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-icon="message-circle" style="vertical-align:-2px;margin-right:5px;opacity:0.6"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>Chat<span style="flex:1"></span><button type="button" class="vis-reset-btn" data-vis-reset title="Reset this section to defaults" aria-label="Reset Chat to defaults" style="background:none;border:none;padding:2px 4px;cursor:pointer;color:inherit;opacity:0.55;display:inline-flex;align-items:center;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-icon="rotate-ccw"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg></button></h2>
+            <h2 style="display:flex;align-items:center;gap:8px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-icon="message-circle" style="vertical-align:-2px;margin-right:5px;opacity:max(0.6, var(--icon-min))"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>Chat<span style="flex:1"></span><button type="button" class="vis-reset-btn" data-vis-reset title="Reset this section to defaults" aria-label="Reset Chat to defaults" style="background:none;border:none;padding:2px 4px;cursor:pointer;color:inherit;opacity:max(0.55, var(--dim-min));display:inline-flex;align-items:center;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-icon="rotate-ccw"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg></button></h2>
             <div class="vis-toggles">
               <label class="vis-row">
                 <span class="vis-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-icon="lines-short"><path d="M4 6h16"/><path d="M4 10h8"/></svg></span>
@@ -1916,10 +1909,10 @@
         <div data-settings-panel="shortcuts" class="hidden">
           <div class="admin-card" style="display:flex;align-items:center;justify-content:space-between;padding:10px 16px;">
             <div>
-              <h2 style="margin:0;font-size:13px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-icon="keyboard" style="vertical-align:-2px;margin-right:5px;opacity:0.6"><path d="M10 8h.01"/><path d="M12 12h.01"/><path d="M14 8h.01"/><path d="M16 12h.01"/><path d="M18 8h.01"/><path d="M6 8h.01"/><path d="M7 16h10"/><path d="M8 12h.01"/><rect width="20" height="16" x="2" y="4" rx="2"/></svg>Keyboard shortcuts</h2>
-              <p style="font-size:10px;opacity:0.72;margin:2px 0 0;">Your own shortcuts (each user keeps theirs). Click a shortcut to rebind, Escape to cancel; on a Mac, Ctrl means Cmd.</p>
+              <h2 style="margin:0;font-size:13px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-icon="keyboard" style="vertical-align:-2px;margin-right:5px;opacity:max(0.6, var(--icon-min))"><path d="M10 8h.01"/><path d="M12 12h.01"/><path d="M14 8h.01"/><path d="M16 12h.01"/><path d="M18 8h.01"/><path d="M6 8h.01"/><path d="M7 16h10"/><path d="M8 12h.01"/><rect width="20" height="16" x="2" y="4" rx="2"/></svg>Keyboard shortcuts</h2>
+              <p style="font-size:10px;opacity:max(0.72, var(--dim-min));margin:2px 0 0;">Your own shortcuts (each user keeps theirs). Click a shortcut to rebind, Escape to cancel; on a Mac, Ctrl means Cmd.</p>
             </div>
-            <button type="button" class="vis-reset-btn" id="shortcuts-reset-btn" title="Reset shortcuts to defaults" aria-label="Reset shortcuts to defaults" style="background:none;border:none;padding:2px 4px;cursor:pointer;color:inherit;opacity:0.55;display:inline-flex;align-items:center;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-icon="rotate-ccw"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg></button>
+            <button type="button" class="vis-reset-btn" id="shortcuts-reset-btn" title="Reset shortcuts to defaults" aria-label="Reset shortcuts to defaults" style="background:none;border:none;padding:2px 4px;cursor:pointer;color:inherit;opacity:max(0.55, var(--dim-min));display:inline-flex;align-items:center;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-icon="rotate-ccw"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg></button>
           </div>
           <div class="admin-card">
             <div id="shortcuts-list"></div>
@@ -1930,12 +1923,12 @@
         <!-- ═══ ACCOUNT TAB ═══ -->
         <div data-settings-panel="account" class="hidden">
           <div class="admin-card">
-            <h2><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-icon="user" style="vertical-align:-2px;margin-right:5px;opacity:0.6"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>Account</h2>
+            <h2><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-icon="user" style="vertical-align:-2px;margin-right:5px;opacity:max(0.6, var(--icon-min))"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>Account</h2>
             <div style="display:flex;align-items:center;gap:10px;margin:12px 0 12px;">
               <div class="user-bar-avatar" id="settings-account-avatar" style="width:32px;height:32px;font-size:14px;"></div>
               <div style="flex:1;">
                 <div id="settings-account-username" style="font-size:13px;font-weight:600;"></div>
-                <div id="settings-account-role" style="font-size:11px;opacity:0.72;"></div>
+                <div id="settings-account-role" style="font-size:11px;opacity:max(0.72, var(--dim-min));"></div>
               </div>
               <button id="settings-logout-btn" data-needs-signin style="background:color-mix(in srgb, var(--color-error) 10%, transparent);border:1px solid var(--color-error);border-radius:6px;padding:6px 12px;color:var(--color-error);font-family:inherit;font-size:12px;font-weight:500;cursor:pointer;transition:opacity 0.15s,background 0.15s;display:inline-flex;align-items:center;gap:6px;">
                 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-icon="log-out"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg>
@@ -1944,7 +1937,7 @@
             </div>
           </div>
           <div class="admin-card" data-needs-signin>
-            <h2><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-icon="key-round" style="vertical-align:-2px;margin-right:5px;opacity:0.6"><path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z"/><circle cx="16.5" cy="7.5" r=".5" fill="currentColor"/></svg>Change password</h2>
+            <h2><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-icon="key-round" style="vertical-align:-2px;margin-right:5px;opacity:max(0.6, var(--icon-min))"><path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z"/><circle cx="16.5" cy="7.5" r=".5" fill="currentColor"/></svg>Change password</h2>
             <div class="settings-col">
               <!-- Labelled rows (row grammar). -->
               <div class="settings-row">
@@ -1967,14 +1960,14 @@
             </div>
           </div>
           <div class="admin-card" data-needs-signin id="settings-2fa-card">
-            <h2><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-icon="lock" style="vertical-align:-2px;margin-right:5px;opacity:0.6"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Two-factor authentication</h2>
+            <h2><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-icon="lock" style="vertical-align:-2px;margin-right:5px;opacity:max(0.6, var(--icon-min))"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Two-factor authentication</h2>
             <div id="settings-2fa-content">
               <!-- Populated by JS -->
             </div>
           </div>
           <!-- The account's device sessions (settings/devices.js). -->
           <div class="admin-card" data-needs-signin id="settings-devices-card">
-            <h2><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-icon="smartphone" style="vertical-align:-2px;margin-right:5px;opacity:0.6"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></svg>Devices</h2>
+            <h2><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-icon="smartphone" style="vertical-align:-2px;margin-right:5px;opacity:max(0.6, var(--icon-min))"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></svg>Devices</h2>
             <div class="admin-toggle-sub">Apps signed in to this account. A device stays signed in until you revoke it, or after 90 days unused.</div>
             <div id="settings-devices-list" style="margin-top:8px;"></div>
             <div class="settings-row set-row-actions">
@@ -1989,7 +1982,7 @@
         <!-- Opener only; opening this page opens the Archive & Trash window (data/archiveWindow.js). -->
         <div data-settings-panel="archive" class="hidden">
           <div class="admin-card">
-            <h2 style="display:flex;align-items:center;gap:8px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-icon="archive" style="opacity:0.6"><rect width="20" height="5" x="2" y="3" rx="1"/><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8"/><path d="M10 12h4"/></svg>Archive &amp; Trash</h2>
+            <h2 style="display:flex;align-items:center;gap:8px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-icon="archive" style="opacity:max(0.6, var(--icon-min))"><rect width="20" height="5" x="2" y="3" rx="1"/><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8"/><path d="M10 12h4"/></svg>Archive &amp; Trash</h2>
             <div class="settings-row"><span class="admin-toggle-sub" style="flex:1">Archived chats, projects, research, entities and memories, and everything in the Trash, in one window.</span><button type="button" class="admin-btn-sm" id="archive-window-open-btn">Open Archive &amp; Trash</button></div>
           </div>
         </div>
@@ -1998,7 +1991,7 @@
         <div data-settings-panel="data" class="hidden">
           <div class="reindex-card data-job-card" id="data-job-card" hidden></div>
           <div class="admin-card">
-            <h2><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-icon="download" style="vertical-align:-2px;margin-right:5px;opacity:0.6"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>Export</h2>
+            <h2><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-icon="download" style="vertical-align:-2px;margin-right:5px;opacity:max(0.6, var(--icon-min))"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>Export</h2>
             <div class="admin-toggle-sub">A zip of what you tick, signed by this Outis. API keys and passwords stay out unless you set a passphrase; then they go in encrypted. Vectors and the TickTick tasks cache are rebuilt, not exported.</div>
             <div class="data-row">
               <input type="password" class="data-input" id="data-export-pass" aria-label="Export passphrase (optional)" placeholder="Passphrase for keys and passwords (optional)" autocomplete="new-password">
@@ -2009,7 +2002,7 @@
             <div id="data-export-msg"></div>
           </div>
           <div class="admin-card">
-            <h2><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-icon="upload" style="vertical-align:-2px;margin-right:5px;opacity:0.6"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/></svg>Import</h2>
+            <h2><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-icon="upload" style="vertical-align:-2px;margin-right:5px;opacity:max(0.6, var(--icon-min))"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/></svg>Import</h2>
             <div class="admin-toggle-sub">A zip from this Outis restores the parts you pick, as they were (wiki pages keep their trust level). Any other zip (another install, an Obsidian folder) only adds its pages to the wiki folder Inbox/, as untrusted.</div>
             <div class="data-row">
               <button class="admin-btn-add" id="data-import-pick">Choose zip…</button>
@@ -2020,7 +2013,7 @@
             <div id="data-import-msg"></div>
           </div>
           <div class="admin-card" id="data-backups-card">
-            <h2><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-icon="archive" style="vertical-align:-2px;margin-right:5px;opacity:0.6"><rect width="20" height="5" x="2" y="3" rx="1"/><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8"/><path d="M10 12h4"/></svg>Backups</h2>
+            <h2><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-icon="archive" style="vertical-align:-2px;margin-right:5px;opacity:max(0.6, var(--icon-min))"><rect width="20" height="5" x="2" y="3" rx="1"/><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8"/><path d="M10 12h4"/></svg>Backups</h2>
             <div class="admin-toggle-sub">Full backups and exports kept on the server (newest few of each). Download one to keep it safe elsewhere. Every full backup (Back up now, before a reset, scheduled) uses the passphrase and vector option under Scheduled backups.</div>
             <div class="data-row">
               <button class="admin-btn-add" id="data-backup-btn">Back up now</button>
@@ -2059,12 +2052,12 @@
           </div>
           <!-- Knowledge library migration (src/data/knowledge_migration.py); shown only while it needs attention -->
           <div class="admin-card" id="data-migration-card" hidden>
-            <h2><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-icon="book-open-text" style="vertical-align:-2px;margin-right:5px;opacity:0.6"><path d="M12 7v14"/><path d="M16 12h2"/><path d="M16 8h2"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/><path d="M6 12h2"/><path d="M6 8h2"/></svg>Knowledge library migration</h2>
+            <h2><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-icon="book-open-text" style="vertical-align:-2px;margin-right:5px;opacity:max(0.6, var(--icon-min))"><path d="M12 7v14"/><path d="M16 12h2"/><path d="M16 8h2"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/><path d="M6 12h2"/><path d="M6 8h2"/></svg>Knowledge library migration</h2>
             <div id="data-migration"></div>
           </div>
           <!-- The Data Backup automation's options (src/data/backup_schedule.py) -->
           <div class="admin-card" id="data-schedule-card">
-            <h2><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-icon="hourglass" style="vertical-align:-2px;margin-right:5px;opacity:0.6"><path d="M5 22h14"/><path d="M5 2h14"/><path d="M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22"/><path d="M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2"/></svg>Scheduled backups</h2>
+            <h2><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-icon="hourglass" style="vertical-align:-2px;margin-right:5px;opacity:max(0.6, var(--icon-min))"><path d="M5 22h14"/><path d="M5 2h14"/><path d="M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22"/><path d="M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2"/></svg>Scheduled backups</h2>
             <div class="admin-toggle-sub">The Data Backup automation makes a full backup on its schedule (change it in Automations), checks it and keeps the newest few. A failed backup sends the automation failure alert.</div>
             <div class="admin-toggle-sub" id="data-schedule-status"></div>
             <!-- Row grammar (label | control | hint). -->
@@ -2090,7 +2083,7 @@
             <div id="data-schedule-msg"></div>
           </div>
           <div class="admin-card data-reset-card">
-            <h2><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-icon="triangle-alert" style="vertical-align:-2px;margin-right:5px;opacity:0.75"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>Reset data</h2>
+            <h2><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-icon="triangle-alert" style="vertical-align:-2px;margin-right:5px;opacity:max(0.75, var(--icon-min))"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>Reset data</h2>
             <div class="admin-toggle-sub">A fresh start: deletes your data for good, after a full backup (to undo, import that backup).</div>
             <div id="data-reset-plan"></div>
             <div class="data-row">
@@ -2103,14 +2096,14 @@
         <!-- ═══ EMAIL TAB ═══ -->
         <div data-settings-panel="email" class="hidden">
           <div class="admin-card settings-email-default-card" id="settings-email-default-card" hidden>
-            <h2 class="settings-email-default-title"><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-icon="circle-check" style="vertical-align:-2px;margin-right:5px;opacity:0.6"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>Email settings</span><div id="settings-email-default-host"></div></h2>
+            <h2 class="settings-email-default-title"><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-icon="circle-check" style="vertical-align:-2px;margin-right:5px;opacity:max(0.6, var(--icon-min))"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>Email settings</span><div id="settings-email-default-host"></div></h2>
             <div class="admin-toggle-sub email-settings-support-copy" style="margin:0 0 8px;">Set the default email. Cards marked with an address apply to the account picked here.</div>
             <div class="settings-email-default-spacer" aria-hidden="true"></div>
           </div>
 
           <!-- The page's own account list (connectPages.js renderEmailAccounts); edit opens the account form on Integrations. -->
           <div class="admin-card" id="set-email-accounts-card">
-            <h2 style="display:flex;align-items:center;gap:6px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-icon="mail" style="opacity:0.6"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>Mail accounts<span style="flex:1"></span><button type="button" class="admin-btn-add" data-wizard-open="email_account" id="set-email-add-account" title="Connect an email account step by step: provider, password, connection test" style="font-size:11px;font-weight:normal;">Add account</button></h2>
+            <h2 style="display:flex;align-items:center;gap:6px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-icon="mail" style="opacity:max(0.6, var(--icon-min))"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>Mail accounts<span style="flex:1"></span><button type="button" class="admin-btn-add" data-wizard-open="email_account" id="set-email-add-account" title="Connect an email account step by step: provider, password, connection test" style="font-size:11px;font-weight:normal;">Add account</button></h2>
             <div id="set-email-accounts" class="set-email-accounts"></div>
             <div class="settings-row" style="align-items:center;">
               <div class="admin-toggle-sub" style="margin:0;flex:1;">Server details, OAuth and removing an account: the account form on Integrations.</div>
@@ -2121,16 +2114,16 @@
           <div class="admin-card" id="set-email-agent-card" data-settings-card="email.agent"></div>
 
           <div class="admin-card">
-            <h2><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-icon="clock-repeat" style="vertical-align:-2px;margin-right:5px;opacity:0.6"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></svg>Email automations</h2>
+            <h2><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-icon="clock-repeat" style="vertical-align:-2px;margin-right:5px;opacity:max(0.6, var(--icon-min))"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></svg>Email automations</h2>
             <div class="settings-row" style="align-items:center;">
               <div class="admin-toggle-sub email-settings-support-copy" style="margin:0;flex:1;">Manage email automations in Automations.</div>
               <button type="button" class="admin-btn-sm" data-wizard-open="email_rule" title="New email rule step by step: which mail, then what happens" style="margin-right:6px;">New rule (guided)</button>
-              <button class="admin-btn-add" id="set-email-open-automations" style="display:inline-flex;align-items:center;gap:6px;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-icon="clock-repeat" style="opacity:0.7"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></svg>Open Automations</button>
+              <button class="admin-btn-add" id="set-email-open-automations" style="display:inline-flex;align-items:center;gap:6px;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-icon="clock-repeat" style="opacity:max(0.7, var(--icon-min))"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></svg>Open Automations</button>
             </div>
           </div>
 
           <div class="admin-card settings-email-preferences-card">
-            <h2><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-icon="settings" style="vertical-align:-2px;margin-right:5px;opacity:0.6"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>Email preferences</h2>
+            <h2><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-icon="settings" style="vertical-align:-2px;margin-right:5px;opacity:max(0.6, var(--icon-min))"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>Email preferences</h2>
             <div id="settings-email-preferences" class="email-settings-page email-settings-page-host">
               <div class="email-settings-page-head"></div>
               <div class="email-settings-body"><div class="lib-loading-row" role="status"><span>Loading…</span><span class="lib-loading-spin" aria-hidden="true"></span></div></div>
@@ -2143,7 +2136,7 @@
         <!-- ═══ ADMIN: USERS TAB ═══ -->
         <div data-settings-panel="users" class="hidden">
           <div class="admin-card" data-needs-signin>
-            <h2><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-icon="user-plus" style="vertical-align:-2px;margin-right:5px;opacity:0.6"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" x2="19" y1="8" y2="14"/><line x1="22" x2="16" y1="11" y2="11"/></svg>Registration</h2>
+            <h2><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-icon="user-plus" style="vertical-align:-2px;margin-right:5px;opacity:max(0.6, var(--icon-min))"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" x2="19" y1="8" y2="14"/><line x1="22" x2="16" y1="11" y2="11"/></svg>Registration</h2>
             <div class="admin-toggle-row">
               <div>
                 <div class="admin-toggle-label">Open signup</div>
@@ -2153,11 +2146,11 @@
             </div>
           </div>
           <div class="admin-card" data-needs-signin>
-            <h2><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-icon="users" style="vertical-align:-2px;margin-right:5px;opacity:0.6"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>Users</h2>
+            <h2><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-icon="users" style="vertical-align:-2px;margin-right:5px;opacity:max(0.6, var(--icon-min))"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>Users</h2>
             <div id="adm-userList"><div class="lib-loading-row" role="status"><span>Loading…</span><span class="lib-loading-spin" aria-hidden="true"></span></div></div>
           </div>
           <div class="admin-card" data-needs-signin>
-            <h2><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-icon="user-plus" style="vertical-align:-2px;margin-right:5px;opacity:0.6"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" x2="19" y1="8" y2="14"/><line x1="22" x2="16" y1="11" y2="11"/></svg>Add user</h2>
+            <h2><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-icon="user-plus" style="vertical-align:-2px;margin-right:5px;opacity:max(0.6, var(--icon-min))"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" x2="19" y1="8" y2="14"/><line x1="22" x2="16" y1="11" y2="11"/></svg>Add user</h2>
             <div class="admin-add-form">
               <input id="adm-newUsername" type="text" placeholder="Username" aria-label="New user name">
               <input id="adm-newPassword" type="password" placeholder="Password" aria-label="New user password">
@@ -2170,7 +2163,7 @@
           </div>
           <!-- Server cards (was Settings > System). -->
           <div class="admin-card">
-            <h2><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-icon="link" style="vertical-align:-2px;margin-right:5px;opacity:0.6"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>Public app URL</h2>
+            <h2><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-icon="link" style="vertical-align:-2px;margin-right:5px;opacity:max(0.6, var(--icon-min))"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>Public app URL</h2>
             <!-- Row grammar, the help under the row. -->
             <div class="settings-col">
               <div class="settings-row">
@@ -2239,7 +2232,7 @@
         <!-- ═══ SET UP TAB ═══  host → roles → integrations → done, rendered by static/js/settings/setupChain.js (GET /api/setup/status). -->
         <div data-settings-panel="setup" class="hidden">
           <div class="admin-card" id="set-setup-card">
-            <h2 style="display:flex;align-items:center;gap:6px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-icon="circle-check" style="vertical-align:-2px;margin-right:5px;opacity:0.6"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>Set up<span style="flex:1"></span><span id="set-setup-msg" role="status" aria-live="polite" style="font-size:11px;font-weight:normal;"></span></h2>
+            <h2 style="display:flex;align-items:center;gap:6px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-icon="circle-check" style="vertical-align:-2px;margin-right:5px;opacity:max(0.6, var(--icon-min))"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>Set up<span style="flex:1"></span><span id="set-setup-msg" role="status" aria-live="polite" style="font-size:11px;font-weight:normal;"></span></h2>
             <div class="admin-toggle-sub" style="margin-bottom:10px">Connect what runs your models, pick what each one does, then the optional connections. Skip any step; this page picks up where you left off, and runs again from the start whenever you like.</div>
             <div id="set-setup-strip"></div>
             <div id="set-setup-body" class="setup-chain-body" aria-live="polite"><div class="lib-loading-row" role="status"><span>Loading…</span><span class="lib-loading-spin" aria-hidden="true"></span></div></div>
@@ -2247,7 +2240,7 @@
           </div>
           <!-- Wizards card (was its own page). -->
           <div class="admin-card" id="set-wizards-card">
-            <h2 style="display:flex;align-items:center;gap:6px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-icon="wand" style="vertical-align:-2px;margin-right:5px;opacity:0.6"><path d="M15 4V2"/><path d="M15 16v-2"/><path d="M8 9h2"/><path d="M20 9h2"/><path d="M17.8 11.8 19 13"/><path d="M15 9h.01"/><path d="M17.8 6.2 19 5"/><path d="m3 21 9-9"/><path d="M12.2 6.2 11 5"/></svg>Wizards<span style="flex:1"></span><span id="set-wizards-msg" role="status" aria-live="polite" style="font-size:11px;font-weight:normal;"></span></h2>
+            <h2 style="display:flex;align-items:center;gap:6px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-icon="wand" style="vertical-align:-2px;margin-right:5px;opacity:max(0.6, var(--icon-min))"><path d="M15 4V2"/><path d="M15 16v-2"/><path d="M8 9h2"/><path d="M20 9h2"/><path d="M17.8 11.8 19 13"/><path d="M15 9h.01"/><path d="M17.8 6.2 19 5"/><path d="m3 21 9-9"/><path d="M12.2 6.2 11 5"/></svg>Wizards<span style="flex:1"></span><span id="set-wizards-msg" role="status" aria-live="polite" style="font-size:11px;font-weight:normal;"></span></h2>
             <div class="admin-toggle-sub" style="margin-bottom:8px">Step-by-step flows for things you do again and again: an automation, an email rule, a persona, a skill, a research run. Turn a wizard off to drop it from pickers, <code>/wizard</code> and its page buttons; Defaults sets the answers it starts with. Connecting something once (a host, an email account, a tool server) is the Set up card above and <code>/setup</code>. </div>
             <div id="set-wizards-list" class="admin-user-list" aria-live="polite"></div>
           </div>
@@ -2256,7 +2249,7 @@
         <!-- ═══ HOSTS TAB ═══  servers first. Host cards: static/js/models/hosts.js; Cloud APIs: settings/admin.js (initEndpointForm, loadEndpoints). -->
         <div data-settings-panel="hosts">
           <div class="admin-card">
-            <h2 style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-icon="server" style="opacity:0.6"><rect width="20" height="8" x="2" y="2" rx="2" ry="2"/><rect width="20" height="8" x="2" y="14" rx="2" ry="2"/><line x1="6" x2="6.01" y1="6" y2="6"/><line x1="6" x2="6.01" y1="18" y2="18"/></svg>Hosts <span style="opacity:0.72;font-weight:normal;font-size:0.82em">(model servers)</span>
+            <h2 style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-icon="server" style="opacity:max(0.6, var(--icon-min))"><rect width="20" height="8" x="2" y="2" rx="2" ry="2"/><rect width="20" height="8" x="2" y="14" rx="2" ry="2"/><line x1="6" x2="6.01" y1="6" y2="6"/><line x1="6" x2="6.01" y1="18" y2="18"/></svg>Hosts <span style="opacity:max(0.72, var(--dim-min));font-weight:normal;font-size:0.82em">(model servers)</span>
               <span style="flex:1"></span>
               <span id="set-hosts-msg" role="status" aria-live="polite" style="font-size:11px;font-weight:normal;"></span>
               <button type="button" class="admin-btn-sm" id="set-hosts-refresh" title="Check every host again" style="font-size:11px;font-weight:normal;">Check now</button>
@@ -2268,13 +2261,13 @@
             <div id="set-hosts-list" class="hosts-list"><div class="lib-loading-row" role="status"><span>Loading…</span><span class="lib-loading-spin" aria-hidden="true"></span></div></div>
           </div>
           <div class="admin-card">
-            <h2 style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-icon="shield-alert" style="opacity:0.6"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>Cloud APIs <span style="opacity:0.72;font-weight:normal;font-size:0.82em">(and other endpoints)</span>
+            <h2 style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-icon="shield-alert" style="opacity:max(0.6, var(--icon-min))"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>Cloud APIs <span style="opacity:max(0.72, var(--dim-min));font-weight:normal;font-size:0.82em">(and other endpoints)</span>
               <span style="flex:1"></span>
               <button class="admin-btn-sm" id="adm-epProbeAllBtn" title="Re-test every cloud API below and refresh its model list" style="font-size:11px;font-weight:normal;display:inline-flex;align-items:center;gap:4px;">
                 <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-icon="refresh-cw"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>Probe
               </button>
               <button class="admin-btn-sm" id="adm-epClearOfflineBtn" title="Remove the cloud APIs below that are offline" style="font-size:11px;font-weight:normal;display:inline-flex;align-items:center;gap:4px;opacity:0.85;">
-                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-icon="trash-2"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/></svg>Clear offline <span id="adm-epOfflineCount" style="opacity:0.6;margin-left:2px;"></span>
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-icon="trash-2"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/></svg>Clear offline <span id="adm-epOfflineCount" style="opacity:max(0.6, var(--dim-min));margin-left:2px;"></span>
               </button>
               <!-- Cloud APIs are added with the host wizard (Cloud API kind). -->
               <button type="button" class="admin-btn-add" data-wizard-open="model_host" data-wizard-answers='{"host_kind":"Cloud API"}' data-wizard-start="provider" data-wizard-title="Add a cloud API" title="Add a provider such as OpenAI or Anthropic with its API key; it is tested first">Add cloud API…</button>
@@ -2291,7 +2284,7 @@
         <!-- ═══ ROLES TAB ═══  static/js/models/roles.js renders it. -->
         <div data-settings-panel="roles" class="hidden">
           <div class="admin-card">
-            <h2 style="display:flex;align-items:center;gap:8px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-icon="scissors" style="opacity:0.6"><circle cx="6" cy="6" r="3"/><path d="M8.12 8.12 12 12"/><path d="M20 4 8.12 15.88"/><circle cx="6" cy="18" r="3"/><path d="M14.8 14.8 20 20"/></svg>Roles
+            <h2 style="display:flex;align-items:center;gap:8px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-icon="scissors" style="opacity:max(0.6, var(--icon-min))"><circle cx="6" cy="6" r="3"/><path d="M8.12 8.12 12 12"/><path d="M20 4 8.12 15.88"/><circle cx="6" cy="18" r="3"/><path d="M14.8 14.8 20 20"/></svg>Roles
               <span style="flex:1"></span>
               <span id="set-roles-msg" role="status" aria-live="polite" style="font-size:11px;font-weight:normal;"></span>
             </h2>
@@ -2308,7 +2301,7 @@
         <!-- ═══ NOTIFICATIONS  ═══ -->
         <div data-settings-panel="notifications" class="hidden">
           <div class="admin-card" id="set-notify-channels-card">
-            <h2 style="display:flex;align-items:center;gap:8px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-icon="bell-dot" style="opacity:0.6"><path d="M19.4 14.9C20.2 16.4 21 17 21 17H3s3-2 3-9c0-3.3 2.7-6 6-6 .7 0 1.3.1 1.9.3"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/><circle cx="18" cy="8" r="3"/></svg>Channels<span style="flex:1"></span><span id="set-notify-test-msg" role="status" aria-live="polite" style="font-size:11px;font-weight:normal;"></span><button type="button" class="admin-btn-sm" id="set-notify-test-btn" style="font-size:11px;font-weight:normal;">Test</button></h2>
+            <h2 style="display:flex;align-items:center;gap:8px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-icon="bell-dot" style="opacity:max(0.6, var(--icon-min))"><path d="M19.4 14.9C20.2 16.4 21 17 21 17H3s3-2 3-9c0-3.3 2.7-6 6-6 .7 0 1.3.1 1.9.3"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/><circle cx="18" cy="8" r="3"/></svg>Channels<span style="flex:1"></span><span id="set-notify-test-msg" role="status" aria-live="polite" style="font-size:11px;font-weight:normal;"></span><button type="button" class="admin-btn-sm" id="set-notify-test-btn" style="font-size:11px;font-weight:normal;">Test</button></h2>
             <div class="admin-toggle-sub" style="margin-bottom:8px">Every notification below goes to each channel that is on. Accounts and servers are set up in <a href="#" data-settings-goto="integrations" style="color:var(--accent);font-weight:600;">Integrations</a> and <a href="#" data-settings-goto="email" style="color:var(--accent);font-weight:600;">Email</a>.</div>
             <div class="settings-col" data-setting-key="notify_channels">
               <label class="vis-row" for="set-notify-ch-browser">
@@ -2354,13 +2347,13 @@
             </div>
           </div>
           <div class="admin-card" id="set-notify-sources-card">
-            <h2><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-icon="circle-check" style="vertical-align:-2px;margin-right:5px;opacity:0.6"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>What sends notifications</h2>
+            <h2><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-icon="circle-check" style="vertical-align:-2px;margin-right:5px;opacity:max(0.6, var(--icon-min))"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>What sends notifications</h2>
             <div class="admin-toggle-sub" style="margin-bottom:8px">Off = not sent on the channels above. Automation status still shows in Automations. Task reminders default to on until TickTick is connected (its apps notify then).</div>
             <div class="settings-col" id="set-notify-sources" data-setting-key="notify_sources"></div>
           </div>
           <!-- Toast position and the history bell, per browser (js/ui/widgets/toastCenter.js); was Appearance. -->
           <div class="admin-card" id="set-toasts-card" style="padding-bottom:6px;">
-            <h2 style="display:flex;align-items:center;gap:8px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-icon="bell-dot" style="vertical-align:-2px;margin-right:5px;opacity:0.6"><path d="M19.4 14.9C20.2 16.4 21 17 21 17H3s3-2 3-9c0-3.3 2.7-6 6-6 .7 0 1.3.1 1.9.3"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/><circle cx="18" cy="8" r="3"/></svg>Toasts<span style="flex:1"></span><button type="button" class="vis-reset-btn" data-toast-reset title="Reset this section to defaults" aria-label="Reset Toasts to defaults" style="background:none;border:none;padding:2px 4px;cursor:pointer;color:inherit;opacity:0.55;display:inline-flex;align-items:center;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-icon="rotate-ccw"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg></button></h2>
+            <h2 style="display:flex;align-items:center;gap:8px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-icon="bell-dot" style="vertical-align:-2px;margin-right:5px;opacity:max(0.6, var(--icon-min))"><path d="M19.4 14.9C20.2 16.4 21 17 21 17H3s3-2 3-9c0-3.3 2.7-6 6-6 .7 0 1.3.1 1.9.3"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/><circle cx="18" cy="8" r="3"/></svg>Toasts<span style="flex:1"></span><button type="button" class="vis-reset-btn" data-toast-reset title="Reset this section to defaults" aria-label="Reset Toasts to defaults" style="background:none;border:none;padding:2px 4px;cursor:pointer;color:inherit;opacity:max(0.55, var(--dim-min));display:inline-flex;align-items:center;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-icon="rotate-ccw"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg></button></h2>
             <div class="settings-col">
               <div class="settings-row">
                 <label class="settings-label" for="set-toast-position" title="Where the short messages after an action (Saved, Moved to Trash with Undo) appear. Kept in this browser.">Position</label>
@@ -2388,7 +2381,7 @@
             <p class="admin-toggle-sub" style="margin:8px 0 4px;">A toast stays while the pointer rests on it or a finger holds it; warnings and errors stay longer. These settings are kept in this browser.</p>
           </div>
           <div class="admin-card" id="set-notify-log-card">
-            <h2><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-icon="terminal" style="vertical-align:-2px;margin-right:5px;opacity:0.6"><polyline points="4 17 10 11 4 5"/><line x1="12" x2="20" y1="19" y2="19"/></svg>Notification log</h2>
+            <h2><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-icon="terminal" style="vertical-align:-2px;margin-right:5px;opacity:max(0.6, var(--icon-min))"><polyline points="4 17 10 11 4 5"/><line x1="12" x2="20" y1="19" y2="19"/></svg>Notification log</h2>
             <div class="admin-toggle-sub" style="margin-bottom:8px">What was sent, and where it went.</div>
             <div class="settings-col settings-system-notification-logs-col">
               <div class="settings-system-logs-controls">
@@ -2414,7 +2407,7 @@
 
         <div data-settings-panel="integrations" class="hidden">
           <div class="admin-card">
-            <h2><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-icon="link" style="vertical-align:-2px;margin-right:5px;opacity:0.6"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>Integrations</h2>
+            <h2><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-icon="link" style="vertical-align:-2px;margin-right:5px;opacity:max(0.6, var(--icon-min))"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>Integrations</h2>
             <div class="admin-toggle-sub" style="margin-bottom:8px">Mail, calendars, tool servers, Discord notifications and APIs the agent can call. Click one to edit it. Chat events to other services (n8n): Event webhooks below.</div>
             <div id="unified-integrations-list"></div>
             <div id="unified-intg-form" style="display:none"></div>
@@ -2433,7 +2426,7 @@
           <div class="admin-card admin-only" id="set-machines-card" data-settings-card="integrations.machines"></div>
           <!-- TickTick integration, optional two-way task sync (js/settings/ticktick.js). Per user. -->
           <div class="admin-card" id="set-ticktick-card">
-            <h2 style="display:flex;align-items:center;gap:6px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-icon="square-check-big" style="opacity:0.6"><path d="M21 10.5V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h12.5"/><path d="m9 11 3 3L22 4"/></svg>TickTick<span style="flex:1"></span><span id="set-ticktick-msg" role="status" aria-live="polite" style="font-size:11px;font-weight:normal;"></span><button type="button" class="admin-btn-sm" data-wizard-open="ticktick" title="Connect TickTick step by step" style="font-size:11px;font-weight:normal;">Set up…</button></h2>
+            <h2 style="display:flex;align-items:center;gap:6px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-icon="square-check-big" style="opacity:max(0.6, var(--icon-min))"><path d="M21 10.5V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h12.5"/><path d="m9 11 3 3L22 4"/></svg>TickTick<span style="flex:1"></span><span id="set-ticktick-msg" role="status" aria-live="polite" style="font-size:11px;font-weight:normal;"></span><button type="button" class="admin-btn-sm" data-wizard-open="ticktick" title="Connect TickTick step by step" style="font-size:11px;font-weight:normal;">Set up…</button></h2>
             <div class="admin-toggle-sub" style="margin-bottom:8px">Optional: syncs your Outis tasks, lists and notes with TickTick both ways; tasks work without it. The token is from TickTick › Settings › Account › API Token; it is stored encrypted and only for you. Agents can also reach the TickTick API with it through api_call (integration "ticktick").</div>
             <div class="settings-col">
               <div class="settings-row">
@@ -2464,7 +2457,7 @@
           </div>
           <!-- API tokens panel (settings/admin.js loadTokens / initTokenForm). -->
           <div class="admin-card admin-only" id="adm-tokenCard">
-            <h2><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-icon="key" style="vertical-align:-2px;margin-right:5px;opacity:0.6"><path d="m15.5 7.5 2.3 2.3a1 1 0 0 0 1.4 0l2.1-2.1a1 1 0 0 0 0-1.4L19 4"/><path d="m21 2-9.6 9.6"/><circle cx="7.5" cy="15.5" r="5.5"/></svg>API tokens</h2>
+            <h2><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-icon="key" style="vertical-align:-2px;margin-right:5px;opacity:max(0.6, var(--icon-min))"><path d="m15.5 7.5 2.3 2.3a1 1 0 0 0 1.4 0l2.1-2.1a1 1 0 0 0 0-1.4L19 4"/><path d="m21 2-9.6 9.6"/><circle cx="7.5" cy="15.5" r="5.5"/></svg>API tokens</h2>
             <div class="admin-toggle-sub" style="margin-bottom:8px">Bearer tokens for scripts and external apps. The token is shown once; open Permissions on a token to change its scopes.</div>
             <div id="adm-tokenList"></div>
             <div class="settings-col" style="margin-top:8px;">
@@ -2484,13 +2477,13 @@
               <div id="adm-tokenMsg" role="status" aria-live="polite"></div>
               <div id="adm-tokenReveal" class="settings-row" style="display:none;">
                 <code id="adm-tokenValue" style="flex:1;min-width:0;overflow-wrap:anywhere;font-size:11px;"></code>
-                <button type="button" class="admin-btn-sm" id="adm-tokenCopyBtn" title="Copy token" aria-label="Copy token" style="opacity:0.7;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-icon="copy"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg></button>
+                <button type="button" class="admin-btn-sm" id="adm-tokenCopyBtn" title="Copy token" aria-label="Copy token" style="opacity:max(0.7, var(--dim-min));"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-icon="copy"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg></button>
               </div>
             </div>
           </div>
           <!-- Webhooks panel (settings/admin.js loadWebhooks / initWebhookForm). -->
           <div class="admin-card admin-only" id="adm-whCard">
-            <h2><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-icon="webhook" style="vertical-align:-2px;margin-right:5px;opacity:0.6"><path d="M18 16.98h-5.99c-1.1 0-1.95.94-2.48 1.9A4 4 0 0 1 2 17c.01-.7.2-1.4.57-2"/><path d="m6 17 3.13-5.78c.53-.97.1-2.18-.5-3.1a4 4 0 1 1 6.89-4.06"/><path d="m12 6 3.13 5.73C15.66 12.7 16.9 13 18 13a4 4 0 0 1 0 8"/></svg>Event webhooks</h2>
+            <h2><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-icon="webhook" style="vertical-align:-2px;margin-right:5px;opacity:max(0.6, var(--icon-min))"><path d="M18 16.98h-5.99c-1.1 0-1.95.94-2.48 1.9A4 4 0 0 1 2 17c.01-.7.2-1.4.57-2"/><path d="m6 17 3.13-5.78c.53-.97.1-2.18-.5-3.1a4 4 0 1 1 6.89-4.06"/><path d="m12 6 3.13 5.73C15.66 12.7 16.9 13 18 13a4 4 0 0 1 0 8"/></svg>Event webhooks</h2>
             <div class="admin-toggle-sub" style="margin-bottom:8px">POST chat events as JSON to a public URL (for n8n and the like). With a secret, each request is signed (HMAC-SHA256). Notifications to a webhook are set on Settings &gt; Notifications.</div>
             <div id="adm-whList"></div>
             <div class="settings-col" style="margin-top:8px;">
@@ -2536,7 +2529,7 @@
           <div class="admin-card" id="set-python-packages-card" style="margin-bottom:12px;" data-settings-card="python.packages"></div>
           <!-- Every agent tool's switch, by category; a gear opens a tool's own settings (settings/toolPages.js) -->
           <div class="admin-card" style="margin-bottom:12px;" id="adm-builtin-tools-card">
-            <h2><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-icon="wrench" style="vertical-align:-2px;margin-right:5px;opacity:0.6"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>Agent tools</h2>
+            <h2><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-icon="wrench" style="vertical-align:-2px;margin-right:5px;opacity:max(0.6, var(--icon-min))"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>Agent tools</h2>
             <div class="admin-toggle-sub" style="margin-bottom:8px">Turn each tool the agent may use on or off. The gear shows the switch and links to the settings this tool uses.</div>
             <div id="adm-builtin-tools-list" class="admin-user-list"></div>
           </div>

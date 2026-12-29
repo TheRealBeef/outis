@@ -279,10 +279,10 @@ function _render() {
   list.innerHTML = rows.map(i => `
     <div class="memory-item trash-row" data-source="${_esc(i.source)}" data-id="${_esc(i.id)}" tabindex="0">
       <div style="display:flex;align-items:center;gap:8px;width:100%;flex-wrap:wrap;">
-        <span class="trash-row-icon" aria-hidden="true" style="opacity:0.6;display:inline-flex;">${ICONS[i.source] || ICONS.documents}</span>
+        <span class="trash-row-icon" aria-hidden="true" style="opacity:max(0.6, var(--dim-min));display:inline-flex;">${ICONS[i.source] || ICONS.documents}</span>
         <div style="flex:1;min-width:140px;">
           <div class="memory-item-title" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${_esc(i.title)}</div>
-          <div class="memory-item-meta" style="font-size:calc(10px * var(--font-scale));opacity:0.5;margin-top:2px;">${[i.detail, _when(i.deleted_at), _left(i.deleted_at)].filter(Boolean).map(_esc).join(' · ')}</div>
+          <div class="memory-item-meta" style="font-size:calc(10px * var(--font-scale));opacity:max(0.5, var(--dim-min));margin-top:2px;">${[i.detail, _when(i.deleted_at), _left(i.deleted_at)].filter(Boolean).map(_esc).join(' · ')}</div>
         </div>
         <button type="button" class="memory-toolbar-btn trash-restore" data-trash-act="restore" title="Put it back where it was" style="display:inline-flex;align-items:center;gap:4px;">${ICONS.restore}<span>Restore</span></button>
         <button type="button" class="memory-toolbar-btn danger trash-purge" data-trash-act="purge" title="Delete forever">Delete forever</button>

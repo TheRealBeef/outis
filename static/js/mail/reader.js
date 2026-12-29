@@ -345,7 +345,7 @@ export async function _summarizeEmail(reader, data, btn) {
         ${icon('sparkles', { size: 11 })}
         <span>Summary</span>
       </div>
-      <div class="email-summary-content" style="white-space:normal;display:flex;align-items:center;flex-wrap:wrap;gap:6px;"><span style="opacity:0.65">No AI summary generated.</span><button class="memory-toolbar-btn" data-act="summary-generate" style="font-size:calc(10px * var(--font-scale));margin-left:auto;">Generate now</button></div>`;
+      <div class="email-summary-content" style="white-space:normal;display:flex;align-items:center;flex-wrap:wrap;gap:6px;"><span style="opacity:max(0.65, var(--dim-min))">No AI summary generated.</span><button class="memory-toolbar-btn" data-act="summary-generate" style="font-size:calc(10px * var(--font-scale));margin-left:auto;">Generate now</button></div>`;
     body.insertBefore(prompt, body.firstChild);
     if (btn) {
       btn.classList.add('active');

@@ -67,7 +67,7 @@ None.
 ## Tips & limits
 
 - Custom colors are contrast-checked with the same WCAG AA rules as the built-ins: Colors shows a warning with the worst pairs and their ratios (for example `Text on bg: 1.3:1 (needs 7:1)`) while any pair falls short. It warns, never blocks; code, link and on-accent colors are still derived for readability. The first paint after a reload uses the same code colors.
-- Background effects default off where they would sit behind text (paper, high contrast, terminal, GPT, claude); turn one on in Colors > Background / Effect.
+- Background effects default off where they would sit behind text (paper, high contrast, terminal, GPT, claude); turn one on in Colors > Background / Effect. With reduced motion (system or theme setting) they are a still picture.
 
 ## See also
 

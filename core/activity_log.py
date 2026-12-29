@@ -1,7 +1,7 @@
 """chat-side endings for Running > Activity.
 
 One table (``activity_events``): a helper finished / stopped / failed, a goal met / stopped / ended at a limit,
-a plan done, a research run ended, a project lead run ended. Each ending site calls ``record`` once; it never
+a plan done, a research run ended. Each ending site calls ``record`` once; it never
 raises. Rows ping area ``activity`` through the table's live-feed mapping (src/app/live_events.py).
 Activity lists them beside automation runs; "New" comes from the seen list ``activity`` (src/app/routes/activity.py).
 """

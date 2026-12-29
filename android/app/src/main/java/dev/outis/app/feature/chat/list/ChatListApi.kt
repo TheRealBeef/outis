@@ -17,37 +17,8 @@ import kotlinx.serialization.json.put
 /** A search hit from `/api/search/all` (src/search/search_all.py:30-34). */
 data class ChatHit(val id: String, val title: String, val snippet: String, val detail: String)
 
-/** A project row (src/projects/store.py:513-527); [lead] = its newest lead run (sidebar roles). */
-data class ProjectRow(val id: String, val name: String, val status: String, val chatIds: List<String>, val lastActivity: String?,
-                      val lead: ProjectLeadRow? = null)
-
-/** `lead` of a project row (src/agent/lead/views.py `project_roles`): newest run's id / status / chat, [leads] =
- * every active run (none active: the newest only), workers of those runs. */
-data class ProjectLeadRow(val runId: String, val status: String, val sessionId: String, val workers: List<LeadWorkerRow>,
-                          val leads: List<LeadChatRow> = listOf(LeadChatRow(runId, sessionId, status)))
-
-/** One lead run of a project row (a project may run several leads at once). */
-data class LeadChatRow(val runId: String, val sessionId: String, val status: String, val goal: String = "")
-
-data class LeadWorkerRow(val sessionId: String, val label: String, val name: String, val status: String, val step: Int?,
-                         val runId: String = "")
-
-/** `lead` JSON of a project row, or null. */
-internal fun parseProjectLead(o: JsonObject?): ProjectLeadRow? {
-    if (o == null) return null
-    val sid = o.s("session_id") ?: return null
-    val workers = (o["workers"] as? JsonArray).orEmpty().mapNotNull { it as? JsonObject }.mapNotNull { w ->
-        LeadWorkerRow(w.s("session_id") ?: return@mapNotNull null, w.s("label").orEmpty(), w.s("name").orEmpty(),
-            w.s("status").orEmpty(), w.s("step")?.toIntOrNull(), w.s("run_id").orEmpty())
-    }
-    val runId = o.s("run_id").orEmpty()
-    val status = o.s("status").orEmpty()
-    val leads = (o["leads"] as? JsonArray).orEmpty().mapNotNull { it as? JsonObject }.mapNotNull { l ->
-        LeadChatRow(l.s("run_id").orEmpty(), l.s("session_id")?.takeIf { it.isNotBlank() } ?: return@mapNotNull null,
-            l.s("status").orEmpty(), l.s("goal").orEmpty())
-    }.ifEmpty { listOf(LeadChatRow(runId, sid, status)) }
-    return ProjectLeadRow(runId, status, sid, workers, leads)
-}
+/** A project row (src/projects/store.py:513-527). */
+data class ProjectRow(val id: String, val name: String, val status: String, val chatIds: List<String>, val lastActivity: String?)
 
 /** The chat list's server calls. All shapes are the server's; file:line cites the route. */
 class ChatListApi(private val c: AppContainer) {
@@ -73,7 +44,7 @@ class ChatListApi(private val c: AppContainer) {
     }
 
     /** `PATCH /api/session/{sid}` form `name` (src/chat/routes/sessions.py:645-793). */
-    suspend fun rename(sid: String, name: String) { api.renameSession(sid, name) }
+    suspend fun rename(sid: String, name: String): String? = api.renameSession(sid, name)
 
     /** Same route: `folder=<name>`, or `folder=""` + `clear_folder=true` (static/js/chat/sessions.js:553-558). */
     suspend fun setFolder(sid: String, folder: String?) {
@@ -130,7 +101,6 @@ class ChatListApi(private val c: AppContainer) {
                 status = p.s("status") ?: "active",
                 chatIds = (p["chat_ids"] as? JsonArray).orEmpty().mapNotNull { (it as? JsonPrimitive)?.contentOrNull },
                 lastActivity = p.s("last_activity"),
-                lead = parseProjectLead(p["lead"] as? JsonObject),
             )
         }
     }

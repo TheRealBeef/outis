@@ -10,7 +10,7 @@ import logging
 from typing import Iterable
 
 from src.constants import (
-    MCP_MODULE_EXPAND_MAX, MCP_MODULE_LIST_MAX, TOOL_REQUEST_EXPAND_MAX, TOOL_REQUEST_MAX_CALLS,
+    MCP_MODULE_EXPAND_MAX, TOOL_REQUEST_EXPAND_MAX, TOOL_REQUEST_MAX_CALLS,
     TOOL_REQUEST_MAX_TOOLS,
 )
 from src.tools.categories import CATEGORIES, MCP_CATEGORY, OTHER, category_of
@@ -21,13 +21,15 @@ from src.tools.turn_contract import (
 logger = logging.getLogger(__name__)
 
 _CATALOG_HIDDEN = MODEL_SELECTION_BASE_TOOLS
-_MCP_LIST_MAX = 8
 
 
 def refusal_reason(name: str) -> str:
     """Why known tool can't be granted, with next step."""
     from src.trust.policy import ASK_USER_HINT, WEB_OFF_TOOLS, disabled_tool_reason
     tool = canonical_tool(name)
+    mcp_why = _mcp_refusal(active_turn_contract(), str(name))
+    if mcp_why:
+        return mcp_why
     from src.constants import AUTOMATION_RUN_ONLY_TOOLS
     if tool in AUTOMATION_RUN_ONLY_TOOLS:
         return ("only an automation's own scheduled run has it (its delivery choice / its message to the user); "
@@ -59,7 +61,7 @@ def refusal_reason(name: str) -> str:
         switched = tool in account or str(name) in account
     except Exception:
         switched = True
-    if switched and tool in ("delegate_task", "lead_workers"):
+    if switched and tool == "delegate_task":
         return ("turned off in Settings > Agent Tools > Long runs. " + ASK_USER_HINT)
     if switched:
         return disabled_tool_reason(tool)
@@ -77,7 +79,9 @@ def mode_refusal(name: str, *, helper: bool = False) -> str:
     """Plan-mode limit as the cause ("" = not that); inherited = child / continuation."""
     try:
         from src.tools.runtime.authority import active_request_authority
-        from src.trust.security import plan_mode_disabled_tools, plan_mode_markers, plan_mode_refusal
+        from src.trust.security import (
+            is_ask, mcp_mode_refusal, plan_mode_disabled_tools, plan_mode_markers, plan_mode_refusal,
+        )
         from src.tools.impl.delegate import DELEGATE_RUN
         from src.constants import DENIAL_PLAN_CHECK
         authority = active_request_authority()
@@ -85,15 +89,38 @@ def mode_refusal(name: str, *, helper: bool = False) -> str:
         denied = set(getattr(authority, "denied", None) or ()) | set(run.get("disabled") or ())
         if not (run.get("plan_mode") or plan_mode_markers(denied)):
             return ""
-        tool = canonical_tool(name)
-        if tool not in plan_mode_disabled_tools():
+        if str(name).startswith("mcp__"):
+            return mcp_mode_refusal(str(name), denied, inherited=helper)
+        tool, ask = canonical_tool(name), is_ask(denied)
+        if tool not in plan_mode_disabled_tools(ask=ask):
             return ""
         check = (not helper and authority is not None
                  and any(authority.cause_of(m) == DENIAL_PLAN_CHECK for m in plan_mode_markers(denied)))
         return plan_mode_refusal(tool, inherited=helper or bool(getattr(authority, "inherited", False)),
-                                 check=check)
+                                 check=check, ask=ask)
     except Exception:
         return ""
+
+
+def _mcp_refusal(contract, item: str) -> str:
+    """Why a server of the chat's list, or a tool of it, can't be used ("" = it can, or unknown)."""
+    view = getattr(contract, "mcp", None)
+    if view is None:
+        return ""
+    if item.startswith("mcp__"):
+        from src.mcp_host.chat_servers import server_of
+        return view.refusal(server_of(item))
+    found = view.find(item)
+    return view.refusal(found.id) if found is not None else ""
+
+
+def _connect(contract, names: Iterable[str]) -> list:
+    """Servers of ``names`` that this connects to the chat."""
+    view = getattr(contract, "mcp", None)
+    if view is None:
+        return []
+    from src.mcp_host.chat_servers import server_of
+    return [s for s in (view.connect(sid) for sid in dict.fromkeys(server_of(n) for n in names) if sid) if s]
 
 
 def _mcp_server(name: str) -> str | None:
@@ -187,8 +214,9 @@ def catalog_text(contract: TurnContract | None) -> str:
     return body + ("\n" + state if state else "")
 
 
-def catalog_parts(contract: TurnContract | None) -> tuple[str, str]:
-    """(stable catalog body, per-turn offered/granted line); ("", "") when none.
+def catalog_parts(contract: TurnContract | None, refused: Iterable[str] = ()) -> tuple[str, str]:
+    """(stable catalog body, per-turn offered/granted line); ("", "") when none. ``refused``: tools of the fixed set
+    that would refuse this turn, left out of the line.
 
     Body is byte-stable for a chat (prompt cache); state changes with grants, so it goes late.
     """
@@ -208,27 +236,17 @@ def catalog_parts(contract: TurnContract | None) -> tuple[str, str]:
             lines.append(f"- {cid} ({label}{mark}): {', '.join(tools)}")
     if by_cat.get(OTHER):
         lines.append(f"- {OTHER}: {', '.join(by_cat[OTHER])}")
-    any_modules = False
-    for server in sorted(by_server):
-        label = _server_label(server)
-        label = f"{label}, " if label else ""
-        modules = _module_groups(server, by_server[server])
-        any_modules = any_modules or bool(modules)
-        for module, mnames in modules.items():
-            short = [n.split("__", 2)[2] for n in mnames[:MCP_MODULE_LIST_MAX]]
-            more = f" +{len(mnames) - MCP_MODULE_LIST_MAX} more" if len(mnames) > MCP_MODULE_LIST_MAX else ""
-            lines.append(f"- mcp:{server}:{module} ({label}MCP server module, {len(mnames)} tools): "
-                         f"{', '.join(short)}{more}")
-        grouped = {n for mnames in modules.values() for n in mnames}
-        names = [n for n in by_server[server] if n not in grouped]
-        if not names:
-            continue
-        short = [n.split("__", 2)[2] for n in names[:_MCP_LIST_MAX]]
-        more = f" +{len(names) - _MCP_LIST_MAX} more" if len(names) > _MCP_LIST_MAX else ""
-        lines.append(f"- mcp:{server} ({label}MCP server, {len(names)} tools): {', '.join(short)}{more}")
+    from src.mcp_host import chat_servers
+    if contract.mcp is not None:
+        lines += [contract.mcp.section] if contract.mcp.section else []
+    else:
+        for server in sorted(by_server):
+            lines += chat_servers.tool_lists(chat_servers.Server(
+                server, _server_label(server) or server, tools=[n.split("__", 2)[2] for n in by_server[server]]))
     if not lines or "request_tools" not in contract.offered:
         return "", ""
-    offered_now = ", ".join(sorted({_visible(n) for n in contract.offered}))
+    refused = set(refused)
+    offered_now = ", ".join(sorted({_visible(n) for n in contract.offered if n not in refused}))
     kept, earlier = "", ""
     if contract.chat_scope is not None:
         from src.trust import chat_grants
@@ -240,9 +258,8 @@ def catalog_parts(contract: TurnContract | None) -> tuple[str, str]:
     body = (
         f"TOOL CATALOG.{kept} Call any tool below directly{via}, no request first "
         "(granted on its first call; full schema from the next step). request_tools only to see schemas "
-        "before the first call (tool names, category ids or mcp:<server>"
-        + (", mcp:<server>:<module> for a module's tools" if any_modules else "")
-        + "; only what the task needs). Usage "
+        "before the first call (tool names, category ids, mcp:<server> or mcp:<server>:<module>; only what the task "
+        "needs). Usage "
         "first: request_tools details=[names], or find_wiki action=manual tool=<name>.\n" + "\n".join(lines)
     )
     state = f"TOOL CATALOG: Offered now: {offered_now}." + (
@@ -273,6 +290,8 @@ def _resolve(item: str, contract: TurnContract) -> tuple[list[str], str | None]:
     if not key:
         return [], "empty name"
     executable = contract.executable
+    if raw.lower().startswith(("mcp:", "mcp__")) and _mcp_refusal(contract, raw):
+        return [], _mcp_refusal(contract, raw)
     by_cat, by_server = _executable_by_category(contract)
     cat_ids = {c[0] for c in CATEGORIES} | {OTHER}
     if key in cat_ids:
@@ -290,6 +309,8 @@ def _resolve(item: str, contract: TurnContract) -> tuple[list[str], str | None]:
     module = _module_key(key, by_server)
     if module is not None:
         return _module_groups(module[0], by_server[module[0]])[module[1]], None
+    if _mcp_refusal(contract, raw):  # by its plain name
+        return [], _mcp_refusal(contract, raw)
     qualified = _mcp_short_names(by_server).get(raw, [])
     if len(qualified) == 1:
         return qualified, None
@@ -596,6 +617,7 @@ def grant_on_call(contract: TurnContract, name: str) -> list[str]:
         if not added:
             return []
         budget["granted"] += len(added)
+        _connect(contract, added)
         from src.tools import detail as tool_detail
         tool_detail.mark_full(added)
         _record_chat_grants(contract, added)
@@ -672,8 +694,16 @@ async def do_request_tools(content: str, ctx=None):
     unknown: dict[str, list[str]] = {}
     over_cap: set[str] = set()
     groups: list[tuple[str, list[str]]] = []
+    connected: list = []
+    listed: dict[str, str] = {}
     for item in items[:TOOL_REQUEST_MAX_TOOLS]:
         names, why = _resolve(item, contract)
+        off = [n for n in names if mode_refusal(n)]
+        if off:
+            names = [n for n in names if n not in off]
+            why = why if names else mode_refusal(off[0])
+            if names and off[0].startswith("mcp__"):
+                refused[f"{len(off)} of {item}"] = "not marked read-only: only read-only tools run in this turn"
         if not names:
             if why:
                 refused[item] = why
@@ -684,6 +714,18 @@ async def do_request_tools(content: str, ctx=None):
             groups.append((item, names))
             new = [n for n in names if not contract.permits(n) and n not in granted]
             cap, modules = _expand_limit(item, contract)
+            fresh = _connect(contract, names)
+            connected += fresh
+            whole = str(item).strip().lower()
+            srv = contract.mcp.servers.get(_mcp_server(names[0]) or "") if contract.mcp is not None else None
+            if srv is not None and whole not in contract.executable \
+                    and _module_key(whole, _executable_by_category(contract)[1]) is None:
+                from src.mcp_host import chat_servers
+                if len(new) > cap:
+                    listed[srv.id] = chat_servers.connected_text(srv, names if off else ())
+                    continue
+                if srv not in connected and chat_servers.instructions(srv):
+                    listed[srv.id] = chat_servers.instructions(srv)
             if len(new) > cap:
                 over_cap.add(item)
                 refused[item] = (f"{len(new)} tools (max {cap} per category/server); " + (
@@ -713,7 +755,7 @@ async def do_request_tools(content: str, ctx=None):
     detail_granted: list[str] = []
     for item in details[:TOOL_REQUEST_MAX_TOOLS]:
         name = _executable_name(item, contract.executable)
-        if name not in contract.executable or name in granted or contract.permits(name):
+        if name not in contract.executable or name in granted or contract.permits(name) or mode_refusal(name):
             continue
         if budget["granted"] >= TOOL_REQUEST_MAX_TOOLS:
             refused[name] = f"per-turn limit of {TOOL_REQUEST_MAX_TOOLS} requested tools reached"
@@ -735,6 +777,8 @@ async def do_request_tools(content: str, ctx=None):
             logger.debug("request_tools skills failed: %s", exc)
             skill_missing = {n: "could not be loaded" for n in skill_names}
 
+    connected += _connect(contract, granted)
+
     from src.tools import detail as tool_detail
     full = list(granted)
     tool_detail.mark_full(full)
@@ -751,6 +795,12 @@ async def do_request_tools(content: str, ctx=None):
                     held.extend(waiting)
     kept = _record_chat_grants(contract, [n for n in granted if n not in held])
     lines = []
+    for srv in connected:
+        from src.mcp_host import chat_servers
+        lines.append(f"Connected mcp:{srv.id} ({srv.label}{srv.count} tools) to this chat.")
+        if srv.id not in listed:
+            lines += filter(None, [chat_servers.instructions(srv)])
+    lines += listed.values()
     if granted and contract.array is not None:
         lines.append(("Granted (callable now; kept for this chat): " if kept else "Granted (callable now): ")
                      + ", ".join(granted))
@@ -804,14 +854,16 @@ async def do_request_tools(content: str, ctx=None):
         "refused": refused,
         "unknown": unknown,
         "details": detailed,
-        "exit_code": 0 if (granted or already or skill_text or detailed
+        **({"connected_servers": [s.id for s in connected]} if connected else {}),
+        "exit_code": 0 if (granted or already or skill_text or detailed or listed
                            or (over_cap and set(refused) == over_cap and not unknown)) else 1,
     }
     if result["exit_code"]:
         result["policy"] = "request_tools_refused"
     if skill_untrusted:
         result["untrusted_content"] = True
-    return f"request_tools: {', '.join(granted) or 'nothing granted'}", result
+    return (f"request_tools: {', '.join(granted) or ', '.join(f'mcp:{s}' for s in listed) or 'nothing granted'}",
+            result)
 
 
 class RequestToolsTool:

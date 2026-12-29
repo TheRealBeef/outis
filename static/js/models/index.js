@@ -433,7 +433,7 @@ export async function refreshModels(force = false, opts = {}) {
         if (allHidden.length > 0) {
           const showMoreBtn = document.createElement('div');
           showMoreBtn.className = 'models-show-all-btn';
-          showMoreBtn.style.cssText = 'text-align:center;padding:6px;opacity:0.5;cursor:pointer;font-size:0.82em;';
+          showMoreBtn.style.cssText = 'text-align:center;padding:6px;opacity:max(0.5, var(--dim-min));cursor:pointer;font-size:0.82em;';
           showMoreBtn.textContent = `Show ${allHidden.length} more model${allHidden.length === 1 ? '' : 's'}`;
           showMoreBtn._target = target;
           showMoreBtn.addEventListener('click', () => {

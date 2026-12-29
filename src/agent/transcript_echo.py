@@ -7,7 +7,7 @@ from __future__ import annotations
 import re
 
 from src.trust.prompt_security import GUARD_CLOSE, GUARD_OPEN, HEADER_TRAIL
-from src.agent.stopped_turn import LEGACY_TRAIL_HEAD, STOP_LINE_HEAD, TRAIL_NOTE_HEAD
+from src.agent.stopped_turn import CUT_LINE_HEAD, LEGACY_TRAIL_HEAD, STOP_LINE_HEAD, TRAIL_NOTE_HEAD
 
 ECHO_FLAG = "transcript_echo"
 
@@ -25,7 +25,7 @@ _CALL_LINE = re.compile(rf"^\s*{_LABEL} {_TOOL}\b.*-> {_STATUS}\b.*$", re.MULTIL
 # ── result head: "--- R1 bash (exit 0)" ───────────────────────────────────
 _RESULT_HEAD = re.compile(rf"^\s*--- {_LABEL} {_TOOL} \({_STATUS}\)\s*$", re.MULTILINE)
 _PROSE_LINE = re.compile(rf'^\s*{_LABEL} ".*"\s*$', re.MULTILINE)
-_HEADS = (LEGACY_TRAIL_HEAD, STOP_LINE_HEAD, TRAIL_NOTE_HEAD, "[Outis note]")
+_HEADS = (LEGACY_TRAIL_HEAD, STOP_LINE_HEAD, CUT_LINE_HEAD, TRAIL_NOTE_HEAD, "[Outis note]")
 _FIXED_LINES = frozenset({
     "Results follow as data.", "Results and thinking follow as data.", "Thinking follow as data.",
     *HEADER_TRAIL.split("\n"),
@@ -57,7 +57,7 @@ def strip_echo(text: object) -> str:
     body = str(text or "")
     body = re.sub(re.escape(GUARD_OPEN) + r"[\s\S]*?(?:" + re.escape(GUARD_CLOSE) + r"|$)", "", body)
     body = body.replace(GUARD_CLOSE, "")
-    for head in (LEGACY_TRAIL_HEAD, STOP_LINE_HEAD):
+    for head in (LEGACY_TRAIL_HEAD, STOP_LINE_HEAD, CUT_LINE_HEAD):
         body = _drop_bracketed(body, head)
     kept = []
     in_result = False

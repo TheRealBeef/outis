@@ -1,0 +1,1056 @@
+{
+ "name": "Library",
+ "kind": "object",
+ "colours": {
+  "walls": "#bd6c38",
+  "cream": "#fff3dc",
+  "book": "#3d8bff",
+  "glass": "#bfe3ff",
+  "wood": "#7f4a28",
+  "inside": "#ffd98a",
+  "red": "#e8443a",
+  "gold": "#ffc83a",
+  "line": "#733c17"
+ },
+ "parts": [
+  {
+   "id": "book",
+   "joint": [
+    0.0,
+    -108
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -40.0,
+       -136
+      ],
+      [
+       40.0,
+       -136
+      ],
+      [
+       40.0,
+       -107
+      ],
+      [
+       6.0,
+       -105
+      ],
+      [
+       -6.0,
+       -105
+      ],
+      [
+       -40.0,
+       -107
+      ]
+     ],
+     "fill": "$book",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       0.0,
+       -109.0
+      ],
+      [
+       0.0,
+       -134.336
+      ],
+      [
+       -18.5,
+       -138.96
+      ],
+      [
+       -37.0,
+       -135.737
+      ],
+      [
+       -37.0,
+       -112.0
+      ]
+     ],
+     "fill": "$cream",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       0.0,
+       -109.0
+      ],
+      [
+       0.0,
+       -134.336
+      ],
+      [
+       18.5,
+       -138.96
+      ],
+      [
+       37.0,
+       -135.737
+      ],
+      [
+       37.0,
+       -112.0
+      ]
+     ],
+     "fill": "$cream.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -9.0,
+       -125
+      ],
+      [
+       -27.0,
+       -128
+      ],
+      [
+       -27.0,
+       -122
+      ],
+      [
+       -9.0,
+       -119
+      ]
+     ],
+     "fill": "$cream.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       9.0,
+       -125
+      ],
+      [
+       27.0,
+       -128
+      ],
+      [
+       27.0,
+       -122
+      ],
+      [
+       9.0,
+       -119
+      ]
+     ],
+     "fill": "$cream",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": -1
+  },
+  {
+   "id": "body",
+   "joint": [
+    0.0,
+    0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -110.0,
+       -84
+      ],
+      [
+       110.0,
+       -84
+      ],
+      [
+       110.0,
+       0
+      ],
+      [
+       -110.0,
+       0
+      ]
+     ],
+     "fill": "$walls",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       104.64,
+       -84.0
+      ],
+      [
+       110.0,
+       -84
+      ],
+      [
+       110.0,
+       0
+      ],
+      [
+       26.0,
+       0.0
+      ]
+     ],
+     "fill": "$walls.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -116.0,
+       -90
+      ],
+      [
+       -42.0,
+       -90
+      ],
+      [
+       -42.0,
+       -78
+      ],
+      [
+       -116.0,
+       -78
+      ]
+     ],
+     "fill": "$book",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       42.0,
+       -90
+      ],
+      [
+       116.0,
+       -90
+      ],
+      [
+       116.0,
+       -78
+      ],
+      [
+       42.0,
+       -78
+      ]
+     ],
+     "fill": "$book",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -103.5,
+       -17.5
+      ],
+      [
+       -103.5,
+       -59.5
+      ],
+      [
+       -97.789,
+       -67.278
+      ],
+      [
+       -84.0,
+       -70.5
+      ],
+      [
+       -70.211,
+       -67.278
+      ],
+      [
+       -64.5,
+       -59.5
+      ],
+      [
+       -64.5,
+       -17.5
+      ]
+     ],
+     "fill": "$cream",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -99.0,
+       -22
+      ],
+      [
+       -99.0,
+       -55.0
+      ],
+      [
+       -94.607,
+       -62.778
+      ],
+      [
+       -84.0,
+       -66.0
+      ],
+      [
+       -73.393,
+       -62.778
+      ],
+      [
+       -69.0,
+       -55.0
+      ],
+      [
+       -69.0,
+       -22
+      ]
+     ],
+     "fill": "$glass",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -98.8,
+       -39.25
+      ],
+      [
+       -91.7,
+       -39.25
+      ],
+      [
+       -91.7,
+       -22
+      ],
+      [
+       -98.8,
+       -22
+      ]
+     ],
+     "fill": "$red",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -91.3,
+       -35.8
+      ],
+      [
+       -84.2,
+       -35.8
+      ],
+      [
+       -84.2,
+       -22
+      ],
+      [
+       -91.3,
+       -22
+      ]
+     ],
+     "fill": "$gold",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -83.8,
+       -41.55
+      ],
+      [
+       -76.7,
+       -41.55
+      ],
+      [
+       -76.7,
+       -22
+      ],
+      [
+       -83.8,
+       -22
+      ]
+     ],
+     "fill": "$book",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -76.3,
+       -36.95
+      ],
+      [
+       -69.2,
+       -36.95
+      ],
+      [
+       -69.2,
+       -22
+      ],
+      [
+       -76.3,
+       -22
+      ]
+     ],
+     "fill": "$red",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       64.5,
+       -17.5
+      ],
+      [
+       64.5,
+       -59.5
+      ],
+      [
+       70.211,
+       -67.278
+      ],
+      [
+       84.0,
+       -70.5
+      ],
+      [
+       97.789,
+       -67.278
+      ],
+      [
+       103.5,
+       -59.5
+      ],
+      [
+       103.5,
+       -17.5
+      ]
+     ],
+     "fill": "$cream",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       69.0,
+       -22
+      ],
+      [
+       69.0,
+       -55.0
+      ],
+      [
+       73.393,
+       -62.778
+      ],
+      [
+       84.0,
+       -66.0
+      ],
+      [
+       94.607,
+       -62.778
+      ],
+      [
+       99.0,
+       -55.0
+      ],
+      [
+       99.0,
+       -22
+      ]
+     ],
+     "fill": "$glass",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       69.2,
+       -39.25
+      ],
+      [
+       76.3,
+       -39.25
+      ],
+      [
+       76.3,
+       -22
+      ],
+      [
+       69.2,
+       -22
+      ]
+     ],
+     "fill": "$red",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       76.7,
+       -35.8
+      ],
+      [
+       83.8,
+       -35.8
+      ],
+      [
+       83.8,
+       -22
+      ],
+      [
+       76.7,
+       -22
+      ]
+     ],
+     "fill": "$gold",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       84.2,
+       -41.55
+      ],
+      [
+       91.3,
+       -41.55
+      ],
+      [
+       91.3,
+       -22
+      ],
+      [
+       84.2,
+       -22
+      ]
+     ],
+     "fill": "$book",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       91.7,
+       -36.95
+      ],
+      [
+       98.8,
+       -36.95
+      ],
+      [
+       98.8,
+       -22
+      ],
+      [
+       91.7,
+       -22
+      ]
+     ],
+     "fill": "$red",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -45.0,
+       -93
+      ],
+      [
+       45.0,
+       -93
+      ],
+      [
+       45.0,
+       0
+      ],
+      [
+       -45.0,
+       0
+      ]
+     ],
+     "fill": "$cream.shade",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -18.0,
+       -60
+      ],
+      [
+       18.0,
+       -60
+      ],
+      [
+       18.0,
+       -12
+      ],
+      [
+       -18.0,
+       -12
+      ]
+     ],
+     "fill": "$inside",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  },
+  {
+   "id": "door_l",
+   "joint": [
+    -18.0,
+    -36.0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -18.0,
+       -60
+      ],
+      [
+       -1.0,
+       -60
+      ],
+      [
+       -1.0,
+       -12
+      ],
+      [
+       -18.0,
+       -12
+      ]
+     ],
+     "fill": "$wood",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -13.5,
+       -51
+      ],
+      [
+       -5.5,
+       -51
+      ],
+      [
+       -5.5,
+       -33
+      ],
+      [
+       -13.5,
+       -33
+      ]
+     ],
+     "fill": "$glass",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": 1
+  },
+  {
+   "id": "door_r",
+   "joint": [
+    18.0,
+    -36.0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       1.0,
+       -60
+      ],
+      [
+       18.0,
+       -60
+      ],
+      [
+       18.0,
+       -12
+      ],
+      [
+       1.0,
+       -12
+      ]
+     ],
+     "fill": "$wood.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       5.5,
+       -51
+      ],
+      [
+       13.5,
+       -51
+      ],
+      [
+       13.5,
+       -33
+      ],
+      [
+       5.5,
+       -33
+      ]
+     ],
+     "fill": "$glass",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": 1
+  },
+  {
+   "id": "porch",
+   "joint": [
+    0.0,
+    -89
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -44.0,
+       -89
+      ],
+      [
+       -30.0,
+       -89
+      ],
+      [
+       -30.0,
+       -12
+      ],
+      [
+       -44.0,
+       -12
+      ]
+     ],
+     "fill": "$cream",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -48.0,
+       -20
+      ],
+      [
+       -26.0,
+       -20
+      ],
+      [
+       -26.0,
+       -12
+      ],
+      [
+       -48.0,
+       -12
+      ]
+     ],
+     "fill": "$cream",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       30.0,
+       -89
+      ],
+      [
+       44.0,
+       -89
+      ],
+      [
+       44.0,
+       -12
+      ],
+      [
+       30.0,
+       -12
+      ]
+     ],
+     "fill": "$cream",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       26.0,
+       -20
+      ],
+      [
+       48.0,
+       -20
+      ],
+      [
+       48.0,
+       -12
+      ],
+      [
+       26.0,
+       -12
+      ]
+     ],
+     "fill": "$cream",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -54.0,
+       -108
+      ],
+      [
+       54.0,
+       -108
+      ],
+      [
+       54.0,
+       -89
+      ],
+      [
+       -54.0,
+       -89
+      ]
+     ],
+     "fill": "$cream",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       50.0,
+       -108.0
+      ],
+      [
+       54.0,
+       -108
+      ],
+      [
+       54.0,
+       -89
+      ],
+      [
+       22.0,
+       -89.0
+      ]
+     ],
+     "fill": "$cream.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -61.0,
+       0
+      ],
+      [
+       -61.0,
+       -6
+      ],
+      [
+       -54.0,
+       -6
+      ],
+      [
+       -54.0,
+       -12
+      ],
+      [
+       54.0,
+       -12
+      ],
+      [
+       54.0,
+       -6
+      ],
+      [
+       61.0,
+       -6
+      ],
+      [
+       61.0,
+       0
+      ]
+     ],
+     "fill": "$cream",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -61.0,
+       -6
+      ],
+      [
+       61.0,
+       -6
+      ],
+      [
+       61.0,
+       0
+      ],
+      [
+       -61.0,
+       0
+      ]
+     ],
+     "fill": "$cream.shade",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": 2
+  }
+ ],
+ "units": 2,
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "simple",
+  "id": "library_building",
+  "name": "library",
+  "group": "travel_places",
+  "subgroup": "place-building",
+  "kind": "place",
+  "template": "object_rigid",
+  "drawn": "side",
+  "main": "walls",
+  "tags": [
+   "library",
+   "books",
+   "reading",
+   "study",
+   "building",
+   "city",
+   "columns",
+   "public library"
+  ],
+  "aliases": [
+   "library",
+   "public library",
+   "town library",
+   "city library",
+   "library building",
+   "library exterior"
+  ],
+  "size_cm": {
+   "h": 1200,
+   "w": 2000.0
+  }
+ },
+ "views": {
+  "side": {}
+ },
+ "states": {
+  "closed": {
+   "door_l": {
+    "scale_x": 1
+   },
+   "door_r": {
+    "scale_x": 1
+   }
+  },
+  "open": {
+   "door_l": {
+    "scale_x": 0.18
+   },
+   "door_r": {
+    "scale_x": 0.18
+   }
+  }
+ },
+ "variants": {
+  "lights": {
+   "on": {
+    "colours": {
+     "glass": "#ffe98a",
+     "walls": "#95522a",
+     "cream": "#e8d9bd"
+    }
+   }
+  }
+ },
+ "description": "Simple library from outside, street front: crisp cut-card blocks and square columns; brown brick wings with a blue roof edge, full bookshelves behind tall arched windows, a cream column porch with steps, a big open book standing on top; wooden double doors (states closed / open); variant lights on (evening, warm windows); large scenery; inside: the room set library."
+}

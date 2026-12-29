@@ -1,0 +1,434 @@
+{
+ "name": "Safety pin",
+ "kind": "object",
+ "colours": {
+  "metal": "#b8c4d2",
+  "cap": "#9fb0c4",
+  "line": "#465264"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    -63.32,
+    -30.56
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       41.78,
+       -159.87
+      ],
+      [
+       50.26,
+       -150.01
+      ],
+      [
+       -67.67,
+       -48.58
+      ],
+      [
+       -82.56,
+       -52.93
+      ]
+     ],
+     "fill": "$metal.shade",
+     "smooth": false
+    }
+   ],
+   "std": "body",
+   "z": 0
+  },
+  {
+   "id": "pin",
+   "joint": [
+    -63.32,
+    -30.56
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -54.07,
+       0.0
+      ],
+      [
+       -78.39,
+       -2.41
+      ],
+      [
+       -93.88,
+       -21.31
+      ],
+      [
+       -91.47,
+       -45.63
+      ],
+      [
+       -72.57,
+       -61.12
+      ],
+      [
+       -48.25,
+       -58.71
+      ],
+      [
+       -32.76,
+       -39.81
+      ],
+      [
+       -33.36,
+       -33.79
+      ],
+      [
+       54.67,
+       -105.94
+      ],
+      [
+       85.64,
+       -123.94
+      ],
+      [
+       86.63,
+       -122.73
+      ],
+      [
+       62.91,
+       -95.89
+      ]
+     ],
+     "fill": "$metal",
+     "smooth": false,
+     "holes": [
+      [
+       [
+        -58.15,
+        -13.47
+       ],
+       [
+        -71.75,
+        -14.81
+       ],
+       [
+        -80.41,
+        -25.39
+       ],
+       [
+        -79.07,
+        -38.99
+       ],
+       [
+        -68.49,
+        -47.65
+       ],
+       [
+        -54.89,
+        -46.31
+       ],
+       [
+        -46.23,
+        -35.73
+       ],
+       [
+        -47.57,
+        -22.13
+       ]
+      ]
+     ]
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -52.75,
+       -8.2
+      ],
+      [
+       50.58,
+       -92.89
+      ],
+      [
+       53.11,
+       -89.8
+      ],
+      [
+       -50.21,
+       -5.1
+      ]
+     ],
+     "fill": "$metal.shade",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": 1
+  },
+  {
+   "id": "clasp",
+   "joint": [
+    62.31,
+    -135.98
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       6.11,
+       -134.51
+      ],
+      [
+       5.29,
+       -136.0
+      ],
+      [
+       5.41,
+       -137.41
+      ],
+      [
+       6.48,
+       -138.73
+      ],
+      [
+       38.01,
+       -165.19
+      ],
+      [
+       40.16,
+       -166.61
+      ],
+      [
+       42.51,
+       -167.44
+      ],
+      [
+       45.08,
+       -167.69
+      ],
+      [
+       66.01,
+       -167.32
+      ],
+      [
+       68.53,
+       -166.93
+      ],
+      [
+       70.71,
+       -165.88
+      ],
+      [
+       72.59,
+       -164.18
+      ],
+      [
+       91.87,
+       -141.2
+      ],
+      [
+       93.22,
+       -139.06
+      ],
+      [
+       93.88,
+       -136.72
+      ],
+      [
+       93.82,
+       -134.18
+      ],
+      [
+       90.55,
+       -113.5
+      ],
+      [
+       89.86,
+       -111.02
+      ],
+      [
+       88.63,
+       -108.84
+      ],
+      [
+       86.86,
+       -106.97
+      ],
+      [
+       69.88,
+       -92.73
+      ],
+      [
+       67.9,
+       -91.64
+      ],
+      [
+       66.01,
+       -91.8
+      ],
+      [
+       64.25,
+       -93.22
+      ],
+      [
+       35.64,
+       -127.31
+      ],
+      [
+       34.76,
+       -128.02
+      ],
+      [
+       33.82,
+       -128.1
+      ],
+      [
+       32.83,
+       -127.55
+      ],
+      [
+       22.87,
+       -119.2
+      ],
+      [
+       21.38,
+       -118.38
+      ],
+      [
+       19.97,
+       -118.5
+      ],
+      [
+       18.64,
+       -119.57
+      ]
+     ],
+     "fill": "$cap",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       56.52,
+       -123.17
+      ],
+      [
+       78.89,
+       -154.34
+      ],
+      [
+       92.81,
+       -137.75
+      ],
+      [
+       88.78,
+       -110.54
+      ],
+      [
+       67.0,
+       -92.27
+      ]
+     ],
+     "fill": "$cap.shade",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": 3
+  },
+  {
+   "id": "grip",
+   "joint": [
+    -13.89,
+    -104.67
+   ],
+   "shapes": [],
+   "parent": "body",
+   "z": 4
+  }
+ ],
+ "units": 2,
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "simple",
+  "size_cm": {
+   "h": 3.4,
+   "w": 3.8,
+   "d": 0.4
+  },
+  "id": "safety_pin",
+  "name": "safety pin",
+  "emoji": "1F9F7",
+  "group": "objects",
+  "subgroup": "household",
+  "tags": [
+   "safety pin",
+   "pin",
+   "fastener",
+   "clasp",
+   "sewing",
+   "diaper pin",
+   "nappy pin",
+   "wire",
+   "punk"
+  ],
+  "kind": "object",
+  "template": "object_rigid",
+  "drawn": "side",
+  "main": "metal",
+  "tier": 2,
+  "aliases": [
+   "nappy pin",
+   "diaper pin"
+  ],
+  "wear": {
+   "part": "hand_r",
+   "point": "centre",
+   "fit": "held",
+   "self": "grip"
+  }
+ },
+ "views": {
+  "side": {}
+ },
+ "states": {
+  "closed": {
+   "pin": {
+    "rotate": 0
+   }
+  },
+  "open": {
+   "pin": {
+    "rotate": 28
+   }
+  }
+ },
+ "variants": {
+  "colour": {
+   "blue": {
+    "colours": {
+     "cap": "#3d8bff"
+    }
+   },
+   "pink": {
+    "colours": {
+     "cap": "#ff8fa3"
+    }
+   },
+   "yellow": {
+    "colours": {
+     "cap": "#ffd23f"
+    }
+   }
+  }
+ },
+ "description": "Simple steel safety pin, flat side to the viewer, leaning at 40 degrees with the coil on the ground and the clasp up and right: straight-cut wire, a faceted coil and a block clasp with one chord shade. States closed (the tip under the clasp) / open (the sharp arm swung out about the coil). Colour variants blue, pink and yellow give it a coloured clasp (nappy pin). Own motion shake. Holdable: attach {\"to\": \"<person>\"} puts it in the hand (asset.wear: its drawing-less grip part on the hand_r centre, fit held (its real size against the holder's); attach keys given override it: part hand_l, fit, behind ...); front view on a front-facing person. Standalone it keeps its own drawing."
+}

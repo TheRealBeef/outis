@@ -2,7 +2,7 @@
 
 The one writer of ``sessions.archived`` / ``archived_at`` for archive and restore; Trash and project
 archive set their own fields and call ``park`` / ``unpark``. Core paths reach it through hooks
-(``session.archived``, ``session.unarchived``, ``session.deleting``; src/app/core_hooks.py).
+(``session.archived``, ``session.unarchived``, ``session.ending``; src/app/core_hooks.py).
 
 Park = an archived / trashed chat's work is held, not dropped: turn and helpers stop, plan check ends,
 wakeups pause for the lifecycle reason, goal and queue items wait (runners see the hold reason).
@@ -197,15 +197,15 @@ def _stop_turn(sid: str) -> None:
     except RuntimeError:
         here = None
     if loop is not None and loop is not here and loop.is_running():
-        loop.call_soon_threadsafe(runs.stop, sid, rid)
+        loop.call_soon_threadsafe(lambda: runs.stop(sid, rid, by_user=False))
     else:
-        runs.stop(sid, rid)
+        runs.stop(sid, rid, by_user=False)
 
 
 def _changed(owner: Any, sid: str) -> None:
     try:
         from src.app import status
-        status.changed(owner, session_id=sid)
+        status.changed(owner, session_id=sid, what="chat_list")
     except Exception:
         logger.debug("lifecycle: status ping for %s failed", sid, exc_info=True)
 
@@ -213,7 +213,10 @@ def _changed(owner: Any, sid: str) -> None:
 def park(sid: str, owner: Any = None, *, why: str = C.CHAT_ARCHIVED_REASON, stop_turn: bool = True,
          stop_goal: bool = False) -> None:
     """Hold the chat's work (archive, Trash, project archive). ``stop_goal`` (Trash): the goal ends too;
-    wakeups and queue stay held so a Trash restore keeps scheduled work. Idempotent; never raises."""
+    otherwise it is paused until Resume. Wakeups and queue stay held so a Trash restore keeps scheduled work. Idempotent; never raises."""
+    if not stop_goal:
+        from src.agent import autonomy
+        _guard("goal pause", autonomy.park_goal, sid, owner, why)
     if stop_turn:
         _guard("turn stop", _stop_turn, sid)
 
@@ -238,6 +241,12 @@ def park(sid: str, owner: Any = None, *, why: str = C.CHAT_ARCHIVED_REASON, stop
     if stop_goal:
         _guard("goal stop", _goal)
     _guard("wakeups pause", _wakeups)
+
+    def _notices():
+        from src.notify import notifications
+        return notifications.settle(owner or _chat_owner(sid), sid, chat=True)
+
+    _guard("notices settle", _notices)
     _changed(owner, sid)
 
 
@@ -255,7 +264,7 @@ def unpark(sid: str, owner: Any = None, *, since: Optional[datetime] = None) -> 
     approval cards skip it).
     Idempotent; never raises."""
     reasons = [r for r in C.LIFECYCLE_HOLD_REASONS
-               if r != C.PROJECT_ARCHIVED_REASON or _project_active(sid, owner)]
+               if r not in (C.PROJECT_ARCHIVED_REASON, C.PROJECT_TRASHED_REASON) or _project_active(sid, owner)]
 
     def _wakeups():
         from src.agent import wakeups
@@ -298,23 +307,6 @@ def _chat_owner(sid: str) -> Optional[str]:
         db.close()
 
 
-def _end_lead_work(sid: str) -> None:
-    """A purged lead chat ends its active run (workers stop); a purged worker chat stops its worker."""
-    from core.database import LeadRun, LeadWorker
-    from src.agent import lead
-    db = _db()
-    try:
-        runs = [r[0] for r in db.query(LeadRun.id).filter(LeadRun.session_id == sid, LeadRun.status == "active")]
-        workers = [r[0] for r in db.query(LeadWorker.id).filter(LeadWorker.session_id == sid,
-                                                                 LeadWorker.status.in_(lead.LIVE))]
-    finally:
-        db.close()
-    for run_id in runs:
-        lead.end_run(run_id, "stopped", C.PURGED_CHAT_REASON, by="server", report=False)
-    for wid in workers:
-        lead.stop_worker(wid, by="server", reason=C.PURGED_CHAT_REASON)
-
-
 def _discard_rows(sid: str) -> None:
     """Waiting drafts and page rewrites of the chat end discarded (no chat left to answer them)."""
     import time
@@ -339,13 +331,13 @@ def _kill_jobs(sid: str, owner: Optional[str]) -> None:
             autonomy.stop_job(sid, owner, job["id"])
 
 
-def on_purge(sid: str, _db_session=None) -> None:
-    """``session.deleting`` (before the delete): the chat's work ends for good. Lead run / worker ended, goal
+def on_purge(sid: str) -> None:
+    """``session.ending`` (before the delete): the chat's work ends for good: goal
     stopped, open question cards closed, open plans dropped (the plan note stays as history, status Dropped),
     waiting drafts and page rewrites discarded, running shell jobs killed, memories from it keep its title,
     its chat-only targets go to the memory Trash. Helpers and wakeups:
     ``autonomy.forget_session`` (same hook); tool approvals: ``session.deleted``; rows with a session foreign
-    key (goals, queue items, wakeups, helpers, plans, lead rows, bg job rows) go with the chat. Never raises."""
+    key (goals, queue items, wakeups, helpers, plans, bg job rows) go with the chat. Never raises."""
     sid = str(sid)
     owner = _guard("owner lookup", _chat_owner, sid)
 
@@ -361,7 +353,6 @@ def on_purge(sid: str, _db_session=None) -> None:
         from src.plans import store as plans_store
         return plans_store.drop_for_chat(sid, reason=C.PURGED_CHAT_REASON)
 
-    _guard("lead work end", _end_lead_work, sid)
     _guard("goal stop", _goal)
     _guard("question cards close", _questions)
     _guard("plan drop", _plans)
@@ -439,41 +430,8 @@ def remove_chat_knowledge(owner: Optional[str], sid: str) -> Dict[str, int]:
     return {"memories": gone, "skills": binned}
 
 
-def end_project_lead(pid: str, reason: str) -> int:
-    """The project's active lead run ends, silently (Trash / purge): workers stop, no report. Never raises."""
-    def _end():
-        from core.database import LeadRun
-        from src.agent import lead
-        db = _db()
-        try:
-            runs = [r[0] for r in db.query(LeadRun.id).filter(LeadRun.project_id == pid,
-                                                                LeadRun.status == "active")]
-        finally:
-            db.close()
-        for run_id in runs:
-            lead.end_run(run_id, "stopped", reason, by="server", report=False)
-        return len(runs)
-
-    return _guard("project lead end", _end) or 0
-
-
-def lead_project(sid: str) -> Optional[Dict[str, Any]]:
-    """{id, name, chats} of the project whose lead chat ``sid`` is (any run, ended too), else None."""
-    from core.database import LeadRun, Project, ProjectChat
-    db = _db()
-    try:
-        hit = (db.query(Project.id, Project.name).join(LeadRun, LeadRun.project_id == Project.id)
-               .filter(LeadRun.session_id == str(sid)).first())
-        if hit is None:
-            return None
-        n = db.query(ProjectChat.session_id).filter(ProjectChat.project_id == hit[0]).count()
-        return {"id": hit[0], "name": hit[1] or "Project", "chats": int(n)}
-    finally:
-        db.close()
-
-
 def on_project_purge(owner: Optional[str], pid: str) -> None:
-    """Project purge, before its chats go: its active lead run ends (silently), its open question cards close,
+    """Project purge, before its chats go: its open question cards close,
     its Activity events and notification entries go."""
     def _questions():
         from src.questions import store as questions
@@ -492,7 +450,6 @@ def on_project_purge(owner: Optional[str], pid: str) -> None:
         from src.integrations import forge_issues_sync
         return forge_issues_sync.forget_project(pid)
 
-    end_project_lead(pid, C.PURGED_PROJECT_REASON)
     _guard("project question cards close", _questions)
     _guard("project issue links", _issue_links)
     _guard("project activity events", _activity)

@@ -1,0 +1,470 @@
+{
+ "name": "Reading table",
+ "kind": "object",
+ "colours": {
+  "wood": "#bf7f43",
+  "chair": "#b5433b",
+  "shade": "#33955c",
+  "brass": "#d9aa3c",
+  "page": "#fbf6ea",
+  "red": "#d9483b",
+  "blue": "#3f86e0",
+  "glow": "#ffeb9c",
+  "line": "#5a3f28"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0.0,
+    0.0
+   ],
+   "shapes": [
+    {
+     "shape": "rect",
+     "x": -102.2,
+     "y": -90,
+     "w": 13,
+     "h": 78.5,
+     "r": 0.78,
+     "fill": "$wood.shade"
+    },
+    {
+     "shape": "rect",
+     "x": 89.2,
+     "y": -90,
+     "w": 13,
+     "h": 78.5,
+     "r": 0.78,
+     "fill": "$wood.shade"
+    },
+    {
+     "shape": "rect",
+     "x": -121.0,
+     "y": -90,
+     "w": 13,
+     "h": 90,
+     "r": 0.78,
+     "fill": "$wood"
+    },
+    {
+     "shape": "rect",
+     "x": 108.0,
+     "y": -90,
+     "w": 13,
+     "h": 90,
+     "r": 0.78,
+     "fill": "$wood"
+    },
+    {
+     "shape": "rect",
+     "x": -117.0,
+     "y": -90,
+     "w": 234,
+     "h": 18,
+     "r": 1.08,
+     "fill": "$wood.shade"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -126.0,
+       -100
+      ],
+      [
+       126.0,
+       -100
+      ],
+      [
+       112.2,
+       -123
+      ],
+      [
+       -112.2,
+       -123
+      ]
+     ],
+     "fill": "$wood",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -33,
+       -103
+      ],
+      [
+       0,
+       -104
+      ],
+      [
+       0,
+       -117
+      ],
+      [
+       -27,
+       -116
+      ]
+     ],
+     "fill": "$page",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       0,
+       -104
+      ],
+      [
+       33,
+       -103
+      ],
+      [
+       27,
+       -116
+      ],
+      [
+       0,
+       -117
+      ]
+     ],
+     "fill": "$page.shade",
+     "smooth": false
+    },
+    {
+     "shape": "rect",
+     "x": 71.72,
+     "y": -115,
+     "w": 38,
+     "h": 10,
+     "r": 0.6,
+     "fill": "$blue"
+    },
+    {
+     "shape": "rect",
+     "x": 75.72,
+     "y": -125,
+     "w": 34,
+     "h": 10,
+     "r": 0.6,
+     "fill": "$red"
+    },
+    {
+     "shape": "rect",
+     "x": -88.6,
+     "y": -115.2,
+     "w": 26,
+     "h": 6,
+     "r": 0.36,
+     "fill": "$brass"
+    },
+    {
+     "shape": "rect",
+     "x": -78.1,
+     "y": -151.2,
+     "w": 5,
+     "h": 38,
+     "r": 0.3,
+     "fill": "$brass"
+    },
+    {
+     "shape": "rect",
+     "x": -97.6,
+     "y": -146.2,
+     "w": 44,
+     "h": 6,
+     "r": 0.36,
+     "fill": "$glow"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -94.6,
+       -165.2
+      ],
+      [
+       -56.599999999999994,
+       -165.2
+      ],
+      [
+       -47.599999999999994,
+       -144.2
+      ],
+      [
+       -103.6,
+       -144.2
+      ]
+     ],
+     "fill": "$shade",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -69.6,
+       -165.2
+      ],
+      [
+       -56.599999999999994,
+       -165.2
+      ],
+      [
+       -47.599999999999994,
+       -144.2
+      ],
+      [
+       -61.599999999999994,
+       -144.2
+      ]
+     ],
+     "fill": "$shade.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": 37.400000000000006,
+     "y": -115.2,
+     "w": 26,
+     "h": 6,
+     "r": 0.36,
+     "fill": "$brass"
+    },
+    {
+     "shape": "rect",
+     "x": 47.900000000000006,
+     "y": -151.2,
+     "w": 5,
+     "h": 38,
+     "r": 0.3,
+     "fill": "$brass"
+    },
+    {
+     "shape": "rect",
+     "x": 28.400000000000006,
+     "y": -146.2,
+     "w": 44,
+     "h": 6,
+     "r": 0.36,
+     "fill": "$glow"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       31.400000000000006,
+       -165.2
+      ],
+      [
+       69.4,
+       -165.2
+      ],
+      [
+       78.4,
+       -144.2
+      ],
+      [
+       22.400000000000006,
+       -144.2
+      ]
+     ],
+     "fill": "$shade",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       56.400000000000006,
+       -165.2
+      ],
+      [
+       69.4,
+       -165.2
+      ],
+      [
+       78.4,
+       -144.2
+      ],
+      [
+       64.4,
+       -144.2
+      ]
+     ],
+     "fill": "$shade.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -126.0,
+     "y": -100,
+     "w": 252,
+     "h": 10,
+     "r": 0.6,
+     "fill": "$wood"
+    },
+    {
+     "shape": "rect",
+     "x": -80.44,
+     "y": -72.0,
+     "w": 8,
+     "h": 72.0,
+     "r": 0.48,
+     "fill": "$wood.shade"
+    },
+    {
+     "shape": "rect",
+     "x": -38.44,
+     "y": -72.0,
+     "w": 8,
+     "h": 72.0,
+     "r": 0.48,
+     "fill": "$wood.shade"
+    },
+    {
+     "shape": "rect",
+     "x": -83.44,
+     "y": -52.0,
+     "w": 56,
+     "h": 9,
+     "r": 0.54,
+     "fill": "$chair.shade"
+    },
+    {
+     "shape": "rect",
+     "x": -83.44,
+     "y": -92.0,
+     "w": 56,
+     "h": 30,
+     "r": 1.8,
+     "fill": "$chair"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -27.44,
+       -72.25
+      ],
+      [
+       -27.44,
+       -62.0
+      ],
+      [
+       -45.25,
+       -62.0
+      ]
+     ],
+     "fill": "$chair.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": 30.439999999999998,
+     "y": -72.0,
+     "w": 8,
+     "h": 72.0,
+     "r": 0.48,
+     "fill": "$wood.shade"
+    },
+    {
+     "shape": "rect",
+     "x": 72.44,
+     "y": -72.0,
+     "w": 8,
+     "h": 72.0,
+     "r": 0.48,
+     "fill": "$wood.shade"
+    },
+    {
+     "shape": "rect",
+     "x": 27.439999999999998,
+     "y": -52.0,
+     "w": 56,
+     "h": 9,
+     "r": 0.54,
+     "fill": "$chair.shade"
+    },
+    {
+     "shape": "rect",
+     "x": 27.439999999999998,
+     "y": -92.0,
+     "w": 56,
+     "h": 30,
+     "r": 1.8,
+     "fill": "$chair"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       83.44,
+       -72.25
+      ],
+      [
+       83.44,
+       -62.0
+      ],
+      [
+       65.63,
+       -62.0
+      ]
+     ],
+     "fill": "$chair.shade",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  }
+ ],
+ "units": 2,
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "simple",
+  "id": "reading_table",
+  "name": "reading table",
+  "group": "objects",
+  "subgroup": "household",
+  "tags": [
+   "reading table",
+   "library table",
+   "study table",
+   "table",
+   "banker's lamp",
+   "library",
+   "books",
+   "chair",
+   "furniture"
+  ],
+  "kind": "object",
+  "template": "object_rigid",
+  "size_cm": {
+   "h": 118,
+   "w": 190,
+   "d": 95
+  },
+  "drawn": "front",
+  "main": "wood",
+  "tier": 2,
+  "aliases": [
+   "library table",
+   "study table"
+  ]
+ },
+ "views": {
+  "front": {}
+ },
+ "description": "Simple library reading table seen front-on: a long wooden table with two green-shaded brass lamps, an open book and two closed ones, two chairs with red backs tucked in, their backs to the camera. Room furniture: floor_* slots."
+}

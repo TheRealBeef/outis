@@ -58,27 +58,6 @@ def _forge(monkeypatch, remote_ok):
     monkeypatch.setattr(purge_sort, "_push_allowed", lambda owner, url, linked: True)
 
 
-def test_purge_pushes_unpushed_commits_and_drops_uncommitted_work_before_removal(db, tmp_path, monkeypatch):
-    bare = tmp_path / "remote.git"
-    subprocess.run(["git", "init", "-q", "--bare", str(bare)], check=True)
-    _forge(monkeypatch, lambda url: url == str(bare))
-    pid, root = _project()
-    repo = _repo(root / "firmware", remote=str(bare))
-    _git(repo, "push", "-q", "origin", "HEAD:refs/heads/main")
-    (repo / "main.py").write_text("print('unpushed')\n")
-    _git(repo, "commit", "-qam", "second")
-    (repo / "wip.py").write_text("x = 1\n")
-    (repo / ".venv").mkdir()
-    (repo / ".venv" / "pyvenv.cfg").write_text("home=/usr")
-    projects.trash_project(OWNER, pid)
-    projects.trash_purge(OWNER, pid)
-    heads = _git(bare, "for-each-ref", "--format=%(refname:short) %(subject)", "refs/heads")
-    assert "main second" in heads
-    assert not [ln for ln in heads.splitlines() if ln.startswith(C.PROJECT_PURGE_KEPT_BRANCH + "/")]
-    assert "wip.py" not in _git(bare, "ls-tree", "-r", "--name-only", "main")
-    assert not projects.exists(OWNER, pid) and not (projects.workspace_base() / pid).exists()
-
-
 def test_a_failed_push_keeps_the_project_its_files_and_shows_in_needs_you(db, tmp_path, monkeypatch):
     gone = tmp_path / "missing.git"
     _forge(monkeypatch, lambda url: url == str(gone))

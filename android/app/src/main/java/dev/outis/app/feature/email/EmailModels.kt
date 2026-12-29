@@ -17,7 +17,7 @@ import kotlinx.serialization.json.contentOrNull
 
 /**
  * A string the server sometimes sends as a number: IMAP UIDs are strings from
- * `_uid_from_fetch_meta` (src/mail/routes.py:777) but fixture rows carry ints.
+ * `_uid_from_fetch_meta` (src/mail/routes/) but fixture rows carry ints.
  */
 object LooseStringSerializer : KSerializer<String> {
     override val descriptor: SerialDescriptor = PrimitiveSerialDescriptor("LooseString", PrimitiveKind.STRING)
@@ -33,7 +33,7 @@ object LooseStringSerializer : KSerializer<String> {
 }
 
 /**
- * One list / search row. Shape: `_parse_email_list_record` (src/mail/routes.py:940-990)
+ * One list / search row. Shape: `_parse_email_list_record` (src/mail/routes/)
  * plus `tags`, `is_spam_verdict` (2795-2799), `calendar_event_uids` (2860) and `cached_summary` (2906).
  * Search rows also carry `folder` (3797, 3823) because a global search may answer from All Mail.
  */
@@ -60,7 +60,7 @@ data class EmailRow(
     @SerialName("account_id") val accountId: String? = null,
 )
 
-/** `GET /api/email/list` and `GET /api/email/search` (src/mail/routes.py:2915-2934, 3667-3848). */
+/** `GET /api/email/list` and `GET /api/email/search` (src/mail/routes/). */
 @Serializable
 data class EmailListResponse(
     val emails: List<EmailRow> = emptyList(),
@@ -81,7 +81,7 @@ data class EmailAttachment(
     @SerialName("content_id") val contentId: String = "",
 )
 
-/** `GET /api/email/read/{uid}` (src/mail/routes.py:4127-4189, body at 4066-4093). */
+/** `GET /api/email/read/{uid}` (src/mail/routes/). */
 @Serializable
 data class ReadEmail(
     @Serializable(with = LooseStringSerializer::class) val uid: String = "",
@@ -107,11 +107,11 @@ data class ReadEmail(
     val error: String? = null,
 )
 
-/** `GET /api/email/attachments/{uid}` (src/mail/routes.py:4236-4262). */
+/** `GET /api/email/attachments/{uid}` (src/mail/routes/). */
 @Serializable
 data class AttachmentsResponse(val attachments: List<EmailAttachment> = emptyList(), val error: String? = null)
 
-/** One row of `GET /api/email/accounts` (src/mail/routes.py:7222-7276). */
+/** One row of `GET /api/email/accounts` (src/mail/routes/). */
 @Serializable
 data class EmailAccount(
     val id: String = "",
@@ -137,11 +137,11 @@ data class AccountsResponse(
     val configured: Boolean = true,
 )
 
-/** `GET /api/email/folders` (src/mail/routes.py:5283-5358). */
+/** `GET /api/email/folders` (src/mail/routes/). */
 @Serializable
 data class FoldersResponse(val folders: List<String> = emptyList(), val error: String? = null)
 
-/** `GET /api/email/unread-state` (src/mail/routes.py:3096-3176). */
+/** `GET /api/email/unread-state` (src/mail/routes/). */
 @Serializable
 data class UnreadState(
     @SerialName("unread_count") val unreadCount: Int = 0,
@@ -151,7 +151,7 @@ data class UnreadState(
 
 /**
  * Single-message mutations (`mark-read`, `archive`, `delete`, ...): `{success, error?}`;
- * delete adds `run` (the Undo record, src/mail/routes.py:5015-5067) or `already_deleted`.
+ * delete adds `run` (the Undo record, src/mail/routes/) or `already_deleted`.
  */
 @Serializable
 data class MutationResult(
@@ -161,7 +161,7 @@ data class MutationResult(
     @SerialName("already_deleted") val alreadyDeleted: Boolean = false,
 )
 
-/** `POST /api/email/delete-bulk` (src/mail/routes.py:5085-5182). */
+/** `POST /api/email/delete-bulk` (src/mail/routes/). */
 @Serializable
 data class BulkDeleteResult(
     val success: Boolean = false,
@@ -173,7 +173,7 @@ data class BulkDeleteResult(
     val run: JsonObject? = null,
 )
 
-/** `POST /api/email/send` (src/mail/routes.py:5924-6175). */
+/** `POST /api/email/send` (src/mail/routes/). */
 @Serializable
 data class SendResult(
     val success: Boolean = false,
@@ -184,7 +184,7 @@ data class SendResult(
     @SerialName("sent_uid") val sentUid: JsonElement? = null,
 )
 
-/** `POST /api/email/draft` (src/mail/routes.py:6177-6256): `{success, draft_folder, draft_uid}`. */
+/** `POST /api/email/draft` (src/mail/routes/): `{success, draft_folder, draft_uid}`. */
 @Serializable
 data class DraftResult(
     val success: Boolean = false,
@@ -193,7 +193,7 @@ data class DraftResult(
     @SerialName("draft_uid") val draftUid: JsonElement? = null,
 )
 
-/** `POST /api/email/compose-upload` and `compose-from-attachment` (src/mail/routes.py:5391-5410, 5564-5602). */
+/** `POST /api/email/compose-upload` and `compose-from-attachment` (src/mail/routes/). */
 @Serializable
 data class UploadResult(
     val success: Boolean = false,
@@ -203,11 +203,11 @@ data class UploadResult(
     val error: String? = null,
 )
 
-/** `POST /api/email/schedule` (src/mail/routes.py:5666-5730). */
+/** `POST /api/email/schedule` (src/mail/routes/). */
 @Serializable
 data class ScheduleResult(val success: Boolean = false, val id: String? = null, val error: String? = null)
 
-/** One row of `GET /api/email/scheduled` (src/mail/routes.py:5732-5753). */
+/** One row of `GET /api/email/scheduled` (src/mail/routes/). */
 @Serializable
 data class ScheduledEmail(
     val id: String = "",
@@ -222,7 +222,7 @@ data class ScheduledEmail(
 @Serializable
 data class ScheduledResponse(val scheduled: List<ScheduledEmail> = emptyList(), val error: String? = null)
 
-/** `POST /api/email/summarize` (src/mail/routes.py:6368-6483). */
+/** `POST /api/email/summarize` (src/mail/routes/). */
 @Serializable
 data class SummaryResult(
     val success: Boolean = false,
@@ -231,7 +231,7 @@ data class SummaryResult(
     @SerialName("error_code") val errorCode: String? = null,
 )
 
-/** `POST /api/email/translate` (src/mail/routes.py:6485-6630). */
+/** `POST /api/email/translate` (src/mail/routes/). */
 @Serializable
 data class TranslateResult(
     val success: Boolean = false,
@@ -241,11 +241,11 @@ data class TranslateResult(
     val error: String? = null,
 )
 
-/** `GET /api/email/ai-ready` (src/mail/routes.py:6632-6664). */
+/** `GET /api/email/ai-ready` (src/mail/routes/). */
 @Serializable
 data class AiReady(val ready: Boolean = true, val error: String? = null, @SerialName("error_code") val errorCode: String? = null)
 
-/** Final `{"type":"result", ...}` frame or plain JSON of `POST /api/email/ai-reply` (src/mail/routes.py:6666-7030). */
+/** Final `{"type":"result", ...}` frame or plain JSON of `POST /api/email/ai-reply` (src/mail/routes/). */
 @Serializable
 data class AiReplyResult(
     val success: Boolean = false,

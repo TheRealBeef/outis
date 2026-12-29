@@ -61,13 +61,13 @@ object SeenText {
     }
 }
 
-/** "Since 14:05 · 3 new" with Mark all as read (shown while [count] > 0). */
+/** "Since 14:05 · 3 new" with Mark all read (shown while [count] > 0). */
 @Composable
 fun NewSinceBar(since: Double?, count: Int, onMarkAll: () -> Unit, modifier: Modifier = Modifier, busy: Boolean = false) {
     Row(modifier.fillMaxWidth().padding(horizontal = Space.gutter, vertical = Space.xs), verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(Space.sm)) {
         Text(SeenText.since(since, count), Modifier.weight(1f), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.muted)
-        if (count > 0) LinkButton("Mark all as read", onClick = onMarkAll, enabled = !busy)
+        if (count > 0) LinkButton("Mark all read", onClick = onMarkAll, enabled = !busy)
     }
 }
 
@@ -123,10 +123,10 @@ fun SeenDiffBlock(diff: List<SeenDiff>, modifier: Modifier = Modifier) {
 }
 
 /**
- * Mark all as read on [key], or only [ids], with an Undo snackbar (the user's own action); [after] reloads the list both times.
+ * Mark all read on [key], or only [ids], with an Undo snackbar (the user's own action); [after] reloads the list both times.
  * Errors show as a snackbar.
  */
-suspend fun markAllSeen(seen: SeenApi, key: String, snackbar: SnackbarHostState, text: String = "Marked all as read", ids: List<String>? = null, after: () -> Unit) {
+suspend fun markAllSeen(seen: SeenApi, key: String, snackbar: SnackbarHostState, text: String = "Marked all read", ids: List<String>? = null, after: () -> Unit) {
     val res = try { if (ids == null) seen.markAll(key) else seen.markRead(key, ids) } catch (e: Exception) {
         if (e is kotlinx.coroutines.CancellationException) throw e
         snackbar.showSnackbar(e.userText("Not marked as read")); return

@@ -1,0 +1,298 @@
+{
+ "name": "Sawhorse",
+ "kind": "object",
+ "colours": {
+  "wood": "#a0714a",
+  "plank": "#cfa878",
+  "clamp": "#3b648f",
+  "metal": "#c3cad1",
+  "line": "#33302d"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0.0,
+    0.0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -37.220000000000006,
+       -81
+      ],
+      [
+       -30.820000000000004,
+       -81
+      ],
+      [
+       -35.82,
+       -9
+      ],
+      [
+       -42.220000000000006,
+       -9
+      ]
+     ],
+     "fill": "$wood.shade",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       30.820000000000004,
+       -81
+      ],
+      [
+       37.220000000000006,
+       -81
+      ],
+      [
+       42.220000000000006,
+       -9
+      ],
+      [
+       35.82,
+       -9
+      ]
+     ],
+     "fill": "$wood.shade",
+     "smooth": false
+    },
+    {
+     "shape": "rect",
+     "x": -45.36,
+     "y": -37.8,
+     "w": 90.72,
+     "h": 7.2,
+     "r": 0.14,
+     "fill": "$wood"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -44.32,
+       -84
+      ],
+      [
+       -36.32,
+       -84
+      ],
+      [
+       -50.32,
+       0
+      ],
+      [
+       -58.32,
+       0
+      ]
+     ],
+     "fill": "$wood",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       36.32,
+       -84
+      ],
+      [
+       44.32,
+       -84
+      ],
+      [
+       58.32,
+       0
+      ],
+      [
+       50.32,
+       0
+      ]
+     ],
+     "fill": "$wood",
+     "smooth": false
+    },
+    {
+     "shape": "rect",
+     "x": -54.18,
+     "y": -90,
+     "w": 108.36,
+     "h": 9,
+     "r": 0.18,
+     "fill": "$wood"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -81,
+       -97
+      ],
+      [
+       81,
+       -97
+      ],
+      [
+       75.6,
+       -106
+      ],
+      [
+       -75.6,
+       -106
+      ]
+     ],
+     "fill": "$plank",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -73.6,
+       -104.5
+      ],
+      [
+       -24.300000000000004,
+       -104.5
+      ],
+      [
+       -27.54,
+       -101.5
+      ],
+      [
+       -72.6,
+       -101.5
+      ]
+     ],
+     "fill": "$plank.light",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -81,
+     "y": -97,
+     "w": 162,
+     "h": 8,
+     "r": 0.16,
+     "fill": "$plank"
+    },
+    {
+     "shape": "line",
+     "points": [
+      [
+       -66,
+       -101.5
+      ],
+      [
+       -20,
+       -102
+      ]
+     ],
+     "stroke": "$plank.shade",
+     "width": 2.2,
+     "smooth": true
+    },
+    {
+     "shape": "line",
+     "points": [
+      [
+       2,
+       -101.5
+      ],
+      [
+       30,
+       -101.5
+      ]
+     ],
+     "stroke": "$plank.shade",
+     "width": 2.2,
+     "smooth": true
+    },
+    {
+     "shape": "rect",
+     "x": 24.5,
+     "y": -104,
+     "w": 14,
+     "h": 6,
+     "r": 0.12,
+     "fill": "$clamp"
+    },
+    {
+     "shape": "rect",
+     "x": 35.5,
+     "y": -104,
+     "w": 6,
+     "h": 33,
+     "r": 0.12,
+     "fill": "$clamp"
+    },
+    {
+     "shape": "rect",
+     "x": 24.5,
+     "y": -77,
+     "w": 14,
+     "h": 6,
+     "r": 0.12,
+     "fill": "$clamp"
+    },
+    {
+     "shape": "rect",
+     "x": 25.5,
+     "y": -72,
+     "w": 7,
+     "h": 12,
+     "r": 0.14,
+     "fill": "$metal"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  }
+ ],
+ "units": 2,
+ "line": {
+  "colour": "$line",
+  "width": 2
+ },
+ "asset": {
+  "style": "professional",
+  "id": "sawhorse",
+  "name": "sawhorse",
+  "group": "objects",
+  "subgroup": "tool",
+  "tags": [
+   "sawhorse",
+   "trestle",
+   "saw horse",
+   "plank",
+   "carpentry",
+   "workshop",
+   "woodwork",
+   "fixture"
+  ],
+  "kind": "object",
+  "template": "object_rigid",
+  "size_cm": {
+   "h": 82,
+   "w": 130,
+   "d": 55
+  },
+  "drawn": "front",
+  "main": "wood",
+  "tier": 2,
+  "aliases": [
+   "trestle",
+   "work trestle"
+  ]
+ },
+ "views": {
+  "front": {}
+ },
+ "description": "Professional sawhorse seen front-on: a wooden trestle with splayed legs and a stretcher, a pale plank lying across it held by a blue clamp. Room fixture: stands in a floor slot."
+}

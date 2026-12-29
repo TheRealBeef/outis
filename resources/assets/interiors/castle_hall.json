@@ -1,0 +1,98 @@
+{
+ "id": "castle_hall",
+ "name": "Castle hall",
+ "about": "the great hall of a stone castle: the throne on its dais in the middle of the back wall between two long heraldic banners, a shield with crossed swords above it, the great stone hearth on the left, wine casks on the right under an iron candle chandelier, two feast tables laid for a banquet with a lane between them up to the throne, an iron candle chandelier, the castle door in the left wall, a leaded window and a suit of armour by the right wall",
+ "size": "castle_hall",
+ "walls": {
+  "material": "brick",
+  "colour": "#b9b0a2"
+ },
+ "floor": {
+  "material": "stone",
+  "colour": "#8f8a84"
+ },
+ "ceiling": {
+  "colour": "brown"
+ },
+ "slots": {
+  "wall_left": {
+   "item": "heraldic_banner",
+   "mount_cm": 220,
+   "shift_cm": [
+    262,
+    0
+   ]
+  },
+  "wall_centre": {
+   "item": "shield_and_swords"
+  },
+  "wall_right": {
+   "item": "heraldic_banner",
+   "mount_cm": 220,
+   "shift_cm": [
+    -262,
+    0
+   ]
+  },
+  "side_left": {
+   "item": "castle_door",
+   "shift_cm": [
+    0,
+    30
+   ]
+  },
+  "side_right": {
+   "item": "leaded_window",
+   "shift_cm": [
+    0,
+    26
+   ]
+  },
+  "ceiling": {
+   "item": "iron_chandelier",
+   "state": "on",
+   "shift_cm": [
+    270,
+    0
+   ]
+  },
+  "floor_back_left": {
+   "item": "stone_hearth",
+   "shift_cm": [
+    -25,
+    0
+   ]
+  },
+  "floor_back_centre": {
+   "item": "throne"
+  },
+  "floor_back_right": {
+   "item": "cask_stack",
+   "shift_cm": [
+    -190,
+    0
+   ]
+  },
+  "floor_middle_left": {
+   "item": "feast_table",
+   "shift_cm": [
+    48,
+    150
+   ]
+  },
+  "floor_middle_centre": {
+   "item": "suit_of_armour",
+   "shift_cm": [
+    590,
+    -350
+   ]
+  },
+  "floor_middle_right": {
+   "item": "feast_table",
+   "shift_cm": [
+    -48,
+    150
+   ]
+  }
+ }
+}

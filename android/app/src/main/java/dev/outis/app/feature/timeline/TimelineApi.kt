@@ -32,7 +32,7 @@ data class TimelineEntry(
     /** stored | memory | derived. */
     val origin: String = "stored",
     val editable: Boolean = false,
-    /** page | history | field | relation | fact | memory | project | lead | frontmatter | open_item ... */
+    /** page | history | field | relation | fact | memory | project | frontmatter | open_item ... */
     val basis: String? = null,
     val link: JsonObject? = null,
     val label: String = "",

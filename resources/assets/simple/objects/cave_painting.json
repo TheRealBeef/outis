@@ -1,0 +1,847 @@
+{
+ "name": "Cave painting",
+ "kind": "object",
+ "colours": {
+  "slab": "#e0c8a4",
+  "ochre": "#b04c2c",
+  "coal": "#4d382f",
+  "line": "#5a4b43"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0.0,
+    0.0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -96,
+       -4
+      ],
+      [
+       -105,
+       -46
+      ],
+      [
+       -94,
+       -98
+      ],
+      [
+       -60,
+       -124
+      ],
+      [
+       -8,
+       -118
+      ],
+      [
+       44,
+       -130
+      ],
+      [
+       90,
+       -110
+      ],
+      [
+       105,
+       -66
+      ],
+      [
+       96,
+       -16
+      ],
+      [
+       50,
+       0
+      ],
+      [
+       -10,
+       -7
+      ],
+      [
+       -56,
+       0
+      ]
+     ],
+     "fill": "$slab",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       19.7,
+       -124.39
+      ],
+      [
+       44.0,
+       -130.0
+      ],
+      [
+       90.0,
+       -110.0
+      ],
+      [
+       105.0,
+       -66.0
+      ],
+      [
+       96.0,
+       -16.0
+      ],
+      [
+       50.0,
+       0.0
+      ],
+      [
+       44.28,
+       -0.67
+      ]
+     ],
+     "fill": "$slab.shade",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  },
+  {
+   "id": "paint",
+   "joint": [
+    0.0,
+    0.0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -75.5,
+       -82.5
+      ],
+      [
+       -65.5,
+       -95.0
+      ],
+      [
+       -45.5,
+       -100.0
+      ],
+      [
+       -18.0,
+       -95.0
+      ],
+      [
+       -3.0,
+       -87.5
+      ],
+      [
+       -0.5,
+       -75.0
+      ],
+      [
+       -15.5,
+       -70.0
+      ],
+      [
+       -43.0,
+       -70.0
+      ],
+      [
+       -63.0,
+       -67.5
+      ],
+      [
+       -78.0,
+       -70.0
+      ],
+      [
+       -85.5,
+       -72.5
+      ]
+     ],
+     "fill": "$ochre",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "capsule",
+     "a": [
+      -63.0,
+      -72.5
+     ],
+     "b": [
+      -75.5,
+      -52.5
+     ],
+     "r": 3.2,
+     "r2": 3.2,
+     "fill": "$ochre",
+     "stroke": "none"
+    },
+    {
+     "shape": "capsule",
+     "a": [
+      -54.25,
+      -72.5
+     ],
+     "b": [
+      -55.5,
+      -50.0
+     ],
+     "r": 3.2,
+     "r2": 3.2,
+     "fill": "$ochre",
+     "stroke": "none"
+    },
+    {
+     "shape": "capsule",
+     "a": [
+      -15.5,
+      -75.0
+     ],
+     "b": [
+      -20.5,
+      -52.5
+     ],
+     "r": 3.2,
+     "r2": 3.2,
+     "fill": "$ochre",
+     "stroke": "none"
+    },
+    {
+     "shape": "capsule",
+     "a": [
+      -6.75,
+      -77.5
+     ],
+     "b": [
+      4.5,
+      -55.0
+     ],
+     "r": 3.2,
+     "r2": 3.2,
+     "fill": "$ochre",
+     "stroke": "none"
+    },
+    {
+     "shape": "capsule",
+     "a": [
+      -80.5,
+      -82.5
+     ],
+     "b": [
+      -95.5,
+      -92.5
+     ],
+     "r": 2.72,
+     "r2": 2.72,
+     "fill": "$ochre",
+     "stroke": "none"
+    },
+    {
+     "shape": "capsule",
+     "a": [
+      -76.75,
+      -86.25
+     ],
+     "b": [
+      -85.5,
+      -102.5
+     ],
+     "r": 2.72,
+     "r2": 2.72,
+     "fill": "$ochre",
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -0.5,
+       -38.7
+      ],
+      [
+       7.100000000000001,
+       -48.199999999999996
+      ],
+      [
+       22.3,
+       -52.0
+      ],
+      [
+       43.2,
+       -48.199999999999996
+      ],
+      [
+       54.599999999999994,
+       -42.5
+      ],
+      [
+       56.5,
+       -33.0
+      ],
+      [
+       45.099999999999994,
+       -29.2
+      ],
+      [
+       24.2,
+       -29.2
+      ],
+      [
+       9.0,
+       -27.299999999999997
+      ],
+      [
+       -2.3999999999999986,
+       -29.2
+      ],
+      [
+       -8.100000000000001,
+       -31.099999999999998
+      ]
+     ],
+     "fill": "$coal",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "capsule",
+     "a": [
+      9.0,
+      -31.099999999999998
+     ],
+     "b": [
+      -0.5,
+      -15.9
+     ],
+     "r": 3.2,
+     "r2": 3.2,
+     "fill": "$coal",
+     "stroke": "none"
+    },
+    {
+     "shape": "capsule",
+     "a": [
+      15.65,
+      -31.099999999999998
+     ],
+     "b": [
+      14.700000000000001,
+      -14.0
+     ],
+     "r": 3.2,
+     "r2": 3.2,
+     "fill": "$coal",
+     "stroke": "none"
+    },
+    {
+     "shape": "capsule",
+     "a": [
+      45.099999999999994,
+      -33.0
+     ],
+     "b": [
+      41.3,
+      -15.9
+     ],
+     "r": 3.2,
+     "r2": 3.2,
+     "fill": "$coal",
+     "stroke": "none"
+    },
+    {
+     "shape": "capsule",
+     "a": [
+      51.75,
+      -34.9
+     ],
+     "b": [
+      60.3,
+      -17.8
+     ],
+     "r": 3.2,
+     "r2": 3.2,
+     "fill": "$coal",
+     "stroke": "none"
+    },
+    {
+     "shape": "capsule",
+     "a": [
+      -3.349999999999998,
+      -38.7
+     ],
+     "b": [
+      -6.199999999999996,
+      -55.8
+     ],
+     "r": 2.72,
+     "r2": 2.72,
+     "fill": "$coal",
+     "stroke": "none"
+    },
+    {
+     "shape": "capsule",
+     "a": [
+      -5.25,
+      -48.199999999999996
+     ],
+     "b": [
+      -13.799999999999997,
+      -53.9
+     ],
+     "r": 2.72,
+     "r2": 2.72,
+     "fill": "$coal",
+     "stroke": "none"
+    },
+    {
+     "shape": "capsule",
+     "a": [
+      -1.4499999999999993,
+      -40.599999999999994
+     ],
+     "b": [
+      5.200000000000003,
+      -55.8
+     ],
+     "r": 2.72,
+     "r2": 2.72,
+     "fill": "$coal",
+     "stroke": "none"
+    },
+    {
+     "shape": "capsule",
+     "a": [
+      2.3500000000000014,
+      -49.15
+     ],
+     "b": [
+      11.850000000000001,
+      -53.9
+     ],
+     "r": 2.72,
+     "r2": 2.72,
+     "fill": "$coal",
+     "stroke": "none"
+    },
+    {
+     "shape": "circle",
+     "cx": 32,
+     "cy": -104.0,
+     "r": 4.6,
+     "fill": "$coal",
+     "stroke": "none"
+    },
+    {
+     "shape": "capsule",
+     "a": [
+      32.0,
+      -98.0
+     ],
+     "b": [
+      32.0,
+      -84.0
+     ],
+     "r": 3.0,
+     "r2": 3.0,
+     "fill": "$coal",
+     "stroke": "none"
+    },
+    {
+     "shape": "capsule",
+     "a": [
+      32.0,
+      -84.0
+     ],
+     "b": [
+      24.0,
+      -70.0
+     ],
+     "r": 3.0,
+     "r2": 3.0,
+     "fill": "$coal",
+     "stroke": "none"
+    },
+    {
+     "shape": "capsule",
+     "a": [
+      32.0,
+      -84.0
+     ],
+     "b": [
+      40.0,
+      -70.0
+     ],
+     "r": 3.0,
+     "r2": 3.0,
+     "fill": "$coal",
+     "stroke": "none"
+    },
+    {
+     "shape": "capsule",
+     "a": [
+      32.0,
+      -95.0
+     ],
+     "b": [
+      43.0,
+      -100.0
+     ],
+     "r": 3.0,
+     "r2": 3.0,
+     "fill": "$coal",
+     "stroke": "none"
+    },
+    {
+     "shape": "capsule",
+     "a": [
+      32.0,
+      -95.0
+     ],
+     "b": [
+      23.0,
+      -88.0
+     ],
+     "r": 3.0,
+     "r2": 3.0,
+     "fill": "$coal",
+     "stroke": "none"
+    },
+    {
+     "shape": "capsule",
+     "a": [
+      46.0,
+      -116.0
+     ],
+     "b": [
+      41.0,
+      -82.0
+     ],
+     "r": 2.7,
+     "r2": 2.7,
+     "fill": "$coal",
+     "stroke": "none"
+    },
+    {
+     "shape": "circle",
+     "cx": 62,
+     "cy": -96.3,
+     "r": 4.369999999999999,
+     "fill": "$ochre",
+     "stroke": "none"
+    },
+    {
+     "shape": "capsule",
+     "a": [
+      62.0,
+      -90.6
+     ],
+     "b": [
+      62.0,
+      -77.3
+     ],
+     "r": 3.0,
+     "r2": 3.0,
+     "fill": "$ochre",
+     "stroke": "none"
+    },
+    {
+     "shape": "capsule",
+     "a": [
+      62.0,
+      -77.3
+     ],
+     "b": [
+      54.4,
+      -64.0
+     ],
+     "r": 3.0,
+     "r2": 3.0,
+     "fill": "$ochre",
+     "stroke": "none"
+    },
+    {
+     "shape": "capsule",
+     "a": [
+      62.0,
+      -77.3
+     ],
+     "b": [
+      69.6,
+      -64.0
+     ],
+     "r": 3.0,
+     "r2": 3.0,
+     "fill": "$ochre",
+     "stroke": "none"
+    },
+    {
+     "shape": "capsule",
+     "a": [
+      62.0,
+      -87.75
+     ],
+     "b": [
+      72.45,
+      -92.5
+     ],
+     "r": 3.0,
+     "r2": 3.0,
+     "fill": "$ochre",
+     "stroke": "none"
+    },
+    {
+     "shape": "capsule",
+     "a": [
+      62.0,
+      -87.75
+     ],
+     "b": [
+      53.45,
+      -81.1
+     ],
+     "r": 3.0,
+     "r2": 3.0,
+     "fill": "$ochre",
+     "stroke": "none"
+    },
+    {
+     "shape": "capsule",
+     "a": [
+      75.3,
+      -107.69999999999999
+     ],
+     "b": [
+      70.55,
+      -75.4
+     ],
+     "r": 2.7,
+     "r2": 2.7,
+     "fill": "$ochre",
+     "stroke": "none"
+    },
+    {
+     "shape": "ellipse",
+     "cx": 84,
+     "cy": -40,
+     "rx": 6.375,
+     "ry": 6.8,
+     "rotate": 0,
+     "fill": "$ochre",
+     "stroke": "none"
+    },
+    {
+     "shape": "capsule",
+     "a": [
+      79.58,
+      -42.295
+     ],
+     "b": [
+      72.95,
+      -47.65
+     ],
+     "r": 2.72,
+     "r2": 2.72,
+     "fill": "$ochre",
+     "stroke": "none"
+    },
+    {
+     "shape": "capsule",
+     "a": [
+      81.62,
+      -44.845
+     ],
+     "b": [
+      78.05,
+      -56.15
+     ],
+     "r": 2.72,
+     "r2": 2.72,
+     "fill": "$ochre",
+     "stroke": "none"
+    },
+    {
+     "shape": "capsule",
+     "a": [
+      84.0,
+      -45.355
+     ],
+     "b": [
+      84.0,
+      -57.849999999999994
+     ],
+     "r": 2.72,
+     "r2": 2.72,
+     "fill": "$ochre",
+     "stroke": "none"
+    },
+    {
+     "shape": "capsule",
+     "a": [
+      86.38,
+      -44.59
+     ],
+     "b": [
+      89.95,
+      -55.3
+     ],
+     "r": 2.72,
+     "r2": 2.72,
+     "fill": "$ochre",
+     "stroke": "none"
+    },
+    {
+     "shape": "capsule",
+     "a": [
+      88.42,
+      -41.275
+     ],
+     "b": [
+      95.05,
+      -44.25
+     ],
+     "r": 2.72,
+     "r2": 2.72,
+     "fill": "$ochre",
+     "stroke": "none"
+    },
+    {
+     "shape": "ellipse",
+     "cx": -66,
+     "cy": -22,
+     "rx": 6.375,
+     "ry": 6.8,
+     "rotate": 0,
+     "fill": "$coal",
+     "stroke": "none"
+    },
+    {
+     "shape": "capsule",
+     "a": [
+      -70.42,
+      -24.295
+     ],
+     "b": [
+      -77.05,
+      -29.65
+     ],
+     "r": 2.72,
+     "r2": 2.72,
+     "fill": "$coal",
+     "stroke": "none"
+    },
+    {
+     "shape": "capsule",
+     "a": [
+      -68.38,
+      -26.845
+     ],
+     "b": [
+      -71.95,
+      -38.15
+     ],
+     "r": 2.72,
+     "r2": 2.72,
+     "fill": "$coal",
+     "stroke": "none"
+    },
+    {
+     "shape": "capsule",
+     "a": [
+      -66.0,
+      -27.355
+     ],
+     "b": [
+      -66.0,
+      -39.849999999999994
+     ],
+     "r": 2.72,
+     "r2": 2.72,
+     "fill": "$coal",
+     "stroke": "none"
+    },
+    {
+     "shape": "capsule",
+     "a": [
+      -63.62,
+      -26.59
+     ],
+     "b": [
+      -60.05,
+      -37.3
+     ],
+     "r": 2.72,
+     "r2": 2.72,
+     "fill": "$coal",
+     "stroke": "none"
+    },
+    {
+     "shape": "capsule",
+     "a": [
+      -61.58,
+      -23.275
+     ],
+     "b": [
+      -54.95,
+      -26.25
+     ],
+     "r": 2.72,
+     "r2": 2.72,
+     "fill": "$coal",
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": 1
+  }
+ ],
+ "units": 2,
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "simple",
+  "id": "cave_painting",
+  "name": "cave painting",
+  "group": "objects",
+  "subgroup": "household",
+  "tags": [
+   "cave painting",
+   "rock art",
+   "prehistoric",
+   "stone age",
+   "handprint",
+   "hunters",
+   "deer",
+   "bison",
+   "cave",
+   "fixture"
+  ],
+  "kind": "object",
+  "template": "object_rigid",
+  "size_cm": {
+   "h": 130,
+   "w": 210,
+   "d": 8
+  },
+  "drawn": "front",
+  "main": "slab",
+  "tier": 2,
+  "aliases": [
+   "rock art",
+   "rock painting"
+  ]
+ },
+ "views": {
+  "front": {}
+ },
+ "description": "Simple cave painting seen front-on: a pale rock slab painted in ochre and charcoal with a bison, a deer, two hunters with spears and hand prints. Room fixture: a wall_* or side_* slot."
+}

@@ -73,7 +73,7 @@ function _initGroupTab() {
           <span style="font-size:var(--text-sm);font-weight:500;">${uiModule.esc(label)}</span>
           ${sublabel && sublabel !== label ? '<span style="font-size:calc(10px * var(--font-scale));color:var(--color-muted);margin-left:4px;">' + uiModule.esc(sublabel) + '</span>' : ''}
         </span>
-        <button style="background:none;border:none;color:var(--fg);opacity:0.5;cursor:pointer;font-size:var(--text-lg);padding:0 4px;line-height:1;position:relative;top:-4px;" data-idx="${idx}" title="Remove">${CLOSE_ICON}</button>
+        <button style="background:none;border:none;color:var(--fg);opacity:max(0.5, var(--dim-min));cursor:pointer;font-size:var(--text-lg);padding:0 4px;line-height:1;position:relative;top:-4px;" data-idx="${idx}" title="Remove">${CLOSE_ICON}</button>
       `;
       row.querySelector('button').addEventListener('click', () => { _groupParticipants.splice(idx, 1); _render(); });
       participantsEl.appendChild(row);
@@ -564,7 +564,7 @@ async function _syncAllResponses(holders) {
 
 async function _streamToHolder(modelIdx, sessionId, msg, holderEl, abortCtrl) {
   if (!sessionId) {
-    holderEl.querySelector('.body').innerHTML = '<i style="opacity:0.5;">[Session creation failed]</i>';
+    holderEl.querySelector('.body').innerHTML = '<i style="opacity:max(0.5, var(--dim-min));">[Session creation failed]</i>';
     return;
   }
 
@@ -674,7 +674,7 @@ async function _streamToHolder(modelIdx, sessionId, msg, holderEl, abortCtrl) {
     if (markdownModule.renderMermaid) markdownModule.renderMermaid(holderEl);
     holderEl.appendChild(chatRenderer.createMsgFooter(holderEl));
   } else if (!bodyEl.querySelector('.agent-tool-event') && !bodyEl.querySelector('img')) {
-    bodyEl.innerHTML = '<i style="opacity:0.5;">[No response]</i>';
+    bodyEl.innerHTML = '<i style="opacity:max(0.5, var(--dim-min));">[No response]</i>';
   }
 
   holderEl.dataset.raw = accumulated;

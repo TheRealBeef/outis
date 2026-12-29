@@ -51,7 +51,7 @@ function _pill(s, m) {
   const cur = s.id === m.current;
   const p = m.projectOf.get(s.id);
   const name = s.name || 'Untitled chat';
-  const state = st?.label || (st?.running ? 'running' : st?.needs ? 'needs you' : '');
+  const state = st?.label || (st?.running ? 'running' : st?.needs ? 'waiting for you' : '');
   const tip = [name, state, p ? `project ${p.name}` : ''].filter(Boolean).join(' · ');
   return `<button type="button" class="rs-pill${cur ? ' rs-cur' : ''}${st?.needs ? ' rs-need' : ''}" data-sid="${_esc(s.id)}" title="${_esc(tip)}" aria-label="${_esc(tip)}"${cur ? ' aria-current="page"' : ''}>`
     + (st?.running ? '<span class="cn-dot cn-run"></span>' : st?.needs ? '<span class="cn-dot cn-need"></span>' : '')

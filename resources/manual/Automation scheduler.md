@@ -52,7 +52,7 @@ Defaults (useful on a 2-slot host): reviewer free slot, leave 0 (the agent turn 
 
 ### Overnight queue
 
-- Heavy work runs one job at a time while Outis is idle inside the overnight window (Settings > Automations: window, idle minutes, morning card time, model swaps). Back at the keyboard = the job stops and continues later from where it stopped.
+- Heavy work runs one job at a time while Outis is idle inside the overnight window (Settings > Automations: window, idle minutes, morning card time, model swaps). Back at the keyboard (you send, save or change something) = the job stops and continues later from where it stopped; a page left open does not stop it.
 - Night built-ins (Skills Tidy, Organise: Cards / Harvest / Tidy, Wiki: File chats, System Review, suggestions, Gallery: Read photos `photo_read`, Answer checks: Second pass `second_pass`) join the queue on their day in a fixed order; not done tonight = carried over. Housekeeping, backup, system status keep fixed times.
 - Any automation: editor "Run in the overnight window" = a due run waits in the queue. Run now still runs at once.
 - Automations > Queue, top section: tonight's plan, finished jobs, Pause / Resume, Up / Down, Cancel; reading list (links read aloud into a private podcast feed, Copy / New address); Transcribe folder; Re-embed.
@@ -93,9 +93,9 @@ None of its own. Built-in actions: [[Manual/Reference/Automations built-ins]].
 ## Tips & limits
 
 - An `aborted` run after a restart may have done part of its work (sent a message, written a page): check its output before Run now.
-- A built-in whose action was removed (e.g. Wiki: Improve, Wiki: Tidy) is paused once, with one notification (source Automation failures), and its detail says "Retired — replaced by Organise: Tidy". Run now and Resume are refused; Edit (pick another action) or Delete it.
-- Merged built-ins (2026-10-19): the nine clean-ups (Chat Sessions Tidy, Documents Tidy, Research Tidy, Old Research Tidy, Archived Chats Cleanup, Trash Purge, Projects Lifecycle, Drafts Purge, Ownerless Data Sweep) are options of **Housekeeping** (daily 03:15); the five mail passes (Email (Summary), Email AI Auto Reply, Email Auto Translate, Email Calendar Events, Email Tags) of **Email: Inbox assistant** (hourly). On the first start after the update each owner's old rows hand over: an active one turns its option on, a paused one leaves it off, a picked email account carries over, their runs move to the new row, the old rows go to the Trash and one notice ("Built-in automations merged") lists them. A custom schedule of an old row is not kept. One restored from the Trash later is a retired row.
-- The ownerless-data sweep (hourly before) runs daily and at start-up.
+- A built-in whose action was removed (e.g. Wiki: Improve, Wiki: Tidy) goes to the automations Trash, with one notification when it was active. One with an action Outis doesn't know is paused instead; Run now and Resume are refused: Edit (pick another action) or Delete it.
+- Merged built-ins: the clean-ups (Chat Sessions Tidy, Documents Tidy, Research Tidy, Old Research Tidy, Archived Chats Cleanup, Trash Purge, Projects Lifecycle, Drafts Purge, Ownerless Data Sweep) are options of **Housekeeping** (daily 03:15); the mail passes (Email (Summary), Email AI Auto Reply, Email Auto Translate, Email Calendar Events, Email Tags) of **Email: Inbox assistant** (hourly). Rows of the single built-ins (an older backup) hand over at a start: an active one turns its option on, a paused one leaves it off, a picked email account carries over, their runs move to the new row, the old rows go to the Trash and one notice ("Built-in automations merged") lists them. A custom schedule of an old row is not kept. One restored from the Trash later is a retired row.
+- The ownerless-data sweep runs daily and at start-up.
 
 ## See also
 

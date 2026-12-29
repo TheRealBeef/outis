@@ -1,7 +1,6 @@
 import { openContextMenu, closeContextMenu, isContextMenuOpen } from '../widgets/contextMenu.js';
 import { clampLeft } from '../widgets/placement.js';
 import { icon, CONCEPT } from '../widgets/icons.js';
-import { toggleInbox } from '../../notify/inboxTabs.js';
 import { openSettingsPage } from '../../settings/toolSettings.js';
 import { windowsMenu } from './windowsMenu.js';
 import { getWindowBadge, onBadges, badgeText } from './windowBadges.js';
@@ -93,8 +92,6 @@ function _wireButtons() {
   _byId('top-home')?.addEventListener('click', (e) => { e.preventDefault(); goHome(); });
   const running = _byId('top-running');
   running?.addEventListener('click', (e) => { e.stopPropagation(); closeMenu(); toggleRunningPop(running); });
-  const inbox = _byId('top-inbox');
-  inbox?.addEventListener('click', (e) => { e.stopPropagation(); toggleInbox(inbox); });
   for (const id of Object.keys(MENUS)) {
     const btn = _byId(id);
     if (!btn) continue;
@@ -146,27 +143,6 @@ function _paintRunning() {
 }
 
 
-function _paintMessages() {
-  const btn = _byId('top-messages');
-  if (!btn) return;
-  const count = getWindowBadge('messages')?.count || 0;
-  let badge = btn.querySelector(':scope > .needs-you-badge');
-  if (!count) badge?.remove();
-  else {
-    if (!badge) {
-      badge = document.createElement('span');
-      badge.className = 'needs-you-badge needs-you-badge-rail';
-      badge.setAttribute('aria-hidden', 'true');
-      btn.appendChild(badge);
-    }
-    badge.textContent = badgeText(count);
-  }
-  const label = count ? `Messages: ${count} unread` : 'Messages';
-  btn.setAttribute('aria-label', label);
-  btn.dataset.twTitle = label;
-}
-
-
 function _syncChatTitle() {
   const on = !_phone() && !(_dock()?.isChatDocked?.());
   const root = document.documentElement;
@@ -208,9 +184,8 @@ function _init() {
   _icons();
   _wireButtons();
   _wireChatTitle();
-  onBadges((key) => { if (key === 'running') _paintRunning(); else if (key === 'messages') _paintMessages(); });
+  onBadges((key) => { if (key === 'running') _paintRunning(); });
   _paintRunning();
-  _paintMessages();
   window.addEventListener('resize', () => { if (_menuAnchor) closeMenu(); });
 }
 

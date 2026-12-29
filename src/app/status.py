@@ -31,7 +31,7 @@ _PHASE_WAITS = {"cache_wait": ("waiting", "cache"), "retry": ("waiting", "host")
                 "server_queue": ("waiting", "host"), "queued": ("waiting", "host"),
                 "waking": ("waiting", "model"), "loading": ("waiting", "model")}
 _HELPER_STATES = {"queued": "queued", "running": "running", "waiting": "waiting_you", "done": "done",
-                  "failed": "failed", "stopped": "stopped", "interrupted": "stopped"}
+                  "paused": "paused", "failed": "failed", "stopped": "stopped", "interrupted": "stopped"}
 _RESEARCH_LIVE = ("running", "writing", "awaiting_answers")
 _RESEARCH_ENDED = {"done": "done", "error": "failed", "cancelled": "stopped"}
 _AUTOMATION_LIVE = ("running", "queued", "pending")
@@ -110,7 +110,8 @@ def record(kind: str, rid: Any, *, state: str, reason: str = "", label: str = ""
            since: Any = None, started_at: Any = None, ended_at: Any = None,
            phase: Optional[Dict[str, Any]] = None, steps: Optional[Dict[str, Any]] = None,
            progress: Iterable[Dict[str, Any]] = (), action: Optional[Dict[str, Any]] = None,
-           href: Optional[str] = None) -> Dict[str, Any]:
+           more: Iterable[Dict[str, Any]] = (), href: Optional[str] = None) -> Dict[str, Any]:
+    """``more``: actions besides the first one."""
     rid = str(rid or "")
     return {"key": f"{kind}:{rid}", "kind": kind, "id": rid, "session_id": session_id or None,
             "project_id": project_id or None, "title": " ".join(str(title or "").split())[:160],
@@ -118,6 +119,7 @@ def record(kind: str, rid: Any, *, state: str, reason: str = "", label: str = ""
             "detail": " ".join(str(detail or "").split())[:300],
             "since": _iso(since) or _iso(started_at), "started_at": _iso(started_at), "ended_at": _iso(ended_at),
             "phase": phase or None, "steps": steps or None, "progress": _ordered(progress), "action": action,
+            "more_actions": list(more),
             "href": href if href is not None else chat_href(session_id)}
 
 
@@ -330,7 +332,7 @@ def _loaded_sessions(session_ids: Iterable[str]) -> Dict[str, Any]:
 
 def waiting_map(owner: Any, sessions: Any = None) -> Dict[str, str]:
     """Per-chat wait for the user ('approval' / 'plan' / 'answer'): approvals, plans, the loaded chats' last
-    answers, and every open question card of a chat (Needs you lists them all)."""
+    answers, and every question card of a chat that waits for the user (as Needs you lists them)."""
     from src.agent import turn_status
     try:
         out = turn_status.waiting_by_session(owner or "", sessions)
@@ -338,7 +340,7 @@ def waiting_map(owner: Any, sessions: Any = None) -> Dict[str, str]:
         out = {}
     try:
         from src.questions import store as questions_store
-        for c in questions_store.open_cards(owner=owner or ""):
+        for c in questions_store.waiting(owner or ""):
             if c.get("session_id"):
                 out.setdefault(str(c["session_id"]), "answer")
     except Exception:
@@ -402,7 +404,7 @@ def stored_end(session_id: str, history: Any = None) -> Optional[Dict[str, Any]]
         return {"state": "failed", "detail": str(failure.get("message") or failure.get("reason") or ""),
                 "ended_at": at}
     if meta.get("stopped"):
-        return {"state": "stopped", "detail": "", "ended_at": at}
+        return {"state": "stopped", "detail": "Outis restarted" if meta.get("stopped_by") == "restart" else "", "ended_at": at}
     return None
 
 
@@ -451,32 +453,38 @@ def _chat_titles(session_ids: Iterable[str]) -> Dict[str, str]:
 
 def helper_record(h: Dict[str, Any], session_id: str, project_id: Optional[str] = None) -> Dict[str, Any]:
     state = _HELPER_STATES.get(str(h.get("status") or ""), "running")
-    reason = "approval" if state == "waiting_you" else ""
+    pause = h.get("pause") or {}
+    if h.get("status") == "interrupted" and not h.get("delivered") and h.get("resumable"):
+        state, pause = "paused", {"kind": "restart"}  # goes on with the chat
+    asked = state == "paused" and bool(pause.get("ask_user"))
+    state = "waiting_you" if asked else state
+    reason = ("review" if asked else "approval" if state == "waiting_you" else "" if state != "paused"
+              else "main" if pause.get("kind") == "ask" else str(pause.get("kind") or ""))
     current = str(h.get("current") or "")
     base = label_for(state, reason)
     label = f"{base} · {current}" if state == "running" and current else base
-    tail = h.get("tail") or []
-    n = int((tail[-1] or {}).get("n") or 0) if tail else 0
-    progress = []
-    if h.get("max_rounds"):
-        progress.append(fact(int(h.get("rounds") or 0), int(h["max_rounds"]), "rounds",
-                             f"round {int(h.get('rounds') or 0)} of {int(h['max_rounds'])}"))
-    if n:
-        progress.append(fact(n, None, "steps", f"{n} step{'s' if n != 1 else ''}"))
-    action = (_action("stop") if state in ("queued", "running") else _action("answer") if state == "waiting_you"
-              else None)
-    detail = h.get("stopped") or h.get("error") or "" if state in C.STATUS_TERMINAL_STATES else ""
+    n = int(h.get("rounds") or 0)
+    lift = state in ("paused", "waiting_you") and pause.get("kind") in ("review", "ask", "review_wait")
+    action = (_action("resume") if lift else _action("answer") if state == "waiting_you"
+              else _action("stop") if state in ("queued", "running", "paused") and h.get("status") != "interrupted" else None)
+    detail = h.get("stopped") or h.get("error") or "" if state in C.STATUS_TERMINAL_STATES else (
+        pause.get("reason") or "" if state in ("paused", "waiting_you") else "")
     return record("helper", h.get("id"), state=state, reason=reason, label=label, detail=detail,
                   session_id=session_id, project_id=project_id, title=h.get("label") or h.get("name") or "Helper",
-                  started_at=h.get("created_at"), ended_at=h.get("finished_at"),
+                  started_at=h.get("started_at") or h.get("created_at"), ended_at=h.get("finished_at"),
                   steps={"n": n, "current": current[:120], "kind": "tool"} if n or current else None,
-                  progress=progress, action=action)
+                  action=action, more=[_action("stop")] if lift else (), href=helper_href(session_id, h.get("id")))
+
+
+def helper_href(session_id: Optional[str], helper_id: Any) -> Optional[str]:
+    return f"#open=helper:{session_id}/{helper_id}" if session_id and helper_id else None
 
 
 def wakeup_record(w: Dict[str, Any], session_id: str, project_id: Optional[str] = None) -> Dict[str, Any]:
     status = str(w.get("status") or "")
     if status == "paused":
-        state, reason, label = "paused", "restart", label_for("paused", "restart")
+        state, reason = "paused", "restart" if "restart" in str(w.get("reason") or "") else "user"
+        label = label_for(state, reason)
     elif status == "firing":
         state, reason, label = "running", "", label_for("running")
     else:
@@ -527,11 +535,13 @@ def queue_records(items: Iterable[Dict[str, Any]], *, paused: bool = False) -> L
     return [queue_record(q, paused=paused, project_id=pids.get(str(q.get("session_id")))) for q in items]
 
 
-def goal_record(g: Dict[str, Any], *, busy: bool = False, paused: bool = False,
-                project_id: Optional[str] = None) -> Dict[str, Any]:
+def goal_record(g: Dict[str, Any], *, busy: bool = False, paused: bool = False, pause: Optional[dict] = None,
+                helpers: bool = False, asks: str = "", project_id: Optional[str] = None) -> Dict[str, Any]:
+    """``helpers``: some work for it now. ``asks``: what of the user the chat waits for (``waiting_map``)."""
     from src.agent import goals
     sid = g.get("session_id")
     status = str(g.get("status") or "")
+    more = ()
     if status != goals.ACTIVE:
         state = {"met": "done", "limit": "stopped", "stopped": "stopped"}.get(status, "done")
         reason = "limit" if status == "limit" else ""
@@ -541,15 +551,26 @@ def goal_record(g: Dict[str, Any], *, busy: bool = False, paused: bool = False,
     elif busy:
         state, reason, action = "running", "", _action("stop")
     elif paused:
-        state, reason, action = "paused", "", _action("stop")
+        state, action, more = "paused", _action("resume"), [_action("stop")]
+        kind = (pause or {}).get("kind")
+        reason = "user" if kind == "goal" else kind if kind in C.PAUSE_HEADS else ""
     elif g.get("wait"):
         state, reason, action = "paused", "answer", _action("stop")
     else:
-        state, reason, action = "waiting", "next_turn", _action("stop")
+        state, action = "waiting", _action("stop")
+        reason = "you" if asks or _held_for_user(sid) else "helpers" if helpers else "next_turn"
     return record("goal", g.get("id"), state=state, reason=reason, session_id=sid, project_id=project_id,
-                  title=g.get("text") or "Goal", detail=g.get("reason") or (g.get("wait") or {}).get("note") or "",
+                  title=g.get("shown") or g.get("text") or "Goal",
+                  detail=((pause or {}).get("reason") if paused and reason != "user" else "") or g.get("reason") or (g.get("wait") or {}).get("note") or "",
                   started_at=g.get("started_at"), ended_at=g.get("ended_at"),
-                  progress=goals.progress_list(g), action=action)
+                  progress=goals.progress_list(g), action=action, more=more)
+
+
+def _held_for_user(session_id: Any) -> bool:
+    """A plan that waits for Start, a walk or an open question holds the chat's own turns."""
+    from src.agent import autonomy
+    from src.projects import guided
+    return _safe(lambda: guided.sleeps(session_id) or autonomy.waits_for_user(session_id), False)
 
 
 def _turns_since(session_id: str, started_at: Any) -> Optional[int]:
@@ -579,8 +600,9 @@ def _last_message_at(session_id: str) -> Any:
         return None
 
 
-def plan_record(plan: Dict[str, Any], *, running: bool = False, project_id: Optional[str] = None) -> Dict[str, Any]:
-    """``running`` = the chat has a live turn, helper, wakeup or goal; an approved plan with nothing running is
+def plan_record(plan: Dict[str, Any], *, running: bool = False, paused: bool = False,
+                project_id: Optional[str] = None) -> Dict[str, Any]:
+    """``paused`` = its goal is. ``running`` = the chat has a live turn, helper, wakeup or goal; an approved plan with nothing running is
     ``idle`` and its clock stops at the chat's last message."""
     sid = plan.get("session_id")
     status = str(plan.get("status") or "")
@@ -591,7 +613,7 @@ def plan_record(plan: Dict[str, Any], *, running: bool = False, project_id: Opti
     elif status == "verifying":
         state, reason = "running", "verify"
     elif status == "approved":
-        state, reason = ("running", "") if running else ("idle", "")
+        state, reason = ("running", "") if running else ("paused", "") if paused else ("idle", "")
         if not running:
             ended = _last_message_at(sid) if sid else None
             ended = ended or plan.get("updated_at")
@@ -614,10 +636,10 @@ def plan_record(plan: Dict[str, Any], *, running: bool = False, project_id: Opti
         start = None  # never ran (ended before it began): no clock rather than "0 s"
     return record("plan", plan.get("id"), state=state, reason=reason, session_id=sid, project_id=project_id,
                   title=plan.get("title") or "Plan", started_at=start,
-                  since=ended if state == "idle" else None, ended_at=ended, progress=progress, action=action)
+                  since=ended if state in ("idle", "paused") else None, ended_at=ended, progress=progress, action=action)
 
 
-# ── research, automations, lead runs, Lookout ─────────────────────────────
+# ── research, automations, Lookout ────────────────────────────────────────
 
 def _research_handler():
     return _HANDLERS.get("research")
@@ -706,34 +728,6 @@ def automation_run_record(run: Any, name: str = "") -> Dict[str, Any]:
                   started_at=run.started_at, ended_at=run.finished_at, progress=progress,
                   action=_action("stop") if status in _AUTOMATION_LIVE else None,
                   href=run_open_link(run.automation_id, run.id))
-
-
-def lead_record(row: Any, control: Dict[str, Any], *, workers_live: bool = False,
-                title: str = "") -> Dict[str, Any]:
-    cstate = str(control.get("state") or "")
-    creason = str(control.get("reason") or "")
-    if cstate == "running":
-        state, reason = "running", ""
-    elif cstate == "sleeping":
-        state, reason = "waiting", ("workers" if workers_live else "next_turn")
-    elif cstate == "paused":
-        state, reason = "paused", creason if creason in ("user", "limit", "restart") else "host"
-    elif cstate == "waiting":
-        state, reason = "waiting_you", ("answer" if creason == "question" else "card")
-    else:
-        state, reason = ("done" if creason == "goal_met" else "stopped"), ""
-    act = control.get("action")
-    action = dict(act) if isinstance(act, dict) else None
-    progress = []
-    lim = control.get("limit")
-    if isinstance(lim, dict) and lim.get("limit"):
-        progress.append(fact(lim.get("used"), lim.get("limit"), str(lim.get("which") or ""),
-                             str(control.get("detail") or "")))
-    return record("lead_run", row.id, state=state, reason=reason, label=control.get("label") or "",
-                  detail="" if progress else control.get("detail") or "", session_id=row.session_id,
-                  project_id=row.project_id, title=title or "Project lead", since=control.get("since"),
-                  started_at=row.started_at, ended_at=row.ended_at, progress=progress, action=action,
-                  href=f"#open=project:{row.project_id}" if row.project_id else None)
 
 
 def lookout_record(session_id: str, state_doc: Dict[str, Any], *,
@@ -903,7 +897,7 @@ def _safe(fn, default):
 
 def for_chat(session_id: str, owner: Any, *, parts: Optional[Dict[str, Any]] = None) -> List[Dict[str, Any]]:
     """Every record of one chat: its turn (live, waiting or last end), helpers, wakeups, jobs, queue, goal,
-    plan (idle too), research, lead run, Lookout. ``parts``: sources the caller already read (snapshot)."""
+    plan (idle too), research, Lookout. ``parts``: sources the caller already read (snapshot)."""
     from src.agent import autonomy, runs as agent_runs, subagents, wakeups
     sid = str(session_id)
     p = dict(parts or {})
@@ -927,20 +921,18 @@ def for_chat(session_id: str, owner: Any, *, parts: Optional[Dict[str, Any]] = N
         out.append(queue_record(q, paused=qpaused, project_id=pid))
     busy = agent_runs.is_busy(sid)
     goal = p["goal"] if "goal" in p else _safe(lambda: _goal(sid), None)
-    chat_paused = _safe(lambda: autonomy.paused(sid), False)
-    if goal:
-        out.append(goal_record(goal, busy=busy, paused=chat_paused, project_id=pid))
+    chat_state = _safe(lambda: autonomy.state(sid), {}) if goal else {}
     live_helpers = any(h.get("status") in subagents.LIVE for h in helpers)
+    if goal:
+        out.append(goal_record(goal, busy=busy, paused=bool(chat_state.get("paused")), pause=chat_state.get("pause"),
+                               helpers=live_helpers, asks=turn["reason"] if turn["state"] == "waiting_you" else "",
+                               project_id=pid))
     plan = p["plan"] if "plan" in p else _safe(lambda: _plan(owner, sid), None)
     if plan:
-        running = busy or live_helpers or bool(pending) or bool(goal and goal.get("status") == "active")
-        out.append(plan_record(plan, running=running, project_id=pid))
+        running = (busy or any(h.get("status") in subagents.WORKING for h in helpers) or bool(pending)
+                   or bool(goal and goal.get("status") == "active" and not chat_state.get("paused")))
+        out.append(plan_record(plan, running=running, paused=bool(goal and chat_state.get("paused")), project_id=pid))
     out.extend(_research_for_chat(sid, owner))
-    lead = p["project_run"] if "project_run" in p else _safe(lambda: _lead_for_chat(sid), None)
-    if lead:
-        rec = _lead_from_chat_control(lead, sid)
-        if rec:
-            out.append(rec)
     look = _safe(lambda: _lookout_for_chat(sid, pid), None)
     if look:
         out.append(look)
@@ -978,7 +970,7 @@ def _parked(rec: Dict[str, Any], at: Any) -> Dict[str, Any]:
     if rec.get("ended_at") and (_epoch(rec["ended_at"]) or 0) < (_epoch(frozen) or 0):
         frozen = rec["ended_at"]
     return {**rec, "state": "paused", "reason": "archived", "label": label_for("paused", "archived"),
-            "since": frozen, "ended_at": frozen, "action": None}
+            "since": frozen, "ended_at": frozen, "action": None, "more_actions": []}
 
 
 def _bg_jobs(sid: str, owner: Any) -> List[dict]:
@@ -1005,33 +997,6 @@ def _goal(sid: str) -> Optional[dict]:
 def _plan(owner: Any, sid: str) -> Optional[dict]:
     from src.plans import store as plans_store
     return plans_store.current(owner, sid)
-
-
-def _lead_for_chat(sid: str) -> Optional[dict]:
-    from src.agent import lead
-    return lead.chat_run_control(sid)
-
-
-def _lead_from_chat_control(lead: Dict[str, Any], sid: str) -> Optional[Dict[str, Any]]:
-    """Lead record from ``lead.chat_run_control`` (Goal tab payload)."""
-    from types import SimpleNamespace
-    control = lead.get("control") or {}
-    run_id = lead.get("run_id")
-    if not run_id:
-        return None
-    row = None
-    try:
-        from core.database import LeadRun, SessionLocal
-        with SessionLocal() as db:
-            row = db.query(LeadRun).filter(LeadRun.id == run_id).first()
-            if row is not None:
-                db.expunge(row)
-    except Exception:
-        row = None
-    row = row or SimpleNamespace(id=run_id, session_id=sid, project_id=lead.get("project_id"),
-                                 started_at=None, ended_at=None)
-    return lead_record(row, control, workers_live=bool(_live_workers([run_id]).get(run_id)),
-                       title=_project_names([row.project_id]).get(row.project_id or "", ""))
 
 
 def _lookout_for_chat(sid: str, pid: Optional[str]) -> Optional[Dict[str, Any]]:
@@ -1070,32 +1035,6 @@ def _same_owner(a: Any, b: Any) -> bool:
 
 # ── per owner ─────────────────────────────────────────────────────────────
 
-def _live_workers(run_ids: List[str]) -> Dict[str, bool]:
-    if not run_ids:
-        return {}
-    try:
-        from core.database import LeadWorker, SessionLocal
-        from src.agent.lead.state import LIVE
-        with SessionLocal() as db:
-            rows = db.query(LeadWorker.lead_id).filter(LeadWorker.lead_id.in_(run_ids),
-                                                       LeadWorker.status.in_(LIVE)).distinct().all()
-        return {str(r[0]): True for r in rows}
-    except Exception:
-        return {}
-
-
-def _project_names(pids: Iterable[Optional[str]]) -> Dict[str, str]:
-    ids = [p for p in dict.fromkeys(pids) if p]
-    if not ids:
-        return {}
-    try:
-        from core.database import Project, SessionLocal
-        with SessionLocal() as db:
-            return {str(i): str(n or "") for i, n in db.query(Project.id, Project.name).filter(Project.id.in_(ids))}
-    except Exception:
-        return {}
-
-
 def _owned_chats(owner: Any, sids: Iterable[str]) -> Dict[str, str]:
     """{chat id: title} of ``sids`` the owner holds."""
     ids = [s for s in dict.fromkeys(sids) if s]
@@ -1118,7 +1057,8 @@ def _owner_turns(owner: Any, waiting: Dict[str, str], live_only: bool) -> List[D
         core = _turn_core(sid, waiting.get(sid, ""))
         if core["state"] == "idle" or (live_only and core["state"] not in C.STATUS_LIVE_STATES):
             continue
-        if core["state"] == "waiting_you" and core["reason"] == "plan":
+        if core["state"] == "waiting_you" and (core["reason"] == "plan" or
+                                               core["reason"] == "approval" and _helpers_ask(owner, sid)):
             continue
         out.append(record("chat_turn", sid, state=core["state"], reason=core["reason"], label=core["label"],
                           detail=core["detail"], session_id=sid, project_id=_project_of(sid), title=title,
@@ -1128,10 +1068,18 @@ def _owner_turns(owner: Any, waiting: Dict[str, str], live_only: bool) -> List[D
     return out
 
 
+def _helpers_ask(owner: Any, session_id: str) -> bool:
+    """Every approval the chat waits for is a helper's: its own row has it."""
+    from src.agent.subagents import approval_scope
+    from src.tools.approvals import tool_approval_store
+    ids = [p.approval_id for p in tool_approval_store.pending_for(str(owner or "")) if p.session_id == session_id]
+    return bool(ids) and all(approval_scope(i) for i in ids)
+
+
 def _owner_rows(owner: Any, live_only: bool) -> Dict[str, list]:
-    """Owner's background rows in one session: helpers, wakeups, goals, plans, lead runs, research projects,
+    """Owner's background rows in one session: helpers, wakeups, goals, plans, research projects,
     automation runs (live; ``live_only=False`` adds the recently ended)."""
-    from core.database import (Automation, AutomationRun, ChatGoal, ChatHelper, ChatPlan, ChatWakeup, LeadRun,
+    from core.database import (Automation, AutomationRun, ChatGoal, ChatHelper, ChatPlan, ChatWakeup,
                                ResearchProject, SessionLocal)
     from src.agent.autonomy import owner_clause
     from src.agent import subagents
@@ -1150,16 +1098,6 @@ def _owner_rows(owner: Any, live_only: bool) -> Dict[str, list]:
         out["plan_chats"] = sorted({r[0] for r in db.query(ChatPlan.session_id).filter(
             owner_clause(ChatPlan.owner, owner), ChatPlan.session_id.isnot(None),
             ChatPlan.status.in_(("approved", "verifying", "proposed"))).distinct().all()})
-        lq = db.query(LeadRun).filter(owner_clause(LeadRun.owner, owner))
-        lq = lq.filter(LeadRun.status == "active") if live_only else lq.filter(
-            (LeadRun.status == "active") | (LeadRun.ended_at >= cutoff))
-        out["lead_runs"] = []
-        from src.agent.lead.control import run_control
-        for r in lq.all():
-            try:
-                out["lead_runs"].append((r, run_control(db, r)))
-            except Exception:
-                logger.debug("lead run control not read for %s", r.id, exc_info=True)
         rq = db.query(ResearchProject).filter(owner_clause(ResearchProject.owner, owner))
         rq = rq.filter(ResearchProject.status.in_(_RESEARCH_LIVE)) if live_only else rq.filter(
             (ResearchProject.status.in_(_RESEARCH_LIVE)) | (ResearchProject.finished_at >= cutoff))
@@ -1169,7 +1107,7 @@ def _owner_rows(owner: Any, live_only: bool) -> Dict[str, list]:
         aq = aq.filter(AutomationRun.status.in_(_AUTOMATION_LIVE)) if live_only else aq.filter(
             (AutomationRun.status.in_(_AUTOMATION_LIVE)) | (AutomationRun.finished_at >= cutoff))
         out["automation_runs"] = aq.order_by(AutomationRun.started_at.desc()).limit(C.STATUS_LIST_MAX).all()
-        for r in [x for x, _c in out["lead_runs"]] + out["research_projects"] + [a for a, _n in out["automation_runs"]]:
+        for r in out["research_projects"] + [a for a, _n in out["automation_runs"]]:
             db.expunge(r)
     return out
 
@@ -1228,14 +1166,16 @@ def for_owner(owner: Any, *, live_only: bool = True) -> List[Dict[str, Any]]:
                                         | set(rows.get("goal_chats", [])) | set(rows.get("plan_chats", []))
                                         | set(_owner_bg_chats(owner))), {})
     cutoff = time.time() - C.STATUS_RECENT_SECONDS
-    busy_chats = set()
+    busy_chats, helped, paused_goals = set(), set(), set()
     for sid in rows.get("helper_chats", []):
         for h in _safe(lambda: subagents.list_for_chat(sid, live_only=live_only, limit=50), []):
             rec = helper_record(h, sid, _project_of(sid))
             if is_live(rec) or (_epoch(rec["ended_at"]) or 0) >= cutoff:
                 out.append(rec)
             if h.get("status") in subagents.LIVE:
-                busy_chats.add(sid)
+                helped.add(sid)
+                if h.get("status") != "paused":
+                    busy_chats.add(sid)
     for sid in rows.get("wakeup_chats", []):
         ws = _safe(lambda: wakeups.list_for_chat(sid, pending_only=True), []) + _safe(
             lambda: wakeups.list_paused(sid), [])
@@ -1256,25 +1196,20 @@ def for_owner(owner: Any, *, live_only: bool = True) -> List[Dict[str, Any]]:
     for sid in rows.get("goal_chats", []):
         g = _safe(lambda: goals.active(sid), None)
         if g:
-            busy_chats.add(sid)
-            out.append(goal_record(g, busy=agent_runs.is_busy(sid), paused=_safe(lambda: autonomy.paused(sid), False),
-                                   project_id=_project_of(sid)))
+            st = _safe(lambda: autonomy.state(sid), {})
+            out.append(goal_record(g, busy=agent_runs.is_busy(sid), paused=bool(st.get("paused")), pause=st.get("pause"),
+                                   helpers=sid in helped, asks=waiting.get(sid, ""), project_id=_project_of(sid)))
+            (paused_goals if st.get("paused") else busy_chats).add(sid)
     plan_sids = [s for s in rows.get("plan_chats", []) if s in titles]
     plans = _safe(lambda: plans_store.current_for_chats(owner, plan_sids), {})
     for sid, plan in plans.items():
         running = agent_runs.is_busy(sid) or sid in busy_chats
-        rec = plan_record(plan, running=running, project_id=_project_of(sid))
+        rec = plan_record(plan, running=running, paused=sid in paused_goals, project_id=_project_of(sid))
         if not live_only or is_live(rec):
             out.append(rec)
     out.extend(_owner_research(owner, rows.get("research_projects", []), live_only))
     for run, name in rows.get("automation_runs", []):
         out.append(automation_run_record(run, name))
-    lead_rows = rows.get("lead_runs", [])
-    live_ws = _live_workers([r.id for r, _c in lead_rows])
-    names = _project_names(r.project_id for r, _c in lead_rows)
-    for r, control in lead_rows:
-        out.append(lead_record(r, control, workers_live=bool(live_ws.get(r.id)),
-                               title=names.get(r.project_id or "", "")))
     out.extend(_safe(lambda: _owner_lookout(owner), []))
     sysrev = system_review_record(owner)
     if sysrev:
@@ -1301,6 +1236,23 @@ def _without_parked(owner: Any, records: List[Dict[str, Any]]) -> List[Dict[str,
     if not chats and not projects:
         return records
     return [r for r in records if r.get("session_id") not in chats and r.get("project_id") not in projects]
+
+
+def paused_chats(owner: Any) -> List[Dict[str, Any]]:
+    """Paused chats, newest pause first: ``{session_id, project_id, title, head, reason, at, href, action}``."""
+    from core.database import ChatAutonomy, SessionLocal
+    from src.agent import autonomy
+    from core.jsonutil import loads_or
+    with SessionLocal() as db:
+        rows = [(r.session_id, bool(r.paused), loads_or(r.pause_info, None)) for r in db.query(ChatAutonomy).filter(
+            autonomy.owner_clause(ChatAutonomy.owner, owner), ChatAutonomy.pause_info.isnot(None)).all()]
+    views = {sid: v for sid, on, pause in rows if (v := autonomy.pause_view({"paused": on, "pause": pause}))}
+    titles = _owned_chats(owner, views)
+    out = [{"session_id": sid, "project_id": _project_of(sid), "title": titles[sid], "head": v["head"],
+            "reason": v["detail"], "at": v.get("at"), "href": chat_href(sid),
+            "action": _action("resume", url=f"/api/autonomy/chat/{sid}/resume")}
+           for sid, v in views.items() if sid in titles]
+    return sorted(_without_parked(owner, out), key=lambda c: c["at"] or "", reverse=True)[:C.STATUS_LIST_MAX]
 
 
 def _model_hosts(owner: Any) -> List[Dict[str, Any]]:

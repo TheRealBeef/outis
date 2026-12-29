@@ -23,7 +23,7 @@ if "OUTIS_SHELL_SSH_MUX" not in os.environ:
 if "OUTIS_AGENT_TIME_LEDGER" not in os.environ:
     _database_environment.setenv("OUTIS_AGENT_TIME_LEDGER", "0")
 # Visual renders in this process (tests patch module globals a render process cannot see);
-# tests/gallery/test_render_jobs.py turns the render processes on.
+# Render processes stay off in tests.
 if "OUTIS_VISUAL_RENDER_PROCESS" not in os.environ:
     _database_environment.setenv("OUTIS_VISUAL_RENDER_PROCESS", "0")
 for _blas_threads in ("OPENBLAS_NUM_THREADS", "OMP_NUM_THREADS", "MKL_NUM_THREADS"):

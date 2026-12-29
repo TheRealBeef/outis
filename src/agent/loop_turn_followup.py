@@ -6,6 +6,7 @@ import logging
 import re
 from core.jsonutil import loads_or
 from core.sse import format_sse
+from src.agent import helper_guard
 from src.agent.evidence import EvidenceLedger
 from src.agent.loop_artifacts import (
     _artifact_acquisition_recovery_messages, _artifact_calls_are_verification_only,
@@ -191,7 +192,8 @@ async def after_tools_terminal(st):
         and not st._post_edit_verification_nudge_sent
     ):
         st._post_edit_verification_nudge_sent = True
-        st.messages.append({
+        # after the edit's own result, which the model must see
+        st._after_results_note = {
             "role": "system",
             "content": (
                 "The requested file edit succeeded, but the user also asked "
@@ -203,10 +205,7 @@ async def after_tools_terminal(st):
                 )
                 + "Do not stop after the edit."
             ),
-        })
-        yield format_sse({"type": "agent_step", "round": st.round_num + 1})
-        st.flow = CONTINUE
-        return
+        }
 
     if (
         st._post_effectful_mutation_done
@@ -384,6 +383,9 @@ async def after_tools_followup(st):
                          keep_thinking=replay_thinking(st.endpoint_url, st.model),
                          dropped_calls=getattr(st, "dropped_calls", None),
                          round_notes=getattr(st, "round_notes", None))
+    if getattr(st, "_after_results_note", None):
+        st.messages.append(st._after_results_note)
+        st._after_results_note = None
     if (st._ninfer_round and st._interactive_chat_turn and st.session_id and not st._awaiting_user
             and _visual_image_count(st.tool_result_records) and not _ninfer_vision(st.endpoint_url, st.model)
             and _image_guard_on()):
@@ -1047,14 +1049,51 @@ async def after_tools_stall_guards(st):
                 "[agent] failed tool rounds: %d counted (limit %d), %d in a row; forcing final answer",
                 _count, _limit, _streak,
             )
+            _helper_event = helper_guard.stalled(st, "the last tool calls all failed")
+            if _helper_event:
+                yield _helper_event
+            else:
+                yield (
+                    "data: "
+                    + json.dumps({
+                        "type": "loop_breaker_triggered",
+                        "reason": "consecutive_tool_failures",
+                        "message": (
+                            "The last tool calls failed repeatedly, so the agent is "
+                            "being asked to finish instead of retrying blindly."
+                        ),
+                        "round": st.round_num,
+                    })
+                    + "\n\n"
+                )
+                st._force_answer = True
+                st.messages.append({
+                    "role": "system",
+                    "content": (
+                        "The last tool calls failed repeatedly. Stop using tools and "
+                        "give a concise final answer explaining the failure and the "
+                        "next safe step. Do not retry the same operation."
+                    ),
+                })
+    if st._runaway_pagination_sig and not st._force_answer:
+        logger.warning(
+            "[agent] repeated paginated web_fetch source on %d rounds; forcing final answer sig=%s",
+            st._web_fetch_pagination_counts[st._runaway_pagination_sig],
+            st._runaway_pagination_sig,
+        )
+        _helper_event = helper_guard.stalled(st, "you keep paging through the same web source")
+        if _helper_event:
+            yield _helper_event
+        else:
             yield (
                 "data: "
                 + json.dumps({
                     "type": "loop_breaker_triggered",
-                    "reason": "consecutive_tool_failures",
+                    "reason": "repeated_web_pagination",
                     "message": (
-                        "The last tool calls failed repeatedly, so the agent is "
-                        "being asked to finish instead of retrying blindly."
+                        "The agent kept paging through the same web source, "
+                        "so it is being asked to answer from the evidence "
+                        "already collected instead of continuing indefinitely."
                     ),
                     "round": st.round_num,
                 })
@@ -1064,42 +1103,13 @@ async def after_tools_stall_guards(st):
             st.messages.append({
                 "role": "system",
                 "content": (
-                    "The last tool calls failed repeatedly. Stop using tools and "
-                    "give a concise final answer explaining the failure and the "
-                    "next safe step. Do not retry the same operation."
+                    "You have fetched multiple pages from the same web/API "
+                    "source. Stop using tools and answer from the evidence "
+                    "already collected. If the evidence is still incomplete, "
+                    "state the partial result and exactly what would be needed "
+                    "to verify the rest. Do not fetch another page."
                 ),
             })
-    if st._runaway_pagination_sig and not st._force_answer:
-        logger.warning(
-            "[agent] repeated paginated web_fetch source on %d rounds; forcing final answer sig=%s",
-            st._web_fetch_pagination_counts[st._runaway_pagination_sig],
-            st._runaway_pagination_sig,
-        )
-        yield (
-            "data: "
-            + json.dumps({
-                "type": "loop_breaker_triggered",
-                "reason": "repeated_web_pagination",
-                "message": (
-                    "The agent kept paging through the same web source, "
-                    "so it is being asked to answer from the evidence "
-                    "already collected instead of continuing indefinitely."
-                ),
-                "round": st.round_num,
-            })
-            + "\n\n"
-        )
-        st._force_answer = True
-        st.messages.append({
-            "role": "system",
-            "content": (
-                "You have fetched multiple pages from the same web/API "
-                "source. Stop using tools and answer from the evidence "
-                "already collected. If the evidence is still incomplete, "
-                "state the partial result and exactly what would be needed "
-                "to verify the rest. Do not fetch another page."
-            ),
-        })
     if st._unchanged_tool_result_rounds >= 2 and not st._force_answer:
         _loop_evidence = EvidenceLedger.from_tool_events(
             st.tool_events,
@@ -1144,29 +1154,33 @@ async def after_tools_stall_guards(st):
                 "[agent] unchanged tool results on %d consecutive rounds; forcing final answer",
                 st._unchanged_tool_result_rounds + 1,
             )
-            yield (
-                "data: "
-                + json.dumps({
-                    "type": "loop_breaker_triggered",
-                    "reason": "unchanged_tool_results",
-                    "message": (
-                        "The agent received the same tool result repeatedly, "
-                        "so it is being asked to finish instead of probing again."
+            _helper_event = helper_guard.stalled(st, "the last tool calls brought nothing new")
+            if _helper_event:
+                yield _helper_event
+            else:
+                yield (
+                    "data: "
+                    + json.dumps({
+                        "type": "loop_breaker_triggered",
+                        "reason": "unchanged_tool_results",
+                        "message": (
+                            "The agent received the same tool result repeatedly, "
+                            "so it is being asked to finish instead of probing again."
+                        ),
+                        "round": st.round_num,
+                    })
+                    + "\n\n"
+                )
+                st._force_answer = True
+                st.messages.append({
+                    "role": "system",
+                    "content": (
+                        "The last tool calls produced no new information. Stop using "
+                        "tools and give the best final answer from the evidence already "
+                        "collected. If the evidence is insufficient, state exactly what "
+                        "is missing in one or two sentences."
                     ),
-                    "round": st.round_num,
                 })
-                + "\n\n"
-            )
-            st._force_answer = True
-            st.messages.append({
-                "role": "system",
-                "content": (
-                    "The last tool calls produced no new information. Stop using "
-                    "tools and give the best final answer from the evidence already "
-                    "collected. If the evidence is insufficient, state exactly what "
-                    "is missing in one or two sentences."
-                ),
-            })
 
     yield (
         format_sse({"type": "agent_step", "round": st.round_num + 1})

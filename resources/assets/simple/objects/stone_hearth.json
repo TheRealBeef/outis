@@ -1,0 +1,898 @@
+{
+ "name": "Great stone hearth",
+ "kind": "object",
+ "colours": {
+  "stone": "#c3b9a8",
+  "trim": "#e2d9c7",
+  "firebox": "#3a2d2d",
+  "log": "#8a5a36",
+  "flame": "#ff7a2e",
+  "core": "#ffd23f",
+  "shield": "#cf3f3b",
+  "gold": "#f5c93a",
+  "line": "#5c4e42"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0.0,
+    0.0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -109.0,
+       -174.0
+      ],
+      [
+       109.0,
+       -174.0
+      ],
+      [
+       64,
+       -330.0
+      ],
+      [
+       -64,
+       -330.0
+      ]
+     ],
+     "fill": "$stone",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       13.18,
+       -174.0
+      ],
+      [
+       109.0,
+       -174.0
+      ],
+      [
+       89.65,
+       -241.07
+      ]
+     ],
+     "fill": "$stone.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -61.5,
+       -323.136
+      ],
+      [
+       -11.579999999999998,
+       -323.136
+      ],
+      [
+       -11.579999999999998,
+       -305.66400000000004
+      ],
+      [
+       -61.5,
+       -305.66400000000004
+      ]
+     ],
+     "fill": "$stone.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       47.25,
+       -291.93600000000004
+      ],
+      [
+       70.5,
+       -291.93600000000004
+      ],
+      [
+       70.5,
+       -274.46400000000006
+      ],
+      [
+       47.25,
+       -274.46400000000006
+      ]
+     ],
+     "fill": "$stone.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -75.83,
+       -260.73600000000005
+      ],
+      [
+       -47.0,
+       -260.73600000000005
+      ],
+      [
+       -47.0,
+       -243.26400000000004
+      ],
+      [
+       -75.83,
+       -243.26400000000004
+      ]
+     ],
+     "fill": "$stone.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       47,
+       -229.536
+      ],
+      [
+       81.41,
+       -229.536
+      ],
+      [
+       81.41,
+       -212.064
+      ],
+      [
+       47,
+       -212.064
+      ]
+     ],
+     "fill": "$stone.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -97.5,
+       -198.33599999999998
+      ],
+      [
+       -47.58,
+       -198.33599999999998
+      ],
+      [
+       -47.58,
+       -180.86399999999998
+      ],
+      [
+       -97.5,
+       -180.86399999999998
+      ]
+     ],
+     "fill": "$stone.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -113.0,
+       0
+      ],
+      [
+       -113.0,
+       -162.0
+      ],
+      [
+       113.0,
+       -162.0
+      ],
+      [
+       113.0,
+       0
+      ]
+     ],
+     "fill": "$stone",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -73.0,
+       -142.0
+      ],
+      [
+       73.0,
+       -142.0
+      ],
+      [
+       73.0,
+       -14.0
+      ],
+      [
+       -73.0,
+       -14.0
+      ]
+     ],
+     "fill": "$firebox",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -106.0,
+       -133.07
+      ],
+      [
+       -81.2,
+       -133.07
+      ],
+      [
+       -81.2,
+       -115.42999999999999
+      ],
+      [
+       -106.0,
+       -115.42999999999999
+      ]
+     ],
+     "fill": "$stone.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       81.2,
+       -101.57
+      ],
+      [
+       106.0,
+       -101.57
+      ],
+      [
+       106.0,
+       -83.92999999999999
+      ],
+      [
+       81.2,
+       -83.92999999999999
+      ]
+     ],
+     "fill": "$stone.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -104.8,
+       -70.07
+      ],
+      [
+       -80.0,
+       -70.07
+      ],
+      [
+       -80.0,
+       -52.42999999999999
+      ],
+      [
+       -104.8,
+       -52.42999999999999
+      ]
+     ],
+     "fill": "$stone.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       80.0,
+       -38.57
+      ],
+      [
+       104.8,
+       -38.57
+      ],
+      [
+       104.8,
+       -20.93
+      ],
+      [
+       80.0,
+       -20.93
+      ]
+     ],
+     "fill": "$stone.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -73.0,
+       -140.0
+      ],
+      [
+       -53.0,
+       -140.0
+      ],
+      [
+       -59.0,
+       -129.0
+      ],
+      [
+       -73.0,
+       -114.0
+      ]
+     ],
+     "fill": "$trim",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       73.0,
+       -140.0
+      ],
+      [
+       53.0,
+       -140.0
+      ],
+      [
+       59.0,
+       -129.0
+      ],
+      [
+       73.0,
+       -114.0
+      ]
+     ],
+     "fill": "$trim",
+     "smooth": false
+    },
+    {
+     "shape": "rect",
+     "x": -119.0,
+     "y": -166.0,
+     "w": 238.0,
+     "h": 26.0,
+     "r": 1.56,
+     "fill": "$trim"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       119.0,
+       -149.62
+      ],
+      [
+       119.0,
+       -140.0
+      ],
+      [
+       44.12,
+       -140.0
+      ]
+     ],
+     "fill": "$trim.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -122.0,
+     "y": -174.0,
+     "w": 244.0,
+     "h": 9,
+     "r": 0.54,
+     "fill": "$trim"
+    },
+    {
+     "shape": "rect",
+     "x": -72,
+     "y": -331.0,
+     "w": 144,
+     "h": 12,
+     "r": 0.72,
+     "fill": "$trim"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -29.0,
+       -290
+      ],
+      [
+       -29.0,
+       -264.8
+      ],
+      [
+       -28.039375,
+       -257.66875000000005
+      ],
+      [
+       -26.3175,
+       -250.97500000000002
+      ],
+      [
+       -23.834375,
+       -244.71875
+      ],
+      [
+       -20.59,
+       -238.9
+      ],
+      [
+       -16.584375,
+       -233.51875
+      ],
+      [
+       -11.817499999999999,
+       -228.575
+      ],
+      [
+       -6.289375,
+       -224.06875
+      ],
+      [
+       0.0,
+       -220.0
+      ],
+      [
+       6.289375,
+       -224.06875
+      ],
+      [
+       11.817499999999999,
+       -228.575
+      ],
+      [
+       16.584375,
+       -233.51875
+      ],
+      [
+       20.59,
+       -238.9
+      ],
+      [
+       23.834375,
+       -244.71875
+      ],
+      [
+       26.3175,
+       -250.97500000000002
+      ],
+      [
+       28.039375,
+       -257.66875000000005
+      ],
+      [
+       29.0,
+       -264.8
+      ],
+      [
+       29.0,
+       -290
+      ]
+     ],
+     "fill": "$shield",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       8.18,
+       -225.61
+      ],
+      [
+       11.82,
+       -228.57
+      ],
+      [
+       16.58,
+       -233.52
+      ],
+      [
+       20.59,
+       -238.9
+      ],
+      [
+       23.83,
+       -244.72
+      ],
+      [
+       26.32,
+       -250.98
+      ],
+      [
+       26.63,
+       -252.21
+      ]
+     ],
+     "fill": "$shield.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -29,
+       -254
+      ],
+      [
+       0,
+       -272
+      ],
+      [
+       29,
+       -254
+      ],
+      [
+       29,
+       -241
+      ],
+      [
+       0,
+       -259
+      ],
+      [
+       -29,
+       -241
+      ]
+     ],
+     "fill": "$gold",
+     "smooth": false,
+     "stroke_width": 1.6
+    },
+    {
+     "shape": "rect",
+     "x": -122.0,
+     "y": -14.0,
+     "w": 244.0,
+     "h": 14.0,
+     "r": 0.84,
+     "fill": "$trim"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  },
+  {
+   "id": "fire",
+   "joint": [
+    0.0,
+    -26.0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -38.0184,
+       -24.0
+      ],
+      [
+       38.0184,
+       -24.0
+      ],
+      [
+       45.26,
+       -53.988
+      ],
+      [
+       36.208,
+       -89.26799999999999
+      ],
+      [
+       19.9144,
+       -68.1
+      ],
+      [
+       1.8104,
+       -112.19999999999999
+      ],
+      [
+       -18.104,
+       -69.864
+      ],
+      [
+       -34.3976,
+       -94.55999999999999
+      ],
+      [
+       -45.26,
+       -55.751999999999995
+      ]
+     ],
+     "fill": "$flame",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -20.8488,
+       -24.0
+      ],
+      [
+       20.8488,
+       -24.0
+      ],
+      [
+       24.82,
+       -41.9928
+      ],
+      [
+       19.856,
+       -63.160799999999995
+      ],
+      [
+       10.9208,
+       -50.459999999999994
+      ],
+      [
+       0.9928,
+       -76.91999999999999
+      ],
+      [
+       -9.928,
+       -51.5184
+      ],
+      [
+       -18.8632,
+       -66.336
+      ],
+      [
+       -24.82,
+       -43.051199999999994
+      ]
+     ],
+     "fill": "$core",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": 2,
+   "swaps": {
+    "out": {
+     "shapes": []
+    }
+   }
+  },
+  {
+   "id": "logs",
+   "joint": [
+    0.0,
+    -14.0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -52,
+       -31.0
+      ],
+      [
+       50,
+       -34.0
+      ],
+      [
+       50,
+       -17.0
+      ],
+      [
+       -52,
+       -14.0
+      ]
+     ],
+     "fill": "$log",
+     "smooth": false
+    },
+    {
+     "shape": "ellipse",
+     "cx": 50,
+     "cy": -25.5,
+     "rx": 4.675000000000001,
+     "ry": 6.375,
+     "rotate": 0,
+     "fill": "$log.light",
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -44,
+       -42.0
+      ],
+      [
+       46,
+       -33.0
+      ],
+      [
+       46,
+       -16.0
+      ],
+      [
+       -44,
+       -25.0
+      ]
+     ],
+     "fill": "$log",
+     "smooth": false
+    },
+    {
+     "shape": "ellipse",
+     "cx": 46,
+     "cy": -24.5,
+     "rx": 4.675000000000001,
+     "ry": 6.375,
+     "rotate": 0,
+     "fill": "$log.light",
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": 3
+  },
+  {
+   "id": "glow",
+   "joint": [
+    0.0,
+    -56.0
+   ],
+   "shapes": [
+    {
+     "shape": "circle",
+     "cx": 0.0,
+     "cy": -56.0,
+     "r": 54.4,
+     "fill": "#ffb347",
+     "opacity": 0.12,
+     "stroke": "none"
+    },
+    {
+     "shape": "circle",
+     "cx": 0.0,
+     "cy": -56.0,
+     "r": 44.8,
+     "fill": "#ffb347",
+     "opacity": 0.18,
+     "stroke": "none"
+    },
+    {
+     "shape": "circle",
+     "cx": 0.0,
+     "cy": -56.0,
+     "r": 36.8,
+     "fill": "#ffb347",
+     "opacity": 0.26,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": 1,
+   "swaps": {
+    "on": {
+     "shapes": [
+      {
+       "shape": "circle",
+       "cx": 0.0,
+       "cy": -56.0,
+       "r": 54.4,
+       "fill": "#ffb347",
+       "opacity": 0.12,
+       "stroke": "none"
+      },
+      {
+       "shape": "circle",
+       "cx": 0.0,
+       "cy": -56.0,
+       "r": 44.8,
+       "fill": "#ffb347",
+       "opacity": 0.18,
+       "stroke": "none"
+      },
+      {
+       "shape": "circle",
+       "cx": 0.0,
+       "cy": -56.0,
+       "r": 36.8,
+       "fill": "#ffb347",
+       "opacity": 0.26,
+       "stroke": "none"
+      }
+     ]
+    },
+    "off": {
+     "shapes": []
+    }
+   }
+  }
+ ],
+ "units": 2,
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "simple",
+  "group": "objects",
+  "subgroup": "household",
+  "kind": "object",
+  "template": "object_rigid",
+  "drawn": "front",
+  "tier": 2,
+  "id": "stone_hearth",
+  "name": "great stone hearth",
+  "main": "stone",
+  "size_cm": {
+   "h": 480,
+   "w": 355,
+   "d": 90
+  },
+  "tags": [
+   "hearth",
+   "stone fireplace",
+   "great hall",
+   "castle",
+   "medieval",
+   "fire",
+   "chimney",
+   "fixture"
+  ],
+  "aliases": [
+   "castle fireplace",
+   "hooded fireplace",
+   "medieval fireplace"
+  ]
+ },
+ "description": "Simple great stone hearth seen front-on: stone jambs, a heavy lintel, a tapering stone hood with a red shield, logs and a big fire on a raised hearth; state lit (as drawn, glows) / out (logs only). Room fixture: a floor_back_* slot against the back wall.",
+ "views": {
+  "front": {}
+ },
+ "states": {
+  "lit": {
+   "fire": 0,
+   "glow": {
+    "swap": "on"
+   }
+  },
+  "out": {
+   "fire": {
+    "swap": "out"
+   },
+   "glow": {
+    "swap": "off"
+   }
+  }
+ }
+}

@@ -44,7 +44,8 @@ function _live(el) {
 }
 
 function _tick() {
-  const hidden = typeof document !== 'undefined' && document.hidden;
+  // no server, no claim: a running clock stands still (connectionLine.js)
+  const hidden = document.hidden || document.documentElement.classList.contains('connection-lost');
   const now = Date.now();
   for (const el of [..._els]) {
     if (!_live(el)) { if (el?.isConnected && el.dataset?.since != null) _paint(el, now); _els.delete(el); continue; }

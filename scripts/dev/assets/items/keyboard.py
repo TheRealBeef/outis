@@ -181,6 +181,7 @@ def build(style: str) -> Rig:
     G = Geo(P)
     r = Rig("Keyboard", "object", line={"colour": "$line", "width": LINE_W[style]}, colours=COLOURS[style])
     DRAW[style](r, G, P)
+    r.part("keys", G.top(0.5, sum(P["band"]) / 2), parent="body", z=1)
     w = P["W"]
     h = P["T"] + P["dy"]
     meta = dict(META)

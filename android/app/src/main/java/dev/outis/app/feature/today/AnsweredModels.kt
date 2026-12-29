@@ -37,7 +37,9 @@ data class KnowledgeAnswer(
     val closed: String = "",
 )
 
-data class AnswersList(val answers: List<KnowledgeAnswer>, val attention: Int, val working: Int)
+data class AnswersList(val answers: List<KnowledgeAnswer>, val attention: Int, val working: Int,
+                       /** Answered questions of chats and projects, newest first. */
+                       val questions: List<dev.outis.app.feature.questions.QuestionCard> = emptyList())
 
 object Answers {
     const val SOURCE = "knowledge_answers"

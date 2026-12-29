@@ -116,7 +116,7 @@ async def _lost(batch: List[Dict[str, Any]], proposed: Dict[int, str], call: Mod
 
 
 async def run(manager, owner: Optional[str], record: Dict[str, Any], *, call: Optional[ModelCall] = None,
-              vector=None, progress=None) -> Dict[str, Any]:
+              vector=None, progress=None, budget=None) -> Dict[str, Any]:
     """Shorten owner's long memories into ``record`` (items + one ``memory_restore`` undo step each).
     Saved batch by batch; a memory looked at rests until it changes. -> {"trimmed", "considered", "resting", "lost", "saved_chars", "errors", "no_model"?}. Raises MemoryStoreUnreadable."""
     from src.organise import looked
@@ -134,7 +134,7 @@ async def run(manager, owner: Optional[str], record: Dict[str, Any], *, call: Op
     out["considered"], out["resting"] = len(found), len(found) - len(todo)
     job = f"memory-trim-{uuid.uuid4().hex[:12]}"
     start = 0
-    for batch in in_batches(todo, new_budget(), out, C.MEMORY_TRIM_BATCH):
+    for batch in in_batches(todo, budget or new_budget(), out, C.MEMORY_TRIM_BATCH):
         if progress:
             try:
                 progress(f"Trimming memories {start + 1}-{start + len(batch)} of {len(todo)}...")

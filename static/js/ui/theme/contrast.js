@@ -29,9 +29,11 @@ export function mutedColor(fgHex, bgHex, panelHex) {
   const bg = hexToRgb(bgHex);
   const panel = hexToRgb(panelHex) || bg;
   if (!fg || !bg) return null;
+  // Light: room for the tinted chips and rows it stands on.
+  const min = luminance(bg) > 0.5 ? 5.6 : 4.5;
   for (let pct = 70; pct <= 100; pct += 5) {
     const c = _mix(fg, bg, pct / 100);
-    if (contrastRatio(c, bg) >= 4.5 && contrastRatio(c, panel) >= 4.5) return _hex(c);
+    if (contrastRatio(c, bg) >= min && contrastRatio(c, panel) >= min) return _hex(c);
   }
   return _hex(fg);
 }

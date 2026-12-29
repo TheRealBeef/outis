@@ -1,0 +1,365 @@
+{
+ "name": "Driver's cab",
+ "kind": "object",
+ "colours": {
+  "panel": "#6c8db4",
+  "glass": "#cddfe9",
+  "seat": "#4d5870",
+  "wheel": "#2c323d",
+  "dash": "#6e7683",
+  "rail": "#d9ae3e",
+  "plinth": "#505866",
+  "line": "#282d37"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0.0,
+    0.0
+   ],
+   "shapes": [
+    {
+     "shape": "rect",
+     "x": -56.0,
+     "y": -200,
+     "w": 112,
+     "h": 192,
+     "r": 2.24,
+     "fill": "$panel"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -52.0,
+       -8
+      ],
+      [
+       52.0,
+       -8
+      ],
+      [
+       52.0,
+       0
+      ],
+      [
+       -52.0,
+       0
+      ]
+     ],
+     "fill": "$plinth",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -51.0,
+       -183
+      ],
+      [
+       51.0,
+       -183
+      ],
+      [
+       51.0,
+       -84
+      ],
+      [
+       -51.0,
+       -84
+      ]
+     ],
+     "fill": "$glass",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -49.5,
+       -123.5
+      ],
+      [
+       -36.0,
+       -123.5
+      ],
+      [
+       -24.0,
+       -111.5
+      ],
+      [
+       -24.0,
+       -85.5
+      ],
+      [
+       -49.5,
+       -85.5
+      ]
+     ],
+     "fill": "$dash",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -29.0,
+       -113.5
+      ],
+      [
+       -25.0,
+       -116.5
+      ],
+      [
+       -14.0,
+       -130.5
+      ],
+      [
+       -18.0,
+       -133.5
+      ]
+     ],
+     "fill": "$wheel",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -27.4,
+       -148.5
+      ],
+      [
+       -22.6,
+       -150.5
+      ],
+      [
+       -3.6,
+       -116.5
+      ],
+      [
+       -8.4,
+       -114.5
+      ]
+     ],
+     "fill": "$wheel",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       15.0,
+       -158.5
+      ],
+      [
+       28.0,
+       -158.5
+      ],
+      [
+       28.0,
+       -85.5
+      ],
+      [
+       -3.0,
+       -85.5
+      ],
+      [
+       -3.0,
+       -99.5
+      ],
+      [
+       12.0,
+       -102.5
+      ]
+     ],
+     "fill": "$seat",
+     "smooth": false
+    },
+    {
+     "shape": "rect",
+     "x": 17.0,
+     "y": -178.5,
+     "w": 12,
+     "h": 17,
+     "r": 0.24,
+     "fill": "$seat"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -30.599999999999998,
+       -181
+      ],
+      [
+       -12.240000000000002,
+       -181
+      ],
+      [
+       -38.76,
+       -123.6
+      ],
+      [
+       -49.0,
+       -123.6
+      ],
+      [
+       -49.0,
+       -133.5
+      ]
+     ],
+     "fill": "#ffffff",
+     "smooth": false,
+     "opacity": 0.45,
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -49.0,
+     "y": -75,
+     "w": 98,
+     "h": 62,
+     "r": 1.24,
+     "fill": "$panel"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       44.66,
+       -70.66
+      ],
+      [
+       49.0,
+       -75
+      ],
+      [
+       49.0,
+       -13
+      ],
+      [
+       -49.0,
+       -13
+      ],
+      [
+       -44.66,
+       -17.34
+      ],
+      [
+       44.66,
+       -17.34
+      ]
+     ],
+     "fill": "$panel.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -45.28,
+       -71.28
+      ],
+      [
+       -23.720000000000002,
+       -71.28
+      ],
+      [
+       -41.56,
+       -67.56
+      ],
+      [
+       -41.56,
+       -44.0
+      ],
+      [
+       -45.28,
+       -40.9
+      ]
+     ],
+     "fill": "$panel.light",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": 22.240000000000002,
+     "y": -57.25,
+     "w": 16,
+     "h": 4.5,
+     "r": 2.25,
+     "fill": "$rail"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  },
+  {
+   "id": "rail",
+   "joint": [
+    0.0,
+    -84
+   ],
+   "shapes": [
+    {
+     "shape": "rect",
+     "x": -53.0,
+     "y": -86.25,
+     "w": 106,
+     "h": 4.5,
+     "r": 2.25,
+     "fill": "$rail"
+    }
+   ],
+   "parent": "body",
+   "z": 2
+  }
+ ],
+ "units": 2,
+ "line": {
+  "colour": "$line",
+  "width": 2
+ },
+ "asset": {
+  "style": "professional",
+  "id": "drivers_cab",
+  "name": "driver's cab",
+  "group": "objects",
+  "subgroup": "transport-ground",
+  "tags": [
+   "driver's cab",
+   "bus driver",
+   "cab",
+   "steering wheel",
+   "driver's seat",
+   "bus",
+   "fixture"
+  ],
+  "kind": "object",
+  "template": "object_rigid",
+  "size_cm": {
+   "h": 196,
+   "w": 110,
+   "d": 80
+  },
+  "drawn": "front",
+  "main": "panel",
+  "tier": 2,
+  "aliases": [
+   "bus cab",
+   "driver seat",
+   "cockpit of a bus"
+  ]
+ },
+ "views": {
+  "front": {}
+ },
+ "description": "Professional bus driver's cab seen from the aisle: a blue panel with a half door and a yellow rail, a glass screen, behind it the dashboard, wheel and driver's seat in profile, driving to the left. Room fixture: stands in a floor_back_* slot."
+}

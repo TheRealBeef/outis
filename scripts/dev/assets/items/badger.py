@@ -298,7 +298,7 @@ def draw_professional(r):
     part(r, "chest", (18, -40)).poly(chest, "$fur", smooth=True)
     r.draw("front")
     r.poly(sym([[0, -48], [20, -46], [24, -36], [20, -24], [0, -23]]), "$fur", smooth=True)
-    r.poly(sym([[0, -34], [14, -33], [18, -26], [0, -24]]), "$under", smooth=True).draw()
+    r.poly(sym([[0, -34], [14, -33], [18, -26], [0, -24]]), "$leg", smooth=True, **NONE).draw()
     part(r, "neck", (44, -42))
     r.draw("front").draw()
     head = [[40, -42], [44, -50], [52, -54.5], [62, -54], [72, -48], [84, -40], [92, -34], [93, -31], [89, -29],

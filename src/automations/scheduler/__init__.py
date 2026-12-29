@@ -133,6 +133,9 @@ from .timing import (  # noqa: F401
 from .defaults import (  # noqa: F401
     BUILTIN_CONFIG_FIELDS,
     HOUSEKEEPING_DEFAULTS,
+    cadence_of,
+    listed,
+    set_cadence,
     QUIET_NOOP_ACTIONS,
     _action_authority_failure,
     _builtin_applies,

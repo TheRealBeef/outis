@@ -112,7 +112,7 @@ def counts(plan: Optional[dict]) -> Dict[str, int]:
 def _write(owner: Any, plan_id: str, fn, *, by: str, op: str) -> dict:
     """Load, change (``fn(items) -> items``), save through the plan store (version, history, live push)."""
     from src.plans import store
-    db = store._db()
+    db = store._write_db()
     try:
         row = store._row(db, owner, plan_id)
         if row is None:
@@ -561,7 +561,8 @@ def gate_note(owner: Any, session_id: Optional[str]) -> Tuple[str, Optional[dict
     plan = target(owner, session_id)
     if not plan:
         return "", None
-    still = open_items(plan)
+    under_way = plan.get("kind") == "plan" and any(not s.get("done") for s in plan.get("steps") or [])
+    still = [] if under_way else open_items(plan)  # the points judge the end of a plan, not each of its turns
     told = untold(plan)
     if not still and not told:
         return "", plan

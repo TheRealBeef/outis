@@ -1,0 +1,2138 @@
+{
+ "name": "Construction",
+ "kind": "object",
+ "colours": {
+  "board": "#ff8a2e",
+  "stripe": "#ffffff",
+  "metal": "#9aa3ad",
+  "lamp": "#eda02c",
+  "lit": "#ffe14a",
+  "line": "#9a4410"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0.0,
+    0.0
+   ],
+   "shapes": [
+    {
+     "shape": "rect",
+     "x": -62.0,
+     "y": -122.0,
+     "w": 12,
+     "h": 116,
+     "r": 1,
+     "fill": "$metal"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -55.0,
+       -122.0
+      ],
+      [
+       -50.0,
+       -122.0
+      ],
+      [
+       -50.0,
+       -8.0
+      ],
+      [
+       -55.0,
+       -8.0
+      ]
+     ],
+     "fill": "$metal.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -67.9,
+       -10.8
+      ],
+      [
+       -67.23,
+       -11.47
+      ],
+      [
+       -66.43,
+       -11.87
+      ],
+      [
+       -65.5,
+       -12.0
+      ],
+      [
+       -46.5,
+       -12.0
+      ],
+      [
+       -45.57,
+       -11.87
+      ],
+      [
+       -44.77,
+       -11.47
+      ],
+      [
+       -44.1,
+       -10.8
+      ],
+      [
+       -36.9,
+       -1.2
+      ],
+      [
+       -36.57,
+       -0.53
+      ],
+      [
+       -36.77,
+       -0.13
+      ],
+      [
+       -37.5,
+       0.0
+      ],
+      [
+       -74.5,
+       0.0
+      ],
+      [
+       -75.23,
+       -0.13
+      ],
+      [
+       -75.43,
+       -0.53
+      ],
+      [
+       -75.1,
+       -1.2
+      ]
+     ],
+     "fill": "$metal",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -44.85,
+       -11.8
+      ],
+      [
+       -36.0,
+       0.0
+      ],
+      [
+       -53.29,
+       0.0
+      ]
+     ],
+     "fill": "$metal.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": 50.0,
+     "y": -122.0,
+     "w": 12,
+     "h": 116,
+     "r": 1,
+     "fill": "$metal"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       57.0,
+       -122.0
+      ],
+      [
+       62.0,
+       -122.0
+      ],
+      [
+       62.0,
+       -8.0
+      ],
+      [
+       57.0,
+       -8.0
+      ]
+     ],
+     "fill": "$metal.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       44.1,
+       -10.8
+      ],
+      [
+       44.77,
+       -11.47
+      ],
+      [
+       45.57,
+       -11.87
+      ],
+      [
+       46.5,
+       -12.0
+      ],
+      [
+       65.5,
+       -12.0
+      ],
+      [
+       66.43,
+       -11.87
+      ],
+      [
+       67.23,
+       -11.47
+      ],
+      [
+       67.9,
+       -10.8
+      ],
+      [
+       75.1,
+       -1.2
+      ],
+      [
+       75.43,
+       -0.53
+      ],
+      [
+       75.23,
+       -0.13
+      ],
+      [
+       74.5,
+       0.0
+      ],
+      [
+       37.5,
+       0.0
+      ],
+      [
+       36.77,
+       -0.13
+      ],
+      [
+       36.57,
+       -0.53
+      ],
+      [
+       36.9,
+       -1.2
+      ]
+     ],
+     "fill": "$metal",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       67.15,
+       -11.8
+      ],
+      [
+       76.0,
+       0.0
+      ],
+      [
+       58.71,
+       0.0
+      ]
+     ],
+     "fill": "$metal.shade",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "std": "body",
+   "z": 0,
+   "swaps": {
+    "side": {
+     "shapes": [
+      {
+       "shape": "rect",
+       "x": -19.0,
+       "y": -42.0,
+       "w": 38,
+       "h": 9,
+       "r": 1,
+       "fill": "$metal.shade"
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         3.0,
+         -118.0
+        ],
+        [
+         -9.0,
+         -118.0
+        ],
+        [
+         -38.0,
+         0.0
+        ],
+        [
+         -23.0,
+         0.0
+        ]
+       ],
+       "fill": "$metal.shade",
+       "smooth": false
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -3.0,
+         -118.0
+        ],
+        [
+         9.0,
+         -118.0
+        ],
+        [
+         38.0,
+         0.0
+        ],
+        [
+         23.0,
+         0.0
+        ]
+       ],
+       "fill": "$metal",
+       "smooth": false
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "board_low",
+   "joint": [
+    0.0,
+    -50.0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -88.0,
+       -62.0
+      ],
+      [
+       -87.56,
+       -64.22
+      ],
+      [
+       -86.22,
+       -65.56
+      ],
+      [
+       -84.0,
+       -66.0
+      ],
+      [
+       84.0,
+       -66.0
+      ],
+      [
+       86.22,
+       -65.56
+      ],
+      [
+       87.56,
+       -64.22
+      ],
+      [
+       88.0,
+       -62.0
+      ],
+      [
+       88.0,
+       -38.0
+      ],
+      [
+       87.56,
+       -35.78
+      ],
+      [
+       86.22,
+       -34.44
+      ],
+      [
+       84.0,
+       -34.0
+      ],
+      [
+       -84.0,
+       -34.0
+      ],
+      [
+       -86.22,
+       -34.44
+      ],
+      [
+       -87.56,
+       -35.78
+      ],
+      [
+       -88.0,
+       -38.0
+      ]
+     ],
+     "fill": "$board",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -84.0,
+       -34.0
+      ],
+      [
+       -85.38,
+       -34.27
+      ],
+      [
+       -67.46,
+       -66.0
+      ],
+      [
+       -46.46,
+       -66.0
+      ],
+      [
+       -64.54,
+       -34.0
+      ]
+     ],
+     "fill": "$stripe",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -41.54,
+       -34.0
+      ],
+      [
+       -23.46,
+       -66.0
+      ],
+      [
+       -2.46,
+       -66.0
+      ],
+      [
+       -20.54,
+       -34.0
+      ]
+     ],
+     "fill": "$stripe",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       2.46,
+       -34.0
+      ],
+      [
+       20.54,
+       -66.0
+      ],
+      [
+       41.54,
+       -66.0
+      ],
+      [
+       23.46,
+       -34.0
+      ]
+     ],
+     "fill": "$stripe",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       46.46,
+       -34.0
+      ],
+      [
+       64.54,
+       -66.0
+      ],
+      [
+       84.0,
+       -66.0
+      ],
+      [
+       85.38,
+       -65.73
+      ],
+      [
+       67.46,
+       -34.0
+      ]
+     ],
+     "fill": "$stripe",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       87.97,
+       -62.15
+      ],
+      [
+       88.0,
+       -62.0
+      ],
+      [
+       88.0,
+       -38.0
+      ],
+      [
+       87.56,
+       -35.78
+      ],
+      [
+       86.22,
+       -34.44
+      ],
+      [
+       84.0,
+       -34.0
+      ],
+      [
+       43.58,
+       -34.0
+      ]
+     ],
+     "fill": "$board.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       46.46,
+       -34.0
+      ],
+      [
+       48.07,
+       -36.85
+      ],
+      [
+       80.78,
+       -57.59
+      ],
+      [
+       67.46,
+       -34.0
+      ]
+     ],
+     "fill": "$stripe.shade",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": 2,
+   "swaps": {
+    "side": {
+     "shapes": [
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -23.069,
+         -66.0
+        ],
+        [
+         -33.069,
+         -66.0
+        ],
+        [
+         -40.793,
+         -34.0
+        ],
+        [
+         -30.793,
+         -34.0
+        ]
+       ],
+       "fill": "$board.shade",
+       "smooth": false
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         23.069,
+         -66.0
+        ],
+        [
+         33.069,
+         -66.0
+        ],
+        [
+         40.793,
+         -34.0
+        ],
+        [
+         30.793,
+         -34.0
+        ]
+       ],
+       "fill": "$board",
+       "smooth": false
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "board_top",
+   "joint": [
+    0.0,
+    -102.0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -88.0,
+       -118.0
+      ],
+      [
+       -87.56,
+       -120.22
+      ],
+      [
+       -86.22,
+       -121.56
+      ],
+      [
+       -84.0,
+       -122.0
+      ],
+      [
+       84.0,
+       -122.0
+      ],
+      [
+       86.22,
+       -121.56
+      ],
+      [
+       87.56,
+       -120.22
+      ],
+      [
+       88.0,
+       -118.0
+      ],
+      [
+       88.0,
+       -86.0
+      ],
+      [
+       87.56,
+       -83.78
+      ],
+      [
+       86.22,
+       -82.44
+      ],
+      [
+       84.0,
+       -82.0
+      ],
+      [
+       -84.0,
+       -82.0
+      ],
+      [
+       -86.22,
+       -82.44
+      ],
+      [
+       -87.56,
+       -83.78
+      ],
+      [
+       -88.0,
+       -86.0
+      ]
+     ],
+     "fill": "$board",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -84.0,
+       -82.0
+      ],
+      [
+       -86.22,
+       -82.44
+      ],
+      [
+       -87.15,
+       -83.37
+      ],
+      [
+       -65.07,
+       -122.0
+      ],
+      [
+       -44.07,
+       -122.0
+      ],
+      [
+       -66.93,
+       -82.0
+      ]
+     ],
+     "fill": "$stripe",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -43.93,
+       -82.0
+      ],
+      [
+       -21.07,
+       -122.0
+      ],
+      [
+       -0.07,
+       -122.0
+      ],
+      [
+       -22.93,
+       -82.0
+      ]
+     ],
+     "fill": "$stripe",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       0.07,
+       -82.0
+      ],
+      [
+       22.93,
+       -122.0
+      ],
+      [
+       43.93,
+       -122.0
+      ],
+      [
+       21.07,
+       -82.0
+      ]
+     ],
+     "fill": "$stripe",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       44.07,
+       -82.0
+      ],
+      [
+       66.93,
+       -122.0
+      ],
+      [
+       84.0,
+       -122.0
+      ],
+      [
+       86.22,
+       -121.56
+      ],
+      [
+       87.15,
+       -120.63
+      ],
+      [
+       65.07,
+       -82.0
+      ]
+     ],
+     "fill": "$stripe",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       88.0,
+       -117.21
+      ],
+      [
+       88.0,
+       -86.0
+      ],
+      [
+       87.56,
+       -83.78
+      ],
+      [
+       86.22,
+       -82.44
+      ],
+      [
+       84.0,
+       -82.0
+      ],
+      [
+       43.27,
+       -82.0
+      ]
+     ],
+     "fill": "$board.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       44.07,
+       -82.0
+      ],
+      [
+       44.72,
+       -83.14
+      ],
+      [
+       82.9,
+       -113.2
+      ],
+      [
+       65.07,
+       -82.0
+      ]
+     ],
+     "fill": "$stripe.shade",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": 3,
+   "swaps": {
+    "side": {
+     "shapes": [
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -9.552,
+         -122.0
+        ],
+        [
+         -19.552,
+         -122.0
+        ],
+        [
+         -29.207,
+         -82.0
+        ],
+        [
+         -19.207,
+         -82.0
+        ]
+       ],
+       "fill": "$board.shade",
+       "smooth": false
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         9.552,
+         -122.0
+        ],
+        [
+         19.552,
+         -122.0
+        ],
+        [
+         29.207,
+         -82.0
+        ],
+        [
+         19.207,
+         -82.0
+        ]
+       ],
+       "fill": "$board",
+       "smooth": false
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "lamp_r",
+   "joint": [
+    -56.0,
+    -120.0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -70.0,
+       -126.0
+      ],
+      [
+       -70.0,
+       -141.08
+      ],
+      [
+       -63.7,
+       -154.0
+      ],
+      [
+       -48.3,
+       -154.0
+      ],
+      [
+       -42.0,
+       -141.08
+      ],
+      [
+       -42.0,
+       -126.0
+      ]
+     ],
+     "fill": "$lamp",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -57.13,
+       -126.0
+      ],
+      [
+       -42.71,
+       -142.53
+      ],
+      [
+       -42.0,
+       -141.08
+      ],
+      [
+       -42.0,
+       -126.0
+      ]
+     ],
+     "fill": "$lamp.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -73.0,
+     "y": -129.0,
+     "w": 34,
+     "h": 10,
+     "r": 1.2,
+     "fill": "$metal"
+    }
+   ],
+   "parent": "body",
+   "z": 1,
+   "swaps": {
+    "on": {
+     "shapes": [
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -70.0,
+         -126.0
+        ],
+        [
+         -70.0,
+         -141.08
+        ],
+        [
+         -63.7,
+         -154.0
+        ],
+        [
+         -48.3,
+         -154.0
+        ],
+        [
+         -42.0,
+         -141.08
+        ],
+        [
+         -42.0,
+         -126.0
+        ]
+       ],
+       "fill": "$lit",
+       "smooth": false
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -57.13,
+         -126.0
+        ],
+        [
+         -42.71,
+         -142.53
+        ],
+        [
+         -42.0,
+         -141.08
+        ],
+        [
+         -42.0,
+         -126.0
+        ]
+       ],
+       "fill": "$lit.shade",
+       "smooth": false,
+       "stroke": "none"
+      },
+      {
+       "shape": "rect",
+       "x": -73.0,
+       "y": -129.0,
+       "w": 34,
+       "h": 10,
+       "r": 1.2,
+       "fill": "$metal"
+      }
+     ]
+    },
+    "side": {
+     "shapes": [
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -14.0,
+         -126.0
+        ],
+        [
+         -14.0,
+         -141.08
+        ],
+        [
+         -7.7,
+         -154.0
+        ],
+        [
+         7.7,
+         -154.0
+        ],
+        [
+         14.0,
+         -141.08
+        ],
+        [
+         14.0,
+         -126.0
+        ]
+       ],
+       "fill": "$lamp",
+       "smooth": false
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -1.13,
+         -126.0
+        ],
+        [
+         13.29,
+         -142.53
+        ],
+        [
+         14.0,
+         -141.08
+        ],
+        [
+         14.0,
+         -126.0
+        ]
+       ],
+       "fill": "$lamp.shade",
+       "smooth": false,
+       "stroke": "none"
+      },
+      {
+       "shape": "rect",
+       "x": -17.0,
+       "y": -129.0,
+       "w": 34,
+       "h": 10,
+       "r": 1.2,
+       "fill": "$metal"
+      }
+     ]
+    },
+    "on@side": {
+     "shapes": [
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -14.0,
+         -126.0
+        ],
+        [
+         -14.0,
+         -141.08
+        ],
+        [
+         -7.7,
+         -154.0
+        ],
+        [
+         7.7,
+         -154.0
+        ],
+        [
+         14.0,
+         -141.08
+        ],
+        [
+         14.0,
+         -126.0
+        ]
+       ],
+       "fill": "$lit",
+       "smooth": false
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -1.13,
+         -126.0
+        ],
+        [
+         13.29,
+         -142.53
+        ],
+        [
+         14.0,
+         -141.08
+        ],
+        [
+         14.0,
+         -126.0
+        ]
+       ],
+       "fill": "$lit.shade",
+       "smooth": false,
+       "stroke": "none"
+      },
+      {
+       "shape": "rect",
+       "x": -17.0,
+       "y": -129.0,
+       "w": 34,
+       "h": 10,
+       "r": 1.2,
+       "fill": "$metal"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "lamp_l",
+   "joint": [
+    56.0,
+    -120.0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       42.0,
+       -126.0
+      ],
+      [
+       42.0,
+       -141.08
+      ],
+      [
+       48.3,
+       -154.0
+      ],
+      [
+       63.7,
+       -154.0
+      ],
+      [
+       70.0,
+       -141.08
+      ],
+      [
+       70.0,
+       -126.0
+      ]
+     ],
+     "fill": "$lamp",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       54.87,
+       -126.0
+      ],
+      [
+       69.29,
+       -142.53
+      ],
+      [
+       70.0,
+       -141.08
+      ],
+      [
+       70.0,
+       -126.0
+      ]
+     ],
+     "fill": "$lamp.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": 39.0,
+     "y": -129.0,
+     "w": 34,
+     "h": 10,
+     "r": 1.2,
+     "fill": "$metal"
+    }
+   ],
+   "parent": "body",
+   "z": 1,
+   "swaps": {
+    "on": {
+     "shapes": [
+      {
+       "shape": "poly",
+       "points": [
+        [
+         42.0,
+         -126.0
+        ],
+        [
+         42.0,
+         -141.08
+        ],
+        [
+         48.3,
+         -154.0
+        ],
+        [
+         63.7,
+         -154.0
+        ],
+        [
+         70.0,
+         -141.08
+        ],
+        [
+         70.0,
+         -126.0
+        ]
+       ],
+       "fill": "$lit",
+       "smooth": false
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         54.87,
+         -126.0
+        ],
+        [
+         69.29,
+         -142.53
+        ],
+        [
+         70.0,
+         -141.08
+        ],
+        [
+         70.0,
+         -126.0
+        ]
+       ],
+       "fill": "$lit.shade",
+       "smooth": false,
+       "stroke": "none"
+      },
+      {
+       "shape": "rect",
+       "x": 39.0,
+       "y": -129.0,
+       "w": 34,
+       "h": 10,
+       "r": 1.2,
+       "fill": "$metal"
+      }
+     ]
+    },
+    "side": {
+     "shapes": []
+    },
+    "on@side": {
+     "shapes": []
+    }
+   }
+  },
+  {
+   "id": "glow",
+   "joint": [
+    -56.0,
+    -139.72
+   ],
+   "shapes": [],
+   "parent": "body",
+   "z": -2,
+   "swaps": {
+    "on": {
+     "shapes": [
+      {
+       "shape": "circle",
+       "cx": -56.0,
+       "cy": -139.72,
+       "r": 34.0,
+       "fill": "#ffbe2a",
+       "opacity": 0.12,
+       "stroke": "none"
+      },
+      {
+       "shape": "circle",
+       "cx": -56.0,
+       "cy": -139.72,
+       "r": 28.0,
+       "fill": "#ffbe2a",
+       "opacity": 0.18,
+       "stroke": "none"
+      },
+      {
+       "shape": "circle",
+       "cx": -56.0,
+       "cy": -139.72,
+       "r": 23.0,
+       "fill": "#ffbe2a",
+       "opacity": 0.26,
+       "stroke": "none"
+      },
+      {
+       "shape": "capsule",
+       "a": [
+        -56.0,
+        -165.72
+       ],
+       "b": [
+        -56.0,
+        -174.72
+       ],
+       "r": 1.5,
+       "r2": 0.9,
+       "fill": "#ffbe2a",
+       "opacity": 0.55,
+       "stroke": "none"
+      },
+      {
+       "shape": "capsule",
+       "a": [
+        -37.62,
+        -158.1
+       ],
+       "b": [
+        -31.25,
+        -164.47
+       ],
+       "r": 1.5,
+       "r2": 0.9,
+       "fill": "#ffbe2a",
+       "opacity": 0.55,
+       "stroke": "none"
+      },
+      {
+       "shape": "capsule",
+       "a": [
+        -30.0,
+        -139.72
+       ],
+       "b": [
+        -21.0,
+        -139.72
+       ],
+       "r": 1.5,
+       "r2": 0.9,
+       "fill": "#ffbe2a",
+       "opacity": 0.55,
+       "stroke": "none"
+      },
+      {
+       "shape": "capsule",
+       "a": [
+        -37.62,
+        -121.34
+       ],
+       "b": [
+        -31.25,
+        -114.97
+       ],
+       "r": 1.5,
+       "r2": 0.9,
+       "fill": "#ffbe2a",
+       "opacity": 0.55,
+       "stroke": "none"
+      },
+      {
+       "shape": "capsule",
+       "a": [
+        -56.0,
+        -113.72
+       ],
+       "b": [
+        -56.0,
+        -104.72
+       ],
+       "r": 1.5,
+       "r2": 0.9,
+       "fill": "#ffbe2a",
+       "opacity": 0.55,
+       "stroke": "none"
+      },
+      {
+       "shape": "capsule",
+       "a": [
+        -74.38,
+        -121.34
+       ],
+       "b": [
+        -80.75,
+        -114.97
+       ],
+       "r": 1.5,
+       "r2": 0.9,
+       "fill": "#ffbe2a",
+       "opacity": 0.55,
+       "stroke": "none"
+      },
+      {
+       "shape": "capsule",
+       "a": [
+        -82.0,
+        -139.72
+       ],
+       "b": [
+        -91.0,
+        -139.72
+       ],
+       "r": 1.5,
+       "r2": 0.9,
+       "fill": "#ffbe2a",
+       "opacity": 0.55,
+       "stroke": "none"
+      },
+      {
+       "shape": "capsule",
+       "a": [
+        -74.38,
+        -158.1
+       ],
+       "b": [
+        -80.75,
+        -164.47
+       ],
+       "r": 1.5,
+       "r2": 0.9,
+       "fill": "#ffbe2a",
+       "opacity": 0.55,
+       "stroke": "none"
+      }
+     ]
+    },
+    "on@side": {
+     "shapes": [
+      {
+       "shape": "circle",
+       "cx": 0.0,
+       "cy": -139.72,
+       "r": 34.0,
+       "fill": "#ffbe2a",
+       "opacity": 0.12,
+       "stroke": "none"
+      },
+      {
+       "shape": "circle",
+       "cx": 0.0,
+       "cy": -139.72,
+       "r": 28.0,
+       "fill": "#ffbe2a",
+       "opacity": 0.18,
+       "stroke": "none"
+      },
+      {
+       "shape": "circle",
+       "cx": 0.0,
+       "cy": -139.72,
+       "r": 23.0,
+       "fill": "#ffbe2a",
+       "opacity": 0.26,
+       "stroke": "none"
+      },
+      {
+       "shape": "capsule",
+       "a": [
+        0.0,
+        -165.72
+       ],
+       "b": [
+        0.0,
+        -174.72
+       ],
+       "r": 1.5,
+       "r2": 0.9,
+       "fill": "#ffbe2a",
+       "opacity": 0.55,
+       "stroke": "none"
+      },
+      {
+       "shape": "capsule",
+       "a": [
+        18.38,
+        -158.1
+       ],
+       "b": [
+        24.75,
+        -164.47
+       ],
+       "r": 1.5,
+       "r2": 0.9,
+       "fill": "#ffbe2a",
+       "opacity": 0.55,
+       "stroke": "none"
+      },
+      {
+       "shape": "capsule",
+       "a": [
+        26.0,
+        -139.72
+       ],
+       "b": [
+        35.0,
+        -139.72
+       ],
+       "r": 1.5,
+       "r2": 0.9,
+       "fill": "#ffbe2a",
+       "opacity": 0.55,
+       "stroke": "none"
+      },
+      {
+       "shape": "capsule",
+       "a": [
+        18.38,
+        -121.34
+       ],
+       "b": [
+        24.75,
+        -114.97
+       ],
+       "r": 1.5,
+       "r2": 0.9,
+       "fill": "#ffbe2a",
+       "opacity": 0.55,
+       "stroke": "none"
+      },
+      {
+       "shape": "capsule",
+       "a": [
+        0.0,
+        -113.72
+       ],
+       "b": [
+        0.0,
+        -104.72
+       ],
+       "r": 1.5,
+       "r2": 0.9,
+       "fill": "#ffbe2a",
+       "opacity": 0.55,
+       "stroke": "none"
+      },
+      {
+       "shape": "capsule",
+       "a": [
+        -18.38,
+        -121.34
+       ],
+       "b": [
+        -24.75,
+        -114.97
+       ],
+       "r": 1.5,
+       "r2": 0.9,
+       "fill": "#ffbe2a",
+       "opacity": 0.55,
+       "stroke": "none"
+      },
+      {
+       "shape": "capsule",
+       "a": [
+        -26.0,
+        -139.72
+       ],
+       "b": [
+        -35.0,
+        -139.72
+       ],
+       "r": 1.5,
+       "r2": 0.9,
+       "fill": "#ffbe2a",
+       "opacity": 0.55,
+       "stroke": "none"
+      },
+      {
+       "shape": "capsule",
+       "a": [
+        -18.38,
+        -158.1
+       ],
+       "b": [
+        -24.75,
+        -164.47
+       ],
+       "r": 1.5,
+       "r2": 0.9,
+       "fill": "#ffbe2a",
+       "opacity": 0.55,
+       "stroke": "none"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "glow_2",
+   "joint": [
+    56.0,
+    -139.72
+   ],
+   "shapes": [],
+   "parent": "body",
+   "z": -2,
+   "swaps": {
+    "on": {
+     "shapes": [
+      {
+       "shape": "circle",
+       "cx": 56.0,
+       "cy": -139.72,
+       "r": 34.0,
+       "fill": "#ffbe2a",
+       "opacity": 0.12,
+       "stroke": "none"
+      },
+      {
+       "shape": "circle",
+       "cx": 56.0,
+       "cy": -139.72,
+       "r": 28.0,
+       "fill": "#ffbe2a",
+       "opacity": 0.18,
+       "stroke": "none"
+      },
+      {
+       "shape": "circle",
+       "cx": 56.0,
+       "cy": -139.72,
+       "r": 23.0,
+       "fill": "#ffbe2a",
+       "opacity": 0.26,
+       "stroke": "none"
+      },
+      {
+       "shape": "capsule",
+       "a": [
+        56.0,
+        -165.72
+       ],
+       "b": [
+        56.0,
+        -174.72
+       ],
+       "r": 1.5,
+       "r2": 0.9,
+       "fill": "#ffbe2a",
+       "opacity": 0.55,
+       "stroke": "none"
+      },
+      {
+       "shape": "capsule",
+       "a": [
+        74.38,
+        -158.1
+       ],
+       "b": [
+        80.75,
+        -164.47
+       ],
+       "r": 1.5,
+       "r2": 0.9,
+       "fill": "#ffbe2a",
+       "opacity": 0.55,
+       "stroke": "none"
+      },
+      {
+       "shape": "capsule",
+       "a": [
+        82.0,
+        -139.72
+       ],
+       "b": [
+        91.0,
+        -139.72
+       ],
+       "r": 1.5,
+       "r2": 0.9,
+       "fill": "#ffbe2a",
+       "opacity": 0.55,
+       "stroke": "none"
+      },
+      {
+       "shape": "capsule",
+       "a": [
+        74.38,
+        -121.34
+       ],
+       "b": [
+        80.75,
+        -114.97
+       ],
+       "r": 1.5,
+       "r2": 0.9,
+       "fill": "#ffbe2a",
+       "opacity": 0.55,
+       "stroke": "none"
+      },
+      {
+       "shape": "capsule",
+       "a": [
+        56.0,
+        -113.72
+       ],
+       "b": [
+        56.0,
+        -104.72
+       ],
+       "r": 1.5,
+       "r2": 0.9,
+       "fill": "#ffbe2a",
+       "opacity": 0.55,
+       "stroke": "none"
+      },
+      {
+       "shape": "capsule",
+       "a": [
+        37.62,
+        -121.34
+       ],
+       "b": [
+        31.25,
+        -114.97
+       ],
+       "r": 1.5,
+       "r2": 0.9,
+       "fill": "#ffbe2a",
+       "opacity": 0.55,
+       "stroke": "none"
+      },
+      {
+       "shape": "capsule",
+       "a": [
+        30.0,
+        -139.72
+       ],
+       "b": [
+        21.0,
+        -139.72
+       ],
+       "r": 1.5,
+       "r2": 0.9,
+       "fill": "#ffbe2a",
+       "opacity": 0.55,
+       "stroke": "none"
+      },
+      {
+       "shape": "capsule",
+       "a": [
+        37.62,
+        -158.1
+       ],
+       "b": [
+        31.25,
+        -164.47
+       ],
+       "r": 1.5,
+       "r2": 0.9,
+       "fill": "#ffbe2a",
+       "opacity": 0.55,
+       "stroke": "none"
+      }
+     ]
+    },
+    "on@side": {
+     "shapes": [
+      {
+       "shape": "circle",
+       "cx": 0.0,
+       "cy": -139.72,
+       "r": 34.0,
+       "fill": "#ffbe2a",
+       "opacity": 0.12,
+       "stroke": "none"
+      },
+      {
+       "shape": "circle",
+       "cx": 0.0,
+       "cy": -139.72,
+       "r": 28.0,
+       "fill": "#ffbe2a",
+       "opacity": 0.18,
+       "stroke": "none"
+      },
+      {
+       "shape": "circle",
+       "cx": 0.0,
+       "cy": -139.72,
+       "r": 23.0,
+       "fill": "#ffbe2a",
+       "opacity": 0.26,
+       "stroke": "none"
+      },
+      {
+       "shape": "capsule",
+       "a": [
+        0.0,
+        -165.72
+       ],
+       "b": [
+        0.0,
+        -174.72
+       ],
+       "r": 1.5,
+       "r2": 0.9,
+       "fill": "#ffbe2a",
+       "opacity": 0.55,
+       "stroke": "none"
+      },
+      {
+       "shape": "capsule",
+       "a": [
+        18.38,
+        -158.1
+       ],
+       "b": [
+        24.75,
+        -164.47
+       ],
+       "r": 1.5,
+       "r2": 0.9,
+       "fill": "#ffbe2a",
+       "opacity": 0.55,
+       "stroke": "none"
+      },
+      {
+       "shape": "capsule",
+       "a": [
+        26.0,
+        -139.72
+       ],
+       "b": [
+        35.0,
+        -139.72
+       ],
+       "r": 1.5,
+       "r2": 0.9,
+       "fill": "#ffbe2a",
+       "opacity": 0.55,
+       "stroke": "none"
+      },
+      {
+       "shape": "capsule",
+       "a": [
+        18.38,
+        -121.34
+       ],
+       "b": [
+        24.75,
+        -114.97
+       ],
+       "r": 1.5,
+       "r2": 0.9,
+       "fill": "#ffbe2a",
+       "opacity": 0.55,
+       "stroke": "none"
+      },
+      {
+       "shape": "capsule",
+       "a": [
+        0.0,
+        -113.72
+       ],
+       "b": [
+        0.0,
+        -104.72
+       ],
+       "r": 1.5,
+       "r2": 0.9,
+       "fill": "#ffbe2a",
+       "opacity": 0.55,
+       "stroke": "none"
+      },
+      {
+       "shape": "capsule",
+       "a": [
+        -18.38,
+        -121.34
+       ],
+       "b": [
+        -24.75,
+        -114.97
+       ],
+       "r": 1.5,
+       "r2": 0.9,
+       "fill": "#ffbe2a",
+       "opacity": 0.55,
+       "stroke": "none"
+      },
+      {
+       "shape": "capsule",
+       "a": [
+        -26.0,
+        -139.72
+       ],
+       "b": [
+        -35.0,
+        -139.72
+       ],
+       "r": 1.5,
+       "r2": 0.9,
+       "fill": "#ffbe2a",
+       "opacity": 0.55,
+       "stroke": "none"
+      },
+      {
+       "shape": "capsule",
+       "a": [
+        -18.38,
+        -158.1
+       ],
+       "b": [
+        -24.75,
+        -164.47
+       ],
+       "r": 1.5,
+       "r2": 0.9,
+       "fill": "#ffbe2a",
+       "opacity": 0.55,
+       "stroke": "none"
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "units": 2,
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "simple",
+  "id": "construction",
+  "name": "construction",
+  "emoji": "1F6A7",
+  "group": "travel_places",
+  "subgroup": "transport-ground",
+  "tags": [
+   "construction",
+   "road works",
+   "roadworks",
+   "barrier",
+   "barricade",
+   "road closed",
+   "building site",
+   "work in progress",
+   "street",
+   "road",
+   "warning",
+   "warning light"
+  ],
+  "kind": "prop",
+  "template": "object_rigid",
+  "size_cm": {
+   "h": 120,
+   "w": 135,
+   "d": 60
+  },
+  "drawn": "front",
+  "main": "board",
+  "tier": 2
+ },
+ "views": {
+  "front": {},
+  "side": {
+   "body": {
+    "swap": "side"
+   },
+   "board_low": {
+    "swap": "side"
+   },
+   "board_top": {
+    "swap": "side"
+   },
+   "lamp_r": {
+    "swap": "side"
+   },
+   "lamp_l": {
+    "swap": "side"
+   },
+   "glow": {
+    "joint_x": 0.0,
+    "joint_y": -139.72
+   },
+   "glow_2": {
+    "joint_x": 0.0,
+    "joint_y": -139.72
+   }
+  }
+ },
+ "states": {
+  "off": {
+   "lamp_r": {
+    "swap": "plain"
+   },
+   "lamp_l": {
+    "swap": "plain"
+   }
+  },
+  "on": {
+   "lamp_r": {
+    "swap": "on"
+   },
+   "lamp_l": {
+    "swap": "on"
+   },
+   "glow": {
+    "swap": "on"
+   },
+   "glow_2": {
+    "swap": "on"
+   }
+  },
+  "off@side": {
+   "lamp_r": {
+    "swap": "side"
+   },
+   "lamp_l": {
+    "swap": "side"
+   }
+  },
+  "on@side": {
+   "lamp_r": {
+    "swap": "on@side"
+   },
+   "lamp_l": {
+    "swap": "on@side"
+   },
+   "glow": {
+    "swap": "on@side"
+   },
+   "glow_2": {
+    "swap": "on@side"
+   }
+  }
+ },
+ "description": "Simple road-works barrier seen face-on: two cut-card boards on flared feet, faceted lamps, one straight shade, orange with white diagonal stripes. Stands still. Views front (the striped face) and side (end-on, for a barrier across a road that runs left to right). States off (rest) / on (amber warning lamps lit; motion beacon flashes them in turn). About 1.2 m tall with its lamps: set several in a row to close a road."
+}

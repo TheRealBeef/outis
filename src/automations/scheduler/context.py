@@ -5,7 +5,7 @@ import contextvars
 import json
 import logging
 import re
-from src.constants import AUTOMATION_DEFAULT_OUTPUT_TARGET, AUTOMATIONS_CHAT_FOLDER
+from src.constants import AUTOMATION_DEFAULT_OUTPUT_TARGET, AUTOMATIONS_CHAT_FOLDER, UNKNOWN_TOOL_NO_ANSWER
 from datetime import datetime, timezone
 from src.automations import scheduler as _sched
 
@@ -212,6 +212,8 @@ _PLACEHOLDER_ANSWERS = (
 
 def _is_placeholder_answer(text) -> bool:
     stripped = str(text or "").strip()
+    if stripped.startswith(UNKNOWN_TOOL_NO_ANSWER):
+        return True
     return not stripped or any(stripped == p or stripped.startswith(p) and len(stripped) < len(p) + 40
                                for p in _PLACEHOLDER_ANSWERS)
 

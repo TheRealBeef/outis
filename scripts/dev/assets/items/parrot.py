@@ -352,7 +352,7 @@ def draw_professional(r, J, P):
         lg = "$leg.shade" if s == "l" else "$leg"
         th = "$body.shade" if s == "l" else "$body"
         x, y = J[f"leg_upper_{s}"]
-        part(r, J, f"leg_upper_{s}").poly(even(quad(x, P["cy"] + L * 0.45, x + 1, -9, 12, 8), 2), th, smooth=True)
+        part(r, J, f"leg_upper_{s}").poly(even(quad(x, P["cy"] + L * 0.2, x + 1, -9, 13, 8), 2), th, smooth=True)
         x, y = J[f"leg_lower_{s}"]
         part(r, J, f"leg_lower_{s}").poly(quad(x, -12, x + 1, -2.5, 5, 4.2), lg)
         x, y = J[f"foot_{s}"]

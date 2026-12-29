@@ -8,6 +8,7 @@ from core.sse import format_sse
 from src.agent.context.compactor import (
     apply_compaction_state, apply_compaction_state_for_session, compacted_event, maybe_compact,
 )
+from src.agent import helper_guard
 from src.agent.evidence import EvidenceLedger
 from src.agent.loop_artifacts import (
     _artifact_mutation_route_surface, _artifact_mutation_surface_for_missing,
@@ -25,7 +26,7 @@ from src.agent.loop_tool_surface import (
 )
 from src.agent.loop_turn_state import BREAK
 from src.agent.loop_web import _tool_routing_audit_payload
-from src.models import time_ledger as _time_ledger
+from src.models import conversation as _conversation, time_ledger as _time_ledger
 from src.models.context import estimate_tokens
 from src.models.llm_core import dedupe_model_candidates
 
@@ -83,7 +84,9 @@ async def round_start(st):
     except Exception as _bg_exc:
         logger.debug("[agent] background status not added: %s", _bg_exc)
         st._bg_msgs = []
+    from src.agent.context.said_once import shorten as _shorten
     for _bg_msg in st._bg_msgs:
+        _bg_msg = _shorten(_bg_msg, st.messages)
         st.messages.append(_bg_msg)
         if st.round_num == 1 and st._initial_route_request_messages is not st.messages:
             st._initial_route_request_messages = list(st._initial_route_request_messages) + [_bg_msg]
@@ -206,7 +209,7 @@ async def round_start(st):
             )
 
     st._round_compaction_state = {}
-    if st.round_num > 1:
+    if st.round_num > 1 or st.resume_messages:
         from src.agent.prompt.usage import compaction_extra_tokens
         _compacted_messages, _round_context_length, _round_was_compacted = await maybe_compact(
             None,
@@ -232,6 +235,10 @@ async def round_start(st):
             )
         elif _compacted_messages is not st.messages:
             st.messages = _compacted_messages
+        if st.round_num == 1:
+            st._route_state["compaction_state"] = st._round_compaction_state
+            st._initial_route_request_messages = st._trim_route_request_messages(
+                st.endpoint_url, st.model, st.messages)
 
     if st._host_bridge_failed_turn:
         _bridge_response = _host_bridge_failure_response()
@@ -335,7 +342,8 @@ async def round_offer_tools(st):
     if st._force_answer and not getattr(st, "_tools_closed_note_sent", False):
         from src.agent.loop_turn_state import TOOLS_CLOSED_NOTE
         st._tools_closed_note_sent = True
-        st.messages.append({"role": "system", "content": TOOLS_CLOSED_NOTE})
+        st.messages.append({"role": "system", "content": helper_guard.CLOSED if helper_guard.in_helper()
+                            else TOOLS_CLOSED_NOTE})
     st._active_route_state = {
         "messages": st.messages,
         "mcp_schemas": st.mcp_schemas,
@@ -535,6 +543,8 @@ async def round_request_closures(st):
                 )
         state["request_messages"] = request_messages
         st._last_route_request_messages = request_messages
+        if st.keeper is not None:
+            await st.keeper.request(st, request_messages)
         state["context_length"] = st._route_context_lengths.get(
             (candidate_url, candidate_model),
             st.context_length,
@@ -662,6 +672,13 @@ async def round_request_closures(st):
     def _apply_candidate_compaction(index: int) -> bool:
         state = st._candidate_request_states.get(index) or {}
         st._applied_compaction["state"] = state.get("compaction_state")
+        if _conversation.current():
+            # an agent inside the chat: its own prompt was compacted, the chat's history stays
+            _own = state.get("compaction_state") or {}
+            if not _own.get("summary") or _own.get("applied"):
+                return False
+            _own["applied"] = True
+            return True
         if st.history_session is not None:
             return apply_compaction_state(
                 st.history_session,

@@ -96,6 +96,7 @@ import dev.outis.app.core.ui.components.Pill
 import dev.outis.app.core.ui.components.PillVariant
 import dev.outis.app.core.ui.components.PrimaryButton
 import dev.outis.app.core.ui.divider
+import dev.outis.app.core.ui.label
 import dev.outis.app.core.ui.muted
 import dev.outis.app.core.ui.success
 import dev.outis.app.core.ui.warn
@@ -196,8 +197,8 @@ fun roleTime(iso: String?): String? {
 }
 
 
-/** "Finished at" under the latest ended turn (static/js/chat/turnStatus.js:549-578). */
-fun finishedAt(iso: String?): String? = roleTime(iso)?.let { "Finished at $it" }
+/** Under the latest ended turn (static/js/chat/turnStatus.js): "Finished at", or while other [work] goes on "Last answer at 14:05 · 2 helpers running". */
+fun finishedAt(iso: String?, work: String = ""): String? = roleTime(iso)?.let { if (work.isEmpty()) "Finished at $it" else "Last answer at $it · $work" }
 
 /** The role line: dot, name, extra, time (the web's `.role` row). */
 @Composable
@@ -351,7 +352,7 @@ private fun AssistantMessage(item: ChatItem.Assistant, cb: MessageCallbacks) {
     var grants by remember { mutableStateOf(false) }
     var editing by remember { mutableStateOf(false) }
     val label = ModelLabels.answer(m, m.personaName ?: cb.persona)
-    val dot = ModelLabels.hue(m.model ?: m.requestedModel)?.let { Color.hsl(it, 0.55f, 0.65f) } ?: c.primary
+    val dot = ModelLabels.hue(m.model ?: m.requestedModel)?.let { c.label(Color.hsl(it, 0.55f, 0.65f)) } ?: c.primary
     Column(verticalArrangement = Arrangement.spacedBy(Space.xs)) {
         InjectedLines(item.lookoutNotes)
         item.continuation?.let { ContinuationLine(it) }
@@ -366,14 +367,15 @@ private fun AssistantMessage(item: ChatItem.Assistant, cb: MessageCallbacks) {
                 val stoppedLine = item.stopped && !m.cancelled && !m.resumed
                 if (stoppedLine || m.cutOff) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
-                        Text(if (m.cutOff) "Answer cut off" else "Stopped", style = MaterialTheme.typography.labelSmall, color = c.muted)
-                        if (latest && !cb.running) LinkButton("Continue", onClick = cb.onContinue)
+                        Text(if (m.cutOff) "Answer cut off" else if (m.cutByRestart) "Outis restarted; this answer was cut" else "Stopped", modifier = Modifier.weight(1f, fill = false), style = MaterialTheme.typography.labelSmall, color = c.muted)
+                        if (latest && !cb.running && m.cutByRestart) LinkButton("Regenerate", onClick = { cb.onRegenerate(item) })
+                        if (latest && !cb.running && !(m.cutByRestart && item.blocks.isEmpty())) LinkButton("Continue", onClick = cb.onContinue)
                     }
                 }
                 AnswerFooter(item, latest, cb, onStats = { stats = true }, onMore = { more = true }, onContext = { context = true }, onGrants = { grants = true })
             }
         }
-        if (latest && !cb.running) finishedAt(m.finishedAt)?.let {
+        if (latest && !cb.running) finishedAt(m.finishedAt, LocalChatWork.current.words)?.let {
             Text(it, style = OutisText.meta, color = c.muted, modifier = Modifier.padding(horizontal = Space.sm))
         }
         if (latest && item.needsTools && cb.personaChatMode && !cb.running) {

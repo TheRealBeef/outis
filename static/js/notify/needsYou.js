@@ -1,7 +1,6 @@
-import { registerEscapeLayer } from '../ui/window/escMenuStack.js';
 import { errorState, emptyState } from '../ui/widgets/panelStates.js';
 import { createLoadingRow } from '../ui/widgets/spinner.js';
-import { renderNotes, inboxShown, unseenNotifications, missedActions, placeInbox, inboxScroll } from './inboxTabs.js';
+import { INBOX_KEY, openInbox, leaveInbox, unseenNotifications, missedActions } from './inboxTabs.js';
 import { keepFocus } from '../ui/widgets/toastCenter.js';
 import { FEED_EVENT } from './feed.js';
 import { laterButton, dismissButton, applyButton, wake as wakeDecision, backLabel } from './decisionRow.js';
@@ -13,12 +12,12 @@ import { renderQuestionCard, updateQuestionCard, openAbout } from '../questions/
 import { watch as liveWatch } from '../ui/live.js';
 import { connected as liveConnected, covers as liveCovers } from '../ui/live.js';
 import tabs from '../ui/boot/tabs.js';
-import { icon } from '../ui/widgets/icons.js';
 import { el } from '../ui/widgets/dom.js';
+import { apiJson } from '../ui/boot/http.js';
 import { safeUrl, WEB } from '../ui/widgets/safeUrl.js';
 import { setWindowBadge } from '../ui/window/windowBadges.js';
-import * as RC from '../projects/runControl.js';
-import { heldCallFields } from '../ui/widgets/callFields.js';
+import { heldCallFields, messageCall } from '../ui/widgets/callFields.js';
+import { callBody } from '../ui/widgets/callBody.js';
 
 const API = '/api/needs-you';
 const POLL_MS = 60000;
@@ -41,7 +40,6 @@ let _answeredEl = null;
 let _debounce = null;
 let _inflight = null;
 let _pop = null;
-let _popUnreg = null;
 let _winLive = null;
 let _started = false;
 let _loaded = false;
@@ -55,7 +53,7 @@ export async function refresh() {
   _inflight = (async () => {
     try {
       const res = await fetch(API, { credentials: 'same-origin' });
-      if (!res.ok) { _failed = true; if (_pop) _renderPopover(); _announce(); return _data; }
+      if (!res.ok) { _failed = true; if (_pop) _renderPane(); _announce(); return _data; }
       const data = await res.json();
       if (data && Array.isArray(data.sources)) {
         const same = _loaded && !_failed && JSON.stringify(data) === JSON.stringify(_data);
@@ -66,7 +64,7 @@ export async function refresh() {
       }
     } catch (_) {
       _failed = true;
-      if (_pop) _renderPopover();
+      if (_pop) _renderPane();
       _announce();
     }
     return _data;
@@ -107,7 +105,7 @@ function _renderBadges() {
 function _render() {
   _renderBadges();
   _renderInbox();
-  if (_pop) _renderPopover();
+  if (_pop) _renderPane();
   _announce();
 }
 
@@ -123,18 +121,21 @@ function _setBadge(host, kind, count, label) {
   badge.title = label;
 }
 
-/** One inbox button: the number counts decisions; unread notifications (or a missed toast of your own) add a dot. */
+/** Bell: the number counts decisions; unread notifications (or a missed toast of your own) add a dot. Unread
+ * messages are on the Messages button beside it. */
 function _renderInbox() {
   const total = _data.total || 0;
+  setWindowBadge(INBOX_KEY, total ? { count: total, title: `${total} waiting for you` } : null, BADGE_SOURCE);
   const unread = unseenNotifications();
   const missed = missedActions();
   const parts = [];
-  if (total) parts.push(`${total} waiting on you`);
+  if (total) parts.push(`${total} waiting for you`);
   if (unread) parts.push(`${unread} unread notification${unread === 1 ? '' : 's'}`);
-  if (missed) parts.push(`${missed} missed message${missed === 1 ? '' : 's'}`);
+  if (missed) parts.push(`${missed} missed toast${missed === 1 ? '' : 's'}`);
   const label = parts.length ? `Inbox: ${parts.join(', ')}` : 'Inbox';
   const btn = document.getElementById(INBOX_BTN);
   if (btn) {
+    btn.dataset.twTitle = label;
     btn.title = label;
     btn.setAttribute('aria-label', label);
     btn.classList.toggle('needs-you-has', !!total);
@@ -144,64 +145,23 @@ function _renderInbox() {
 }
 
 
-export function closePopover() {
-  if (!_pop) return;
-  _pop.remove();
-  _pop = null;
-  inboxShown(false);
-  if (_popUnreg) { _popUnreg(); _popUnreg = null; }
-  document.removeEventListener('mousedown', _outside, true);
-  document.removeEventListener('touchstart', _outside, true);
-  document.getElementById(INBOX_BTN)?.setAttribute('aria-expanded', 'false');
+/** The Inbox window's Needs you tab: draw into `host` until unmountNeeds. */
+export function mountNeeds(host) {
+  _pop = host;
+  _renderPane();
+  refresh();
 }
-let _anchor = null;
 
-function _outside(e) {
-  if (!_pop || _pop.contains(e.target)) return;
-  if (e.target.closest && e.target.closest(`#${INBOX_BTN}, #toast`)) return;
-  closePopover();
+export function unmountNeeds() {
+  if (_pop) _pop.textContent = '';
+  _pop = null;
 }
 
 /** Needs you open on Answered (answer_intake records, the Answered notice). */
 export function openAnswered() {
   _view = 'answered';
-  if (_pop) { _renderPopover(); return; }
-  openPopover(document.getElementById(INBOX_BTN));
-}
-
-export function togglePopover(anchor) {
-  if (_pop) { closePopover(); return; }
-  openPopover(anchor);
-}
-
-/** Open the inbox; `section: 'notes'` starts at Notifications. */
-export function openPopover(anchor, { section } = {}) {
-  closePopover();
-  _anchor = anchor;
-  _pop = el('div', 'needs-you-pop');
-  _pop.id = 'needs-you-pop';
-  _pop.setAttribute('role', 'dialog');
-  _pop.setAttribute('aria-label', 'Inbox');
-  document.body.appendChild(_pop);
-  inboxShown(true);
-  _renderPopover();
-  _place(anchor);
-  if (section === 'notes') {
-    const body = _pop.querySelector('.needs-you-pop-body');
-    const notes = body?.querySelector('[data-section="notes"]');
-    if (body && notes) body.scrollTop = notes.offsetTop - body.offsetTop;
-  }
-  anchor?.setAttribute('aria-expanded', 'true');
-  _popUnreg = registerEscapeLayer(() => { _popUnreg = null; closePopover(); }, () => !!_pop);
-  document.addEventListener('mousedown', _outside, true);
-  document.addEventListener('touchstart', _outside, true);
-  refresh();
-  _pop.tabIndex = -1;
-  _pop.focus({ preventScroll: true });
-}
-
-function _place(anchor) {
-  placeInbox(_pop, anchor);
+  if (_pop) _renderPane();
+  openInbox('needs');
 }
 
 function _typedAnswers(root) {
@@ -239,12 +199,12 @@ export function questionEls(items, cache = 'needs') {
         surface: 'needs',
         onSettled: () => refresh(),
         toast: (t) => { try { window.uiModule?.showToast?.(t); } catch (_) {} },
-        onOpen: (path, kind) => { closePopover(); openAbout(path, kind); },
+        onOpen: (path, kind) => { leaveInbox(); openAbout(path, kind); },
       }));
       kept.set(c.id, box);
     }
     box.querySelector('.needs-you-q-where').textContent = it.detail || '';
-    if (cache === 'needs') _decisionBox(box, it, 'questions');
+    if (cache !== 'home') _decisionBox(box, it, 'questions');
     out.push(box);
   }
   for (const id of [...kept.keys()]) if (!seen.has(id)) kept.delete(id);
@@ -252,7 +212,7 @@ export function questionEls(items, cache = 'needs') {
 }
 
 export function entityQuestionCard(q, source, opts = {}) {
-  return questionCard(q, { ...opts, onOpen: (link) => { closePopover(); openItem(link, source); }, onDone: () => _refreshSoon() });
+  return questionCard(q, { ...opts, onOpen: (link) => { leaveInbox(); openItem(link, source); }, onDone: () => _refreshSoon() });
 }
 
 
@@ -311,7 +271,7 @@ function _linkRow(s, it) {
   if (it.detail) btn.appendChild(el('span', 'needs-you-item-detail', it.detail));
   btn.addEventListener('click', () => {
     _markOpened(it);
-    closePopover(); openItem(it.link, s.key);
+    leaveInbox(); openItem(it.link, s.key);
   });
   row.appendChild(btn);
   if (it.snooze !== false && it.id != null) row.appendChild(laterButton({ source: s.key, id: it.id, title: it.title, compact: true, rowSel: '.needs-you-entry' }));
@@ -320,9 +280,22 @@ function _linkRow(s, it) {
       compact: true, rowSel: '.needs-you-entry' }));
   }
   entry.appendChild(row);
+  if (it.call && messageCall(it.call.tool, it.call.content)) {
+    const box = el('div', 'needs-you-lines');
+    box.appendChild(callBody(it.call));
+    entry.appendChild(box);
+  }
   if (it.lines?.length) {
     const box = el('div', 'needs-you-lines');
     for (const line of it.lines) box.appendChild(el('span', 'needs-you-item-detail', line));
+    entry.appendChild(box);
+  }
+  if (it.action?.url) {
+    const box = el('div', 'needs-you-run-control');
+    const go = el('button', 'btn btn-sm', it.action.label);
+    go.type = 'button';
+    go.addEventListener('click', () => _runAction(it, go));
+    box.appendChild(go);
     entry.appendChild(box);
   }
   if (it.appliable) {
@@ -340,6 +313,18 @@ function _linkRow(s, it) {
   return entry;
 }
 
+async function _runAction(it, btn) {
+  btn.disabled = true;
+  try {
+    await apiJson(it.action.url, { method: 'POST', body: {}, fallback: 'Not done' });
+    window.uiModule?.showToast?.('Going on');
+    _refreshSoon();
+  } catch (e) {
+    btn.disabled = false;
+    window.uiModule?.showError?.(e.message || 'Not done');
+  }
+}
+
 /** Later row: title opens it; "Back <time>"; Bring back. */
 function _laterRow(l) {
   const entry = el('div', 'needs-you-entry needs-you-later');
@@ -352,7 +337,7 @@ function _laterRow(l) {
   btn.appendChild(el('span', 'needs-you-item-title', l.title || 'Item'));
   btn.appendChild(el('span', 'needs-you-item-detail decision-later-line',
     [l.label, l.until ? `Back ${backLabel(l.until)}` : ''].filter(Boolean).join(' · ')));
-  btn.addEventListener('click', () => { closePopover(); openItem(l.link, l.source); });
+  btn.addEventListener('click', () => { leaveInbox(); openItem(l.link, l.source); });
   const back = el('button', 'memory-toolbar-btn decision-wake', 'Bring back');
   back.type = 'button';
   back.setAttribute('aria-label', `Bring back ${l.title || 'item'}`);
@@ -392,7 +377,7 @@ function _chips() {
       e.stopPropagation();
       if (_view === key) return;
       _view = key;
-      _renderPopover();
+      _renderPane();
       _pop?.querySelector(`.needs-you-chips [data-view="${key}"]`)?.focus({ preventScroll: true });
     });
     bar.appendChild(b);
@@ -400,43 +385,44 @@ function _chips() {
   return bar;
 }
 
-function _renderPopover() {
+function _renderPane() {
   if (!_pop) return;
-  if (holdRedraw(_pop.querySelector('.needs-you-pop-body'), { only: true })) return;
+  if (holdRedraw(_pop, { only: true })) return;
   const typed = _typedAnswers(_pop);
   const refocus = keepFocus(_pop);
-  const scroll = inboxScroll(_pop);
-  const foldOpen = _pop.querySelector('.toast-bell-fold')?.open;
+  const scroll = _pop.scrollTop;
   _pop.textContent = '';
-  const head = el('div', 'needs-you-pop-head');
-  head.appendChild(el('span', 'needs-you-pop-title', 'Inbox'));
-  const close = el('button', 'needs-you-pop-close');
-  close.type = 'button';
-  close.setAttribute('aria-label', 'Close');
-  close.innerHTML = icon('x', { size: 12 });
-  close.addEventListener('click', closePopover);
-  head.appendChild(close);
-  _pop.appendChild(head);
-  const body = el('div', 'needs-you-pop-body');
-  body.appendChild(_needsSection());
-  renderNotes(body, { close: closePopover, wasOpen: foldOpen });
-  _pop.appendChild(body);
-  body.scrollTop = scroll;
+  _pop.appendChild(_needsSection());
+  _pop.scrollTop = scroll;
   refocus();
   _restoreAnswers(_pop, typed);
 }
 
-/** Redraw the open inbox (feed / own toasts changed). */
-export function rerender() { if (_pop) _renderPopover(); }
+/** One source's items as elements; `cache` = the surface (question cards are kept per surface). */
+export function itemEls(s, cache = 'needs') {
+  if (s.key === 'questions') return questionEls(s.items, cache);
+  return (s.items || []).map((it) => {
+    if (s.key === 'knowledge_answers' && it.answer) {
+      return _decisionBox(answeredRow(it.answer, { onChange: () => _refreshSoon(), dismiss: false }), it, s.key);
+    }
+    if ((s.key === 'entity_questions' || s.key === 'item_questions') && Array.isArray(it.questions)) {
+      return questionGroup(it, { onOpen: (link) => { leaveInbox(); openItem(link, s.key); }, onDone: () => _refreshSoon() });
+    }
+    if ((s.key === 'entity_questions' || s.key === 'item_questions') && it.question) {
+      const card = entityQuestionCard(it.question, s.key);
+      const line = _seenLine(it);
+      if (line) card.prepend(line);
+      return card;
+    }
+    if (s.key === 'mcp_held' && it.mcp_held?.where === 'outis') return _mcpHeldRow(s, it);
+    return _linkRow(s, it);
+  });
+}
 
 function _needsSection() {
   const box = el('section', 'inbox-section inbox-needs');
   box.dataset.section = 'needs';
   box.setAttribute('aria-label', 'Needs you');
-  const head = el('div', 'needs-you-group-head inbox-section-head');
-  head.appendChild(el('span', null, 'Needs you'));
-  if (_data.total) head.appendChild(el('span', 'needs-you-group-count', _fmt(_data.total)));
-  box.appendChild(head);
   if (_view === 'later' && !(_data.later || []).length) _view = 'now';
   if (_loaded) {
     const sub = el('div', 'needs-you-sub');
@@ -459,10 +445,10 @@ function _needsSection() {
   }
   const live = _data.sources.filter(s => s.count);
   if (!live.length && !_loaded && _failed) {
-    box.appendChild(errorState({ text: "Couldn't check what is waiting on you.", onRetry: () => { _failed = false; _renderPopover(); refresh(); } }));
+    box.appendChild(errorState({ text: "Couldn't check what is waiting for you.", onRetry: () => { _failed = false; _renderPane(); refresh(); } }));
   } else if (!live.length && !_loaded) {
     box.appendChild(createLoadingRow('Checking…'));
-  } else if (!live.length) box.appendChild(emptyState({ text: 'Nothing is waiting on you.', compact: true, className: 'needs-you-empty' }));
+  } else if (!live.length) box.appendChild(emptyState({ text: 'Nothing is waiting for you.', compact: true, className: 'needs-you-empty' }));
   for (const s of live) {
     const group = el('div', 'needs-you-group');
     group.dataset.source = s.key;
@@ -470,50 +456,12 @@ function _needsSection() {
     gh.appendChild(el('span', null, s.label));
     gh.appendChild(el('span', 'needs-you-group-count', s.count));
     group.appendChild(gh);
-    if (s.key === 'questions') group.append(...questionEls(s.items, 'needs'));
-    for (const it of (s.key === 'questions' ? [] : s.items || [])) {
-      if (s.key === 'knowledge_answers' && it.answer) {
-        group.appendChild(_decisionBox(answeredRow(it.answer, { onChange: () => _refreshSoon(), dismiss: false }), it, s.key));
-        continue;
-      }
-      if ((s.key === 'entity_questions' || s.key === 'item_questions') && Array.isArray(it.questions)) {
-        group.appendChild(questionGroup(it, { onOpen: (link) => { closePopover(); openItem(link, s.key); }, onDone: () => _refreshSoon() }));
-        continue;
-      }
-      if ((s.key === 'entity_questions' || s.key === 'item_questions') && it.question) {
-        const card = entityQuestionCard(it.question, s.key);
-        const line = _seenLine(it);
-        if (line) card.prepend(line);
-        group.appendChild(card);
-        continue;
-      }
-      if (s.key === 'lead_questions' && it.control) { group.appendChild(_runRow(it)); continue; }
-      if (s.key === 'mcp_held' && it.mcp_held?.where === 'outis') { group.appendChild(_mcpHeldRow(s, it)); continue; }
-      group.appendChild(_linkRow(s, it));
-    }
+    group.append(...itemEls(s));
     const more = s.count - (s.items || []).reduce((n, i) => n + (Number(i.weight) || 1), 0);
     if (more > 0) group.appendChild(el('div', 'needs-you-more', `and ${more} more`));
     box.appendChild(group);
   }
   return box;
-}
-
-function _runRow(it) {
-  const row = el('div', 'needs-you-item-row needs-you-run');
-  row.dataset.decisionRow = '';
-  row.dataset.key = it.key || `lead_questions:${it.id}`;
-  const open = el('button', 'needs-you-item');
-  open.type = 'button';
-  open.appendChild(el('span', 'needs-you-item-title', it.detail || 'Project lead'));
-  open.addEventListener('click', () => { _markOpened(it); closePopover(); openItem(it.link, 'lead_questions'); });
-  const box = el('div', 'needs-you-run-control');
-  box.innerHTML = RC.controlHtml(it.control, { stop: false, detail: true, run: it.run_id || it.link?.run_id || '' });
-  box.addEventListener('click', (e) => RC.onClick(e, box, { pid: it.project_id || it.link?.project_id, rid: it.run_id || it.link?.run_id,
-    onView: () => _refreshSoon(),
-    openOverview: (tab) => { closePopover(); openItem({ ...it.link, tab: tab === 'review' ? 'review' : 'lead' }, 'lead_questions'); } }));
-  row.append(open, box);
-  if (it.snooze !== false && it.id != null) row.appendChild(laterButton({ source: 'lead_questions', id: it.id, title: it.title || it.detail, compact: true }));
-  return row;
 }
 
 function _mcpHeldRow(s, it) {
@@ -582,7 +530,8 @@ export async function openItem(link, source) {
   try {
     if (link.kind === 'chat' && link.session_id) {
       const m = await import('../chat/sessions.js');
-      await m.selectSession(link.session_id);
+      if (link.helper_id) await (await import('../chat/autonomy.js')).openHelper(link.session_id, link.helper_id);
+      else await m.selectSession(link.session_id);
     } else if (link.kind === 'automation') {
       const m = await import('../automations/index.js?v=20261027b9');
       await m.openAutomations(link.automation_id || undefined);
@@ -636,7 +585,7 @@ export async function openItem(link, source) {
       m.openTrash(link.source || '');
     } else if (link.kind === 'project') {
       const m = await import('../projects/index.js');
-      await (link.project_id ? m.openProject(link.project_id, link.tab || undefined, { run: link.run_id || '' })
+      await (link.project_id ? m.openProject(link.project_id, link.tab || undefined)
         : m.openProjects({ view: 'archived' }));
     }
   } catch (e) {
@@ -654,14 +603,8 @@ export function start() {
   const covered = () => !!_winLive && liveCovers();
   window.addEventListener('focus', () => { if (!liveConnected() && !covered()) _refreshSoon(); });
   document.addEventListener('visibilitychange', () => { if (!document.hidden && !covered()) _refreshSoon(); });
-  let _vw = window.innerWidth, _vh = window.innerHeight;
-  window.addEventListener('resize', () => {
-    const moved = window.innerWidth !== _vw || window.innerHeight !== _vh;
-    _vw = window.innerWidth; _vh = window.innerHeight;
-    if (_pop && moved) closePopover();
-  });
   window.addEventListener('outis:toast-unseen', _renderInbox);
-  window.addEventListener(FEED_EVENT, () => { _renderInbox(); if (_pop) _renderPopover(); });
+  window.addEventListener(FEED_EVENT, _renderInbox);
   for (const ev of ['outis:entities-changed', 'outis:draft-resolved', 'outis:needs-you-refresh']) {
     window.addEventListener(ev, _refreshSoon);
   }
@@ -670,9 +613,9 @@ export function start() {
   _winLive = liveWatch('needs_you', refresh, { root: () => _pop });
 }
 
-window.needsYou = { refresh, getState, openPopover, closePopover, openAnswered, rerender };
+window.needsYou = { refresh, getState, openAnswered, leaveInbox };
 
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
 else start();
 
-export default { refresh, getState, start, openPopover, closePopover, openItem, entityQuestionCard, questionEls, openAnswered, rerender };
+export default { refresh, getState, start, mountNeeds, unmountNeeds, openItem, entityQuestionCard, questionEls, openAnswered };

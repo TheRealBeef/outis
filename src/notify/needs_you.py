@@ -27,7 +27,7 @@ from core import seen as seen_service
 from core import snooze as snoozes
 from core.exceptions import StaleDecision
 from core.jsonutil import loads_or
-from src.constants import NEEDS_YOU_ITEMS_PER_SOURCE, NEEDS_YOU_TITLE_CHARS
+from src.constants import NEEDS_YOU_ITEMS_PER_SOURCE, NEEDS_YOU_TITLE_CHARS, PAUSED_WORK_WORDS, PROJECT_PAGE_CALL_CHARS, STATUS_ACTIONS
 
 logger = logging.getLogger(__name__)
 
@@ -394,21 +394,56 @@ def tool_approvals(owner: str) -> Tuple[int, Items]:
     pending.sort(key=lambda p: p.created_at, reverse=True)
     from src.agent.subagents import approval_scope, get as _helper_get, label as _helper_label
 
+    from src.tools.describe import plain_ask
+
     def _title(p) -> str:
-        hid = approval_scope(p.approval_id)
-        helper = _helper_get(hid, steps=False) if hid else None
-        if getattr(p, "review_stop", ""):
-            return f"Auto-review stopped the agent: {p.tool_name}"
-        return (f"{_helper_label(helper)}: allow {p.tool_name}?" if helper else f"Allow {p.tool_name}?")
+        what = plain_ask(p.tool_name, p.content)
+        return f"Auto-review stopped the agent: {what}" if getattr(p, "review_stop", "") else f"Allow: {what}"
 
     def _detail(p) -> str:
+        helper = _helper_get(approval_scope(p.approval_id), steps=False) if approval_scope(p.approval_id) else None
+        where = " · ".join(x for x in (_helper_label(helper) if helper else "", chats[p.session_id]) if x)
         if not p.deny_at:
-            return chats[p.session_id]
+            return where
         from src.agent.autonomy import _clock
-        return f"{chats[p.session_id]}; denied at {_clock(p.deny_at)} if unanswered"
+        return f"{where}; denied at {_clock(p.deny_at)} if unanswered"
 
-    items = [{"id": p.approval_id, "title": _title(p), "detail": _detail(p), "at": p.created_at,
-              "link": {"kind": "chat", "session_id": p.session_id}} for p in pending]
+    def _call(p) -> Dict[str, Any]:
+        # whole, so it can be read and answered in the row; {} = too long to show there
+        if p.review_stop or len(p.content or "") > PROJECT_PAGE_CALL_CHARS:
+            return {}
+        return {"tool": p.tool_name, "content": p.content or "", "helper": approval_scope(p.approval_id)}
+
+    items = [{"id": p.approval_id, "title": _title(p), "detail": _detail(p), "at": p.created_at, "call": _call(p),
+              "link": _work_link(p.session_id, approval_scope(p.approval_id))} for p in pending]
+    return len(items), items
+
+
+def _work_link(session_id: str, helper_id: Any = None) -> Dict[str, Any]:
+    """A chat, or one helper in it."""
+    return {"kind": "chat", "session_id": session_id, **({"helper_id": str(helper_id)} if helper_id else {})}
+
+
+def _continue(session_id: str, helper_id: Any = None) -> Dict[str, str]:
+    where = f"helpers/{helper_id}/continue" if helper_id else f"chat/{session_id}/resume"
+    return {"kind": "resume", "label": STATUS_ACTIONS["resume"], "url": f"/api/autonomy/{where}"}
+
+
+def paused_work(owner: str) -> Tuple[int, Items]:
+    """Paused chats and helpers that wait for the user."""
+    from src.agent.autonomy import paused_for_user
+    waiting = paused_for_user(owner)
+    db = _db()
+    try:
+        chats = _live_chats(db, owner, [p["session_id"] for p in waiting])
+    finally:
+        db.close()
+    items = [{"id": p["id"], "title": PAUSED_WORK_WORDS.get(p["kind"], PAUSED_WORK_WORDS["review"]).format(
+                  who=p["label"] or chats[p["session_id"]]),
+              "detail": f"{chats[p['session_id']]}: {p['reason']}" if p["label"] else p["reason"], "at": p["at"],
+              "link": _work_link(p["session_id"], p["id"] if p["label"] else None),
+              "action": _continue(p["session_id"], p["id"] if p["label"] else None)}
+             for p in waiting if p["session_id"] in chats]
     return len(items), items
 
 
@@ -421,10 +456,16 @@ def plan_cards(owner: str) -> Tuple[int, Items]:
         chats = _live_chats(db, owner, [p["session_id"] for p in waiting])
     finally:
         db.close()
+    from src.projects import guided
+
+    def link(p):
+        run = guided.of_chat(p["session_id"]) if p.get("brief") else None
+        return ({"kind": "project", "project_id": run["project_id"], "tab": "work"} if run
+                else {"kind": "chat", "session_id": p["session_id"]})
     items = [{"id": p["id"], "title": p["title"], "at": p.get("updated_at") or p.get("created_at"),
-              "detail": chats[p["session_id"]] + (f" · auto-review: {p['review']['reason']}"
+              "detail": ("Waits for your Start · " if p.get("brief") else "") + chats[p["session_id"]] + (f" · auto-review: {p['review']['reason']}"
                                                   if (p.get("review") or {}).get("action") == "held" else ""),
-              "link": {"kind": "chat", "session_id": p["session_id"]}}
+              "link": link(p)}
              for p in waiting if p["session_id"] in chats]
     return len(items), items
 
@@ -630,11 +671,6 @@ def user_questions(owner: str) -> Tuple[int, Items]:
     return questions.needs_you_items(owner)
 
 
-def lead_questions(owner: str) -> Tuple[int, Items]:
-    from src.agent import lead
-    return lead.needs_you_items(owner)
-
-
 def project_pulls(owner: str) -> Tuple[int, Items]:
     """Agent proposals to pull wiki pages into a project (src/projects/spot.py), owner decides."""
     from src.projects import spot
@@ -657,6 +693,7 @@ def held_automation_calls(owner: str) -> Tuple[int, Items]:
     """Tool calls scheduled run held for approval (src/automations/held_calls.py)."""
     from core.database import Automation
     from src.automations import held_calls
+    from src.tools.describe import plain_ask
     held = held_calls.snapshot()
     ids = [tid for tid, e in held.items()
            if isinstance(e, dict) and e.get("owner", "") == (owner or "") and not e.get("approved")
@@ -670,7 +707,7 @@ def held_automation_calls(owner: str) -> Tuple[int, Items]:
     finally:
         db.close()
     ids = sorted((t for t in ids if t in names), key=lambda t: float(held[t].get("held_at") or 0), reverse=True)
-    items = [{"id": tid, "title": f"Allow {held[tid].get('tool') or 'a tool'}?", "detail": names[tid] or "Automation",
+    items = [{"id": tid, "title": f"Allow: {plain_ask(held[tid].get('tool') or 'a tool', held[tid].get('content') or '')}", "detail": names[tid] or "Automation",
               "at": held[tid].get("held_at"), "link": {"kind": "automation", "automation_id": tid}} for tid in ids]
     return len(items), items
 
@@ -859,7 +896,7 @@ def skill_tests(owner: str) -> Tuple[int, Items]:
     for r in (readers[0](owner, SKILL_TEST_STATUS_KIND) if readers else []):
         name = str(r.get("title") or "")
         items.append({"id": str(r.get("id")), "title": f"Skill test of {name or 'a skill'}: allow its next step?",
-                      "detail": "Waiting for your OK in the skill's test", "at": r.get("since") or r.get("started_at"),
+                      "detail": "Waiting for your approval in the skill's test", "at": r.get("since") or r.get("started_at"),
                       "link": {"kind": "skill", "name": name}})
     return len(items), items
 
@@ -891,14 +928,14 @@ register("wiki_rewrites", "Page rewrites to approve", "chats", wiki_rewrites, di
 register("review_proposals", "Proposed updates", "automations", review_proposals)
 register("lookout_cards", "Lookout cards", "chats", lookout_cards)
 register("questions", "Questions for you", "chats", user_questions)
-register("lead_questions", "Project leads", "projects", lead_questions)
+register("paused_work", "Paused work", "chats", paused_work)
 register("project_pulls", "Pages to pull into projects", "projects", project_pulls)
 register("project_purges", "Projects not archived or deleted", "projects", project_purges,
          dismiss=_project_purge_dismiss)
 register("held_automation_calls", "Automation calls to approve", "automations", held_automation_calls)
 register("mcp_held", "MCP actions waiting", "chats", mcp_held_calls, dismiss=_mcp_held_dismiss,
          restore=_mcp_held_restore)
-register("research_waiting", "Research waiting on you", "research", research_waiting)
+register("research_waiting", "Research waiting for you", "research", research_waiting)
 register("task_conflicts", "Task sync conflicts", "tasks", task_conflicts)
 register("email_sends", "Emails to send", "email", email_sends)
 register("mail_calendar_changes", "Calendar changes from email", "email", mail_calendar_changes,

@@ -20,20 +20,16 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.SnackbarDuration
 import androidx.compose.material3.SnackbarHostState
-import androidx.compose.material3.SnackbarResult
 import androidx.compose.material3.Text
 import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.runtime.Composable
@@ -50,7 +46,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
-import androidx.compose.ui.unit.dp
 import dev.outis.app.core.network.OutisApi
 import dev.outis.app.core.network.SignedOutException
 import dev.outis.app.core.ui.Dimens
@@ -83,6 +78,11 @@ import dev.outis.app.core.ui.muted
 import dev.outis.app.core.ui.success
 import dev.outis.app.core.ui.warn
 import dev.outis.app.core.platform.events.LiveEvents
+import dev.outis.app.feature.chat.CONTINUE
+import dev.outis.app.feature.chat.ChatWork
+import dev.outis.app.feature.chat.GOES_ON
+import dev.outis.app.feature.chat.NOT_CONTINUED
+import dev.outis.app.feature.chat.PauseBanner
 import dev.outis.app.feature.chat.cards.PlanAddedItems
 import dev.outis.app.feature.chat.cards.PlanCalls
 import dev.outis.app.feature.chat.cards.PlanNotesList
@@ -147,37 +147,21 @@ fun ChatDrawer(
 
 /**
  * Goal tab (chat/autonomy.js `_renderGoalPanel`): the active goal's state, text, progress / turns, what remains and
- * comes next, the checker's "Not met yet" reason; Resume when a restart paused it, Stop ends it (the running turn too).
+ * comes next, the checker's "Not met yet" reason; Continue when it is paused, Stop ends it (the running turn too).
  */
 @Composable
 private fun GoalTab(sid: String, d: DrawerApi, snackbar: SnackbarHostState, api: OutisApi) {
-    val leadApi = remember(api) { dev.outis.app.feature.projects.LeadApi(api) }
     val l = rememberLoader("goal-$sid", chatId = sid) { d.autonomyChat(sid) }
     LaunchedEffect(sid) {
         HeaderFeed.updates.collect { u -> if (u.kind == HeaderFeed.AUTONOMY && u.sid == sid) l.data = u.body }
     }
     LoaderBox(l) {
         val g = dev.outis.app.feature.chat.GoalView.from(l.data)
-        val pr = dev.outis.app.feature.projects.ProjectRun.from(l.data)
-        val prControl: (@Composable () -> Unit)? = pr?.control?.let { c ->
-            {
-                dev.outis.app.feature.projects.RunControlBar(leadApi, pr.projectId, pr.runId, c, pr.limits, pr.limitCaps,
-                    onChanged = { l.refresh() },
-                    onOpen = { tab -> dev.outis.app.feature.shell.FeatureNav.requests.tryEmit("projects" to dev.outis.app.feature.projects.withRun("${pr.projectId}/${if (tab == "review") "review" else "overview"}", pr.runId)) },
-                    toast = { m -> l.act { snackbar.showSnackbar(m) } },
-                    modifier = Modifier.padding(horizontal = Space.gutter, vertical = Space.sm))
-            }
-        }
-        if (g == null && prControl != null) {
-            Column { prControl() }
-            return@LoaderBox
-        }
         if (g == null) {
             EmptyState("No goal in this chat", body = "Set the Plan control to Goal (or /goal <what to reach>): the chat keeps working turn after turn until a checker confirms it is met.")
             return@LoaderBox
         }
         LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = Space.xl)) {
-            if (prControl != null) item { prControl() }
             item {
                 CardGroup(null) {
                     Column(Modifier.padding(Space.md), verticalArrangement = Arrangement.spacedBy(Space.xs)) {
@@ -186,9 +170,11 @@ private fun GoalTab(sid: String, d: DrawerApi, snackbar: SnackbarHostState, api:
                             Badge(g.detail, tone = if (g.paused) BadgeTone.Warn else BadgeTone.Accent)
                         }
                         if (g.text.isNotBlank()) Text(g.text, style = MaterialTheme.typography.bodyMedium)
+                        if (g.why.isNotBlank()) Text(g.why, style = OutisText.meta, color = MaterialTheme.colorScheme.warn)
                         if (g.lines.isNotBlank()) Text(g.lines, style = OutisText.meta, color = MaterialTheme.colorScheme.muted)
                         if (g.remaining.isNotBlank()) Text("Remaining: ${g.remaining}", style = OutisText.meta, color = MaterialTheme.colorScheme.muted)
                         if (g.next.isNotBlank()) Text("Next: ${g.next}", style = OutisText.meta, color = MaterialTheme.colorScheme.muted)
+                        if (g.review.isNotBlank()) Text("Last progress review: ${g.review}", style = OutisText.meta, color = MaterialTheme.colorScheme.muted)
                     }
                 }
             }
@@ -199,15 +185,16 @@ private fun GoalTab(sid: String, d: DrawerApi, snackbar: SnackbarHostState, api:
                         Text("The checker read the agent\u2019s claim and found this missing; the goal continues.", style = OutisText.meta, color = MaterialTheme.colorScheme.muted)
                     }
                     Row(horizontalArrangement = Arrangement.spacedBy(Space.sm)) {
-                        if (g.paused && pr == null) PrimaryButton("Resume", small = true, onClick = {
+                        if (g.paused) PrimaryButton(CONTINUE, small = true, onClick = { l.goOn(d, sid, snackbar) })
+                        if (!g.paused) GhostButton("Pause", small = true, icon = OutisIcons.Pause, onClick = {
                             l.act {
-                                try { d.resumeChat(sid); snackbar.showSnackbar("Resumed: the goal continues") }
-                                catch (e: CancellationException) { throw e } catch (e: Exception) { snackbar.showSnackbar("Not resumed: ${e.userText()}") }
+                                try { d.pauseGoal(sid); snackbar.showSnackbar("Goal paused: the answer being written still ends, its helpers hold") }
+                                catch (e: CancellationException) { throw e } catch (e: Exception) { snackbar.showSnackbar("Not paused: ${e.userText()}") }
                             }
                         })
-                        DangerButton(if (pr != null) "Stop turn" else "Stop", small = true, icon = OutisIcons.Stop, onClick = {
+                        DangerButton("Stop", small = true, icon = OutisIcons.Stop, onClick = {
                             l.act {
-                                try { d.stopGoal(sid); snackbar.showSnackbar(if (pr != null) "Turn stopped" else "Goal stopped") }
+                                try { d.stopGoal(sid); snackbar.showSnackbar("Goal stopped") }
                                 catch (e: CancellationException) { throw e } catch (e: Exception) { snackbar.showSnackbar("Could not stop the goal: ${e.userText()}") }
                             }
                         })
@@ -391,14 +378,7 @@ private fun PlanTab(
             }
             item {
                 Column(Modifier.padding(horizontal = Space.gutter, vertical = Space.sm), verticalArrangement = Arrangement.spacedBy(Space.sm)) {
-                    if (auto.b("restart_paused")) {
-                        Banner("Outis restarted: continue the waiting continuations and loops and interrupted helpers.", title = "Paused after restart", tone = BannerTone.Warn, actionLabel = "Resume", onAction = {
-                            l.act {
-                                try { d.resumeChat(sid); snackbar.showSnackbar("Resumed: background work continues") }
-                                catch (e: CancellationException) { throw e } catch (e: Exception) { snackbar.showSnackbar("Not resumed: ${e.userText()}") }
-                            }
-                        })
-                    }
+                    PauseBanner(ChatWork.from(auto).pause) { l.goOn(d, sid, snackbar) }
                     val pc = plan.o("pending_change")?.takeIf { it.s("status") == "pending" }
                     if (pc != null) {
                         val changeId = pc.s("id")
@@ -964,6 +944,12 @@ internal fun stoppedText(r: JsonObject): String {
     return if (parts.isEmpty()) "Nothing was running." else "Stopped: ${parts.joinToString(", ")}. Write to continue."
 }
 
+/** Continue of a paused chat, from its Goal, Plan and Background tabs. */
+private fun Loader.goOn(d: DrawerApi, sid: String, snackbar: SnackbarHostState) = act {
+    try { d.resumeChat(sid); snackbar.showSnackbar(GOES_ON) }
+    catch (e: CancellationException) { throw e } catch (e: Exception) { snackbar.showSnackbar("$NOT_CONTINUED: ${e.userText()}") }
+}
+
 @Composable
 private fun BackgroundTab(sid: String, d: DrawerApi, snackbar: SnackbarHostState, onOpenHelper: (String) -> Unit, onOpenChat: (String?) -> Unit) {
     val scope = rememberCoroutineScope()
@@ -983,18 +969,7 @@ private fun BackgroundTab(sid: String, d: DrawerApi, snackbar: SnackbarHostState
             item {
                 Column(Modifier.padding(horizontal = Space.gutter, vertical = Space.md), verticalArrangement = Arrangement.spacedBy(Space.sm)) {
                     SegmentedTabs(listOf(TabItem("This chat"), TabItem("All chats")), if (allChats) 1 else 0, { allChats = it == 1 })
-                    if (data.o("_auto").b("restart_paused")) {
-                        Banner(
-                            "Outis restarted: continue the waiting continuations and loops and interrupted helpers.",
-                            title = "Paused after restart", tone = BannerTone.Warn, actionLabel = "Resume",
-                            onAction = {
-                                l.act {
-                                    try { d.resumeChat(sid); snackbar.showSnackbar("Resumed: background work continues") }
-                                    catch (e: CancellationException) { throw e } catch (e: Exception) { snackbar.showSnackbar("Not resumed: ${e.userText()}") }
-                                }
-                            },
-                        )
-                    }
+                    PauseBanner(ChatWork.from(data.o("_auto")).pause) { l.goOn(d, sid, snackbar) }
                     data.o("_auto").s("warning")?.takeIf { it.isNotBlank() }?.let {
                         Banner(it, tone = BannerTone.Warn, title = "Looks like no progress")
                         Text("A guess by the server: the agent got this note; Lookout looks too. Nothing was stopped.", style = OutisText.meta, color = MaterialTheme.colorScheme.muted)
@@ -1012,13 +987,13 @@ private fun BackgroundTab(sid: String, d: DrawerApi, snackbar: SnackbarHostState
                 if (list.isEmpty()) return
                 item { CardGroup(title, count = list.size) {
                     list.forEachIndexed { i, h ->
-                        HelperLine(h, allChats, divider = i < list.lastIndex, onStop = h.s("id")?.takeIf { h.s("status") in setOf("running", "queued", "waiting") }?.let { hid ->
+                        HelperLine(h, allChats, divider = i < list.lastIndex, onStop = h.s("id")?.takeIf { h.s("status") in setOf("running", "queued", "waiting", "paused") }?.let { hid ->
                             { l.act { d.helperStop(hid) } }
                         }) { h.s("id")?.let(onOpenHelper) }
                     }
                 } }
             }
-            helperGroup("Needs you", needs)
+            helperGroup("Waiting for you", needs)
             helperGroup("Running", running)
             if (waiting.isNotEmpty()) {
                 item {
@@ -1029,7 +1004,7 @@ private fun BackgroundTab(sid: String, d: DrawerApi, snackbar: SnackbarHostState
                             val paused = w.s("status") == "paused"
                             ListRow(
                                 (if (paused) "Paused: " else "") + (w.s("loop_text") ?: w.s("note") ?: w.s("kind") ?: "Wakeup"),
-                                subtitle = listOfNotNull(w.s("when_text"), w.s("status"), if (allChats) w.s("chat") else null).joinToString(" · "),
+                                subtitle = listOfNotNull(w.s("when_text"), if (allChats) w.s("chat") else null).joinToString(" · "),
                                 icon = if (paused) OutisIcons.Pause else OutisIcons.Clock,
                                 divider = i < waiting.lastIndex,
                                 trailing = {
@@ -1054,13 +1029,13 @@ fun HelperLine(h: JsonObject, showChat: Boolean, divider: Boolean = false, onSto
     val c = MaterialTheme.colorScheme
     ListRow(
         h.s("label") ?: h.s("name") ?: "Helper ${h.i("number") ?: ""}",
-        subtitle = listOfNotNull(status, h.i("rounds")?.let { r -> "round $r" }, h.s("current"), if (showChat) h.s("chat") else null).joinToString(" · "),
+        subtitle = listOfNotNull(h.s("why") ?: status, h.i("rounds")?.let { r -> "$r step${if (r == 1) "" else "s"}" }, h.s("current"), if (showChat) h.s("chat") else null).joinToString(" · "),
         subtitleLines = 1,
         leading = {
             Box(Modifier.size(Dimens.icon), contentAlignment = Alignment.Center) {
                 when (status) {
                     "running", "queued" -> InlineSpinner()
-                    "waiting" -> Icon(OutisIcons.Pause, null, Modifier.size(Dimens.iconSmall), tint = c.warn)
+                    "waiting", "paused" -> Icon(OutisIcons.Pause, null, Modifier.size(Dimens.iconSmall), tint = c.warn)
                     "done" -> Icon(OutisIcons.Check, null, Modifier.size(Dimens.iconSmall), tint = c.success)
                     else -> Icon(OutisIcons.Cross, null, Modifier.size(Dimens.iconSmall), tint = c.error)
                 }

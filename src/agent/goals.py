@@ -1,8 +1,8 @@
-"""Chat goals (Plan control orange).
+"""Chat goals (chat type Goal).
 
 The chat keeps working turn after turn: after every turn the server fires the next one
-(wakeup origin ``goal``) until a checker confirms the agent's claim, a hard user limit
-(``goal_max_turns`` / ``goal_max_hours``) is reached, or the user stops it.
+(wakeup origin ``goal``) until a checker confirms the agent's claim or the user stops it. No turn or
+time limit: a progress review (``autonomy.review_runs``) lets it go on or pauses it.
 """
 from __future__ import annotations
 
@@ -22,12 +22,15 @@ NOTE = "Continue working toward the chat's goal."
 FRAME = ("[Goal] Server continuation toward this chat's goal (the [Background] status has it with your "
          "progress). Do the next part of the work, record progress with update_goal (done/total/remaining/next), "
          "then end the turn; when the goal is met: update_goal claim_met=true + evidence. Don't arm wakeups "
-         "for it: the server continues after every turn until a checker confirms the goal is met.")
+         "for it: the server continues after every turn until a checker confirms the goal is met. Only helpers' "
+         "results left to wait for: a turn without a call waits for them, each result continues you (all of them at "
+         "once: schedule_wakeup when=helpers).")
+FRAME_AGAIN = "[Goal] Server continuation: do the next part of the work, same rules as before."
+NO_POINTS_AGAIN = " No acceptance points yet: record them (update_acceptance)."
 NO_POINTS = (" No acceptance points yet (update_acceptance {\"acceptance\": [...]} for the user's, "
              "{\"proposed_acceptance\": [...]} for your drafts): "
              + ACCEPTANCE_DRAFT_RULE + "; the checker gets them.")
 ACTIVE = "active"
-ENDED = ("met", "stopped", "limit")
 _FIELDS = ("done", "total", "remaining", "next")
 
 
@@ -45,27 +48,10 @@ def _owner(value: Any) -> str:
     return row_owner(value)
 
 
-def limits(row: Any = None) -> Dict[str, Any]:
-    """User limits: turns, hours (hard) and idle turns (note only). ``row`` of a project lead / worker chat: the
-    run's limits (src/agent/lead/ ``goal_limits``).
-    """
+def idle_limit() -> int:
+    """Idle turns before a note."""
     from src.settings.read import setting_int
-    base = {"turns": max(1, setting_int("goal_max_turns")),
-            "hours": max(1, setting_int("goal_max_hours")),
-            "idle": max(1, setting_int("goal_max_idle")), "source": "goal"}
-    if row is not None:
-        try:
-            from src.agent import lead
-            over = lead.goal_limits(row.session_id, base, started_at=row.started_at, turns=int(row.turns or 0))
-            if over:
-                base.update(over)
-        except Exception:
-            logger.debug("lead goal limits not read", exc_info=True)
-    return base
-
-
-def _hours_text(h: Any) -> str:
-    return f"{h:g}" if isinstance(h, (int, float)) else str(h)
+    return max(1, setting_int("goal_max_idle"))
 
 
 def _num(value: Any) -> Optional[float]:
@@ -106,25 +92,19 @@ def duration_words(seconds: float) -> str:
     return f"{h} h {m} m" if h and m else f"{h} h" if h else f"{max(1, m)} m"
 
 
-def _turn_no(turns: int, status: str) -> int:
-    return turns + (1 if status == ACTIVE else 0)
-
-
 def progress_list(goal: Dict[str, Any]) -> List[Dict[str, Any]]:
-    """Status record progress (src/app/status.py): facts (turns, hours of the limits) first, then the model's
-    own count, marked."""
+    """Status record progress (src/app/status.py): facts (turns, hours) first, then the model's own count,
+    marked."""
     from src.constants import STATUS_MODEL_MARK
     out: List[Dict[str, Any]] = []
-    turn = _turn_no(int(goal.get("turns") or 0), str(goal.get("status") or ""))
-    max_turns = goal.get("max_turns")
-    if turn:
-        out.append({"source": "facts", "done": turn, "total": max_turns, "unit": "turns",
-                    "label": f"turn {turn} of {max_turns}" if max_turns else f"turn {turn}"})
+    turns = int(goal.get("turns") or 0)
+    if turns:
+        out.append({"source": "facts", "done": turns, "total": None, "unit": "turns",
+                    "label": f"{turns} turn{'s' if turns != 1 else ''}"})
     secs = _elapsed_seconds(goal.get("started_at"), goal.get("ended_at"))
     if secs is not None:
-        max_h = goal.get("max_hours")
-        out.append({"source": "facts", "done": round(secs / 3600, 2), "total": max_h, "unit": "hours",
-                    "label": duration_words(secs) + (f" of {_hours_text(max_h)} h" if max_h else "")})
+        out.append({"source": "facts", "done": round(secs / 3600, 2), "total": None, "unit": "hours",
+                    "label": duration_words(secs)})
     prog = goal.get("progress") or {}
     text = progress_text(prog)
     if text:
@@ -146,19 +126,18 @@ def _elapsed_seconds(started: Any, ended: Any = None) -> Optional[float]:
 
 
 def _label(view: Dict[str, Any]) -> str:
-    """'Goal · turn 7 of 60 · 1 h 10 m of 8 h · agent reports 340/1200' (facts first, the model's count marked)."""
+    """'Goal · 7 turns · 1 h 10 m · agent reports 340/1200' (facts first, the model's count marked)."""
     return " · ".join(["Goal"] + [p["label"] for p in progress_list(view)])
 
 
 def _view(row) -> Dict[str, Any]:
-    lim = limits(row)
     progress = loads_or(row.progress, {})
     turns = int(row.turns or 0)
     claim = loads_or(row.claim, {}) or None
     checked = loads_or(row.checked, {}) or None
     prog = progress_text(progress)
     view = {"id": row.id, "session_id": row.session_id, "text": row.text or "", "status": row.status,
-            "turns": turns, "max_turns": lim["turns"], "max_hours": lim["hours"], "limit_source": lim["source"],
+            "turns": turns,
             "idle_turns": int(row.idle_turns or 0), "progress": progress, "progress_text": prog,
             "wait": loads_or(getattr(row, "wait", None), None) or None,
             "claim": claim, "checked": checked, "checking": bool(claim), "reason": row.reason or "",
@@ -166,7 +145,17 @@ def _view(row) -> Dict[str, Any]:
             "started_at": row.started_at.isoformat() + "Z" if row.started_at else None,
             "ended_at": row.ended_at.isoformat() + "Z" if row.ended_at else None}
     view["label"] = _label(view)
+    view["shown"] = _shown_text(view)
     return view
+
+
+def _shown_text(view: Dict[str, Any]) -> str:
+    """The goal in the user's words: a review's or Restructure's own goal is written for the model."""
+    text = view["text"]
+    if "\nDone when: " not in text:
+        return text
+    from src.projects import guided
+    return guided.shown_goal(view["session_id"], text) or text
 
 
 def _active_row(db, session_id: str):
@@ -204,13 +193,14 @@ def latest(session_id: str) -> Optional[Dict[str, Any]]:
         db.close()
 
 
-def start(session_id: str, owner: Any, text: str) -> Optional[Dict[str, Any]]:
-    """New active goal from the user's message (an older active one ends)."""
+def start(session_id: str, owner: Any, text: str, *, by: str = "user") -> Optional[Dict[str, Any]]:
+    """New active goal from the user's message, or by the agent for it (an older active one ends)."""
     from core.database import ChatGoal, Session as DbSession
     from src.agent import autonomy
     from src.constants import GOAL_TEXT_MAX_CHARS
     text = str(text or "").strip()[:GOAL_TEXT_MAX_CHARS]
-    if not text or not session_id:
+    from core import private_chats
+    if not text or not session_id or private_chats.has(session_id):
         return None
     db = _db()
     try:
@@ -218,32 +208,44 @@ def start(session_id: str, owner: Any, text: str) -> Optional[Dict[str, Any]]:
         if chat is None:
             return None
         old = _active_row(db, session_id)
+        replaced = None
         if old is not None:
             old.status, old.reason, old.ended_at = "stopped", "replaced by a new goal", _utcnow()
+            replaced = _view(old)
         row = ChatGoal(id=uuid.uuid4().hex[:12], session_id=session_id, owner=_owner(owner) or None,
                        text=text, status=ACTIVE)
         db.add(row)
-        chat.plan_state = "auto"
+        chat.plan_state, chat.plan_state_by = "auto", (by if by == "agent" else None)
         db.commit()
         view = _view(row)
     finally:
         db.close()
-    autonomy.log(session_id, owner, "goal_started", ref=view["id"], by="user", detail=text[:300])
+    if replaced is not None:
+        autonomy.goal_ended(session_id, owner, replaced)
+    autonomy.log(session_id, owner, "goal_started", ref=view["id"], by=by, detail=text[:300])
+    from src.agent import wakeups
+    from src.plans import store as plans_store, verify
+    plans_store.goal_takes_check(owner, session_id)
+    wakeups.cancel_where(session_id, origin=verify.ORIGIN, reason="the goal check covers it")
     return view
 
 
 def ensure_started(session_id: str, owner: Any, text: str) -> Optional[Dict[str, Any]]:
-    """User turn with the control orange: the active goal, else a new one from ``text``."""
+    """User turn of a Goal chat: the active goal, else a new one from ``text``."""
     return active(session_id) or start(session_id, owner, text)
 
 
-def _write(session_id: str, fn) -> Optional[Dict[str, Any]]:
+def _write(session_id: str, fn, *, goal_id: Optional[str] = None) -> Optional[Dict[str, Any]]:
+    """``fn`` on the active goal; None = there is none, it is not ``goal_id`` any more, or ``fn`` said False."""
     db = _db()
     try:
         row = _active_row(db, session_id)
-        if row is None:
+        if row is None or (goal_id and row.id != goal_id):
             return None
         out = fn(row)
+        if out is False:
+            db.rollback()
+            return None
         db.commit()
         return out if out is not None else _view(row)
     finally:
@@ -254,6 +256,30 @@ def _write(session_id: str, fn) -> Optional[Dict[str, Any]]:
 
 def _truthy(value: Any) -> bool:
     return value is True or str(value or "").strip().lower() in ("true", "1", "yes", "on")
+
+
+def _not_yet(session_id: Optional[str], owner: Any) -> str:
+    """Why the goal can't be claimed yet: no started plan, helpers at work, work the server counts as open; '' = it can."""
+    from src.plans import brief
+    from src.projects import guided
+    if brief.waits(session_id):
+        return "claim_met refused: the plan still waits for the user's Start. End the turn."
+    if guided.scoping(session_id):
+        return "claim_met refused: this run has no approved plan yet. " + guided.next_before_start(session_id)
+    working = _live_helpers(session_id)
+    if working:
+        return (f"claim_met refused: {working} still work{'s' if ',' not in working else ''} on it. End the turn (each "
+                "report continues you) or stop what isn't needed (delegate_task action=stop), then claim.")
+    from src.agent import goal_record
+    left = goal_record.open_work(str(session_id), owner)
+    return f"claim_met refused: the server still counts open work. {left} Settle that, then claim." if left else ""
+
+
+def _live_helpers(session_id: Optional[str]) -> str:
+    """'Helper #2, Helper #3' under way or paused in the chat, '' = none."""
+    from src.agent import subagents
+    rows = subagents.list_for_chat(session_id, live_only=True) if session_id else []
+    return ", ".join(f"Helper #{h['number']}" for h in rows)
 
 
 def update(session_id: Optional[str], owner: Any, args: dict) -> tuple:
@@ -268,7 +294,10 @@ def update(session_id: Optional[str], owner: Any, args: dict) -> tuple:
         pass
     goal = active(session_id)
     if goal is None:
-        return "update_goal: no goal", {"error": "This chat has no active goal.", "exit_code": 1}
+        if str(args.get("start") or "").strip():
+            from src.plans import chat_type
+            return chat_type.start_goal(session_id, owner, str(args["start"]))
+        return "update_goal: no goal", {"error": "This chat has no active goal; `start` begins one.", "exit_code": 1}
     fields: Dict[str, Any] = {}
     for key in ("done", "total"):
         if key in args and args[key] not in (None, ""):
@@ -281,13 +310,13 @@ def update(session_id: Optional[str], owner: Any, args: dict) -> tuple:
             fields[key] = " ".join(str(args[key]).split())[:GOAL_FIELD_MAX_CHARS]
     wait = " ".join(str(args.get("wait") or "").split())[:GOAL_FIELD_MAX_CHARS]
     if wait:
-        from src.agent import lead
-        if lead.in_run(str(session_id)):
-            return "update_goal: wait", {"error": "In a project run use lead_workers (lead: wait; worker: "
-                                                  "message_lead).", "exit_code": 1}
         if _truthy(args.get("claim_met")):
             return "update_goal: wait or claim", {"error": "Send wait or claim_met, not both.", "exit_code": 1}
     claim = _truthy(args.get("claim_met"))
+    if claim:
+        early = _not_yet(session_id, owner)
+        if early:
+            return "update_goal: not yet", {"error": early, "exit_code": 1}
     evidence = " ".join(str(args.get("evidence") or "").split())[:GOAL_FIELD_MAX_CHARS * 4]
     if claim and not evidence:
         return "update_goal: evidence missing", {
@@ -320,7 +349,7 @@ def update(session_id: Optional[str], owner: Any, args: dict) -> tuple:
         autonomy.log(session_id, owner, "goal_wait", ref=view["id"], by="agent", detail=wait)
         return "update_goal: waiting for the user", {
             "output": "Waiting: nothing continues the goal and its clock stops until the user writes or presses "
-                      "Resume. End the turn now.", "exit_code": 0, "goal": view}
+                      "Continue. End the turn now.", "exit_code": 0, "goal": view}
     if claim:
         out = ("Claim recorded. A checker judges it against the goal when this turn ends: met = the goal ends; "
                "not met = its reason is in the next turn's status and the goal continues. End the turn with a "
@@ -337,7 +366,7 @@ def waiting(session_id: Optional[str]) -> Optional[Dict[str, Any]]:
 
 
 def end_wait(session_id: Optional[str], why: str) -> bool:
-    """The user wrote / pressed Resume: the goal goes on; the waited time leaves its hours clock."""
+    """The user wrote / pressed Continue: the goal goes on; the waited time leaves its hours clock."""
     if waiting(session_id) is None:
         return False
     out: Dict[str, Any] = {}
@@ -382,45 +411,35 @@ def _row_owner(session_id: str) -> Any:
 
 
 def status_line(session_id: str) -> str:
-    """'Goal: <text> · 340/1200 · turn 14 of 60 · ...' or ''."""
-    from src.constants import GOAL_LINE_TEXT_CHARS
+    """'Goal: <text> · 340/1200 · turn 14 · ...' or ''."""
+    from src.constants import GOAL_LINE_FIELD_CHARS, GOAL_LINE_REASON_CHARS, GOAL_LINE_TEXT_CHARS
     goal = active(session_id)
     if goal is None:
         return ""
-    lim = {"turns": goal["max_turns"], "hours": goal["max_hours"]}
     from core.text_clip import clip
     text = clip(goal["text"], GOAL_LINE_TEXT_CHARS, flat=True)
     bits = [f'Goal: "{text}"']
     if goal["progress_text"]:
         bits.append(goal["progress_text"])
-    bits.append(f"turn {goal['turns'] + 1} of {lim['turns']}")
-    try:
-        started = datetime.fromisoformat(goal["started_at"].rstrip("Z"))
-        left = lim["hours"] * 3600 - (_utcnow() - started).total_seconds()
-        bits.append(f"{_dur(left)} left" if left > 0 else "time is up")
-    except Exception:
-        pass
+    bits.append(f"turn {goal['turns'] + 1}")
     p = goal["progress"]
     if p.get("remaining"):
-        bits.append(f"remaining: {p['remaining']}")
+        bits.append(f"remaining: {clip(p['remaining'], GOAL_LINE_FIELD_CHARS, flat=True)}")
     if p.get("next"):
-        bits.append(f"next: {p['next']}")
+        bits.append(f"next: {clip(p['next'], GOAL_LINE_FIELD_CHARS, flat=True)}")
     line = " · ".join(bits) + "."
     checked = goal.get("checked") or {}
     if checked.get("failed") and not goal["checking"]:
         from src.trust.authority_messages import fault_sentence
         line += f" Checker (turn {checked.get('turn')}) could not check: {fault_sentence('checker_outage')}"
     elif checked.get("verdict") == "not_met" and not goal["checking"]:
-        line += f" Checker (turn {checked.get('turn')}): not met: {checked.get('reason') or 'no reason'}."
-    from src.agent import lead
-    held = lead.waiting(session_id)
+        reason = clip(checked.get("reason") or "no reason", GOAL_LINE_REASON_CHARS, flat=True)
+        line += f" Checker (turn {checked.get('turn')}): not met: {reason}."
     if goal["checking"]:
         line += " Claim met recorded: checked when this turn ends."
-    elif held:
-        line += " " + lead.note_line(held)
     elif goal.get("wait"):
         line += (f' You wait for the user ("{goal["wait"].get("note")}"): do nothing toward the goal and end the '
-                 "turn; their message or Resume ends the wait.")
+                 "turn; their message or Continue ends the wait.")
     else:
         line += " Record progress with update_goal; claim_met + evidence when met."
         if not plan_points(_row_owner(session_id), session_id):
@@ -432,9 +451,8 @@ def status_line(session_id: str) -> str:
 
 def note_turn(session_id: str, owner: Any) -> Optional[Dict[str, Any]]:
     """A turn of the goal chat ended: count it; progress unchanged N turns in a row = note + Lookout flag."""
-    lim = limits()
-    from src.agent import lead
-    held = lead.waiting(session_id) is not None or waiting(session_id) is not None
+    from src.agent import autonomy
+    held = waiting(session_id) is not None or autonomy.nothing_expected(session_id)
 
     def apply(row):
         row.turns = int(row.turns or 0) + 1
@@ -445,7 +463,7 @@ def note_turn(session_id: str, owner: Any) -> Optional[Dict[str, Any]]:
     view = _write(session_id, apply)
     if view is None:
         return None
-    if view["idle_turns"] >= lim["idle"]:
+    if view["idle_turns"] >= idle_limit():
         _flag(session_id, owner, view["idle_turns"])
     elif view["idle_turns"] == 0:
         _unflag(session_id, owner)
@@ -453,13 +471,13 @@ def note_turn(session_id: str, owner: Any) -> Optional[Dict[str, Any]]:
 
 
 _FLAG_HEAD = "No progress in the last "
-_FLAG_TAIL = " goal turns (update_goal unchanged)"
+_FLAG_TAIL = " turns"
 
 
 def _flag(session_id: str, owner: Any, idle: int) -> None:
     """Strong note in the next status block; makes the chat a Lookout candidate. Never a stop."""
     from src.agent import autonomy
-    text = f"{_FLAG_HEAD}{idle}{_FLAG_TAIL}: change the approach, split the work differently, or " + _stuck_ask(session_id)
+    text = f"{_FLAG_HEAD}{idle}{_FLAG_TAIL}"
     db = _db()
     try:
         row = autonomy._row(db, session_id, owner)
@@ -471,20 +489,6 @@ def _flag(session_id: str, owner: Any, idle: int) -> None:
     autonomy.log(session_id, owner, "no_progress_flag", by="server", detail=text)
 
 
-def _stuck_ask(session_id: str) -> str:
-    """Who a stuck chat asks: a worker its lead, a lead the user without blocking."""
-    try:
-        from src.agent import lead
-        if lead.is_live_worker_chat(session_id):
-            return "ask your lead (lead_workers message_lead) if you are stuck."
-        if lead.is_lead_chat(session_id):
-            return ("ask the user with ask_user if you are stuck (you wait for the answer; blocking=false only "
-                    "for a side question you can work around).")
-    except Exception:
-        pass
-    return "ask the user with ask_user if you are stuck."
-
-
 def _unflag(session_id: str, owner: Any) -> None:
     """Progress again: the goal's no-progress note goes."""
     from src.agent import autonomy
@@ -493,9 +497,9 @@ def _unflag(session_id: str, owner: Any) -> None:
 
 
 def arm(session_id: str, owner: Any, *, request: Any = None, authority: Any = None) -> Optional[str]:
-    """Next goal turn, fired now (one waiting at most); none while the goal or the chat's project lead waits."""
-    from src.agent import lead, wakeups
-    if active(session_id) is None or waiting(session_id) is not None or lead.waiting(session_id) is not None:
+    """Next goal turn, fired now (one waiting at most); none while the goal waits."""
+    from src.agent import wakeups
+    if active(session_id) is None or waiting(session_id) is not None:
         return None
     wid = wakeups.add_server(session_id, owner, kind="turn_end", origin=ORIGIN, note=NOTE,
                              request=request, authority=authority)
@@ -509,8 +513,8 @@ def on_turn_end(obs: Any, *, armed: bool) -> bool:
     goal = active(sid)
     if goal is None:
         return False
-    from src.agent import lead
-    if lead.close_walked(sid, turn_ended=True):
+    from src.projects import guided
+    if guided.close_walked(sid, turn_ended=True):
         return False
     if goal["checking"]:
         _spawn(check_and_continue(sid, owner, _evidence(obs), request=obs.request, authority=obs.authority,
@@ -518,9 +522,19 @@ def on_turn_end(obs: Any, *, armed: bool) -> bool:
         return True
     if armed:
         return False
-    if lead.sleeps(sid):
+    from src.agent import autonomy
+    if (guided.sleeps(sid) or _waits_for_helpers(sid) or autonomy.only_waits(obs)
+            or autonomy.plan_flow(sid, owner) == autonomy.HELPERS_DO_IT):
         return False
     return bool(arm(sid, owner, request=obs.request, authority=obs.authority))
+
+
+def _waits_for_helpers(session_id: str) -> bool:
+    """The agent armed when=helpers and helpers work: that wakeup is the goal's next turn."""
+    from src.agent import subagents, wakeups
+    return (any(w["kind"] in ("helpers", "helper") for w in wakeups.list_for_chat(session_id, pending_only=True))
+            and any(h["status"] in subagents.WORKING
+                    for h in subagents.list_for_chat(session_id, live_only=True, limit=100)))
 
 
 def _evidence(obs: Any) -> dict:
@@ -547,7 +561,9 @@ async def check_and_continue(session_id: str, owner: Any, evidence: dict, *, req
         return ""
     await _settle(session_id)
     try:
-        verdict = await goal_check.judge(session_id, owner, goal, evidence)
+        working = await asyncio.to_thread(_live_helpers, session_id)  # started after the claim
+        verdict = ({"verdict": "not_met", "reason": f"{working} is not finished yet."} if working
+                   else await goal_check.judge(session_id, owner, goal, evidence))
     except Exception:
         logger.warning("goal check crashed for %s", session_id, exc_info=True)
         verdict = {"verdict": "not_met", "reason": goal_check.NO_VERDICT_REASON, "failed": True}
@@ -558,22 +574,42 @@ async def check_and_continue(session_id: str, owner: Any, evidence: dict, *, req
         record["failed"] = True
 
     def apply(row):
+        if (loads_or(row.claim, {}) or None) != goal["claim"]:
+            return False
         row.claim = None
         row.checked = json.dumps(record)
         return None
 
-    if _write(session_id, apply) is None:
+    # judged meanwhile: only this goal and this claim
+    if _write(session_id, apply, goal_id=goal["id"]) is None:
         return ""
     from src.agent import autonomy
     _said = "could not check" if record.get("failed") else verdict["verdict"]
     autonomy.log(session_id, owner, "goal_checked", ref=goal["id"], by="checker",
                  detail=f"{_said}: {record['reason']}"[:400])
     if verdict["verdict"] == "met":
-        finish(session_id, owner, "met", record["reason"] or "the checker confirmed it", by="checker")
-        return "met"
+        await asyncio.to_thread(_settle_plan, session_id, owner, record["reason"])
+        ended = finish(session_id, owner, "met", record["reason"] or "the checker confirmed it", by="checker",
+                       goal_id=goal["id"])
+        return "met" if ended else ""
     if continue_after:
         await asyncio.to_thread(arm, session_id, owner, request=request, authority=authority)
     return GOAL_CHECK_UNCHECKED if record.get("failed") else "not_met"
+
+
+def _settle_plan(session_id: str, owner: Any, reason: str) -> None:
+    """The confirmed goal covers its plan: no check turn for a finished one, no further turn for open steps."""
+    from src.agent import autonomy, wakeups
+    from src.plans import store as plans_store, verify
+    wakeups.cancel_where(session_id, origin="plan", reason="the goal is met")
+    if autonomy._active_plan(session_id, owner) is not None:
+        plans_store.end_covered(owner, autonomy._active_plan(session_id, owner)["id"], reason)
+        return
+    plan = plans_store.verifying_plan(owner, session_id)
+    if plan is None:
+        return
+    wakeups.cancel_where(session_id, origin=verify.ORIGIN, reason="the goal check covers it")
+    plans_store.finish_verify(owner, plan["id"], passed=True, note=reason, by="checker")
 
 
 async def _settle(session_id: str, seconds: float = 10.0) -> None:
@@ -594,23 +630,16 @@ _END_TITLE = {"met": "Goal met", "limit": "Goal ended at a limit", "stopped": "G
 
 
 def finish(session_id: str, owner: Any, status: str, reason: str, *, by: str = "server",
-           notice: bool = True, activity: bool = True, control: Optional[str] = None) -> Optional[Dict[str, Any]]:
-    """End the active goal (met / limit / stopped): row, wakeups, chat card, notification; the control
-    leaves orange with the row. ``control``: chat's new Plan state, saved in the same commit.
-    ``activity`` False: no Activity row (a project lead run's end logs the run instead)."""
+           notice: bool = True, goal_id: Optional[str] = None) -> Optional[Dict[str, Any]]:
+    """End the active goal (met / limit / stopped): row, wakeups, chat card, notification; the chat is on Auto
+    again."""
     from src.agent import autonomy, wakeups
 
     def apply(row):
         row.status, row.reason, row.ended_at, row.claim = status, str(reason or "")[:1000], _utcnow(), None
-        if control is not None:
-            from sqlalchemy.orm import object_session
-            from core.database import Session as DbSession
-            chat = object_session(row).get(DbSession, session_id)
-            if chat is not None:
-                chat.plan_state = control
         return None
 
-    view = _write(session_id, apply)
+    view = _write(session_id, apply, goal_id=goal_id)
     if view is None:
         return None
     view = latest(session_id) or view
@@ -618,27 +647,28 @@ def finish(session_id: str, owner: Any, status: str, reason: str, *, by: str = "
         wakeups.cancel_where(session_id, origin=ORIGIN, reason=f"the goal ended ({status})")
     except Exception:
         logger.debug("goal wakeups not cancelled", exc_info=True)
+    autonomy.goal_ended(session_id, owner, view)
+    if status != "met":
+        from src.plans import store as plans_store
+        plans_store.end_ticked(owner, session_id)
     autonomy.log(session_id, owner, f"goal_{status}", ref=view["id"], by=by, detail=str(reason or "")[:400])
-    if activity and view.get("limit_source") != "lead_run":
-        from core import activity_log
-        text = " ".join(str(view.get("text") or "").split())
-        activity_log.record(owner, "goal", status, ref=view["id"], session_id=session_id,
-                            title=f"{text[:100] or 'Goal'} in {autonomy.chat_title(session_id)}", detail=reason)
+    from core import activity_log
+    text = " ".join(str(view.get("shown") or "").split())
+    activity_log.record(owner, "goal", status, ref=view["id"], session_id=session_id,
+                        title=f"{text[:100] or 'Goal'} in {autonomy.chat_title(session_id)}", detail=reason)
     if notice:
         card = summary(view)
-        extra = {"goal_summary": {k: view.get(k) for k in
-                                  ("id", "status", "text", "turns", "progress_text", "elapsed", "reason")}}
+        extra = {"goal_summary": {**{k: view.get(k) for k in ("id", "status", "turns", "progress_text", "elapsed", "reason")},
+                                  "text": view.get("shown"), "run": view.get("shown") != view.get("text")}}
         from src.agent import runs as agent_runs
         if agent_runs.is_active(session_id):
             _spawn(_notice_after_run(session_id, card, f"goal_{status}", extra))
         else:
             autonomy.chat_notice(session_id, card, kind=f"goal_{status}", extra=extra)
         title = f"{_END_TITLE.get(status, 'Goal ended')} in {autonomy.chat_title(session_id)}"
-        from src.agent import lead
-        if not lead.is_live_worker_chat(session_id):
-            autonomy.notify(session_id, owner, title, _notice_body(view), source="goal")
-    from src.agent import lead
-    lead.on_goal_end(session_id, owner, status, reason, by=by)
+        autonomy.notify(session_id, owner, title, _notice_body(view), source="goal")
+    from src.projects import guided
+    guided.on_goal_end(session_id)
     return view
 
 
@@ -650,8 +680,9 @@ async def _notice_after_run(session_id: str, card: str, kind: str, extra: dict) 
 
 def _notice_body(goal: dict) -> str:
     """Plain notification body: goal, turns / progress, why."""
-    text = " ".join(str(goal.get("text") or "").split())
-    meta = " · ".join(x for x in (f"{goal.get('turns') or 0} turns", goal.get("progress_text") or "") if x)
+    text = " ".join(str(goal.get("shown") or "").split())
+    turns = int(goal.get("turns") or 0)
+    meta = " · ".join(x for x in (f"{turns} turn{'s' if turns != 1 else ''}", goal.get("progress_text") or "") if x)
     return f"{text[:160]}{'…' if len(text) > 160 else ''} ({meta}). {goal.get('reason') or ''}".strip()
 
 
@@ -664,7 +695,7 @@ def summary(goal: dict) -> str:
         meta.append(goal["elapsed"])
     if goal.get("progress_text"):
         meta.append(goal["progress_text"])
-    text = " ".join(str(goal.get("text") or "").split())
+    text = " ".join(str(goal.get("shown") or "").split())
     lines = [f"{head} · " + " · ".join(meta), "", "> " + (text[:400] + ("…" if len(text) > 400 else ""))]
     if goal.get("reason"):
         lines += ["", ("Checker: " if goal.get("status") == "met" else "Why: ") + str(goal["reason"])]
@@ -675,60 +706,25 @@ def summary(goal: dict) -> str:
 
 
 def stop(session_id: Optional[str], owner: Any = None, *, by: str = "user", reason: str = "") -> Optional[dict]:
-    """User Stop / control off / dock Cancel: goal ends as stopped. In a project run's lead or worker chat the
-    user's stop ends the running turn only (the Goal is the run's: Stop run ends it); returns the goal with
-    ``turn_only``."""
+    """User Stop / dock Cancel: goal ends as stopped."""
     if not session_id or active(session_id) is None:
         return None
-    if by == "user":
-        from src.agent import lead
-        if lead.keeps_goal(str(session_id)):
-            lead.stop_turn(str(session_id))
-            return {**(active(session_id) or {}), "turn_only": True}
     return finish(str(session_id), owner, "stopped", reason or ("you stopped it" if by == "user" else by), by=by)
 
 
-def leave_control(session_id: str, owner: Any, state: str) -> str:
-    """The Plan control left orange: the goal ends and ``state`` is saved in one commit. A project run's chat keeps
-    its Goal (the user's click stops the running turn only); returns the state."""
-    from src.agent import lead
-    if lead.keeps_goal(str(session_id)):
-        lead.stop_turn(str(session_id))
-        return "goal"
-    if finish(str(session_id), owner, "stopped", "you turned the Goal control off", by="user",
-              control=state) is None:
-        from src.plans import state as plan_state
-        return plan_state.set(session_id, state, owner) or state
-    return state
-
-
 def before_fire(session_id: str, owner: Any) -> str:
-    """Wakeup runner, goal row due: '' = fire (no daily wakeup budget); else why not (limit ends it)."""
+    """Wakeup runner, goal row due: '' = fire; else why not."""
     goal = active(session_id)
     if goal is None:
         return "the goal ended"
     if goal.get("wait"):
         return "the goal waits for the user"
-    if goal.get("limit_source") == "lead_run":
-        return ""
-    lim = {"turns": goal["max_turns"], "hours": goal["max_hours"]}
-    where = ("the project lead run's limits" if goal.get("limit_source") == "lead"
-             else "Settings > Agent Tools > Long runs")
-    if goal["turns"] >= lim["turns"]:
-        finish(session_id, owner, "limit", f"reached {lim['turns']} turns (limit set in {where})")
-        return "goal turn limit"
-    try:
-        started = datetime.fromisoformat(goal["started_at"].rstrip("Z"))
-    except Exception:
-        started = None
-    if started is not None and (_utcnow() - started).total_seconds() >= lim["hours"] * 3600:
-        finish(session_id, owner, "limit", f"reached {_hours_text(lim['hours'])} h (limit set in {where})")
-        return "goal time limit"
-    return ""
+    from src.projects import guided
+    return "it waits for the user" if guided.sleeps(session_id) else ""
 
 
 def shift_clock(session_id: str, seconds: float) -> Optional[Dict[str, Any]]:
-    """Restore: the active goal's hours clock skips ``seconds`` (archived time never counts toward max_hours)."""
+    """Restore: the active goal's clock skips ``seconds`` (archived time isn't working time)."""
     seconds = float(seconds or 0)
     if not session_id or seconds <= 0:
         return None

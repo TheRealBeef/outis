@@ -4,6 +4,7 @@ import json
 import logging
 import re
 from core.sse import format_sse
+from src.agent import helper_guard
 from src.agent.evidence import EvidenceLedger
 from src.agent.loop_artifacts import (
     _artifact_acquisition_recovery_messages, _artifact_body_from_synthesis, _artifact_body_matches_target,
@@ -17,9 +18,10 @@ from src.agent.loop_artifacts import (
 from src.agent.loop_common import _binary_artifact_path, _resolved_tool_event_name
 from src.agent.loop_evidence_requests import _native_local_media_inputs
 from src.agent.loop_results import _usage_bucket
-from src.agent.loop_tool_surface import _contract_mutation_signature
+from src.agent.loop_tool_surface import _contract_mutation_signature, _steps_on
 from src.agent.loop_turn_state import BREAK, CONTINUE
 from src.agent.loop_web import _detect_runaway_call, _tool_call_signature
+from src.models import time_ledger
 from src.models.context import estimate_tokens
 from src.models.text_helpers import strip_closed_think_blocks
 from src.tools.types import ToolBlock
@@ -35,6 +37,30 @@ def _note_dropped(st, items) -> None:
     if not isinstance(dropped, list):
         dropped = st.dropped_calls = []
     dropped.extend(items)
+
+
+def _loop_key(st, block) -> str:
+    """The call as the loop breaker counts it; a step (``_steps_on``) counts as repeated when its result stood still."""
+    key = f"{block.tool_type}:{(block.content or '').strip()[:120]}"
+    if not _steps_on(block):
+        return key
+    last = next((m.get("content") for m in reversed(st.messages) if m.get("role") == "tool"
+                 or (m.get("metadata") or {}).get("source") == "tool execution results"), "")
+    return f"{key}:{hash(str(last))}"
+
+
+def _answer_dropped_round(st, calls, names, why) -> None:
+    """Every call of the round was dropped: the calls and their "not run" results, as an ordinary round."""
+    from src.agent.loop_results import _append_tool_results
+    from src.models.reasoning_effort import replay_thinking
+    from src.tools.outcome import not_run_text
+    texts = [not_run_text([(name, why)]) for name in names]
+    st.dropped_calls = []
+    _append_tool_results(
+        st.messages, st.round_response, calls, texts, texts, bool(st.used_native and calls), st.round_num,
+        round_reasoning=st.round_reasoning, keep_thinking=replay_thinking(st.endpoint_url, st.model),
+        tool_result_records=[{"tool_name": name, "content": "", "result": {"error": why, "exit_code": 1}}
+                             for name in names])
 
 
 async def round_artifact_checks(st):
@@ -285,11 +311,12 @@ async def round_artifact_checks(st):
         st._artifact_observation_only_rounds = 0
 
 
-    st._sig = "|".join(sorted(f"{b.tool_type}:{(b.content or '').strip()[:120]}" for b in st.tool_blocks))
+    _keys = [_loop_key(st, b) for b in st.tool_blocks]
+    st._sig = "|".join(sorted(_keys))
     _is_repeat = st._sig in st._recent_call_sigs
     st._recent_call_sigs.append(st._sig)
-    for _b in st.tool_blocks:
-        st._call_freq[f"{_b.tool_type}:{(_b.content or '').strip()[:120]}"] += 1
+    for _key in _keys:
+        st._call_freq[_key] += 1
     _real_text = strip_closed_think_blocks(st.cleaned_round).strip()
     if _blocked_status_tool_round(st.tool_blocks, _real_text):
         st._blocked_status_rounds += 1
@@ -363,7 +390,14 @@ async def round_loop_guards(st):
             if st._runaway
             else "repeating the same tool calls without new progress"
         )
-        logger.warning(f"[agent] loop-breaker tripped on round {st.round_num} ({st.reason}); sig={st._sig[:80]!r}")
+        logger.warning(f"[agent] loop-breaker tripped on round {st.round_num} ({st.reason}); sig={time_ledger.logged(st._sig, 80)!r}")
+        _helper_event = None if st._loop_breaker_force_answer_used else helper_guard.stalled(st, st.reason)
+        if _helper_event:
+            yield _helper_event
+            st.full_response += "\n\n"
+            yield format_sse({"type": "agent_step", "round": st.round_num + 1})
+            st.flow = CONTINUE
+            return
         yield (
             "data: "
                 + json.dumps({
@@ -813,6 +847,7 @@ async def round_artifact_followthrough(st):
         _deduped_converted_calls = []
         _seen_tool_blocks: set[tuple[str, str]] = set()
         _repeated_successful_mutations = []
+        _round_calls = list(st.converted_calls)
         for _idx, _block in enumerate(st.tool_blocks):
             st._sig = (_block.tool_type, re.sub(r"\s+", " ", (_block.content or "").strip()))
             if st._sig in _seen_tool_blocks:
@@ -837,13 +872,8 @@ async def round_artifact_followthrough(st):
             st.tool_blocks = _deduped_tool_blocks
             st.converted_calls = _deduped_converted_calls
         if _repeated_successful_mutations and not st.tool_blocks:
-            st.messages.append({
-                "role": "system",
-                "content": (
-                    "That exact change already succeeded this turn; it was not run again. "
-                    "Continue with what remains, or answer."
-                ),
-            })
+            _answer_dropped_round(st, _round_calls, _repeated_successful_mutations,
+                                  TOOL_DROP_REPEATED_MUTATION + "; go on with what remains, or answer")
             yield format_sse({"type": "agent_step", "round": st.round_num + 1})
             st.flow = CONTINUE
             return

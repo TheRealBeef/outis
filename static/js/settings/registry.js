@@ -96,7 +96,7 @@ export const SETTINGS_PANELS = Object.freeze([
     label: 'Library & Wiki',
     group: 'tools',
     keywords: ['library', 'wiki', 'documents', 'writing style', 'tidy', 'notebook', 'organise', 'organize',
-      'perspectives', 'harvest', 'jury', 'projects', 'archive', 'recap', 'project lead', 'trash'],
+      'perspectives', 'harvest', 'jury', 'projects', 'archive', 'recap', 'trash'],
   }),
   definePanel({
     id: 'email',

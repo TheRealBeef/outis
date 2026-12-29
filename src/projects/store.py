@@ -22,6 +22,7 @@ from typing import Any, BinaryIO, Dict, Iterable, List, Optional, Tuple
 from src import constants as C
 from src.projects import events as _events
 from src.projects import board as _board
+from src.projects import goal_chats, one_off as _one_off
 from core.jsonutil import loads_or
 from src.settings.read import setting_int
 
@@ -515,6 +516,7 @@ def to_dict(db, row, now: Optional[datetime] = None, *, chats=None, wiki_newest=
         "nav": _nav(row),
         "stage": stage_of(row), "board_status": ARCHIVED if row.status == ARCHIVED else stage_of(row),
         "spot": row.wiki_folder or "", "category": (row.wiki_folder or "").rpartition("/")[0],
+        "one_off": _one_off.of_row(row), "archive_on": _iso(_one_off.archive_on(db, row, activity)),
     }
 
 
@@ -612,11 +614,13 @@ def touch(pid: str, when: Optional[datetime] = None) -> None:
 def create(owner: Optional[str], name: Any, *, goals: str = "",
            delete_days: Any = None, now: Optional[datetime] = None, kind: Optional[str] = None,
            slice: Optional[Dict[str, Any]] = None, category: Optional[str] = None,
-           folder: Optional[str] = None) -> Dict[str, Any]:
+           folder: Optional[str] = None, one_off: Optional[bool] = None) -> Dict[str, Any]:
     """New project; its wiki spot is made under ``category`` (default ``PROJECT_DEFAULT_CATEGORY``), or the
-    existing wiki ``folder`` becomes it."""
+    existing wiki ``folder`` becomes it. ``one_off``: no wiki spot (None = by ``kind``)."""
     from core.database import Project
     name = _clean_name(name)
+    if one_off and (category or folder):
+        raise ProjectError("A one-off project has no wiki folder or category.")
     if category:  # Refused before anything is made
         from src.projects import spot as project_spot
         try:
@@ -627,14 +631,16 @@ def create(owner: Optional[str], name: Any, *, goals: str = "",
     now = _naive(now) or _now()
     pid = "pj-" + uuid.uuid4().hex[:12]
     files_dir(pid, create=True)
-    _write_main_text(pid, render_main(name), source="create")
+    if not (one_off or (one_off is None and (kind or "") in _one_off.KINDS)):  # a one-off starts without PROJECT.md
+        _write_main_text(pid, render_main(name), source="create")
     db = _db()
     try:
         row = Project(id=pid, owner=_owner(owner), name=name, status=ACTIVE, created_at=now,
                       last_activity=now, delete_days=d_days, kind=kind or None,
-                      slice=json.dumps(slice) if slice else None)
+                      slice=json.dumps(slice) if slice else None, one_off=one_off)
         db.add(row)
         db.commit()
+        local = _one_off.of_row(row)
         out = to_dict(db, row, now)
     except Exception:
         db.rollback()
@@ -647,11 +653,13 @@ def create(owner: Optional[str], name: Any, *, goals: str = "",
     try:
         if folder:
             project_spot.attach(owner, pid, folder)
-        else:
+        elif not local:
             project_spot.ensure_spot(owner, pid, name, category)
     except project_spot.SpotError as exc:
         logger.warning("Project %s wiki folder not made: %s", pid, exc)
-    if str(goals or "").strip():
+    if str(goals or "").strip() and local:
+        _one_off.set_goals(owner, pid, goals)
+    elif str(goals or "").strip():
         try:
             library.set_project_state(owner, pid, name, goals=str(goals).strip(), reason="project")
         except Exception as exc:
@@ -709,6 +717,8 @@ def get(owner: Optional[str], pid: str, *, detail: bool = True) -> Dict[str, Any
         row = _row(db, owner, pid, statuses=(ACTIVE, ARCHIVED))
         out = to_dict(db, row)
         if detail:
+            from src.projects import marks
+            marks.sized([out])
             out["chats"] = [_chat_dict(s) for s in _chat_rows(db, pid)]
             out["files"] = list_files(pid)
             out["main"] = read_main(pid)
@@ -736,18 +746,6 @@ def _storyboard_count(pid: str) -> int:
         return count(files_dir(pid))
     except Exception:
         return 0
-
-
-def is_worker_chat(session_id: Any) -> bool:
-    """The chat is a lead's worker (LeadWorker)."""
-    from core.database import LeadWorker
-    if not session_id:
-        return False
-    db = _db()
-    try:
-        return db.query(LeadWorker.id).filter(LeadWorker.session_id == str(session_id)).first() is not None
-    finally:
-        db.close()
 
 
 def named(owner: Optional[str], name: Any) -> List[Dict[str, Any]]:
@@ -806,6 +804,8 @@ def update(owner: Optional[str], pid: str, *, name: Any = _UNSET, delete_days: A
             raise ProjectError(str(exc), exc.status)
     moved = None
     if folder or category is not _UNSET and category is not None:
+        if _one_off.is_local(owner, pid):
+            raise ProjectError("A one-off project has no wiki folder. Keep it as a project first.", 409)
         from src.projects import spot as project_spot
         db = _db()
         try:
@@ -896,12 +896,23 @@ def _archive_row(db, row, now: datetime) -> List[str]:
     return [s.id for s in chats]
 
 
-def _park_chats(owner: Optional[str], sids: Iterable[str], *, stop_goal: bool = False) -> None:
+def hold_reason(info: Optional[Dict[str, Any]]) -> str:
+    """Why work of a chat in this project is held: archived, in the Trash; '' = it isn't."""
+    status = (info or {}).get("status") or ACTIVE
+    return "" if status == ACTIVE else C.PROJECT_TRASHED_REASON if status == TRASHED else C.PROJECT_ARCHIVED_REASON
+
+
+def closed_text(status: Optional[str]) -> str:
+    """Why nothing runs or is written in a chat of an archived / trashed project."""
+    where = "in the Trash" if status == TRASHED else "archived"
+    return f"This chat's project is {where}. Restore the project to continue."
+
+
+def _park_chats(owner: Optional[str], sids: Iterable[str], *, why: str, stop_goal: bool = False) -> None:
     """Member chats of an archived / trashed project: their work is held (src/data/lifecycle.py)."""
-    from src import constants as C
     from src.data import lifecycle
     for sid in sids:
-        lifecycle.park(sid, owner, why=C.PROJECT_ARCHIVED_REASON, stop_goal=stop_goal)
+        lifecycle.park(sid, owner, why=why, stop_goal=stop_goal)
 
 
 @_events.pings("project", chats=True)
@@ -917,6 +928,10 @@ def archive(owner: Optional[str], pid: str, now: Optional[datetime] = None) -> D
         try:
             row = _row(db, owner, pid, statuses=(ACTIVE, ARCHIVED))
             if row.status == ACTIVE:
+                try:
+                    _one_off.save_result(owner, pid, row.name, row.kind or "")
+                except Exception:
+                    logger.warning("One-off project %s: result page not written", pid, exc_info=True)
                 try:
                     _keep_files(db, row, when=now, archiving=True)
                 except _SortFailed as exc:
@@ -937,19 +952,8 @@ def archive(owner: Optional[str], pid: str, now: Optional[datetime] = None) -> D
     finally:
         lock.release()
     if archived:
-        _stop_lead(owner, pid)
-        _park_chats(row_owner or owner, took)
+        _park_chats(row_owner or owner, took, why=C.PROJECT_ARCHIVED_REASON)
     return out
-
-
-def _stop_lead(owner: Optional[str], pid: str) -> None:
-    """An archived project's active lead runs pause (Resume after Restore)."""
-    try:
-        from src.agent import lead
-        for rid in lead.active_run_ids(owner, pid):
-            lead.pause_run(rid, "user", lead.ARCHIVED_REASON, by="user")
-    except Exception:
-        logger.warning("lead run of archived project %s not paused", pid, exc_info=True)
 
 
 @_events.pings("project", chats=True)
@@ -974,34 +978,10 @@ def restore(owner: Optional[str], pid: str, now: Optional[datetime] = None) -> D
             for sid in sorted(mine & members):
                 workspace_files.restore_chat_folder(owner, sid)
                 lifecycle.unpark(sid, row.owner or owner, since=since.get(sid))
-            restored = True
-        else:
-            restored = False
         out = to_dict(db, row, now)
-        row_owner = row.owner
     finally:
         db.close()
-    if restored:
-        _resume_lead(row_owner or owner, pid)
     return out
-
-
-def _resume_lead(owner: Optional[str], pid: str) -> None:
-    """The lead run the archive paused resumes (its hours clock skipped the pause)."""
-    try:
-        from core.database import LeadRun
-        from src.agent import lead
-        db = _db()
-        try:
-            held = [r[0] for r in db.query(LeadRun.id).filter(
-                LeadRun.project_id == pid, LeadRun.status == "active", LeadRun.paused_at.isnot(None),
-                LeadRun.pause_reason == lead.PAUSE_USER, LeadRun.pause_detail == lead.ARCHIVED_REASON).all()]
-        finally:
-            db.close()
-        for rid in held:
-            lead.resume(owner, rid, by="restore")
-    except Exception:
-        logger.warning("lead run of restored project %s not resumed", pid, exc_info=True)
 
 
 def project_of_session(session_id: Optional[str], owner: Optional[str] = None) -> Optional[Dict[str, Any]]:
@@ -1499,6 +1479,8 @@ _STATE_AUTHORS = {"user": "user", "agent": "agent", "recap": "agent"}
 def _state(owner: Optional[str], pid: str, name: str) -> Dict[str, Any]:
     from src.vault import library
     try:
+        if _one_off.is_local(owner, pid):
+            return _one_off.state(owner, pid)
         return library.project_state(owner, pid, name)
     except Exception as exc:
         logger.debug("project page of %s not read: %s", pid, exc)
@@ -1529,13 +1511,21 @@ def write_state(owner: Optional[str], pid: str, *, goals: Optional[str] = None, 
                 base_hash: Optional[str] = None, source: str = "user",
                 session_id: Optional[str] = None) -> Dict[str, Any]:
     """Replace Goals / Notes on the project page (vault history; author by ``source``)."""
-    from src.vault import library, store as vs
+    from src.vault import library, store as vs, trust as vs_trust
     active_row_for_write(owner, pid)
     db = _db()
     try:
         name = _row(db, owner, pid).name
     finally:
         db.close()
+    if _one_off.is_local(owner, pid):
+        if notes is not None:
+            raise ProjectError(f"A one-off project has no page for Notes; write them in {C.PROJECT_MAIN_DOC_NAME}.", 409)
+        if goals is not None:
+            _one_off.set_goals(owner, pid, goals, base_hash=base_hash, trust=_chat_level(source, session_id)
+                               or (vs_trust.USER if source == "user" else vs_trust.AGENT))
+        touch(pid)
+        return _state(owner, pid, name)
     try:
         out = library.set_project_state(owner, pid, name, goals=goals, notes=notes, base_hash=base_hash,
                                         author=_STATE_AUTHORS.get(source, "agent"), reason=f"project:{source}",
@@ -1730,63 +1720,11 @@ def _note_recap(pid: str, session, count: Optional[int] = None) -> None:
         db.close()
 
 
-def _plan_line(owner: Optional[str], pid: str) -> str:
-    """"Recipe site · 1/4 done; now step 2: Build the site" of each active lead run's plan (several runs: one per
-    line, newest first); ''."""
-    try:
-        from core.database import LeadRun
-        from src.plans import store as plans_store
-        db = _db()
-        try:
-            sids = [r[0] for r in db.query(LeadRun.session_id).filter(LeadRun.project_id == pid,
-                                                                      LeadRun.status == "active")
-                    .order_by(LeadRun.started_at.desc()).all()]
-        finally:
-            db.close()
-        lines = []
-        for sid in sids:
-            plan = plans_store.current(owner or None, sid)
-            steps = (plan or {}).get("steps") or []
-            if not steps:
-                continue
-            cur = plan.get("current")
-            now = f"; now step {cur + 1}: {' '.join(str(steps[cur]['text']).split())[:120]}" \
-                if isinstance(cur, int) and 0 <= cur < len(steps) else ""
-            lines.append(f"{plan.get('title') or 'Plan'} · {sum(1 for x in steps if x.get('done'))}/{len(steps)} "
-                         f"done{now}")
-        return " | ".join(lines)
-    except Exception:
-        logger.debug("project plan line not read", exc_info=True)
-        return ""
-
-
 def note_progress(owner: Optional[str], pid: str, lines: Iterable[str], *, session_id: Optional[str] = None) -> int:
-    """Plan events (lead step done, plan change approved) as Log entries, written like a recap's (agent-authored at
+    """Plan events (step done, plan change approved) as Log entries, written like a recap's (agent-authored at
     the chat's level); entries already there skipped. Returns entries added."""
     with _LOCK:
         return write_log(owner, pid, lines, source="agent", session_id=session_id)
-
-
-def note_goal(owner: Optional[str], pid: str, briefs: Iterable[tuple], *, session_id: Optional[str] = None) -> bool:
-    """Each active lead run's brief (goal, done-when) as Goals lines (older lead lines replaced, user lines kept; a
-    project may run several leads)."""
-    from src.constants import LEAD_GOALS_LINES
-    marks = tuple(f"- {m}" for m in LEAD_GOALS_LINES)
-    with _LOCK:
-        state = state_of(owner, pid)
-        kept = [ln for ln in (state["goals"] or "").splitlines() if not ln.strip().startswith(marks)]
-        while kept and not kept[-1].strip():
-            kept.pop()
-        new = []
-        for goal, done_when in briefs:
-            new.append(f"{marks[0]}{' '.join(str(goal).split())}")
-            if str(done_when or "").strip():
-                new.append(f"{marks[1]}{' '.join(str(done_when).split())}")
-        text = "\n".join(kept + ([""] if kept else []) + new)
-        if text.strip() == (state["goals"] or "").strip():
-            return False
-        write_state(owner, pid, goals=text, source="agent", session_id=session_id)
-    return True
 
 
 async def recap(owner: Optional[str], pid: str, session) -> Dict[str, Any]:
@@ -1830,12 +1768,18 @@ async def recap(owner: Optional[str], pid: str, session) -> Dict[str, Any]:
 # ── lifecycle ─────────────────────────────────────────────────────────────
 
 def run_lifecycle(now: Optional[datetime] = None) -> Dict[str, int]:
-    """Trash long-archived projects (their files were kept when they were archived). Projects are never archived
-    automatically."""
+    """Trash long-archived projects (their files were kept when they were archived) and archive finished one-offs.
+    No other project is archived automatically."""
     from core.database import Project
     from src.data import trash
     now = _naive(now) or _now()
-    counts = {"trashed": 0}
+    counts = {"trashed": 0, "archived": 0}
+    for who, pid in _one_off.due(now):
+        try:
+            archive(who, pid, now)
+            counts["archived"] += 1
+        except Exception as exc:
+            logger.warning("One-off project %s not archived: %s", pid, exc)
     db = _db()
     try:
         for row in db.query(Project).filter(Project.status == ARCHIVED).all():
@@ -1910,10 +1854,7 @@ def trash_project(owner: Optional[str], pid: str, now: Optional[datetime] = None
         trash.stamp(row.owner or "", "projects", pid)
     finally:
         db.close()
-    from src import constants as C
-    from src.data import lifecycle
-    lifecycle.end_project_lead(pid, C.PROJECT_TRASHED_REASON)
-    _park_chats(row_owner or owner, members, stop_goal=True)
+    _park_chats(row_owner or owner, members, why=C.PROJECT_TRASHED_REASON, stop_goal=True)
     _stash_files(pid)
     return {"trashed": True, "undo": {"source": "projects", "id": pid}}
 
@@ -2079,9 +2020,10 @@ def _keep_files(db, row, *, when: Optional[datetime], archiving: bool) -> Dict[s
     plan, memo = state.get("purge_plan"), dict(state.get("purge_memo") or {})
     keep = _page_mirror(row)
     linked = [x for x in (keep.get("repo"), keep.get("repo_url")) if x]
+    inbox = _one_off.files_folder(row)
     db.rollback()
     try:
-        spot = project_spot.spot_path(owner, pid, create=False)
+        spot = project_spot.spot_path(owner, pid, create=False) or inbox
     except Exception:
         spot = ""
 
@@ -2175,12 +2117,13 @@ def purge_sort_view(owner: Optional[str], pid: str) -> Dict[str, Any]:
         row = _row(db, owner, pid, statuses=(ACTIVE, ARCHIVED, TRASHED))
         state = loads_or(row.state, {})
         plan, memo = state.get("purge_plan"), state.get("purge_memo") or {}
+        inbox = _one_off.files_folder(row)
     finally:
         db.close()
     kept = any(memo.get(k) for k in ("code", "wiki", "zipped")) if isinstance(memo, dict) else False
     items = purge_sort.apply_plan(purge_sort.sort_folder(files_now(pid)), plan)
     try:
-        spot = project_spot.spot_path(owner, pid, create=False)
+        spot = project_spot.spot_path(owner, pid, create=False) or inbox
     except Exception:
         spot = ""
     archive = purge_sort.archive_folder()
@@ -2457,7 +2400,7 @@ def require_open_chat(session_id: Optional[str], owner: Optional[str] = None) ->
     """409 when chat's project archived or trashed; non-project chats pass."""
     info = project_of_session(session_id, owner)
     if info is not None and info["status"] != ACTIVE:
-        raise ProjectError("This chat's project is archived. Restore the project to continue.", 409)
+        raise ProjectError(closed_text(info["status"]), 409)
 
 
 def project_for_workspace(workspace: Optional[str]) -> Optional[str]:
@@ -2545,14 +2488,16 @@ def context_text(workspace: Optional[str]) -> Optional[Tuple[str, str]]:
     if len(progress) > main_cap:
         progress = progress[-main_cap:]
     files = list_files(pid)
-    log_rel = state.get("log_path") or "Log.md"
+    log_rel = state.get("log_path") or ("manage_project status" if state.get("local") else "Log.md")
     app = [f"Project: {name} (id {pid}); {n_chats} chat{'s' if n_chats != 1 else ''} share it.",
            f"Your folder: {where}/ (the project's, shared by all its chats; relative paths and the shell "
            f"start there; uploads in {C.WORKSPACE_UPLOADS_FOLDER}/). {C.WORKSPACE_MOUNT}/{C.SHARED_WORKSPACE_FOLDER}/ "
            "is for every chat. Another chat's or project's folder: add reason=...; it is reviewed.",
            (f"Wiki folder {state['spot']}/ (its notes, reports, parts pages): project page {state['path']} "
             f"(write_wiki; Goals also manage_project update_main), history {log_rel} (manage_project log)."
-            if state.get("path") and state.get("spot") else "Wiki is off: no project page or Log."),
+            if state.get("path") and state.get("spot") else
+            "One-off project: no wiki folder or page. Goals: manage_project update_main; history: manage_project log."
+            if state.get("local") else "Wiki is off: no project page or Log."),
            *_nav_lines(owner, pid, tags),
            *_code_lines(owner, pid, code_raw),
            *_section_lines(owner, pid, sections_raw, code_raw),
@@ -2560,7 +2505,7 @@ def context_text(workspace: Optional[str]) -> Optional[Tuple[str, str]]:
     pages = [*([f"About: {' '.join(state['summary'].split())}"] if state.get("summary") else []),
              # Live status lines, read from the page each turn (never a stale summary)
              *([f"Now: {state['status']}"] if state.get("status") else []),
-             *([f"Plan (lead): {plan_line}"] if (plan_line := _plan_line(owner, pid)) else []),
+             *([f"Plan: {plan_line}"] if (plan_line := goal_chats.plan_line(owner, pid)) else []),
              "Goals:", goals or "(none yet)",
              f"Log (newest {C.PROJECT_LOG_CONTEXT_LINES}; older in {log_rel}):",
              progress or "(none yet)",

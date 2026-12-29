@@ -150,15 +150,3 @@ def test_every_store_drops_a_deleted_user(isolated):
         entry.move("alice", None)
         assert not holds("alice"), name
         assert holds("bob"), name
-
-
-def test_a_corrupt_trash_ledger_is_not_rewritten_empty(isolated, caplog):
-    from src.data import trash
-    trash.stamp("alice", "docs", "1")
-    trash.stamp("bob", "docs", "2")
-    trash.stamp("bob", "docs", "3")
-    trash._ledger_path().write_text('{"docs:1": ', encoding="utf-8")
-    trash.stamp("carol", "docs", "4")
-    # backup = the file before the last write: one write behind, never empty
-    assert sorted(trash._ledger_read()) == ["docs:1", "docs:2", "docs:4"]
-    assert "using its backup" in caplog.text

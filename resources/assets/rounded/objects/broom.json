@@ -482,8 +482,19 @@
    ],
    "parent": "body",
    "z": -1
+  },
+  {
+   "id": "grip",
+   "joint": [
+    55.02,
+    -135.98
+   ],
+   "shapes": [],
+   "parent": "handle",
+   "z": 0
   }
  ],
+ "units": 2,
  "line": {
   "colour": "$line",
   "width": 3
@@ -519,8 +530,12 @@
   "aliases": [
    "besom",
    "sweeping brush"
-  ]
+  ],
+  "wear": {
+   "part": "hand_r",
+   "point": "centre",
+   "self": "grip"
+  }
  },
- "description": "Rounded straw broom leaning about 45 degrees, bristles on the floor at the lower left: one soft fan hull with a scalloped foot on a chunky pill stick; straw-yellow bristles with two red stitched bands, brown wooden stick. Rocks on its bristles (sway) like a sweep.",
- "units": 2
+ "description": "Rounded straw broom leaning about 45 degrees, bristles on the floor at the lower left: one soft fan hull with a scalloped foot on a chunky pill stick; straw-yellow bristles with two red stitched bands, brown wooden stick. Rocks on its bristles (sway) like a sweep. Holdable: attach {\"to\": \"<person>\"} puts it in the hand (asset.wear: its drawing-less grip part on the hand_r centre; attach keys given override it: part hand_l, fit, behind ...); front view on a front-facing person. Standalone it keeps its own drawing."
 }

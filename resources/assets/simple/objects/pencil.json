@@ -317,13 +317,39 @@
    ],
    "std": "body",
    "z": 0
+  },
+  {
+   "id": "tip",
+   "joint": [
+    -68.94,
+    0.0
+   ],
+   "shapes": [],
+   "parent": "body",
+   "z": 1
+  },
+  {
+   "id": "grip",
+   "shapes": [],
+   "parent": "body",
+   "z": 1,
+   "joint": [
+    -27.76,
+    -41.18
+   ]
   }
  ],
+ "units": 2,
  "line": {
   "colour": "$line",
   "width": 3
  },
  "asset": {
+  "wear": {
+   "part": "hand_r",
+   "point": "centre",
+   "self": "grip"
+  },
   "style": "simple",
   "id": "pencil",
   "name": "pencil",
@@ -354,6 +380,5 @@
    "d": 0.8
   }
  },
- "description": "Simple crisp cut-card pencil at 45 degrees, point down on the ground at the left: yellow barrel, bare wood cone, graphite point, silver ferrule, pink eraser.",
- "units": 2
+ "description": "Simple crisp cut-card pencil at 45 degrees, point down on the ground at the left: yellow barrel, bare wood cone, graphite point, silver ferrule, pink eraser. Holdable: attach {\"to\": \"<person>\"} puts it in the hand (asset.wear: its drawing-less grip part on the hand_r centre; attach keys given override it: part hand_l, fit, behind ...); front view on a front-facing person. Standalone it keeps its own drawing."
 }

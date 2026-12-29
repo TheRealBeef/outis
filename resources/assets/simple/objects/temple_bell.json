@@ -1,0 +1,447 @@
+{
+ "name": "Temple bell",
+ "kind": "object",
+ "colours": {
+  "brass": "#ffc83a",
+  "chain": "#c98a2e",
+  "line": "#8a5a12"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0.0,
+    -200.0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -13,
+       -200.0
+      ],
+      [
+       13,
+       -200.0
+      ],
+      [
+       9,
+       -191.0
+      ],
+      [
+       -9,
+       -191.0
+      ]
+     ],
+     "fill": "$brass",
+     "smooth": false
+    }
+   ],
+   "std": "body",
+   "z": 0
+  },
+  {
+   "id": "bell",
+   "joint": [
+    0.0,
+    -192.0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -6.5,
+       -184.57142857142858
+      ],
+      [
+       -3.5,
+       -194.6857142857143
+      ],
+      [
+       3.5,
+       -194.6857142857143
+      ],
+      [
+       6.5,
+       -184.57142857142858
+      ],
+      [
+       3.5,
+       -174.45714285714286
+      ],
+      [
+       -3.5,
+       -174.45714285714286
+      ]
+     ],
+     "fill": "$chain",
+     "smooth": false
+    },
+    {
+     "shape": "rect",
+     "x": -2.8,
+     "y": -178.1657142857143,
+     "w": 5.6,
+     "h": 20.902857142857144,
+     "r": 0,
+     "fill": "$chain.shade"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -6.5,
+       -150.85714285714286
+      ],
+      [
+       -3.5,
+       -160.9714285714286
+      ],
+      [
+       3.5,
+       -160.9714285714286
+      ],
+      [
+       6.5,
+       -150.85714285714286
+      ],
+      [
+       3.5,
+       -140.74285714285713
+      ],
+      [
+       -3.5,
+       -140.74285714285713
+      ]
+     ],
+     "fill": "$chain",
+     "smooth": false
+    },
+    {
+     "shape": "rect",
+     "x": -2.8,
+     "y": -144.45142857142858,
+     "w": 5.6,
+     "h": 20.902857142857144,
+     "r": 0,
+     "fill": "$chain.shade"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -6.5,
+       -117.14285714285714
+      ],
+      [
+       -3.5,
+       -127.25714285714285
+      ],
+      [
+       3.5,
+       -127.25714285714285
+      ],
+      [
+       6.5,
+       -117.14285714285714
+      ],
+      [
+       3.5,
+       -107.02857142857142
+      ],
+      [
+       -3.5,
+       -107.02857142857142
+      ]
+     ],
+     "fill": "$chain",
+     "smooth": false
+    },
+    {
+     "shape": "rect",
+     "x": -2.8,
+     "y": -110.73714285714286,
+     "w": 5.6,
+     "h": 20.902857142857144,
+     "r": 0,
+     "fill": "$chain.shade"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -6.5,
+       -83.42857142857143
+      ],
+      [
+       -3.5,
+       -93.54285714285714
+      ],
+      [
+       3.5,
+       -93.54285714285714
+      ],
+      [
+       6.5,
+       -83.42857142857143
+      ],
+      [
+       3.5,
+       -73.31428571428572
+      ],
+      [
+       -3.5,
+       -73.31428571428572
+      ]
+     ],
+     "fill": "$chain",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -7,
+       -66.0
+      ],
+      [
+       -7,
+       -76.0
+      ],
+      [
+       7,
+       -76.0
+      ],
+      [
+       7,
+       -66.0
+      ]
+     ],
+     "fill": "$brass",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -27.0,
+       -14.0
+      ],
+      [
+       -21.6,
+       -30.8
+      ],
+      [
+       -18.9,
+       -54.32
+      ],
+      [
+       -10.8,
+       -70.0
+      ],
+      [
+       10.8,
+       -70.0
+      ],
+      [
+       18.9,
+       -54.32
+      ],
+      [
+       21.6,
+       -30.8
+      ],
+      [
+       27.0,
+       -14.0
+      ]
+     ],
+     "fill": "$brass",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       8.1,
+       -14.0
+      ],
+      [
+       6.75,
+       -70.0
+      ],
+      [
+       10.8,
+       -70.0
+      ],
+      [
+       18.9,
+       -54.32
+      ],
+      [
+       21.6,
+       -30.8
+      ],
+      [
+       27.0,
+       -14.0
+      ]
+     ],
+     "fill": "$brass.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -30.0,
+       -18.0
+      ],
+      [
+       30.0,
+       -18.0
+      ],
+      [
+       30.0,
+       -9.0
+      ],
+      [
+       -30.0,
+       -9.0
+      ]
+     ],
+     "fill": "$brass",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -20.79,
+       -38.64
+      ],
+      [
+       20.79,
+       -38.64
+      ],
+      [
+       20.79,
+       -32.64
+      ],
+      [
+       -20.79,
+       -32.64
+      ]
+     ],
+     "fill": "$chain",
+     "smooth": false
+    }
+   ],
+   "parent": "body",
+   "z": 2
+  },
+  {
+   "id": "clapper",
+   "joint": [
+    0.0,
+    -22.0
+   ],
+   "shapes": [
+    {
+     "shape": "rect",
+     "x": -2.8,
+     "y": -22.0,
+     "w": 5.6,
+     "h": 14.4,
+     "r": 0,
+     "fill": "$chain"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -7.6,
+       -7.6
+      ],
+      [
+       -3.8,
+       -15.2
+      ],
+      [
+       3.8,
+       -15.2
+      ],
+      [
+       7.6,
+       -7.6
+      ],
+      [
+       3.8,
+       0
+      ],
+      [
+       -3.8,
+       0
+      ]
+     ],
+     "fill": "$chain",
+     "smooth": false
+    }
+   ],
+   "parent": "bell",
+   "z": 1
+  }
+ ],
+ "units": 2,
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "simple",
+  "id": "temple_bell",
+  "name": "temple bell",
+  "group": "objects",
+  "subgroup": "household",
+  "tags": [
+   "temple bell",
+   "hanging bell",
+   "ghanta",
+   "brass bell",
+   "temple",
+   "ceiling",
+   "ring",
+   "fixture"
+  ],
+  "kind": "object",
+  "template": "object_rigid",
+  "size_cm": {
+   "h": 170,
+   "w": 46
+  },
+  "drawn": "front",
+  "main": "brass",
+  "tier": 2,
+  "aliases": [
+   "ghanta",
+   "hanging bell"
+  ]
+ },
+ "views": {
+  "front": {}
+ },
+ "states": {
+  "still": {
+   "bell": 0,
+   "clapper": 0
+  },
+  "rung": {
+   "bell": 9,
+   "clapper": -14
+  }
+ },
+ "description": "Simple brass temple bell seen front-on, hung on a chain from a ceiling plate, a round clapper below its lip; states still / rung (swung to one side about the plate; parts bell, clapper). Room fixture: the ceiling slot."
+}

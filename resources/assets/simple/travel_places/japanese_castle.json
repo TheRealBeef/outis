@@ -1,0 +1,931 @@
+{
+ "name": "Japanese castle",
+ "kind": "object",
+ "colours": {
+  "roof": "#47bb6a",
+  "wall": "#fff3dc",
+  "stone": "#9aa3ad",
+  "wood": "#c98a4b",
+  "gold": "#ffd23f",
+  "window": "#4a4f5a",
+  "line": "#2a6b3e"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0,
+    0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       62,
+       -46
+      ],
+      [
+       68,
+       -23.0
+      ],
+      [
+       80,
+       0
+      ],
+      [
+       -80,
+       0
+      ],
+      [
+       -68,
+       -23.0
+      ],
+      [
+       -62,
+       -46
+      ]
+     ],
+     "fill": "$stone",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       34,
+       0
+      ],
+      [
+       68,
+       -23.0
+      ],
+      [
+       80,
+       0
+      ]
+     ],
+     "fill": "$stone.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -63,
+       -5
+      ],
+      [
+       -61,
+       -15
+      ],
+      [
+       -46,
+       -15
+      ],
+      [
+       -45,
+       -5
+      ]
+     ],
+     "fill": "$stone.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -43,
+       -23
+      ],
+      [
+       -41,
+       -33
+      ],
+      [
+       -26,
+       -33
+      ],
+      [
+       -25,
+       -23
+      ]
+     ],
+     "fill": "$stone.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       29,
+       -26
+      ],
+      [
+       31,
+       -36
+      ],
+      [
+       46,
+       -36
+      ],
+      [
+       47,
+       -26
+      ]
+     ],
+     "fill": "$stone.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -53,
+       -78
+      ],
+      [
+       53,
+       -78
+      ],
+      [
+       53,
+       -43
+      ],
+      [
+       -53,
+       -43
+      ]
+     ],
+     "fill": "$wall",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       38,
+       -43
+      ],
+      [
+       53,
+       -72
+      ],
+      [
+       53,
+       -43
+      ]
+     ],
+     "fill": "$wall.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -40,
+       -119
+      ],
+      [
+       40,
+       -119
+      ],
+      [
+       40,
+       -93
+      ],
+      [
+       -40,
+       -93
+      ]
+     ],
+     "fill": "$wall",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       25,
+       -93
+      ],
+      [
+       40,
+       -113
+      ],
+      [
+       40,
+       -93
+      ]
+     ],
+     "fill": "$wall.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -28,
+       -157
+      ],
+      [
+       28,
+       -157
+      ],
+      [
+       28,
+       -133
+      ],
+      [
+       -28,
+       -133
+      ]
+     ],
+     "fill": "$wall",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       13,
+       -133
+      ],
+      [
+       28,
+       -151
+      ],
+      [
+       28,
+       -133
+      ]
+     ],
+     "fill": "$wall.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -40,
+     "y": -65,
+     "w": 12,
+     "h": 11,
+     "r": 1,
+     "fill": "$window",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": 28,
+     "y": -65,
+     "w": 12,
+     "h": 11,
+     "r": 1,
+     "fill": "$window",
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       40,
+       -96
+      ],
+      [
+       58.5,
+       -82.36
+      ],
+      [
+       77,
+       -83
+      ],
+      [
+       72,
+       -71
+      ],
+      [
+       -72,
+       -71
+      ],
+      [
+       -77,
+       -83
+      ],
+      [
+       -58.5,
+       -82.36
+      ],
+      [
+       -40,
+       -96
+      ]
+     ],
+     "fill": "$roof",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       28,
+       -71
+      ],
+      [
+       58.5,
+       -82.36
+      ],
+      [
+       77,
+       -83
+      ],
+      [
+       72,
+       -71
+      ]
+     ],
+     "fill": "$roof.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       28,
+       -136
+      ],
+      [
+       45.0,
+       -122.98
+      ],
+      [
+       62,
+       -124
+      ],
+      [
+       57,
+       -112
+      ],
+      [
+       -57,
+       -112
+      ],
+      [
+       -62,
+       -124
+      ],
+      [
+       -45.0,
+       -122.98
+      ],
+      [
+       -28,
+       -136
+      ]
+     ],
+     "fill": "$roof",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       16,
+       -112
+      ],
+      [
+       45.0,
+       -122.98
+      ],
+      [
+       62,
+       -124
+      ],
+      [
+       57,
+       -112
+      ]
+     ],
+     "fill": "$roof.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       26,
+       -180
+      ],
+      [
+       37.0,
+       -163.26
+      ],
+      [
+       48,
+       -162
+      ],
+      [
+       43,
+       -150
+      ],
+      [
+       -43,
+       -150
+      ],
+      [
+       -48,
+       -162
+      ],
+      [
+       -37.0,
+       -163.26
+      ],
+      [
+       -26,
+       -180
+      ]
+     ],
+     "fill": "$roof",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       14,
+       -150
+      ],
+      [
+       37.0,
+       -163.26
+      ],
+      [
+       48,
+       -162
+      ],
+      [
+       43,
+       -150
+      ]
+     ],
+     "fill": "$roof.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -32,
+     "y": -110,
+     "w": 10,
+     "h": 9,
+     "r": 1,
+     "fill": "$window",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": 22,
+     "y": -110,
+     "w": 10,
+     "h": 9,
+     "r": 1,
+     "fill": "$window",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -16,
+     "y": -148,
+     "w": 10,
+     "h": 9,
+     "r": 1,
+     "fill": "$window",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": 6,
+     "y": -148,
+     "w": 10,
+     "h": 9,
+     "r": 1,
+     "fill": "$window",
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -30,
+       -73
+      ],
+      [
+       0,
+       -111
+      ],
+      [
+       30,
+       -73
+      ]
+     ],
+     "fill": "$roof",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       0,
+       -111
+      ],
+      [
+       30,
+       -73
+      ],
+      [
+       18,
+       -73
+      ],
+      [
+       0,
+       -100
+      ]
+     ],
+     "fill": "$roof.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -18,
+       -76
+      ],
+      [
+       0,
+       -99
+      ],
+      [
+       18,
+       -76
+      ]
+     ],
+     "fill": "$wall",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       0,
+       -89
+      ],
+      [
+       5,
+       -84
+      ],
+      [
+       0,
+       -79
+      ],
+      [
+       -5,
+       -84
+      ]
+     ],
+     "fill": "$gold",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -19,
+       0
+      ],
+      [
+       -19,
+       -39
+      ],
+      [
+       19,
+       -39
+      ],
+      [
+       19,
+       0
+      ]
+     ],
+     "fill": "$wood.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -14,
+       -33
+      ],
+      [
+       14,
+       -33
+      ],
+      [
+       14,
+       0
+      ],
+      [
+       -14,
+       0
+      ]
+     ],
+     "fill": "$window",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "z": 0
+  },
+  {
+   "id": "gate_l",
+   "joint": [
+    -14,
+    -16.5
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -14,
+       -33
+      ],
+      [
+       0,
+       -33
+      ],
+      [
+       0,
+       0
+      ],
+      [
+       -14,
+       0
+      ]
+     ],
+     "fill": "$wood",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -7.5,
+       -19.8
+      ],
+      [
+       -2.5,
+       -19.8
+      ],
+      [
+       -2.5,
+       -11.8
+      ],
+      [
+       -7.5,
+       -11.8
+      ]
+     ],
+     "fill": "$gold",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": 1
+  },
+  {
+   "id": "gate_r",
+   "joint": [
+    14,
+    -16.5
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       0,
+       -33
+      ],
+      [
+       14,
+       -33
+      ],
+      [
+       14,
+       0
+      ],
+      [
+       0,
+       0
+      ]
+     ],
+     "fill": "$wood",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       2.5,
+       -19.8
+      ],
+      [
+       7.5,
+       -19.8
+      ],
+      [
+       7.5,
+       -11.8
+      ],
+      [
+       2.5,
+       -11.8
+      ]
+     ],
+     "fill": "$gold",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": 1
+  },
+  {
+   "id": "finials",
+   "joint": [
+    0,
+    -180
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -18,
+       -176
+      ],
+      [
+       -21,
+       -184
+      ],
+      [
+       -17,
+       -193
+      ],
+      [
+       -25,
+       -189
+      ],
+      [
+       -33,
+       -193
+      ],
+      [
+       -29,
+       -184
+      ],
+      [
+       -29,
+       -174
+      ]
+     ],
+     "fill": "$gold",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       18,
+       -176
+      ],
+      [
+       21,
+       -184
+      ],
+      [
+       17,
+       -193
+      ],
+      [
+       25,
+       -189
+      ],
+      [
+       33,
+       -193
+      ],
+      [
+       29,
+       -184
+      ],
+      [
+       29,
+       -174
+      ]
+     ],
+     "fill": "$gold",
+     "smooth": false
+    }
+   ],
+   "parent": "body",
+   "z": -1
+  }
+ ],
+ "units": 2,
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "simple",
+  "id": "japanese_castle",
+  "name": "Japanese castle",
+  "emoji": "1F3EF",
+  "group": "travel_places",
+  "subgroup": "place-building",
+  "kind": "place",
+  "template": "object_rigid",
+  "size_cm": {
+   "h": 4000,
+   "w": 3400
+  },
+  "drawn": "side",
+  "main": "roof",
+  "tier": 2,
+  "tags": [
+   "castle",
+   "japanese",
+   "japan",
+   "tenshu",
+   "keep",
+   "fortress",
+   "samurai",
+   "building",
+   "place"
+  ],
+  "aliases": [
+   "japanese fortress",
+   "tenshu",
+   "himeji castle",
+   "osaka castle"
+  ]
+ },
+ "views": {
+  "side": {}
+ },
+ "states": {
+  "closed": {
+   "gate_l": {
+    "scale_x": 1
+   },
+   "gate_r": {
+    "scale_x": 1
+   }
+  },
+  "open": {
+   "gate_l": {
+    "scale_x": 0.2
+   },
+   "gate_r": {
+    "scale_x": 0.2
+   }
+  }
+ },
+ "variants": {
+  "lights": {
+   "on": {
+    "colours": {
+     "window": "#ffd23f"
+    }
+   }
+  }
+ },
+ "description": "Simple Japanese castle keep, front: cut-card roofs of straight facets, one straight-chord shade per block; three white storeys under green tiled roofs with upturned eaves, a triangular gable, golden fish on the ridge, a flared grey stone base with a double wooden gate (states closed / open); variant lights on (warm windows)."
+}

@@ -173,7 +173,7 @@ def _clean_meta(raw: Any, err) -> Dict[str, Any]:
     low = {_snake(k): v for k, v in raw.items()}
     keys = {"id", "name", "emoji", "group", "subgroup", "tags", "style", "kind", "template", "size_cm", "ground",
             "drawn", "aliases", "main", "tier",
-            "shadow", "motion",
+            "shadow", "motion", "no_motion",
             "plan",
             "age",
             "wear",
@@ -259,6 +259,9 @@ def _clean_meta(raw: Any, err) -> Dict[str, Any]:
             out["shadow"] = low["shadow"] if isinstance(low["shadow"], (bool, str)) else spec
     if low.get("motion") not in (None, ""):
         out["motion"] = _snake(low["motion"])
+    if low.get("no_motion") not in (None, "", []):
+        got = low["no_motion"] if isinstance(low["no_motion"], list) else [low["no_motion"]]
+        out["no_motion"] = [_snake(x) for x in got]
     if low.get("layer") not in (None, ""):
         ly = _snake(low["layer"])
         if ly in C.ASSET_LAYER_USES:
@@ -301,7 +304,7 @@ def _clean_poseset(rig: Dict[str, Any], raw: Any, where: str, err, view: bool = 
     """{joint: props} with joint resolved to part ids at use; props {rotate, x, y, scale, swap, z}.  x / y are rig
     units (1 = the rig's unit, like motions); "NNpx" = rig px; ``px_numbers``: a units-1 rig whose plain
     numbers are px."""
-    allowed = POSE_PROPS + (VIEW_PROPS if view else ())
+    allowed = POSE_PROPS + (VIEW_PROPS if view else C.ASSET_STATE_STEPS)
     if not isinstance(raw, dict):
         err(where, '{joint: degrees | drawing name | {"rotate", "x", "y" (rig units, or "NNpx"), "scale", "swap", "z"}}')
         return {}
@@ -326,7 +329,16 @@ def _clean_poseset(rig: Dict[str, Any], raw: Any, where: str, err, view: bool = 
                         + (" (joint_x / joint_y only in views)" if pk in VIEW_PROPS else ""))
                 elif pk == "swap":
                     props["swap"] = _snake(x) if x else ""
-                elif pk in ("x", "y"):
+                elif pk == "fade":
+                    if x:
+                        props["fade"] = 1.0
+                elif pk == "delay":
+                    if _num(x) is None or not 0 <= _num(x) <= C.ASSET_STATE_DELAY_MAX:
+                        err(f"{where}.{j}.delay", f"0-{C.ASSET_STATE_DELAY_MAX:g}: the share of the change over "
+                                                  "before this part starts")
+                    else:
+                        props["delay"] = _num(x)
+                elif pk in ("x", "y", "arc"):
                     got = rig_units(x, rig.get("unit") or 1.0, px_numbers)
                     if got is None:
                         err(f"{where}.{j}.{p}", 'rig units (a number: 1 = the rig\'s unit, its hip height, as in '
@@ -480,7 +492,7 @@ def _absolute(rig: Dict[str, Any], sets: Dict[str, Dict[str, Any]]) -> Dict[str,
     """States are absolute. Every state sets every joint / prop any state of the same view sets (the missing ones
     at their rest value: rotate 0, swap "plain", scale 1, z the part's own), so a change a -> b ends where b
     drawn alone ends whatever came before (closed -> open used to stay closed when "open" only turned the
-    lid). A view with any "<state>@<view>" set gets one for every state (copied from the base set and
+    lid). delay / arc / fade stay the state's own. A view with any "<state>@<view>" set gets one for every state (copied from the base set and
     filled)."""
     if not sets:
         return sets
@@ -501,7 +513,7 @@ def _absolute(rig: Dict[str, Any], sets: Dict[str, Dict[str, Any]]) -> Dict[str,
         touched: Dict[str, set] = {}
         for n in names.values():
             for j, props in out[n].items():
-                touched.setdefault(j, set()).update(props)
+                touched.setdefault(j, set()).update(k for k in props if k not in C.ASSET_STATE_STEPS)
         for n in names.values():
             for j, props in touched.items():
                 row = out[n].setdefault(j, {})
@@ -633,6 +645,16 @@ def _state_set(rig: Dict[str, Any], key: str, view: str) -> Optional[Dict[str, A
     return sets.get(key)
 
 
+def _state_steps(rig: Dict[str, Any], key: str, view: str) -> Dict[str, Dict[str, float]]:
+    """{part: {delay, arc, fade}} state ``key`` sets on how its parts get there."""
+    out = {}
+    for pid, props in _per_part(rig, _state_set(rig, key, view) or {}).items():
+        row = {k: v for k, v in props.items() if k in C.ASSET_STATE_STEPS}
+        if row:
+            out[pid] = row
+    return out
+
+
 def state_clip(rig: Dict[str, Any], name: Any) -> Optional[Dict[str, Any]]:
     """A beat ``do "<state>"``: a held one-shot easing into that named state (None when the rig has no such state).
     In a character view the state's per-view set / drawings are used."""
@@ -648,6 +670,8 @@ def state_clip(rig: Dict[str, Any], name: Any) -> Optional[Dict[str, Any]]:
         p = by_id[pid]
         baked = p.get("baked") or {}
         for prop, x in props.items():
+            if prop in C.ASSET_STATE_STEPS:
+                continue
             if prop == "rotate":
                 x -= baked.get("rotate", 0.0)
             elif prop in ("scale_x", "scale_y"):
@@ -669,9 +693,15 @@ def state_clip(rig: Dict[str, Any], name: Any) -> Optional[Dict[str, Any]]:
                 else:
                     x = "plain" if baked.get("swap") else ""
             chans.setdefault(pid, {})[prop] = [[0, x]] if prop in M.STEP_PROPS else [[0, x], [1, x]]
+    steps = _state_steps(rig, key, view)
+    back = {n: _state_steps(rig, n, view) for n in rig.get("states") or {}
+            if n != key and not _per_view_name(n, rig["states"])}
+    back = {n: got for n, got in back.items() if got}
     clip, errors = M.validate_clip({"name": key, "kind": "once", "length": 1.0, "channels": chans, "hold": True,
-                                    "blend": C.ASSET_STATE_BLEND_SECONDS,
+                                    "blend": C.ASSET_STATE_SLOW_BLEND_SECONDS if steps or back else C.ASSET_STATE_BLEND_SECONDS,
                                     "description": f"state {key} of {rig.get('name') or 'the asset'}"})
+    if steps or back:
+        clip["steps"], clip["steps_back"] = steps, back
     return None if errors else clip
 
 
@@ -883,6 +913,8 @@ def prepare(rig: Dict[str, Any], fields: Dict[str, Any], where: str
             continue
         pset = _state_set(rig, name, view) if key == "state" else sets[name]
         rig, held = bake(rig, pset, f"{where}.{key}", view=name if key == "view" else "")
+        if key == "state":
+            rig["_state"] = name
         notes += held
     return rig, errors, notes
 
@@ -989,8 +1021,10 @@ def check(rig: Dict[str, Any]) -> List[str]:
         out.append(f"views missing: {', '.join(lack)} (every style of this item has {', '.join(want_views)})")
     if tpl.get("states") and not rig.get("states"):
         out.append("hinged object without states (e.g. open / closed)")
+    out += colour_slot_issues(rig)
     out += state_pair_issues(rig)
     out += state_ground_issues(rig)
+    out += state_look_issues(rig)
     out += hue_issues(rig)
     x0, y0, x1, y1 = fit_box(rig)
     _gx, gy = meta.get("ground") or [0.0, y1]
@@ -1063,8 +1097,9 @@ def item_rows() -> Dict[str, Dict[str, Any]]:
 
 
 def set_item_row(item_id: str, row: Optional[Dict[str, Any]], *, merge: bool = True,
-                 path: Optional[str] = None) -> Dict[str, Any]:
-    """Add / change (``merge``: keys over the old row; None values drop a key) or, with ``row`` None, remove one
+                 append: bool = False, path: Optional[str] = None) -> Dict[str, Any]:
+    """Add / change (``merge``: keys over the old row; None values drop a key; ``append``: a list adds its
+    new entries to the row's list) or, with ``row`` None, remove one
     items-table row. Parallel builders each write a row: the read-change-write runs under an exclusive lock
     on a side file (``ASSET_ITEMS_LOCK``) and lands by an atomic replace, so no writer drops another's row.
     Returns the stored row ({} when removed)."""
@@ -1090,7 +1125,11 @@ def set_item_row(item_id: str, row: Optional[Dict[str, Any]], *, merge: bool = T
                 items.pop(key, None)
                 got: Dict[str, Any] = {}
             else:
-                got = {**(items.get(key) or {}), **row} if merge else dict(row)
+                old = items.get(key) or {}
+                if append:
+                    row = {k: old[k] + [x for x in v if x not in old[k]]
+                           if isinstance(v, list) and isinstance(old.get(k), list) else v for k, v in row.items()}
+                got = {**old, **row} if merge or append else dict(row)
                 got = {k: v for k, v in got.items() if v is not None}
                 items[key] = got
             fd, tmp = tempfile.mkstemp(prefix=".items-", suffix=".json", dir=os.path.dirname(path) or ".")
@@ -1350,6 +1389,136 @@ def state_ground_issues(rig: Dict[str, Any]) -> List[str]:
         return []
     return [f"states off the ground: {'; '.join(bad[:4])} (a state that turns the root or the part it rests on "
             "also sets the root part's y, in rig units, so the lowest point stays on y 0)"]
+
+
+def colour_slot_issues(rig: Dict[str, Any]) -> List[str]:
+    """Shapes filled or stroked with a ``$slot`` the rig's colours lack (drawn in the text colour: black)."""
+    cols = set(rig.get("colours") or {}) | {"ink"}
+    lack: Dict[str, str] = {}
+    for p in rig.get("parts") or []:
+        for d in [p.get("drawing") or {}, *(p.get("swaps") or {}).values()]:
+            for sh in d.get("shapes") or []:
+                for c in (sh.get("fill"), sh.get("stroke")):
+                    slot = c[1:].partition(".")[0] if isinstance(c, str) and c.startswith("$") else ""
+                    if slot and slot not in cols:
+                        lack.setdefault(slot, p["id"])
+    if not lack:
+        return []
+    return ["no colour slot " + ", ".join(f"${s} (part {pid})" + _close(s, cols) for s, pid in sorted(lack.items()))
+            + f": it would draw black; slots: {', '.join(sorted(cols - {'ink'})) or 'none'}"]
+
+
+def _state_look(rig: Dict[str, Any]) -> Dict[str, Any]:
+    return {p["id"]: (p["drawing"], round(p.get("rest") or 0.0, 3), p.get("z"), [round(x, 3) for x in p["joint"]])
+            for p in rig["parts"]}
+
+
+def state_look_issues(rig: Dict[str, Any]) -> List[str]:
+    """States that change nothing or too much: two states drawn alike in every view (a short name beside its long
+    one, open / open_flag_up, is an alias), a drawing (a swap, a glow) that no state, view or variant shows,
+    a state that grows the drawing past ASSET_STATE_MAX_GROW."""
+    from src.gallery.visuals import rigs as R
+    out: List[str] = []
+    states = rig.get("states") or {}
+    bases = [n for n in states if not _per_view_name(n, states)]
+    looks: Dict[str, List[Any]] = {}
+    x0, y0, x1, y1 = fit_box(rig)
+    big = []
+    for b in bases:
+        looks[b] = []
+        for view in ["", *(rig.get("views") or {})]:
+            got, errs, _n = prepare(rig, {"state": b, **({"view": view} if view else {})}, "check")
+            if errs:
+                return []
+            looks[b].append(_state_look(got))
+            if not view:
+                a0, b0, a1, b1 = R.bounds(got)
+                k = max((a1 - a0) / max(1.0, x1 - x0), (b1 - b0) / max(1.0, y1 - y0))
+                if k > C.ASSET_STATE_MAX_GROW:
+                    big.append(f"{b} {k:.1f}x")
+    if big:
+        out.append(f"states: {', '.join(big[:4])} the rest drawing's size: state x / y are rig units (1 = the rig's "
+                   "unit, tens of px), a drawing-px offset is \"40px\" (in_px(40))")
+    same = [f"{a} and {b}" for i, a in enumerate(bases) for b in bases[i + 1:]
+            if looks[a] == looks[b] and not a.startswith(b + "_") and not b.startswith(a + "_")]
+    if same:
+        out.append(f"states: {'; '.join(same[:4])} draw the same in every view: one of them lost its swap, turn or "
+                   "glow, or is not needed")
+    shown: Dict[str, set] = {}
+    for ps in [*states.values(), *(rig.get("views") or {}).values()]:
+        for pid, props in _per_part(rig, ps).items():
+            if props.get("swap"):
+                shown.setdefault(pid, set()).add(_snake(props["swap"].replace("@", "_")))
+    for vals in (rig.get("variants") or {}).values():
+        for spec in vals.values():
+            for pid, name in ((spec or {}).get("swaps") or {}).items() if isinstance(spec, dict) else ():
+                shown.setdefault(pid, set()).add(name)
+    for pid, names in _clip_swaps(rig).items():
+        shown.setdefault(pid, set()).update(names)
+    dead = []
+    for p in rig.get("parts") or []:
+        if _clip_drawn(p):
+            continue
+        names = shown.get(p["id"], set())
+        dead += [f"{p['id']}:{n}" for n, d in (p.get("swaps") or {}).items() if n != "plain" and d.get("shapes")
+                 and d["shapes"] != (p.get("drawing") or {}).get("shapes") and n not in names and not any(n.startswith(x + "_") for x in names)]
+    if dead:
+        out.append(f"drawings nothing shows: {', '.join(dead[:6])}: name each in a state, a view, a variant or a verb's clip (a glow: "
+                   "r.glow(..., states=(\"on\",)) names its state), or drop it")
+    return out
+
+
+def state_picture_issues(views: List[Dict[str, Any]]) -> List[str]:
+    """States whose pictures are the same in every view (one {state: picture} per view): their drawing lies hidden
+    behind another part. A short name beside its long one is an alias."""
+    import numpy as np
+
+    def same(a, b) -> bool:
+        if a.size != b.size:
+            return False
+        d = np.abs(np.asarray(a).astype(int) - np.asarray(b).astype(int)).max(axis=2) > 12
+        return bool(d.mean() < C.ASSET_STATE_SAME_SHARE)
+
+    names = list(views[0]) if views else []
+    got = [f"{a} and {b}" for i, a in enumerate(names) for b in names[i + 1:]
+           if not a.startswith(b + "_") and not b.startswith(a + "_")
+           and all(a in v and b in v and same(v[a], v[b]) for v in views)]
+    out = [f"states: {'; '.join(got[:4])} look the same in every view: the part that changes is hidden behind "
+           "another (raise its z; r.glow(..., z=2) for a light inside a body)"] if got else []
+    lit = next((n for n in names if n in C.ASSET_LIT_STATES), "")
+    dark = next((n for n in names if n in C.ASSET_DARK_STATES), "")
+    faint = []
+    for i, v in enumerate(views if lit and dark else ()):
+        if lit in v and dark in v and v[lit].size == v[dark].size:
+            a, b = (np.asarray(v[n].convert("RGBA")).astype(int) for n in (lit, dark))
+            share = (np.abs(a - b).max(axis=2) > 24).sum() / max(1, (b[..., 3] > 60).sum())
+            if share < C.ASSET_LIT_MIN_SHARE:
+                faint.append("the drawn view" if i == 0 else f"view {i + 1}")
+    if faint and not got:
+        out.append(f"states: {lit} hardly differs from {dark} in {', '.join(faint)}: its light does not show (a glow for "
+                   "that view: r.glow(..., view=\"front\", z=3); a bigger radius; r.beam for a headlight)")
+    return out
+
+
+def _clip_swaps(rig: Dict[str, Any]) -> Dict[str, set]:
+    """{part: drawings a saved verb's own clip shows on this kind of body}."""
+    from src.gallery.visuals import verbs as VB
+    idx, out = _index(rig), {}
+    for entry in VB.table().values():
+        clip = entry.get("clip") or {}
+        for j, props in {**(clip.get("channels") or {}), **((clip.get("by_kind") or {}).get(rig.get("kind")) or {})}.items():
+            keys = props.get("swap") if isinstance(props, dict) else None
+            for k in keys if isinstance(keys, list) else ():
+                if isinstance(k, (list, tuple)) and len(k) > 1 and k[1]:
+                    for pid in idx.get(j, []):
+                        out.setdefault(pid, set()).add(_snake(k[1]))
+    return out
+
+
+def _clip_drawn(p: Dict[str, Any]) -> bool:
+    """Parts whose drawings the engine swaps by itself: faces, wings."""
+    std = str(p.get("std") or p["id"])
+    return std.startswith(("eye_", "brow_", "pupil_", "wing_")) or std in ("mouth", "jaw")
 
 
 def view_gaps(rig: Dict[str, Any]) -> List[str]:
@@ -1735,6 +1904,9 @@ def save_item(raw: Dict[str, Any], *, root: Optional[str] = None, poster: bool =
     for k in ("id", "style", "group"):
         if not meta.get(k):
             raise ValueError(f"asset.{k} is needed to store a pack item")
+    lack = colour_slot_issues(rig)
+    if lack:
+        raise ValueError(lack[0])
     folder = os.path.join(root or C.ASSET_PACKS_DIR, meta["style"], meta["group"])
     os.makedirs(folder, exist_ok=True)
     path = os.path.join(folder, meta["id"] + ".json")

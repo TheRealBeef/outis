@@ -1,4 +1,5 @@
 import uiModule from '../ui/widgets/ui.js?v=20261027b9';
+import { typeName } from '../agent/chatType.js';
 import { emptyHtml, errorHtml, loadingHtml, friendlyError } from '../ui/widgets/panelStates.js';
 import { esc, icon, relTime } from './util.js';
 import { startFieldsHtml, wireStartFields } from './queueFields.js';
@@ -51,7 +52,7 @@ function _rowHtml(item, index, total, live) {
   if (running && item.started_at) meta.push(`started ${esc(relTime(item.started_at))}`);
   if (!live && item.finished_at) meta.push(esc(relTime(item.finished_at)));
   if (item.files) meta.push(`${item.files} file${item.files === 1 ? '' : 's'}`);
-  if (item.plan_state && item.plan_state !== 'auto') meta.push(`Plan: ${esc(item.plan_state)}`);
+  if (item.plan_state && item.plan_state !== 'auto') meta.push(esc(typeName(item.plan_state)));
   const acts = [];
   if (queued) {
     acts.push(_btn('up', 'Up', '', `aria-label="Move up"${index === 0 ? ' disabled' : ''}`));

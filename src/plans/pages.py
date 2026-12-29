@@ -12,6 +12,8 @@ from contextlib import contextmanager
 from contextvars import ContextVar
 from typing import Any, Dict, List, Optional
 
+from core import private_chats
+
 logger = logging.getLogger(__name__)
 
 PAGE_TYPE = "plan"
@@ -21,7 +23,6 @@ _H1_RE = re.compile(r"^#\s+(.+?)\s*#*\s*$")
 _H2_RE = re.compile(r"^##\s+(.+?)\s*#*\s*$")
 _ADDED_RE = re.compile(r"^[-*]\s+\[(\w+)(\s*,\s*done)?\]\s+(.*?)(?:\s+\(step (\d+)\))?"
                        r"(\s+\(after outside content\))?\s*$", re.I)
-WORKERS_READ_ONLY_LINE = "*Generated from the workers; edits here are not kept.*"
 READ_ONLY_MESSAGE = ("This page is a chat plan; change it with update_steps (tick steps, change steps) or "
                      "log_plan_item (add an item), not with a page write.")
 
@@ -63,18 +64,6 @@ def _step_block(step: dict) -> str:
     return "\n".join(lines)
 
 
-def _lead_lines(plan: dict) -> List[str]:
-    """Lead plan's workers per step (``## Workers``, not parsed back); [] for other plans."""
-    steps = plan.get("steps") or []
-    if not plan.get("session_id") or not any(s.get("check") for s in steps):
-        return []
-    try:
-        from src.agent import lead
-        return lead.page_lines(plan)
-    except Exception:
-        return []
-
-
 def _note_block(text: str) -> str:
     """``- first line``, rest indented two spaces (blank lines too)."""
     first, *rest = str(text).split("\n") or [""]
@@ -87,9 +76,6 @@ def page_body(plan: dict) -> str:
     if plan.get("goal"):
         parts.append(f"**Goal:** {plan['goal']}")
     parts.append("## Steps\n\n" + "\n".join(_step_block(s) for s in plan.get("steps") or []))
-    lead = _lead_lines(plan)
-    if lead:
-        parts.append("## Workers\n\n" + WORKERS_READ_ONLY_LINE + "\n\n" + "\n".join(lead))
     if plan.get("risks"):
         parts.append("## Risks\n\n" + "\n".join(f"- {r}" for r in plan["risks"]))
     notes = plan.get("notes") or []
@@ -105,7 +91,7 @@ def page_body(plan: dict) -> str:
 def parse_body(body: str) -> Dict[str, Any]:
     """{title, goal, steps, notes, risks, added} from plan page body (None = part missing).
 
-    The note owns every section but ``## Workers``. ``added`` = parsed ``- [kind, done] text (step n)``
+    ``added`` = parsed ``- [kind, done] text (step n)``
     lines; other lines there become plan notes.
     """
     from src.plans.store import parse_steps
@@ -253,7 +239,7 @@ def _sync(owner, plan_id: str) -> Optional[dict]:
     from src.vault import editor as vault_editor, history as vault_history, store as vs
     from src.constants import VAULT_PLANS_FOLDER
     plan = plans_store.get(owner, plan_id)
-    if plan is None:
+    if plan is None or private_chats.has(plan.get("session_id")):
         return None
     props, body = page_props(plan), page_body(plan)
     vault_owner = owner or None

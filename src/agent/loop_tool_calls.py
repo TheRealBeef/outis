@@ -7,6 +7,7 @@ import shlex
 import logging
 from pathlib import Path
 from typing import Any, Iterable, Optional, Sequence, Set
+from src.models.time_ledger import logged as _logged
 from src.tools.types import ToolBlock
 from src.tools.parsing import parse_tool_blocks
 from src.tools.schemas import function_call_to_tool_block
@@ -105,7 +106,7 @@ def _resolve_tool_blocks(
                 converted_calls.append(tc)
                 logger.info(f"  -> converted: {tc_name} -> {block.tool_type}")
             else:
-                logger.warning(f"  -> FAILED to convert native call: {tc_name} args={str(tc_args)[:200]}")
+                logger.warning(f"  -> FAILED to convert native call: {tc_name} args={_logged(str(tc_args))}")
                 _drop((tc_name, DROP_UNREADABLE))
         if tool_blocks:
             collapsed_blocks = _collapse_repeated_email_singletons(tool_blocks)
@@ -184,7 +185,7 @@ def _resolve_tool_blocks(
                 logger.info("[agent-intent] collapsed repeated manage_email textual calls into one")
             logger.info(f"Agent round {round_num}: {len(tool_blocks)} fenced tool block(s) detected")
 
-    resp_preview = round_response[:200].replace('\n', '\\n') if round_response else "(empty)"
+    resp_preview = _logged(round_response).replace('\n', '\\n') if round_response else "(empty)"
     logger.info(f"Agent round {round_num} summary: {len(round_response)} chars, "
                 f"{len(native_tool_calls)} native calls, "
                 f"{len(tool_blocks)} tool blocks. Preview: {resp_preview}")

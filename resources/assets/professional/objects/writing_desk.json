@@ -1,0 +1,508 @@
+{
+ "name": "Writing desk",
+ "kind": "object",
+ "colours": {
+  "wood": "#80502f",
+  "plinth": "#4a3122",
+  "metal": "#d6b05a",
+  "steel": "#c6cdd4",
+  "phone": "#ebe5d8",
+  "folder": "#345f94",
+  "cup": "#f7f6f2",
+  "tray": "#8f3d37",
+  "dark": "#50565f",
+  "line": "#33251c"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0.0,
+    0.0
+   ],
+   "shapes": [
+    {
+     "shape": "rect",
+     "x": -96.0,
+     "y": -110,
+     "w": 192,
+     "h": 20,
+     "r": 0.4,
+     "fill": "$wood.shade"
+    },
+    {
+     "shape": "rect",
+     "x": -95.0,
+     "y": -110,
+     "w": 8,
+     "h": 110,
+     "r": 0.16,
+     "fill": "$wood"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       37.0,
+       -10
+      ],
+      [
+       93.0,
+       -10
+      ],
+      [
+       93.0,
+       0
+      ],
+      [
+       37.0,
+       0
+      ]
+     ],
+     "fill": "$plinth",
+     "smooth": false
+    },
+    {
+     "shape": "rect",
+     "x": 35.0,
+     "y": -110,
+     "w": 60,
+     "h": 102,
+     "r": 1.2,
+     "fill": "$wood.shade"
+    },
+    {
+     "shape": "rect",
+     "x": 39.0,
+     "y": -106.0,
+     "w": 52.0,
+     "h": 28.666666666666668,
+     "r": 0.57,
+     "fill": "$wood"
+    },
+    {
+     "shape": "rect",
+     "x": 56.0,
+     "y": -93.66666666666667,
+     "w": 18,
+     "h": 4,
+     "r": 2,
+     "fill": "$metal"
+    },
+    {
+     "shape": "rect",
+     "x": 39.0,
+     "y": -73.33333333333333,
+     "w": 52.0,
+     "h": 28.666666666666668,
+     "r": 0.57,
+     "fill": "$wood"
+    },
+    {
+     "shape": "rect",
+     "x": 56.0,
+     "y": -60.99999999999999,
+     "w": 18,
+     "h": 4,
+     "r": 2,
+     "fill": "$metal"
+    },
+    {
+     "shape": "rect",
+     "x": 39.0,
+     "y": -40.66666666666666,
+     "w": 52.0,
+     "h": 28.666666666666668,
+     "r": 0.57,
+     "fill": "$wood"
+    },
+    {
+     "shape": "rect",
+     "x": 56.0,
+     "y": -28.33333333333332,
+     "w": 18,
+     "h": 4,
+     "r": 2,
+     "fill": "$metal"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -101.0,
+       -117
+      ],
+      [
+       101.0,
+       -117
+      ],
+      [
+       92.0,
+       -132
+      ],
+      [
+       -92.0,
+       -132
+      ]
+     ],
+     "fill": "$wood",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -90.0,
+       -130.5
+      ],
+      [
+       -30.30000000000001,
+       -130.5
+      ],
+      [
+       -34.34,
+       -126.0
+      ],
+      [
+       -89.0,
+       -126.0
+      ]
+     ],
+     "fill": "$wood.light",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -101.0,
+     "y": -117,
+     "w": 202,
+     "h": 7,
+     "r": 0.14,
+     "fill": "$wood"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       99.0,
+       -115.0
+      ],
+      [
+       101.0,
+       -117
+      ],
+      [
+       101.0,
+       -110
+      ],
+      [
+       -101.0,
+       -110
+      ],
+      [
+       -99.0,
+       -112.0
+      ],
+      [
+       99.0,
+       -112.0
+      ]
+     ],
+     "fill": "$wood.shade",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  },
+  {
+   "id": "things",
+   "joint": [
+    0.0,
+    -123.0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -87.0,
+       -122.25
+      ],
+      [
+       -47.0,
+       -122.25
+      ],
+      [
+       -54.0,
+       -137.25
+      ],
+      [
+       -80.0,
+       -137.25
+      ]
+     ],
+     "fill": "$phone",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -74.0,
+       -133.25
+      ],
+      [
+       -60.0,
+       -133.25
+      ],
+      [
+       -60.0,
+       -125.25
+      ],
+      [
+       -74.0,
+       -125.25
+      ]
+     ],
+     "fill": "$dark",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -89.0,
+     "y": -145.25,
+     "w": 44,
+     "h": 8,
+     "r": 0.16,
+     "fill": "$phone"
+    },
+    {
+     "shape": "rect",
+     "x": -90.0,
+     "y": -145.25,
+     "w": 12,
+     "h": 12,
+     "r": 0.24,
+     "fill": "$phone"
+    },
+    {
+     "shape": "rect",
+     "x": -56.0,
+     "y": -145.25,
+     "w": 12,
+     "h": 12,
+     "r": 0.24,
+     "fill": "$phone"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -35,
+       -120.25
+      ],
+      [
+       19,
+       -120.25
+      ],
+      [
+       14,
+       -130.25
+      ],
+      [
+       -30,
+       -130.25
+      ]
+     ],
+     "fill": "$folder",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -26,
+       -122.75
+      ],
+      [
+       0,
+       -122.75
+      ],
+      [
+       -1,
+       -128.25
+      ],
+      [
+       -23,
+       -128.25
+      ]
+     ],
+     "fill": "$cup",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": 21.0,
+     "y": -127.25,
+     "w": 68,
+     "h": 6,
+     "r": 0.12,
+     "fill": "$tray"
+    },
+    {
+     "shape": "path",
+     "d": "M 53.0 -150.25 C 71.0 -152.25 71.0 -131.25 55.0 -132.25 L 55.0 -137.25 C 64.0 -137.25 64.0 -145.25 53.0 -144.25 Z",
+     "fill": "$dark"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       30.0,
+       -148.25
+      ],
+      [
+       21.0,
+       -152.25
+      ],
+      [
+       29.0,
+       -139.25
+      ]
+     ],
+     "fill": "$steel",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       28.0,
+       -127.25
+      ],
+      [
+       58.0,
+       -127.25
+      ],
+      [
+       54.0,
+       -154.25
+      ],
+      [
+       32.0,
+       -154.25
+      ]
+     ],
+     "fill": "$steel",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       48.0,
+       -129.25
+      ],
+      [
+       56.0,
+       -129.25
+      ],
+      [
+       52.5,
+       -152.25
+      ],
+      [
+       48.0,
+       -152.25
+      ]
+     ],
+     "fill": "$steel.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": 38.0,
+     "y": -159.25,
+     "w": 10,
+     "h": 5,
+     "r": 0.1,
+     "fill": "$dark"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       70.0,
+       -127.25
+      ],
+      [
+       82.0,
+       -127.25
+      ],
+      [
+       85.0,
+       -140.25
+      ],
+      [
+       67.0,
+       -140.25
+      ]
+     ],
+     "fill": "$cup",
+     "smooth": false
+    }
+   ],
+   "parent": "body",
+   "z": 1
+  }
+ ],
+ "units": 2,
+ "line": {
+  "colour": "$line",
+  "width": 2
+ },
+ "asset": {
+  "style": "professional",
+  "id": "writing_desk",
+  "name": "writing desk",
+  "group": "objects",
+  "subgroup": "household",
+  "tags": [
+   "writing desk",
+   "desk",
+   "hotel desk",
+   "telephone",
+   "kettle",
+   "tea tray",
+   "hotel room",
+   "study",
+   "furniture",
+   "fixture"
+  ],
+  "kind": "object",
+  "template": "object_rigid",
+  "size_cm": {
+   "h": 98,
+   "w": 132,
+   "d": 55
+  },
+  "drawn": "front",
+  "main": "wood",
+  "tier": 2,
+  "aliases": [
+   "hotel desk",
+   "hotel room desk",
+   "desk with a telephone"
+  ]
+ },
+ "views": {
+  "front": {}
+ },
+ "description": "Professional hotel writing desk seen front-on: a dark wooden top on three drawers and a side panel, on it a cream telephone, a blue folder with letter paper and a red tray with a kettle and a cup. Room furniture: floor_back_* slots, a chair in front."
+}

@@ -98,6 +98,7 @@ import kotlinx.coroutines.launch
 /** Chats and More are fixed; the three middle tabs come from `nav_slots` (default Today / Tasks / Notes). */
 private const val TAB_CHATS = "chats"
 private const val TAB_MORE = "more"
+private const val MESSAGES = dev.outis.app.feature.messages.MessagesUnread.KEY
 
 /** Pull this far down from the top bar to open the palette (high on purpose: Obsidian had accidental triggers). */
 private val PULL_THRESHOLD = 160.dp
@@ -139,6 +140,14 @@ fun MainShell(container: AppContainer, account: Account) {
             dev.outis.app.feature.chat.ChatDrawerRequests.open("plan")
             return
         }
+        if (key == dev.outis.app.core.platform.DeepLinks.HELPER_WINDOW) {
+            val (sid, hid) = arg?.split('/', limit = 2)?.takeIf { it.size == 2 } ?: return
+            nav.popBackStack("tabs", inclusive = false)
+            tabState = TAB_CHATS
+            if (dev.outis.app.feature.chat.list.OpenChat.id.value != sid) ChatNav.open(sid)
+            dev.outis.app.feature.chat.ChatDrawerRequests.open("helper:$hid")
+            return
+        }
         dev.outis.app.core.platform.DeepLinks.WINDOW_VIEWS[key]?.let { (f, a) -> if (arg == null && Features.byKey(f) != null) return openFeature(f, a) }
         if (Features.byKey(key) == null) return
         if (key in slotKeys) {
@@ -167,7 +176,8 @@ fun MainShell(container: AppContainer, account: Account) {
         }
     }
     fun ctx(arg: String?, onBack: (() -> Unit)?) =
-        FeatureContext(container, account, ::openChat, ::openFeature, onBack, arg, ::openChatFrom)
+        FeatureContext(container, account, ::openChat, ::openFeature, onBack, arg, ::openChatFrom,
+            openPhoneSetup = { nav.navigate("notifications") })
 
     val pending by DeepLinkBus.pending.collectAsState()
     LaunchedEffect(pending) { DeepLinkBus.consume()?.let(::open) }
@@ -209,6 +219,9 @@ fun MainShell(container: AppContainer, account: Account) {
 
     val netState by container.connectivity.state.collectAsState()
     val bannerShown = bannerText(netState) != null
+    dev.outis.app.core.platform.ConnectionLostWatch()
+    val lost by dev.outis.app.core.platform.events.LiveEvents.lost.collectAsState()
+    val lineShown = lost && !bannerShown
     val haptic = LocalHapticFeedback.current
     val density = LocalDensity.current
     val statusTop = WindowInsets.statusBars.getTop(density)
@@ -241,7 +254,8 @@ fun MainShell(container: AppContainer, account: Account) {
     ) {
         Column(Modifier.fillMaxSize()) {
             if (bannerShown) ConnectivityBanner(container.connectivity, Modifier.statusBarsPadding())
-            Box(Modifier.weight(1f).then(if (bannerShown) Modifier.consumeWindowInsets(WindowInsets.statusBars) else Modifier)) {
+            if (lineShown) dev.outis.app.core.platform.ConnectionLostLine(Modifier.statusBarsPadding())
+            Box(Modifier.weight(1f).then(if (bannerShown || lineShown) Modifier.consumeWindowInsets(WindowInsets.statusBars) else Modifier)) {
                 NavHost(nav, startDestination = "tabs") {
                     composable("tabs") {
                         Tabs(
@@ -251,7 +265,8 @@ fun MainShell(container: AppContainer, account: Account) {
                             onOpenMore = { key -> openFeature(key, null) },
                             onLongPressTab = { palette = true },
                             moreCtx = { _ -> ctx(null, null) },
-                            onOpenNotifications = { nav.navigate("inbox") },
+                            onOpenNotifications = { openFeature(MESSAGES, null) },
+                            onOpenMessages = { openFeature(MESSAGES, InboxLogic.ARG_MESSAGES) },
                             more = more,
                             badges = badges,
                             serverUrl = account.serverUrl.orEmpty(),
@@ -268,10 +283,6 @@ fun MainShell(container: AppContainer, account: Account) {
                         val arg = back.arguments?.getString("arg")
                         LaunchedEffect(key) { if (key != "lookout") LastWindow.key = key }
                         Features.byKey(key)?.content?.invoke(ctx(arg) { nav.popBackStack() })
-                    }
-                    composable("inbox") {
-                        NotificationsCenter(container, onBack = { nav.popBackStack() }, onOpen = ::open,
-                            onPhoneSetup = { nav.navigate("notifications") })
                     }
                     composable("notifications") {
                         NotificationSetupScreen(container, onBack = { nav.popBackStack() })
@@ -317,11 +328,15 @@ private fun Tabs(
     onLongPressTab: () -> Unit,
     moreCtx: (String) -> FeatureContext,
     onOpenNotifications: () -> Unit,
+    onOpenMessages: () -> Unit,
     serverUrl: String,
     more: MoreState,
     badges: Map<String, Int>,
 ) {
     BackHandler(enabled = tab != TAB_CHATS) { onTab(TAB_CHATS) }
+    val waiting by NeedsBadges.total.collectAsState()
+    // Windows' own counts already hold what waits, so More adds unread messages only
+    val inboxCount = waiting + (badges[MESSAGES] ?: 0)
     val c = MaterialTheme.colorScheme
     val layout = NavigationSuiteScaffoldDefaults.calculateFromAdaptiveInfo(currentWindowAdaptiveInfo())
     val itemColors = NavigationSuiteDefaults.itemColors(
@@ -350,7 +365,11 @@ private fun Tabs(
                     selected = k == tab,
                     onClick = { onTab(k) },
                     icon = {
-                        val n = if (k == TAB_MORE) badges.filterKeys { it !in tabKeys }.values.sum() else badges[k] ?: 0
+                        val n = when (k) {
+                            TAB_MORE -> badges.filterKeys { it !in tabKeys }.values.sum()
+                            MESSAGES -> inboxCount
+                            else -> badges[k] ?: 0
+                        }
                         if (n > 0) androidx.compose.material3.BadgedBox(badge = { androidx.compose.material3.Badge { Text(if (n > 99) "99+" else n.toString()) } }) {
                             Icon(icon, contentDescription = "$label, $n waiting")
                         } else Icon(icon, contentDescription = label)
@@ -391,10 +410,11 @@ private fun Tabs(
                 TAB_MORE -> MoreScreen(
                     features = MoreLayout.ordered(Features.all, more.order).filter { it.key !in tabKeys },
                     more = more,
-                    badges = badges,
+                    badges = badges + (MESSAGES to inboxCount),
                     onOpen = onOpenMore,
                     inlineCtx = moreCtx,
                     onOpenNotifications = onOpenNotifications,
+                    onOpenMessages = onOpenMessages,
                     onSearch = onLongPressTab,
                     serverUrl = serverUrl,
                 )
@@ -439,6 +459,7 @@ private fun MoreScreen(
     onOpen: (String) -> Unit,
     inlineCtx: (String) -> FeatureContext,
     onOpenNotifications: () -> Unit,
+    onOpenMessages: () -> Unit,
     onSearch: () -> Unit,
     serverUrl: String,
     more: MoreState,
@@ -449,8 +470,9 @@ private fun MoreScreen(
     val scope = rememberCoroutineScope()
     val unseen by dev.outis.app.core.platform.ToastLog.unseen.collectAsState()
     val waiting by NeedsBadges.total.collectAsState()
+    val unreadMessages by dev.outis.app.feature.messages.MessagesUnread.count.collectAsState()
     val shown = features.filter { it.key !in more.hidden }
-    val groups = remember(shown, more.order) { if (more.order.isEmpty()) moreGroups(shown) else listOf("Windows" to shown) + listOf("App" to emptyList()) }
+    val groups = remember(shown, more.order) { if (more.order.isEmpty()) moreGroups(shown) else listOf("Windows" to shown) }
     BoxWithConstraints(Modifier.fillMaxSize()) {
         val twoPane = maxWidth >= TWO_PANE_MIN
         val list: @Composable (Modifier) -> Unit = { mod ->
@@ -460,6 +482,10 @@ private fun MoreScreen(
                 topBar = {
                     OutisTopBar("More") {
                         OutisIconButton(ShellIcons.Search, contentDescription = "Search", onClick = onSearch)
+                        Box {
+                            OutisIconButton(ShellNotifyIcons.Messages, contentDescription = InboxLogic.messagesLabel(unreadMessages), onClick = onOpenMessages)
+                            if (unreadMessages > 0) dev.outis.app.core.ui.components.CountBadge(unreadMessages, modifier = Modifier.align(Alignment.TopEnd))
+                        }
                         Box {
                             OutisIconButton(ShellNotifyIcons.Bell, contentDescription = InboxLogic.bellLabel(waiting, unseen), onClick = onOpenNotifications)
                             if (waiting > 0) dev.outis.app.core.ui.components.CountBadge(waiting, modifier = Modifier.align(Alignment.TopEnd))
@@ -471,17 +497,13 @@ private fun MoreScreen(
                 LazyColumn(Modifier.fillMaxSize().padding(pad), contentPadding = PaddingValues(bottom = Space.xl)) {
                     groups.forEach { (title, entries) ->
                         item(key = "h:$title") { SectionHeader(title) }
-                        val rows = if (title == "App") entries.map { it.key } + "notifications" else entries.map { it.key }
+                        val rows = entries.map { it.key }
                         if (rows.isEmpty()) return@forEach
                         cardItems(rows, key = { it }) { k ->
-                            if (k == "notifications") {
-                                MoreRow(ShellNotifyIcons.Bell, "Inbox", selected = false, badge = waiting, webUrl = null, onClick = onOpenNotifications)
-                            } else {
-                                val f = entries.first { it.key == k }
-                                MoreRow(f.icon, f.label, selected = twoPane && selected == f.key, badge = badges[f.key] ?: 0,
-                                    webUrl = if (serverUrl.isNotBlank()) "$serverUrl/#${f.key}" else null) {
-                                    if (twoPane) selected = f.key else onOpen(f.key)
-                                }
+                            val f = entries.first { it.key == k }
+                            MoreRow(f.icon, f.label, selected = twoPane && selected == f.key, badge = badges[f.key] ?: 0,
+                                webUrl = if (serverUrl.isNotBlank()) "$serverUrl/#${f.key}" else null) {
+                                if (twoPane) selected = f.key else onOpen(f.key)
                             }
                         }
                     }

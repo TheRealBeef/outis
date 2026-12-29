@@ -3,6 +3,7 @@
 import asyncio
 import json
 import logging
+from dataclasses import replace
 from core.sse import format_sse
 from src.agent.loop_common import _bind_delegate_run, _source_trust_mod
 from src.agent.loop_reply_text import _document_stream_events
@@ -16,11 +17,61 @@ from src.agent.loop_verifier import _VERIFIER_EFFECTFUL_TOOLS
 from src.tools.execution import execute_tool_block, format_tool_result
 from src.tools.types import ToolBlock
 from src.tools.outcome import stamp as _outcome_stamp
+from src.tools.runtime.authority import active_request_authority, replace_active_authority
+from src.tools.turn_contract import canonical_tool
 from src.trust.capabilities import (
     tool_result_is_own_data, tool_result_is_successful, tool_result_should_arm_gate,
 )
 
 logger = logging.getLogger("src.agent.loop")
+
+
+async def note_approved_call(st, approved):
+    """The user approved ``approved``: its later calls in this chat are not held again."""
+    try:
+        from src.trust import chat_grants as _chat_grants
+        if _chat_grants.enabled():
+            await asyncio.to_thread(_chat_grants.release, st.session_id, approved.tool_name)
+    except Exception:
+        logger.debug("held chat grants not released", exc_info=True)
+    # Approved tool's later chat calls not held again. Never API token, outside-sandbox, Vault or
+    # always-ask holds.
+    from src.trust.approvals.exceptions import approval_persists as _approval_persists
+    if (st.session_id and not st.delegated_credential and str(st.review_source or "chat") != "automation"
+            and not str(st.review_source or "").startswith("lookout")
+            and _approval_persists(st.run_security, approved.tool_name, approved.content)):
+        try:
+            from src.trust import chat_grants as _chat_grants
+            if await asyncio.to_thread(_chat_grants.record_approval, st.session_id,
+                                       approved.tool_name, approved.effects):
+                _effects = set(st.run_security.chat_approvals.get(approved.tool_name, ()))
+                _effects.update(_chat_grants.change_effects(approved.effects))
+                st.run_security.chat_approvals[approved.tool_name] = frozenset(_effects)
+            from src.chat import folders as _chat_folders
+            for _cross in await asyncio.to_thread(
+                    _chat_folders.grant_keys, approved.tool_name, approved.content):
+                if await asyncio.to_thread(_chat_grants.record_approval, st.session_id,
+                                           _cross, approved.effects):
+                    _effects = set(st.run_security.chat_approvals.get(_cross, ()))
+                    _effects.update(_chat_grants.change_effects(approved.effects))
+                    st.run_security.chat_approvals[_cross] = frozenset(_effects)
+        except Exception:
+            logger.debug("chat approval not recorded", exc_info=True)
+
+
+def _call_rights(st):
+    """(disabled tools, policy) of the approved call alone: Ask / Plan picked after it was held does not stop it.
+    Call it in the call's own task; the rest of the turn keeps the chat's type."""
+    disabled, policy = set(st.disabled_tools) | st._caller_hard_denials, st.tool_policy
+    only = st.exact_approval.mode_only
+    if not only or not st.approval_matches:
+        return disabled, policy
+    authority = active_request_authority()
+    if authority is not None:
+        replace_active_authority(replace(authority, denied=authority.denied - only))
+    if policy is not None:
+        policy = replace(policy, disabled_tools=frozenset(policy.disabled_tools) - only)
+    return {n for n in disabled if canonical_tool(n) not in only}, policy
 
 
 async def approval_run_call(st):
@@ -60,7 +111,7 @@ async def approval_run_call(st):
     async def _run_approved_tool():
         _bind_delegate_run(
             endpoint_url=st.endpoint_url, model=st.model, headers=st.headers,
-            disabled=set(st.disabled_tools if st._model_runtime_denials is None else st._model_runtime_denials) | set(st._caller_hard_denials),
+            disabled=set(st.disabled_tools if st._model_runtime_denials is None else st._model_runtime_denials) | set(st._caller_hard_denials) | st._mode_denied,
             tool_policy=st.tool_policy, workspace=st.workspace,
             plan_mode=st.plan_mode, delegated_credential=st.delegated_credential,
             external_untrusted=bool(st.run_security.external_untrusted_context_seen),
@@ -72,11 +123,12 @@ async def approval_run_call(st):
             run_security=st.run_security,
         )
         try:
+            disabled, policy = _call_rights(st)
             return await execute_tool_block(
                 st.approved_block,
                 session_id=st.session_id,
-                disabled_tools=set(st.disabled_tools) | st._caller_hard_denials,
-                tool_policy=st.tool_policy,
+                disabled_tools=disabled,
+                tool_policy=policy,
                 owner=st.owner,
                 progress_cb=st._push_approved_progress,
                 workspace=st.workspace,
@@ -98,35 +150,7 @@ async def approval_run_call(st):
         if _teacher_skill_token is not None:
             TRUSTED_TEACHER_SKILL.reset(_teacher_skill_token)
     if st.approval_matches:
-        try:
-            from src.trust import chat_grants as _chat_grants
-            if _chat_grants.enabled():
-                await asyncio.to_thread(_chat_grants.release, st.session_id, st.approved.tool_name)
-        except Exception:
-            logger.debug("held chat grants not released", exc_info=True)
-        # Approved tool's later chat calls not held again. Never API token, outside-sandbox, Vault or
-        # always-ask holds.
-        from src.trust.approvals.exceptions import approval_persists as _approval_persists
-        if (st.session_id and not st.delegated_credential and str(st.review_source or "chat") != "automation"
-                and not str(st.review_source or "").startswith("lookout")
-                and _approval_persists(st.run_security, st.approved.tool_name, st.approved.content)):
-            try:
-                from src.trust import chat_grants as _chat_grants
-                if await asyncio.to_thread(_chat_grants.record_approval, st.session_id,
-                                           st.approved.tool_name, st.approved.effects):
-                    _effects = set(st.run_security.chat_approvals.get(st.approved.tool_name, ()))
-                    _effects.update(_chat_grants.change_effects(st.approved.effects))
-                    st.run_security.chat_approvals[st.approved.tool_name] = frozenset(_effects)
-                from src.chat import folders as _chat_folders
-                for _cross in await asyncio.to_thread(
-                        _chat_folders.grant_keys, st.approved.tool_name, st.approved.content):
-                    if await asyncio.to_thread(_chat_grants.record_approval, st.session_id,
-                                               _cross, st.approved.effects):
-                        _effects = set(st.run_security.chat_approvals.get(_cross, ()))
-                        _effects.update(_chat_grants.change_effects(st.approved.effects))
-                        st.run_security.chat_approvals[_cross] = frozenset(_effects)
-            except Exception:
-                logger.debug("chat approval not recorded", exc_info=True)
+        await note_approved_call(st, st.approved)
     try:
         while True:
             progress_event = await st.approved_progress_q.get()

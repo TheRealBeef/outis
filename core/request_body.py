@@ -7,6 +7,8 @@ from __future__ import annotations
 
 from typing import Any, Dict
 
+from core.jsonutil import clean_text
+
 NOT_JSON = "Body must be valid JSON"
 NOT_OBJECT = "Body must be a JSON object"
 
@@ -38,4 +40,4 @@ async def json_object(request, *, required: bool = True, not_json: str = NOT_JSO
         return {}
     if not isinstance(data, dict):
         raise HTTPException(400, not_object)
-    return data
+    return clean_text(data)

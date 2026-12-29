@@ -1,7 +1,7 @@
 """Question cards (``user_questions``): create, list, answer, dismiss, close, deliver.
 
 One row = one card (1-ASK_USER_MAX_QUESTIONS questions). ``scope`` chat: the asking chat and Needs you; project: also the project
-Overview, the lead chat strip and the phone's project screen. ``blocking``: the asker's turn ended on it (its
+Overview and the phone's project screen. ``blocking``: the asker's turn ended on it (its
 answer resumes the chat); non-blocking: the asker carried on (the answer wakes it). An answer given outside
 the asking chat is delivered as the user's message there (a running turn takes it at its next step); one
 typed in the asking chat (composer, tied by the card's reply chip) is that message already.
@@ -20,10 +20,10 @@ from src.questions import form as qform
 
 logger = logging.getLogger(__name__)
 
-NOTIFY_SOURCE = "project_lead"
+NOTIFY_SOURCE = "goal"
 SKIP_TEXT = ("I skipped your questions: go ahead on your stated assumptions and write them into the brief "
              "(assumptions).")
-DISMISS_TEXT = 'I dismissed your question "{title}": decide yourself and say what you assumed.'
+DISMISS_TEXT = 'I skipped your question "{title}": decide yourself and say what you assumed.'
 CLOSED_RUN = "the run ended"
 
 
@@ -85,21 +85,13 @@ def card(row) -> Dict[str, Any]:
 
 
 def chat_project(session_id: Optional[str]) -> Optional[str]:
-    """The project a chat belongs to (lead / worker / member chat), else None."""
+    """The project a chat belongs to, else None."""
     if not session_id:
         return None
-    from core.database import LeadRun, LeadWorker, ProjectChat
+    from core.database import ProjectChat
     db = _db()
     try:
         pid = db.query(ProjectChat.project_id).filter(ProjectChat.session_id == str(session_id)).scalar()
-        if pid:
-            return str(pid)
-        pid = (db.query(LeadRun.project_id).filter(LeadRun.session_id == str(session_id))
-               .order_by(LeadRun.started_at.desc()).limit(1).scalar())
-        if pid:
-            return str(pid)
-        pid = (db.query(LeadRun.project_id).join(LeadWorker, LeadWorker.lead_id == LeadRun.id)
-               .filter(LeadWorker.session_id == str(session_id)).limit(1).scalar())
         return str(pid) if pid else None
     finally:
         db.close()
@@ -157,15 +149,24 @@ def _notify(c: Dict[str, Any]) -> None:
     try:
         from src.notify import notifications
         name = _project_name(c.get("project_id"))
-        who = "the project lead" if c.get("asker") == "lead" else (c.get("asker_label") or "the project")
+        who = _asker_word(c)
         title = f"{name}: {who} asks you" if name else f"{who[:1].upper()}{who[1:]} asks you"
         notifications.spawn(NOTIFY_SOURCE, title,
                             _short(c["title"], 300) + "\nAnswer it on the project's Overview or in Needs you.",
                             owner=_owner(c.get("owner_key")) or None, ref=ref(c["id"]),
-                            open=f"#open=projects&id={c['project_id']}&tab=lead"
-                            + (f"&run={c['run_id']}" if c.get("run_id") else ""))
+                            open=f"#open=projects&id={c['project_id']}&tab={_tab(c)}",
+                            chat=c.get("session_id") or "")
     except Exception:
         logger.debug("question notice not sent", exc_info=True)
+
+
+def _asker_word(c: Dict[str, Any]) -> str:
+    return "the agent" if c.get("asker") == "agent" else (c.get("asker_label") or "the project")
+
+
+def _tab(c: Dict[str, Any]) -> str:
+    """Project page tab that shows the card."""
+    return "review" if c.get("source") == "walk" else "work" if c.get("run_id") else "overview"
 
 
 def ref(qid: str) -> str:
@@ -255,17 +256,29 @@ def open_cards(**kw) -> List[Dict[str, Any]]:
     return cards(status=("open",), **kw)
 
 
-def mirrored(c: Dict[str, Any], walk_page: Optional[str] = None) -> bool:
-    """Shown on the Overview / strip / Needs you: project cards (a walk card only while its page is the
-    walk's current one, ``walk_page``); chat cards show in Needs you only (never on the project)."""
-    if c.get("source") == "walk":
-        return bool(walk_page) and (c.get("page") == walk_page
-                                    or any(q.get("item") == walk_page for q in c.get("questions") or []))
-    return True
+def waiting(owner: Any = None, **kw) -> List[Dict[str, Any]]:
+    """Open cards that wait for the user now, for every screen and for whether a run sleeps: a walk card only while
+    the walk is at its page, or at the end when its page was left with it open (``review_walk.asking``)."""
+    return asked_now(cards(owner, status=("open",), **kw))
+
+
+def asked_now(rows: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
+    """``rows`` without the walk cards whose page isn't up."""
+    pages: Dict[str, set] = {}
+    out = []
+    for c in rows:
+        if c.get("source") == "walk":
+            pid = c.get("project_id") or ""
+            if pid not in pages:
+                pages[pid] = _walk_asks(_row_owner(c["id"]), pid)
+            if not pages[pid] & {c.get("page"), *(q.get("item") for q in c.get("questions") or [])}:
+                continue
+        out.append(c)
+    return out
 
 
 def run_cards(run_id: str) -> List[Dict[str, Any]]:
-    """A lead run's cards (the Overview's Waiting on you, earlier rounds)."""
+    """A run's cards (the Overview's Waiting on you, earlier rounds)."""
     return cards(run_id=run_id, any_owner=True)
 
 
@@ -317,7 +330,7 @@ def answer_in_chat(owner: Any, qid: str, session_id: str, message: str) -> Dict[
 
 
 def dismiss(owner: Any, qid: str, *, via: str = "", skip: bool = False, deliver: bool = True) -> Dict[str, Any]:
-    """Dismiss a card (``skip``: a lead's scoping round left to its assumptions). The asker hears it."""
+    """Dismiss a card (``skip``: a run's scoping round left to its assumptions). The asker hears it."""
     from core.database import UserQuestion
     db = _db()
     try:
@@ -343,7 +356,7 @@ def dismiss(owner: Any, qid: str, *, via: str = "", skip: bool = False, deliver:
 
 
 def close(qids: Iterable[str], reason: str) -> int:
-    """Open cards closed without an answer (their run ended, the lead settled them): shown as closed."""
+    """Open cards closed without an answer (their run ended, the plan settled them): shown as closed."""
     from core.database import UserQuestion
     ids = [str(i) for i in qids if i]
     if not ids:
@@ -364,7 +377,7 @@ def close(qids: Iterable[str], reason: str) -> int:
 
 
 def close_questions(qid: str, ids: Iterable[str], reason: str) -> Optional[Dict[str, Any]]:
-    """Some questions of an open card settled elsewhere (a walk check the lead closed): they leave the card;
+    """Some questions of an open card settled elsewhere (a walk check the agent closed): they leave the card;
     the card closes when none is left."""
     from core.database import UserQuestion
     want = {str(i) for i in ids if i}
@@ -456,8 +469,8 @@ def _after(c: Dict[str, Any], *, deliver: bool, text: str, shown: List[Dict[str,
             logger.warning("answer to %s not written to its page", c["id"], exc_info=True)
     if c.get("scoping") and c.get("run_id"):
         try:
-            from src.agent import lead
-            lead._mark_pending(c["run_id"], c["owner_key"], "answers")
+            from src.plans import brief
+            brief.mark_pending(c["session_id"], "answers")
         except Exception:
             logger.debug("brief pending not marked", exc_info=True)
     if c.get("source") == "rule_check":
@@ -496,12 +509,18 @@ def chose_act(c: Dict[str, Any]) -> bool:
 
 
 def _walk_answer_text(c: Dict[str, Any], text: str) -> str:
-    """A walk card's answer for the lead; a batched card names each question's item (from ``item``)."""
+    """A walk card's answer for the agent; a batched card names each question's item (from ``item``)."""
     qs = c.get("questions") or []
     items: Dict[str, List[str]] = {}
     for i, q in enumerate(qs, 1):
         if q.get("item"):
             items.setdefault(q["item"], []).append(f"Q{i}")
+    from src.projects import guided
+    run = guided.live(c.get("session_id"))
+    if run is not None and guided.phase(run) != guided.WORKING:
+        return (f"The user answered questions of the walk before its start ({', '.join(items) or c.get('page') or ''}):"
+                f"\n{text}\nThe answers are kept on their items and shown there when the walk reaches them; change "
+                "nothing for them now. Let the plan reflect them where they matter.")
     if len(items) < 2:
         page = str(c.get("page") or "")
         if not page.endswith(".md"):
@@ -535,25 +554,12 @@ def _walk_answer_text(c: Dict[str, Any], text: str) -> str:
 def deliver_text(c: Dict[str, Any], text: str, meta: Dict[str, Any]) -> str:
     """The answer reaches the asking chat as the user's message: a running turn takes it at its next step,
     else it starts a turn there (blocking: the chat resumes; non-blocking: the asker wakes)."""
-    owner, sid, rid = c.get("owner_key"), c.get("session_id"), c.get("run_id")
+    owner, sid = c.get("owner_key"), c.get("session_id")
     if not sid:
         return ""
-    from src.agent import lead
-    if c.get("asker") in ("lead", "walk") and rid:
-        try:
-            lead.user_steer(owner, rid, text, meta=meta)
-            return "lead"
-        except lead.LeadError:
-            pass
-    if c.get("asker") == "worker" and rid and c.get("worker_id"):
-        try:
-            lead.user_steer_worker(owner, rid, c["worker_id"], text, meta=meta)
-            lead.worker_question_settled(c)
-            return "worker"
-        except lead.LeadError:
-            pass
+    did = "dismissed" if c.get("status") == "dismissed" else "answered"
     return deliver_to_chat(owner, sid, text, meta,
-                           "The user answered your question (" + _short(c.get("title"), 120) + "): act on it.")
+                           f"The user {did} your question (" + _short(c.get("title"), 120) + "): act on their message.")
 
 
 def deliver_to_chat(owner: Any, sid: str, text: str, meta: Dict[str, Any], note: str) -> str:
@@ -601,7 +607,9 @@ def _save_message(session_id: str, text: str, meta: Dict[str, Any]) -> bool:
 
 def _wake(session_id: str, owner: Any, note: str) -> Optional[str]:
     from src.agent import autonomy, wakeups
-    request, authority = autonomy._last_sealed(session_id)
+    request, authority = autonomy.last_sealed(session_id)
+    if not request:  # a run that only waited so far
+        request = {"mode": "agent"}
     wid = wakeups.add_server(session_id, owner, kind="turn_end", origin=C.QUESTION_ORIGIN, note=note,
                              request=request, authority=authority)
     wakeups.fire_turn_end(session_id, turn_id=None)
@@ -611,22 +619,15 @@ def _wake(session_id: str, owner: Any, note: str) -> Optional[str]:
 # ── Needs you ─────────────────────────────────────────────────────────────
 
 def needs_you_items(owner: Any):
-    """Needs you "Questions for you": every open card (chat and project), the card itself inline."""
+    """Needs you "Questions for you": every card that waits (chat and project), the card itself inline."""
     from src.agent.autonomy import chat_title
     items = []
-    walk_pages: Dict[str, Optional[str]] = {}
-    for c in open_cards(owner=owner):
-        if c.get("source") == "walk":
-            pid = c.get("project_id") or ""
-            if pid not in walk_pages:
-                walk_pages[pid] = _walk_page(owner, pid)
-            if not mirrored(c, walk_pages[pid]):
-                continue
+    for c in waiting(owner):
         where = (_project_name(c.get("project_id")) if c.get("scope") == "project" else "") \
             or chat_title(c.get("session_id") or "")
         on_page = c.get("page") and (c.get("source") in ("rule_check", C.OPEN_ITEMS_QUESTION_SOURCE)
                                      or not c.get("session_id"))
-        link = ({"kind": "project", "project_id": c["project_id"], "tab": "lead"} if c.get("scope") == "project"
+        link = ({"kind": "project", "project_id": c["project_id"], "tab": _tab(c)} if c.get("scope") == "project"
                 else {"kind": "vault_page", "path": c["page"]} if on_page
                 else {"kind": "chat", "session_id": c.get("session_id")})
         items.append({"id": c["id"], "title": _short(c["title"], 120),
@@ -636,13 +637,12 @@ def needs_you_items(owner: Any):
     return len(items), items
 
 
-def _walk_page(owner: Any, pid: str) -> Optional[str]:
+def _walk_asks(owner: Any, pid: str) -> set:
     try:
         from src.projects import review_walk
-        cur = review_walk.current(review_walk.load(owner, pid))
-        return cur["path"] if cur else None
+        return review_walk.asking(review_walk.load(owner, pid))
     except Exception:
-        return None
+        return set()
 
 
 def public(c: Dict[str, Any]) -> Dict[str, Any]:

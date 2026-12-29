@@ -1,0 +1,661 @@
+{
+ "name": "Washbasin",
+ "kind": "object",
+ "colours": {
+  "cupboard": "#6d929d",
+  "ceramic": "#f7f8f8",
+  "water": "#c4dbe3",
+  "metal": "#c3cad1",
+  "plinth": "#45606a",
+  "soap": "#d08f4a",
+  "cup": "#dcc37a",
+  "brush": "#b8544e",
+  "line": "#35424a"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0.0,
+    0.0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -49.0,
+       -7
+      ],
+      [
+       49.0,
+       -7
+      ],
+      [
+       49.0,
+       0
+      ],
+      [
+       -49.0,
+       0
+      ]
+     ],
+     "fill": "$plinth",
+     "smooth": false
+    },
+    {
+     "shape": "rect",
+     "x": -53.0,
+     "y": -103,
+     "w": 106,
+     "h": 96,
+     "r": 1.92,
+     "fill": "$cupboard.shade"
+    },
+    {
+     "shape": "rect",
+     "x": -50.0,
+     "y": -100,
+     "w": 48.5,
+     "h": 90,
+     "r": 0.97,
+     "fill": "$cupboard"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -4.8950000000000005,
+       -96.605
+      ],
+      [
+       -1.5,
+       -100
+      ],
+      [
+       -1.5,
+       -10
+      ],
+      [
+       -50.0,
+       -10
+      ],
+      [
+       -46.605,
+       -13.395
+      ],
+      [
+       -4.8950000000000005,
+       -13.395
+      ]
+     ],
+     "fill": "$cupboard.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -47.09,
+       -97.09
+      ],
+      [
+       -36.42,
+       -97.09
+      ],
+      [
+       -44.18,
+       -94.18
+      ],
+      [
+       -44.18,
+       -55.0
+      ],
+      [
+       -47.09,
+       -50.49999999999999
+      ]
+     ],
+     "fill": "$cupboard.light",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -45.15,
+       -95.15
+      ],
+      [
+       -6.350000000000001,
+       -95.15
+      ],
+      [
+       -6.350000000000001,
+       -14.850000000000009
+      ],
+      [
+       -45.15,
+       -14.850000000000009
+      ]
+     ],
+     "fill": "$cupboard",
+     "smooth": false,
+     "stroke": "$cupboard.shade",
+     "stroke_width": 1.2
+    },
+    {
+     "shape": "rect",
+     "x": -9.99,
+     "y": -85.0,
+     "w": 3.4,
+     "h": 24,
+     "r": 1.7,
+     "fill": "$metal"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -9.290000000000001,
+       -83.0
+      ],
+      [
+       -7.290000000000001,
+       -83.0
+      ],
+      [
+       -7.290000000000001,
+       -71.0
+      ],
+      [
+       -9.290000000000001,
+       -71.0
+      ]
+     ],
+     "fill": "$metal.light",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": 1.5,
+     "y": -100,
+     "w": 48.5,
+     "h": 90,
+     "r": 0.97,
+     "fill": "$cupboard"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       46.605,
+       -96.605
+      ],
+      [
+       50.0,
+       -100
+      ],
+      [
+       50.0,
+       -10
+      ],
+      [
+       1.5,
+       -10
+      ],
+      [
+       4.8950000000000005,
+       -13.395
+      ],
+      [
+       46.605,
+       -13.395
+      ]
+     ],
+     "fill": "$cupboard.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       4.41,
+       -97.09
+      ],
+      [
+       15.08,
+       -97.09
+      ],
+      [
+       7.319999999999999,
+       -94.18
+      ],
+      [
+       7.319999999999999,
+       -55.0
+      ],
+      [
+       4.41,
+       -50.49999999999999
+      ]
+     ],
+     "fill": "$cupboard.light",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       6.3500000000000005,
+       -95.15
+      ],
+      [
+       45.15,
+       -95.15
+      ],
+      [
+       45.15,
+       -14.850000000000009
+      ],
+      [
+       6.3500000000000005,
+       -14.850000000000009
+      ]
+     ],
+     "fill": "$cupboard",
+     "smooth": false,
+     "stroke": "$cupboard.shade",
+     "stroke_width": 1.2
+    },
+    {
+     "shape": "rect",
+     "x": 6.590000000000001,
+     "y": -85.0,
+     "w": 3.4,
+     "h": 24,
+     "r": 1.7,
+     "fill": "$metal"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       7.290000000000001,
+       -83.0
+      ],
+      [
+       9.290000000000001,
+       -83.0
+      ],
+      [
+       9.290000000000001,
+       -71.0
+      ],
+      [
+       7.290000000000001,
+       -71.0
+      ]
+     ],
+     "fill": "$metal.light",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  },
+  {
+   "id": "basin",
+   "joint": [
+    0.0,
+    -117.0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -57.5,
+       -117
+      ],
+      [
+       57.5,
+       -117
+      ],
+      [
+       49.7,
+       -130
+      ],
+      [
+       -49.7,
+       -130
+      ]
+     ],
+     "fill": "$ceramic",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -47.7,
+       -128.5
+      ],
+      [
+       -17.25,
+       -128.5
+      ],
+      [
+       -19.549999999999997,
+       -124.6
+      ],
+      [
+       -46.7,
+       -124.6
+      ]
+     ],
+     "fill": "$ceramic.light",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "ellipse",
+     "cx": 0,
+     "cy": -122.98,
+     "rx": 32.86,
+     "ry": 4.16,
+     "rotate": 0,
+     "fill": "$water"
+    },
+    {
+     "shape": "ellipse",
+     "cx": 0,
+     "cy": -121.732,
+     "rx": 23.002,
+     "ry": 1.872,
+     "rotate": 0,
+     "fill": "$water.light",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -57.5,
+     "y": -117,
+     "w": 115.0,
+     "h": 14,
+     "r": 0.28,
+     "fill": "$ceramic"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       55.5,
+       -115.0
+      ],
+      [
+       57.5,
+       -117
+      ],
+      [
+       57.5,
+       -103
+      ],
+      [
+       -57.5,
+       -103
+      ],
+      [
+       -55.5,
+       -105.0
+      ],
+      [
+       55.5,
+       -105.0
+      ]
+     ],
+     "fill": "$ceramic.shade",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": 1
+  },
+  {
+   "id": "tap",
+   "joint": [
+    0.0,
+    -128.05
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -2.75,
+       -156.05
+      ],
+      [
+       2.75,
+       -156.05
+      ],
+      [
+       2.75,
+       -128.05
+      ],
+      [
+       -2.75,
+       -128.05
+      ]
+     ],
+     "fill": "$metal",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -4.675,
+       -145.41000000000003
+      ],
+      [
+       4.675,
+       -145.41000000000003
+      ],
+      [
+       4.675,
+       -135.89000000000001
+      ],
+      [
+       -4.675,
+       -135.89000000000001
+      ]
+     ],
+     "fill": "$metal",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -11.0,
+       -156.05
+      ],
+      [
+       11.0,
+       -156.05
+      ],
+      [
+       11.0,
+       -151.65
+      ],
+      [
+       -11.0,
+       -151.65
+      ]
+     ],
+     "fill": "$metal",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -1.75,
+       -135.33
+      ],
+      [
+       0.8500000000000001,
+       -135.33
+      ],
+      [
+       0.8500000000000001,
+       -129.17000000000002
+      ],
+      [
+       -1.75,
+       -129.17000000000002
+      ]
+     ],
+     "fill": "$metal.light",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "basin",
+   "z": 2
+  },
+  {
+   "id": "things",
+   "joint": [
+    38.16,
+    -123.5
+   ],
+   "shapes": [
+    {
+     "shape": "rect",
+     "x": 36.400000000000006,
+     "y": -141.45999999999998,
+     "w": 12,
+     "h": 19,
+     "r": 0.24,
+     "fill": "$soap"
+    },
+    {
+     "shape": "rect",
+     "x": 34.400000000000006,
+     "y": -148.45999999999998,
+     "w": 13,
+     "h": 7.5,
+     "r": 0,
+     "fill": "$metal"
+    },
+    {
+     "shape": "line",
+     "points": [
+      [
+       -44.900000000000006,
+       -130.45999999999998
+      ],
+      [
+       -49.900000000000006,
+       -151.45999999999998
+      ]
+     ],
+     "stroke": "$brush",
+     "width": 4.6,
+     "smooth": false
+    },
+    {
+     "shape": "line",
+     "points": [
+      [
+       -39.900000000000006,
+       -130.45999999999998
+      ],
+      [
+       -34.900000000000006,
+       -151.45999999999998
+      ]
+     ],
+     "stroke": "$cupboard",
+     "width": 4.6,
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -49.400000000000006,
+       -137.45999999999998
+      ],
+      [
+       -35.400000000000006,
+       -137.45999999999998
+      ],
+      [
+       -36.900000000000006,
+       -122.46
+      ],
+      [
+       -47.900000000000006,
+       -122.46
+      ]
+     ],
+     "fill": "$cup",
+     "smooth": false
+    }
+   ],
+   "parent": "basin",
+   "z": 3
+  }
+ ],
+ "units": 2,
+ "line": {
+  "colour": "$line",
+  "width": 2
+ },
+ "asset": {
+  "style": "professional",
+  "id": "washbasin",
+  "name": "washbasin",
+  "group": "objects",
+  "subgroup": "household",
+  "tags": [
+   "washbasin",
+   "bathroom sink",
+   "sink",
+   "vanity",
+   "basin",
+   "bathroom",
+   "tap",
+   "fixture"
+  ],
+  "kind": "object",
+  "template": "object_rigid",
+  "size_cm": {
+   "h": 108,
+   "w": 74,
+   "d": 48
+  },
+  "drawn": "front",
+  "main": "cupboard",
+  "tier": 2,
+  "aliases": [
+   "bathroom sink",
+   "wash basin",
+   "vanity unit"
+  ]
+ },
+ "views": {
+  "front": {}
+ },
+ "description": "Professional washbasin seen front-on: a thick white ceramic basin on a blue-green two-door unit, a steel mixer tap, a soap pump and a cup with two toothbrushes. Room fixture: stands in a floor_back_* slot under a mirror."
+}

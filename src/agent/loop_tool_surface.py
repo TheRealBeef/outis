@@ -1,5 +1,6 @@
 """Agent loop tool surface: model tool modes, native tool names and aliases, route tool mode."""
 
+import difflib
 import json
 import os
 import re
@@ -9,7 +10,7 @@ from dataclasses import replace
 from typing import Any, Dict, Iterable, List, Mapping, Optional, Sequence, Set
 from urllib.parse import urlparse
 from src.constants import AGENT_ADMIN_TOOLS
-from src.constants import PLAN_TOOLS, TOOL_RETIRED
+from src.constants import PLAN_TOOLS, TOOL_RETIRED, UNKNOWN_TOOL_LIST_MAX, UNKNOWN_TOOL_SUGGEST_CUTOFF
 from src.models.llm_core import _is_ollama_native_url
 from src.models.profiles import is_odysseus_merged_tools_model
 from src.trust.policy import ToolPolicy
@@ -246,13 +247,27 @@ def _request_has_compound_actions(text: str) -> bool:
     return sum(bool(re.search(pattern, value, re.IGNORECASE)) for pattern in groups) >= 2
 
 
+def _steps_on(block) -> bool:
+    """The call moves on from where things are now: the same words again are the next step, not a repeat."""
+    if block.tool_type != "manage_review":
+        return False
+    from src.tools.impl.review import moves_on
+    try:
+        return moves_on(json.loads(block.content or ""))
+    except (TypeError, ValueError):
+        return False
+
+
 def _contract_mutation_signature(block, contract):
-    """Dedupe exact successful mutation for rest of turn."""
+    """Dedupe exact successful mutation for rest of turn. A trusted MCP server's read is none: it may run again."""
+    from src.mcp_host.policy import trusted_read
+    if trusted_read(block.tool_type):
+        return None
     from src.trust.capabilities import ToolEffect, capabilities_for_action
     effects = capabilities_for_action(block.tool_type, block.content).effects
     if not effects & {ToolEffect.WRITE_PRIVATE, ToolEffect.WRITE_WORKSPACE,
                       ToolEffect.EXTERNAL_SIDE_EFFECT, ToolEffect.ADMIN_CHANGE,
-                      ToolEffect.DESTRUCTIVE}:
+                      ToolEffect.DESTRUCTIVE} or _steps_on(block):
         return None
     content = block.content or ""
     try:
@@ -265,6 +280,9 @@ def _contract_mutation_signature(block, contract):
 def _tool_rejection_reason(tool_name, policy_names, tool_policy, contract=None):
     from src.trust.policy import disabled_tool_reason
     from src.constants import PLAN_TOOLS
+    switched = contract.mcp_refusal(tool_name) if contract is not None else ""
+    if switched:
+        return switched
     if contract is not None and not contract.permits(tool_name):
         if getattr(contract, "selection_mode", "") == "model":
             from src.tools.request import mode_refusal
@@ -406,14 +424,31 @@ def _callable_tool_names(contract, sent: Iterable[str] = ()) -> Set[str]:
     return set(contract.offered)
 
 
-def _unoffered_call_feedback(names: Sequence[str]) -> str:
+def _tools_instead(names: Sequence[str], sent: Iterable[str], callable_names: Iterable[str]) -> str:
+    """The turn's tools (when few enough to list) and callable names close to the ones asked for."""
+    listed, pool = sorted(sent or ()), sorted(callable_names or ())
+    close = [m for n in list(names)[:5]
+             for m in difflib.get_close_matches(str(n), pool, n=2, cutoff=UNKNOWN_TOOL_SUGGEST_CUTOFF)]
+    out = f"Did you mean {' or '.join(dict.fromkeys(close))}? " if close else ""
+    return out + (f"Your tools now: {', '.join(listed)}. " if 0 < len(listed) <= UNKNOWN_TOOL_LIST_MAX else "")
+
+
+def _unoffered_call_feedback(names: Sequence[str], sent: Iterable[str] = (),
+                             callable_names: Iterable[str] = ()) -> str:
     """Tool error for unoffered call."""
     retired = [TOOL_RETIRED[n] for n in dict.fromkeys(names) if n in TOOL_RETIRED]
     if retired:
         return "Tool error: " + " ".join(retired)
+    from src.tools.request import _mcp_refusal
+    from src.tools.turn_contract import active_turn_contract
+    switched = list(dict.fromkeys(filter(None, (
+        _mcp_refusal(active_turn_contract(), n) for n in names if n.startswith("mcp__")))))
+    if switched:
+        return f"Tool error: the call did not run: {'. '.join(switched)}. Do not claim the call ran."
     shown = ", ".join(f"`{_safe_runtime_value(n, limit=80)}`" for n in list(names)[:5])
     return (
         f"Tool error: {shown} is not available in this turn, so the call did not run. "
+        + _tools_instead(names, sent, callable_names)
         + (
             "Only tools in the TOOL CATALOG can run; a tool missing there is switched off or not "
             "available here. "

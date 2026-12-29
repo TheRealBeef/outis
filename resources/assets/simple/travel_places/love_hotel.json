@@ -1,0 +1,948 @@
+{
+ "name": "Love hotel",
+ "kind": "object",
+ "colours": {
+  "wall": "#ff8fa3",
+  "trim": "#fff3dc",
+  "window": "#bfe3ff",
+  "door": "#9b6bff",
+  "hall": "#ffd23f",
+  "heart": "#e8443a",
+  "neon": "#ffd9e2",
+  "line": "#97303f"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0,
+    0
+   ],
+   "shapes": [
+    {
+     "shape": "rect",
+     "x": -64,
+     "y": -116,
+     "w": 128,
+     "h": 116,
+     "r": 2,
+     "fill": "$wall"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -70,
+       -112
+      ],
+      [
+       -70,
+       -124
+      ],
+      [
+       -28,
+       -124
+      ],
+      [
+       -28,
+       -134
+      ],
+      [
+       28,
+       -134
+      ],
+      [
+       28,
+       -124
+      ],
+      [
+       70,
+       -124
+      ],
+      [
+       70,
+       -112
+      ]
+     ],
+     "fill": "$trim",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -64,
+       -112
+      ],
+      [
+       64,
+       -112
+      ],
+      [
+       64.0,
+       -81.16
+      ],
+      [
+       -4.71,
+       0.0
+      ],
+      [
+       -64,
+       0
+      ]
+     ],
+     "fill": "$wall",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       64.0,
+       -81.16
+      ],
+      [
+       64,
+       0
+      ],
+      [
+       -4.71,
+       0.0
+      ]
+     ],
+     "fill": "$wall.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -54,
+       -100
+      ],
+      [
+       -32,
+       -100
+      ],
+      [
+       -32,
+       -78
+      ],
+      [
+       -54,
+       -78
+      ]
+     ],
+     "fill": "$window",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       32,
+       -100
+      ],
+      [
+       54,
+       -100
+      ],
+      [
+       54,
+       -78
+      ],
+      [
+       32,
+       -78
+      ]
+     ],
+     "fill": "$window",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -54,
+       -68
+      ],
+      [
+       -32,
+       -68
+      ],
+      [
+       -32,
+       -46
+      ],
+      [
+       -54,
+       -46
+      ]
+     ],
+     "fill": "$window",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       32,
+       -68
+      ],
+      [
+       52.86,
+       -68.0
+      ],
+      [
+       34.24,
+       -46.0
+      ],
+      [
+       32,
+       -46
+      ]
+     ],
+     "fill": "$window",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       52.86,
+       -68.0
+      ],
+      [
+       54,
+       -68
+      ],
+      [
+       54,
+       -46
+      ],
+      [
+       34.24,
+       -46.0
+      ]
+     ],
+     "fill": "$window.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       0,
+       -89.9
+      ],
+      [
+       5.3999999999999995,
+       -95.84
+      ],
+      [
+       12.24,
+       -95.84
+      ],
+      [
+       18,
+       -89.0
+      ],
+      [
+       18,
+       -81.44
+      ],
+      [
+       0,
+       -62.900000000000006
+      ],
+      [
+       -18,
+       -81.44
+      ],
+      [
+       -18,
+       -89.0
+      ],
+      [
+       -12.24,
+       -95.84
+      ],
+      [
+       -5.3999999999999995,
+       -95.84
+      ]
+     ],
+     "fill": "$window",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -18,
+       -34
+      ],
+      [
+       18,
+       -34
+      ],
+      [
+       18,
+       0
+      ],
+      [
+       -18,
+       0
+      ]
+     ],
+     "fill": "$hall",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -23,
+       -45
+      ],
+      [
+       23,
+       -45
+      ],
+      [
+       29,
+       -34
+      ],
+      [
+       -29,
+       -34
+      ]
+     ],
+     "fill": "$trim",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  },
+  {
+   "id": "door",
+   "joint": [
+    -18,
+    -17.0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -18,
+       -34
+      ],
+      [
+       0,
+       -34
+      ],
+      [
+       0,
+       0
+      ],
+      [
+       -18,
+       0
+      ]
+     ],
+     "fill": "$door",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -8.0,
+       -21.08
+      ],
+      [
+       -3.0,
+       -21.08
+      ],
+      [
+       -3.0,
+       -9.520000000000001
+      ],
+      [
+       -8.0,
+       -9.520000000000001
+      ]
+     ],
+     "fill": "$trim",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "std": "door",
+   "z": 1
+  },
+  {
+   "id": "door_l",
+   "joint": [
+    18,
+    -17.0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       0,
+       -34
+      ],
+      [
+       18,
+       -34
+      ],
+      [
+       18,
+       0
+      ],
+      [
+       0,
+       0
+      ]
+     ],
+     "fill": "$door.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       3.0,
+       -21.08
+      ],
+      [
+       8.0,
+       -21.08
+      ],
+      [
+       8.0,
+       -9.520000000000001
+      ],
+      [
+       3.0,
+       -9.520000000000001
+      ]
+     ],
+     "fill": "$trim",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": 1
+  },
+  {
+   "id": "sign",
+   "joint": [
+    0,
+    -153
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       0,
+       -170.6
+      ],
+      [
+       9.6,
+       -181.16
+      ],
+      [
+       21.76,
+       -181.16
+      ],
+      [
+       32,
+       -169.0
+      ],
+      [
+       32,
+       -155.56
+      ],
+      [
+       0,
+       -122.6
+      ],
+      [
+       -32,
+       -155.56
+      ],
+      [
+       -32,
+       -169.0
+      ],
+      [
+       -21.76,
+       -181.16
+      ],
+      [
+       -9.6,
+       -181.16
+      ]
+     ],
+     "fill": "$heart",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       0,
+       -170.6
+      ],
+      [
+       9.6,
+       -181.16
+      ],
+      [
+       21.76,
+       -181.16
+      ],
+      [
+       23.32,
+       -179.31
+      ],
+      [
+       1.09,
+       -123.72
+      ],
+      [
+       0,
+       -122.6
+      ],
+      [
+       -32,
+       -155.56
+      ],
+      [
+       -32,
+       -169.0
+      ],
+      [
+       -21.76,
+       -181.16
+      ],
+      [
+       -9.6,
+       -181.16
+      ]
+     ],
+     "fill": "$heart",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       23.32,
+       -179.31
+      ],
+      [
+       32,
+       -169.0
+      ],
+      [
+       32,
+       -155.56
+      ],
+      [
+       1.09,
+       -123.72
+      ]
+     ],
+     "fill": "$heart.shade",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": 2,
+   "swaps": {
+    "lit": {
+     "shapes": [
+      {
+       "shape": "poly",
+       "points": [
+        [
+         0,
+         -170.6
+        ],
+        [
+         9.6,
+         -181.16
+        ],
+        [
+         21.76,
+         -181.16
+        ],
+        [
+         32,
+         -169.0
+        ],
+        [
+         32,
+         -155.56
+        ],
+        [
+         0,
+         -122.6
+        ],
+        [
+         -32,
+         -155.56
+        ],
+        [
+         -32,
+         -169.0
+        ],
+        [
+         -21.76,
+         -181.16
+        ],
+        [
+         -9.6,
+         -181.16
+        ]
+       ],
+       "fill": "$heart",
+       "smooth": false
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         0.0,
+         -163.56
+        ],
+        [
+         5.76,
+         -169.89600000000002
+        ],
+        [
+         13.056000000000001,
+         -169.89600000000002
+        ],
+        [
+         19.2,
+         -162.6
+        ],
+        [
+         19.2,
+         -154.536
+        ],
+        [
+         0.0,
+         -134.76
+        ],
+        [
+         -19.2,
+         -154.536
+        ],
+        [
+         -19.2,
+         -162.6
+        ],
+        [
+         -13.056000000000001,
+         -169.89600000000002
+        ],
+        [
+         -5.76,
+         -169.89600000000002
+        ]
+       ],
+       "fill": "$neon",
+       "smooth": false,
+       "stroke": "none"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "glow",
+   "joint": [
+    0,
+    -153
+   ],
+   "shapes": [],
+   "parent": "body",
+   "z": -5,
+   "swaps": {
+    "on": {
+     "shapes": [
+      {
+       "shape": "circle",
+       "cx": 0,
+       "cy": -153,
+       "r": 54.4,
+       "fill": "#ff8fa3",
+       "opacity": 0.12,
+       "stroke": "none"
+      },
+      {
+       "shape": "circle",
+       "cx": 0,
+       "cy": -153,
+       "r": 44.8,
+       "fill": "#ff8fa3",
+       "opacity": 0.18,
+       "stroke": "none"
+      },
+      {
+       "shape": "circle",
+       "cx": 0,
+       "cy": -153,
+       "r": 36.8,
+       "fill": "#ff8fa3",
+       "opacity": 0.26,
+       "stroke": "none"
+      },
+      {
+       "shape": "capsule",
+       "a": [
+        0.0,
+        -194.6
+       ],
+       "b": [
+        0.0,
+        -209.0
+       ],
+       "r": 2.24,
+       "r2": 1.34,
+       "fill": "#ff8fa3",
+       "opacity": 0.55,
+       "stroke": "none"
+      },
+      {
+       "shape": "capsule",
+       "a": [
+        29.42,
+        -182.42
+       ],
+       "b": [
+        39.6,
+        -192.6
+       ],
+       "r": 2.24,
+       "r2": 1.34,
+       "fill": "#ff8fa3",
+       "opacity": 0.55,
+       "stroke": "none"
+      },
+      {
+       "shape": "capsule",
+       "a": [
+        41.6,
+        -153.0
+       ],
+       "b": [
+        56.0,
+        -153.0
+       ],
+       "r": 2.24,
+       "r2": 1.34,
+       "fill": "#ff8fa3",
+       "opacity": 0.55,
+       "stroke": "none"
+      },
+      {
+       "shape": "capsule",
+       "a": [
+        29.42,
+        -123.58
+       ],
+       "b": [
+        39.6,
+        -113.4
+       ],
+       "r": 2.24,
+       "r2": 1.34,
+       "fill": "#ff8fa3",
+       "opacity": 0.55,
+       "stroke": "none"
+      },
+      {
+       "shape": "capsule",
+       "a": [
+        0.0,
+        -111.4
+       ],
+       "b": [
+        0.0,
+        -97.0
+       ],
+       "r": 2.24,
+       "r2": 1.34,
+       "fill": "#ff8fa3",
+       "opacity": 0.55,
+       "stroke": "none"
+      },
+      {
+       "shape": "capsule",
+       "a": [
+        -29.42,
+        -123.58
+       ],
+       "b": [
+        -39.6,
+        -113.4
+       ],
+       "r": 2.24,
+       "r2": 1.34,
+       "fill": "#ff8fa3",
+       "opacity": 0.55,
+       "stroke": "none"
+      },
+      {
+       "shape": "capsule",
+       "a": [
+        -41.6,
+        -153.0
+       ],
+       "b": [
+        -56.0,
+        -153.0
+       ],
+       "r": 2.24,
+       "r2": 1.34,
+       "fill": "#ff8fa3",
+       "opacity": 0.55,
+       "stroke": "none"
+      },
+      {
+       "shape": "capsule",
+       "a": [
+        -29.42,
+        -182.42
+       ],
+       "b": [
+        -39.6,
+        -192.6
+       ],
+       "r": 2.24,
+       "r2": 1.34,
+       "fill": "#ff8fa3",
+       "opacity": 0.55,
+       "stroke": "none"
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "units": 2,
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "simple",
+  "id": "love_hotel",
+  "name": "love hotel",
+  "emoji": "1F3E9",
+  "group": "travel_places",
+  "subgroup": "place-building",
+  "tags": [
+   "hotel",
+   "love",
+   "heart",
+   "building",
+   "romance",
+   "couple",
+   "night",
+   "city"
+  ],
+  "kind": "place",
+  "template": "object_rigid",
+  "drawn": "side",
+  "main": "wall",
+  "tier": 2,
+  "aliases": [
+   "romance hotel",
+   "couples hotel",
+   "heart hotel"
+  ],
+  "size_cm": {
+   "h": 1700,
+   "w": 1310.0
+  }
+ },
+ "views": {
+  "side": {}
+ },
+ "states": {
+  "closed": {
+   "door": {
+    "scale_x": 1
+   },
+   "door_l": {
+    "scale_x": 1
+   },
+   "sign": {
+    "swap": "plain"
+   }
+  },
+  "open": {
+   "door": {
+    "scale_x": 0.2
+   },
+   "door_l": {
+    "scale_x": 0.2
+   },
+   "sign": {
+    "swap": "plain"
+   }
+  },
+  "on": {
+   "door": {
+    "scale_x": 1
+   },
+   "door_l": {
+    "scale_x": 1
+   },
+   "sign": {
+    "swap": "lit"
+   },
+   "glow": {
+    "swap": "on"
+   }
+  }
+ },
+ "variants": {
+  "lights": {
+   "on": {
+    "colours": {
+     "window": "#ffd23f"
+    }
+   }
+  }
+ },
+ "description": "Simple love hotel, front facade (crisp cut-card blocks, a stepped roof edge, a faceted heart and one straight shade cut): pink walls, a big red heart sign on the roof, purple double doors; large scenery (stays put); states closed / open (the doors slide apart onto a warm hall) and on (the heart lit and glowing, doors closed); variant lights on (warm windows)."
+}

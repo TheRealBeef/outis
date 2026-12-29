@@ -31,7 +31,7 @@ from outis_anim import Rig, chord_split, crescent, even, thick, in_px  # noqa: E
 
 META = dict(id="snail", name="snail", emoji="1F40C", group="animals_nature", subgroup="animal-bug",
             tags=["snail", "animal", "bug", "mollusc", "slow", "shell", "garden"], kind="creature",
-            template="snake", drawn="side", main="shell", tier=1)
+            template="snake", plan="creeping", drawn="side", main="shell", tier=1)
 
 SKELETON = {
     "hips": (None, 0), "tail_1": ("hips", -2), "tail_2": ("tail_1", -3), "tail_3": ("tail_2", -4),

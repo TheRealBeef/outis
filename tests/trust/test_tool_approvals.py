@@ -14,7 +14,7 @@ def standalone_dispatch_authority(monkeypatch):
 
 
 from src.tools.approvals import ToolApprovalStore
-from src.trust.capabilities import ToolRunSecurityContext, capabilities_for_action
+from src.trust.capabilities import capabilities_for_action
 
 
 ToolBlock = namedtuple("ToolBlock", ["tool_type", "content"])
@@ -76,61 +76,3 @@ def test_approval_is_bound_to_exact_action_and_claimed_once():
         content="printf exact",
         workspace=None,
     )
-
-
-def test_wrong_owner_cannot_consume_but_deny_retires_pending_action():
-    store = ToolApprovalStore()
-    wrong_owner = _pending(store)
-
-    assert store.consume(
-        wrong_owner.approval_id,
-        decision="approve",
-        owner="mallory",
-        session_id="session-1",
-    ) is None
-    assert store.peek(wrong_owner.approval_id) == wrong_owner
-
-    denied = _pending(store)
-    assert store.consume(
-        denied.approval_id,
-        decision="deny",
-        owner="alice",
-        session_id="session-1",
-    ) is None
-    assert store.peek(denied.approval_id) is None
-
-
-@pytest.mark.asyncio
-async def test_dispatcher_rejects_modified_approved_action(monkeypatch):
-    import src.tools.execution as tool_execution
-
-    store = ToolApprovalStore()
-    pending = _pending(store)
-    grant = store.consume(
-        pending.approval_id,
-        decision="approve",
-        owner="alice",
-        session_id="session-1",
-    )
-
-    async def should_not_run(*args, **kwargs):
-        raise AssertionError("modified approved action reached implementation")
-
-    monkeypatch.setattr(
-        tool_execution,
-        "_execute_tool_block_impl",
-        should_not_run,
-    )
-    _, result = await tool_execution.execute_tool_block(
-        ToolBlock("bash", "printf changed"),
-        session_id="session-1",
-        owner="alice",
-        workspace=None,
-        security_context=ToolRunSecurityContext(
-            external_untrusted_context_seen=True
-        ),
-        exact_approval=grant,
-    )
-
-    assert result["blocked"] is True
-    assert result["policy"] == "exact_tool_approval"

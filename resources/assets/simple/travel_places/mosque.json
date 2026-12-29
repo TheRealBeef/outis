@@ -1,0 +1,1031 @@
+{
+ "name": "Mosque",
+ "kind": "object",
+ "colours": {
+  "wall": "#fbeed3",
+  "wall_shade": "#dcc597",
+  "side": "#f0d39a",
+  "dome": "#41b56c",
+  "gold": "#f5bd33",
+  "door": "#a5622f",
+  "hall": "#3c4f73",
+  "glass": "#4f7cc0",
+  "line": "#86682f"
+ },
+ "parts": [
+  {
+   "id": "minaret_l",
+   "joint": [
+    -88,
+    0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -97,
+       -104
+      ],
+      [
+       -79,
+       -104
+      ],
+      [
+       -77,
+       0
+      ],
+      [
+       -99,
+       0
+      ]
+     ],
+     "fill": "$wall",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -78.78,
+       -92.49
+      ],
+      [
+       -77,
+       0
+      ],
+      [
+       -87.0,
+       0.0
+      ]
+     ],
+     "fill": "$wall.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -100,
+       -104
+      ],
+      [
+       -88,
+       -138
+      ],
+      [
+       -76,
+       -104
+      ]
+     ],
+     "fill": "$dome",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -86.0,
+       -104.0
+      ],
+      [
+       -84.21,
+       -127.26
+      ],
+      [
+       -76,
+       -104
+      ]
+     ],
+     "fill": "$dome.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -88,
+       -146
+      ],
+      [
+       -83.5,
+       -140
+      ],
+      [
+       -88,
+       -132
+      ],
+      [
+       -92.5,
+       -140
+      ]
+     ],
+     "fill": "$gold",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -105,
+       -107
+      ],
+      [
+       -71,
+       -107
+      ],
+      [
+       -73,
+       -99
+      ],
+      [
+       -79,
+       -94
+      ],
+      [
+       -97,
+       -94
+      ],
+      [
+       -103,
+       -99
+      ]
+     ],
+     "fill": "$wall",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -84,
+       -70
+      ],
+      [
+       -84.0,
+       -79.52
+      ],
+      [
+       -88,
+       -87
+      ],
+      [
+       -92.0,
+       -79.52
+      ],
+      [
+       -92,
+       -70
+      ]
+     ],
+     "fill": "$glass",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": 1
+  },
+  {
+   "id": "minaret_r",
+   "joint": [
+    88,
+    0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       79,
+       -104
+      ],
+      [
+       97,
+       -104
+      ],
+      [
+       99,
+       0
+      ],
+      [
+       77,
+       0
+      ]
+     ],
+     "fill": "$wall",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       97.22,
+       -92.49
+      ],
+      [
+       99,
+       0
+      ],
+      [
+       89.0,
+       0.0
+      ]
+     ],
+     "fill": "$wall.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       76,
+       -104
+      ],
+      [
+       88,
+       -138
+      ],
+      [
+       100,
+       -104
+      ]
+     ],
+     "fill": "$dome",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       90.0,
+       -104.0
+      ],
+      [
+       91.79,
+       -127.26
+      ],
+      [
+       100,
+       -104
+      ]
+     ],
+     "fill": "$dome.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       88,
+       -146
+      ],
+      [
+       92.5,
+       -140
+      ],
+      [
+       88,
+       -132
+      ],
+      [
+       83.5,
+       -140
+      ]
+     ],
+     "fill": "$gold",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       71,
+       -107
+      ],
+      [
+       105,
+       -107
+      ],
+      [
+       103,
+       -99
+      ],
+      [
+       97,
+       -94
+      ],
+      [
+       79,
+       -94
+      ],
+      [
+       73,
+       -99
+      ]
+     ],
+     "fill": "$wall",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       92,
+       -70
+      ],
+      [
+       92.0,
+       -79.52
+      ],
+      [
+       88,
+       -87
+      ],
+      [
+       84.0,
+       -79.52
+      ],
+      [
+       84,
+       -70
+      ]
+     ],
+     "fill": "$glass",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": 1
+  },
+  {
+   "id": "dome",
+   "joint": [
+    0,
+    -66
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       36.98,
+       -66
+      ],
+      [
+       43,
+       -81.08
+      ],
+      [
+       38.7,
+       -97.9
+      ],
+      [
+       22.36,
+       -114.72
+      ],
+      [
+       0,
+       -124
+      ],
+      [
+       -22.36,
+       -114.72
+      ],
+      [
+       -38.7,
+       -97.9
+      ],
+      [
+       -43,
+       -81.08
+      ],
+      [
+       -36.98,
+       -66
+      ]
+     ],
+     "fill": "$dome",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       9.46,
+       -66.0
+      ],
+      [
+       36.98,
+       -66
+      ],
+      [
+       43,
+       -81.08
+      ],
+      [
+       38.7,
+       -97.9
+      ],
+      [
+       31.89,
+       -104.91
+      ]
+     ],
+     "fill": "$dome.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -2.8,
+       -132
+      ],
+      [
+       2.8,
+       -132
+      ],
+      [
+       2.8,
+       -119
+      ],
+      [
+       -2.8,
+       -119
+      ]
+     ],
+     "fill": "$gold",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       11.817693036146496,
+       -139.91622186799682
+      ],
+      [
+       9.192533317427737,
+       -134.28654868376154
+      ],
+      [
+       4.104241719908026,
+       -130.7236885505691
+      ],
+      [
+       -2.0837781320031663,
+       -130.1823069638535
+      ],
+      [
+       -7.713451316238473,
+       -132.80746668257225
+      ],
+      [
+       -11.276311449430901,
+       -137.89575828009197
+      ],
+      [
+       -11.817693036146496,
+       -144.08377813200318
+      ],
+      [
+       -9.192533317427737,
+       -149.71345131623846
+      ],
+      [
+       -4.104241719908023,
+       -153.2763114494309
+      ],
+      [
+       -6.473479983543161,
+       -149.67881037977224
+      ],
+      [
+       -7.188041210400513,
+       -145.4309042898098
+      ],
+      [
+       -6.1261965540741805,
+       -141.25624384590552
+      ],
+      [
+       -3.4688362171369365,
+       -137.86600197610613
+      ],
+      [
+       0.33134604074161866,
+       -135.837722236284
+      ],
+      [
+       4.626971401628384,
+       -135.51693156470145
+      ],
+      [
+       8.686259998215952,
+       -136.9582781523347
+      ]
+     ],
+     "fill": "$gold",
+     "smooth": false
+    }
+   ],
+   "parent": "body",
+   "z": -1
+  },
+  {
+   "id": "body",
+   "joint": [
+    0,
+    0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -86,
+       -54
+      ],
+      [
+       86,
+       -54
+      ],
+      [
+       86,
+       0
+      ],
+      [
+       -86,
+       0
+      ]
+     ],
+     "fill": "$side",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       86.0,
+       -38.0
+      ],
+      [
+       86,
+       0
+      ],
+      [
+       46.0,
+       0.0
+      ]
+     ],
+     "fill": "$side.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -89,
+       -57
+      ],
+      [
+       89,
+       -57
+      ],
+      [
+       89,
+       -50
+      ],
+      [
+       -89,
+       -50
+      ]
+     ],
+     "fill": "$wall",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -44.5,
+       -13
+      ],
+      [
+       -44.5,
+       -29.8
+      ],
+      [
+       -46.80882352941177,
+       -37.650000000000006
+      ],
+      [
+       -53,
+       -43
+      ],
+      [
+       -59.19117647058823,
+       -37.650000000000006
+      ],
+      [
+       -61.5,
+       -29.8
+      ],
+      [
+       -61.5,
+       -13
+      ]
+     ],
+     "fill": "$glass",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       61.5,
+       -13
+      ],
+      [
+       61.5,
+       -29.8
+      ],
+      [
+       59.19117647058823,
+       -37.650000000000006
+      ],
+      [
+       53,
+       -43
+      ],
+      [
+       46.80882352941177,
+       -37.650000000000006
+      ],
+      [
+       44.5,
+       -29.8
+      ],
+      [
+       44.5,
+       -13
+      ]
+     ],
+     "fill": "$glass",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -40,
+       -70
+      ],
+      [
+       40,
+       -70
+      ],
+      [
+       40,
+       -52
+      ],
+      [
+       -40,
+       -52
+      ]
+     ],
+     "fill": "$wall",
+     "smooth": false
+    }
+   ],
+   "std": "body",
+   "z": 0
+  },
+  {
+   "id": "front",
+   "joint": [
+    0,
+    0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -31,
+       -70
+      ],
+      [
+       31,
+       -70
+      ],
+      [
+       31,
+       0
+      ],
+      [
+       -31,
+       0
+      ]
+     ],
+     "fill": "$wall",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       30.0,
+       -70.0
+      ],
+      [
+       31,
+       -70
+      ],
+      [
+       31,
+       0
+      ],
+      [
+       23.0,
+       0.0
+      ]
+     ],
+     "fill": "$wall.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       22,
+       0
+      ],
+      [
+       22.0,
+       -34.160000000000004
+      ],
+      [
+       15.797198053812924,
+       -51.51212955230568
+      ],
+      [
+       0,
+       -61
+      ],
+      [
+       -15.797198053812924,
+       -51.51212955230568
+      ],
+      [
+       -22.0,
+       -34.160000000000004
+      ],
+      [
+       -22,
+       0
+      ]
+     ],
+     "fill": "$dome",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       17,
+       0
+      ],
+      [
+       17.0,
+       -29.680000000000003
+      ],
+      [
+       12.298870852330374,
+       -44.10933123883432
+      ],
+      [
+       0,
+       -53
+      ],
+      [
+       -12.298870852330374,
+       -44.10933123883432
+      ],
+      [
+       -17.0,
+       -29.680000000000003
+      ],
+      [
+       -17,
+       0
+      ]
+     ],
+     "fill": "$hall",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": 2
+  },
+  {
+   "id": "door_l",
+   "joint": [
+    -17,
+    0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -17,
+       -29.680000000000003
+      ],
+      [
+       0,
+       -29.680000000000003
+      ],
+      [
+       0,
+       0
+      ],
+      [
+       -17,
+       0
+      ]
+     ],
+     "fill": "$door",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -7.7,
+       -17
+      ],
+      [
+       -2.3,
+       -17
+      ],
+      [
+       -2.3,
+       -11
+      ],
+      [
+       -7.7,
+       -11
+      ]
+     ],
+     "fill": "$gold",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "front",
+   "z": 3
+  },
+  {
+   "id": "door_r",
+   "joint": [
+    17,
+    0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       0,
+       -29.680000000000003
+      ],
+      [
+       17,
+       -29.680000000000003
+      ],
+      [
+       17,
+       0
+      ],
+      [
+       0,
+       0
+      ]
+     ],
+     "fill": "$door.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       2.3,
+       -17
+      ],
+      [
+       7.7,
+       -17
+      ],
+      [
+       7.7,
+       -11
+      ],
+      [
+       2.3,
+       -11
+      ]
+     ],
+     "fill": "$gold",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "front",
+   "z": 3
+  }
+ ],
+ "units": 2,
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "simple",
+  "id": "mosque",
+  "name": "mosque",
+  "emoji": "1F54C",
+  "group": "travel_places",
+  "subgroup": "place-religious",
+  "tags": [
+   "mosque",
+   "islam",
+   "muslim",
+   "religion",
+   "worship",
+   "prayer",
+   "minaret",
+   "dome",
+   "building"
+  ],
+  "kind": "place",
+  "template": "object_rigid",
+  "drawn": "side",
+  "main": "wall",
+  "tier": 3,
+  "aliases": [
+   "masjid"
+  ],
+  "size_cm": {
+   "h": 3000,
+   "w": 4110.0
+  }
+ },
+ "views": {
+  "side": {}
+ },
+ "states": {
+  "closed": {
+   "door_l": {
+    "scale_x": 1
+   },
+   "door_r": {
+    "scale_x": 1
+   }
+  },
+  "open": {
+   "door_l": {
+    "scale_x": 0.2
+   },
+   "door_r": {
+    "scale_x": 0.2
+   }
+  }
+ },
+ "variants": {
+  "lights": {
+   "on": {
+    "colours": {
+     "hall": "#ffd65a",
+     "glass": "#f7b733"
+    }
+   }
+  }
+ },
+ "description": "Simple mosque, front (a faceted dome, tapered cut-card minarets with cone caps, straight shade cuts): sand prayer hall with white front, big green dome with a golden crescent, two minarets, a pointed entrance arch with brown double doors; large scenery; states closed / open (the doors), variant lights on (windows and hall lit warm)."
+}

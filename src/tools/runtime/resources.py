@@ -258,7 +258,8 @@ class FilesystemResource:
             raise ValueError("Malformed filesystem ancestor chain")
 
     @classmethod
-    def resolve(cls, root, selector, *, allow_missing=False):
+    def resolve(cls, root, selector, *, allow_missing=False, snapshot=None):
+        """``snapshot``: one ``_control_plane_snapshot`` shared by a whole scan."""
         root.validate()
         if not isinstance(selector, str):
             raise ValueError("Resource path must be a string")
@@ -269,7 +270,7 @@ class FilesystemResource:
             elif value.startswith("/workspace/"):
                 value = os.path.join(root.path, value[len("/workspace/"):])
         path = confine(root.path, value)
-        if _is_sensitive_path(path) or _control_plane_path(path):
+        if _is_sensitive_path(path) or _control_plane_path(path, snapshot=snapshot):
             raise ValueError("Resource path is sensitive")
         ancestors = [PathObservation(root.path, root.identity)]
         relative = Path(path).relative_to(root.path)
@@ -291,9 +292,9 @@ class FilesystemResource:
             raise ValueError("Filesystem resource is unresolved or missing")
         return cls(root, path, identity, tuple(ancestors))
 
-    def validate(self):
+    def validate(self, *, snapshot=None):
         try:
-            if self.resolve(self.root, self.path, allow_missing=self.identity is None) != self:
+            if self.resolve(self.root, self.path, allow_missing=self.identity is None, snapshot=snapshot) != self:
                 raise ResourceIdentityError("Filesystem resource identity changed")
         except (ValueError, OSError, RuntimeError) as error:
             raise ResourceIdentityError("Filesystem resource identity changed or is unresolved") from error

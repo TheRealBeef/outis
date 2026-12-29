@@ -1,0 +1,451 @@
+{
+ "name": "Nightstand",
+ "kind": "object",
+ "colours": {
+  "wood": "#c98a4b",
+  "metal": "#b8c2cc",
+  "shade": "#ffd98a",
+  "book": "#d2483f",
+  "book2": "#5aa356",
+  "line": "#3a2c22"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0.0,
+    0.0
+   ],
+   "shapes": [
+    {
+     "shape": "rect",
+     "x": -39.0,
+     "y": -18,
+     "w": 9,
+     "h": 18,
+     "r": 1.44,
+     "fill": "$wood.shade"
+    },
+    {
+     "shape": "rect",
+     "x": 30.0,
+     "y": -18,
+     "w": 9,
+     "h": 18,
+     "r": 1.44,
+     "fill": "$wood.shade"
+    },
+    {
+     "shape": "rect",
+     "x": -42.0,
+     "y": -90,
+     "w": 84,
+     "h": 76,
+     "r": 12.16,
+     "fill": "$wood.shade"
+    },
+    {
+     "shape": "rect",
+     "x": -37.0,
+     "y": -85.0,
+     "w": 74,
+     "h": 30.5,
+     "r": 4.88,
+     "fill": "$wood"
+    },
+    {
+     "shape": "rect",
+     "x": -12,
+     "y": -72.75,
+     "w": 24,
+     "h": 6,
+     "r": 0.96,
+     "fill": "$metal"
+    },
+    {
+     "shape": "rect",
+     "x": -37.0,
+     "y": -49.5,
+     "w": 74,
+     "h": 30.5,
+     "r": 4.88,
+     "fill": "$wood"
+    },
+    {
+     "shape": "rect",
+     "x": -12,
+     "y": -37.25,
+     "w": 24,
+     "h": 6,
+     "r": 0.96,
+     "fill": "$metal"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -44.99,
+       -103.34
+      ],
+      [
+       -40.23,
+       -100.0
+      ],
+      [
+       -32.05,
+       -100.0
+      ],
+      [
+       -23.87,
+       -100.0
+      ],
+      [
+       -15.68,
+       -100.0
+      ],
+      [
+       -7.5,
+       -100.0
+      ],
+      [
+       0.69,
+       -100.0
+      ],
+      [
+       8.87,
+       -100.0
+      ],
+      [
+       17.05,
+       -100.0
+      ],
+      [
+       25.24,
+       -100.0
+      ],
+      [
+       33.42,
+       -100.0
+      ],
+      [
+       41.61,
+       -100.0
+      ],
+      [
+       44.29,
+       -104.52
+      ],
+      [
+       39.82,
+       -111.35
+      ],
+      [
+       32.05,
+       -113.0
+      ],
+      [
+       23.87,
+       -113.0
+      ],
+      [
+       15.68,
+       -113.0
+      ],
+      [
+       7.5,
+       -113.0
+      ],
+      [
+       -0.69,
+       -113.0
+      ],
+      [
+       -8.87,
+       -113.0
+      ],
+      [
+       -17.05,
+       -113.0
+      ],
+      [
+       -25.24,
+       -113.0
+      ],
+      [
+       -33.42,
+       -113.0
+      ],
+      [
+       -40.74,
+       -110.33
+      ]
+     ],
+     "fill": "$wood",
+     "smooth": true
+    },
+    {
+     "shape": "rect",
+     "x": -47.0,
+     "y": -100,
+     "w": 94,
+     "h": 10,
+     "r": 1.6,
+     "fill": "$wood"
+    },
+    {
+     "shape": "rect",
+     "x": 2.240000000000002,
+     "y": -113.2,
+     "w": 36,
+     "h": 8,
+     "r": 1.28,
+     "fill": "$book"
+    },
+    {
+     "shape": "rect",
+     "x": 5.240000000000002,
+     "y": -121.2,
+     "w": 30,
+     "h": 8,
+     "r": 1.28,
+     "fill": "$book2"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  },
+  {
+   "id": "lamp",
+   "joint": [
+    -17.6,
+    -105.2
+   ],
+   "shapes": [
+    {
+     "shape": "rect",
+     "x": -21.1,
+     "y": -141.2,
+     "w": 7,
+     "h": 33.999999999999986,
+     "r": 3.5,
+     "fill": "$metal"
+    },
+    {
+     "shape": "ellipse",
+     "cx": -17.6,
+     "cy": -107.2,
+     "rx": 14,
+     "ry": 5,
+     "rotate": 0,
+     "fill": "$metal"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -43.48,
+       -140.07
+      ],
+      [
+       -39.81,
+       -135.22
+      ],
+      [
+       -32.45,
+       -135.2
+      ],
+      [
+       -25.08,
+       -135.2
+      ],
+      [
+       -17.71,
+       -135.2
+      ],
+      [
+       -10.35,
+       -135.2
+      ],
+      [
+       -2.98,
+       -135.2
+      ],
+      [
+       4.38,
+       -135.2
+      ],
+      [
+       8.31,
+       -139.85
+      ],
+      [
+       6.69,
+       -147.03
+      ],
+      [
+       5.04,
+       -154.21
+      ],
+      [
+       3.4,
+       -161.39
+      ],
+      [
+       1.76,
+       -168.57
+      ],
+      [
+       0.11,
+       -175.75
+      ],
+      [
+       -2.95,
+       -182.21
+      ],
+      [
+       -10.12,
+       -183.2
+      ],
+      [
+       -17.49,
+       -183.2
+      ],
+      [
+       -24.85,
+       -183.2
+      ],
+      [
+       -32.06,
+       -182.32
+      ],
+      [
+       -35.26,
+       -175.97
+      ],
+      [
+       -36.9,
+       -168.79
+      ],
+      [
+       -38.55,
+       -161.61
+      ],
+      [
+       -40.19,
+       -154.43
+      ],
+      [
+       -41.84,
+       -147.25
+      ]
+     ],
+     "fill": "$shade",
+     "smooth": true
+    }
+   ],
+   "parent": "body",
+   "z": 1
+  },
+  {
+   "id": "light",
+   "joint": [
+    -17.6,
+    -154.39999999999998
+   ],
+   "shapes": [],
+   "parent": "lamp",
+   "z": -1
+  },
+  {
+   "id": "glow",
+   "joint": [
+    -17.6,
+    -154.39999999999998
+   ],
+   "shapes": [],
+   "parent": "light",
+   "z": -5,
+   "swaps": {
+    "on": {
+     "shapes": [
+      {
+       "shape": "circle",
+       "cx": -17.6,
+       "cy": -154.39999999999998,
+       "r": 68.0,
+       "fill": "#ffe27a",
+       "opacity": 0.12,
+       "stroke": "none"
+      },
+      {
+       "shape": "circle",
+       "cx": -17.6,
+       "cy": -154.39999999999998,
+       "r": 56.0,
+       "fill": "#ffe27a",
+       "opacity": 0.18,
+       "stroke": "none"
+      },
+      {
+       "shape": "circle",
+       "cx": -17.6,
+       "cy": -154.39999999999998,
+       "r": 46.0,
+       "fill": "#ffe27a",
+       "opacity": 0.26,
+       "stroke": "none"
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "units": 2,
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "rounded",
+  "id": "nightstand",
+  "name": "nightstand",
+  "group": "objects",
+  "subgroup": "household",
+  "tags": [
+   "nightstand",
+   "bedside table",
+   "bedside lamp",
+   "table lamp",
+   "bedroom",
+   "furniture",
+   "fixture"
+  ],
+  "kind": "object",
+  "template": "object_rigid",
+  "size_cm": {
+   "h": 95,
+   "w": 45,
+   "d": 40
+  },
+  "drawn": "front",
+  "main": "wood",
+  "tier": 2,
+  "aliases": [
+   "bedside table",
+   "bedside cabinet",
+   "night table"
+  ]
+ },
+ "views": {
+  "front": {}
+ },
+ "states": {
+  "off": {},
+  "on": {
+   "glow": {
+    "swap": "on"
+   }
+  }
+ },
+ "description": "Rounded bedside table seen front-on: two wooden drawers on short legs, a table lamp with a cream yellow shade (state on glows) and two books on top. Room furniture: floor_back_* slots beside a bed."
+}

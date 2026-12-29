@@ -688,6 +688,15 @@ def describe_call(tool_name: Any, content: Any) -> Dict[str, Any]:
     return out
 
 
+def plain_ask(tool_name: Any, content: Any) -> str:
+    """One line for a person who allows or refuses the call: "Send email “Offer” to a@example.org"."""
+    try:
+        return str(describe_call(tool_name, content).get("asked") or "") or tool_title(tool_name)
+    except Exception:
+        logger.debug("call of %s not described", tool_name, exc_info=True)
+        return tool_title(tool_name)
+
+
 # ── per-tool result lines ─────────────────────────────────────────────────
 
 def _res_search_chats(text, a):

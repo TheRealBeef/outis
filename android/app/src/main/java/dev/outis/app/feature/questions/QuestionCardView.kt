@@ -51,7 +51,7 @@ import kotlinx.serialization.json.contentOrNull
 
 /**
  * A question card: asker line, title, per question its about chip (a page opens), folded excerpt and input;
- * Submit / Dismiss (+ Skip all on an open scoping round). Settled: "You said" rows, Dismissed, Closed: reason.
+ * Submit / Skip. Settled: "You said" rows, Skipped, Closed: reason.
  */
 @Composable
 fun QuestionCardView(
@@ -203,8 +203,7 @@ private fun OpenForm(card: QuestionCard, onSubmit: (QAnswers) -> Unit, onDismiss
                     if (reviewing) { reviewing = false; if (steps) index = questions.size - 1 } else index--
                 }, small = true)
             }
-            GhostButton("Dismiss", onClick = { onDismiss(false) }, small = true, enabled = !busy)
-            if (card.scoping) GhostButton("Skip all", onClick = { onDismiss(true) }, small = true, enabled = !busy)
+            GhostButton("Skip", onClick = { onDismiss(card.skips) }, small = true, enabled = !busy)
         }
     }
 }
@@ -374,13 +373,13 @@ fun QuestionCardBox(
     QuestionCardView(
         local,
         onSubmit = { a -> run("Answer sent") { api.answer(card.id, a) } },
-        onDismiss = { skip -> run(if (skip) "Skipped: the lead goes on its assumptions" else "Dismissed") { api.dismiss(card.id, skip) } },
+        onDismiss = { skip -> run(if (skip) "Skipped: the agent goes on its assumptions" else "Skipped") { api.dismiss(card.id, skip) } },
         modifier = modifier, busy = busy, error = error, openNote = openNote,
     )
 }
 
 /**
- * A list of cards (project Overview "Waiting on you", the lead chat strip, Needs you): open cards, then
+ * A list of cards (a run's "Waiting on you", Needs you): open cards, then
  * unread answers ([showSent]), then settled scoping rounds folded ([showEarlier]).
  */
 @Composable
@@ -389,7 +388,7 @@ fun QuestionCardList(
     api: QuestionsApi,
     onChanged: (QuestionCard) -> Unit,
     modifier: Modifier = Modifier,
-    title: String? = "Waiting on you",
+    title: String? = "Waiting for you",
     showSent: Boolean = true,
     showEarlier: Boolean = false,
     openNote: ((String) -> Unit)? = null,
@@ -430,7 +429,7 @@ fun PageQuestions(
     Column(verticalArrangement = Arrangement.spacedBy(Space.sm)) {
         Text("To check on this page", style = MaterialTheme.typography.labelLarge)
         if (QuestionCards.open(mine).isEmpty() && QuestionCards.sent(mine).isEmpty()) {
-            Text("No open questions: read it with the lead for anything missing, then Next.", style = MaterialTheme.typography.bodySmall,
+            Text("No open questions: read it with the agent for anything missing, then Next.", style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.muted)
         }
         QuestionCardList(mine, api, onChanged, title = null, openNote = openNote, toast = toast)

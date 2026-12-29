@@ -78,7 +78,7 @@
   font-family: var(--font-heading);
   font-size: var(--text-xs);
   font-weight: 600;
-  opacity: 0.75;
+  opacity: max(0.75, var(--dim-min));
 }
 .studio-lib-side-head:first-child { margin-top: 0; }
 .studio-lib-tree { display: flex; flex-direction: column; gap: 1px; }
@@ -105,7 +105,7 @@
 .studio-lib-place.studio-lib-drop,
 .studio-lib-tags .studio-lib-drop { border-color: var(--red); border-style: dashed; }
 .studio-lib-tags { display: flex; flex-wrap: wrap; gap: var(--space-1); }
-.studio-lib-hint { margin: 0; font-size: var(--text-xs); opacity: 0.6; }
+.studio-lib-hint { margin: 0; font-size: var(--text-xs); opacity: max(0.6, var(--dim-min)); }
 .studio-lib-icon-btn {
   display: inline-flex;
   align-items: center;
@@ -128,7 +128,7 @@
 .studio-lib-toolbar [data-act="trash"].active { border-color: var(--red); color: var(--red); }
 .studio-lib-check { display: inline-flex; align-items: center; gap: var(--space-1); font-size: var(--text-xs); white-space: nowrap; }
 .studio-lib-phone-only { display: none; }
-.studio-lib-crumb { margin: var(--space-1) 0 var(--space-2); font-size: var(--text-xs); opacity: 0.7; }
+.studio-lib-crumb { margin: var(--space-1) 0 var(--space-2); font-size: var(--text-xs); opacity: max(0.7, var(--dim-min)); }
 .studio-lib-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(168px, 1fr));
@@ -167,14 +167,14 @@
 }
 .studio-lib-thumb { overflow: hidden; }
 .studio-lib-thumb-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; padding: var(--space-2); box-sizing: border-box; }
-.studio-lib-thumb-icon { opacity: 0.45; display: inline-flex; }
+.studio-lib-thumb-icon { opacity: max(0.45, var(--icon-min)); display: inline-flex; }
 .studio-lib-thumb-img:not(.studio-lib-thumb-ready) { visibility: hidden; }
 .studio-lib-thumb:has(.studio-lib-thumb-ready) .studio-lib-thumb-icon { display: none; }
 .studio-lib-thumb-wave { padding: var(--space-3) var(--space-2); }
 .studio-lib-play { position: absolute; right: var(--space-1); bottom: var(--space-1); background: var(--bg); border-color: var(--border); opacity: 1; }
 .studio-lib-body { display: flex; flex-direction: column; gap: 2px; padding: var(--space-2); padding-right: 30px; min-width: 0; }
 .studio-lib-name { font-weight: 600; font-size: var(--text-sm); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.studio-lib-kind, .studio-lib-meta { display: flex; align-items: center; gap: var(--space-1); font-size: var(--text-xs); opacity: 0.7; min-width: 0; }
+.studio-lib-kind, .studio-lib-meta { display: flex; align-items: center; gap: var(--space-1); font-size: var(--text-xs); opacity: max(0.7, var(--dim-min)); min-width: 0; }
 .studio-lib-meta { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; display: block; }
 .studio-lib-tags-row { display: flex; flex-wrap: wrap; gap: 3px; margin-top: 2px; }
 .studio-lib-tag {
@@ -201,7 +201,7 @@
 .pack-mgr-item { display: flex; align-items: center; gap: var(--space-2); padding: var(--space-1) var(--space-2); border-bottom: 1px solid var(--border); min-width: 0; }
 .pack-mgr-item:last-child { border-bottom: 0; }
 .pack-mgr-name { font-size: var(--text-sm); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.pack-mgr-count { font-size: var(--text-xs); opacity: 0.65; white-space: nowrap; }
+.pack-mgr-count { font-size: var(--text-xs); opacity: max(0.65, var(--dim-min)); white-space: nowrap; }
 .pack-mgr-item .pack-mgr-count { flex: 1; overflow: hidden; text-overflow: ellipsis; }
 .pack-mgr-switch { display: inline-flex; align-items: center; gap: 4px; font-size: var(--text-xs); white-space: nowrap; }
 .pack-mgr-off .pack-mgr-name { opacity: 0.55; }
@@ -247,7 +247,7 @@
 .studio-item-head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--space-2); }
 .studio-item-title { display: flex; flex-direction: column; gap: var(--space-1); min-width: 0; flex: 1 1 320px; }
 .studio-item-name { font-family: var(--font-heading); font-weight: 600; font-size: var(--text-lg, var(--text-base)); overflow-wrap: anywhere; }
-.studio-item-desc { margin: 0; font-size: var(--text-xs); opacity: 0.75; }
+.studio-item-desc { margin: 0; font-size: var(--text-xs); opacity: max(0.75, var(--dim-min)); }
 .studio-item-facts { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-3); margin: 0; font-size: var(--text-xs); }
 .studio-item-facts > div { display: flex; gap: var(--space-1); min-width: 0; }
 .studio-item-facts dt { opacity: 0.65; }

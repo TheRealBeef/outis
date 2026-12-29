@@ -53,7 +53,7 @@ object WizardPayloads {
 
     /**
      * finishers.js:415-428 `email_account`: the account body for `POST /api/email/accounts/test` and
-     * `POST /api/email/accounts` (src/mail/routes.py:7618, 7331). The password is both IMAP and SMTP's.
+     * `POST /api/email/accounts` (src/mail/routes/). The password is both IMAP and SMTP's.
      */
     fun emailAccount(a: Answers): JsonObject {
         val preset = emailPreset(t(a, "provider"))
@@ -256,16 +256,19 @@ class WizardFinishers(private val container: AppContainer, private val context: 
  * it, the chat composer of that chat sends it once it is shown ([take]). Consume-once like ChatNav.
  */
 object ChatKickoff {
-    private val _pending = kotlinx.coroutines.flow.MutableStateFlow<Pair<String, String>?>(null)
-    val pending: kotlinx.coroutines.flow.StateFlow<Pair<String, String>?> = _pending
+    /** [goal]: sent with Goal mode on. */
+    data class Kickoff(val sessionId: String, val text: String, val goal: Boolean = false)
 
-    fun post(sessionId: String, text: String) { _pending.value = sessionId to text }
+    private val _pending = kotlinx.coroutines.flow.MutableStateFlow<Kickoff?>(null)
+    val pending: kotlinx.coroutines.flow.StateFlow<Kickoff?> = _pending
 
-    /** The text waiting for [sessionId], taken (null when none). */
-    fun take(sessionId: String): String? {
+    fun post(sessionId: String, text: String, goal: Boolean = false) { _pending.value = Kickoff(sessionId, text, goal) }
+
+    /** What waits for [sessionId], taken (null when none). */
+    fun take(sessionId: String): Kickoff? {
         val p = _pending.value ?: return null
-        if (p.first != sessionId) return null
-        return if (_pending.compareAndSet(p, null)) p.second else null
+        if (p.sessionId != sessionId) return null
+        return if (_pending.compareAndSet(p, null)) p else null
     }
 }
 

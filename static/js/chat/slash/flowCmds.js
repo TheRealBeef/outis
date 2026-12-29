@@ -5,7 +5,7 @@ import { runRecap } from '../summaries.js';
 import { esc as _escText } from '../../ui/widgets/escape.js';
 import { apiJson } from '../../ui/boot/http.js';
 import { slashState } from './state.js';
-import { _isCmd, slashReply } from './shared.js';
+import { REFUSED, _isCmd, slashReply } from './shared.js';
 import { _lastSentUserBubble } from './dataCmds.js';
 
 function _wizardHiddenNote(def) {
@@ -61,34 +61,41 @@ export async function _cmdWizard(args) {
   return true;
 }
 
-const PLAN_ARG = { plan: 'plan', autoplan: 'autoplan', goal: 'goal', auto: 'auto', off: 'auto' };
-const PLAN_REPLY = {
-  plan: 'Plan first on: your next message gets a plan to approve before anything changes.',
-  autoplan: 'Automatic planning on: every message is planned first; auto-review approves the plan and it runs on by itself (it holds risky plans for you).',
-  goal: 'Goal on: your next message is the goal; the chat keeps working turn after turn until a checker confirms it is met (Stop in the Goal tab ends it).',
-  auto: 'Plan: the agent decides when to plan; you approve its plan (in auto-review approval mode the reviewer does).',
+const TYPE_ARG = { plan: 'plan', ask: 'ask', goal: 'goal', research: 'research', auto: 'auto', off: 'auto' };
+const TYPE_REPLY = {
+  auto: 'Auto: the agent picks what fits.',
+  ask: 'Ask: the chat only looks and answers; it changes nothing.',
+  plan: 'Plan: the agent makes a plan before it changes anything.',
+  goal: 'Goal: your next message is the goal; the chat keeps working until it is done and checked.',
+  research: 'Research: your next message is the question; many sources are read and a report is written.',
 };
 
 export async function _cmdPlan(args, ctx = {}) {
   const words = (Array.isArray(args) ? args : []).map(String).filter(Boolean);
   const first = (words[0] || 'plan').toLowerCase();
-  const state = PLAN_ARG[first] || 'plan';
-  const text = (PLAN_ARG[first] ? words.slice(1) : words).join(' ').trim();
-  if (!window.__outisSetPlanState) { slashReply('Plan mode is still loading; try again.'); return true; }
-  if (window.personaChooser?.current?.()?.plan_locked && state !== 'plan') {
-    slashReply('This persona always plans first; pick another persona to change Plan.');
-    return true;
+  const state = TYPE_ARG[first] || 'plan';
+  const text = (TYPE_ARG[first] ? words.slice(1) : words).join(' ').trim();
+  if (!window.chatType) { slashReply('Still loading; try again.'); return text ? REFUSED : true; }
+  if (window.chatType.running()) {
+    slashReply('A goal is running in this chat. Stop it first (the Goal button beside the persona); a message you send steers it.');
+    return text ? REFUSED : true;
   }
-  window.__outisSetPlanState(state);
-  if (state !== 'auto') { try { window.__outisSetChatMode?.('agent'); } catch (_) { /* toggle not loaded */ } }
+  if (window.personaChooser?.current?.()?.plan_locked && state !== 'plan') {
+    slashReply('This persona always plans first; pick another persona to change that.');
+    return text ? REFUSED : true;
+  }
+  const why = window.chatType.blocked(state);
+  if (why) { slashReply(`${window.chatType.typeName(state)}: ${why[0].toLowerCase()}${why.slice(1)}.`); return text ? REFUSED : true; }
+  if (text && slashState._isStreamingFn()) { slashReply('An answer is still running; stop it first.'); return REFUSED; }
+  window.chatType.set(state);
   if (!text) {
-    slashReply(PLAN_REPLY[state]);
+    slashReply(TYPE_REPLY[state]);
     return true;
   }
   const sid = ctx.sid || sessionModule.getCurrentSessionId?.() || '';
   setTimeout(() => {  // after the send debounce; never into a chat opened meanwhile
     if ((sessionModule.getCurrentSessionId?.() || '') !== sid) {
-      uiModule.showToast('Chat changed: the plan request was not sent');
+      uiModule.showToast('Chat changed: the request was not sent');
       return;
     }
     window.chatModule?.sendKeepingDraft?.(text);
@@ -100,9 +107,17 @@ export async function _cmdGoal(args, ctx) {
   return _cmdPlan(['goal', ...(Array.isArray(args) ? args : [])], ctx);
 }
 
+export async function _cmdAsk(args, ctx) {
+  return _cmdPlan(['ask', ...(Array.isArray(args) ? args : [])], ctx);
+}
+
+export async function _cmdResearch(args, ctx) {
+  return _cmdPlan(['research', ...(Array.isArray(args) ? args : [])], ctx);
+}
+
 export async function _cmdRetry(args, ctx) {
   if (!ctx.sid) { slashReply('No active chat'); return true; }
-  if (slashState._isStreamingFn()) { slashReply('An answer is still running; stop it first.'); return true; }
+  if (slashState._isStreamingFn()) { slashReply('An answer is still running; stop it first.'); return REFUSED; }
   const bubble = _lastSentUserBubble();
   if (!bubble || !window.chatModule?.resendUserMessage) { slashReply('Nothing to retry yet.'); return true; }
   setTimeout(() => window.chatModule.resendUserMessage(bubble), 350);
@@ -111,7 +126,7 @@ export async function _cmdRetry(args, ctx) {
 
 export async function _cmdUndo(args, ctx) {
   if (!ctx.sid) { slashReply('No active chat'); return true; }
-  if (slashState._isStreamingFn()) { slashReply('An answer is still running; stop it first.'); return true; }
+  if (slashState._isStreamingFn()) { slashReply('An answer is still running; stop it first.'); return REFUSED; }
   const bubble = _lastSentUserBubble();
   if (!bubble) { slashReply('Nothing to undo.'); return true; }
   await _rewindTo(ctx.sid, bubble);
@@ -284,7 +299,7 @@ export async function _cmdCompact(args, ctx) {
 
 export async function _cmdLearn(args, ctx) {
   if (!ctx.sid) { slashReply('No active chat'); return true; }
-  if (slashState._isStreamingFn()) { slashReply('An answer is still running; stop it first.'); return true; }
+  if (slashState._isStreamingFn()) { slashReply('An answer is still running; stop it first.'); return REFUSED; }
   const focus = (Array.isArray(args) ? args : []).join(' ').trim();
   const m = await import('../../skills/actions.js');
   await m.saveAsSkill(null, { focus, sid: ctx.sid });
@@ -293,7 +308,7 @@ export async function _cmdLearn(args, ctx) {
 
 export async function _cmdRefine(args, ctx) {
   if (!ctx.sid) { slashReply('No active chat'); return true; }
-  if (slashState._isStreamingFn()) { slashReply('An answer is still running; stop it first.'); return true; }
+  if (slashState._isStreamingFn()) { slashReply('An answer is still running; stop it first.'); return REFUSED; }
   const parts = Array.isArray(args) ? args : [];
   const m = await import('../../skills/actions.js');
   await m.updateSkill(null, { name: (parts[0] || '').trim(), focus: parts.slice(1).join(' ').trim(), sid: ctx.sid });
@@ -302,7 +317,7 @@ export async function _cmdRefine(args, ctx) {
 
 export async function _cmdRecap(args, ctx) {
   if (!ctx.sid) { slashReply('No active chat to recap'); return true; }
-  if (slashState._isStreamingFn()) { slashReply('An answer is still running; stop it first.'); return true; }
+  if (slashState._isStreamingFn()) { slashReply('An answer is still running; stop it first.'); return REFUSED; }
   const focus = (Array.isArray(args) ? args : []).join(' ').trim();
   try {
     await runRecap(ctx.sid, focus);

@@ -1,0 +1,199 @@
+{
+ "name": "Wall clock",
+ "kind": "object",
+ "colours": {
+  "rim": "#3f8fd2",
+  "face": "#ffffff",
+  "ink": "#2f3943",
+  "red": "#e0544a",
+  "line": "#2b333c"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0.0,
+    0.0
+   ],
+   "shapes": [
+    {
+     "shape": "circle",
+     "cx": 0,
+     "cy": -60,
+     "r": 60,
+     "fill": "$rim"
+    },
+    {
+     "shape": "circle",
+     "cx": 0,
+     "cy": -60,
+     "r": 47,
+     "fill": "$face",
+     "stroke_width": 1.6
+    },
+    {
+     "shape": "line",
+     "points": [
+      [
+       0.0,
+       -101.0
+      ],
+      [
+       0.0,
+       -93.0
+      ]
+     ],
+     "stroke": "$ink",
+     "width": 6.0,
+     "smooth": true
+    },
+    {
+     "shape": "line",
+     "points": [
+      [
+       41.0,
+       -60.0
+      ],
+      [
+       33.0,
+       -60.0
+      ]
+     ],
+     "stroke": "$ink",
+     "width": 6.0,
+     "smooth": true
+    },
+    {
+     "shape": "line",
+     "points": [
+      [
+       0.0,
+       -19.0
+      ],
+      [
+       0.0,
+       -27.0
+      ]
+     ],
+     "stroke": "$ink",
+     "width": 6.0,
+     "smooth": true
+    },
+    {
+     "shape": "line",
+     "points": [
+      [
+       -41.0,
+       -60.0
+      ],
+      [
+       -33.0,
+       -60.0
+      ]
+     ],
+     "stroke": "$ink",
+     "width": 6.0,
+     "smooth": true
+    },
+    {
+     "shape": "line",
+     "points": [
+      [
+       0,
+       -60
+      ],
+      [
+       -19.25,
+       -73.48
+      ]
+     ],
+     "stroke": "$ink",
+     "width": 7.0,
+     "smooth": true
+    },
+    {
+     "shape": "line",
+     "points": [
+      [
+       0,
+       -60
+      ],
+      [
+       26.86,
+       -75.51
+      ]
+     ],
+     "stroke": "$ink",
+     "width": 5.25,
+     "smooth": true
+    },
+    {
+     "shape": "line",
+     "points": [
+      [
+       -0.0,
+       -51.54
+      ],
+      [
+       0.0,
+       -27.1
+      ]
+     ],
+     "stroke": "$red",
+     "width": 2.1,
+     "smooth": true
+    },
+    {
+     "shape": "circle",
+     "cx": 0,
+     "cy": -60,
+     "r": 5.6000000000000005,
+     "fill": "$ink",
+     "stroke": "none"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  }
+ ],
+ "units": 2,
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "rounded",
+  "id": "wall_clock",
+  "name": "wall clock",
+  "group": "objects",
+  "subgroup": "household",
+  "tags": [
+   "wall clock",
+   "clock",
+   "time",
+   "office",
+   "classroom",
+   "station",
+   "fixture"
+  ],
+  "kind": "object",
+  "template": "object_rigid",
+  "size_cm": {
+   "h": 36,
+   "w": 36,
+   "d": 5
+  },
+  "drawn": "front",
+  "main": "rim",
+  "tier": 2,
+  "aliases": [
+   "office clock",
+   "round clock"
+  ],
+  "shadow": "none"
+ },
+ "views": {
+  "front": {}
+ },
+ "description": "Rounded round wall clock seen front-on: a dark rim, a white face with hour marks, black hands at ten past ten and a red second hand. Room fixture: hangs on a wall."
+}

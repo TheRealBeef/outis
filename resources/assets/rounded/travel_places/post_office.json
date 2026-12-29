@@ -1,0 +1,403 @@
+{
+ "name": "Post office",
+ "kind": "object",
+ "colours": {
+  "walls": "#ffd23f",
+  "roof": "#3d8bff",
+  "paper": "#ffffff",
+  "post": "#e8443a",
+  "frame": "#fff3dc",
+  "glass": "#bfe3ff",
+  "wood": "#b06a34",
+  "inside": "#4a3a30",
+  "line": "#5a3a10"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0,
+    0
+   ],
+   "shapes": [
+    {
+     "shape": "path",
+     "d": "M -91.0 0.0 Q -100 0 -100.0 -9.0 L -100.0 -67.0 Q -100 -76 -91.0 -76.0 L -55.0 -76.0 Q -46 -76 -46.0 -85.0 L -46.0 -103.0 Q -46 -112 -39.2 -117.9 L -6.8 -146.1 Q 0 -152 6.8 -146.1 L 39.2 -117.9 Q 46 -112 46.0 -103.0 L 46.0 -85.0 Q 46 -76 55.0 -76.0 L 83.0 -76.0 Q 92 -76 92.0 -67.0 L 92.0 -9.0 Q 92 0 83.0 0.0 Z",
+     "fill": "$walls"
+    },
+    {
+     "shape": "path",
+     "d": "M -106.0 -77.0 Q -106 -83 -100.0 -83.0 L -48.0 -83.0 Q -42 -83 -42.0 -77.0 L -42.0 -75.0 Q -42 -69 -48.0 -69.0 L -100.0 -69.0 Q -106 -69 -106.0 -75.0 Z",
+     "fill": "$roof"
+    },
+    {
+     "shape": "path",
+     "d": "M 42.0 -77.0 Q 42 -83 48.0 -83.0 L 92.0 -83.0 Q 98 -83 98.0 -77.0 L 98.0 -75.0 Q 98 -69 92.0 -69.0 L 48.0 -69.0 Q 42 -69 42.0 -75.0 Z",
+     "fill": "$roof"
+    },
+    {
+     "shape": "path",
+     "d": "M -54.0 -99.0 Q -54 -105.043 -49.5 -109.0 L -4.5 -148.1 Q 0 -152 4.5 -148.1 L 49.5 -109.0 Q 54 -105.043 54.0 -99.0 L 54.0 -96.0 Q 54 -90.0435 49.4 -93.9 L 4.6 -130.9 Q 0 -134.75 -4.6 -130.9 L -49.4 -93.9 Q -54 -90.0435 -54.0 -96.0 Z",
+     "fill": "$roof"
+    },
+    {
+     "shape": "rect",
+     "x": -31,
+     "y": -118,
+     "w": 62,
+     "h": 42,
+     "r": 7,
+     "fill": "$paper",
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -29.51,
+       -113.01
+      ],
+      [
+       -1.51,
+       -91.77
+      ],
+      [
+       0.0,
+       -91.26
+      ],
+      [
+       1.51,
+       -91.77
+      ],
+      [
+       29.51,
+       -113.01
+      ],
+      [
+       26.49,
+       -116.99
+      ],
+      [
+       -1.51,
+       -95.75
+      ],
+      [
+       0.0,
+       -96.26
+      ],
+      [
+       1.51,
+       -95.75
+      ],
+      [
+       -26.49,
+       -116.99
+      ]
+     ],
+     "fill": "$roof",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "circle",
+     "cx": 0,
+     "cy": -95,
+     "r": 6.5,
+     "fill": "$post",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -87,
+     "y": -54,
+     "w": 28,
+     "h": 30,
+     "r": 8,
+     "fill": "$frame",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -83.5,
+     "y": -49.5,
+     "w": 9,
+     "h": 21,
+     "r": 4,
+     "fill": "$glass",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -71.5,
+     "y": -49.5,
+     "w": 9,
+     "h": 21,
+     "r": 4,
+     "fill": "$glass",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": 53,
+     "y": -54,
+     "w": 28,
+     "h": 30,
+     "r": 8,
+     "fill": "$frame",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": 56.5,
+     "y": -49.5,
+     "w": 9,
+     "h": 21,
+     "r": 4,
+     "fill": "$glass",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": 68.5,
+     "y": -49.5,
+     "w": 9,
+     "h": 21,
+     "r": 4,
+     "fill": "$glass",
+     "stroke": "none"
+    },
+    {
+     "shape": "path",
+     "d": "M -17 0 L -17 -44 L 17 -44 L 17 0 Z",
+     "fill": "$inside",
+     "stroke": "none"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  },
+  {
+   "id": "door_l",
+   "joint": [
+    -17,
+    -22.0
+   ],
+   "shapes": [
+    {
+     "shape": "rect",
+     "x": -17,
+     "y": -44,
+     "w": 15.8,
+     "h": 44,
+     "r": 2,
+     "fill": "$wood",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -13,
+     "y": -30,
+     "w": 7.800000000000001,
+     "h": 12,
+     "r": 3,
+     "fill": "$glass",
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": 1
+  },
+  {
+   "id": "door_r",
+   "joint": [
+    17,
+    -22.0
+   ],
+   "shapes": [
+    {
+     "shape": "rect",
+     "x": 1.2,
+     "y": -44,
+     "w": 15.8,
+     "h": 44,
+     "r": 2,
+     "fill": "$wood",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": 5.2,
+     "y": -30,
+     "w": 7.800000000000001,
+     "h": 12,
+     "r": 3,
+     "fill": "$glass",
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": 1
+  },
+  {
+   "id": "awning",
+   "joint": [
+    0,
+    -56
+   ],
+   "shapes": [
+    {
+     "shape": "path",
+     "d": "M -28.0 -57 L -16.8 -57 L -16.8 -41 A 5.6 5.6 0 0 1 -28.0 -41 Z",
+     "fill": "$roof",
+     "stroke": "none"
+    },
+    {
+     "shape": "path",
+     "d": "M -16.8 -57 L -5.600000000000001 -57 L -5.600000000000001 -41 A 5.6 5.6 0 0 1 -16.8 -41 Z",
+     "fill": "$paper",
+     "stroke": "none"
+    },
+    {
+     "shape": "path",
+     "d": "M -5.600000000000001 -57 L 5.599999999999998 -57 L 5.599999999999998 -41 A 5.6 5.6 0 0 1 -5.600000000000001 -41 Z",
+     "fill": "$roof",
+     "stroke": "none"
+    },
+    {
+     "shape": "path",
+     "d": "M 5.600000000000001 -57 L 16.8 -57 L 16.8 -41 A 5.6 5.6 0 0 1 5.600000000000001 -41 Z",
+     "fill": "$paper",
+     "stroke": "none"
+    },
+    {
+     "shape": "path",
+     "d": "M 16.799999999999997 -57 L 27.999999999999996 -57 L 27.999999999999996 -41 A 5.6 5.6 0 0 1 16.799999999999997 -41 Z",
+     "fill": "$roof",
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": 2
+  },
+  {
+   "id": "postbox",
+   "joint": [
+    107,
+    0
+   ],
+   "shapes": [
+    {
+     "shape": "rect",
+     "x": 93,
+     "y": -41,
+     "w": 28,
+     "h": 41,
+     "r": 6,
+     "fill": "$post"
+    },
+    {
+     "shape": "rect",
+     "x": 89,
+     "y": -48,
+     "w": 36,
+     "h": 13,
+     "r": 6.5,
+     "fill": "$post"
+    },
+    {
+     "shape": "rect",
+     "x": 98,
+     "y": -31,
+     "w": 18,
+     "h": 5.5,
+     "r": 2.7,
+     "fill": "$inside",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": 100,
+     "y": -21,
+     "w": 14,
+     "h": 10,
+     "r": 3,
+     "fill": "$paper",
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": 3
+  }
+ ],
+ "units": 2,
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "rounded",
+  "id": "post_office",
+  "name": "post office",
+  "emoji": "1F3E4",
+  "group": "travel_places",
+  "subgroup": "place-building",
+  "tags": [
+   "post office",
+   "post",
+   "mail",
+   "letter",
+   "parcel",
+   "building",
+   "city",
+   "place"
+  ],
+  "kind": "place",
+  "template": "object_rigid",
+  "drawn": "side",
+  "main": "walls",
+  "tier": 2,
+  "aliases": [
+   "european post office",
+   "mail office",
+   "postal office"
+  ],
+  "size_cm": {
+   "h": 850,
+   "w": 1290.0
+  }
+ },
+ "views": {
+  "side": {}
+ },
+ "states": {
+  "closed": {
+   "door_l": {
+    "scale_x": 1
+   },
+   "door_r": {
+    "scale_x": 1
+   }
+  },
+  "open": {
+   "door_l": {
+    "scale_x": 0.18
+   },
+   "door_r": {
+    "scale_x": 0.18
+   }
+  }
+ },
+ "variants": {
+  "lights": {
+   "on": {
+    "colours": {
+     "glass": "#fff3a6",
+     "walls": "#d6962a",
+     "paper": "#e6dfd2",
+     "roof": "#2f6bc6"
+    }
+   }
+  }
+ },
+ "description": "Rounded post office, front facade (one soft toy hull, a scalloped awning and a pill post box): golden yellow walls, blue roof edges, a big white envelope with a red seal on the gable, a striped awning over brown double doors (states closed / open), a red pillar post box at the right corner; large scenery (backdrop or street piece); variant lights on (dusk, warm windows)."
+}

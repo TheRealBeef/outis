@@ -354,7 +354,7 @@ export function onTeacherTakeover(ctx, json, _isBg) {
   banner.className = 'teacher-takeover-banner';
   banner.style.cssText = 'margin:10px 0;padding:8px 12px;border-left:3px solid #c08a3e;background:rgba(192,138,62,0.08);font-size:var(--text-sm);color:var(--fg);border-radius:4px;';
   const teacherName = json.teacher_model || 'teacher';
-  const why = json.student_failure ? ` &mdash; <span style="opacity:0.7">${ctx.esc(json.student_failure)}</span>` : '';
+  const why = json.student_failure ? ` &mdash; <span style="opacity:max(0.7, var(--dim-min))">${ctx.esc(json.student_failure)}</span>` : '';
   banner.innerHTML = `<strong>Teacher takeover:</strong> escalating to <code>${ctx.esc(teacherName)}</code>${why}`;
   chatBox.appendChild(banner);
   ctx.roundHolder = null;
@@ -373,7 +373,7 @@ export function onSkillSaved(ctx, json, _isBg) {
   const note = document.createElement('div');
   note.className = 'skill-saved-note';
   note.style.cssText = 'margin:6px 0;padding:6px 10px;border-left:3px solid #4a8a4a;background:rgba(74,138,74,0.07);font-size:var(--text-sm);color:var(--fg);border-radius:4px;';
-  note.innerHTML = `<strong>Skill learned:</strong> <code>${ctx.esc(json.name || '')}</code>${json.category ? ` <span style="opacity:0.6">[${ctx.esc(json.category)}]</span>` : ''}`;
+  note.innerHTML = `<strong>Skill learned:</strong> <code>${ctx.esc(json.name || '')}</code>${json.category ? ` <span style="opacity:max(0.6, var(--dim-min))">[${ctx.esc(json.category)}]</span>` : ''}`;
   chatBox.appendChild(note);
   uiModule.scrollHistory();
 }
@@ -385,7 +385,7 @@ export function onEscalationFailed(ctx, json, _isBg) {
   note.className = 'escalation-failed-note';
   note.style.cssText = 'margin:6px 0;padding:6px 10px;border-left:3px solid #8a4a4a;background:rgba(138,74,74,0.07);font-size:var(--text-sm);color:var(--fg);border-radius:4px;';
   const label = json.type === 'escalation_failed' ? 'Teacher could not solve it' : 'Skill not saved';
-  note.innerHTML = `<strong>${label}:</strong> <span style="opacity:0.75">${ctx.esc(json.reason || '')}</span>`;
+  note.innerHTML = `<strong>${label}:</strong> <span style="opacity:max(0.75, var(--dim-min))">${ctx.esc(json.reason || '')}</span>`;
   chatBox.appendChild(note);
   uiModule.scrollHistory();
 }

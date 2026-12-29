@@ -94,16 +94,16 @@ object SyncPrefShapes {
 
     /**
      * `tool_toggles` = the web's `outis-toggles` object (static/js/ui/boot/storage.js, static/js/app.js
-     * `MODE_TOOLS`): `web_agent`, `web_chat`, `bash_agent`, `bash_chat`, `research`, `group`,
+     * `MODE_TOOLS`): `web_agent`, `web_chat`, `bash_agent`, `bash_chat`, `group`,
      * `mode`, ... Missing keys keep [fallback]. The app's Shell chip is `bash_agent`.
      */
-    data class Toggles(val webAgent: Boolean, val webChat: Boolean, val shell: Boolean, val research: Boolean)
+    data class Toggles(val webAgent: Boolean, val webChat: Boolean, val shell: Boolean)
 
     fun toggles(el: JsonElement?, fallback: Toggles): Toggles {
         val o = el as? JsonObject ?: return fallback
         fun b(k: String, d: Boolean) = (o[k] as? JsonPrimitive)?.booleanOrNull ?: d
         return Toggles(b("web_agent", fallback.webAgent), b("web_chat", fallback.webChat),
-            b("bash_agent", fallback.shell), b("research", fallback.research))
+            b("bash_agent", fallback.shell))
     }
 
     /** [t] merged into the server's object, so web-only keys (`mode`, `group`, `bash_chat`) stay. */
@@ -112,7 +112,6 @@ object SyncPrefShapes {
         base["web_agent"] = JsonPrimitive(t.webAgent)
         base["web_chat"] = JsonPrimitive(t.webChat)
         base["bash_agent"] = JsonPrimitive(t.shell)
-        base["research"] = JsonPrimitive(t.research)
         return JsonObject(base)
     }
 

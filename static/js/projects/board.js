@@ -9,16 +9,18 @@ import { openContextMenu } from '../ui/widgets/contextMenu.js';
 import { relTime } from '../ui/widgets/relTime.js';
 import { fmtDate, localDay } from '../ui/widgets/fmtTime.js';
 import Storage from '../ui/boot/storage.js';
-import { stateWord } from './words.js';
+import { picHtml } from '../ui/widgets/picPreview.js';
 import { mountSessionButton } from '../machines/ccButton.js';
 import { ciChip, milestoneChip } from './forgeBits.js';
 import { mountCardMachines } from '../machines/projectMachines.js';
 import {
   SIZE_ORDER, SORTS, STATUSES, GROUPS, STATUS_WORDS, DEFAULT_PREFS, cleanPrefs, filterRows, sortRows, splitBoard, groupRows, optionsOf,
-  LAYOUTS, SHADES, SHADE_WORDS, shadeOf, sparkSvg, statusOf, sectionsOf, sectionWord, tagsOf, pinned, placeOf, categoryOf, categoryLabel, activeFilters,
+  LAYOUTS, SHADES, SHADE_WORDS, shadeOf, sparkSvg, statusOf, sectionsOf, sectionWord, tagsOf, pinned, placeOf, categoryOf, categoryLabel, activeFilters, initials,
 } from './boardFilters.js';
 import { loadCategories, categoryOptions } from './spot.js';
 import { openListReview, reviewPicked } from './reviewStart.js';
+import { glanceHtml, fillGlance, openPic } from './glance.js';
+import { draftOf, saveDraft } from '../chat/drafts.js';
 
 export { SIZE_ORDER, SORTS };
 const API = '/api/projects';
@@ -27,7 +29,7 @@ const ITEM = '.project-card, .project-list-row, .project-tile';
 const VIEWS_URL = '/api/prefs/project_board_views';
 export const SIZE_WORDS = { S: 'Small: hours left', M: 'Medium: days left', L: 'Large: a week or more', XL: 'Extra large: many weeks' };
 export const SIZE_SHORT = { S: 'hours', M: 'days', L: 'a week+', XL: 'weeks' };
-const RUN_WORDS = { paused: 'paused' };
+const GOAL_WORDS = { needs_you: 'waiting for you' };
 const FOLDS = { done: 'Done', archived: 'Archived' };
 
 const B = { data: null, error: null, seq: 0, editing: null, refreshing: new Set(), host: null, ctx: null, views: null, qTimer: 0, filtersOpen: false,
@@ -62,7 +64,7 @@ async function _load() {
   try {
     const data = await apiJson(`${API}?status=all&board=1`, { fallback: "Couldn't load the board" });
     if (seq !== B.seq) return;
-    B.data = { ...data, projects: data.projects.filter(p => !p.nav.topic) };
+    B.data = { ...data, projects: data.projects.filter(p => !p.nav.topic && !p.one_off) };
     B.error = null;
     B.refreshing = new Set(data.board?.refreshing || []);
   } catch (e) {
@@ -118,10 +120,10 @@ function _sameView(v, p) {
 
 /** Prefs a saved view sets; what it does not name stays as in `p`. */
 function _prefsOf(v, p) {
-  return cleanPrefs({ ...v.filters, group: v.group, sort: v.sort || p.sort, layout: v.layout || p.layout, detail: v.detail || p.detail, shade: p.shade });
+  return cleanPrefs({ ...v.filters, group: v.group, sort: v.sort || p.sort, layout: v.layout || p.layout, detail: v.detail || p.detail, shade: p.shade, pictures: v.pictures });
 }
 
-const _cleared = ({ sort, group, layout, detail, shade }) => ({ ...DEFAULT_PREFS, sort, group, layout, detail, shade });
+const _cleared = ({ sort, group, layout, detail, shade, pictures }) => ({ ...DEFAULT_PREFS, sort, group, layout, detail, shade, pictures });
 
 function _viewOf(p) { return (B.views || []).find(v => _sameView(v, p)) || null; }
 
@@ -144,6 +146,7 @@ function _toolbar(rows, prefs, staleDays) {
       <button type="button" class="memory-toolbar-btn project-board-views${view ? ' active' : ''}" data-board="views" aria-haspopup="menu" title="Saved views: filters, grouping, sort and layout under a name">${_i('layers')}<span>${view ? esc(view.name) : 'Views'}</span>${_i('chevron-down', 11)}</button>
       <span class="project-board-group" role="group" aria-label="Layout">${LAYOUTS.map(([k, label, ic]) => _chip(`data-board="set" data-k="layout" data-v="${k}"`, _i(ic, 13), prefs.layout === k, `${label} (layout)`)).join('')}</span>
       ${prefs.layout === 'cards' ? _chip(`data-board="set" data-k="detail" data-v="${prefs.detail === 'detailed' ? 'simple' : 'detailed'}"`, 'Detailed', prefs.detail === 'detailed', 'More on every card; which facts: Settings > Library & Wiki > Projects') : ''}
+      ${prefs.layout === 'wall' ? _chip('data-board="pictures"', 'Pictures', prefs.pictures, 'Larger tiles with picture and name') : ''}
       <button type="button" class="memory-toolbar-btn project-board-select${B.selecting ? ' active' : ''}" data-board="select" aria-pressed="${B.selecting}" title="Pick cards to move them to a category or review them">${_i('square-check-big')}<span>Select</span></button>
       <button type="button" class="memory-toolbar-btn" data-board="review" title="Go through your projects one at a time: fix the card, answer a question or two, next">${_i('circle-check')}<span>Review…</span></button>
       <button type="button" class="memory-toolbar-btn" data-board="refresh-all" title="Ask the agent to rewrite cards that are missing or older than their project's last activity (yours are kept)">${_i('sparkles')}<span>Refresh summaries</span></button>
@@ -179,12 +182,12 @@ function _barsHtml(r, writable = false) {
   return `<span class="project-card-weeks">${sparkSvg(r.nav.activity, r.nav.progress, { last })}${progressHtml(r.progress, { stale: r.board?.stale, writable, name: r.name })}</span>`;
 }
 
-function _leadHtml(lead) {
-  if (!lead) return '';
-  const look = lead.look || '';
-  const word = RUN_WORDS[look] || stateWord(look);
+function _goalHtml(goal) {
+  if (!goal) return '';
+  const look = goal.look || '';
+  const word = GOAL_WORDS[look] || look;
   const state = look === 'running' ? 'running' : look === 'paused' ? 'paused' : '';
-  return `<span class="project-badge run-badge${look === 'needs_you' ? ' project-badge-warn' : ''}"${state ? ` data-state="${state}"` : ''} title="Lead run: ${esc(word)}">Lead ${esc(word)}</span>`;
+  return `<span class="project-badge run-badge${look === 'needs_you' ? ' project-badge-warn' : ''}"${state ? ` data-state="${state}"` : ''} title="Goal of a chat in this project: ${esc(word)}">Goal ${esc(word)}</span>`;
 }
 
 export function whereHtml(r) {
@@ -212,7 +215,7 @@ function _factsHtml(r) {
   if (!r.facts?.length) return '';
   return `<dl class="project-card-facts">${r.facts.map(f => {
     const text = `<span${f.warn ? ' class="is-warn"' : ''}>${esc(f.text)}</span>`;
-    return `<dt>${esc(f.label)}</dt><dd title="${esc(f.text)}">${f.image ? `<img class="project-card-pic project-card-fact-pic" src="${esc(f.image)}" alt="" loading="lazy">` : ''}${f.url && safeUrl(f.url, WEB) ? `<a href="${esc(safeUrl(f.url, WEB))}" target="_blank" rel="noopener noreferrer">${text}</a>` : text}</dd>`;
+    return `<dt>${esc(f.label)}</dt><dd title="${esc(f.text)}">${f.image ? picHtml({ url: f.image, width: f.width, height: f.height }, { max: PIC_FACT, cls: 'project-card-pic project-card-fact-pic' }) : ''}${f.url && safeUrl(f.url, WEB) ? `<a href="${esc(safeUrl(f.url, WEB))}" target="_blank" rel="noopener noreferrer">${text}</a>` : text}</dd>`;
   }).join('')}</dl>`;
 }
 
@@ -244,7 +247,7 @@ function _cardHtml(r, staleDays, prefs) {
   const tldr = s.tldr
     ? `<p class="project-card-tldr${full ? ' is-full' : ''}"${s.by === 'user' ? ' data-by="user"' : ''}>${esc(s.tldr)}</p>`
     : `<p class="project-card-tldr project-muted">${busy ? 'The agent is writing a summary…' : 'No summary yet.'}</p>`;
-  const next = b.next ? `<div class="project-card-next" title="${b.next.kind === 'step' ? "Lead plan's current step" : 'Next open task'}">${_i(b.next.kind === 'step' ? 'list-checks' : 'circle-dot', 12)}<span>${esc(b.next.text)}</span></div>` : '';
+  const next = b.next ? `<div class="project-card-next" title="${b.next.kind === 'step' ? "Current step of its plan" : 'Next open task'}">${_i(b.next.kind === 'step' ? 'list-checks' : 'circle-dot', 12)}<span>${esc(b.next.text)}</span></div>` : '';
   const sizeChip = s.size ? `<span class="project-badge project-card-size" title="${esc(s.size_reason ? `${SIZE_WORDS[s.size]}. ${s.size_reason}` : SIZE_WORDS[s.size])}">${esc(s.size)}</span>` : '';
   const editBtn = archived ? '' : `<button type="button" class="todo-icon-btn project-card-edit" data-board="edit" title="Edit the summary, picture, size, priority, target date and tags" aria-label="Edit the summary of ${esc(r.name)}">${_i('square-pen', 12)}</button>`;
   const pinBtn = `<button type="button" class="todo-icon-btn project-card-pin${pin ? ' is-on' : ''}" data-board="pin" aria-pressed="${pin}" title="${pin ? 'Unpin' : 'Pin to the top'}" aria-label="${pin ? 'Unpin' : 'Pin'} ${esc(r.name)}">${_i('pin', 12)}</button>`;
@@ -252,7 +255,7 @@ function _cardHtml(r, staleDays, prefs) {
   const sel = B.selecting && !archived;
   const picked = sel && B.selected.has(r.id);
   return `
-    <article class="project-card${archived ? ' is-archived' : ''}${b.stale ? ' is-stale' : ''}${busy ? ' is-refreshing' : ''}${pin ? ' is-pinned' : ''}${picked ? ' is-selected' : ''}" data-id="${esc(r.id)}" tabindex="0" aria-label="${esc(r.name)}"${sel ? ` aria-selected="${picked}"` : ''}>
+    <article class="project-card${archived ? ' is-archived' : ''}${b.stale ? ' is-stale' : ''}${busy ? ' is-refreshing' : ''}${pin ? ' is-pinned' : ''}${picked ? ' is-selected' : ''}" data-id="${esc(r.id)}" data-pic-owner tabindex="0" aria-label="${esc(r.name)}"${sel ? ` aria-selected="${picked}"` : ''}>
       <header class="project-card-head">
         ${sel ? `<input type="checkbox" class="project-card-check" data-board="pick-card"${picked ? ' checked' : ''} aria-label="Select ${esc(r.name)}">` : ''}
         <h6 class="project-card-name">${esc(r.name)}</h6>
@@ -269,7 +272,7 @@ function _cardHtml(r, staleDays, prefs) {
       ${whereHtml(r)}
       ${full ? _factsHtml(r) + linksHtml(r) : ''}
       <footer class="project-card-foot">
-        ${_barsHtml(r, !archived)}${targetHtml(r)}${_leadHtml(b.lead)}${(b.ci || b.milestone) && !full ? '<span class="project-card-forge-slot"></span>' : ''}
+        ${_barsHtml(r, !archived)}${targetHtml(r)}${_goalHtml(b.goal)}${(b.ci || b.milestone) && !full ? '<span class="project-card-forge-slot"></span>' : ''}
         ${repo && full ? `<a class="project-card-repo" href="${esc(repo.url || '#')}" target="_blank" rel="noopener noreferrer" title="Open ${esc(repo.full_name)} on the forge">${_i('git-branch', 11)}<span>${esc(repo.full_name)}</span></a>` : ''}
       </footer>
     </article>`;
@@ -323,7 +326,7 @@ function _groupsHtml(rows, staleDays, prefs) {
 
 function _itemsHtml(rows, staleDays, prefs) {
   if (prefs.layout === 'list') return _listHtml([{ rows }]);
-  if (prefs.layout === 'wall') return `<div class="project-wall">${rows.map(r => _tileHtml(r, prefs)).join('')}</div>`;
+  if (prefs.layout === 'wall') return `<div class="project-wall${prefs.pictures ? ' has-pics' : ''}">${rows.map(r => _tileHtml(r, prefs)).join('')}</div>`;
   return `<div class="project-board-grid">${rows.map(r => _cardHtml(r, staleDays, prefs)).join('')}</div>`;
 }
 
@@ -335,21 +338,22 @@ const LIST_COLS = [['Project', 'name'], ['Status', ''], ['Last progress', 'progr
 
 function _listHtml(groups) {
   const { sort } = boardPrefs();
+  const pics = groups.some(g => g.rows.some(r => r.picture));
   const head = LIST_COLS.map(([label, by]) => `<th scope="col"${by && by === sort ? ' aria-sort="other"' : ''}>${by ? `<button type="button" data-board="set" data-k="sort" data-v="${by}" title="Sort by ${esc(label.toLowerCase())}">${label}</button>` : label}</th>`).join('');
   return `<div class="project-list-wrap"><table class="project-list"><thead><tr>${head}</tr></thead>${groups.map(g => `<tbody>${g.label ? `<tr class="project-list-group"${_depth(g)}><th scope="rowgroup" colspan="${LIST_COLS.length}">${esc(g.label)} <span class="project-muted">${g.total}</span></th></tr>` : ''}${g.rows.map((r) => {
     const st = statusOf(r), sel = _picked(r), next = _nextText(r), size = r.code_summary?.summary?.size || '';
-    const cells = [`<b>${esc(r.name)}</b>`, STATUS_WORDS[st], esc(_lastText(r)), esc(r.progress?.note || ''), esc(next), String(workOf(r).open || ''), esc(size)];
+    const cells = [`<span class="project-list-name">${pics ? `<span class="project-list-pic">${pictureHtml(r, PIC_LIST)}</span>` : ''}<b>${esc(r.name)}</b></span>`, STATUS_WORDS[st], esc(_lastText(r)), esc(r.progress?.note || ''), esc(next), String(workOf(r).open || ''), esc(size)];
     const tips = [r.name, '', r.progress ? fmtDate(r.progress.at, { year: true }) : '', r.progress?.note, next, '', SIZE_WORDS[size]];
-    return `<tr class="project-list-row${r.board?.stale ? ' is-stale' : ''}${sel ? ' is-selected' : ''}" data-id="${esc(r.id)}" tabindex="0"${sel == null ? '' : ` aria-selected="${sel}"`}>${cells.map((c, i) => `<td${tips[i] ? ` title="${esc(tips[i])}"` : ''}>${c}</td>`).join('')}</tr>`;
+    return `<tr class="project-list-row${r.board?.stale ? ' is-stale' : ''}${sel ? ' is-selected' : ''}" data-id="${esc(r.id)}" data-pic-owner tabindex="0"${sel == null ? '' : ` aria-selected="${sel}"`}>${cells.map((c, i) => `<td${tips[i] ? ` title="${esc(tips[i])}"` : ''}>${c}</td>`).join('')}</tr>`;
   }).join('')}</tbody>`).join('')}</table></div>`;
 }
-
-const _initials = (name) => (String(name).match(/[\p{L}\p{N}]+/gu) || ['?']).slice(0, 2).map(w => [...w][0]).join('').toUpperCase();
 
 function _tileHtml(r, prefs) {
   const sel = _picked(r), waits = r.waiting && _open(r), last = _lastText(r), next = _nextText(r);
   const tip = [r.name, last ? `Last progress ${last}${r.progress.note ? `: ${r.progress.note}` : ''}` : 'No progress marked yet', waits || !next ? next : `Next: ${next}`].filter(Boolean).join('\n');
-  return `<button type="button" class="project-tile${waits ? ' is-waiting' : ''}${sel ? ' is-selected' : ''}" data-id="${esc(r.id)}" data-shade="${shadeOf(r, prefs.shade)}" title="${esc(tip)}" aria-label="${esc(tip)}"${sel == null ? '' : ` aria-pressed="${sel}"`}>${esc(_initials(r.name))}</button>`;
+  const pic = prefs.pictures && r.picture;
+  const inner = prefs.pictures ? `<span class="project-tile-face${pic ? ' has-pic' : ''}"><span class="project-tile-letters">${esc(initials(r.name))}</span>${pic ? `<img class="project-tile-pic" src="${esc(pic.url)}" alt="" loading="lazy">` : ''}</span><span class="project-tile-name">${esc(r.name)}</span>` : esc(initials(r.name));
+  return `<button type="button" class="project-tile${prefs.pictures ? ' is-large' : ''}${waits ? ' is-waiting' : ''}${sel ? ' is-selected' : ''}" data-id="${esc(r.id)}" data-shade="${shadeOf(r, prefs.shade)}"${pic ? ` data-pic-preview="${esc(pic.url)}"` : ''} title="${esc(tip)}" aria-label="${esc(tip)}"${sel == null ? '' : ` aria-pressed="${sel}"`}>${inner}</button>`;
 }
 
 function _legendHtml(prefs) {
@@ -489,7 +493,7 @@ async function _act(b) {
   switch (act) {
     case 'machine': _savePrefs({ machine: prefs.machine === b.dataset.v ? '' : b.dataset.v }); _draw(); break;
     case 'size': _savePrefs({ size: prefs.size === b.dataset.v ? '' : b.dataset.v }); _draw(); break;
-    case 'stale': case 'waiting': _savePrefs({ [act]: !prefs[act] }); _draw(); break;
+    case 'stale': case 'waiting': case 'pictures': _savePrefs({ [act]: !prefs[act] }); _draw(); break;
     case 'set': B.editing = null; _savePrefs({ [b.dataset.k]: b.dataset.v }); _draw(); break;
     case 'expand': if (!B.expanded.delete(pid)) B.expanded.add(pid); _draw(); break;
     case 'pick': _savePrefs({ [b.dataset.k]: prefs[b.dataset.k] === b.dataset.v ? '' : b.dataset.v }); _draw(); break;
@@ -568,13 +572,18 @@ const _open = (r) => ['active', 'paused'].includes(statusOf(r));
 
 const _picUrl = (id) => `/api/vault/gallery/image/${encodeURIComponent(id)}?thumb=1`;
 
-export function pictureHtml(r) {
-  return r.picture ? `<img class="project-card-pic" src="${esc(r.picture.url)}" alt="" loading="lazy">` : '';
+const PIC_CARD = [120, 80], PIC_FACT = [48, 32], PIC_LIST = [36, 24];
+
+export function pictureHtml(r, max = PIC_CARD) {
+  return r.picture ? picHtml(r.picture, { max, cls: 'project-card-pic' }) : '';
 }
 
 function _aboutHtml(r, text) { return r.picture ? `<div class="project-card-about">${pictureHtml(r)}${text}</div>` : text; }
 
-document.addEventListener('error', (e) => { if (e.target?.classList?.contains('project-card-pic')) e.target.remove(); }, true);
+document.addEventListener('error', (e) => { const el = e.target;
+  if (el?.classList?.contains('project-tile-pic')) { el.closest('.project-tile').removeAttribute('data-pic-preview'); el.parentElement.classList.remove('has-pic'); el.remove(); }
+  if (el?.classList?.contains('project-card-pic')) (el.closest('.project-glance-pic') || el).remove();
+}, true);
 
 function _picFieldHtml(id) {
   return `<input type="hidden" data-f="picture" value="${esc(id)}">
@@ -626,11 +635,11 @@ async function _saveMarks(pid, r, form) {
 }
 
 /** Last progress marked, as a button that marks it again ('' when read-only and none). */
-export function progressHtml(p, { stale = false, writable = true, name = '', full = false } = {}) {
+export function progressHtml(p, { stale = false, writable = true, name = '', full = false, bare = false } = {}) {
   if (!p && !writable) return '';
   const when = p ? relTime(p.at, Date.now(), { maxDays: 365 }) : 'Mark progress';
   const tip = p ? `Last progress ${fmtDate(p.at, { year: true })}${p.note ? `: ${p.note}` : ''}` : 'No progress marked yet';
-  const text = !p ? when : full ? `Last progress ${when}${p.note ? `: ${p.note}` : ''}` : `Progress ${when}`;
+  const text = !p ? when : bare ? `${when}${p.note ? `: ${p.note}` : ''}` : full ? `Last progress ${when}${p.note ? `: ${p.note}` : ''}` : `Progress ${when}`;
   const cls = `project-card-when project-card-progress${stale && p ? ' is-stale' : ''}`;
   if (!writable) return `<span class="${cls}" title="${esc(tip)}">${_i('trending-up', 11)}<span>${esc(text)}</span></span>`;
   return `<button type="button" class="${cls}" data-board="progress" title="${esc(`${tip}. Click to mark progress`)}" aria-label="${esc(`${tip}. Mark progress${name ? ` on ${name}` : ''}`)}">${_i('trending-up', 11)}<span>${esc(text)}</span></button>`;
@@ -700,9 +709,9 @@ function _viewsMenu(anchor) {
   items.push({ label: 'Save these filters as a view…', icon: _i('plus', 12), action: async () => {
     const name = await uiModule.styledPrompt('Name this view (filters, grouping and sort).', { title: 'Save view', placeholder: 'e.g. House DIY in progress', maxLength: 60 });
     if (!name) return;
-    const { sort, group, layout, detail, shade: _shade, ...filters } = prefs;
+    const { sort, group, layout, detail, pictures, shade: _shade, ...filters } = prefs;
     const rest = (B.views || []).filter(v => v.name.toLowerCase() !== name.toLowerCase());
-    try { await _saveViews([...rest, { name, filters, group, sort, layout, detail }]); _say(`View "${name}" saved.`); } catch (e) { _say(errorText(e, 'View not saved'), 'error'); }
+    try { await _saveViews([...rest, { name, filters, group, sort, layout, detail, pictures }]); _say(`View "${name}" saved.`); } catch (e) { _say(errorText(e, 'View not saved'), 'error'); }
     _draw();
   } });
   if (cur) items.push({ label: `Delete view "${cur.name}"`, icon: _i('trash-2', 12), danger: true, action: async () => {
@@ -764,19 +773,56 @@ async function _ask(pid, b) {
 }
 
 
-/** Overview line: TLDR + size chip + Edit / Refresh summary. `ctx`: {pid, project, writable, onChange()}. */
+/** What the drawn summary block depends on. */
+export const summaryKey = (r, writable) => JSON.stringify([r.code_summary?.summary || {}, writable, r.progress, r.waiting, r.priority, r.target, r.picture, r.board_status]);
+
+/** Last cell of the numbers: when it last moved on, and what; a press marks it again. */
+function _sumProgress({ project: r, writable }) {
+  const p = r.progress;
+  if (!p && !writable) return '';
+  const words = `<span class="project-glance-words"><b>${p ? esc(relTime(p.at, Date.now(), { maxDays: 365 })) : 'Mark progress'}</b><span class="project-muted">${p ? esc(p.note ? `Progress: ${p.note}` : 'Last progress') : 'None marked yet'}</span></span>`;
+  const tip = esc(p ? `Last progress ${fmtDate(p.at, { year: true })}${p.note ? `: ${p.note}` : ''}` : 'No progress marked yet');
+  return writable ? `<button type="button" class="project-glance-cell is-progress" data-board="progress" title="${tip}. Click to mark progress" aria-label="${tip}. Mark progress">${words}</button>`
+    : `<div class="project-glance-cell is-progress" title="${tip}">${words}</div>`;
+}
+
+/** Live ping without a change of its own: tasks, bars and photos again. */
+export function refreshGlance(slot) { if (slot._sumCtx && !slot._editing) fillGlance(slot, slot._sumCtx.project, _sumProgress(slot._sumCtx), { redraw: false, onData: slot._sumCtx.onData }); }
+
+/** Overview top: picture, summary, numbers. `ctx`: {pid, project, writable, onChange(), onData() (numbers and photos
+ * read)}; `form: true` = the edit form alone (Project settings). */
+const _formKey = (pid) => `project:${pid}:card`;
+
+/** The form's unsaved values survive Back and a reload, until Save or Cancel. */
+function _keepForm(slot, pid) {
+  const form = slot.querySelector('.project-card-form');
+  const fields = [...form.querySelectorAll('[data-f]')].filter(f => 'value' in f);
+  const was = fields.map(f => f.value);
+  let kept = {};
+  try { kept = JSON.parse(draftOf(_formKey(pid)) || '{}'); } catch (_) { /* no draft */ }
+  for (const f of fields) if (typeof kept[f.dataset.f] === 'string') f.value = kept[f.dataset.f];
+  const keep = () => {
+    const now = Object.fromEntries(fields.map((f, i) => [f.dataset.f, f.value, was[i]]).filter(([, v, old]) => v !== old));
+    saveDraft(_formKey(pid), Object.keys(now).length ? JSON.stringify(now) : '');
+  };
+  form.addEventListener('input', keep);
+  form.addEventListener('change', keep);
+}
+
 export function renderSummaryBlock(slot, ctx) {
   if (!slot) return;
   const r = ctx.project;
   const s = r.code_summary?.summary || {};
-  slot.dataset.key = JSON.stringify([s, ctx.writable, r.progress, r.waiting, r.priority, r.target, r.picture, r.board_status]);
+  slot.dataset.key = summaryKey(r, ctx.writable);
+  if (ctx.form) slot._editing = true;
   if (slot._editing) {
     slot.innerHTML = _editHtml(r);
+    _keepForm(slot, ctx.pid);
   } else {
-    const size = s.size ? `<span class="project-badge project-card-size" title="${esc(s.size_reason ? `${SIZE_WORDS[s.size]}. ${s.size_reason}` : SIZE_WORDS[s.size])}">${esc(s.size)}</span>` : '';
     const text = s.tldr ? `<p class="project-card-tldr is-full">${esc(s.tldr)}</p>`
       : `<p class="project-card-tldr project-muted">${B.refreshing.has(ctx.pid) ? 'The agent is writing a summary…' : 'No summary yet.'}</p>`;
-    slot.innerHTML = `<div class="project-summary-line">${pictureHtml(r)}${text}${priorityHtml(r)}${size}${ctx.writable ? `<button type="button" class="todo-icon-btn project-card-edit" data-sum="edit" title="Edit the summary, picture, size, priority, target date and what it waits on" aria-label="Edit the summary">${_i('square-pen', 12)}</button>` : ''}</div>${waitingHtml(r)}<div class="project-summary-marks">${progressHtml(r.progress, { writable: ctx.writable, full: true })}${targetHtml(r)}</div>`;
+    slot.innerHTML = glanceHtml(r, `<div class="project-summary-line">${text}</div>`);
+    fillGlance(slot, r, _sumProgress(ctx), { onData: ctx.onData });
   }
   if (slot._sumWired) { slot._sumCtx = ctx; return; }
   slot._sumWired = true;
@@ -787,10 +833,10 @@ export function renderSummaryBlock(slot, ctx) {
     e.stopPropagation();
     const c = slot._sumCtx;
     const act = b.dataset.sum || b.dataset.board;
-    if (act === 'edit') { slot._editing = true; renderSummaryBlock(slot, c); slot.querySelector('[data-f="tldr"]')?.focus(); return; }
+    if (act === 'pic') { openPic(c.project, b.dataset.img); return; }
     if (act === 'picture' || act === 'picture-off') { await _pickPicture(b, act === 'picture-off'); return; }
     if (act === 'progress') { if (await markProgress(c.pid, c.project.progress, c.project.name)) c.onChange?.(); return; }
-    if (act === 'cancel') { slot._editing = false; renderSummaryBlock(slot, c); return; }
+    if (act === 'cancel') { saveDraft(_formKey(c.pid), ''); slot._editing = false; renderSummaryBlock(slot, c); return; }
     const form = slot.querySelector('.project-card-form');
     b.disabled = true;
     try {
@@ -798,11 +844,13 @@ export function renderSummaryBlock(slot, ctx) {
         await saveSummary(c.pid, { tldr: form.querySelector('[data-f="tldr"]').value.trim(),
           size: form.querySelector('[data-f="size"]').value, size_reason: form.querySelector('[data-f="reason"]').value.trim() });
         await _saveMarks(c.pid, c.project, form);
+        saveDraft(_formKey(c.pid), '');
       } else if (act === 'ask') {
         const r = await askSummaries(c.pid);
         for (const id of r.started || []) B.refreshing.add(id);
         _say('Asked the agent to rewrite the summary.');
       }
+      if (act === 'save' && c.form) _say('Saved');
       slot._editing = false;
       c.onChange?.();
     } catch (err) {

@@ -1,0 +1,884 @@
+{
+ "name": "Wedding",
+ "kind": "object",
+ "colours": {
+  "walls": "#ffffff",
+  "nave": "#ffd3dc",
+  "roof": "#ff8fa3",
+  "heart": "#e8443a",
+  "glass": "#a5d3ff",
+  "door": "#c98a4b",
+  "inside": "#ffe9a8",
+  "dark": "#7a4a5a",
+  "bell": "#ffd23f",
+  "line": "#93405a"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0,
+    0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -76,
+       0
+      ],
+      [
+       -76,
+       -58
+      ],
+      [
+       0,
+       -108
+      ],
+      [
+       76,
+       -58
+      ],
+      [
+       76,
+       0
+      ]
+     ],
+     "fill": "$nave",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       76,
+       0
+      ],
+      [
+       76,
+       -41.76
+      ],
+      [
+       38,
+       0
+      ]
+     ],
+     "fill": "$nave.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -87,
+       -49.89473684210526
+      ],
+      [
+       0,
+       -114
+      ],
+      [
+       87,
+       -49.89473684210526
+      ],
+      [
+       87,
+       -34.89473684210526
+      ],
+      [
+       0,
+       -94
+      ],
+      [
+       -87,
+       -34.89473684210526
+      ]
+     ],
+     "fill": "$roof",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       0,
+       -114
+      ],
+      [
+       87,
+       -49.89473684210526
+      ],
+      [
+       87,
+       -34.89473684210526
+      ],
+      [
+       0,
+       -94
+      ]
+     ],
+     "fill": "$roof.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -32,
+       -106
+      ],
+      [
+       32,
+       -106
+      ],
+      [
+       32,
+       0
+      ],
+      [
+       -32,
+       0
+      ]
+     ],
+     "fill": "$walls",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       32.0,
+       -65.72
+      ],
+      [
+       32,
+       0
+      ],
+      [
+       3.2,
+       0.0
+      ]
+     ],
+     "fill": "$walls.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -40,
+       -106
+      ],
+      [
+       0,
+       -160
+      ],
+      [
+       40,
+       -106
+      ],
+      [
+       36,
+       -98
+      ],
+      [
+       -36,
+       -98
+      ]
+     ],
+     "fill": "$roof",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       4.09,
+       -154.48
+      ],
+      [
+       40,
+       -106
+      ],
+      [
+       36,
+       -98
+      ],
+      [
+       13.44,
+       -98.0
+      ]
+     ],
+     "fill": "$roof.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -64,
+       -16
+      ],
+      [
+       -64,
+       -41.05
+      ],
+      [
+       -59.05,
+       -46
+      ],
+      [
+       -50.95,
+       -46
+      ],
+      [
+       -46,
+       -41.05
+      ],
+      [
+       -46,
+       -16
+      ]
+     ],
+     "fill": "$glass",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       46,
+       -16
+      ],
+      [
+       46,
+       -41.05
+      ],
+      [
+       50.95,
+       -46
+      ],
+      [
+       59.05,
+       -46
+      ],
+      [
+       64,
+       -41.05
+      ],
+      [
+       64,
+       -16
+      ]
+     ],
+     "fill": "$glass",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -14,
+       -62
+      ],
+      [
+       -14,
+       -87.3
+      ],
+      [
+       -6.3,
+       -95
+      ],
+      [
+       6.3,
+       -95
+      ],
+      [
+       14,
+       -87.3
+      ],
+      [
+       14,
+       -62
+      ]
+     ],
+     "fill": "$dark",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -18,
+       0
+      ],
+      [
+       -18,
+       -36.1
+      ],
+      [
+       -8.1,
+       -46
+      ],
+      [
+       8.1,
+       -46
+      ],
+      [
+       18,
+       -36.1
+      ],
+      [
+       18,
+       0
+      ]
+     ],
+     "fill": "$inside",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  },
+  {
+   "id": "heart",
+   "joint": [
+    0,
+    -166.85
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       0,
+       -175.56
+      ],
+      [
+       4.42,
+       -180.83
+      ],
+      [
+       10.54,
+       -183.0
+      ],
+      [
+       15.64,
+       -179.9
+      ],
+      [
+       17.0,
+       -173.08
+      ],
+      [
+       14.28,
+       -165.95
+      ],
+      [
+       0,
+       -152
+      ],
+      [
+       -14.28,
+       -165.95
+      ],
+      [
+       -17.0,
+       -173.08
+      ],
+      [
+       -15.64,
+       -179.9
+      ],
+      [
+       -10.54,
+       -183.0
+      ],
+      [
+       -4.42,
+       -180.83
+      ]
+     ],
+     "fill": "$heart",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       16.11,
+       -177.54
+      ],
+      [
+       17.0,
+       -173.08
+      ],
+      [
+       14.28,
+       -165.95
+      ],
+      [
+       0,
+       -152
+      ],
+      [
+       -2.3,
+       -154.25
+      ]
+     ],
+     "fill": "$heart.shade",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": 1
+  },
+  {
+   "id": "door_l",
+   "joint": [
+    -18,
+    -23.0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -18,
+       0
+      ],
+      [
+       -18,
+       -36.1
+      ],
+      [
+       -8.1,
+       -46
+      ],
+      [
+       0,
+       -46
+      ],
+      [
+       0,
+       0
+      ]
+     ],
+     "fill": "$door",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -9.0,
+       -24
+      ],
+      [
+       -4.0,
+       -24
+      ],
+      [
+       -4.0,
+       -18.5
+      ],
+      [
+       -9.0,
+       -18.5
+      ]
+     ],
+     "fill": "$bell",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": 2
+  },
+  {
+   "id": "door_r",
+   "joint": [
+    18,
+    -23.0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       18,
+       0
+      ],
+      [
+       18,
+       -36.1
+      ],
+      [
+       8.1,
+       -46
+      ],
+      [
+       0,
+       -46
+      ],
+      [
+       0,
+       0
+      ]
+     ],
+     "fill": "$door.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       4.0,
+       -24
+      ],
+      [
+       9.0,
+       -24
+      ],
+      [
+       9.0,
+       -18.5
+      ],
+      [
+       4.0,
+       -18.5
+      ]
+     ],
+     "fill": "$bell",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": 2
+  },
+  {
+   "id": "bell",
+   "joint": [
+    0,
+    -91
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -2.6,
+       -76
+      ],
+      [
+       2.6,
+       -76
+      ],
+      [
+       2.6,
+       -70.5
+      ],
+      [
+       -2.6,
+       -70.5
+      ]
+     ],
+     "fill": "$door",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       2.3800000000000003,
+       -91
+      ],
+      [
+       5.78,
+       -88.62
+      ],
+      [
+       6.800000000000001,
+       -82.5
+      ],
+      [
+       10.54,
+       -76.38
+      ],
+      [
+       10.54,
+       -74.0
+      ],
+      [
+       -10.54,
+       -74.0
+      ],
+      [
+       -10.54,
+       -76.38
+      ],
+      [
+       -6.800000000000001,
+       -82.5
+      ],
+      [
+       -5.78,
+       -88.62
+      ],
+      [
+       -2.3800000000000003,
+       -91
+      ]
+     ],
+     "fill": "$bell",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": 3
+  },
+  {
+   "id": "prop",
+   "joint": [
+    0,
+    -120
+   ],
+   "shapes": [],
+   "parent": "body",
+   "std": "prop",
+   "z": 4,
+   "emit": {
+    "preset": "steam",
+    "copies": 3,
+    "distance": 1.2
+   },
+   "swaps": {
+    "hearts": {
+     "shapes": [
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -43,
+         -131.1872
+        ],
+        [
+         -40.92,
+         -133.6896
+        ],
+        [
+         -38.04,
+         -134.72
+        ],
+        [
+         -35.64,
+         -133.248
+        ],
+        [
+         -35.0,
+         -130.0096
+        ],
+        [
+         -36.28,
+         -126.624
+        ],
+        [
+         -43,
+         -120.0
+        ],
+        [
+         -49.72,
+         -126.624
+        ],
+        [
+         -51.0,
+         -130.0096
+        ],
+        [
+         -50.36,
+         -133.248
+        ],
+        [
+         -47.96,
+         -134.72
+        ],
+        [
+         -45.08,
+         -133.6896
+        ]
+       ],
+       "fill": "$heart",
+       "smooth": false,
+       "stroke": "none"
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         45,
+         -143.7888
+        ],
+        [
+         46.82,
+         -145.9784
+        ],
+        [
+         49.34,
+         -146.88
+        ],
+        [
+         51.44,
+         -145.592
+        ],
+        [
+         52.0,
+         -142.7584
+        ],
+        [
+         50.88,
+         -139.796
+        ],
+        [
+         45,
+         -134.0
+        ],
+        [
+         39.12,
+         -139.796
+        ],
+        [
+         38.0,
+         -142.7584
+        ],
+        [
+         38.56,
+         -145.592
+        ],
+        [
+         40.66,
+         -146.88
+        ],
+        [
+         43.18,
+         -145.9784
+        ]
+       ],
+       "fill": "$heart",
+       "smooth": false,
+       "stroke": "none"
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "units": 2,
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "simple",
+  "id": "wedding",
+  "name": "wedding",
+  "emoji": "1F492",
+  "group": "travel_places",
+  "subgroup": "place-building",
+  "tags": [
+   "wedding",
+   "chapel",
+   "marriage",
+   "church",
+   "love",
+   "heart",
+   "bell",
+   "building",
+   "place"
+  ],
+  "kind": "place",
+  "template": "object_rigid",
+  "size_cm": {
+   "h": 1250,
+   "w": 1080
+  },
+  "drawn": "side",
+  "main": "walls",
+  "tier": 2,
+  "aliases": [
+   "wedding chapel",
+   "marriage chapel"
+  ]
+ },
+ "views": {
+  "side": {}
+ },
+ "states": {
+  "closed": {
+   "door_l": {
+    "scale_x": 1
+   },
+   "door_r": {
+    "scale_x": 1
+   },
+   "bell": {
+    "rotate": 0
+   },
+   "prop": {
+    "swap": "plain"
+   }
+  },
+  "open": {
+   "door_l": {
+    "scale_x": 0.2
+   },
+   "door_r": {
+    "scale_x": 0.2
+   },
+   "bell": {
+    "rotate": 0
+   },
+   "prop": {
+    "swap": "plain"
+   }
+  },
+  "ringing": {
+   "door_l": {
+    "scale_x": 0.2
+   },
+   "door_r": {
+    "scale_x": 0.2
+   },
+   "bell": {
+    "rotate": 14
+   },
+   "prop": {
+    "swap": "hearts"
+   }
+  }
+ },
+ "variants": {
+  "lights": {
+   "on": {
+    "colours": {
+     "glass": "#ffd23f"
+    }
+   }
+  }
+ },
+ "description": "Simple wedding chapel, front: cut-card blocks, a faceted heart and arches, one straight shade per block; a white bell tower with a pink spire and a big red heart on top, a pale pink nave behind, a golden bell in the tower arch, brown double doors. States closed (rest), open (doors open) and ringing (doors open, the bell swung, little hearts rising); variant lights on (warm windows). Large scenery: people stand in front of the doors."
+}

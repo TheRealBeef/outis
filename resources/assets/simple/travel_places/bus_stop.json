@@ -1,0 +1,992 @@
+{
+ "name": "Bus stop",
+ "kind": "object",
+ "colours": {
+  "paint": "#3d8bff",
+  "glass": "#bfe3ff",
+  "lit": "#ffe795",
+  "metal": "#9aa3ad",
+  "bench": "#f0923a",
+  "poster": "#fff3dc",
+  "bus": "#ffffff",
+  "line": "#25549a"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    -0.155,
+    0.0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -30.155,
+       -128
+      ],
+      [
+       107.845,
+       -128
+      ],
+      [
+       107.845,
+       -24
+      ],
+      [
+       -30.155,
+       -24
+      ]
+     ],
+     "fill": "$glass",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       107.845,
+       -96.33
+      ],
+      [
+       107.845,
+       -24
+      ],
+      [
+       21.045,
+       -24.0
+      ]
+     ],
+     "fill": "$glass.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -32.155,
+     "y": -128,
+     "w": 13,
+     "h": 128,
+     "r": 1,
+     "fill": "$metal"
+    },
+    {
+     "shape": "rect",
+     "x": 96.845,
+     "y": -128,
+     "w": 13,
+     "h": 128,
+     "r": 1,
+     "fill": "$metal"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       103.345,
+       -128
+      ],
+      [
+       109.845,
+       -128
+      ],
+      [
+       109.845,
+       0
+      ],
+      [
+       103.345,
+       0
+      ]
+     ],
+     "fill": "$metal.shade",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "std": "body",
+   "z": 0,
+   "swaps": {
+    "lit": {
+     "shapes": [
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -30.155,
+         -128
+        ],
+        [
+         107.845,
+         -128
+        ],
+        [
+         107.845,
+         -24
+        ],
+        [
+         -30.155,
+         -24
+        ]
+       ],
+       "fill": "$lit",
+       "smooth": false
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         107.845,
+         -96.33
+        ],
+        [
+         107.845,
+         -24
+        ],
+        [
+         21.045,
+         -24.0
+        ]
+       ],
+       "fill": "$lit.shade",
+       "smooth": false,
+       "stroke": "none"
+      },
+      {
+       "shape": "rect",
+       "x": -32.155,
+       "y": -128,
+       "w": 13,
+       "h": 128,
+       "r": 1,
+       "fill": "$metal"
+      },
+      {
+       "shape": "rect",
+       "x": 96.845,
+       "y": -128,
+       "w": 13,
+       "h": 128,
+       "r": 1,
+       "fill": "$metal"
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         103.345,
+         -128
+        ],
+        [
+         109.845,
+         -128
+        ],
+        [
+         109.845,
+         0
+        ],
+        [
+         103.345,
+         0
+        ]
+       ],
+       "fill": "$metal.shade",
+       "smooth": false,
+       "stroke": "none"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "poster",
+   "joint": [
+    76.845,
+    -83.0
+   ],
+   "shapes": [
+    {
+     "shape": "rect",
+     "x": 60.845,
+     "y": -110,
+     "w": 32,
+     "h": 54,
+     "r": 1.5,
+     "fill": "$poster",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": 60.845,
+     "y": -110,
+     "w": 32,
+     "h": 12,
+     "r": 1.5,
+     "fill": "$paint",
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       64.845,
+       -92.0
+      ],
+      [
+       71.845,
+       -92.0
+      ],
+      [
+       71.845,
+       -85.0
+      ],
+      [
+       64.845,
+       -85.0
+      ]
+     ],
+     "fill": "$bench",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       75.345,
+       -91.7
+      ],
+      [
+       88.345,
+       -91.7
+      ],
+      [
+       88.345,
+       -85.3
+      ],
+      [
+       75.345,
+       -85.3
+      ]
+     ],
+     "fill": "$metal",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       64.845,
+       -80.5
+      ],
+      [
+       71.845,
+       -80.5
+      ],
+      [
+       71.845,
+       -73.5
+      ],
+      [
+       64.845,
+       -73.5
+      ]
+     ],
+     "fill": "$bench",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       75.345,
+       -80.2
+      ],
+      [
+       85.345,
+       -80.2
+      ],
+      [
+       85.345,
+       -73.8
+      ],
+      [
+       75.345,
+       -73.8
+      ]
+     ],
+     "fill": "$metal",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       64.845,
+       -69.0
+      ],
+      [
+       71.845,
+       -69.0
+      ],
+      [
+       71.845,
+       -62.0
+      ],
+      [
+       64.845,
+       -62.0
+      ]
+     ],
+     "fill": "$bench",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       75.345,
+       -68.7
+      ],
+      [
+       88.345,
+       -68.7
+      ],
+      [
+       88.345,
+       -62.3
+      ],
+      [
+       75.345,
+       -62.3
+      ]
+     ],
+     "fill": "$metal",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": 1
+  },
+  {
+   "id": "roof",
+   "joint": [
+    38.845,
+    -123
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -43.225,
+       -140.68
+      ],
+      [
+       -43.465,
+       -141.97
+      ],
+      [
+       -42.945,
+       -142.74
+      ],
+      [
+       -41.655,
+       -143.0
+      ],
+      [
+       119.345,
+       -143.0
+      ],
+      [
+       120.635,
+       -142.74
+      ],
+      [
+       121.155,
+       -141.97
+      ],
+      [
+       120.915,
+       -140.68
+      ],
+      [
+       114.775,
+       -125.32
+      ],
+      [
+       113.975,
+       -124.03
+      ],
+      [
+       112.835,
+       -123.26
+      ],
+      [
+       111.345,
+       -123.0
+      ],
+      [
+       -33.655,
+       -123.0
+      ],
+      [
+       -35.145,
+       -123.26
+      ],
+      [
+       -36.285,
+       -124.03
+      ],
+      [
+       -37.085,
+       -125.32
+      ]
+     ],
+     "fill": "$paint",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       106.395,
+       -143.0
+      ],
+      [
+       119.345,
+       -143.0
+      ],
+      [
+       120.635,
+       -142.74
+      ],
+      [
+       121.155,
+       -141.97
+      ],
+      [
+       120.915,
+       -140.68
+      ],
+      [
+       114.775,
+       -125.32
+      ],
+      [
+       113.975,
+       -124.03
+      ],
+      [
+       112.835,
+       -123.26
+      ],
+      [
+       111.345,
+       -123.0
+      ],
+      [
+       77.295,
+       -123.0
+      ]
+     ],
+     "fill": "$paint.shade",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": 2
+  },
+  {
+   "id": "bench",
+   "joint": [
+    38.845,
+    0.0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       7.845,
+       -28
+      ],
+      [
+       19.845,
+       -28
+      ],
+      [
+       17.845,
+       0
+      ],
+      [
+       9.845,
+       0
+      ]
+     ],
+     "fill": "$metal",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       57.845,
+       -28
+      ],
+      [
+       69.845,
+       -28
+      ],
+      [
+       67.845,
+       0
+      ],
+      [
+       59.845,
+       0
+      ]
+     ],
+     "fill": "$metal",
+     "smooth": false
+    },
+    {
+     "shape": "rect",
+     "x": -0.15500000000000114,
+     "y": -32,
+     "w": 78,
+     "h": 9,
+     "r": 1.2,
+     "fill": "$bench"
+    }
+   ],
+   "parent": "body",
+   "z": 3
+  },
+  {
+   "id": "pole",
+   "joint": [
+    -92.155,
+    0.0
+   ],
+   "shapes": [
+    {
+     "shape": "rect",
+     "x": -98.655,
+     "y": -180,
+     "w": 13,
+     "h": 180,
+     "r": 1,
+     "fill": "$metal"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -92.155,
+       -140
+      ],
+      [
+       -85.655,
+       -140
+      ],
+      [
+       -85.655,
+       -2
+      ],
+      [
+       -92.155,
+       -2
+      ]
+     ],
+     "fill": "$metal.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -103.155,
+       -9
+      ],
+      [
+       -81.155,
+       -9
+      ],
+      [
+       -76.155,
+       0
+      ],
+      [
+       -108.155,
+       0
+      ]
+     ],
+     "fill": "$metal",
+     "smooth": false
+    }
+   ],
+   "parent": "body",
+   "z": -2
+  },
+  {
+   "id": "sign",
+   "joint": [
+    -92.155,
+    -172.0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -121.155,
+       -195.0
+      ],
+      [
+       -120.595,
+       -197.78
+      ],
+      [
+       -118.935,
+       -199.44
+      ],
+      [
+       -116.155,
+       -200.0
+      ],
+      [
+       -68.155,
+       -200.0
+      ],
+      [
+       -65.375,
+       -199.44
+      ],
+      [
+       -63.715,
+       -197.78
+      ],
+      [
+       -63.155,
+       -195.0
+      ],
+      [
+       -63.155,
+       -149.0
+      ],
+      [
+       -63.715,
+       -146.22
+      ],
+      [
+       -65.375,
+       -144.56
+      ],
+      [
+       -68.155,
+       -144.0
+      ],
+      [
+       -116.155,
+       -144.0
+      ],
+      [
+       -118.935,
+       -144.56
+      ],
+      [
+       -120.595,
+       -146.22
+      ],
+      [
+       -121.155,
+       -149.0
+      ]
+     ],
+     "fill": "$paint",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -63.155,
+       -185.02
+      ],
+      [
+       -63.155,
+       -149.0
+      ],
+      [
+       -63.715,
+       -146.22
+      ],
+      [
+       -65.375,
+       -144.56
+      ],
+      [
+       -68.155,
+       -144.0
+      ],
+      [
+       -105.135,
+       -144.0
+      ]
+     ],
+     "fill": "$paint.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -114.155,
+       -187.0
+      ],
+      [
+       -74.155,
+       -187.0
+      ],
+      [
+       -70.155,
+       -174.0
+      ],
+      [
+       -70.155,
+       -161.0
+      ],
+      [
+       -114.155,
+       -161.0
+      ]
+     ],
+     "fill": "$bus",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -109.155,
+       -182.0
+      ],
+      [
+       -101.655,
+       -182.0
+      ],
+      [
+       -101.655,
+       -173.0
+      ],
+      [
+       -109.155,
+       -173.0
+      ]
+     ],
+     "fill": "$paint",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -97.155,
+       -182.0
+      ],
+      [
+       -89.655,
+       -182.0
+      ],
+      [
+       -89.655,
+       -173.0
+      ],
+      [
+       -97.155,
+       -173.0
+      ]
+     ],
+     "fill": "$paint",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -85.155,
+       -182.0
+      ],
+      [
+       -76.155,
+       -182.0
+      ],
+      [
+       -73.155,
+       -173.0
+      ],
+      [
+       -85.155,
+       -173.0
+      ]
+     ],
+     "fill": "$paint",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "ellipse",
+     "cx": -103.655,
+     "cy": -161.0,
+     "rx": 6,
+     "ry": 6,
+     "rotate": 0,
+     "fill": "$bus",
+     "stroke": "none"
+    },
+    {
+     "shape": "ellipse",
+     "cx": -80.655,
+     "cy": -161.0,
+     "rx": 6,
+     "ry": 6,
+     "rotate": 0,
+     "fill": "$bus",
+     "stroke": "none"
+    }
+   ],
+   "parent": "pole",
+   "z": 4
+  },
+  {
+   "id": "seat",
+   "joint": [
+    38.845,
+    -32
+   ],
+   "shapes": [],
+   "parent": "body",
+   "z": 5
+  },
+  {
+   "id": "text",
+   "joint": [
+    38.845,
+    -133.0
+   ],
+   "shapes": [],
+   "parent": "roof",
+   "z": 6
+  },
+  {
+   "id": "glow",
+   "joint": [
+    38.845,
+    -118
+   ],
+   "shapes": [],
+   "parent": "body",
+   "z": 1,
+   "swaps": {
+    "on": {
+     "shapes": [
+      {
+       "shape": "circle",
+       "cx": 38.845,
+       "cy": -118,
+       "r": 18.7,
+       "fill": "#ffcf3a",
+       "opacity": 0.12,
+       "stroke": "none"
+      },
+      {
+       "shape": "circle",
+       "cx": 38.845,
+       "cy": -118,
+       "r": 15.4,
+       "fill": "#ffcf3a",
+       "opacity": 0.18,
+       "stroke": "none"
+      },
+      {
+       "shape": "circle",
+       "cx": 38.845,
+       "cy": -118,
+       "r": 12.65,
+       "fill": "#ffcf3a",
+       "opacity": 0.26,
+       "stroke": "none"
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "units": 2,
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "simple",
+  "id": "bus_stop",
+  "name": "bus stop",
+  "emoji": "1F68F",
+  "group": "travel_places",
+  "subgroup": "transport-ground",
+  "tags": [
+   "bus stop",
+   "bus shelter",
+   "bus",
+   "stop",
+   "shelter",
+   "waiting",
+   "public transport",
+   "street",
+   "road",
+   "sign",
+   "bench"
+  ],
+  "kind": "prop",
+  "template": "object_rigid",
+  "size_cm": {
+   "h": 320,
+   "w": 385
+  },
+  "drawn": "front",
+  "main": "paint",
+  "tier": 2
+ },
+ "views": {
+  "front": {}
+ },
+ "states": {
+  "off": {
+   "body": {
+    "swap": "plain"
+   }
+  },
+  "on": {
+   "body": {
+    "swap": "lit"
+   },
+   "glow": {
+    "swap": "on"
+   }
+  }
+ },
+ "description": "Simple bus stop seen face-on from the road: a slanted cut-card roof on square posts, a glass wall with one straight shade, a block bench, and a pole with a blue sign showing a white bus. Stands still. States off (rest) / on (the shelter light at night). Spots: part seat (a person sits on the bench), part text (the stop's name on the roof edge: attach a text element, box 143 x 14 rig px, white). About 3.2 m tall at the sign, the roof 2.2 m; people wait in front of it."
+}

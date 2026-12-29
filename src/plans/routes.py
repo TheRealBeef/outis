@@ -25,9 +25,6 @@ def setup_plan_routes():
         owner = get_current_user(request)
         plans = plans_store.for_chat(owner, session_id.strip())
         current = plans_store.current(owner, session_id.strip())
-        if current and any(s.get("check") for s in current.get("steps") or []):
-            from src.agent import lead
-            current = lead.tree_for_chat(owner, session_id.strip(), current)
         return {"plans": plans, "current": current}
 
     @router.post("/watch")
@@ -42,23 +39,48 @@ def setup_plan_routes():
 
     @router.get("/state")
     async def get_plan_state(request: Request, session_id: str = ""):
-        from src.plans import state as plan_state
-        return {"session_id": session_id.strip(),
-                "state": plan_state.get(session_id.strip()[:128], get_current_user(request))}
+        from src.plans import chat_type
+        sid = session_id.strip()[:128]
+        return {"session_id": sid, **await asyncio.to_thread(chat_type.view, sid, get_current_user(request))}
 
     @router.put("/state")
     async def put_plan_state(request: Request):
-        """Body ``{session_id, state}``. Person's click only: never tool loopback or token."""
+        """Body ``{session_id, state, approval?}`` -> what the chat is on now (a running goal stays). Person's click
+        only: never tool loopback or token."""
         from src.plans import state as plan_state
         owner = _consent_owner(request)
         body = await json_object(request, required=False)
         sid = str(body.get("session_id") or "").strip()[:128]
         if plan_state.clean(body.get("state")) is None:
-            raise HTTPException(400, "state must be auto, plan or review")
-        saved = plan_state.set(sid, body.get("state"), owner)
+            raise HTTPException(400, "state must be auto, ask, plan, goal or research")
+        no = await asyncio.to_thread(plan_state.refused, sid, plan_state.clean(body.get("state")))
+        if no:
+            raise HTTPException(409, no)
+        extra = {"approval": body.get("approval")} if "approval" in body else {}
+        saved = await asyncio.to_thread(plan_state.set, sid, body.get("state"), owner, by="", **extra)
         if saved is None:
             raise HTTPException(404, "Chat not found")
-        return {"session_id": sid, "state": saved}
+        return {"session_id": sid, **await asyncio.to_thread(plan_state.view, sid, owner)}
+
+    @router.post("/state/{sid}/lines/{marker_id}/{action}")
+    async def answer_type_line(request: Request, sid: str, marker_id: str, action: str):
+        """The user's Undo of the agent's switch, or their yes to its suggestion."""
+        from src.chat.routes.sessions import verify_session_owner
+        from src.plans import chat_type
+        owner = _consent_owner(request)
+        verify_session_owner(request, sid)
+        try:
+            if action == "undo":
+                return await chat_type.undo(sid, owner, marker_id)
+            if action == "accept":
+                return await asyncio.to_thread(chat_type.accept, sid, owner, marker_id)
+        except KeyError as exc:
+            raise HTTPException(404, str(exc.args[0]))
+        except chat_type.NothingLeft as exc:
+            return JSONResponse({"detail": str(exc), "line": exc.line}, status_code=409)
+        except chat_type.ChangeError as exc:
+            raise HTTPException(409, str(exc))
+        raise HTTPException(404, "Unknown action")
 
     @router.get("/{plan_id}")
     async def get_plan(request: Request, plan_id: str):
@@ -87,14 +109,22 @@ def setup_plan_routes():
     async def approve(request: Request, plan_id: str):
         """Make plan chat's active plan for next turns."""
         from src.plans import store as plans_store
+        from src.projects import guided
         owner = get_current_user(request)
         plan = _plan_or_404(owner, plan_id)
         if plan["status"] == "dropped":
             raise HTTPException(409, "This plan was dropped")
         if not plan.get("session_id"):
             raise HTTPException(409, "This plan has no chat")
-        approved = plans_store.approve(owner, plan_id)
         person = _person_click(request)
+        if plan.get("brief") and not person:
+            raise HTTPException(403, "This plan waits for the user's own Start.")
+        try:
+            if plan.get("brief"):
+                await asyncio.to_thread(guided.reopen, plan["session_id"], owner or "")
+            approved = await asyncio.to_thread(plans_store.approve, owner, plan_id)
+        except (plans_store.PlanError, guided.RunError) as exc:
+            raise HTTPException(409, str(exc))
         if person:
             _grant_plan_tools(approved or plan)
         out = {"plan": approved}
@@ -164,8 +194,12 @@ def setup_plan_routes():
         """Drop plan as chat's active plan."""
         from src.plans import store as plans_store
         owner = get_current_user(request)
-        _plan_or_404(owner, plan_id)
-        return {"plan": plans_store.set_status(owner, plan_id, "dropped")}
+        was = _plan_or_404(owner, plan_id)
+        plan = plans_store.set_status(owner, plan_id, "dropped")
+        from src.agent import autonomy
+        waits = was["status"] in ("proposed", "approved", "verifying") and autonomy.plan_dropped(
+            was.get("session_id"), owner, was.get("title") or "")
+        return {"plan": plan, "goal_paused": bool(waits)}
 
     @router.post("/{plan_id}/verify/stop")
     async def stop_verify(request: Request, plan_id: str):

@@ -145,6 +145,9 @@ internal class AutomationActions(
         }
     }
 
+    fun setCadence(a: Automation, cadence: String) =
+        call(if (cadence == "daily") "Runs every day now" else "Runs every week now") { api.setCadence(a.id, cadence) }
+
     /** "Clear cache" of a built-in with a cache (web automations/actions.js:82, util.js:146 `CACHE_LABELS`). */
     fun clearCache(a: Automation) {
         val label = AutomationLogic.cacheLabel(a) ?: "cache"
@@ -548,6 +551,10 @@ internal fun rowActions(
         add(SheetAction("Mute alerts for a week", OutisIcons.Bell) { actions.mute(a, "until", 7) })
     }
     if (!a.isBuiltin) add(SheetAction("Duplicate", AutomationsIcons.Copy) { actions.duplicate(a, nav) })
+    if (a.cadence != null) {
+        add(SheetAction("Run daily", if (a.cadence == "daily") OutisIcons.Check else null) { if (a.cadence != "daily") actions.setCadence(a, "daily") })
+        add(SheetAction("Run weekly", if (a.cadence == "weekly") OutisIcons.Check else null) { if (a.cadence != "weekly") actions.setCadence(a, "weekly") })
+    }
     if (a.isBuiltin && a.isModified) add(SheetAction("Revert to default", OutisIcons.Refresh) { actions.revert(a) })
     if (AutomationLogic.cacheLabel(a) != null) add(SheetAction("Clear cache", AutomationsIcons.Eraser) { actions.clearCache(a) })
     add(SheetAction("Move to Trash", AutomationsIcons.Trash, danger = true) { onDelete?.invoke() ?: actions.delete(a) })

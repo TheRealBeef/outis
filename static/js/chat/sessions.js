@@ -30,6 +30,7 @@ import { isChatsWindowOpen } from './chatsWindow.js';
 import { seenApi } from '../ui/widgets/newSince.js';
 import { subscribe as liveSubscribe, touches as liveTouches, connected as liveConnected } from '../ui/live.js';
 import { patchKeyed } from '../ui/widgets/rowPatch.js';
+import { keepComposer, openComposer, adoptComposer, dropChat } from './drafts.js';
 
 const API_BASE = window.location.origin;
 
@@ -39,6 +40,7 @@ let _sessionNavToken = 0;
 let _skipAutoSelect = false;
 let _blankChosen = false;
 let _suppressNextSessionLoading = false;
+let _composerOpened = false;
 let _rootFreshChatApplied = false;
 const HISTORY_DISPLAY_CHAR_LIMIT = 160000;
 const HISTORY_DISPLAY_TAIL_CHARS = 20000;
@@ -78,26 +80,11 @@ const DETACHED_PING_READ_MS = 200;
 const DETACHED_BACKSTOP_MS = 60000;
 const DETACHED_PREPARING_MS = 5000;
 
-function _shouldPreserveStartupComposer(msgInput) {
-  if (!msgInput || !msgInput.value) return false;
-  if (window.__outisComposerUserEdited) return true;
-  return !!document.getElementById('app-loader') && document.activeElement === msgInput;
-}
-
-function _clearComposerUnlessStartupTyped(msgInput) {
-  if (!msgInput) return;
-  if (_shouldPreserveStartupComposer(msgInput)) {
-    msgInput.disabled = false;
-    autoResize(msgInput);
-    return;
-  }
-  msgInput.value = '';
-}
-
 function _forceExitIncognitoUi() {
   const chk = document.getElementById('incognito-toggle');
   const wasIncognito = !!(chk && chk.checked);
   if (chk) chk.checked = false;
+  if (wasIncognito) window.personaChooser?.syncChip?.();
 
   const indicator = document.getElementById('incognito-indicator');
   if (indicator) indicator.style.display = 'none';
@@ -320,7 +307,7 @@ function _installHistoryPager(id, pageInfo, modelName) {
       if (!_historyPager || _historyPager.sessionId !== currentSessionId) return;
       const newEls = [];
       for (const msg of data.history || []) {
-        if (msg.role !== 'user' && msg.role !== 'assistant' && !(msg.role === 'system' && (msg.metadata?.compacted || msg.metadata?.compaction_event || msg.metadata?.handoff))) continue;
+        if (msg.role !== 'user' && msg.role !== 'assistant' && !(msg.role === 'system' && (msg.metadata?.compacted || msg.metadata?.compaction_event || msg.metadata?.handoff || msg.metadata?.chat_type))) continue;
         const els = _renderHistoryMessage(msg, _historyPager.modelName);
         if (Array.isArray(els)) newEls.push(...els);
       }
@@ -451,7 +438,7 @@ async function _cleanupIncognitoSessions() {
   const left = await deleteChatsForGood(toDelete);
   if (left && !_incognitoLeftWarned) {
     _incognitoLeftWarned = true;
-    uiModule.showError(`Couldn't delete ${left === 1 ? 'an incognito chat' : `${left} incognito chats`}. Outis tries again next time it loads.`);
+    uiModule.showError(`Couldn't delete ${left === 1 ? 'a Nobody chat' : `${left} Nobody chats`}. Outis tries again next time it loads.`);
   }
 }
 let _incognitoLeftWarned = false;
@@ -480,6 +467,7 @@ export async function deleteChatsForGood(ids = []) {
     } catch (_) { return 'retry'; }
   }));
   const settled = new Set(want.filter((_, i) => outcome[i] !== 'retry'));
+  settled.forEach(sid => dropChat(sid));
   const refused = want.filter((_, i) => outcome[i] === 'refused');
   const left = _pendingDeletes().filter(id => !settled.has(id));
   _setPendingDeletes(left);
@@ -555,7 +543,9 @@ let _sessionListFocused = false;
 /** Clear current session from UI (after delete/archive). */
 function _deselectCurrentSession(sid) {
   if (currentSessionId !== sid) return;
+  keepComposer();
   currentSessionId = null;
+  openComposer('');
   _announceBlank(sid);
   uiModule.el('chat-history').innerHTML = '';
   uiModule.el('current-meta').textContent = BRAND_NAME + ' Chat';
@@ -856,17 +846,24 @@ export function chatMenuItems(sid) {
     .map(it => (it.label === 'Rename' ? { ...it, action: () => _renamePrompt(s) } : it));
 }
 
-async function _renamePrompt(s) {
-  const name = ((await styledPrompt('Rename the chat:', { title: 'Rename chat', defaultValue: s.name || '', confirmText: 'Rename' })) || '').trim();
-  if (!name || name === s.name) return;
+/** Rename a chat; true when done. The toast carries the server's note on a private chat. */
+export async function renameChat(id, name) {
   const form = new FormData();
   form.append('name', name);
   try {
-    await apiJson(`${API_BASE}/api/session/${s.id}`, { method: 'PATCH', form });
-    s.name = name;
-    uiModule.showToast('Renamed');
-    renderSessionList();
-  } catch (e) { uiModule.showError(`Not renamed: ${e?.message || e}`); }
+    const data = await apiJson(`${API_BASE}/api/session/${encodeURIComponent(id)}`, { method: 'PATCH', form });
+    const row = sessions.find(x => x.id === id);
+    if (row) row.name = name;
+    else loadSessions().catch(() => {});
+    if (data?.note) uiModule.showToast(data.note, 6000); else uiModule.showToast('Renamed');
+    return true;
+  } catch (e) { uiModule.showError(`Not renamed: ${e?.message || e}`); return false; }
+}
+
+async function _renamePrompt(s) {
+  const name = ((await styledPrompt('Rename the chat:', { title: 'Rename chat', defaultValue: s.name || '', confirmText: 'Rename' })) || '').trim();
+  if (!name || name === s.name) return;
+  if (await renameChat(s.id, name)) { s.name = name; renderSessionList(); }
 }
 
 /** Create one session list item. */
@@ -1069,11 +1066,7 @@ function createSessionItem(s) {
       const commit = async () => {
         const newName = input.value.trim();
         if (newName && newName !== s.name) {
-          const fd = new FormData();
-          fd.append('name', newName);
-          await fetch(`${API_BASE}/api/session/${s.id}`, { method: 'PATCH', body: fd });
-          s.name = newName;
-          uiModule.showToast('Renamed');
+          if (await renameChat(s.id, newName)) s.name = newName;
         }
         if (input.isConnected) input.replaceWith(span);
         renderSessionList();
@@ -1286,7 +1279,7 @@ function createSessionItem(s) {
 
   dropdown.appendChild(copyItem);
   if (!_heldInAutomations(s)) dropdown.appendChild(buildFolderSubmenu(s.id, s.folder, dropdown));
-  if (!isOpenClaw && !_isIncognitoSession(s.id)) {
+  if (!isOpenClaw && !isPrivateSession(s.id)) {
     dropdown.appendChild(buildProjectSubmenu(s.id, dropdown));
   }
 
@@ -1349,11 +1342,7 @@ function createSessionItem(s) {
     const commit = async () => {
       const newName = input.value.trim();
       if (newName && newName !== s.name) {
-        const fd = new FormData();
-        fd.append('name', newName);
-        await fetch(`${API_BASE}/api/session/${s.id}`, { method: 'PATCH', body: fd });
-        s.name = newName;
-        uiModule.showToast('Renamed');
+        if (await renameChat(s.id, newName)) s.name = newName;
       }
       renderSessionList();
     };
@@ -1380,7 +1369,7 @@ function createSessionItem(s) {
     _deselectCurrentSession(s.id);
     _removeSessionFromLocalState(s.id);
     _skipAutoSelect = true;
-    await _deleteOne(s.id, how);
+    await _deleteOne(s.id, how, { open: wasCurrentSession });
     await loadSessions();
   });
 
@@ -1569,7 +1558,7 @@ function _renderSessionListImpl() {
 function _drawSessionList(list) {
 
   const savedOrder = Storage.get('session-order');
-  let orderedSessions = sessions.filter(s => !s.archived && !_isIncognitoSession(s.id) && (s.name || '').trim() !== 'Nobody' && (s.name || '').trim() !== 'Incognito');
+  let orderedSessions = sessions.filter(s => !s.archived);
 
   if (savedOrder) {
     try {
@@ -2099,7 +2088,7 @@ async function _loadSessionsNow() {
       fetched = prefetched;
     } else {
       let url = `${API_BASE}/api/sessions`;
-      if (currentSessionId && _isIncognitoSession(currentSessionId)) {
+      if (currentSessionId && (isPrivateSession(currentSessionId) || document.getElementById('incognito-toggle')?.checked)) {
         url += `?active_incognito_id=${encodeURIComponent(currentSessionId)}`;
       }
       fetched = await apiJson(url, { fallback: 'Session request failed' });
@@ -2169,10 +2158,12 @@ async function _loadSessionsNow() {
     }
 
     if (!targetId && _blankChosen) return true;
+    if (targetId || hasPendingChat) _composerOpened = true;
     if (!targetId && !hasPendingChat) {
       const msgInput = document.getElementById('message');
       if (msgInput) {
         msgInput.disabled = false;
+        if (!_composerOpened) { _composerOpened = true; openComposer(''); autoResize(msgInput); window._updateSendBtnIcon?.(); }
         if (window.innerWidth > 768) msgInput.focus();
       }
       if (window.chatModule && window.chatModule.showWelcomeScreen) {
@@ -2193,7 +2184,8 @@ async function _loadSessionsNow() {
     return true;
   } catch (error) {
     console.error('Error in loadSessions:', error);
-    if (error?.status !== 401) {
+    const away = !error?.status && sessions.length > 0;  // list stays; the connection line says it
+    if (error?.status !== 401 && !away) {
       const offline = typeof navigator !== 'undefined' && navigator.onLine === false;
       uiModule.showError(offline ? "Couldn't load chats: you are offline." : "Couldn't load chats. Try again in a moment.");
     }
@@ -2201,7 +2193,8 @@ async function _loadSessionsNow() {
   }
 }
 
-export async function selectSession(id, { showLoading = true, immediateLoading = false } = {}) {
+/** `keepText`: the text in the message box goes along (it is being sent there). */
+export async function selectSession(id, { showLoading = true, immediateLoading = false, keepText = false } = {}) {
   let navToken = 0;
   try {
     navToken = ++_sessionNavToken;
@@ -2223,6 +2216,7 @@ export async function selectSession(id, { showLoading = true, immediateLoading =
     if (prevSessionId !== id && window.documentModule?.clearSelection) {
       try { window.documentModule.clearSelection(); } catch {}
     }
+    keepComposer();
     currentSessionId = id;
     _blankChosen = false;
     try { window.__outisLastSelectedSessionId = id; } catch (_) {}
@@ -2237,6 +2231,7 @@ export async function selectSession(id, { showLoading = true, immediateLoading =
       }
     }
     _forceExitIncognitoUi();
+    if (isPrivateSession(id)) window.__outisShowNobody?.();
     try { window.personaChooser?.onSessionSwitch?.(id); } catch (e) {}
     const meta = sessions.find(s => s.id === id);
 
@@ -2263,7 +2258,7 @@ export async function selectSession(id, { showLoading = true, immediateLoading =
     }
     const msgInput = document.getElementById('message');
     if (msgInput) {
-      _clearComposerUnlessStartupTyped(msgInput);
+      openComposer(id, { keep: keepText });
       msgInput.disabled = true;
       msgInput.style.height = '';
       msgInput.style.overflow = '';
@@ -2321,6 +2316,7 @@ export async function selectSession(id, { showLoading = true, immediateLoading =
         await loadingPaintReady;
       }
       if (navToken !== _sessionNavToken || currentSessionId !== id) return;
+      if (data.incognito) window.__outisShowNobody?.();
       msgHistory = data.history || [];
       modelName = data.model || null;
       pageInfo = {
@@ -2409,11 +2405,6 @@ export async function selectSession(id, { showLoading = true, immediateLoading =
         window.hljs.highlightElement(block);
       });
     }
-    var _rBtn = document.getElementById('research-toggle-btn');
-    var _rChk = document.getElementById('research-toggle');
-    if (_rBtn) _rBtn.style.display = 'none';
-    if (_rChk) _rChk.checked = false;
-
     if (window.chatModule && window.chatModule.checkPendingResearch) {
       window.chatModule.checkPendingResearch(id);
     }
@@ -2531,6 +2522,7 @@ export function createDirectChat(url, modelId, endpointId, opts = {}) {
   _skipAutoSelect = true;
   _suppressNextSessionLoading = true;
   const _blankFrom = currentSessionId;
+  keepComposer();
   currentSessionId = null;
   _announceBlank(_blankFrom);
   try { window.__outisLastSelectedSessionId = ''; } catch (_) {}
@@ -2567,7 +2559,9 @@ export function createDirectChat(url, modelId, endpointId, opts = {}) {
   const msgInput = document.getElementById('message');
   if (msgInput) {
     msgInput.disabled = false;
-    _clearComposerUnlessStartupTyped(msgInput);
+    openComposer('');
+    autoResize(msgInput);
+    window._updateSendBtnIcon?.();
     msgInput.focus();
   }
 }
@@ -2589,18 +2583,22 @@ export async function materializePendingSession() {
     fd.append('name', name);
     fd.append('endpoint_url', pending.url || '');
     fd.append('model', pending.modelId || '');
+    if (isIncognito) fd.append('incognito', 'true');
     if (pending.url && pending.modelId) {
       fd.append('skip_validation', 'true');
     }
     if (pending.endpointId) {
       fd.append('endpoint_id', pending.endpointId);
     }
+    const mcp = window.mcpNewChatChoices?.();
+    if (mcp && Object.keys(mcp).length) fd.append('mcp', JSON.stringify(mcp));
 
     let res;
     try {
       res = await fetch(`${API_BASE}/api/session`, { method: 'POST', body: fd });
     } catch (e) {
-      uiModule.showError('Failed to reach backend: ' + e);
+      console.warn('chat not created', e);
+      uiModule.showError("Not sent: Outis can't be reached. Your message is still in the box.");
       return false;
     }
 
@@ -2608,11 +2606,12 @@ export async function materializePendingSession() {
     try {
       payload = await res.json();
     } catch {
-      payload = { detail: await res.text() };
+      payload = {};
     }
 
     if (!res.ok) {
-      uiModule.showError(`Session create failed (${res.status}) ${payload.detail || JSON.stringify(payload)}`);
+      const why = typeof payload.detail === 'string' ? payload.detail.replace(/\.$/, '') : 'Outis could not start the chat';
+      uiModule.showError(`Not sent: ${why}. Your message is still in the box.`);
       return false;
     }
 
@@ -2635,6 +2634,8 @@ export async function materializePendingSession() {
     }
     _pendingChat = null;
     currentSessionId = payload.id;
+    adoptComposer(payload.id);
+    if (!isIncognito) await window.chatType?.adopt?.(payload.id);
     _blankChosen = false;
     if (!isIncognito) {
       _tabLast.set(payload.id);
@@ -2644,6 +2645,7 @@ export async function materializePendingSession() {
       // Incognito never joins project; drop pending one.
       await claimPendingChat(null);
     }
+    try { window.appHistory?.chatCreated?.(payload.id); } catch (_) {}
     _announceSwitch(null, payload.id);
 
     _suppressNextSessionLoading = true;
@@ -2719,9 +2721,14 @@ export function getOpenSessionIds() {
   return [...new Set([..._streamingSessions, ..._researchingSessions])];
 }
 
-// Incognito never in chat picker.
+/** A Nobody chat of this tab the server doesn't list; a listed one (renamed, has files) shows like any other. */
 export function isIncognitoSession(id) {
-  return !!id && _isIncognitoSession(id);
+  return !!id && _isIncognitoSession(id) && !sessions.some(s => s.id === id);
+}
+
+/** Its messages are not kept: a Nobody chat of this tab, or a listed one the server marks. */
+export function isPrivateSession(id) {
+  return !!id && (_isIncognitoSession(id) || !!sessions.find(s => s.id === id)?.incognito);
 }
 
 export function getCurrentModel() {
@@ -2743,6 +2750,9 @@ export function getCurrentEndpointUrl() {
  * text, caret and a scrolled-up position stay. */
 export async function reloadOpenChat(id) {
   if (!id || id !== currentSessionId) return false;
+  // Server away: what is on screen stays
+  const there = await fetch(_historyUrl(id, { limit: 1 })).then(r => r.ok || r.status === 404, () => false);
+  if (!there || id !== currentSessionId) return false;
   const box = document.getElementById('chat-history');
   const input = document.getElementById('message');
   const draft = input ? input.value : '';
@@ -2781,14 +2791,18 @@ function _announceSwitch(from, to) {
 }
 
 function _announceBlank(from) {
+  window.chatType?.open?.('');
   if (!from) return;
+  try { window.appHistory?.chatSwitched?.(from, ''); } catch (_) {}
   try { window.dispatchEvent(new CustomEvent('outis:chat-blank', { detail: { from } })); } catch (_) {}
 }
 
 export function setCurrentSessionId(id) {
   _sessionNavToken++;
   const prev = currentSessionId;
+  keepComposer();
   currentSessionId = id;
+  openComposer(id || '');
   _blankChosen = !id;
   try { window.__outisLastSelectedSessionId = id || ''; } catch (_) {}
   if (!id) {
@@ -2813,12 +2827,13 @@ export async function trashSessions(ids) {
   }
   const { moved, failed } = await moveManyToTrash('chats', targets);
   if (moved.includes(String(currentSessionId))) _skipAutoSelect = true;
+  const undoDrafts = moved.map(sid => dropChat(sid));
   for (const sid of moved) _removeSessionFromLocalState(sid);
   const favNote = kept ? `, kept ${kept} favourite${kept === 1 ? '' : 's'}` : '';
   if (moved.length) {
     let msg = (moved.length === 1 ? 'Chat' : `${moved.length} chats`) + ' moved to Trash' + favNote;
     if (failed.length) msg += `, ${failed.length} failed`;
-    undoToast(msg, 'chats', moved);
+    undoToast(msg, 'chats', moved, { onRestored: () => undoDrafts.forEach(back => back()) });
   } else if (kept) {
     uiModule.showToast('Remove it from favourites first');
   } else if (failed.length) {
@@ -2836,14 +2851,21 @@ async function _askDeleteOne(_sid, _message) {
   return 'trash';
 }
 
-async function _deleteOne(sid, _how) {
+async function _deleteOne(sid, _how, { open = false } = {}) {
   try {
     await moveToTrash('chats', sid);
   } catch (e) {
     uiModule.showError(e.message || 'Failed to delete session');
     return false;
   }
-  undoToast('Chat moved to Trash', 'chats', sid);
+  const undoDrafts = dropChat(sid);
+  undoToast('Chat moved to Trash', 'chats', sid, { onRestored: async () => {
+    undoDrafts();
+    // it was the open chat, and nothing else was opened since
+    if (!open || currentSessionId) return;
+    await loadSessions();
+    if (!currentSessionId) await selectSession(sid);
+  } });
   return true;
 }
 
@@ -2868,7 +2890,7 @@ export async function deleteCurrentSessionFromTopMenu() {
   _deselectCurrentSession(sid);
   _removeSessionFromLocalState(sid);
   _skipAutoSelect = true;
-  if (!await _deleteOne(sid, how)) uiModule.showError('Failed to delete session');
+  if (!await _deleteOne(sid, how, { open: true })) uiModule.showError('Failed to delete session');
   await loadSessions();
   return true;
 }
@@ -2906,7 +2928,7 @@ async function _onSessionListKeydown(e) {
     if (!how) return;
     _sessionListFocused = true;
     (async () => {
-      await _deleteOne(s.id, how);
+      await _deleteOne(s.id, how, { open: currentSessionId === s.id });
       _deselectCurrentSession(s.id);
       await loadSessions();
     })();
@@ -3303,6 +3325,8 @@ const sessionModule = {
   getOpenSessionIds,
   noteUserWrote,
   isIncognitoSession,
+  isPrivateSession,
+  renameChat,
   getCurrentModel,
   getCurrentEndpointUrl,
   setCurrentSessionId,

@@ -53,7 +53,7 @@ data class ReviewList(
     val default: String = "all",
     /** How to review: walk; wiki: restructure; skills: updates. */
     val modes: List<String> = listOf("walk"),
-    /** The user goes through it without waiting for the lead. */
+    /** The user goes through it without waiting for the agent. */
     val alone: Boolean = false,
     /** Wiki only: page counts for the line on top. */
     val summary: Map<String, Int> = emptyMap(),
@@ -78,8 +78,8 @@ object ListReviewText {
     )
     /** How to review: mode -> (label, help, Start button) (web projects/reviewStart.js `MODES`). */
     val MODES = mapOf(
-        "walk" to Triple("Walk through", "A lead walks the items with you: its questions beside each (quick ones several at a time, up to 10 on one card), you confirm, correct or add. Nothing changes before you press Start on its brief.", "Start review"),
-        "restructure" to Triple("Restructure proposal", "A lead reads the whole wiki and proposes a new layout (moves, merges, new folders). Nothing moves before you press Start on it.", "Start restructure"),
+        "walk" to Triple("Walk through", "The agent walks the items with you: its questions beside each (quick ones several at a time, up to 10 on one card), you confirm, correct or add. Nothing changes before you press Start on its plan.", "Start review"),
+        "restructure" to Triple("Restructure", "The agent reads the whole wiki and plans a new layout (moves, merges, new folders). Nothing moves before you press Start on it.", "Start restructure"),
         "updates" to Triple("Check for updates", "Proposes updated versions of your skills for new features. Nothing changes until you save one.", "Check for updates"),
     )
 
@@ -113,7 +113,7 @@ object ListReviewText {
 
     fun row(l: ReviewList, f: String): String = label(f) + (l.counts[f]?.let { " ($it)" } ?: "")
 
-    const val INTRO = "A lead walks these with you one by one: its questions beside each, you confirm, correct or add. Nothing changes before you press Start on its brief."
+    const val INTRO = "The agent walks these with you one by one: its questions beside each, you confirm, correct or add. Nothing changes before you press Start on its plan."
 
     const val ALONE = "One at a time: change its card right there, answer a question or two if there are any, then go on to the next. Nothing to wait for; stop any time and carry on later."
 
@@ -136,8 +136,8 @@ object ListReviewText {
     }
 
     fun started(action: String, label: String, alone: Boolean = false): String = if (alone) "Stop any time; Review… carries on where you left off." else when (action) {
-        "started" -> "Review of $label started: the lead reads them, then writes a brief for your Start."
-        "resumed" -> "Review of $label resumed."
+        "started" -> "Review of $label started: the agent reads them, then writes a plan for your Start."
+        "resumed" -> "Review of $label goes on."
         else -> "Review of $label is at work."
     }
 }
@@ -210,7 +210,7 @@ fun ListReviewDialog(
                     busy = true
                     scope.launch {
                         attempt { reviews.restructure() }
-                            .onSuccess { r -> toast(if (r.action == "started") "Restructure started: the lead reads the wiki, then proposes a structure." else "Restructure is at work."); onDismiss(); if (r.projectId.isNotEmpty()) openProject(r.projectId) }
+                            .onSuccess { r -> toast(if (r.action == "started") "Restructure started: the agent reads the wiki, then proposes a structure." else "Restructure is at work."); onDismiss(); if (r.projectId.isNotEmpty()) openProject(r.projectId) }
                             .onFailure { toast("Restructure: ${it.userText()}") }
                         busy = false
                     }

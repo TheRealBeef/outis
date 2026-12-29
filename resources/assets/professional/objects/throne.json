@@ -1,0 +1,678 @@
+{
+ "name": "Throne",
+ "kind": "object",
+ "colours": {
+  "velvet": "#9d3330",
+  "gold": "#cfa443",
+  "gem": "#3b6f9e",
+  "stone": "#a9adb3",
+  "carpet": "#5a3d7c",
+  "line": "#3f2f1a"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0.0,
+    0.0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -88.0,
+       -15.0
+      ],
+      [
+       88.0,
+       -15.0
+      ],
+      [
+       84.4,
+       -21.0
+      ],
+      [
+       -84.4,
+       -21.0
+      ]
+     ],
+     "fill": "$stone",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -82.4,
+       -19.5
+      ],
+      [
+       -26.400000000000006,
+       -19.5
+      ],
+      [
+       -29.919999999999995,
+       -16.5
+      ],
+      [
+       -81.4,
+       -16.5
+      ]
+     ],
+     "fill": "$stone.light",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -88.0,
+     "y": -15.0,
+     "w": 176.0,
+     "h": 15.0,
+     "r": 0.3,
+     "fill": "$stone"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -69.0,
+       -35.0
+      ],
+      [
+       69.0,
+       -35.0
+      ],
+      [
+       65.4,
+       -41.0
+      ],
+      [
+       -65.4,
+       -41.0
+      ]
+     ],
+     "fill": "$stone",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -63.400000000000006,
+       -39.5
+      ],
+      [
+       -20.700000000000003,
+       -39.5
+      ],
+      [
+       -23.46,
+       -36.5
+      ],
+      [
+       -62.400000000000006,
+       -36.5
+      ]
+     ],
+     "fill": "$stone.light",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -69.0,
+     "y": -35.0,
+     "w": 138.0,
+     "h": 15.0,
+     "r": 0.3,
+     "fill": "$stone"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -29,
+       -15
+      ],
+      [
+       29,
+       -15
+      ],
+      [
+       29,
+       0
+      ],
+      [
+       -29,
+       0
+      ]
+     ],
+     "fill": "$carpet",
+     "smooth": false,
+     "stroke_width": 1.6
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -27,
+       -20.8
+      ],
+      [
+       27,
+       -20.8
+      ],
+      [
+       27,
+       -15.0
+      ],
+      [
+       -27,
+       -15.0
+      ]
+     ],
+     "fill": "$carpet.light",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -26,
+       -35
+      ],
+      [
+       26,
+       -35
+      ],
+      [
+       26,
+       -20.5
+      ],
+      [
+       -26,
+       -20.5
+      ]
+     ],
+     "fill": "$carpet",
+     "smooth": false,
+     "stroke_width": 1.6
+    },
+    {
+     "shape": "rect",
+     "x": -40.75,
+     "y": -178,
+     "w": 7.5,
+     "h": 141.0,
+     "r": 1.5,
+     "fill": "$gold"
+    },
+    {
+     "shape": "circle",
+     "cx": -37,
+     "cy": -183,
+     "r": 6,
+     "fill": "$gold"
+    },
+    {
+     "shape": "rect",
+     "x": 33.25,
+     "y": -178,
+     "w": 7.5,
+     "h": 141.0,
+     "r": 1.5,
+     "fill": "$gold"
+    },
+    {
+     "shape": "circle",
+     "cx": 37,
+     "cy": -183,
+     "r": 6,
+     "fill": "$gold"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -37.0,
+       -77.0
+      ],
+      [
+       -37.0,
+       -156.0
+      ],
+      [
+       -35.28875,
+       -165.28
+      ],
+      [
+       -32.745000000000005,
+       -173.98000000000002
+      ],
+      [
+       -29.36875,
+       -182.1
+      ],
+      [
+       -25.16,
+       -189.64
+      ],
+      [
+       -20.11875,
+       -196.6
+      ],
+      [
+       -14.245000000000001,
+       -202.98000000000002
+      ],
+      [
+       -7.53875,
+       -208.78
+      ],
+      [
+       0.0,
+       -214.0
+      ],
+      [
+       7.53875,
+       -208.78
+      ],
+      [
+       14.245000000000001,
+       -202.98000000000002
+      ],
+      [
+       20.11875,
+       -196.6
+      ],
+      [
+       25.16,
+       -189.64
+      ],
+      [
+       29.36875,
+       -182.1
+      ],
+      [
+       32.745000000000005,
+       -173.98000000000002
+      ],
+      [
+       35.28875,
+       -165.28
+      ],
+      [
+       37.0,
+       -156.0
+      ],
+      [
+       37.0,
+       -77.0
+      ]
+     ],
+     "fill": "$gold",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -29.5,
+       -77.0
+      ],
+      [
+       -29.5,
+       -152.75
+      ],
+      [
+       -28.135625,
+       -160.75
+      ],
+      [
+       -26.1075,
+       -168.25
+      ],
+      [
+       -23.415625,
+       -175.25
+      ],
+      [
+       -20.060000000000002,
+       -181.75
+      ],
+      [
+       -16.040625,
+       -187.75
+      ],
+      [
+       -11.3575,
+       -193.25
+      ],
+      [
+       -6.010625,
+       -198.25
+      ],
+      [
+       0.0,
+       -202.75
+      ],
+      [
+       6.010625,
+       -198.25
+      ],
+      [
+       11.3575,
+       -193.25
+      ],
+      [
+       16.040625,
+       -187.75
+      ],
+      [
+       20.060000000000002,
+       -181.75
+      ],
+      [
+       23.415625,
+       -175.25
+      ],
+      [
+       26.1075,
+       -168.25
+      ],
+      [
+       28.135625,
+       -160.75
+      ],
+      [
+       29.5,
+       -152.75
+      ],
+      [
+       29.5,
+       -77.0
+      ]
+     ],
+     "fill": "$velvet",
+     "smooth": false
+    },
+    {
+     "shape": "circle",
+     "cx": 0,
+     "cy": -219,
+     "r": 7,
+     "fill": "$gem"
+    },
+    {
+     "shape": "circle",
+     "cx": 0,
+     "cy": -168,
+     "r": 2.2,
+     "fill": "$velvet.shade",
+     "stroke": "none"
+    },
+    {
+     "shape": "circle",
+     "cx": -14,
+     "cy": -146,
+     "r": 2.2,
+     "fill": "$velvet.shade",
+     "stroke": "none"
+    },
+    {
+     "shape": "circle",
+     "cx": 14,
+     "cy": -146,
+     "r": 2.2,
+     "fill": "$velvet.shade",
+     "stroke": "none"
+    },
+    {
+     "shape": "circle",
+     "cx": 0,
+     "cy": -124,
+     "r": 2.2,
+     "fill": "$velvet.shade",
+     "stroke": "none"
+    },
+    {
+     "shape": "circle",
+     "cx": -14,
+     "cy": -102,
+     "r": 2.2,
+     "fill": "$velvet.shade",
+     "stroke": "none"
+    },
+    {
+     "shape": "circle",
+     "cx": 14,
+     "cy": -102,
+     "r": 2.2,
+     "fill": "$velvet.shade",
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -38,
+       -61.0
+      ],
+      [
+       38,
+       -61.0
+      ],
+      [
+       38,
+       -38.0
+      ],
+      [
+       -38,
+       -38.0
+      ]
+     ],
+     "fill": "$gold.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -48.5,
+     "y": -81.0,
+     "w": 13,
+     "h": 44,
+     "r": 1.5,
+     "fill": "$gold"
+    },
+    {
+     "shape": "rect",
+     "x": 35.5,
+     "y": -81.0,
+     "w": 13,
+     "h": 44,
+     "r": 1.5,
+     "fill": "$gold"
+    },
+    {
+     "shape": "rect",
+     "x": -38,
+     "y": -73.0,
+     "w": 76,
+     "h": 17,
+     "r": 0.34,
+     "fill": "$gold"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       36.0,
+       -71.0
+      ],
+      [
+       38,
+       -73.0
+      ],
+      [
+       38,
+       -56.0
+      ],
+      [
+       -38,
+       -56.0
+      ],
+      [
+       -36.0,
+       -58.0
+      ],
+      [
+       36.0,
+       -58.0
+      ]
+     ],
+     "fill": "$gold.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -37,
+     "y": -89.0,
+     "w": 74,
+     "h": 17,
+     "r": 5,
+     "fill": "$velvet"
+    },
+    {
+     "shape": "rect",
+     "x": -29,
+     "y": -87.0,
+     "w": 40,
+     "h": 4,
+     "r": 2,
+     "fill": "$velvet.light",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -47,
+     "y": -115.0,
+     "w": 10,
+     "h": 36,
+     "r": 1.5,
+     "fill": "$gold"
+    },
+    {
+     "shape": "rect",
+     "x": -52,
+     "y": -121.0,
+     "w": 20,
+     "h": 14,
+     "r": 5,
+     "fill": "$gold"
+    },
+    {
+     "shape": "rect",
+     "x": -50,
+     "y": -127.0,
+     "w": 16,
+     "h": 7,
+     "r": 3,
+     "fill": "$velvet"
+    },
+    {
+     "shape": "rect",
+     "x": -51,
+     "y": -44.0,
+     "w": 18,
+     "h": 7,
+     "r": 1.5,
+     "fill": "$gold"
+    },
+    {
+     "shape": "rect",
+     "x": 37,
+     "y": -115.0,
+     "w": 10,
+     "h": 36,
+     "r": 1.5,
+     "fill": "$gold"
+    },
+    {
+     "shape": "rect",
+     "x": 32,
+     "y": -121.0,
+     "w": 20,
+     "h": 14,
+     "r": 5,
+     "fill": "$gold"
+    },
+    {
+     "shape": "rect",
+     "x": 34,
+     "y": -127.0,
+     "w": 16,
+     "h": 7,
+     "r": 3,
+     "fill": "$velvet"
+    },
+    {
+     "shape": "rect",
+     "x": 33,
+     "y": -44.0,
+     "w": 18,
+     "h": 7,
+     "r": 1.5,
+     "fill": "$gold"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  }
+ ],
+ "units": 2,
+ "line": {
+  "colour": "$line",
+  "width": 2
+ },
+ "asset": {
+  "style": "professional",
+  "group": "objects",
+  "subgroup": "household",
+  "kind": "object",
+  "template": "object_rigid",
+  "drawn": "front",
+  "tier": 2,
+  "id": "throne",
+  "name": "throne",
+  "main": "velvet",
+  "size_cm": {
+   "h": 290,
+   "w": 230,
+   "d": 160
+  },
+  "tags": [
+   "throne",
+   "royal seat",
+   "king",
+   "queen",
+   "castle",
+   "palace",
+   "great hall",
+   "chair",
+   "fixture"
+  ],
+  "aliases": [
+   "king's chair",
+   "royal throne",
+   "royal chair"
+  ]
+ },
+ "description": "Professional throne seen front-on: a tall pointed back and arms in gilt wood, red upholstery, a blue gem at the top, standing on a two-step stone dais with a purple carpet. Room fixture: a floor_back_* slot.",
+ "views": {
+  "front": {}
+ }
+}

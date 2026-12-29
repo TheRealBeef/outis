@@ -11,6 +11,7 @@ import time
 import uuid
 from typing import Any, Callable, Dict, List, Optional
 
+from core import private_chats
 from core.json_store import write_json
 from src.constants import CHAT_STEER_DIR, CHAT_STEER_MAX_ITEMS, CHAT_STEER_TEXT_MAX, CHAT_STEER_TRASH_DIR
 
@@ -20,6 +21,7 @@ _LOCK = threading.RLock()
 _TURN_START: Dict[str, float] = {}
 _TURN_ID: Dict[str, str] = {}
 _LIVE_TURNS: Dict[str, set] = {}
+_PRIVATE: Dict[str, str] = {}  # incognito chats' queues, as JSON
 _CURRENT = object()
 _BOUND_TURN: contextvars.ContextVar = contextvars.ContextVar("chat_steer_turn", default=None)
 
@@ -52,11 +54,18 @@ def _trash_path(session_id: str) -> str:
     return os.path.join(CHAT_STEER_TRASH_DIR, _name(session_id))
 
 
+def _exists(session_id: str) -> bool:
+    return str(session_id) in _PRIVATE or os.path.exists(_path(session_id))
+
+
 def load(session_id: str) -> Dict[str, Any]:
     with _LOCK:
         try:
-            with open(_path(session_id), encoding="utf-8") as fh:
-                data = json.load(fh)
+            if str(session_id) in _PRIVATE:
+                data = json.loads(_PRIVATE[str(session_id)])
+            else:
+                with open(_path(session_id), encoding="utf-8") as fh:
+                    data = json.load(fh)
             if isinstance(data, dict) and isinstance(data.get("items"), list):
                 return {"session_id": session_id,
                         "items": [i for i in data["items"] if isinstance(i, dict) and i.get("id")]}
@@ -69,6 +78,10 @@ def load(session_id: str) -> Dict[str, Any]:
 
 def _save(session_id: str, state: Dict[str, Any]) -> None:
     path = _path(session_id)
+    _PRIVATE.pop(str(session_id), None)
+    if state.get("items") and private_chats.private_work(session_id):
+        _PRIVATE[str(session_id)] = json.dumps(state)
+        state = {}
     if not state.get("items"):
         try:
             os.remove(path)
@@ -91,6 +104,7 @@ def purge(session_id: str) -> None:
         _TURN_START.pop(str(session_id or ""), None)
         _TURN_ID.pop(str(session_id or ""), None)
         _LIVE_TURNS.pop(str(session_id or ""), None)
+        _PRIVATE.pop(str(session_id or ""), None)
         for path in (_path(session_id), _trash_path(session_id)):
             try:
                 os.remove(path)
@@ -219,7 +233,7 @@ def remove(session_id: str, item_id: str) -> Dict[str, Any]:
 
 def claim(session_id: str) -> List[Dict[str, Any]]:
     """Atomically remove and return waiting items, oldest first."""
-    if not os.path.exists(_path(session_id)):
+    if not _exists(session_id):
         return []
 
     def _claim(st):
@@ -247,7 +261,7 @@ def begin_turn(session_id: str) -> Optional[str]:
     turn = uuid.uuid4().hex
     with _LOCK:
         live = _LIVE_TURNS.setdefault(sid, set())
-        if os.path.exists(_path(sid)):
+        if _exists(sid):
             def _stale(st):
                 _requeue([i for i in st["items"]
                           if i.get("status") == "taken" and i.get("turn") not in live])
@@ -285,7 +299,7 @@ def end_turn(session_id: str, turn: Optional[str]) -> List[Dict[str, Any]]:
                 _LIVE_TURNS.pop(sid, None)
         if _TURN_ID.get(sid) == turn:
             _TURN_ID.pop(sid, None)
-        if not os.path.exists(_path(sid)):
+        if not _exists(sid):
             return []
 
         def _release(st):
@@ -301,7 +315,7 @@ def end_turn(session_id: str, turn: Optional[str]) -> List[Dict[str, Any]]:
 def take(session_id: str, round_num: int, *, continuation: bool = False,
          turn: Optional[str] = None) -> List[Dict[str, Any]]:
     """Mark waiting items taken at step boundary; returns ``{id, text, round, at}``."""
-    if not session_id or not os.path.exists(_path(session_id)):
+    if not session_id or not _exists(session_id):
         return []
     since = None
     if round_num <= 1 and not continuation:
@@ -335,7 +349,7 @@ def message(taken: List[Dict[str, Any]]) -> Dict[str, Any]:
 
 def take_delivered(session_id: str, turn: Any = _CURRENT) -> List[Dict[str, Any]]:
     """Pop items taken by ``turn`` for row ``steer_messages``; other turns' stay."""
-    if not session_id or not os.path.exists(_path(session_id)):
+    if not session_id or not _exists(session_id):
         return []
     if turn is _CURRENT:
         turn = _current_turn(session_id)

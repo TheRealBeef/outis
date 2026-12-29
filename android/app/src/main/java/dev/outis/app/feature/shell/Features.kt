@@ -24,6 +24,8 @@ class FeatureContext(
     val arg: String?,
     /** Opens a chat whose Back returns to (feature key, arg); default = [openChat]. */
     val openChatFrom: (sessionId: String, backKey: String, backArg: String?) -> Unit = { sid, _, _ -> openChat(sid) },
+    /** This phone's notification setup (connection, permission, battery). */
+    val openPhoneSetup: () -> Unit = {},
 )
 
 /**

@@ -67,12 +67,12 @@ object QueueText {
         return "$line One queued chat runs at a time."
     }
 
-    /** `_rowHtml` meta: kind, start condition (waiting), files, Plan state. */
+    /** `_rowHtml` meta: kind, start condition (waiting), files, chat type. */
     fun meta(q: QueueItem): String = listOfNotNull(
         KIND[q.kind] ?: q.kind,
         q.startText?.takeIf { q.status == "queued" && it.isNotBlank() },
         q.files.takeIf { it > 0 }?.let { "$it file${if (it == 1) "" else "s"}" },
-        q.planState?.takeIf { it.isNotBlank() && it != "auto" }?.let { "Plan: $it" },
+        dev.outis.app.core.network.PlanState.fromWire(q.planState)?.takeIf { it != dev.outis.app.core.network.PlanState.AUTO }?.label,
     ).joinToString(" · ")
 
     /** Waiting ids with [id] moved by [delta], or null at an edge. */

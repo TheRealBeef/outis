@@ -89,7 +89,7 @@ Lookout System Review: weekly outside look at how you use Outis (chats, tools, m
 - Model calls: lenses on Utility; lens merge, scorecard and ranking on Main.
 - Regenerate / edit counts start when you use them (Regenerate on an answer, Edit or Resend on your message); the last 2000 per user are kept.
 - A message counts as unanswered only after 15 minutes without an answer (a turn still running does not).
-- Incognito chats are never read or counted.
+- Nobody chats are never read or counted.
 
 ## See also
 

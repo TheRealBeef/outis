@@ -1,0 +1,406 @@
+{
+ "name": "Heraldic banner",
+ "kind": "object",
+ "colours": {
+  "cloth": "#9d3330",
+  "field": "#2f4f86",
+  "gold": "#cfa443",
+  "wood": "#75502f",
+  "line": "#33211b"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0.0,
+    0.0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -52.0,
+       -240.0
+      ],
+      [
+       52.0,
+       -240.0
+      ],
+      [
+       52.0,
+       0
+      ],
+      [
+       0,
+       -34.0
+      ],
+      [
+       -52.0,
+       0
+      ]
+     ],
+     "fill": "$gold",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -46.0,
+       -238.0
+      ],
+      [
+       0,
+       -238.0
+      ],
+      [
+       0,
+       -41.2
+      ],
+      [
+       -46.0,
+       -12.600000000000001
+      ]
+     ],
+     "fill": "$cloth",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       0,
+       -238.0
+      ],
+      [
+       46.0,
+       -238.0
+      ],
+      [
+       46.0,
+       -12.600000000000001
+      ],
+      [
+       0,
+       -41.2
+      ]
+     ],
+     "fill": "$field",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -34,
+       -238.0
+      ],
+      [
+       -27,
+       -238.0
+      ],
+      [
+       -29,
+       -62
+      ],
+      [
+       -32,
+       -62
+      ]
+     ],
+     "fill": "$cloth.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -8,
+       -238.0
+      ],
+      [
+       -1,
+       -238.0
+      ],
+      [
+       -3,
+       -62
+      ],
+      [
+       -6,
+       -62
+      ]
+     ],
+     "fill": "$cloth.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       24,
+       -238.0
+      ],
+      [
+       31,
+       -238.0
+      ],
+      [
+       29,
+       -62
+      ],
+      [
+       26,
+       -62
+      ]
+     ],
+     "fill": "$field.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -46.0,
+       -76
+      ],
+      [
+       0,
+       -112
+      ],
+      [
+       46.0,
+       -76
+      ],
+      [
+       46.0,
+       -56
+      ],
+      [
+       0,
+       -92
+      ],
+      [
+       -46.0,
+       -56
+      ]
+     ],
+     "fill": "$gold",
+     "smooth": false,
+     "stroke_width": 1.4
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -29,
+       -146.0
+      ],
+      [
+       -33,
+       -184.0
+      ],
+      [
+       -15,
+       -166.0
+      ],
+      [
+       0,
+       -192.0
+      ],
+      [
+       15,
+       -166.0
+      ],
+      [
+       33,
+       -184.0
+      ],
+      [
+       29,
+       -146.0
+      ]
+     ],
+     "fill": "$gold",
+     "smooth": false
+    },
+    {
+     "shape": "rect",
+     "x": -30,
+     "y": -149.0,
+     "w": 60,
+     "h": 11,
+     "r": 1.5,
+     "fill": "$gold"
+    },
+    {
+     "shape": "circle",
+     "cx": -33,
+     "cy": -184.0,
+     "r": 4,
+     "fill": "$gold"
+    },
+    {
+     "shape": "circle",
+     "cx": 0,
+     "cy": -192.0,
+     "r": 4,
+     "fill": "$gold"
+    },
+    {
+     "shape": "circle",
+     "cx": 33,
+     "cy": -184.0,
+     "r": 4,
+     "fill": "$gold"
+    },
+    {
+     "shape": "rect",
+     "x": -60,
+     "y": -246.0,
+     "w": 120,
+     "h": 8.0,
+     "r": 3,
+     "fill": "$wood"
+    },
+    {
+     "shape": "circle",
+     "cx": -62,
+     "cy": -242.0,
+     "r": 6.24,
+     "fill": "$gold"
+    },
+    {
+     "shape": "circle",
+     "cx": 62,
+     "cy": -242.0,
+     "r": 6.24,
+     "fill": "$gold"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -43,
+       -249.0
+      ],
+      [
+       -29,
+       -249.0
+      ],
+      [
+       -29,
+       -232.0
+      ],
+      [
+       -43,
+       -232.0
+      ]
+     ],
+     "fill": "$cloth",
+     "smooth": false,
+     "stroke_width": 1.8
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -7,
+       -249.0
+      ],
+      [
+       7,
+       -249.0
+      ],
+      [
+       7,
+       -232.0
+      ],
+      [
+       -7,
+       -232.0
+      ]
+     ],
+     "fill": "$gold",
+     "smooth": false,
+     "stroke_width": 1.8
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       29,
+       -249.0
+      ],
+      [
+       43,
+       -249.0
+      ],
+      [
+       43,
+       -232.0
+      ],
+      [
+       29,
+       -232.0
+      ]
+     ],
+     "fill": "$field",
+     "smooth": false,
+     "stroke_width": 1.8
+    }
+   ],
+   "std": "body",
+   "z": 0
+  }
+ ],
+ "units": 2,
+ "line": {
+  "colour": "$line",
+  "width": 2
+ },
+ "asset": {
+  "style": "professional",
+  "group": "objects",
+  "subgroup": "household",
+  "kind": "object",
+  "template": "object_rigid",
+  "drawn": "front",
+  "tier": 2,
+  "id": "heraldic_banner",
+  "name": "heraldic banner",
+  "main": "cloth",
+  "size_cm": {
+   "h": 320,
+   "w": 180,
+   "d": 8
+  },
+  "tags": [
+   "banner",
+   "wall banner",
+   "heraldry",
+   "coat of arms",
+   "castle",
+   "medieval",
+   "royal",
+   "flag",
+   "fixture"
+  ],
+  "aliases": [
+   "castle banner",
+   "wall hanging banner",
+   "gonfalon"
+  ],
+  "shadow": "none"
+ },
+ "description": "Professional heraldic banner seen front-on: a long swallow-tailed cloth, red and blue halves with a gold border, a gold crown and chevron, hanging from a wooden pole. Room fixture: hangs on a wall.",
+ "views": {
+  "front": {}
+ }
+}

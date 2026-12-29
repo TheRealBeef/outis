@@ -68,8 +68,7 @@ DRAFT_PENDING_NOTE = (
     "A draft card is now shown in chat; nothing was saved. Do not call tools again. In one or two "
     "short sentences say what the card proposes and that the user can Save, Edit or Discard it "
     "(or reply \"save it\"). Their answer resumes this turn when later work waits on it (an open plan step, "
-    "a call held back); else you get the outcome next turn. A card that starts something (a project lead): say "
-    "Start instead of Save."
+    "a call held back); else you get the outcome next turn."
 )
 
 

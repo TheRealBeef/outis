@@ -210,7 +210,7 @@ class TourTest : E2eTest() {
             val persona = (hasText("Generalist") or hasText("Persona")) and hasClickAction()
             rule.scrollTo(persona)
             rule.click(persona, SHORT)
-            rule.waitText("Plan first", timeoutMs = SHORT)
+            rule.waitText("Researcher", timeoutMs = SHORT)
             cap("sheet", "persona")
             device.pressBack()
         }

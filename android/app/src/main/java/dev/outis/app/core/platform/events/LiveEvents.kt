@@ -40,6 +40,14 @@ object LiveEvents {
     private val _state = MutableStateFlow<ConnectionState>(ConnectionState.Off("Not started"))
     val state: StateFlow<ConnectionState> = _state.asStateFlow()
 
+    private val _lost = MutableStateFlow(false)
+    /** The stream was up and is gone for some seconds while the app shows: nothing on screen counts as running. */
+    val lost: StateFlow<Boolean> = _lost.asStateFlow()
+
+    fun setLost(on: Boolean) {
+        _lost.value = on
+    }
+
     /** Wall-clock time of the last event received (pings included); 0 = none yet. */
     private val _lastEventAt = MutableStateFlow(0L)
     val lastEventAt: StateFlow<Long> = _lastEventAt.asStateFlow()

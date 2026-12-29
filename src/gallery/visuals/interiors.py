@@ -7,7 +7,8 @@ horizon) and the cast's scale ``px_m`` (px a metre at the ground line, from the 
 in that camera: back wall ``depth`` metres behind the ground line, side walls ``width`` apart, ceiling ``height`` up;
 the floor reaches the frame bottom (in front of the ground line too).
 
-Slots (``INTERIOR_SLOTS``): wall_left / wall_centre / wall_right (back wall), side_left / side_right, ceiling,
+Slots (``INTERIOR_SLOTS``): wall_left / wall_centre / wall_right (back wall), side_left / side_right with _back /
+_front beside each, ceiling,
 floor_<back | middle | front>_<left | centre | right>. Where an item may go is its items-table row ``room``
 ({place floor | wall | ceiling, mount_cm, through}; no row = floor). Placed items are scenery statics in the one
 ground-line order with the cast (cutout ``_ground_els``): their order key is the floor line under them, so the cast
@@ -346,6 +347,7 @@ class Box:
         self.z0 = f / px_m
         self.eye = (ground - self.yh) / px_m
         self.cx = W / 2 if cx is None else cx
+        self.size = size
         self.Wm, self.Hm, self.D = size["width"], size["height"], size["depth"]
         self.near = -0.85 * self.z0
 
@@ -530,7 +532,10 @@ def shell(box: Box, room: Dict[str, Any], style: str, stage: Any) -> List[Dict[s
     for pl, k in ((left, 1.0), (right, 0.6)):
         c = _mix(wall_c, "#000000", R["shade"] * k)
         fill(pl, [(D, 0), (D, Hm), (near, Hm), (near, 0)], c)
-        lines(_pattern(pl, walls["material"], vis, D, sk, Hm), _mix(c, "#000000", 0.35), 1.6 * u, R["pattern"])
+        edge = vis  # The wall runs on past the floor's front edge, to where it leaves the frame
+        while edge - 0.1 > near and 0 < pl.at(edge, 0)[0] < stage.W:
+            edge -= 0.1
+        lines(_pattern(pl, walls["material"], edge, D, sk, Hm), _mix(c, "#000000", 0.35), 1.6 * u, R["pattern"])
         fill(pl, [(D, 0), (D, sk), (near, sk), (near, 0)], _mix(c, "#000000", 0.18))
     fill(back, [(-Wm / 2, 0), (Wm / 2, 0), (Wm / 2, Hm), (-Wm / 2, Hm)], wall_c)
     lines(_pattern(back, walls["material"], -Wm / 2, Wm / 2, sk, Hm), _mix(wall_c, "#000000", 0.35), 1.6 * u,
@@ -572,11 +577,44 @@ def shell(box: Box, room: Dict[str, Any], style: str, stage: Any) -> List[Dict[s
 
 # ── placing slot items ────────────────────────────────────────────────────
 
-def _col_x(slot: str, Wm: float) -> float:
+def _ref_z0() -> float:
+    """Camera distance (m) of the reference frame: slots sit where that frame sees them, the same in every call."""
+    return 1.0 / (2 * math.tan(math.radians(C.CUTOUT_CAMERA_VFOV) / 2)) / C.INTERIOR_FALLBACK_PX_M
+
+
+def seen_width(d: float) -> float:
+    """Metres of room width the reference frame sees at depth ``d``."""
+    return C.INTERIOR_FRAME_ASPECT / C.INTERIOR_FALLBACK_PX_M * max(0.05, 1.0 + d / _ref_z0())
+
+
+def _col_x(slot: str, Wm: float, d: float) -> float:
     for i, c in enumerate(C.INTERIOR_COLUMNS):
         if slot.endswith("_" + c):
-            return (i - 1) * Wm * C.INTERIOR_COLUMN_SHARE
+            return (i - 1) * min(Wm, seen_width(d)) * C.INTERIOR_COLUMN_SHARE
     return 0.0
+
+
+def _side_d(slot: str, size: Dict[str, float]) -> float:
+    """Depth of a side-wall slot: the wall seen in the reference frame in thirds; the plain slot at least at the
+    middle row."""
+    D = size["depth"]
+    lo = min(D, _ref_z0() * (size["width"] * C.INTERIOR_FALLBACK_PX_M / C.INTERIOR_FRAME_ASPECT - 1.0))
+    lo = max(lo, -C.INTERIOR_FRONT_ROW_M - 0.5)
+    if slot.endswith("_back"):
+        return D - (D - lo) / 6
+    if slot.endswith("_front"):
+        return lo + (D - lo) / 6
+    return max(D * C.INTERIOR_MIDDLE_ROW, (D + lo) / 2)
+
+
+def _ceiling_d(size: Dict[str, float]) -> float:
+    """Depth of the ceiling slot: the middle of the floor, further back in a high room so its hook is in sight."""
+    ref = C.INTERIOR_FALLBACK_PX_M
+    yh = C.CUTOUT_HORIZON
+    up = size["height"] - (C.INTERIOR_GROUND - yh) / ref
+    d = _ref_z0() * (up * ref / yh - 1.0)
+    D = size["depth"]
+    return min(max(D * C.INTERIOR_MIDDLE_ROW, d), max(D * C.INTERIOR_MIDDLE_ROW, D * C.INTERIOR_CEILING_FAR))
 
 
 def _dims(rig: Dict[str, Any], entry: Dict[str, Any]) -> Tuple[Optional[float], float, float]:
@@ -619,7 +657,7 @@ class Placed:
         return f"{self.slot} ({self.item})"
 
 
-def _place(box: Box, p: Placed, pair_at: Optional[Tuple[float, float]] = None) -> List[str]:
+def _place(box: Box, p: Placed) -> List[str]:
     """Room position, screen base and scale of a slot item. Errors about the item and its slot."""
     errs: List[str] = []
     slot, e = p.slot, p.entry
@@ -646,20 +684,20 @@ def _place(box: Box, p: Placed, pair_at: Optional[Tuple[float, float]] = None) -
     p.facing = e.get("facing", 1)
     if want == "floor":
         row = slot.split("_")[1]
-        p.x = _col_x(slot, Wm) + dx
-        p.d = (D - p.dep / 2 if row == "back" else D * C.INTERIOR_MIDDLE_ROW if row == "middle"
-               else -C.INTERIOR_FRONT_ROW_M) - dz
+        at = (D - p.dep / 2 if row == "back" else D * C.INTERIOR_MIDDLE_ROW if row == "middle"
+              else -C.INTERIOR_FRONT_ROW_M)
+        p.x, p.d = _col_x(slot, Wm, at) + dx, at - dz
         p.base = box.pt(p.x, 0.0, p.d)
         p.order_y = p.base[1]
         p.k_px = p.h * box.px_m * box.s(p.d)
     elif slot in C.INTERIOR_WALL_SLOTS:
-        p.x, p.d = _col_x(slot, Wm) + dx, D
+        p.x, p.d = _col_x(slot, Wm, D) + dx, D
         p.base = box.pt(p.x, mount, D)
         p.order_y = box.pt(p.x, 0.0, D)[1]
         p.k_px = p.h * box.px_m * box.s(D)
     elif slot in C.INTERIOR_SIDE_SLOTS:
-        side = -1 if slot == "side_left" else 1
-        p.x, p.d = side * Wm / 2, D * C.INTERIOR_MIDDLE_ROW - dz
+        side = _side(slot)
+        p.x, p.d = side * Wm / 2, _side_d(slot, box.size) - dz
         a = box.pt(p.x, mount, p.d + p.w / 2)
         b = box.pt(p.x, mount, p.d - p.w / 2)
         p.base = ((a[0] + b[0]) / 2, box.pt(p.x, mount, p.d)[1])
@@ -672,18 +710,36 @@ def _place(box: Box, p: Placed, pair_at: Optional[Tuple[float, float]] = None) -
         p.shear = (b[1] - a[1]) / max(1e-6, drawn_w)
         if "facing" not in e:
             p.facing = -side
-    else:  # ceiling: its top hangs mount below the ceiling, over the middle row's biggest item (the table it lights)
-        px, pd = pair_at if pair_at is not None else (0.0, D * C.INTERIOR_MIDDLE_ROW)
-        p.x, p.d = px + dx, pd - dz
+    else:  # ceiling: its top hangs mount below the ceiling, in the middle of the room
+        p.x, p.d = dx, _ceiling_d(box.size) - dz
         p.base = box.pt(p.x, box.Hm - mount - p.h, p.d)
         p.order_y = box.pt(p.x, 0.0, p.d)[1]
         p.k_px = p.h * box.px_m * box.s(p.d)
     return errs
 
 
-def _drawn_box(p: Placed) -> Tuple[float, float, float, float]:
+def _side(slot: str) -> int:
+    return -1 if slot.startswith("side_left") else 1
+
+
+def _wall_map(box: Box, p: Placed, rig: Dict[str, Any]):
+    """Rig point -> screen point of an item lying on its side wall (seen by the room's camera)."""
+    from src.gallery.visuals import rigs as RG
+    _x0, y0, _x1, y1 = RG.bounds(rig)
+    m, side = p.h / max(1e-6, y1 - y0), _side(p.slot)
+
+    def at(x: float, y: float) -> Tuple[float, float]:
+        return box.pt(p.x, p.mount - y * m, max(box.near, p.d - side * p.facing * x * m))
+    return at
+
+
+def _drawn_box(box: Box, p: Placed) -> Tuple[float, float, float, float]:
     from src.gallery.visuals import rigs as RG
     x0, y0, x1, y1 = RG.bounds(p.rig)
+    if p.slot in C.INTERIOR_SIDE_SLOTS:
+        at = _wall_map(box, p, p.rig)
+        q = [at(x, y) for x in (x0, x1) for y in (y0, y1)]
+        return min(a for a, _b in q), min(b for _a, b in q), max(a for a, _b in q), max(b for _a, b in q)
     k = p.k_px / max(1e-6, y1 - y0)
     kx = k * p.scale_x
     bx, by = p.base
@@ -697,10 +753,14 @@ def _checks(box: Box, placed: List[Placed]) -> List[str]:
     tol = C.INTERIOR_OVERLAP_CM / 100.0
     Wm, Hm, D = box.Wm, box.Hm, box.D
     for p in placed:
-        p.box_px = _drawn_box(p)
+        p.box_px = _drawn_box(box, p)
         x0, y0, x1, y1 = p.box_px
         hpx = max(1e-6, y1 - y0)
         off = y1 - p.base[1]
+        if p.slot in C.INTERIOR_SIDE_SLOTS:
+            from src.gallery.visuals import rigs as RG
+            _a, r0, _b, r1 = RG.bounds(p.rig)
+            hpx, off = r1 - r0, r1
         if p.place != "ceiling" and abs(off) > C.INTERIOR_PLANE_TOLERANCE * hpx:
             what = "floats" if off < 0 else "sinks"
             on = "the floor" if p.place == "floor" else f"its mount ({p.mount * 100:.0f} cm up the wall)"
@@ -757,6 +817,15 @@ def _checks(box: Box, placed: List[Placed]) -> List[str]:
                 errs.append(f"slots.{b.slot} and {a.slot}: {b.item} hides {cover / area * 100:.0f}% of {a.item} "
                             f"(more than {C.INTERIOR_HIDE_SHARE * 100:.0f}%); another column for one of them, "
                             "shift_cm, or a smaller size_cm")
+    sides = [p for p in placed if p.slot in C.INTERIOR_SIDE_SLOTS]
+    for i, a in enumerate(sides):
+        for b in sides[i + 1:]:
+            ox = min(a.d + a.w / 2, b.d + b.w / 2) - max(a.d - a.w / 2, b.d - b.w / 2)
+            oz = min(a.mount + a.h, b.mount + b.h) - max(a.mount, b.mount)
+            if _side(a.slot) == _side(b.slot) and ox > tol and oz > tol:
+                errs.append(f"slots.{a.slot} and {b.slot}: {a.item} and {b.item} overlap {ox * 100:.0f} x "
+                            f"{oz * 100:.0f} cm on the side wall; shift_cm [0, nearer], mount_cm, a smaller size_cm, or "
+                            "empty one slot")
     walls = [p for p in placed if p.slot in C.INTERIOR_WALL_SLOTS]
     against = [p for p in floor if p.slot.startswith("floor_back_")]
     for i, a in enumerate(walls):
@@ -770,6 +839,65 @@ def _checks(box: Box, placed: List[Placed]) -> List[str]:
                             f"overlap {ox * 100:.0f} x {oz * 100:.0f} cm on the back wall; mount_cm, shift_cm, a "
                             "smaller size_cm, or empty one slot")
     return errs
+
+
+def _drawn_mask(box: Box, p: Placed, W: int, H: int, k: float):
+    """What an item covers, as a mask of a frame W x H (px / ``k``) with one frame of room on every side."""
+    from PIL import Image, ImageDraw
+    from src.gallery.visuals import rigs as RG
+    x0, y0, x1, y1 = RG.bounds(p.rig)
+    m = p.k_px / max(1e-6, y1 - y0)
+    wall = _wall_map(box, p, p.rig) if p.slot in C.INTERIOR_SIDE_SLOTS else None
+    im = Image.new("1", (3 * W, 3 * H))
+    draw, T = ImageDraw.Draw(im), RG.pose_transforms(p.rig, {})
+    for q in p.rig["parts"]:
+        for sh in (q.get("drawing") or {}).get("shapes") or []:
+            if (sh.get("opacity") or 1) < 1:
+                continue
+            for pts, closed in RG.shape_points(sh):
+                if not closed or len(pts) < 3:
+                    continue
+                pts = [RG.apply(T[q["id"]], x, y) for x, y in pts]
+                pts = [wall(x, y) for x, y in pts] if wall else [(p.base[0] + p.facing * x * m, p.base[1] + y * m)
+                                                                 for x, y in pts]
+                draw.polygon([(W + x / k, H + y / k) for x, y in pts], fill=1)
+    return im
+
+
+def sight_issues(box: Box, placed: List[Placed], W: float, H: float) -> List[str]:
+    """What a W x H frame shows of the slot items (asset_tool room-check): items cut by the frame, items mostly behind
+    nearer ones, a ceiling item in front of a wall item. Measured on the drawings, not their boxes."""
+    import numpy as np
+    k = 4.0
+    w, h = int(W / k), int(H / k)
+    masks = [(p, np.asarray(_drawn_mask(box, p, w, h, k))) for p in sorted(placed, key=lambda q: q.order_y)]
+    out: List[str] = []
+    for i, (p, m) in enumerate(masks):
+        full = int(m.sum())
+        if not full:
+            continue
+        seen = m[h:2 * h, w:2 * w]
+        gone = 1 - int(seen.sum()) / full
+        top = 0.0 if p.place == "wall" else int(m[:h, w:2 * w].sum()) / full
+        if gone - top > C.INTERIOR_OUT_SHARE or top > C.INTERIOR_TOP_OUT_SHARE:
+            out.append(f"slots.{p.slot}: {gone * 100:.0f}% of {p.item} is outside the 16:9 frame; shift_cm (side walls "
+                       "and floor: further back, nearer the middle), another slot, or a smaller size_cm")
+            continue
+        over = [(q, n[h:2 * h, w:2 * w] & seen) for q, n in masks[i + 1:]]
+        over = [(q, int(n.sum()) / max(1, int(seen.sum())), n) for q, n in over if n.any()]
+        if not over:
+            continue
+        hid = int(np.logical_or.reduce([n for _q, _s, n in over]).sum()) / max(1, int(seen.sum()))
+        lamp = next(((q, s) for q, s, _n in over if q.slot == "ceiling" and p.place == "wall"
+                     and s > C.INTERIOR_CEILING_HIDE_SHARE), None)
+        if hid > C.INTERIOR_HIDDEN_SHARE:
+            who = ", ".join(f"{q.item} ({q.slot})" for q, s, _n in sorted(over, key=lambda x: -x[1])[:2])
+            out.append(f"slots.{p.slot}: {hid * 100:.0f}% of {p.item} is hidden behind {who}; shift_cm, another slot, or "
+                       "empty it")
+        elif lamp:
+            out.append(f"slots.ceiling: {lamp[0].item} hangs in front of {lamp[1] * 100:.0f}% of {p.item} ({p.slot}); "
+                       "shift_cm or a smaller mount_cm for one of them")
+    return out
 
 
 def through_notes(placed: List[Placed], tallest_cm: float, who: str) -> List[str]:
@@ -878,15 +1006,10 @@ def plan_room(v: Any, room: Dict[str, Any], stage: Any, lib: Any, lines: Dict[st
     box = Box(stage.W, stage.H, stage.ground, stage.perspective, px_m, room["size"])
     placed: List[Placed] = []
     bad: List[str] = []
-    pair_at: Optional[Tuple[float, float]] = None
-    for slot in sorted(C.INTERIOR_SLOTS, key=lambda s: s == "ceiling"):  # the ceiling after the floor it hangs over
+    for slot in C.INTERIOR_SLOTS:
         e = room["slots"].get(slot)
         if not e:
             continue
-        if slot == "ceiling":
-            mids = [q for q in placed if q.slot.startswith("floor_middle_")]
-            pair = max(mids, key=lambda q: q.w * q.dep) if mids else None
-            pair_at = (pair.x, pair.d) if pair is not None else None
         rig, rerrs = lib.rig(e["item"], style)
         if rig is None:
             bad.append(f"slots.{slot}.item: " + (rerrs[0] if rerrs else f"unknown item {e['item']!r}"))
@@ -898,7 +1021,7 @@ def plan_room(v: Any, room: Dict[str, Any], stage: Any, lib: Any, lines: Dict[st
         rr = room_row(e["item"])
         p = Placed(slot, e, rig, rr["place"] if rr["place"] in C.INTERIOR_PLACES else "floor", bool(rr["through"]))
         p.clear = float(rr.get("clear_cm") or 0) / 100.0 if isinstance(rr.get("clear_cm"), (int, float)) else 0.0
-        got = _place(box, p, pair_at)
+        got = _place(box, p)
         bad += got
         if not got:
             placed.append(p)
@@ -929,8 +1052,9 @@ def scenery(v: Any, low: Dict[str, Any], stage: Any, lib: Any, lines: Dict[str, 
         ink = _mix(_mix(rp.room["ceiling"]["colour"], "#ffffff", R["tint"]), "#000000", R["edge_ink"])
         for p in rp.placed:
             if p.place == "ceiling":
-                r = max(0.06, p.w * 0.25)
-                ring = [(p.x + r * math.cos(a * math.pi / 8), p.d + r * math.sin(a * math.pi / 8)) for a in range(16)]
+                rx = max(0.06, p.w * (0.25 if p.w < 0.8 else 0.38))  # a long lamp hangs from a long plate
+                ry = min(rx, 0.1)
+                ring = [(p.x + rx * math.cos(a * math.pi / 8), p.d + ry * math.sin(a * math.pi / 8)) for a in range(16)]
                 els.append({"type": "path", "d": ce.poly(ring), "fill": _mix(rp.room["ceiling"]["colour"], "#000000",
                                                                             R["shade"]),
                             "stroke": ink, "stroke_width": round(max(0.6, R["edge"] * stage.H * 0.6), 2)})
@@ -939,6 +1063,7 @@ def scenery(v: Any, low: Dict[str, Any], stage: Any, lib: Any, lines: Dict[str, 
         plants.append({"rig": p.item, "x": round(p.base[0], 2), "y": round(p.base[1], 2), "layer": "back",
                        "piece": "room", "room": {"slot": p.slot, "k_px": p.k_px, "order_y": p.order_y,
                                                  "scale_x": p.scale_x, "shear": p.shear, "facing": p.facing,
+                                                 "wall": (rp.box, p) if p.slot in C.INTERIOR_SIDE_SLOTS else None,
                                                  "entry": p.entry,
                                                  "floor": p.place == "floor"}})
     for n in _cast_notes(rp.box, rp.placed, lines):
@@ -979,6 +1104,35 @@ def on_wall(els: List[Dict[str, Any]], x: float, y: float, aff: Tuple[float, flo
     return [{"type": "group", "origin": o, "rotate": round(math.degrees(ph), 4), "children": [mid]}]
 
 
+def project_wall(rig: Dict[str, Any], box: Box, p: Placed, k: float) -> Optional[Dict[str, Any]]:
+    """The rig redrawn as its side wall shows it (every outline point through the room's camera), standing still at
+    ``p.base`` with scale ``k``; None for a picture drawing (it can only be sheared: ``on_wall``)."""
+    from src.gallery.visuals import rigs as RG
+    if any((q.get("drawing") or {}).get(kind) for q in rig["parts"] for kind in ("image", "sprite")):
+        return None
+    at, T = _wall_map(box, p, rig), RG.pose_transforms(rig, {})
+
+    def put(tf, x: float, y: float) -> List[float]:
+        sx, sy = at(*RG.apply(tf, x, y))
+        return [round((sx - p.base[0]) / k, 3), round((sy - p.base[1]) / k, 3)]
+    out = {**rig, "parts": [], "_drawn_box": list(RG.bounds(rig))}
+    for q in rig["parts"]:
+        tf, shapes = T[q["id"]], []
+        for sh in (q.get("drawing") or {}).get("shapes") or []:
+            keep = {n: v for n, v in sh.items() if n in ("fill", "stroke", "stroke_width", "width", "opacity")}
+            loops = [([put(tf, x, y) for x, y in pts], closed) for pts, closed in RG.shape_points(sh)]
+            if sh["shape"] == "path":
+                d = " ".join("M " + " L ".join(f"{x} {y}" for x, y in pts) + (" Z" if closed else "")
+                             for pts, closed in loops)
+                shapes.append({**keep, "shape": "path", "d": d})
+            else:
+                shapes += [{**keep, "shape": "poly" if closed else "line", "points": [tuple(z) for z in pts],
+                            "smooth": False} for pts, closed in loops]
+        out["parts"].append({**{n: v for n, v in q.items() if n not in ("swaps", "baked")}, "rest": 0.0,
+                             "joint": put(tf, *q["joint"]), "drawing": {"shapes": shapes}, "swaps": {}})
+    return out
+
+
 def item_char(pl: Dict[str, Any], rig: Dict[str, Any], i: int, stage: Any, v: Any):
     """A placed slot item as a scenery static (cutout Char): its state / variant, real-size scale, no sway; floor
     items cast the style's ground shadow; ``ground_y`` = the floor line under it (the ground-line order key)."""
@@ -997,12 +1151,15 @@ def item_char(pl: Dict[str, Any], rig: Dict[str, Any], i: int, stage: Any, v: An
         rig = PM.apply_shadow(rig, sh)
     _x0, y0, _x1, y1 = RG.bounds(rig)
     k = room["k_px"] / max(1e-6, y1 - y0)
-    pc = Char(f"room_{room['slot']}", rig, k=k, x=pl["x"], y=pl["y"], facing=room["facing"],
+    flat = project_wall(rig, *room["wall"], k) if room.get("wall") else None
+    pc = Char(f"room_{room['slot']}", flat or rig, k=k, x=pl["x"], y=pl["y"], facing=1 if flat else room["facing"],
               shadow=bool(room["floor"]), blink=False, rest="sway", vary=False,
               params={"amp": 0.0, "lean": 0.0}, piece="room")
     if sh is not None:
         pc.shadow_spec = sh
     pc.ground_y = room["order_y"]
+    if flat:
+        return pc
     pc.scale_x = room["scale_x"]
     if room["scale_x"] != 1.0 or room.get("shear"):
         pc.wall_affine = (room["scale_x"], room.get("shear", 0.0))
@@ -1035,8 +1192,8 @@ def describe() -> str:
         "to the ground line, front = " + f"{C.INTERIOR_FRONT_ROW_M:g} m nearer than it: in front of the cast). An item's "
         "place (items row room.place): " + "; ".join(f"{k} {v}" for k, v in C.INTERIOR_PLACES.items())
         + "; no row = floor. Every item at its real size (size_cm overrides its height), in the scene's art style. "
-        "Side-wall items lie on their wall in perspective; the ceiling item hangs over the middle row's biggest item "
-        "(the table), or the room's middle.",
+        "Side-wall items lie on their wall in perspective, up to three along each; the ceiling item hangs in the middle "
+        "of the room (shift_cm puts it over a table).",
         "- Depth: one ground-line order: the cast walks in front of / behind furniture by where it stands (lower on "
         "screen = nearer); wall and ceiling items sort by the floor under them. Perspective defaults to "
         f"{C.INTERIOR_PERSPECTIVE_DEFAULT:g} in a room (at least {C.INTERIOR_PERSPECTIVE_MIN:g}); ground default "

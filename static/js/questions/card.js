@@ -1,5 +1,5 @@
-// The one question card (src/questions/). The same element for the asking chat, the project Overview, the lead
-// chat strip, Needs you, the question stack (questions/stack.js) and the review walk's page: asker line, title,
+// The one question card (src/questions/). The same element for the asking chat, the project Overview, a review
+// or Restructure run, Needs you and the review walk's page: asker line, title,
 // per question an about chip and folded excerpt, the ask form (agent/askUserForm.js), Dismiss / Skip all; answered
 // / dismissed / closed cards show what happened. Answering anywhere posts /api/questions/{id}/answer (the asking
 // chat may send it as its own message instead: opts.inChatSend). Server text set escaped.
@@ -14,7 +14,7 @@ import { isStale, closeStale } from '../notify/decisionRow.js';
 const API = '/api/questions';
 const ABOUT_ICON = { folder: 'folder', page: 'file', term: 'tag', area: 'map' };
 const ABOUT_WORD = { page: 'Page', folder: 'Folder', term: 'Term', area: 'Area' };
-const SKIP_TITLE = 'The lead goes on its stated assumptions and writes them into the brief';
+const SKIP_TITLE = 'The agent goes on its stated assumptions and writes them into the plan';
 
 const _html = (v) => esc(String(v == null ? '' : v));
 
@@ -99,14 +99,14 @@ function _settledBody(el, card) {
     } else {
       el.appendChild(_row('Answered', a.text || shown[0]?.answer || 'Sent'));
     }
-    if (card.asker === 'lead' && !card.read_at) {
+    if (card.asker === 'agent' && card.run_id && !card.read_at) {
       const note = document.createElement('div');
       note.className = 'qcard-status';
-      note.textContent = 'Sent: the lead reads it next';
+      note.textContent = 'Sent: the agent reads it next';
       el.appendChild(note);
     }
   } else if (card.status === 'dismissed') {
-    el.appendChild(_row(a.skip ? 'Skipped' : 'Dismissed', a.skip ? 'Left to the asker’s assumptions' : 'Not answered'));
+    el.appendChild(_row('Skipped', a.skip ? 'Left to the asker’s assumptions' : 'Not answered'));
   } else if (card.status === 'closed') {
     el.appendChild(_row('Closed', card.closed_reason ? `Not answered: ${card.closed_reason}` : 'Not answered'));
   }
@@ -152,7 +152,7 @@ async function _post(card, path, body, el, opts, okMsg) {
 }
 
 async function _stale(card, el, opts, msg) {
-  if (opts.surface === 'needs' || opts.surface === 'stack') {
+  if (opts.surface === 'needs') {
     closeStale(el, msg, { onClosed: () => opts.onGone?.(card) });
     return;
   }
@@ -204,11 +204,11 @@ function _openBody(el, card, opts) {
   const dismiss = document.createElement('button');
   dismiss.type = 'button';
   dismiss.className = 'confirm-btn qcard-dismiss';
-  const skip = !!(card.scoping && card.asker === 'lead');
-  dismiss.textContent = skip ? 'Skip all' : 'Dismiss';
+  const skip = !!(card.scoping && card.asker === 'agent');
+  dismiss.textContent = 'Skip';
   dismiss.title = skip ? SKIP_TITLE : 'Close the question unanswered; the asker decides itself';
   dismiss.addEventListener('click', () => _post(card, 'dismiss', skip ? { skip: true } : {}, el, opts,
-    skip ? 'Skipped: the lead goes on its assumptions' : 'Dismissed'));
+    skip ? 'Skipped: the agent goes on its assumptions' : 'Skipped'));
   nav?.prepend(dismiss);
 }
 
@@ -219,9 +219,6 @@ function _trackAnswer(el, card) {
   el.appendChild(slot);
   trackWork(el, { sessionId: card.session_id, slot, match: (r) => !(r.state === 'waiting_you' && r.reason === 'answer') });
 }
-
-/** Show `el` answered with `text` (sent as the chat's own message, not posted). */
-export function markAnswered(el, text) { _markLocal(el, text); }
 
 function _markLocal(el, text) {
   el.classList.add('ask-user-answered');
@@ -248,12 +245,18 @@ function _fill(el, card, opts) {
   el.dataset.qkey = _key(card);
   const asker = _askerLine(card);
   if (asker) el.appendChild(asker);
-  const title = document.createElement('div');
-  title.className = 'ask-user-question';
-  title.id = `qcard-t-${card.id || Math.floor(Math.random() * 1e9)}`;
-  title.innerHTML = _html(card.title || card.question || '');
-  el.setAttribute('aria-labelledby', title.id);
-  el.appendChild(title);
+  const text = String(card.title || card.question || '');
+  const round = visibleQuestions(card);
+  if ((card.status || 'open') === 'open' && round.length > 1 && round[0].question?.trim() === text.trim()) {
+    el.setAttribute('aria-label', text);  // the round prints its first question itself
+  } else {
+    const title = document.createElement('div');
+    title.className = 'ask-user-question';
+    title.id = `qcard-t-${card.id || Math.floor(Math.random() * 1e9)}`;
+    title.innerHTML = _html(text);
+    el.setAttribute('aria-labelledby', title.id);
+    el.appendChild(title);
+  }
   if ((card.status || 'open') === 'open') {
     _openBody(el, card, opts);
   } else {
@@ -266,8 +269,8 @@ function _fill(el, card, opts) {
 
 const _key = (c) => `${c.id}:${c.status}:${visibleQuestions(c).map(q => q.id).join(',')}:${c.read_at || ''}`;
 
-/** A new card element. opts: surface (chat | overview | strip | needs | stack | review), onSettled(card), toast(text),
- * onGone(card) (needs / stack: a stale card left),
+/** A new card element. opts: surface (chat | overview | strip | needs | review), onSettled(card), toast(text),
+ * onGone(card) (needs: a stale card left),
  * onOpen(path, kind), inChatSend(text, card) (false = post instead), legacySend(text) (a card with no id). */
 export function renderQuestionCard(card, opts = {}) {
   const el = document.createElement('div');

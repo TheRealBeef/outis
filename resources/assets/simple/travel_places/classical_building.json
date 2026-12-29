@@ -1,0 +1,1142 @@
+{
+ "name": "Classical building",
+ "kind": "object",
+ "colours": {
+  "stone": "#efcf8c",
+  "hall": "#6780ab",
+  "inside": "#3c4f73",
+  "door": "#9a5a30",
+  "roof": "#e8663a",
+  "line": "#84652c"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0,
+    0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -82,
+       -94
+      ],
+      [
+       82,
+       -94
+      ],
+      [
+       82,
+       -14
+      ],
+      [
+       -82,
+       -14
+      ]
+     ],
+     "fill": "$hall",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -110,
+       -10
+      ],
+      [
+       110,
+       -10
+      ],
+      [
+       110,
+       0
+      ],
+      [
+       -110,
+       0
+      ]
+     ],
+     "fill": "$stone",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       96.0,
+       -10.0
+      ],
+      [
+       110,
+       -10
+      ],
+      [
+       110,
+       0
+      ],
+      [
+       84.0,
+       0.0
+      ]
+     ],
+     "fill": "$stone.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -100,
+       -20
+      ],
+      [
+       100,
+       -20
+      ],
+      [
+       100,
+       -10
+      ],
+      [
+       -100,
+       -10
+      ]
+     ],
+     "fill": "$stone",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       82.0,
+       -20.0
+      ],
+      [
+       100,
+       -20
+      ],
+      [
+       100,
+       -10
+      ],
+      [
+       70.0,
+       -10.0
+      ]
+     ],
+     "fill": "$stone.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -19,
+       -78
+      ],
+      [
+       19,
+       -78
+      ],
+      [
+       19,
+       -20
+      ],
+      [
+       -19,
+       -20
+      ]
+     ],
+     "fill": "$stone.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -14,
+       -72
+      ],
+      [
+       14,
+       -72
+      ],
+      [
+       14,
+       -20
+      ],
+      [
+       -14,
+       -20
+      ]
+     ],
+     "fill": "$inside",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -86,
+       -81
+      ],
+      [
+       -70,
+       -81
+      ],
+      [
+       -68,
+       -26
+      ],
+      [
+       -88,
+       -26
+      ]
+     ],
+     "fill": "$stone",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -69.74,
+       -73.74
+      ],
+      [
+       -68,
+       -26
+      ],
+      [
+       -77.0,
+       -26.0
+      ]
+     ],
+     "fill": "$stone.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -91,
+       -27
+      ],
+      [
+       -65,
+       -27
+      ],
+      [
+       -65,
+       -20
+      ],
+      [
+       -91,
+       -20
+      ]
+     ],
+     "fill": "$stone",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -93,
+       -89
+      ],
+      [
+       -63,
+       -89
+      ],
+      [
+       -63,
+       -85
+      ],
+      [
+       -69,
+       -79
+      ],
+      [
+       -87,
+       -79
+      ],
+      [
+       -93,
+       -85
+      ]
+     ],
+     "fill": "$stone",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -38,
+       -81
+      ],
+      [
+       -22,
+       -81
+      ],
+      [
+       -20,
+       -26
+      ],
+      [
+       -40,
+       -26
+      ]
+     ],
+     "fill": "$stone",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -21.74,
+       -73.74
+      ],
+      [
+       -20,
+       -26
+      ],
+      [
+       -29.0,
+       -26.0
+      ]
+     ],
+     "fill": "$stone.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -43,
+       -27
+      ],
+      [
+       -17,
+       -27
+      ],
+      [
+       -17,
+       -20
+      ],
+      [
+       -43,
+       -20
+      ]
+     ],
+     "fill": "$stone",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -45,
+       -89
+      ],
+      [
+       -15,
+       -89
+      ],
+      [
+       -15,
+       -85
+      ],
+      [
+       -21,
+       -79
+      ],
+      [
+       -39,
+       -79
+      ],
+      [
+       -45,
+       -85
+      ]
+     ],
+     "fill": "$stone",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       22,
+       -81
+      ],
+      [
+       38,
+       -81
+      ],
+      [
+       40,
+       -26
+      ],
+      [
+       20,
+       -26
+      ]
+     ],
+     "fill": "$stone",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       38.26,
+       -73.74
+      ],
+      [
+       40,
+       -26
+      ],
+      [
+       31.0,
+       -26.0
+      ]
+     ],
+     "fill": "$stone.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       17,
+       -27
+      ],
+      [
+       43,
+       -27
+      ],
+      [
+       43,
+       -20
+      ],
+      [
+       17,
+       -20
+      ]
+     ],
+     "fill": "$stone",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       15,
+       -89
+      ],
+      [
+       45,
+       -89
+      ],
+      [
+       45,
+       -85
+      ],
+      [
+       39,
+       -79
+      ],
+      [
+       21,
+       -79
+      ],
+      [
+       15,
+       -85
+      ]
+     ],
+     "fill": "$stone",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       70,
+       -81
+      ],
+      [
+       86,
+       -81
+      ],
+      [
+       88,
+       -26
+      ],
+      [
+       68,
+       -26
+      ]
+     ],
+     "fill": "$stone",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       86.26,
+       -73.74
+      ],
+      [
+       88,
+       -26
+      ],
+      [
+       79.0,
+       -26.0
+      ]
+     ],
+     "fill": "$stone.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       65,
+       -27
+      ],
+      [
+       91,
+       -27
+      ],
+      [
+       91,
+       -20
+      ],
+      [
+       65,
+       -20
+      ]
+     ],
+     "fill": "$stone",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       63,
+       -89
+      ],
+      [
+       93,
+       -89
+      ],
+      [
+       93,
+       -85
+      ],
+      [
+       87,
+       -79
+      ],
+      [
+       69,
+       -79
+      ],
+      [
+       63,
+       -85
+      ]
+     ],
+     "fill": "$stone",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -96,
+       -108
+      ],
+      [
+       96,
+       -108
+      ],
+      [
+       96,
+       -88
+      ],
+      [
+       -96,
+       -88
+      ]
+     ],
+     "fill": "$stone",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -83,
+       -101
+      ],
+      [
+       -73,
+       -101
+      ],
+      [
+       -73,
+       -92
+      ],
+      [
+       -83,
+       -92
+      ]
+     ],
+     "fill": "$stone.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -57,
+       -101
+      ],
+      [
+       -47,
+       -101
+      ],
+      [
+       -47,
+       -92
+      ],
+      [
+       -57,
+       -92
+      ]
+     ],
+     "fill": "$stone.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -31,
+       -101
+      ],
+      [
+       -21,
+       -101
+      ],
+      [
+       -21,
+       -92
+      ],
+      [
+       -31,
+       -92
+      ]
+     ],
+     "fill": "$stone.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -5,
+       -101
+      ],
+      [
+       5,
+       -101
+      ],
+      [
+       5,
+       -92
+      ],
+      [
+       -5,
+       -92
+      ]
+     ],
+     "fill": "$stone.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       21,
+       -101
+      ],
+      [
+       31,
+       -101
+      ],
+      [
+       31,
+       -92
+      ],
+      [
+       21,
+       -92
+      ]
+     ],
+     "fill": "$stone.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       47,
+       -101
+      ],
+      [
+       57,
+       -101
+      ],
+      [
+       57,
+       -92
+      ],
+      [
+       47,
+       -92
+      ]
+     ],
+     "fill": "$stone.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       73,
+       -101
+      ],
+      [
+       83,
+       -101
+      ],
+      [
+       83,
+       -92
+      ],
+      [
+       73,
+       -92
+      ]
+     ],
+     "fill": "$stone.shade",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  },
+  {
+   "id": "roof",
+   "joint": [
+    0,
+    -108
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -106,
+       -105
+      ],
+      [
+       -106,
+       -111
+      ],
+      [
+       0,
+       -148
+      ],
+      [
+       106,
+       -111
+      ],
+      [
+       106,
+       -105
+      ]
+     ],
+     "fill": "$roof",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       4,
+       -140
+      ],
+      [
+       103,
+       -110
+      ],
+      [
+       103,
+       -107
+      ],
+      [
+       72,
+       -107
+      ]
+     ],
+     "fill": "$roof.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -74,
+       -112
+      ],
+      [
+       74,
+       -112
+      ],
+      [
+       0,
+       -136
+      ]
+     ],
+     "fill": "$stone",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       10.0,
+       -112.0
+      ],
+      [
+       74,
+       -112
+      ],
+      [
+       27.73,
+       -127.01
+      ]
+     ],
+     "fill": "$stone.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -107,
+       -109
+      ],
+      [
+       -109,
+       -117
+      ],
+      [
+       -101,
+       -125
+      ],
+      [
+       -93,
+       -117
+      ],
+      [
+       -95,
+       -109
+      ]
+     ],
+     "fill": "$roof",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       95,
+       -109
+      ],
+      [
+       93,
+       -117
+      ],
+      [
+       101,
+       -125
+      ],
+      [
+       109,
+       -117
+      ],
+      [
+       107,
+       -109
+      ]
+     ],
+     "fill": "$roof",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -6,
+       -142
+      ],
+      [
+       -8,
+       -150
+      ],
+      [
+       0,
+       -158
+      ],
+      [
+       8,
+       -150
+      ],
+      [
+       6,
+       -142
+      ]
+     ],
+     "fill": "$roof",
+     "smooth": false
+    }
+   ],
+   "parent": "body",
+   "z": 2
+  },
+  {
+   "id": "door_l",
+   "joint": [
+    -14,
+    -46.0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -14,
+       -72
+      ],
+      [
+       0,
+       -72
+      ],
+      [
+       0,
+       -20
+      ],
+      [
+       -14,
+       -20
+      ]
+     ],
+     "fill": "$door",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -6,
+       -72
+      ],
+      [
+       0,
+       -72
+      ],
+      [
+       0,
+       -20
+      ],
+      [
+       -6,
+       -20
+      ]
+     ],
+     "fill": "$door.shade",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": 1
+  },
+  {
+   "id": "door_r",
+   "joint": [
+    14,
+    -46.0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       0,
+       -72
+      ],
+      [
+       14,
+       -72
+      ],
+      [
+       14,
+       -20
+      ],
+      [
+       0,
+       -20
+      ]
+     ],
+     "fill": "$door",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       8,
+       -72
+      ],
+      [
+       14,
+       -72
+      ],
+      [
+       14,
+       -20
+      ],
+      [
+       8,
+       -20
+      ]
+     ],
+     "fill": "$door.shade",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": 1
+  }
+ ],
+ "units": 2,
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "simple",
+  "id": "classical_building",
+  "name": "classical building",
+  "emoji": "1F3DB FE0F",
+  "group": "travel_places",
+  "subgroup": "place-building",
+  "tags": [
+   "classical",
+   "building",
+   "temple",
+   "museum",
+   "monument",
+   "columns",
+   "greek",
+   "roman",
+   "theatre",
+   "history"
+  ],
+  "kind": "place",
+  "template": "object_rigid",
+  "drawn": "side",
+  "main": "stone",
+  "tier": 2,
+  "aliases": [
+   "museum",
+   "greek temple",
+   "roman temple",
+   "monument"
+  ],
+  "size_cm": {
+   "h": 1400,
+   "w": 1950.0
+  }
+ },
+ "views": {
+  "side": {}
+ },
+ "states": {
+  "closed": {
+   "door_l": {
+    "scale_x": 1
+   },
+   "door_r": {
+    "scale_x": 1
+   }
+  },
+  "open": {
+   "door_l": {
+    "scale_x": 0.2
+   },
+   "door_r": {
+    "scale_x": 0.2
+   }
+  }
+ },
+ "variants": {
+  "lights": {
+   "on": {
+    "colours": {
+     "hall": "#f2a63c",
+     "inside": "#ffe07a"
+    }
+   }
+  }
+ },
+ "description": "Simple classical building (Greek temple, museum), front (four cut-card tapered columns, block ornaments, straight shade cuts): sandstone columns on wide steps before a dark hall, terracotta gable roof, tall brown double doors; large scenery; states closed / open (the doors), variant lights on (the hall lit warm)."
+}

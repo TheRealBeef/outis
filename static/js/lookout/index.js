@@ -173,8 +173,8 @@ export async function sendToChat(source) {
     name = 'the new chat';
     if (!target) { window.uiModule?.showToast?.('Lookout: could not start a chat', { speaker: 'lookout' }); return null; }
   }
-  if (window.sessionModule?.isIncognitoSession?.(target)) {
-    window.uiModule?.showToast?.('Lookout notes do not go to incognito chats', { speaker: 'lookout' });
+  if (window.sessionModule?.isPrivateSession?.(target)) {
+    window.uiModule?.showToast?.('Lookout notes do not go to Nobody chats', { speaker: 'lookout' });
     return null;
   }
   try {
@@ -393,7 +393,7 @@ async function _accept(id) {
 
 
 const RUN_REASON = {
-  off: 'Lookout is off in Settings', incognito: 'Lookout does not look at incognito chats',
+  off: 'Lookout is off in Settings', incognito: 'Lookout does not look at Nobody chats',
   auto_off: 'Automatic reviews are off in Settings',
   empty: 'Nothing to review yet', running: 'Lookout is already reviewing this chat',
   busy: 'Wait for the answer to finish',

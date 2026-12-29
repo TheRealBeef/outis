@@ -123,14 +123,14 @@ input.memory-search-input { padding-top: 0; padding-bottom: 0; }
     .helper-icon-btn, .home-stat-button, .lookout-ask-btn, .md-table-more-btn, .memory-add-btn,
     .memory-sort-btn, .minimize-btn, .modal-minimize-btn, .model-endpoint-add-btn,
     .model-picker-refresh-btn, .msg-action-btn, .note-form-draw-be-btn, 
-    .persona-plan-btn, .preset-btn, .preset-clear-btn,
+    .preset-btn, .preset-clear-btn,
     .preset-save-template-btn, .project-upload-btn, .regen-btn, .rp-link-btn, .rp-pin-btn,
     .rs-folder-btn, .stall-banner-btn, .stop-btn, .theme-delete-btn, .toast-action-btn,
     .todo-icon-btn, .view-report-btn, .vision-editor-btn):disabled {
   opacity: var(--disabled-opacity);
 }
 .btn:disabled, .confirm-btn:disabled,
-:is(.adm-provider-btn, .ai-tts-button, .archive-menu-btn, .attach-ocr-btn, .automation-btn, .automation-toggle-btn, .autonomy-panel-btn, .cal-add-btn, .cal-btn, .cal-view-btn, .cal-week-start-btn, .chat-context-compact-btn, .chat-new-btn, .close-btn, .close-split-btn, .color-reset-btn, .continue-btn, .copy-btn, .ctx-compact-btn, .diff-chunk-btn, .diff-toolbar-btn, .doc-action-btn, .doc-action-icon-btn, .doc-comments-quote-btn, .doc-email-collapse-btn, .doc-stats-btn, .doclib-card-action-btn, .edit-btn, .edit-cancel-btn, .edit-save-btn, .email-ai-reply-btn, .email-card-nav-btn, .email-discard-btn, .email-draft-btn, .email-filter-btn, .email-inline-image-btn, .email-load-more-btn, .email-menu-btn, .email-send-btn, .emoji-picker-btn, .export-dl-btn, .folder-delete-btn, .footer-copy-btn, .gallery-album-menu-btn, .gallery-detail-mini-btn, .gallery-dl-btn, .gallery-fav-btn, .gallery-select-btn, .ge-btn, .ge-crop-apply-btn, .ge-layer-btn, .ge-mask-apply-btn, .ge-tool-btn, .ge-transform-aspect-btn, .ge-transform-quick-btn, .hamburger-btn, .harmony-generate-btn, .helper-approval-btn, .helper-icon-btn, .home-dash-btn, .home-stat-button, .icon-rail-btn, .incognito-btn, .input-icon-btn, .list-item-plus-btn, .lookout-ask-btn, .md-table-more-btn, .md-toolbar-attach-btn, .memory-add-btn, .memory-item-btn, .memory-menu-btn, .memory-scope-btn, .memory-sort-btn, .memory-toolbar-btn, .minimize-btn, .mobile-new-chat-btn, .modal-minimize-btn, .model-endpoint-add-btn, .model-fav-btn, .model-picker-action-btn, .model-picker-btn, .model-picker-refresh-btn, .msg-action-btn, .note-form-draw-be-btn, .persona-plan-btn, .preset-btn, .preset-clear-btn, .preset-save-template-btn, .project-upload-btn, .reasoning-effort-btn, .regen-btn, .research-picker-btn, .research-start-btn, .rp-link-btn, .rp-pin-btn, .rs-folder-btn, .scroll-nav-btn, .section-collapse-btn, .section-header-btn, .send-btn, .session-bulk-btn, .session-show-more-btn, .set-organise-btn, .shortcut-action-btn, .skill-kebab-btn, .stall-banner-btn, .stop-btn, .theme-adv-clear-btn, .theme-delete-btn, .theme-io-btn, .toast-action-btn, .toast-close-btn, .todo-icon-btn, .user-bar-btn, .variant-btn, .view-report-btn, .vision-editor-btn):disabled {
+:is(.adm-provider-btn, .ai-tts-button, .archive-menu-btn, .attach-ocr-btn, .automation-btn, .automation-toggle-btn, .autonomy-panel-btn, .cal-add-btn, .cal-btn, .cal-view-btn, .cal-week-start-btn, .chat-context-compact-btn, .chat-new-btn, .close-btn, .close-split-btn, .color-reset-btn, .continue-btn, .copy-btn, .ctx-compact-btn, .diff-chunk-btn, .diff-toolbar-btn, .doc-action-btn, .doc-action-icon-btn, .doc-comments-quote-btn, .doc-email-collapse-btn, .doc-stats-btn, .doclib-card-action-btn, .edit-btn, .edit-cancel-btn, .edit-save-btn, .email-ai-reply-btn, .email-card-nav-btn, .email-discard-btn, .email-draft-btn, .email-filter-btn, .email-inline-image-btn, .email-load-more-btn, .email-menu-btn, .email-send-btn, .emoji-picker-btn, .export-dl-btn, .folder-delete-btn, .footer-copy-btn, .gallery-album-menu-btn, .gallery-detail-mini-btn, .gallery-dl-btn, .gallery-fav-btn, .gallery-select-btn, .ge-btn, .ge-crop-apply-btn, .ge-layer-btn, .ge-mask-apply-btn, .ge-tool-btn, .ge-transform-aspect-btn, .ge-transform-quick-btn, .hamburger-btn, .harmony-generate-btn, .helper-approval-btn, .helper-icon-btn, .home-dash-btn, .home-stat-button, .icon-rail-btn, .incognito-btn, .input-icon-btn, .list-item-plus-btn, .lookout-ask-btn, .md-table-more-btn, .md-toolbar-attach-btn, .memory-add-btn, .memory-item-btn, .memory-menu-btn, .memory-scope-btn, .memory-sort-btn, .memory-toolbar-btn, .minimize-btn, .mobile-new-chat-btn, .modal-minimize-btn, .model-endpoint-add-btn, .model-fav-btn, .model-picker-action-btn, .model-picker-btn, .model-picker-refresh-btn, .msg-action-btn, .note-form-draw-be-btn, .preset-btn, .preset-clear-btn, .preset-save-template-btn, .project-upload-btn, .reasoning-effort-btn, .regen-btn, .research-picker-btn, .research-start-btn, .rp-link-btn, .rp-pin-btn, .rs-folder-btn, .scroll-nav-btn, .section-collapse-btn, .section-header-btn, .send-btn, .session-bulk-btn, .session-show-more-btn, .set-organise-btn, .shortcut-action-btn, .skill-kebab-btn, .stall-banner-btn, .stop-btn, .theme-adv-clear-btn, .theme-delete-btn, .theme-io-btn, .toast-action-btn, .toast-close-btn, .todo-icon-btn, .user-bar-btn, .variant-btn, .view-report-btn, .vision-editor-btn):disabled {
   cursor: not-allowed;
 }
 .btn:disabled, .confirm-btn:disabled { filter: none; }
@@ -138,10 +138,10 @@ input.memory-search-input { padding-top: 0; padding-bottom: 0; }
   opacity: 1;
   background: color-mix(in srgb, var(--fg) 10%, var(--bg));
   border-color: var(--border);
-  color: color-mix(in srgb, var(--fg) 60%, var(--bg));
+  color: color-mix(in srgb, var(--fg) max(60%, var(--fg-min)), var(--bg));
 }
 .btn:focus-visible, .confirm-btn:focus-visible,
-:is(.adm-provider-btn, .ai-tts-button, .archive-menu-btn, .attach-ocr-btn, .automation-btn, .automation-toggle-btn, .autonomy-panel-btn, .cal-add-btn, .cal-btn, .cal-view-btn, .cal-week-start-btn, .chat-context-compact-btn, .chat-new-btn, .close-btn, .close-split-btn, .color-reset-btn, .continue-btn, .copy-btn, .ctx-compact-btn, .diff-chunk-btn, .diff-toolbar-btn, .doc-action-btn, .doc-action-icon-btn, .doc-comments-quote-btn, .doc-email-collapse-btn, .doc-stats-btn, .doclib-card-action-btn, .edit-btn, .edit-cancel-btn, .edit-save-btn, .email-ai-reply-btn, .email-card-nav-btn, .email-discard-btn, .email-draft-btn, .email-filter-btn, .email-inline-image-btn, .email-load-more-btn, .email-menu-btn, .email-send-btn, .emoji-picker-btn, .export-dl-btn, .folder-delete-btn, .footer-copy-btn, .gallery-album-menu-btn, .gallery-detail-mini-btn, .gallery-dl-btn, .gallery-fav-btn, .gallery-select-btn, .ge-btn, .ge-crop-apply-btn, .ge-layer-btn, .ge-mask-apply-btn, .ge-tool-btn, .ge-transform-aspect-btn, .ge-transform-quick-btn, .hamburger-btn, .harmony-generate-btn, .helper-approval-btn, .helper-icon-btn, .home-dash-btn, .home-stat-button, .icon-rail-btn, .incognito-btn, .input-icon-btn, .list-item-plus-btn, .lookout-ask-btn, .md-table-more-btn, .md-toolbar-attach-btn, .memory-add-btn, .memory-item-btn, .memory-menu-btn, .memory-scope-btn, .memory-sort-btn, .memory-toolbar-btn, .minimize-btn, .mobile-new-chat-btn, .modal-minimize-btn, .model-endpoint-add-btn, .model-fav-btn, .model-picker-action-btn, .model-picker-btn, .model-picker-refresh-btn, .msg-action-btn, .note-form-draw-be-btn, .persona-plan-btn, .preset-btn, .preset-clear-btn, .preset-save-template-btn, .project-upload-btn, .reasoning-effort-btn, .regen-btn, .research-picker-btn, .research-start-btn, .rp-link-btn, .rp-pin-btn, .rs-folder-btn, .scroll-nav-btn, .section-collapse-btn, .section-header-btn, .send-btn, .session-bulk-btn, .session-show-more-btn, .set-organise-btn, .shortcut-action-btn, .skill-kebab-btn, .stall-banner-btn, .stop-btn, .theme-adv-clear-btn, .theme-delete-btn, .theme-io-btn, .toast-action-btn, .toast-close-btn, .todo-icon-btn, .user-bar-btn, .variant-btn, .view-report-btn, .vision-editor-btn):focus-visible {
+:is(.adm-provider-btn, .ai-tts-button, .archive-menu-btn, .attach-ocr-btn, .automation-btn, .automation-toggle-btn, .autonomy-panel-btn, .cal-add-btn, .cal-btn, .cal-view-btn, .cal-week-start-btn, .chat-context-compact-btn, .chat-new-btn, .close-btn, .close-split-btn, .color-reset-btn, .continue-btn, .copy-btn, .ctx-compact-btn, .diff-chunk-btn, .diff-toolbar-btn, .doc-action-btn, .doc-action-icon-btn, .doc-comments-quote-btn, .doc-email-collapse-btn, .doc-stats-btn, .doclib-card-action-btn, .edit-btn, .edit-cancel-btn, .edit-save-btn, .email-ai-reply-btn, .email-card-nav-btn, .email-discard-btn, .email-draft-btn, .email-filter-btn, .email-inline-image-btn, .email-load-more-btn, .email-menu-btn, .email-send-btn, .emoji-picker-btn, .export-dl-btn, .folder-delete-btn, .footer-copy-btn, .gallery-album-menu-btn, .gallery-detail-mini-btn, .gallery-dl-btn, .gallery-fav-btn, .gallery-select-btn, .ge-btn, .ge-crop-apply-btn, .ge-layer-btn, .ge-mask-apply-btn, .ge-tool-btn, .ge-transform-aspect-btn, .ge-transform-quick-btn, .hamburger-btn, .harmony-generate-btn, .helper-approval-btn, .helper-icon-btn, .home-dash-btn, .home-stat-button, .icon-rail-btn, .incognito-btn, .input-icon-btn, .list-item-plus-btn, .lookout-ask-btn, .md-table-more-btn, .md-toolbar-attach-btn, .memory-add-btn, .memory-item-btn, .memory-menu-btn, .memory-scope-btn, .memory-sort-btn, .memory-toolbar-btn, .minimize-btn, .mobile-new-chat-btn, .modal-minimize-btn, .model-endpoint-add-btn, .model-fav-btn, .model-picker-action-btn, .model-picker-btn, .model-picker-refresh-btn, .msg-action-btn, .note-form-draw-be-btn, .preset-btn, .preset-clear-btn, .preset-save-template-btn, .project-upload-btn, .reasoning-effort-btn, .regen-btn, .research-picker-btn, .research-start-btn, .rp-link-btn, .rp-pin-btn, .rs-folder-btn, .scroll-nav-btn, .section-collapse-btn, .section-header-btn, .send-btn, .session-bulk-btn, .session-show-more-btn, .set-organise-btn, .shortcut-action-btn, .skill-kebab-btn, .stall-banner-btn, .stop-btn, .theme-adv-clear-btn, .theme-delete-btn, .theme-io-btn, .toast-action-btn, .toast-close-btn, .todo-icon-btn, .user-bar-btn, .variant-btn, .view-report-btn, .vision-editor-btn):focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
@@ -181,12 +181,11 @@ input.memory-search-input { padding-top: 0; padding-bottom: 0; }
 }
 
 details.fold > summary::before, details:not([class]) > summary::before,
-:is(.ask-user-approval-details, .automation-advanced, .automation-family-tools,
+:is(.automation-advanced, .automation-family-tools,
     .automation-held-raw, .automation-run-diff, .automation-run-org-metrics, .dl-raw,
     .draft-card-more, .draft-card-plan, .gcreate-json, .gcreate-more, .ge-mask-properties,
-    .helper-approval-details, .helper-transcript-result, .lead-brief-fold, .lead-done-fold,
-    .lead-plan-fold, .lead-report-fold, .lib-wiki-where, .lookout-set-details, .lq-excerpt,
-    .ms-history, .nb-job-all-steps, .plan-subplan, .project-code-fold, .project-page-fold, .project-sec-fold, .project-strip-card,
+    .helper-approval-details, .helper-transcript-result, .run-brief-fold, .project-fold, .lib-wiki-where, .lookout-set-details, .lq-excerpt,
+    .ms-history, .nb-job-all-steps, .project-page-fold, .project-strip-card,
     .pypkg-log, .rp-archived-docs, .rp-reasons, .rp-spec-text, .rs-fold, .rs-issue, .rw-done,
     .rw-pages, .skill-editor-advanced, .skill-source-fold, .sp-advanced, .sp-rendered, .vault-pcard-more, .wiki-page-tools) > summary::before {
   content: '▶';
@@ -195,12 +194,11 @@ details.fold > summary::before, details:not([class]) > summary::before,
   font-size: 0.75em;
 }
 details.fold[open] > summary::before, details:not([class])[open] > summary::before,
-:is(.ask-user-approval-details, .automation-advanced, .automation-family-tools,
+:is(.automation-advanced, .automation-family-tools,
     .automation-held-raw, .automation-run-diff, .automation-run-org-metrics, .dl-raw,
     .draft-card-more, .draft-card-plan, .gcreate-json, .gcreate-more, .ge-mask-properties,
-    .helper-approval-details, .helper-transcript-result, .lead-brief-fold, .lead-done-fold,
-    .lead-plan-fold, .lead-report-fold, .lib-wiki-where, .lookout-set-details, .lq-excerpt,
-    .ms-history, .nb-job-all-steps, .plan-subplan, .project-code-fold, .project-page-fold, .project-sec-fold, .project-strip-card,
+    .helper-approval-details, .helper-transcript-result, .run-brief-fold, .project-fold, .lib-wiki-where, .lookout-set-details, .lq-excerpt,
+    .ms-history, .nb-job-all-steps, .project-page-fold, .project-strip-card,
     .pypkg-log, .rp-archived-docs, .rp-reasons, .rp-spec-text, .rs-fold, .rs-issue, .rw-done,
     .rw-pages, .skill-editor-advanced, .skill-source-fold, .sp-advanced, .sp-rendered, .vault-pcard-more, .wiki-page-tools)[open] > summary::before {
   transform: rotate(90deg);
@@ -255,11 +253,11 @@ details:is(.seen-diff, .skill-source-fold, .wiki-page-tools) > summary:hover { o
 .tl-bar [hidden] { display: none; }
 .tl-body { display: flex; flex-direction: column; gap: var(--space-4); min-width: 0; }
 .tl-group { display: flex; flex-direction: column; gap: var(--space-2); min-width: 0; }
-.tl-head { margin: 0; font-size: var(--text-xs); font-weight: 600; color: color-mix(in srgb, var(--fg) 65%, transparent); }
+.tl-head { margin: 0; font-size: var(--text-xs); font-weight: 600; color: color-mix(in srgb, var(--fg) max(65%, var(--fg-min)), transparent); }
 .tl-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--space-2); }
 .tl-row { display: flex; align-items: flex-start; gap: var(--space-2); min-width: 0; }
 .tl-row.tl-editing { display: none; }
-.tl-ico { flex: none; display: inline-flex; padding-top: 2px; color: color-mix(in srgb, var(--fg) 55%, transparent); }
+.tl-ico { flex: none; display: inline-flex; padding-top: 2px; color: color-mix(in srgb, var(--fg) max(55%, var(--fg-min)), transparent); }
 .tl-kind-goal > .tl-ico, .tl-kind-deadline > .tl-ico { color: var(--red); }
 .tl-main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
 .tl-line { display: flex; align-items: baseline; flex-wrap: wrap; gap: var(--space-1) var(--space-2); min-width: 0; }
@@ -269,7 +267,7 @@ details:is(.seen-diff, .skill-source-fold, .wiki-page-tools) > summary:hover { o
 .tl-meta:empty { display: none; }
 .tl-unconfirmed .tl-main { opacity: 0.7; }
 .tl-unconfirmed .tl-text { text-decoration: underline dashed var(--warn); text-decoration-thickness: 1px; text-underline-offset: 3px; }
-.tl-closed .tl-text { color: color-mix(in srgb, var(--fg) 65%, transparent); }
+.tl-closed .tl-text { color: color-mix(in srgb, var(--fg) max(65%, var(--fg-min)), transparent); }
 .tl-chip { flex: none; padding: 0 var(--space-2); border: var(--border-width) solid var(--border); border-radius: var(--radius-pill); font-size: var(--text-xs); }
 .tl-chip-met { color: var(--color-success); }
 .tl-chip-missed, .tl-rollup-overdue { color: var(--red); }
@@ -300,4 +298,7 @@ details:is(.seen-diff, .skill-source-fold, .wiki-page-tools) > summary:hover { o
 .tl-fuzzy .tl-year { width: calc(var(--control-h) * 2.2); }
 .tl-memdates { display: grid; grid-template-columns: max-content minmax(0, 1fr); align-items: center; gap: var(--space-2); min-width: 0; }
 .tl-md-foot { display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-3); }
+.pic-preview { position: fixed; z-index: var(--z-popover); pointer-events: none; display: flex; flex-direction: column; gap: var(--space-1); box-sizing: border-box; max-width: min(376px, calc(100vw - 16px)); padding: var(--space-1);
+  border: var(--border-width) solid var(--border); border-radius: var(--radius-md); background: var(--panel); color: var(--fg); box-shadow: var(--shadow-menu); font-size: var(--text-xs); white-space: pre-line; overflow-wrap: anywhere; }
+.pic-preview > img { align-self: center; max-width: 100%; max-height: min(340px, 50vh); border-radius: var(--radius-sm); }
 [hidden] { display: none !important; }

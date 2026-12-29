@@ -1,7 +1,7 @@
 ---
 area: memory
 title: Memory
-size_goal_exceeded: "rules and preferences (kinds, anchors, cap, proposals) joined a page already at the goal; memory reads best as one page (2026-11-15)."
+size_goal_exceeded: "rules and preferences (kinds, anchors, cap, proposals) belong with the rest of memory; it reads best as one page."
 summary: "Memories: one-line atoms (fact, pref, rule, target) the AI captures and folds into pages, Memory/Facts.md, the Rules page and your user page, auto-extraction, recall, dedupe, tidy and folding into wiki pages."
 ---
 # Memory
@@ -49,7 +49,7 @@ Memories: one-line atoms (fact, pref, rule, target) the AI captures and folds in
 - Chat-only targets: [[Manual/Memory#Chat-only targets]].
 - Badges: kind (a `rule` listed here came from outside content and waits for your trust: Move to Rules page or mark it trusted), project, archived (never sent to the AI), N× (messages it was sent with), used N (turns the agent cited its `[m:id]`).
 - A memory linked to an entity shows its name (click: open the entity); the entity's card lists the memory (click: jump back).
-- New since you last looked (not saved by you): **New** / **Changed** chip, count on the Memory stripe icon, a **New** chip that lists only those. Opening it clears; "N new since … · Mark all seen" by the title marks all seen (Undo). No popups.
+- New since you last looked (not saved by you): **New** / **Changed** chip, count on the Memory stripe icon, a **New** chip that lists only those. Opening it clears; "N new since … · Mark all read" by the title marks all read (Undo). No popups.
 
 ### Add and import
 
@@ -85,7 +85,7 @@ Memories: one-line atoms (fact, pref, rule, target) the AI captures and folds in
 
 - After every 4 new messages in a chat (`MEMORY_EXTRACT_EVERY_MESSAGES`), the task model saves up to 3 memories (`MEMORY_EXTRACT_MAX_PER_CHAT`) from recent messages: durable knowledge on any subject (you, your people, home, things, devices, places, projects, work, topics, tools, services, how things are done, Outis), each with its page as subject. Never chatter, one-off task state, secrets or general knowledge. Model only.
 - Routed as "Remember X"; preferences and targets from your words or the work (repeats, outcomes, failures) are saved directly (a rule only when you gave a standing order), a found preference marked "inferred by chat extractor" (or harvest, lifting, Lookout), with an Activity run (Undo). From outside content: not always on until trusted. Only a to-do is proposed (Lookout, Needs you).
-- Off when: Settings > Memory & Skills > Auto-extract memories off, chat's Memory extraction off, or incognito chat. Messages sent while off are never extracted later. A failed pass is retried next turn.
+- Off when: Settings > Memory & Skills > Auto-extract memories off, chat's Memory extraction off, or a Nobody chat. Messages sent while off are never extracted later. A failed pass is retried next turn.
 - A pass that saved memories or entities, or failed, is kept as a run of the built-in "Memory: Extraction" (`memory_extract`, Running > Activity > Background): its steps show the model call (model, tokens, time) and each memory it added. Passes that saved nothing leave no run.
 - Same pass feeds entity extraction ([[Manual/Entities#Extraction]]): facts about other people / orgs go there.
 - Each item says what it is about (you, the world, how Outis or its tools behave, or this chat's work in progress). Work in progress is never saved. A fact about Outis's tools is kept only when you said it or a tool result in that turn backs it, and it records the app version it was saved under: after an app update the agent sees it marked "saved before an app update: recheck" until it is edited.
@@ -138,9 +138,9 @@ Memories: one-line atoms (fact, pref, rule, target) the AI captures and folds in
 | `memory_digest_when` | Notify about new memories: at most every 15 minutes / once per run | minutes |
 
 - Which memories a message gets: the message and your previous 1-2 messages in this chat (never other chats) are searched apart and merged, the message counting double. In when meaning is close enough (`memory_min_vector_score`) or it shares a distinctive word (with an embedder a word-only match needs some meaning too: `knowledge_word_only_floor`); ranks fused (RRF). No count limit: every match, best last (nearest your message), with its id (`[m:1a2b3c4d]`). A set over one tool result spills to a chat-folder file; the agent gets the best part + path (`read_file`).
-- No word lists: no text ever skips or boosts recall. Skipped only for slash commands, approval continuations, tool-only turns, incognito, research spin-offs.
+- No word lists: no text ever skips or boosts recall. Skipped only for slash commands, approval continuations, tool-only turns, Nobody mode, research spin-offs.
 - Stale (old auto-saved, rarely sent): lower rank.
-- Shown / used: each turn records which memories, wiki sections, related pages, how-to lines, entities and always-on rule lines were sent (not the skills index) and which the agent used (opened, or cited the exact handle: `[m:id]`, `[[Page#Heading]]`, entity or skill link, tool argument equal to id / name). Incognito records nothing.
+- Shown / used: each turn records which memories, wiki sections, related pages, how-to lines, entities and always-on rule lines were sent (not the skills index) and which the agent used (opened, or cited the exact handle: `[m:id]`, `[[Page#Heading]]`, entity or skill link, tool argument equal to id / name). Nobody mode records nothing.
 - Per-user switches: include in context (Memory window header), Auto-extract memories (Settings > Memory & Skills).
 
 ### Always on: Rules page and user page
@@ -150,7 +150,7 @@ Memories: one-line atoms (fact, pref, rule, target) the AI captures and folds in
   - Your user page, `Profile/<your name>.md` (`Profile/Me.md` without a login): who you are; its `summary` is "About the user".
   - A project's page, `<Category>/<Project>/<Project>.md`, made with the project (`## Goals`, `## Rules`, `## Preferences`, `## Notes`, `## Related`; history in `Log.md` beside it) and moved with its folder; its `## Rules` / `## Preferences` hold project rules and preferences. New pages about a project go in its folder; other new pages go in their area's folder next to the nearest subject page, or `Knowledge/`.
 - Every chat starts with the Rules page's rules and preferences (and the `When using` sections of the tools offered), then, in a project chat, that project page's. The AI is told: rules first, then preferences; narrower (tool, folder, project) before wider; newer before older. Nothing else is always on; the Rules page is never a wiki recall hit.
-- Size: aim for about 2.5k characters of always-on rules and preferences, a rule of thumb, not a limit (Memory window shows "Always on: n characters, aim for about 2.5k"). Nothing is ever refused or cut: over it, the AI's write still saves and it is told to consolidate (merge overlapping lines, move rarely needed ones to `## Preferences on request` or a `When using` / `In` section), your own additions show a note, and a System status notification says "Rules and preferences are n chars; aim for about 2.5k" once each time the set goes over (opens the Rules page). While it is over, Tidy works through the lines itself in small batches: lines about one project go to its page, lines for one kind of task to `## Preferences on request`, lines for one tool or folder to their section, plain facts to the wiki; then it merges lines that repeat each other and shortens wordy ones (checked that nothing is lost). Rules about safety, money, privacy or sending stay always on, and lines you had to correct Outis for are never moved. Undo per change is in Activity; an undone line is left alone from then on.
+- Size: aim for about 2.5k characters of always-on rules and preferences, a rule of thumb, not a limit (Memory window shows "Always on: n characters, aim for about 2.5k"). Nothing is ever refused or cut: over it, the AI's write still saves and it is told to consolidate (merge overlapping lines, move rarely needed ones to `## Preferences on request` or a `When using` / `In` section), your own additions show a note, and a System status notification says "Rules and preferences are n chars; aim for about 2.5k" once each time the set goes over (opens the Rules page). While it is over, Tidy works through the lines itself in small batches: lines about one project go to its page, lines for one kind of task to `## Preferences on request`, lines for one tool or folder to their section, plain facts to the wiki; then it merges lines that repeat each other and shortens wordy ones (checked that nothing is lost). Still over, it sorts the lines once more, stricter: only what nearly every chat needs stays always on, the rest goes to `## Preferences on request`. Rules about safety, money, privacy or sending stay always on, and lines you had to correct Outis for are never moved. Undo per change is in Activity; an undone line is left alone from then on.
 - Memory window: everything captured in one list, grouped Rules / Preferences / Facts / Targets, each saying where it lives now (Rules page, a project, folded into a page, or waiting); Unfiled shows only what is not on a page yet. Make rule / Make preference moves a line between the sections (page history keeps the old version).
 - Lifting ([[Manual/Organise]]) learns preferences, never rules: it asks you (Needs you) before turning a preference you corrected the AI on in 2+ chats into a rule, a rule you keep overriding into a preference, a line set in 2+ projects into a global one, or when two lines contradict (the replaced one is kept as "was ... until <date>").
 - Only trusted text is sent: after the agent changes one of these pages having read outside content, the last trusted version is sent until you mark the change trusted in Trust. A rule memory from outside content stays a memory (never always on) until trusted.
@@ -160,11 +160,11 @@ Memories: one-line atoms (fact, pref, rule, target) the AI captures and folds in
 ## Automations
 
 - `consolidate_memory`: [[Manual/Reference/Automations built-ins#consolidate_memory]]
-- `memory_extract`: holder of the auto-extraction runs above (does nothing itself; ships paused): [[Manual/Reference/Automations built-ins#memory_extract]]
+- `memory_extract`: the auto-extraction runs above, in Activity (not in the Automations list): [[Manual/Reference/Automations built-ins#memory_extract]]
 
 ### Memory: Dedupe and Memory Tidy
 
-- Seeded "Memory: Dedupe" runs `consolidate_memory` (merge duplicates) after every 5 memories added. "Memory Tidy" (`memory_tidy`) is the Tidy button's run (no schedule; you may give it one). Manage in [[Manual/Automations and wizards]].
+- Seeded "Memory: Dedupe" runs `consolidate_memory` (merge duplicates) after every 5 memories added. "Memory Tidy" (`memory_tidy`) is the Tidy button's run (Activity). Long memories are shortened every night by "Organise: Cards". Manage in [[Manual/Automations and wizards]].
 
 ## Tips & limits
 

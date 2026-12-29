@@ -90,14 +90,16 @@ class ComposerApi(private val c: AppContainer) {
 
     // ── plan state ──────────────────────────────────────────────────
 
-    /** `GET /api/plans/state?session_id=` → `{session_id, state}` (auto when none stored); null for an unknown value. */
-    suspend fun planState(sessionId: String): PlanState? =
-        PlanState.fromWire(api.get("/api/plans/state", mapOf("session_id" to sessionId)).jsonElement().obj()?.str("state"))
+    /** `GET /api/plans/state?session_id=`: the chat's type; "" = what a new chat starts with. */
+    suspend fun planState(sessionId: String): ChatTypeView? =
+        ChatTypeView.from(api.get("/api/plans/state", mapOf("session_id" to sessionId)).jsonElement().obj())
 
-    /** `PUT /api/plans/state` `{session_id, state}`: the user's choice for the chat (400 unknown state, 404 unknown chat). */
-    suspend fun setPlanState(sessionId: String, state: PlanState) {
-        api.putJson("/api/plans/state", buildJsonObject { put("session_id", sessionId); put("state", state.wire) })
-    }
+    /** `PUT /api/plans/state`: the user's choice for the chat; [approval] only when picked here. */
+    suspend fun setPlanState(sessionId: String, state: PlanState, approval: String? = null): ChatTypeView? =
+        ChatTypeView.from(api.putJson("/api/plans/state", buildJsonObject {
+            put("session_id", sessionId); put("state", state.wire)
+            if (approval != null) put("approval", approval)
+        }).jsonElement().obj())
 
     /** `POST /api/personas/handoff/{sid}/{marker_id}/undo` (src/chat/routes/presets.py:370). */
     suspend fun undoSwitch(sessionId: String, markerId: String) { endpoints.undoHandoff(sessionId, markerId) }

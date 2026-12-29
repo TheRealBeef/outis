@@ -58,6 +58,7 @@ _SERVER_OWNED_METADATA_KEYS = (
     "prompt_manifest",
     NINFER_WIRE_KEY,
     "step_context",
+    "helpers_taken",
 )
 
 

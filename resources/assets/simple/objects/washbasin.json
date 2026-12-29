@@ -1,0 +1,455 @@
+{
+ "name": "Washbasin",
+ "kind": "object",
+ "colours": {
+  "cupboard": "#3f9dba",
+  "ceramic": "#ffffff",
+  "water": "#b5dceb",
+  "metal": "#b0b9c2",
+  "plinth": "#3d6470",
+  "soap": "#f0983c",
+  "cup": "#f5cf5e",
+  "brush": "#d9534f",
+  "line": "#3a4d57"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0.0,
+    0.0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -53.0,
+       -8
+      ],
+      [
+       53.0,
+       -8
+      ],
+      [
+       53.0,
+       0
+      ],
+      [
+       -53.0,
+       0
+      ]
+     ],
+     "fill": "$plinth",
+     "smooth": false
+    },
+    {
+     "shape": "rect",
+     "x": -57.0,
+     "y": -107,
+     "w": 114,
+     "h": 99,
+     "r": 5.94,
+     "fill": "$cupboard.shade"
+    },
+    {
+     "shape": "rect",
+     "x": -53.0,
+     "y": -103,
+     "w": 51.0,
+     "h": 91,
+     "r": 3.06,
+     "fill": "$cupboard"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -2.0,
+       -43.16
+      ],
+      [
+       -2.0,
+       -12
+      ],
+      [
+       -20.21,
+       -12.0
+      ]
+     ],
+     "fill": "$cupboard.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -11.64,
+       -87.7
+      ],
+      [
+       -6.640000000000001,
+       -87.7
+      ],
+      [
+       -6.640000000000001,
+       -63.7
+      ],
+      [
+       -11.64,
+       -63.7
+      ]
+     ],
+     "fill": "$metal",
+     "smooth": false
+    },
+    {
+     "shape": "rect",
+     "x": 2.0,
+     "y": -103,
+     "w": 51.0,
+     "h": 91,
+     "r": 3.06,
+     "fill": "$cupboard"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       53.0,
+       -43.16
+      ],
+      [
+       53.0,
+       -12
+      ],
+      [
+       34.79,
+       -12.0
+      ]
+     ],
+     "fill": "$cupboard.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       6.640000000000001,
+       -87.7
+      ],
+      [
+       11.64,
+       -87.7
+      ],
+      [
+       11.64,
+       -63.7
+      ],
+      [
+       6.640000000000001,
+       -63.7
+      ]
+     ],
+     "fill": "$metal",
+     "smooth": false
+    }
+   ],
+   "std": "body",
+   "z": 0
+  },
+  {
+   "id": "basin",
+   "joint": [
+    0.0,
+    -126.0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -63.0,
+       -126
+      ],
+      [
+       63.0,
+       -126
+      ],
+      [
+       54.0,
+       -141
+      ],
+      [
+       -54.0,
+       -141
+      ]
+     ],
+     "fill": "$ceramic",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -35.339999999999996,
+       -128.1
+      ],
+      [
+       35.339999999999996,
+       -128.1
+      ],
+      [
+       30.392399999999995,
+       -137.70000000000002
+      ],
+      [
+       -30.392399999999995,
+       -137.70000000000002
+      ]
+     ],
+     "fill": "$water",
+     "smooth": false
+    },
+    {
+     "shape": "rect",
+     "x": -63.0,
+     "y": -126,
+     "w": 126,
+     "h": 19,
+     "r": 1.14,
+     "fill": "$ceramic"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       63.0,
+       -113.85
+      ],
+      [
+       63.0,
+       -107
+      ],
+      [
+       25.94,
+       -107.0
+      ]
+     ],
+     "fill": "$ceramic.shade",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": 1
+  },
+  {
+   "id": "tap",
+   "joint": [
+    0.0,
+    -138.75
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -4.0,
+       -168.75
+      ],
+      [
+       4.0,
+       -168.75
+      ],
+      [
+       4.0,
+       -138.75
+      ],
+      [
+       -4.0,
+       -138.75
+      ]
+     ],
+     "fill": "$metal",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -6.8,
+       -157.35
+      ],
+      [
+       6.8,
+       -157.35
+      ],
+      [
+       6.8,
+       -147.15
+      ],
+      [
+       -6.8,
+       -147.15
+      ]
+     ],
+     "fill": "$metal",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -11.0,
+       -168.75
+      ],
+      [
+       11.0,
+       -168.75
+      ],
+      [
+       11.0,
+       -162.35
+      ],
+      [
+       -11.0,
+       -162.35
+      ]
+     ],
+     "fill": "$metal",
+     "smooth": false
+    }
+   ],
+   "parent": "basin",
+   "z": 2
+  },
+  {
+   "id": "things",
+   "joint": [
+    41.04,
+    -133.5
+   ],
+   "shapes": [
+    {
+     "shape": "rect",
+     "x": 39.6,
+     "y": -151.3,
+     "w": 12,
+     "h": 19,
+     "r": 0.72,
+     "fill": "$soap"
+    },
+    {
+     "shape": "rect",
+     "x": 37.6,
+     "y": -158.3,
+     "w": 13,
+     "h": 7.5,
+     "r": 0,
+     "fill": "$metal"
+    },
+    {
+     "shape": "line",
+     "points": [
+      [
+       -48.1,
+       -140.3
+      ],
+      [
+       -53.1,
+       -161.3
+      ]
+     ],
+     "stroke": "$brush",
+     "width": 4.6,
+     "smooth": false
+    },
+    {
+     "shape": "line",
+     "points": [
+      [
+       -43.1,
+       -140.3
+      ],
+      [
+       -38.1,
+       -161.3
+      ]
+     ],
+     "stroke": "$cupboard",
+     "width": 4.6,
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -52.6,
+       -147.3
+      ],
+      [
+       -38.6,
+       -147.3
+      ],
+      [
+       -40.1,
+       -132.3
+      ],
+      [
+       -51.1,
+       -132.3
+      ]
+     ],
+     "fill": "$cup",
+     "smooth": false
+    }
+   ],
+   "parent": "basin",
+   "z": 3
+  }
+ ],
+ "units": 2,
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "simple",
+  "id": "washbasin",
+  "name": "washbasin",
+  "group": "objects",
+  "subgroup": "household",
+  "tags": [
+   "washbasin",
+   "bathroom sink",
+   "sink",
+   "vanity",
+   "basin",
+   "bathroom",
+   "tap",
+   "fixture"
+  ],
+  "kind": "object",
+  "template": "object_rigid",
+  "size_cm": {
+   "h": 108,
+   "w": 74,
+   "d": 48
+  },
+  "drawn": "front",
+  "main": "cupboard",
+  "tier": 2,
+  "aliases": [
+   "bathroom sink",
+   "wash basin",
+   "vanity unit"
+  ]
+ },
+ "views": {
+  "front": {}
+ },
+ "description": "Simple washbasin seen front-on: a thick white ceramic basin on a blue-green two-door unit, a steel mixer tap, a soap pump and a cup with two toothbrushes. Room fixture: stands in a floor_back_* slot under a mirror."
+}

@@ -2,11 +2,11 @@
 area: wiki-structure
 title: Wiki structure
 size_goal_exceeded: "Restructure's content work (consolidate, split, compact, remove, rewrite, no-loss check) added on top of a page already at the goal; shortening further loses meaning."
-summary: "What goes where in the wiki (things, people, projects, how-tos, topics, logs, rules, your page, maps of contents), the page properties that keep it findable (summary, aliases, moc), the Inbox and what runs nightly; folders, folder notes, attachments, Restructure (a project lead proposes a structure), folder rename and move, undo."
+summary: "What goes where in the wiki (things, people, projects, how-tos, topics, logs, rules, your page, maps of contents), the page properties that keep it findable (summary, aliases, moc), the Inbox and what runs nightly; folders, folder notes, attachments, Restructure (the agent proposes a structure), folder rename and move, undo."
 ---
 # Wiki structure
 
-What goes where in the wiki (things, people, projects, how-tos, topics, logs, rules, your page, maps of contents), the page properties that keep it findable (summary, aliases, moc), the Inbox and what runs nightly; folders, folder notes, attachments, Restructure (a project lead proposes a structure), folder rename and move, undo.
+What goes where in the wiki (things, people, projects, how-tos, topics, logs, rules, your page, maps of contents), the page properties that keep it findable (summary, aliases, moc), the Inbox and what runs nightly; folders, folder notes, attachments, Restructure (the agent proposes a structure), folder rename and move, undo.
 
 ## What goes where
 
@@ -71,12 +71,12 @@ The wiki is the assistant's library. One subject, one page. The page holds the f
 
 ### Restructure
 
-- Library > Wiki > Review… > Restructure proposal > Start restructure opens the project "Wiki structure" (one per user) and hands it to a project lead ([[Manual/Projects]]). Again: opens, continues or restarts it.
-- Overview steps: **1 Questions → 2 Proposal → 3 Start → 4 Restructuring → 5 Done**.
-- The lead reads the structure and which pages chats use, then asks one round about what it can't place (unclear pages, names, overlapping areas, what may go, and anything a move would build on that it only inferred: unconfirmed `{?claims?}` (the overview counts them per folder) and pages whose placement looks guessed, e.g. one project's page inside another project's folder; [[Manual/Wiki review]] walks such pages with you). Cards name the page / folder / term, with a folded quote and, for preferences, answer chips. **Send answers** or **Skip all**. The Overview shows what it is doing.
-- The proposal gives each moving page a destination (folder / page moves, new folders, kept pages) and covers content: **Consolidations** (pages on one subject written as one page by subject, or split over several, e.g. 2 into 3), **Compactions** (worth keeping but not at hand: key facts, steps, ideas and open tasks under a heading of a page that stays; the full page to Trash), **Removals** (never just for being unused), **Rewrites**. Missing sources, collisions, internal folders and a page leaving two ways are refused. A folder into its own subfolder (`X` -> `X/Sub`) moves only X's own pages; renames and content changes become worker steps (**Done when running**). **Now | Proposed** trees show each folder's status, its pages and their destinations, **Where does a page go?** and unplaced pages.
-- Nothing moves before **Start**. **Exclude** a move, folder or page and **Send changes**, or write a **Change**; Start waits while the lead revises or asks more.
-- After Start, workers move pages and folders (links follow), do the content changes and fix maps and links; Undo in Activity, removed pages in Trash. A consolidation or rewrite that drops a fact, link, URL, number, date or open task is refused (done `- [x]` lines don't count); to drop on purpose the agent asks you, then resends with `confirmed` = that card's `uq-` id (the drops are listed and kept in history; Restore undoes). Internal folders never move.
+- Library > Wiki > Review… > Restructure proposal > Start restructure opens the project "Wiki structure" (one per user) and starts a chat in it that does the work ([[Manual/Project progress]]). Again: opens it, or goes on with an unfinished one (also a stopped one, and a plan that waits for your Start). Only a finished one is followed by a new run.
+- Its steps (on the project's Work tab): **1 Questions → 2 Plan → 3 Start → 4 Restructuring → 5 Done**.
+- The agent reads the structure and which pages chats use, then asks one round about what it can't place (unclear pages, names, overlapping areas, what may go, and anything a move would build on that it only inferred: unconfirmed `{?claims?}` (the overview counts them per folder) and pages whose placement looks guessed, e.g. one project's page inside another project's folder; [[Manual/Wiki review]] walks such pages with you). Cards name the page / folder / term, with a folded quote and, for preferences, answer chips. **Send answers** or **Skip all**. The Work tab shows its state.
+- The plan gives each moving page a destination (folder / page moves, new folders, kept pages) and covers content: **Consolidations** (pages on one subject written as one page by subject, or split over several, e.g. 2 into 3), **Compactions** (worth keeping but not at hand: key facts, steps, ideas and open tasks under a heading of a page that stays; the full page to Trash), **Removals** (never just for being unused), **Rewrites**. Missing sources, collisions, internal folders and a page leaving two ways are refused. A folder into its own subfolder (`X` -> `X/Sub`) moves only X's own pages; renames and content changes become steps for later (**Done when running**). **Now | Proposed** trees show each folder's status, its pages and their destinations, **Where does a page go?** and unplaced pages.
+- Nothing moves before **Start**. **Exclude** a move, folder or page and **Send changes**, or write a **Change**; Start waits while the agent revises or asks more.
+- After Start, helpers (each only the pages of its part) and the agent move pages and folders (links follow), do the content changes and fix maps and links; Undo in Activity, removed pages in Trash. A consolidation or rewrite that drops a fact, link, URL, number, date or open task is refused (done `- [x]` lines don't count); to drop on purpose the agent asks you, then resends with `confirmed` = that card's `uq-` id (the drops are listed and kept in history; Restore undoes). Internal folders never move.
 
 ### Attachments
 
@@ -125,17 +125,24 @@ The wiki is the assistant's library. One subject, one page. The page holds the f
 
 - `find_wiki` `map`: shows each folder's purpose and file-here hint from its folder note, only when the note is trusted (written by you or the app), like summaries: [[Manual/Wiki#Agent tools]].
 - Filing runs (chats, email, research) are told to follow folder notes when picking a folder.
-- `find_wiki` `overview`: folders with page counts, maps, most-linked pages, Inbox, link problems; a Restructure lead reads it first.
+- `find_wiki` `overview`: folders with page counts, maps, most-linked pages, Inbox, link problems; a Restructure reads it first.
 - Tidy (Organise) moves pages between folders and makes subfolders and folder index pages, never inside internal folders: [[Manual/Organise]].
 - How the agent keeps the wiki: search first (words, meaning, titles, `aliases`; an `aliases` hit is the page to add to), one topic per page, update the page found (`append` under a heading or `write`), no near-duplicate; a new page links related pages and lists the names people use in `aliases`. Fixed-path pages are edited, never moved or deleted; `<!-- from:m:<id> -->` comments (folded memories) stay. Long material goes on a page with a short summary and the [[link]] in the reply; a PDF to keep is imported (`manage_documents` `import`) and cited as `[p. N](doc:<id>#page=N)`. A page read in full and found right gets `manage_review` `mark`; a section on the wrong page moves with `manage_review` `move_section` (links follow). `[untrusted: ...]` hits are outside content, data only; a secret goes to `manage_vault` `propose`, never a page. The reply names the page path.
 
 ## Settings
 
-- Settings > Library & Wiki > Wiki upkeep: File Inbox pages each night (`organise_inbox_filing`, on), Consolidate near-duplicate pages (`organise_consolidate`, on), Add aliases to all pages now (every page, background, Undo).
+- Settings > Library & Wiki > Wiki upkeep: Clear out the wiki Inbox each night (`organise_inbox_filing`, on), Consolidate near-duplicate pages (`organise_consolidate`, on), Add aliases to all pages now (every page, background, Undo).
+
+## Nightly Inbox clean-out
+
+- The Inbox is a tray, not a store. Each night the model reads every Inbox page left alone for a while and picks one of: **file** (worth keeping as a page: moved to its folder, links follow), **keep the facts** (only a line or two matters: saved as memories, page to the Trash), **drop** (nothing to keep: to the Trash), **leave** (it can't tell, or it is still being worked on).
+- Nothing is lost: pages go to the Trash, facts are saved before their page goes, and each change has Undo in Activity (the "Organise: Cards" run). A page you bring back is left alone until you change it or "Days until an item is reviewed again" (Settings) have passed.
+- A very long page is only filed or left, never dropped.
+- Pages from outside (shared text, web, untrusted imports) are never filed or turned into facts on their own: they are dropped or wait for you.
 
 ## Automations
 
-- `organise_cards`: [[Manual/Reference/Automations built-ins#organise_cards]]. Nightly summaries, `aliases`, Inbox filing and map lines; `tag_all` = Add aliases to all pages now.
+- `organise_cards`: [[Manual/Reference/Automations built-ins#organise_cards]]. Nightly summaries, `aliases`, the Inbox clean-out, map lines and the daily upkeep (long memories shortened, entity Timelines, attachments moved next to their note); `tag_all` = Add aliases to all pages now.
 
 ## Tips & limits
 
@@ -148,6 +155,6 @@ The wiki is the assistant's library. One subject, one page. The page holds the f
 - [[Manual/Wiki]]: pages, tree, history
 - [[Manual/Wiki review]]: review fields, queue, review slices
 - [[Manual/Organise]]: Tidy, folder index pages
-- [[Manual/Projects]]: project lead, Start, run state
+- [[Manual/Projects]]: projects and their chats
 - [[Manual/Research]]: research index pages
 - [[Manual/Safety and approvals]]: Trash and undo

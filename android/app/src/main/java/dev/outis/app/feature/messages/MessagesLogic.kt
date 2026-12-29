@@ -30,9 +30,9 @@ object MessagesLogic {
      * Plain text for a list row, as the web's (automations/util.js `plainText`): markdown marks, code blocks and
      * table rules dropped, cells spaced, lines kept apart by " · " (the server's `summary_text` reading otherwise).
      */
-    fun preview(body: String, maxChars: Int = PREVIEW_CHARS): String {
+    fun preview(body: String, maxChars: Int = PREVIEW_CHARS, maxLines: Int = PREVIEW_LINES): String {
         val clean = TABLE_RULE.replace(FENCE.replace(body, " "), " ").replace('|', ' ')
-        return NotifyText.summary(clean, maxChars = maxChars, maxLines = PREVIEW_LINES).split('\n')
+        return NotifyText.summary(clean, maxChars = maxChars, maxLines = maxLines).split('\n')
             .map { it.removePrefix("- ").trim() }.filter { it.isNotEmpty() }.joinToString(" \u00b7 ")
     }
 

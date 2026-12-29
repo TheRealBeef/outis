@@ -435,7 +435,7 @@ export function controlsHTML({ color, brushSize, wandTolerance }) {
       </div>
       <hr class="ge-section-divider" id="ge-inpaint-postedge-divider" style="margin-top:14px;" />
       <div class="ge-section-title ge-section-title-with-help" id="ge-inpaint-postedge-title"><span>POSTPROCESS</span><span class="ge-section-help" tabindex="0" role="img" aria-label="What this does" title="Live edge trimming for the last Inpaint Result layer. Edge feather softens the alpha boundary; Edge stroke expands (+) or contracts (−) the visible edge into the AI buffer that was generated around your brush.">?</span></div>
-      <p class="ge-section-hint" id="ge-inpaint-postedge-hint" style="margin-top:0;opacity:0.45;">
+      <p class="ge-section-hint" id="ge-inpaint-postedge-hint" style="margin-top:0;opacity:max(0.45, var(--dim-min));">
         Available after Generate.
       </p>
       <div class="ge-control-row ge-eraser-row" id="ge-inpaint-postfeather-row" style="display:none;">
@@ -560,7 +560,7 @@ export function controlsHTML({ color, brushSize, wandTolerance }) {
       </div>
     </div>
     <div class="ge-import-section" id="ge-import-section" style="display:none;">
-      <p style="font-size:calc(10px * var(--font-scale));opacity:0.5;margin:0 0 6px;">Import an image as a new layer. Drag to position it.</p>
+      <p style="font-size:calc(10px * var(--font-scale));opacity:max(0.5, var(--dim-min));margin:0 0 6px;">Import an image as a new layer. Drag to position it.</p>
       <div class="ge-control-row ge-actions">
         <button class="ge-btn" id="ge-import-file">File</button>
         <button class="ge-btn" id="ge-import-paste">Clipboard</button>
@@ -576,7 +576,7 @@ export function controlsHTML({ color, brushSize, wandTolerance }) {
         </select>
       </div>
       <div class="ge-control-row">
-        <label style="font-size:var(--text-xs);opacity:0.6;">Prompt (only used if Seam fix &gt; 0)</label>
+        <label style="font-size:var(--text-xs);opacity:max(0.6, var(--dim-min));">Prompt (only used if Seam fix &gt; 0)</label>
       </div>
       <input type="text" class="ge-inpaint-prompt" id="ge-harmonize-prompt" placeholder="photorealistic, natural lighting, seamless blend..." />
       <div class="ge-control-row ge-eraser-row">
@@ -594,7 +594,7 @@ export function controlsHTML({ color, brushSize, wandTolerance }) {
       </div>
     </div>
     <div class="ge-style-section" id="ge-style-section" style="display:none;">
-      <p style="font-size:calc(10px * var(--font-scale));opacity:0.5;margin:0 0 6px;">Apply an art style to the image using img2img. Requires a running diffusion model.</p>
+      <p style="font-size:calc(10px * var(--font-scale));opacity:max(0.5, var(--dim-min));margin:0 0 6px;">Apply an art style to the image using img2img. Requires a running diffusion model.</p>
       <div class="ge-control-row ge-tool-model-row">
         <label>Model</label>
         <select class="ge-tool-model" data-ge-tool-model="style" title="Model for Style transfer">
@@ -602,11 +602,11 @@ export function controlsHTML({ color, brushSize, wandTolerance }) {
         </select>
       </div>
       <div class="ge-control-row">
-        <label style="font-size:var(--text-xs);opacity:0.6;">Style prompt</label>
+        <label style="font-size:var(--text-xs);opacity:max(0.6, var(--dim-min));">Style prompt</label>
       </div>
       <input type="text" class="ge-inpaint-prompt" id="ge-style-prompt" placeholder="oil painting, impressionist, Van Gogh..." />
       <div class="ge-control-row">
-        <label style="font-size:var(--text-xs);opacity:0.6;">Strength <span id="ge-style-strength-label">0.55</span></label>
+        <label style="font-size:var(--text-xs);opacity:max(0.6, var(--dim-min));">Strength <span id="ge-style-strength-label">0.55</span></label>
         <input type="range" id="ge-style-strength" min="10" max="90" value="55" style="flex:1;" />
       </div>
       <div class="ge-control-row ge-actions" style="margin-top:4px;">

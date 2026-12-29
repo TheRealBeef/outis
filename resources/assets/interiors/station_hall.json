@@ -1,0 +1,84 @@
+{
+ "id": "station_hall",
+ "name": "Station hall",
+ "about": "the hall of a small-town railway station: the arch to platform 1 in the middle of the back wall, the ticket office with a clock over it on the left, the departure board over a ticket machine on the right, waiting benches on both sides of the way to the platform, an arched window in the left wall, the entrance doors in the right wall, luggage and a plant near the front",
+ "size": {
+  "kind": "station_hall",
+  "width": 13,
+  "height": 4.8,
+  "depth": 8.5
+ },
+ "walls": {
+  "material": "paint",
+  "colour": "#e6d3a3"
+ },
+ "floor": {
+  "material": "stone",
+  "colour": "grey"
+ },
+ "ceiling": {
+  "colour": "white"
+ },
+ "slots": {
+  "wall_left": {
+   "item": "wall_clock",
+   "size_cm": 105,
+   "mount_cm": 310
+  },
+  "wall_centre": {
+   "item": "platform_gate"
+  },
+  "wall_right": {
+   "item": "departure_board",
+   "mount_cm": 235,
+   "shift_cm": [
+    -20,
+    0
+   ]
+  },
+  "side_left": {
+   "item": "arched_window"
+  },
+  "side_right": {
+   "item": "entrance_doors"
+  },
+  "floor_back_left": {
+   "item": "ticket_window"
+  },
+  "floor_back_right": {
+   "item": "ticket_machine",
+   "shift_cm": [
+    -120,
+    0
+   ]
+  },
+  "floor_middle_left": {
+   "item": "waiting_bench",
+   "shift_cm": [
+    4,
+    110
+   ]
+  },
+  "floor_middle_right": {
+   "item": "waiting_bench",
+   "shift_cm": [
+    41,
+    -100
+   ]
+  },
+  "floor_front_left": {
+   "item": "luggage",
+   "shift_cm": [
+    -62,
+    0
+   ]
+  },
+  "floor_front_right": {
+   "item": "snake_plant",
+   "shift_cm": [
+    45,
+    0
+   ]
+  }
+ }
+}

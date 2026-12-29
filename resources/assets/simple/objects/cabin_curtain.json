@@ -1,0 +1,486 @@
+{
+ "name": "Cabin curtain",
+ "kind": "object",
+ "colours": {
+  "cloth": "#3a62c4",
+  "frame": "#e8edf2",
+  "steel": "#b7c1cb",
+  "deep": "#657281",
+  "tie": "#ffc83d",
+  "metal": "#85919d",
+  "line": "#2c3f70"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0.0,
+    0.0
+   ],
+   "shapes": [
+    {
+     "shape": "rect",
+     "x": -70.0,
+     "y": -298,
+     "w": 140,
+     "h": 298,
+     "r": 8.4,
+     "fill": "$frame"
+    },
+    {
+     "shape": "rect",
+     "x": -59.0,
+     "y": -287,
+     "w": 118,
+     "h": 287,
+     "r": 0,
+     "fill": "$deep"
+    },
+    {
+     "shape": "rect",
+     "x": -9.799999999999997,
+     "y": -263,
+     "w": 66.8,
+     "h": 50,
+     "r": 3.0,
+     "fill": "$steel"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       57.0,
+       -230.47
+      ],
+      [
+       57.0,
+       -213
+      ],
+      [
+       34.22,
+       -213.0
+      ]
+     ],
+     "fill": "$steel.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": 12.98,
+     "y": -255,
+     "w": 28.32,
+     "h": 8,
+     "r": 0,
+     "fill": "$metal",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -9.799999999999997,
+     "y": -207,
+     "w": 66.8,
+     "h": 50,
+     "r": 3.0,
+     "fill": "$steel"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       57.0,
+       -174.47
+      ],
+      [
+       57.0,
+       -157
+      ],
+      [
+       34.22,
+       -157.0
+      ]
+     ],
+     "fill": "$steel.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": 12.98,
+     "y": -199,
+     "w": 28.32,
+     "h": 8,
+     "r": 0,
+     "fill": "$metal",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -9.799999999999997,
+     "y": -151,
+     "w": 66.8,
+     "h": 50,
+     "r": 3.0,
+     "fill": "$steel"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       57.0,
+       -118.47
+      ],
+      [
+       57.0,
+       -101
+      ],
+      [
+       34.22,
+       -101.0
+      ]
+     ],
+     "fill": "$steel.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": 12.98,
+     "y": -143,
+     "w": 28.32,
+     "h": 8,
+     "r": 0,
+     "fill": "$metal",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -13.799999999999997,
+     "y": -95,
+     "w": 71.8,
+     "h": 9,
+     "r": 0.54,
+     "fill": "$frame"
+    },
+    {
+     "shape": "rect",
+     "x": -9.799999999999997,
+     "y": -86,
+     "w": 66.8,
+     "h": 80,
+     "r": 4.01,
+     "fill": "$steel"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       57.0,
+       -34.03
+      ],
+      [
+       57.0,
+       -6
+      ],
+      [
+       33.31,
+       -6.0
+      ]
+     ],
+     "fill": "$steel.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -59.0,
+     "y": -283,
+     "w": 118,
+     "h": 8,
+     "r": 0.48,
+     "fill": "$metal"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  },
+  {
+   "id": "cloth",
+   "joint": [
+    -59.0,
+    -287.0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -59.0,
+       -279
+      ],
+      [
+       1.0,
+       -279
+      ],
+      [
+       -5.0,
+       -186.696
+      ],
+      [
+       -27.799999999999997,
+       -125.16
+      ],
+      [
+       -7.399999999999999,
+       -10
+      ],
+      [
+       -13.850000000000001,
+       -3
+      ],
+      [
+       -20.299999999999997,
+       -10
+      ],
+      [
+       -26.75,
+       -3
+      ],
+      [
+       -33.2,
+       -10
+      ],
+      [
+       -39.65,
+       -3
+      ],
+      [
+       -46.1,
+       -10
+      ],
+      [
+       -52.55,
+       -3
+      ],
+      [
+       -59.0,
+       -10
+      ]
+     ],
+     "fill": "$cloth",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -50.75,
+       -275
+      ],
+      [
+       -45.5,
+       -275
+      ],
+      [
+       -47.07275,
+       -186.696
+      ],
+      [
+       -51.98,
+       -125.16
+      ],
+      [
+       -47.66,
+       -13
+      ],
+      [
+       -52.07,
+       -13
+      ],
+      [
+       -54.71,
+       -125.16
+      ],
+      [
+       -51.711125,
+       -186.696
+      ]
+     ],
+     "fill": "$cloth.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -35.75,
+       -275
+      ],
+      [
+       -30.5,
+       -275
+      ],
+      [
+       -33.82025,
+       -186.696
+      ],
+      [
+       -44.18,
+       -125.16
+      ],
+      [
+       -35.06,
+       -13
+      ],
+      [
+       -39.47,
+       -13
+      ],
+      [
+       -46.91,
+       -125.16
+      ],
+      [
+       -38.458625,
+       -186.696
+      ]
+     ],
+     "fill": "$cloth.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -20.75,
+       -275
+      ],
+      [
+       -15.5,
+       -275
+      ],
+      [
+       -20.567749999999997,
+       -186.696
+      ],
+      [
+       -36.379999999999995,
+       -125.16
+      ],
+      [
+       -22.46,
+       -13
+      ],
+      [
+       -26.870000000000005,
+       -13
+      ],
+      [
+       -39.11,
+       -125.16
+      ],
+      [
+       -25.206125,
+       -186.696
+      ]
+     ],
+     "fill": "$cloth.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -5.75,
+       -275
+      ],
+      [
+       -3.5,
+       -275
+      ],
+      [
+       -9.96575,
+       -186.696
+      ],
+      [
+       -30.58,
+       -125.16
+      ],
+      [
+       -9.86,
+       -13
+      ],
+      [
+       -14.270000000000003,
+       -13
+      ],
+      [
+       -31.31,
+       -125.16
+      ],
+      [
+       -11.953625000000002,
+       -186.696
+      ]
+     ],
+     "fill": "$cloth.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -60.0,
+     "y": -131.16,
+     "w": 36.2,
+     "h": 12,
+     "r": 0.72,
+     "fill": "$tie"
+    }
+   ],
+   "parent": "body",
+   "z": 1
+  }
+ ],
+ "units": 2,
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "simple",
+  "id": "cabin_curtain",
+  "name": "cabin curtain",
+  "group": "objects",
+  "subgroup": "household",
+  "tags": [
+   "cabin curtain",
+   "galley",
+   "galley curtain",
+   "doorway curtain",
+   "aisle curtain",
+   "doorway",
+   "fixture"
+  ],
+  "kind": "object",
+  "template": "object_rigid",
+  "size_cm": {
+   "h": 196,
+   "w": 92,
+   "d": 12
+  },
+  "drawn": "front",
+  "main": "cloth",
+  "tier": 2,
+  "aliases": [
+   "galley doorway",
+   "galley curtain"
+  ]
+ },
+ "views": {
+  "front": {}
+ },
+ "description": "Simple cabin doorway seen front-on: a pale frame, the steel galley lockers seen through it and a deep blue curtain drawn to one side. Room fixture: a walk-through doorway on a wall."
+}

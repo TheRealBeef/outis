@@ -1,0 +1,68 @@
+{
+ "id": "cave",
+ "name": "Cave",
+ "about": "a natural cave in a mountain: rough rock walls either side of the mouth with daylight outside, stalactites right across the roof, a camp fire in the middle between stalagmites and purple crystals, a cave painting on the left wall, a dark passage deeper in on the right, a boulder and a backpack",
+ "size": "cave",
+ "walls": {
+  "material": "paint",
+  "colour": "#857564"
+ },
+ "floor": {
+  "material": "stone",
+  "colour": "#7f7060"
+ },
+ "ceiling": {
+  "colour": "#5f5347"
+ },
+ "slots": {
+  "wall_left": {
+   "item": "cave_wall"
+  },
+  "wall_centre": {
+   "item": "cave_mouth",
+   "state": "day"
+  },
+  "wall_right": {
+   "item": "cave_wall",
+   "facing": "left"
+  },
+  "side_left": {
+   "item": "cave_painting"
+  },
+  "side_right": {
+   "item": "cave_mouth",
+   "state": "dark",
+   "shift_cm": [
+    0,
+    40
+   ]
+  },
+  "ceiling": {
+   "item": "stalactites"
+  },
+  "floor_middle_left": {
+   "item": "stalagmites"
+  },
+  "floor_middle_centre": {
+   "item": "campfire",
+   "state": "lit"
+  },
+  "floor_middle_right": {
+   "item": "crystal_cluster"
+  },
+  "floor_front_left": {
+   "item": "rock",
+   "shift_cm": [
+    -40,
+    0
+   ]
+  },
+  "floor_front_right": {
+   "item": "backpack",
+   "shift_cm": [
+    30,
+    0
+   ]
+  }
+ }
+}

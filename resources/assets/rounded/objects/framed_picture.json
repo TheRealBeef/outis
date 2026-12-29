@@ -1,0 +1,143 @@
+{
+ "name": "Framed picture",
+ "kind": "object",
+ "colours": {
+  "frame": "#c98a4b",
+  "mount": "#fff3dc",
+  "sky": "#9fd8ff",
+  "sun": "#ffd23f",
+  "far": "#7cc9a0",
+  "near": "#5cb85c",
+  "line": "#4a2f1c"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0.0,
+    0.0
+   ],
+   "shapes": [
+    {
+     "shape": "rect",
+     "x": -81.0,
+     "y": -116,
+     "w": 162,
+     "h": 116,
+     "r": 14.0,
+     "fill": "$frame"
+    },
+    {
+     "shape": "rect",
+     "x": -68.0,
+     "y": -103,
+     "w": 136,
+     "h": 90,
+     "r": 5,
+     "fill": "$mount"
+    },
+    {
+     "shape": "rect",
+     "x": -59.0,
+     "y": -94,
+     "w": 118,
+     "h": 72,
+     "r": 3,
+     "fill": "$sky"
+    },
+    {
+     "shape": "circle",
+     "cx": -23.6,
+     "cy": -69.52,
+     "r": 10.799999999999999,
+     "fill": "$sun",
+     "stroke": "none"
+    },
+    {
+     "shape": "path",
+     "d": "M -57.5 -23.5 L -57.5 -40.72 C -17.700000000000003 -46.48 0.0 -72.4 21.24000000000001 -69.52 C 37.75999999999999 -66.64 47.2 -53.67999999999999 57.5 -50.800000000000004 L 57.5 -23.5 Z",
+     "fill": "$far",
+     "stroke": "none"
+    },
+    {
+     "shape": "path",
+     "d": "M -57.5 -23.5 L -57.5 -39.28 C -23.6 -49.36 11.799999999999997 -36.4 57.5 -33.52 L 57.5 -23.5 Z",
+     "fill": "$near",
+     "stroke": "none"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  }
+ ],
+ "units": 2,
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "rounded",
+  "id": "framed_picture",
+  "name": "framed picture",
+  "group": "objects",
+  "subgroup": "household",
+  "tags": [
+   "framed picture",
+   "picture",
+   "painting",
+   "frame",
+   "landscape",
+   "wall art",
+   "decoration",
+   "fixture"
+  ],
+  "kind": "object",
+  "template": "object_rigid",
+  "size_cm": {
+   "h": 50,
+   "w": 70,
+   "d": 3
+  },
+  "drawn": "front",
+  "main": "frame",
+  "tier": 2,
+  "aliases": [
+   "painting",
+   "picture on the wall",
+   "wall art"
+  ],
+  "shadow": "none"
+ },
+ "views": {
+  "front": {}
+ },
+ "variants": {
+  "picture": {
+   "hills": {
+    "colours": {
+     "sky": "#9fd8ff",
+     "sun": "#ffd23f",
+     "far": "#7cc9a0",
+     "near": "#5cb85c"
+    }
+   },
+   "sunset": {
+    "colours": {
+     "sky": "#f7b27a",
+     "sun": "#f26b4a",
+     "far": "#a878b0",
+     "near": "#6b4f8f"
+    }
+   },
+   "mountains": {
+    "colours": {
+     "sky": "#cfe9f7",
+     "sun": "#ffe08a",
+     "far": "#5aa9d6",
+     "near": "#2f78b0"
+    }
+   }
+  }
+ },
+ "description": "Rounded framed picture seen front-on: a landscape (sky, sun, two hills) with a cream mount in a wooden frame; variant picture hills / sunset / mountains. Room fixture: hangs in a wall or side wall slot."
+}

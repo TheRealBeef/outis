@@ -1,6 +1,9 @@
 """The pages across all projects: Timeline, Ideas, Weekly review, and one project's Story. Owner-scoped.
 
-- ``GET /api/projects/timeline?weeks=&back=``; ``PATCH /api/projects/{pid}/log`` ``{line, text?, kind?, day?, to?, remove?}``
+- ``GET /api/projects/{pid}/page``: needs you, running, plans, next tasks, newest Log entries (``page.page``);
+  ``GET .../entries``: the whole Log.
+- ``GET /api/projects/{pid}/glance``: what the Overview shows beside the picture (``board.glance``).
+- ``GET /api/projects/timeline?weeks=&back=&one_off=``; ``PATCH /api/projects/{pid}/log`` ``{line, text?, kind?, day?, to?, remove?}``
   -> ``{project_id, line, undo}``; ``POST /api/projects/log/undo`` with that ``undo``.
 - ``GET /api/projects/ideas``; ``POST`` ``{text, topic?}``; ``POST .../ideas/place`` ``{from, key, topic}`` ("" = out);
   ``POST .../ideas/suggest`` (background, pings ``ideas``); ``POST .../ideas/{topic}/project`` ``{name, keys?}``.
@@ -17,7 +20,7 @@ from fastapi import APIRouter, HTTPException, Request
 
 from core.deps import owner_of
 from core.request_body import json_object
-from src.projects import ideas, log_book, nav, spot, story, store as projects
+from src.projects import board, ideas, log_book, nav, page, spot, story, store as projects
 from src.projects.routes import _as_user
 
 logger = logging.getLogger(__name__)
@@ -48,8 +51,20 @@ def setup_project_views_routes() -> APIRouter:
     router = APIRouter(prefix="/api/projects", tags=["projects"])
 
     @router.get("/timeline")
-    async def timeline(request: Request, weeks: int = 0, back: int = 0):
-        return await _run(log_book.timeline, owner_of(request, empty=""), weeks, back)
+    async def timeline(request: Request, weeks: int = 0, back: int = 0, one_off: bool = False):
+        return await _run(log_book.timeline, owner_of(request, empty=""), weeks, back, one_off=one_off)
+
+    @router.get("/{pid}/page")
+    async def project_page(request: Request, pid: str):
+        return await _run(page.page, owner_of(request, empty=""), pid)
+
+    @router.get("/{pid}/entries")
+    async def log_entries(request: Request, pid: str):
+        return await _run(page.entries, owner_of(request, empty=""), pid)
+
+    @router.get("/{pid}/glance")
+    async def glance(request: Request, pid: str):
+        return await _run(board.glance, owner_of(request, empty=""), pid)
 
     @router.patch("/{pid}/log")
     async def change_log(request: Request, pid: str):

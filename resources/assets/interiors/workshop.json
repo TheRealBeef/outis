@@ -1,0 +1,74 @@
+{
+ "id": "workshop",
+ "name": "Workshop",
+ "about": "a woodworking and repair workshop: a workbench under a tool board on the back wall, a storage rack left of it, a pillar drill and a window on the right, a garage door in the left wall, a shelf on the right wall, a table saw and a sawhorse on the floor, a strip light",
+ "size": "workshop",
+ "walls": {
+  "material": "brick",
+  "colour": "white"
+ },
+ "floor": {
+  "material": "stone",
+  "colour": "grey"
+ },
+ "ceiling": {
+  "colour": "white"
+ },
+ "slots": {
+  "wall_centre": {
+   "item": "tool_board"
+  },
+  "wall_right": {
+   "item": "window",
+   "mount_cm": 115,
+   "shift_cm": [
+    -33,
+    0
+   ]
+  },
+  "side_left": {
+   "item": "garage_door"
+  },
+  "side_right": {
+   "item": "wall_shelf"
+  },
+  "ceiling": {
+   "item": "strip_light",
+   "state": "on",
+   "shift_cm": [
+    0,
+    40
+   ]
+  },
+  "floor_back_left": {
+   "item": "storage_rack"
+  },
+  "floor_back_centre": {
+   "item": "workbench"
+  },
+  "floor_back_right": {
+   "item": "pillar_drill",
+   "shift_cm": [
+    48,
+    0
+   ]
+  },
+  "floor_middle_left": {
+   "item": "table_saw"
+  },
+  "floor_middle_right": {
+   "item": "sawhorse",
+   "shift_cm": [
+    10,
+    90
+   ]
+  },
+  "floor_front_right": {
+   "item": "toolbox",
+   "shift_cm": [
+    54,
+    0
+   ]
+  }
+ }
+}

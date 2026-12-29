@@ -2,7 +2,7 @@
 area: integrations
 title: Integrations and skills
 summary: "Outside services (API integrations, MCP tool servers, CalDAV, agent tokens), webhooks, API tokens, and skills: reusable procedures the agent follows, one hidden wiki page each."
-size_goal_exceeded: "MCP picture and rendered-page results (2026-12-21) joined a page already at the goal; every line holds a fact a shorter text would lose."
+size_goal_exceeded: "every line holds a fact a shorter text would lose."
 ---
 # Integrations and skills
 
@@ -40,6 +40,15 @@ Outside services (API integrations, MCP tool servers, CalDAV, agent tokens), web
 - Add… > Tool server (MCP) = set-up flow `mcp_server` (`/setup mcp`): Kind > Command or Address + Token > Review > Connect. Edit: Name, Transport, Command + Args + Env or URL + Headers. Save.
 - Server card: status, Authorize (OAuth), Reconnect, Enable/Disable, URL, Token (paste as is; sent as `Authorization: Bearer`, stored encrypted), Other headers (`Name: value` lines), Save and connect, per-tool checkboxes (untick = hidden from agent).
 - `npx` / `uvx` / `pipx` packages checked against OSV; a `MAL-` advisory blocks it.
+
+### Connect MCP servers to a chat
+
+- The agent sees one line per server (name, what it is for, number of tools) and connects one when a task needs it, or when it calls a tool it knows. The server then stays connected to that chat. Connecting only shows the tools: approvals and trust stay as they are.
+- `^` menu of the message box > Connections (Android: + > Connections): servers connected to this chat, servers the agent may connect, servers only you can connect. Switch on = connect. Switch off = the agent can't use it in this chat until you connect it again; this counts at once, also for helpers and a running answer.
+- Works before the first message of a new chat. A server that is down says "not reachable"; Try again reconnects it. A search field shows from 10 servers. Hidden when no server is set up; built-in servers aren't listed. Not in Nobody mode: no tools there, with the Web button on web only.
+- Settings > Integrations > the server > In chats: When needed (default), In every chat (tools listed from the start), Only when I connect it.
+- Ask and Plan: only tools that a trusted server marks read-only work; the menu shows how many. A refused call names the read-only ones. Your "ask" or "off" choice for a tool still holds.
+- Automations use the servers they name; a server set to "Only when I connect it" must be named.
 
 ### Trust MCP servers and integrations
 
@@ -109,7 +118,7 @@ Outside services (API integrations, MCP tool servers, CalDAV, agent tokens), web
 ## Agent tools
 
 - `manage_skills`: `list`, `search`, `view`, `view_ref` (sub-file or linked `[[page]]`) read; `add` (explicit name slug), `edit` (full rewrite), `patch` (exact text), `publish`, `delete` (`names` for many); `propose=true` on add / edit / patch / delete = draft card first (you asked to see it).
-- `manage_mcp`: `list`, `list_tools`, `add` (name, command, args, env), `delete`, `enable`, `disable`, `reconnect`.
+- `manage_mcp`: `list` (connected or not, error), `list_tools`, `add` (name, command, args, env), `delete`, `enable`, `disable`, `reconnect` (id or name). A server that is down when a chat starts is left out; ask the agent to retry it: it lists the tools found, callable from your next message.
 - `manage_webhooks`: `list`, `add` (name, url, events), `delete`, `enable`, `disable`. `manage_tokens`: `list`, `create` (name), `delete`.
 - `app_api`: `endpoints` (OpenAPI list, `filter`), `call` (method, path, body) on the UI's `/api` routes. Auth/user/admin/shell paths blocked. Not for chats or email accounts.
 - `api_call`: integration, method, path, body. Only registered integrations; trusted ones offered every turn.

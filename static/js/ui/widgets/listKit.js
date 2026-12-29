@@ -282,7 +282,7 @@ export function createListKit(host, spec = {}) {
       <div class="lk-head">
         <h3 class="lk-title"${idAttr('title')}></h3>
         <span class="lk-count memory-count"${idAttr('count')}></span>
-        <span class="lk-new-line" hidden><span class="lk-new-text"></span><span aria-hidden="true"> · </span><button type="button" class="lk-link lk-mark-seen">Mark all as read</button></span>
+        <span class="lk-new-line" hidden><span class="lk-new-text"></span><span aria-hidden="true"> · </span><button type="button" class="lk-link lk-mark-seen">Mark all read</button></span>
         <span class="lk-head-tail"></span>
       </div>
       <div class="lk-bar ${cls.bar || ''}"${idAttr('bar')}></div>
@@ -431,7 +431,7 @@ export function createListKit(host, spec = {}) {
     b.dataset.action = 'review';
     b.dataset.libKeep = '';
     if (spec.review.id) b.id = spec.review.id;
-    b.title = spec.review.title || 'Review: walk through these with a lead, one by one';
+    b.title = spec.review.title || 'Review: walk through these with the agent, one by one';
     b.innerHTML = `${ICON('circle-check', 12)}<span class="lk-maint-label">Review…</span>`;
     b.addEventListener('click', e => spec.review.run?.(e, kit));
     bar.appendChild(b);

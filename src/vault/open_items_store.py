@@ -115,6 +115,17 @@ def _who_matches(item: Dict[str, Any], who: str) -> bool:
     return want in names
 
 
+def _links_there(item: Dict[str, Any], by_line: Dict[int, Dict[str, Any]], targets: set) -> bool:
+    """The line, or one it sits under, links to one of ``targets``."""
+    seen = set()
+    while item and item["line"] not in seen:
+        if any(str(x).casefold() in targets for x in item.get("links") or []):
+            return True
+        seen.add(item["line"])
+        item = by_line.get(item.get("parent"))
+    return False
+
+
 def _parked_projects(owner) -> set:
     """Ids of the owner's archived / trashed projects (src/data/lifecycle.py)."""
     try:
@@ -131,15 +142,17 @@ def query(owner, *, type: Optional[str] = None, status: Optional[str] = "open", 
           dated: bool = False, limit: int = C.OPEN_ITEMS_QUERY_MAX) -> Dict[str, Any]:
     """Items matching every filter. ``before`` / ``after`` (YYYY-MM-DD, inclusive) match the due date, else
     the scheduled date; ``dated`` = only items with one. Rows newest-due first within no date last. ``open`` =
-    {type: open items of that folder / project}, whatever the other filters; ``pages`` = the project's pages."""
+    {type: open items of that folder / project}, whatever the other filters; ``pages`` = the project's pages.
+    A project's items = every item of its own pages + lines elsewhere that link to its page."""
     if type and type not in C.OPEN_ITEM_TYPES:
         raise oi.ItemError(f"type: one of {', '.join(C.OPEN_ITEM_TYPES)}.")
     if status and status not in C.OPEN_ITEM_STATUSES + ("all",):
         raise oi.ItemError(f"status: one of {', '.join(C.OPEN_ITEM_STATUSES)}, all.")
-    paths = None
+    paths, linking = None, {}
     if project:
         from src.vault import review
-        paths = set(review._project_paths(owner, str(project), review._rows(owner)))
+        own, linking = review.project_pages(owner, str(project), review._rows(owner))
+        paths = set(own)
     tasks = linked_tasks(owner)
     want_text = " ".join(str(text or "").split()).casefold()
     rows: List[Dict[str, Any]] = []
@@ -147,7 +160,7 @@ def query(owner, *, type: Optional[str] = None, status: Optional[str] = "open", 
     still_open = dict.fromkeys(C.OPEN_ITEM_TYPES, 0)
     parked = set() if project else _parked_projects(owner)
     for pid, path, title, fm, items in _page_rows(owner):
-        if paths is not None and path not in paths:
+        if paths is not None and path not in paths and path not in linking:
             continue
         if parked and str((fm or {}).get("project") or "").strip() in parked:
             continue
@@ -155,6 +168,8 @@ def query(owner, *, type: Optional[str] = None, status: Optional[str] = "open", 
             continue
         by_line = {it["line"]: it for it in items if it.get("form") != "fm"}
         for it in items:
+            if path in linking and not _links_there(it, by_line, linking[path]):
+                continue
             if it["status"] == "open":
                 still_open[it["type"]] += 1
             if type and it["type"] != type:

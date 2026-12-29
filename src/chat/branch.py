@@ -10,6 +10,7 @@ from datetime import datetime, timezone
 from typing import Any, Dict, List, Optional
 
 import core.database as _database
+from core import private_chats
 from core.models import ChatMessage
 from src.models.text_helpers import strip_think
 
@@ -92,6 +93,8 @@ def branch(manager, source_id: str, *, owner=None, message_id: Optional[str] = N
            anchor: str = "", users_after: Optional[int] = None,
            empty: bool = False) -> Dict[str, Any]:
     """Make branch chat. Caller checked owner. ``empty`` keeps no messages."""
+    if private_chats.has(source_id):
+        raise BranchError(private_chats.NO_COPY)
     try:
         source = manager.get_session(source_id)
     except KeyError:
@@ -155,6 +158,8 @@ def branch(manager, source_id: str, *, owner=None, message_id: Optional[str] = N
         link_summary_message(branch_sess, meta)
     from src.trust import chat_grants
     chat_grants.inherit(source_id, new_id, keep)
+    from src.mcp_host import chat_servers
+    chat_servers.inherit(source_id, new_id)
 
     try:
         from src.automations.event_bus import fire_event

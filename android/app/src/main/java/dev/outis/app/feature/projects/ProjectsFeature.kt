@@ -32,9 +32,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.SnackbarDuration
 import androidx.compose.material3.SnackbarHostState
-import androidx.compose.material3.SnackbarResult
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -52,18 +50,14 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.TextFieldValue
 import dev.outis.app.core.network.ApiException
-import dev.outis.app.core.network.SessionSummary
 import dev.outis.app.core.ui.AuthImage
 import dev.outis.app.core.ui.OutisIcons
 import dev.outis.app.core.ui.Space
-import dev.outis.app.core.ui.components.Badge
-import dev.outis.app.core.ui.components.BadgeTone
 import dev.outis.app.core.ui.components.Banner
 import dev.outis.app.core.ui.components.BannerTone
 import dev.outis.app.core.ui.components.EmptyState
 import dev.outis.app.core.ui.components.GhostButton
 import dev.outis.app.core.ui.components.ListRow
-import dev.outis.app.core.ui.components.OutisCard
 import dev.outis.app.core.ui.components.OutisDialog
 import dev.outis.app.core.ui.components.OutisIconButton
 import dev.outis.app.core.ui.components.OutisSheet
@@ -77,11 +71,7 @@ import dev.outis.app.core.ui.components.TabItem
 import dev.outis.app.core.ui.components.UnderlineTabs
 import dev.outis.app.core.ui.components.cardItems
 import dev.outis.app.core.ui.muted
-import dev.outis.app.feature.chat.MarkdownText
 import dev.outis.app.feature.chat.list.ChatListApi
-import dev.outis.app.feature.chat.list.ProjectLeadRow
-import dev.outis.app.feature.chat.list.ProjectRoles
-import dev.outis.app.feature.chat.list.RoleEntry
 import dev.outis.app.feature.gallery.ZoomImage
 import dev.outis.app.feature.shell.FeatureContext
 import dev.outis.app.feature.shell.FeatureEntry
@@ -119,7 +109,7 @@ private sealed interface PScreen {
     @Serializable
     data object List : PScreen
     @Serializable
-    data class Detail(val pid: String, val tab: Int = 0, val step: Int = 0, val run: String? = null) : PScreen
+    data class Detail(val pid: String, val tab: Int = 0, val inner: String = "") : PScreen
     @Serializable
     data class FileView(val pid: String, val file: ProjectFile, val readOnly: Boolean) : PScreen
     @Serializable
@@ -156,56 +146,50 @@ private fun ProjectsRoot(ctx: FeatureContext) {
     val rootScope = rememberCoroutineScope()
     val notice: (String) -> Unit = { snack.toast(rootScope, it) }
     states.SaveableStateProvider(stack.lastIndex) { when (val s = stack.last()) {
-        PScreen.List -> ProjectList(ctx, api, onOpen = { push(PScreen.Detail(it)) }, onPage = { push(PScreen.Page(it)) }, onBack = { ctx.onBack?.invoke() }, startNew = startNew)
+        PScreen.List -> ProjectList(ctx, api, onOpen = { push(PScreen.Detail(it)) }, onReview = { pid, tab -> push(PScreen.Detail(pid, tab)) }, onPage = { push(PScreen.Page(it)) }, onBack = { ctx.onBack?.invoke() }, startNew = startNew)
         is PScreen.Page -> ProjectPageScreen(ctx, s.key, onOpen = { pid, tab -> push(PScreen.Detail(pid, tab)) }, onBack = ::pop)
-        is PScreen.Detail -> ProjectDetail(ctx, api, s.pid, snack, initialTab = s.tab, initialStep = s.step, initialRun = s.run, onBack = ::pop, onFile = { f, ro -> push(PScreen.FileView(s.pid, f, ro)) }, onMain = { ro -> push(PScreen.Main(s.pid, ro)) })
+        is PScreen.Detail -> ProjectDetail(ctx, api, s.pid, snack, initialTab = s.tab, initialInner = s.inner, onBack = ::pop, onFile = { f, ro -> push(PScreen.FileView(s.pid, f, ro)) }, onMain = { ro -> push(PScreen.Main(s.pid, ro)) })
         is PScreen.FileView -> ProjectFileScreen(ctx, api, s.pid, s.file, s.readOnly, snack, notice, onBack = ::pop)
         is PScreen.Main -> ProjectPageEditScreen(api, s.pid, s.readOnly, snack, notice, onBack = ::pop)
     } }
 }
 
-/**
- * `ctx.arg` "pj-..." or "pj-.../<tab>": overview (also the old "main" / "lead": Needs you, notifications), files, chats.
- */
+/** `ctx.arg` "pj-..." or "pj-.../<tab or inner view>" (also the old plan, tasks, lead and log) -> (id, tab). */
 internal fun detailArg(arg0: String): Pair<String, Int> {
     val arg = arg0.substringBefore('?')
-    val pid = arg.substringBefore('/')
-    val tab = when (arg.substringAfter('/', "").substringBefore('/')) {
-        "plan" -> TAB_PLAN; "tasks" -> TAB_TASKS; "files" -> TAB_FILES; "chats" -> TAB_CHATS; "review" -> TAB_REVIEW; "story" -> TAB_STORY; else -> TAB_OVERVIEW
+    val tab = when (val k = arg.substringAfter('/', "").substringBefore('/')) {
+        "plan", "tasks", "lead", "lead-plan" -> TAB_WORK
+        "log" -> TAB_TIMELINE
+        else -> TAB_KEYS.indexOf(k).coerceAtLeast(TAB_OVERVIEW)
     }
-    return pid to tab
+    return arg.substringBefore('/') to tab
 }
 
-/** Plan step of "pj-.../plan/<n>" (strip link), 0 = none. */
-internal fun stepArg(arg: String): Int = arg.substringBefore('?').split('/').takeIf { it.getOrNull(1) == "plan" }?.getOrNull(2)?.toIntOrNull() ?: 0
+/** View inside the page that "pj-.../<key>" opens; "" = none. */
+internal fun innerArg(arg: String): String = arg.substringBefore('?').substringAfter('/', "").substringBefore('/').takeIf { it in INNER_KEYS }.orEmpty()
 
 internal const val TAB_OVERVIEW = 0
-internal const val TAB_PLAN = 1
+/** Own tasks, agent plans, the review or Restructure run, open items (ProjectWork.kt). */
+internal const val TAB_WORK = 1
 internal const val TAB_FILES = 2
 internal const val TAB_CHATS = 3
 /** Review projects only (wiki and list reviews): the walk. */
 internal const val TAB_REVIEW = 4
-/** The project's linked tasks, list or board (ProjectTasks.kt). */
-internal const val TAB_TASKS = 5
+/** The whole Log, then goals, deadlines and events. */
+internal const val TAB_TIMELINE = 5
 /** The project's story for a write-up (ProjectStory.kt). */
 internal const val TAB_STORY = 6
-internal val TAB_KEYS = listOf("overview", "plan", "files", "chats", "review", "tasks", "story")
+internal val TAB_KEYS = listOf("overview", "work", "files", "chats", "review", "timeline", "story")
 
 /** Tabs in screen order: Review after Overview for a wiki review project. */
-internal fun projectTabs(kind: String): List<Int> =
-    listOfNotNull(TAB_OVERVIEW, TAB_REVIEW.takeIf { kind in REVIEW_KINDS }, TAB_PLAN, TAB_TASKS, TAB_STORY.takeIf { kind !in REVIEW_KINDS }, TAB_FILES, TAB_CHATS)
+internal fun projectTabs(kind: String, paged: Boolean = true): List<Int> =
+    listOfNotNull(TAB_OVERVIEW, TAB_REVIEW.takeIf { kind in REVIEW_KINDS }, TAB_WORK, TAB_TIMELINE, TAB_STORY.takeIf { paged && kind !in REVIEW_KINDS }, TAB_FILES, TAB_CHATS)
 
 /** Project kinds with the Review tab: wiki and list reviews (src/constants.py REVIEW_PROJECT_KINDS). */
 internal val REVIEW_KINDS = setOf("wiki_review", "memory_review", "entity_review", "rules_review", "skill_review", "projects_review")
+internal const val STRUCTURE_KIND = "wiki_structure"
 
-private fun detailOf(arg: String): PScreen.Detail = detailArg(arg).let { (pid, tab) -> PScreen.Detail(pid, tab, stepArg(arg), runArg(arg)) }
-
-/** The lead run of "pj-.../<tab>?run=<rid>" (Needs you, notifications, the lead-chat strip); null = none. */
-internal fun runArg(arg: String): String? =
-    arg.substringAfter('?', "").split('&').firstOrNull { it.startsWith("run=") }?.removePrefix("run=")?.takeIf { it.isNotBlank() }
-
-/** [base] ("pj-.../overview") with the lead run [rid] (unchanged when blank). */
-internal fun withRun(base: String, rid: String?): String = if (rid.isNullOrBlank()) base else "$base?run=$rid"
+private fun detailOf(arg: String): PScreen.Detail = detailArg(arg).let { (pid, tab) -> PScreen.Detail(pid, tab, innerArg(arg)) }
 
 /** Projects whose name contains [q] (the web's nav search, projects/index.js:683-692; case-insensitive). */
 internal fun filterProjects(list: List<Project>, q: String): List<Project> {
@@ -214,7 +198,7 @@ internal fun filterProjects(list: List<Project>, q: String): List<Project> {
 }
 
 @Composable
-private fun ProjectList(ctx: FeatureContext, api: ProjectsApi, onOpen: (String) -> Unit, onPage: (String) -> Unit, onBack: () -> Unit, startNew: Boolean = false) {
+private fun ProjectList(ctx: FeatureContext, api: ProjectsApi, onOpen: (String) -> Unit, onReview: (String, Int) -> Unit, onPage: (String) -> Unit, onBack: () -> Unit, startNew: Boolean = false) {
     var query by rememberSaveable { mutableStateOf("") }
     var creating by rememberSaveable { mutableStateOf(false) }
     var reviewList by rememberSaveable { mutableStateOf<String?>(null) }
@@ -230,13 +214,14 @@ private fun ProjectList(ctx: FeatureContext, api: ProjectsApi, onOpen: (String) 
         sort = str("sort", "updated"), machine = str("machine"), size = str("size"), stale = boardPrefsStore.getBoolean("stale", false),
         waiting = boardPrefsStore.getBoolean("waiting", false),
         type = str("type"), category = str("category"), status = str("status", "open"), place = str("place"), tag = str("tag"),
-        group = str("group", "category"), layout = str("layout", "cards"), detail = str("detail", "simple"))) }
+        group = str("group", "category"), layout = str("layout", "cards"), detail = str("detail", "simple"),
+        pictures = boardPrefsStore.getBoolean("pictures", true))) }
     val expanded = remember { mutableStateListOf<String>() }
     fun setPrefs(p: BoardPrefs) {
         prefs = p
         boardPrefsStore.edit().putString("sort", p.sort).putString("machine", p.machine).putString("size", p.size).putBoolean("stale", p.stale).putBoolean("waiting", p.waiting)
             .putString("type", p.type).putString("category", p.category).putString("status", p.status).putString("place", p.place)
-            .putString("tag", p.tag).putString("group", p.group).putString("layout", p.layout).putString("detail", p.detail).apply()
+            .putString("tag", p.tag).putString("group", p.group).putString("layout", p.layout).putString("detail", p.detail).putBoolean("pictures", p.pictures).apply()
     }
     val navApi = remember { ProjectNavApi(ctx.container.api) }
     var views by remember { mutableStateOf<List<BoardView>>(emptyList()) }
@@ -273,7 +258,9 @@ private fun ProjectList(ctx: FeatureContext, api: ProjectsApi, onOpen: (String) 
             SearchField(query, { query = it }, Modifier.fillMaxWidth().padding(horizontal = Space.gutter, vertical = Space.sm), placeholder = "Search name, summary, tags")
             dev.outis.app.core.ui.components.PillRow { PROJECT_PAGES.forEach { (key, label, icon) -> dev.outis.app.core.ui.components.Pill(label, icon = icon, onClick = { onPage(key) }) } }
             LoadBox(lists.state, lists.refreshing, lists::refresh, "No projects yet. Start one with New project.", { it.second.projects.isEmpty() }) { (settings, board) ->
-                val split = ProjectNavLogic.split(board.projects, prefs, query)
+                val (once, lasting) = board.projects.partition { it.oneOff && it.status == "active" }
+                val split = ProjectNavLogic.split(lasting, prefs, query)
+                val oneOffs = ProjectNavLogic.sorted(once.filter { ProjectNavLogic.matches(it, query) }, prefs)
                 val shown = split.main
                 val done = split.done.orEmpty()
                 val archived = split.archived.orEmpty()
@@ -289,49 +276,57 @@ private fun ProjectList(ctx: FeatureContext, api: ProjectsApi, onOpen: (String) 
                         full = prefs.detail == "detailed" || p.id in expanded,
                         onExpand = if (prefs.detail == "detailed") null else ({ if (!expanded.remove(p.id)) expanded.add(p.id) }))
                 }
-                fun androidx.compose.foundation.lazy.LazyListScope.rows(of: List<BoardProject>, key: String, live: Boolean) = when (prefs.layout) {
-                    "list" -> items(of, key = { key + it.id }) { p -> ProjectListRow(p) { onOpen(p.id) } }
-                    "wall" -> item(key = "wall-$key") { ProjectWall(of) { onOpen(it) } }
-                    else -> items(of, key = { key + it.id }) { p -> card(p, live) }
-                }
-                LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = Space.lg)) {
-                    item {
-                        val s = settings
-                        Text(
-                            if (s.deleteDays > 0) "Projects are archived only by you (their files are kept first); archived ones move to the Trash ${s.deleteDays} days later."
-                            else "Projects are archived only by you (their files are kept first); archived ones are never deleted automatically.",
-                            Modifier.padding(horizontal = Space.gutter, vertical = Space.xs),
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.muted,
-                        )
+                androidx.compose.foundation.layout.BoxWithConstraints {
+                    val perRow = wallColumns(maxWidth)
+                    fun androidx.compose.foundation.lazy.LazyListScope.rows(of: List<BoardProject>, key: String, live: Boolean) = when (prefs.layout) {
+                        "list" -> items(of, key = { key + it.id }) { p -> ProjectListRow(p) { onOpen(p.id) } }
+                        "wall" -> if (prefs.pictures) items(of.chunked(perRow), key = { "wall-$key" + it.first().id }) { row -> ProjectWall(row, ctx.container.api) { onOpen(it) } }
+                            else item(key = "wall-$key") { ProjectWall(of) { onOpen(it) } }
+                        else -> items(of, key = { key + it.id }) { p -> card(p, live) }
                     }
-                    item {
-                        BoardNavFilters(board.projects, prefs, views, { setPrefs(it) },
-                            onSaveView = { n -> boardScope.launch {
-                                dev.outis.app.core.ui.attempt { navApi.changeViews { all -> all.filter { !it.name.equals(n, ignoreCase = true) } + BoardView(n, prefs) } }
-                                    .onSuccess { views = it; reviewToast("View saved.") }.onFailure { reviewToast(it.userText("Not saved")) }
-                            } },
-                            onDeleteView = { n -> boardScope.launch {
-                                dev.outis.app.core.ui.attempt { navApi.changeViews { all -> all.filter { it.name != n } } }
-                                    .onSuccess { views = it }.onFailure { reviewToast(it.userText("Not deleted")) }
-                            } }, words = board.board.sectionWords)
-                    }
-                    item { BoardFilters(board.projects, prefs, board.board.staleDays) { setPrefs(it) } }
-                    if (prefs.layout == "wall") item { WallLegend() }
-                    val groups = ProjectNavLogic.group(shown, prefs.group, board.board.sectionWords)
-                    if (prefs.group.isEmpty()) item { SectionHeader("Projects", count = shown.size) }
-                    if (shown.isEmpty()) item { EmptyState("No projects match.") }
-                    groups.forEach { (label, rows) ->
-                        if (prefs.group.isNotEmpty()) item(key = "g-$label") { SectionHeader(label, count = rows.size) }
-                        rows(rows, "g-$label-", true)
-                    }
-                    if (done.isNotEmpty()) {
-                        item { CollapsibleSectionHeader("Done", showDone || searching, { showDone = !showDone }, count = done.size) }
-                        if (showDone || searching) rows(done, "d-", true)
-                    }
-                    if (archived.isNotEmpty()) {
-                        item { CollapsibleSectionHeader("Archived", showArchived || searching, { showArchived = !showArchived }, count = archived.size) }
-                        if (showArchived || searching) rows(archived, "a-", false)
+                    LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = Space.lg)) {
+                        item {
+                            val s = settings
+                            Text(
+                                if (s.deleteDays > 0) "Projects are archived only by you, except finished one-offs (their files are kept first); archived ones move to the Trash ${s.deleteDays} days later."
+                                else "Projects are archived only by you, except finished one-offs (their files are kept first); archived ones are never deleted automatically.",
+                                Modifier.padding(horizontal = Space.gutter, vertical = Space.xs),
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.muted,
+                            )
+                        }
+                        item {
+                            BoardNavFilters(lasting, prefs, views, { setPrefs(it) },
+                                onSaveView = { n -> boardScope.launch {
+                                    dev.outis.app.core.ui.attempt { navApi.changeViews { all -> ProjectNavLogic.saveView(all, n, prefs) } }
+                                        .onSuccess { views = it; reviewToast("View saved.") }.onFailure { reviewToast(it.userText("Not saved")) }
+                                } },
+                                onDeleteView = { n -> boardScope.launch {
+                                    dev.outis.app.core.ui.attempt { navApi.changeViews { all -> all.filter { it.name != n } } }
+                                        .onSuccess { views = it }.onFailure { reviewToast(it.userText("Not deleted")) }
+                                } }, words = board.board.sectionWords)
+                        }
+                        item { BoardFilters(lasting, prefs, board.board.staleDays) { setPrefs(it) } }
+                        if (prefs.layout == "wall") item { WallLegend() }
+                        val groups = ProjectNavLogic.group(shown, prefs.group, board.board.sectionWords)
+                        if (prefs.group.isEmpty()) item { SectionHeader("Projects", count = shown.size) }
+                        if (shown.isEmpty()) item { EmptyState("No projects match.") }
+                        groups.forEach { (label, rows) ->
+                            if (prefs.group.isNotEmpty()) item(key = "g-$label") { SectionHeader(label, count = rows.size) }
+                            rows(rows, "g-$label-", true)
+                        }
+                        if (oneOffs.isNotEmpty()) {
+                            item(key = "once") { SectionHeader("One-off", count = oneOffs.size) }
+                            items(oneOffs, key = { "o-" + it.id }) { p -> ProjectListRow(p) { onOpen(p.id) } }
+                        }
+                        if (done.isNotEmpty()) {
+                            item { CollapsibleSectionHeader("Done", showDone || searching, { showDone = !showDone }, count = done.size) }
+                            if (showDone || searching) rows(done, "d-", true)
+                        }
+                        if (archived.isNotEmpty()) {
+                            item { CollapsibleSectionHeader("Archived", showArchived || searching, { showArchived = !showArchived }, count = archived.size) }
+                            if (showArchived || searching) rows(archived, "a-", false)
+                        }
                     }
                 }
             }
@@ -339,10 +334,14 @@ private fun ProjectList(ctx: FeatureContext, api: ProjectsApi, onOpen: (String) 
     }
     if (creating) {
         NewProjectDialog(ctx.container.api, onDismiss = { creating = false },
-            onReviewList = { l -> reviewList = l }) { pid, _ ->
+            onReviewList = { l -> reviewList = l }) { pid, _, goal ->
             creating = false
             lists.reload()
-            onOpen(pid)
+            if (goal == null) onOpen(pid)
+            else boardScope.launch {
+                val chat = dev.outis.app.core.ui.attempt { startGoalChat(ctx.container, pid, goal) }.onFailure { reviewToast(it.userText("The chat did not start")) }.getOrNull()
+                if (chat != null) ctx.openChatFrom(chat, "projects", "$pid/overview") else onOpen(pid)
+            }
         }
     }
     editing?.let { p ->
@@ -353,7 +352,7 @@ private fun ProjectList(ctx: FeatureContext, api: ProjectsApi, onOpen: (String) 
         }
     }
     reviewList?.let { l ->
-        ListReviewDialog(l, ctx.container.api, openProject = { reviewList = null; lists.reload(); onOpen(it) }, toast = { reviewToast(it) }, onDismiss = { reviewList = null })
+        ListReviewDialog(l, ctx.container.api, openProject = { reviewList = null; lists.reload(); onReview(it, if (l == "projects") TAB_REVIEW else TAB_WORK) }, toast = { reviewToast(it) }, onDismiss = { reviewList = null })
     }
 }
 
@@ -364,8 +363,7 @@ private fun ProjectDetail(
     pid: String,
     snack: SnackbarHostState,
     initialTab: Int = 0,
-    initialStep: Int = 0,
-    initialRun: String? = null,
+    initialInner: String = "",
     onBack: () -> Unit,
     onFile: (ProjectFile, Boolean) -> Unit,
     onMain: (Boolean) -> Unit,
@@ -373,20 +371,17 @@ private fun ProjectDetail(
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     var tab by rememberSaveable { mutableIntStateOf(initialTab) }
-    var planStep by remember { mutableIntStateOf(initialStep) }
-    var leadRun by rememberSaveable(pid) { mutableStateOf(initialRun) }
-    var menu by remember { mutableStateOf(false) }
+    var inner by rememberSaveable(pid) { mutableStateOf(initialInner) }
     var fileActions by remember { mutableStateOf<ProjectFile?>(null) }
     var chatActions by remember { mutableStateOf<ProjectChat?>(null) }
     var renamingChat by remember { mutableStateOf<ProjectChat?>(null) }
-    var showDoneWorkers by rememberSaveable(pid) { mutableStateOf(false) }
     var renamingFile by remember { mutableStateOf<ProjectFile?>(null) }
     var editingImage by remember { mutableStateOf<ProjectFile?>(null) }
     var renaming by remember { mutableStateOf(false) }
     var lifecycle by remember { mutableStateOf(false) }
     var deleting by remember { mutableStateOf(false) }
     var archiving by remember { mutableStateOf(false) }
-    var removingChats by remember { mutableStateOf<Pair<List<String>, Boolean>?>(null) }
+    var removingChats by remember { mutableStateOf<List<String>?>(null) }
     var addingChat by remember { mutableStateOf(false) }
     var upload by remember { mutableStateOf<Float?>(null) }
     var busy by remember { mutableStateOf(false) }
@@ -396,11 +391,37 @@ private fun ProjectDetail(
     val project = rememberLoad(pid) { api.get(pid) }
     val state = project.state
     val reload = project.generation
-    val chatApi = remember { ChatListApi(ctx.container) }
-    var chatLead by remember(pid) { mutableStateOf<ProjectLeadRow?>(null) }
-    LaunchedEffect(pid, tab == TAB_CHATS, reload) {
-        if (tab == TAB_CHATS) dev.outis.app.core.ui.attempt { chatApi.projects().firstOrNull { it.id == pid }?.lead }.onSuccess { chatLead = it }
+    var glance by remember(pid) { mutableStateOf<ProjectGlance?>(null) }
+    var glanceError by remember(pid) { mutableStateOf<String?>(null) }
+    var page by remember(pid) { mutableStateOf<PageData?>(null) }
+    var pageError by remember(pid) { mutableStateOf<String?>(null) }
+    var log by remember(pid) { mutableStateOf<PageEntries?>(null) }
+    var logError by remember(pid) { mutableStateOf<String?>(null) }
+    var sections by remember(pid) { mutableStateOf<SectionsView?>(null) }
+    var links by remember(pid) { mutableStateOf<List<NavLink>>(emptyList()) }
+    var code by remember(pid) { mutableStateOf<CodeView?>(null) }
+    var bump by remember { mutableIntStateOf(0) }
+    val pageApi = remember { ProjectPageApi(ctx.container.api) }
+    val shown = if (inner.isEmpty()) tab else -1
+    LaunchedEffect(pid, shown == TAB_OVERVIEW, reload, bump) {
+        if (shown != TAB_OVERVIEW) return@LaunchedEffect
+        val http = ctx.container.api
+        launch { dev.outis.app.core.ui.attempt { api.glance(pid) }.onSuccess { glance = it; glanceError = null }.onFailure { glanceError = it.userText() } }
+        launch { dev.outis.app.core.ui.attempt { ProjectNavApi(http).links(pid) }.onSuccess { links = it } }
+        dev.outis.app.core.ui.attempt { ProjectSectionsApi(http).get(pid) }.onSuccess { v ->
+            sections = v
+            if ("code" in v.on) dev.outis.app.core.ui.attempt { ProjectCodeApi(http).get(pid) }.onSuccess { code = it }
+        }
     }
+    LaunchedEffect(pid, shown == TAB_OVERVIEW || shown == TAB_WORK, reload, bump) {
+        if (shown == TAB_OVERVIEW || shown == TAB_WORK) dev.outis.app.core.ui.attempt { pageApi.page(pid) }.onSuccess { page = it; pageError = null }.onFailure { pageError = it.userText() }
+    }
+    LaunchedEffect(pid, shown == TAB_TIMELINE, reload, bump) {
+        if (shown == TAB_TIMELINE) dev.outis.app.core.ui.attempt { pageApi.entries(pid) }.onSuccess { log = it; logError = null }.onFailure { logError = it.userText() }
+    }
+    dev.outis.app.core.platform.events.OnLive(dev.outis.app.core.platform.events.LiveRefresh.STATUS, dev.outis.app.core.platform.events.LiveRefresh.TASKS,
+        dev.outis.app.core.platform.events.LiveRefresh.NEEDS_YOU) { bump++ }
+    val chatApi = remember { ChatListApi(ctx.container) }
     OnResumeAgain { project.reload(quiet = true) }
     val chatIds = (state as? Load.Ok)?.value?.chats?.map { it.id }?.toSet().orEmpty()
     val screenLife = androidx.lifecycle.compose.LocalLifecycleOwner.current.lifecycle
@@ -422,8 +443,12 @@ private fun ProjectDetail(
             }
         }
     }
-    fun openChat(sid: String) = ctx.openChatFrom(sid, "projects", withRun("$pid/${TAB_KEYS.getOrElse(tab) { "overview" }}", leadRun))
+    fun openChat(sid: String) = ctx.openChatFrom(sid, "projects", "$pid/${inner.ifEmpty { TAB_KEYS.getOrElse(tab) { "overview" } }}")
     val notify: (String) -> Unit = { snack.toast(scope, it) }
+    val runs = remember(pid) { RunHolder(pid, ctx.container.api, scope, notify) }
+    /** Work opens at the run: from a link, and from the Review tab. */
+    var toRun by rememberSaveable(pid) { mutableStateOf(initialTab == TAB_WORK) }
+    fun showTab(t: Int) { toRun = t == TAB_WORK; tab = t }
     val questionsApi = remember { dev.outis.app.feature.questions.QuestionsApi(ctx.container.api) }
     fun run(block: suspend () -> Unit) {
         scope.runAction(notify, always = { project.reload() }) { block() }
@@ -498,6 +523,28 @@ private fun ProjectDetail(
 
     val p = (state as? Load.Ok)?.value
     val readOnly = p != null && !p.isActive
+    fun openInner(key: String) { if (key == INNER_GOAL) onMain(readOnly) else inner = key }
+    fun closeInner() { inner = "" }
+    BackHandler(enabled = inner.isNotEmpty()) { closeInner() }
+    fun startGoal(goal: String) {
+        if (busy) return
+        busy = true
+        scope.runAction(notify, always = { busy = false }) { openChat(startGoalChat(ctx.container, pid, goal)) }
+    }
+    fun pageActions(proj: Project): List<dev.outis.app.core.ui.SheetAction> {
+        fun a(icon: androidx.compose.ui.graphics.vector.ImageVector, label: String, danger: Boolean = false, go: () -> Unit) = dev.outis.app.core.ui.SheetAction(label, icon, danger, go)
+        return buildList {
+            if (proj.isActive) {
+                add(a(FileIcons.Edit, "Rename") { renaming = true })
+                if (proj.oneOff) add(a(FileIcons.Folder, "Keep as project") { run { api.keep(pid) } })
+                add(a(FileIcons.History, "Keep how long…") { lifecycle = true })
+                if (proj.chats.isNotEmpty()) add(a(OutisIcons.Cross, "Remove chats…") { removingChats = proj.chats.map { it.id } })
+                add(a(FileIcons.Archive, "Archive…") { archiving = true })
+            } else add(a(FileIcons.Archive, "Restore") { run { api.restore(pid) } })
+            add(a(FileIcons.Folder, "Open in Workspace") { ctx.openFeature("workspace", "Projects/$pid") })
+            add(a(FileIcons.Trash, "Move to Trash", danger = true) { deleting = true })
+        }
+    }
     editingImage?.let { f ->
         val gapi = remember { dev.outis.app.feature.gallery.GalleryApi(ctx.container.api) }
         dev.outis.app.feature.gallery.PhotoEditor(ctx, gapi, dev.outis.app.feature.gallery.PhotoSource.ProjectFile(pid, f.path),
@@ -506,8 +553,9 @@ private fun ProjectDetail(
     }
     Scaffold(
         topBar = {
-            OutisTopBar(p?.name ?: "Project", onBack = onBack, accentTitle = false) {
-                if (p != null) OutisIconButton(FileIcons.MoreVert, contentDescription = "More actions", onClick = { menu = true })
+            OutisTopBar(p?.name ?: "Project", onBack = { if (inner.isEmpty()) onBack() else closeInner() }, accentTitle = false) {
+                if (p != null && !readOnly) OutisIconButton(OutisIcons.Plus, contentDescription = "New chat", enabled = !busy, onClick = ::newChat)
+                if (p != null) OutisIconButton(OutisIcons.Settings, contentDescription = "Project settings", onClick = { inner = INNER_SETTINGS })
             }
         },
         snackbarHost = { OutisSnackbarHost(snack) },
@@ -516,9 +564,9 @@ private fun ProjectDetail(
         Column(Modifier.padding(pad)) {
             if (p != null) {
                 Column(Modifier.padding(horizontal = Space.gutter, vertical = Space.sm), verticalArrangement = Arrangement.spacedBy(Space.xs)) {
-                    val last = p.lastActivity?.let { "Active ${ProjectLifecycle.ago(it)} · " }.orEmpty()
+                    val last = p.lastActivity?.let { "last active ${ProjectLifecycle.ago(it)}" }.orEmpty()
                     Text(
-                        last + ProjectLifecycle.describe(p),
+                        PageText.head(p, last),
                         style = MaterialTheme.typography.bodySmall,
                         color = if (p.expiring) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.muted,
                     )
@@ -530,76 +578,48 @@ private fun ProjectDetail(
                     )
                 }
             }
-            val tabs = projectTabs(p?.kind.orEmpty()).let { if (tab == TAB_REVIEW && TAB_REVIEW !in it) listOf(TAB_OVERVIEW, TAB_REVIEW) + it.drop(1) else it }
-            UnderlineTabs(
+            val tabs = projectTabs(p?.kind.orEmpty(), paged = p?.state?.local != true).let { if (tab == TAB_REVIEW && TAB_REVIEW !in it) listOf(TAB_OVERVIEW, TAB_REVIEW) + it.drop(1) else it }
+            if (inner.isNotEmpty()) dev.outis.app.core.ui.components.SectionHeader(innerTitle(inner))
+            else UnderlineTabs(
                 tabs.map { t ->
                     when (t) {
-                        TAB_REVIEW -> TabItem("Review"); TAB_PLAN -> TabItem("Plan"); TAB_TASKS -> TabItem("Tasks"); TAB_STORY -> TabItem("Story")
+                        TAB_REVIEW -> TabItem("Review"); TAB_STORY -> TabItem("Story"); TAB_TIMELINE -> TabItem("Timeline")
+                        TAB_WORK -> TabItem("Work", count = page?.counts?.work?.takeIf { it > 0 })
                         TAB_FILES -> TabItem("Files", count = p?.files?.size?.takeIf { it > 0 })
                         TAB_CHATS -> TabItem("Chats", count = p?.chats?.size?.takeIf { it > 0 })
                         else -> TabItem("Overview")
                     }
                 },
                 selected = tabs.indexOf(tab).coerceAtLeast(0),
-                onSelect = { tab = tabs[it] },
+                onSelect = { toRun = false; tab = tabs[it] },
                 scrollable = true,
             )
             upload?.let { LinearProgressIndicator(progress = { it }, modifier = Modifier.fillMaxWidth()) }
             if (busy || recapping) LinearProgressIndicator(Modifier.fillMaxWidth())
             LoadBox(state, project.refreshing, project::refresh, "", { false }) { proj ->
-                when (tab) {
-                    TAB_PLAN -> LeadTab(ctx, pid, readOnly, notify, onOpenChat = ::openChat, refreshKey = reload, mode = LeadMode.Plan,
-                        runId = leadRun, onRun = { leadRun = it },
-                        focusStep = planStep, onFocused = { planStep = 0 })
-                    TAB_REVIEW -> LeadTab(ctx, pid, readOnly, notify, onOpenChat = ::openChat, refreshKey = reload, mode = LeadMode.Review,
-                        runId = leadRun, onRun = { leadRun = it },
-                        onOpenTab = { t -> tab = if (t == "review") TAB_REVIEW else TAB_OVERVIEW },
+                val scoped = PageScope(ctx, pid, proj, page, pageError, readOnly, snack, notify, changed = { project.reload(quiet = true) }, openChat = ::openChat, startGoal = ::startGoal,
+                    openTab = { tab = it }, openInner = ::openInner)
+                val hasRun = proj.kind in RUN_KINDS
+                if (hasRun) FollowRun(runs, inner.isEmpty() && (tab == TAB_WORK || tab == TAB_REVIEW), reload)
+                if (inner.isNotEmpty()) when (inner) {
+                    INNER_SETTINGS -> ProjectSettingsInner(scoped, proj.card(), reload, pageActions(proj))
+                    else -> SectionInner(scoped, inner, reload)
+                } else when (tab) {
+                    TAB_REVIEW -> RunReviewTab(runs, remember { dev.outis.app.feature.notes.NotesApi(ctx.container.api) }, readOnly,
+                        openNote = { p -> ctx.openFeature("notes", p) }, openTab = ::showTab, toast = notify,
                         reviewProject = { id, reviewed, archived -> ReviewProject(ctx, id, reviewed, reload, snack, archived) },
                         onPause = onBack,
                         pageQuestions = { path ->
                             dev.outis.app.feature.questions.ProjectPageQuestions(questionsApi, pid, path,
                                 openNote = { p -> ctx.openFeature("notes", p) }, toast = notify)
                         })
-                    TAB_OVERVIEW -> LeadTab(ctx, pid, readOnly, notify, onOpenChat = ::openChat, refreshKey = reload,
-                        runId = leadRun, onRun = { leadRun = it },
-                        onPlanTab = { n -> planStep = n; tab = TAB_PLAN },
-                        onOpenTab = { t -> tab = if (t == "review") TAB_REVIEW else TAB_OVERVIEW }) {
-                        item(key = "open-items") {
-                            GhostButton("Open items in the project's pages", { ctx.openFeature("notes", "open-items:$pid") },
-                                icon = dev.outis.app.feature.notes.OpenItemsIcon, small = true)
-                        }
-                        item {
-                            Text(ProjectLifecycle.stateMeta(proj.state), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.muted)
-                            Row(Modifier.padding(top = Space.sm), horizontalArrangement = Arrangement.spacedBy(Space.sm)) {
-                                if (!readOnly) GhostButton(if (recapping) "Updating…" else "Update now", icon = FileIcons.Sparkle, enabled = !recapping, small = true, onClick = ::recap)
-                                proj.state?.path?.takeIf { it.isNotBlank() }?.let { path ->
-                                    GhostButton("Open page", icon = FileIcons.Text, small = true, onClick = { ctx.openFeature("notes", path) })
-                                }
-                                if (!readOnly) GhostButton("Edit", icon = FileIcons.Edit, small = true, onClick = { onMain(false) })
-                            }
-                        }
-                        item {
-                            MainSection(
-                                "Goals", proj.state?.goals,
-                                if (readOnly) "No goals written." else "No goals yet. Edit to write them, or let a recap fill them from the first chat.",
-                            )
-                        }
-                        item(key = "spot") {
-                            ProjectSpotCard(ctx.container.api, pid, proj.state, proj.stage, readOnly, reload, snack, notify,
-                                onChanged = { project.reload(quiet = true) }, onOpenPage = { ctx.openFeature("notes", it) })
-                        }
-                        item(key = "review") {
-                            WeeklyReviewCard(ctx.container.api, pid, readOnly, reload, notify, onOpenChat = ::openChat)
-                        }
-                        item(key = "pulls") {
-                            PullProposalsCard(ctx.container.api, pid, readOnly, reload, snack, notify, onChanged = { project.reload(quiet = true) })
-                        }
-                        item { MainSection("Rules", proj.state?.rules, "No rules for this project's chats. Open page to write them.") }
-                        item(key = "sections") { ProjectSectionsCards(ctx, pid, readOnly, reload, notify) }
-                        item(key = "links") { ProjectLinksCard(ctx, pid, readOnly, notify) }
-                        item(key = "timeline") { dev.outis.app.feature.timeline.TimelineCard(ctx, "project", pid, readOnly = readOnly) }
+                    TAB_OVERVIEW -> ProjectOverview(scoped, proj.card(), glance, glanceError, onGlanceRetry = { bump++ }, sections, links, code, reload,
+                        onMark = { note -> run { ProjectCardsApi(ctx.container.api).markProgress(pid, note) } })
+                    TAB_WORK -> {
+                        val parts = if (hasRun) runSections(runs, proj.kind, readOnly, ::openChat, { p -> ctx.openFeature("notes", p) }, ::showTab, notify) else emptyList()
+                        ProjectTasksTab(ctx, pid, readOnly, snack, showLast = if (toRun && parts.isNotEmpty() && runs.view != null && page != null) parts.size + 1 else 0, onShown = { toRun = false }) { workItems(scoped, parts) }
                     }
-                    TAB_TASKS -> ProjectTasksTab(ctx, pid, readOnly, snack)
+                    TAB_TIMELINE -> ProjectTimelineTab(scoped, log, logError, recapping, ::recap)
                     TAB_STORY -> ProjectStoryTab(ctx, pid, readOnly, reload, snack, ::openChat)
                     TAB_FILES -> LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(vertical = Space.sm)) {
                         if (!readOnly) item {
@@ -629,33 +649,13 @@ private fun ProjectDetail(
                             }
                         }
                         if (proj.chats.isEmpty()) item { dev.outis.app.core.ui.components.CardGroup(null) { EmptyState(if (readOnly) "No chats." else "No chats yet. Start one with New chat.") } }
-                        val byId = proj.chats.associateBy { it.id }
-                        cardItems(ProjectRoles.order(proj.chats.map { it.id }, chatLead, showDoneWorkers), key = { e ->
-                            when (e) { is RoleEntry.Lead -> e.id; is RoleEntry.Worker -> e.id; is RoleEntry.Member -> e.id; is RoleEntry.Done -> "done-workers" }
-                        }) { e ->
-                            val c = when (e) {
-                                is RoleEntry.Lead -> byId.getValue(e.id)
-                                is RoleEntry.Worker -> byId.getValue(e.id)
-                                is RoleEntry.Member -> byId.getValue(e.id)
-                                is RoleEntry.Done -> {
-                                    ListRow("${e.count} done", modifier = Modifier.padding(start = Space.lg), subtitle = if (e.open) "Hide finished workers" else "Show finished workers",
-                                        divider = true, onClick = { showDoneWorkers = !showDoneWorkers })
-                                    return@cardItems
-                                }
-                            }
-                            val badge = when (e) {
-                                is RoleEntry.Lead -> (if (e.status == "active") "Lead" else "Lead · " + StripText.runLabel(e.status)) to (if (e.status == "active") BadgeTone.Accent else BadgeTone.Neutral)
-                                is RoleEntry.Worker -> e.w.label.ifBlank { "W" } + " · " + LeadText.state(e.w.status) to LeadText.tone(e.w.status)
-                                else -> null
-                            }
+                        cardItems(proj.chats, key = { it.id }) { c ->
                             val bits = listOfNotNull("${c.messageCount} messages", c.lastMessageAt?.let { ProjectLifecycle.ago(it) }, "archived".takeIf { c.archived }, "in Trash".takeIf { c.trashed })
                             ListRow(
                                 title = c.name,
-                                modifier = if (e is RoleEntry.Worker) Modifier.padding(start = Space.lg) else Modifier,
                                 icon = OutisIcons.Chat,
                                 subtitle = bits.joinToString(" · "),
                                 trailing = {
-                                    badge?.let { (text, tone) -> Badge(text, tone = tone) }
                                     if (!readOnly) OutisIconButton(FileIcons.MoreVert, contentDescription = "More actions", onClick = { chatActions = c })
                                 },
                                 onClick = { openChat(c.id) },
@@ -665,35 +665,6 @@ private fun ProjectDetail(
                     }
                 }
             }
-        }
-    }
-
-    if (menu && p != null) {
-        OutisSheet(onDismiss = { menu = false }, title = p.name) {
-            fun close(b: () -> Unit) { menu = false; b() }
-            if (p.isActive) {
-                SheetAction(FileIcons.Edit, "Rename") { close { renaming = true } }
-                SheetAction(FileIcons.History, "Keep how long…") { close { lifecycle = true } }
-                SheetAction(FileIcons.Archive, "Archive…") { close { archiving = true } }
-            } else {
-                SheetAction(FileIcons.Archive, "Restore") { close { run { api.restore(pid) } } }
-            }
-            if (p.isActive && p.chats.isNotEmpty()) SheetAction(OutisIcons.Cross, "Remove chats…") {
-                close {
-                    scope.launch {
-                        val leadApi = LeadApi(ctx.container.api)
-                        val lv = dev.outis.app.core.ui.attempt { leadApi.get(pid) }.getOrNull()
-                        val live = lv?.runs.orEmpty().filter { it.isActive }.mapNotNull { r ->
-                            if (r.id == lv?.run?.id) lv.run else dev.outis.app.core.ui.attempt { leadApi.get(pid, r.id).run }.getOrNull()
-                        }
-                        val busy = RemoveChatsLogic.busy(live.ifEmpty { listOfNotNull(lv?.run) })
-                        val ids = RemoveChatsLogic.removable(p.chats.map { it.id }, busy)
-                        if (ids.isEmpty()) notify(RemoveChatsLogic.ONLY_BUSY) else removingChats = ids to busy.isNotEmpty()
-                    }
-                }
-            }
-            SheetAction(FileIcons.Folder, "Open in Workspace") { close { ctx.openFeature("workspace", "Projects/$pid") } }
-            SheetAction(FileIcons.Trash, "Move to Trash", danger = true) { close { deleting = true } }
         }
     }
 
@@ -793,8 +764,8 @@ private fun ProjectDetail(
             }
         }
     }
-    removingChats?.let { (ids, busy) ->
-        if (p != null) RemoveChatsSheet(ids.size, p.name, busy, onDismiss = { removingChats = null }) { toTrash ->
+    removingChats?.let { ids ->
+        if (p != null) RemoveChatsSheet(ids.size, p.name, onDismiss = { removingChats = null }) { toTrash ->
             removingChats = null
             scope.launch {
                 val left = mutableListOf<String>()
@@ -839,14 +810,6 @@ internal fun OnResumeAgain(block: () -> Unit) {
     }
 }
 
-@Composable
-private fun MainSection(title: String, text: String?, empty: String) {
-    OutisCard(title = title) {
-        if (text.isNullOrBlank()) Text(empty, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.muted)
-        else MarkdownText(text)
-    }
-}
-
 /**
  * "Add a chat…" (projects/index.js:1389-1396 `_addChat`, chat/picker.js): pick one of your chats; it leaves any
  * other project it is in.
@@ -881,7 +844,7 @@ private fun AddChatSheet(ctx: FeatureContext, exclude: Set<String>, projectName:
 }
 
 /** Keep how long… (projects/index.js `_openKeep`): days archived before the Trash (empty = the setting; 0 = never).
- * Projects are never archived automatically. */
+ * Only a finished one-off is archived automatically. */
 @Composable
 private fun LifecycleDialog(p: Project, onDismiss: () -> Unit, onSave: (Int?) -> Unit) {
     var d by remember { mutableStateOf(p.deleteDaysOverride?.toString().orEmpty()) }

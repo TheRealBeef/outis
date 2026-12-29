@@ -120,7 +120,7 @@ export function _openGlobalEmailSettings(focus) {
 }
 
 export function _emailSetupHintHtml() {
-  return '<div style="margin-top:6px;opacity:0.72;font-size:var(--text-xs);">' +
+  return '<div style="margin-top:6px;opacity:max(0.72, var(--dim-min));font-size:var(--text-xs);">' +
     'Setup: <a href="#" data-open-settings="integrations" style="color:var(--accent);text-decoration:underline;">Settings &rsaquo; Integrations</a>' +
     '</div>';
 }

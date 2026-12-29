@@ -75,7 +75,7 @@ function _drawView(slot, data) {
     ? `${icon('git-branch', { size: 13 })}${repo.url
       ? `<a href="${esc(repo.url)}" target="_blank" rel="noopener noreferrer">${esc(repo.full_name)}</a>`
       : `<span>${esc(repo.full_name)}</span>`}${_chip(repo.default_branch, 'Default branch')}`
-    : `<span class="project-muted">No repository linked.${data.forge?.configured ? '' : ' Set the forge in Settings > Integrations first.'}</span>`;
+    : `<span class="project-muted">No repository linked.${data.forge?.configured ? '' : ' Set the forge first: <button type="button" class="project-link-btn" data-open-settings-page="integrations">Settings &gt; Integrations</button>'}</span>`;
   const locs = (code.locations || []).map(l => `
     <li class="project-repo-loc" data-loc="${esc(l.id)}">
       <span class="project-repo-loc-head"><span class="project-repo-online" data-machine="${esc(l.machine)}"></span>${_chip(l.machine, 'Machine')}${_chip(ROLE_WORDS[l.role] || l.role, 'Role')}
@@ -92,7 +92,7 @@ function _drawView(slot, data) {
     <div class="project-repo-setup">
       ${setup.state ? `<span class="project-muted${setup.state === 'failed' ? ' project-status-warn' : ''}">${esc(setup.message || setup.state)}${setup.at ? ` · ${esc(relTime(setup.at))}` : ''}</span>` : '<span class="project-muted">Not set up yet.</span>'}
       ${w ? `<button type="button" class="memory-toolbar-btn" data-act="code-setup"${setup.state === 'running' ? ' disabled' : ''}>${icon('refresh-cw', { size: 12 })}<span>${setup.state === 'done' ? 'Update' : 'Set up'}</span></button>` : ''}
-      ${setup.log ? `<details class="lead-report-fold project-repo-log"><summary class="project-muted">Output</summary><pre class="project-file-preview">${esc(setup.log)}</pre></details>` : ''}
+      ${setup.log ? `<details class="project-fold project-repo-log"><summary class="project-muted">Output</summary><pre class="project-file-preview">${esc(setup.log)}</pre></details>` : ''}
     </div>` : '';
   const iss = summary.issues || {};
   slot.innerHTML = `

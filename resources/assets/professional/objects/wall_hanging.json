@@ -1,0 +1,560 @@
+{
+ "name": "Wall hanging",
+ "kind": "object",
+ "colours": {
+  "cloth": "#96394a",
+  "gold": "#dcb24a",
+  "petal": "#e3aab6",
+  "wood": "#7d4a2c",
+  "line": "#3f1720"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0.0,
+    0.0
+   ],
+   "shapes": [
+    {
+     "shape": "rect",
+     "x": -48.0,
+     "y": -179,
+     "w": 96,
+     "h": 159.0,
+     "r": 1.92,
+     "fill": "$cloth"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       41.28,
+       -172.28
+      ],
+      [
+       48.0,
+       -179
+      ],
+      [
+       48.0,
+       -20.0
+      ],
+      [
+       -48.0,
+       -20.0
+      ],
+      [
+       -41.28,
+       -26.72
+      ],
+      [
+       41.28,
+       -26.72
+      ]
+     ],
+     "fill": "$cloth.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -47.0,
+       -167
+      ],
+      [
+       47.0,
+       -167
+      ],
+      [
+       47.0,
+       -160
+      ],
+      [
+       -47.0,
+       -160
+      ]
+     ],
+     "fill": "$gold",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -47.0,
+       -34.0
+      ],
+      [
+       47.0,
+       -34.0
+      ],
+      [
+       47.0,
+       -27.0
+      ],
+      [
+       -47.0,
+       -27.0
+      ]
+     ],
+     "fill": "$gold",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -41.0,
+       -167
+      ],
+      [
+       -35.75,
+       -167
+      ],
+      [
+       -35.75,
+       -27.0
+      ],
+      [
+       -41.0,
+       -27.0
+      ]
+     ],
+     "fill": "$gold",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       35.75,
+       -167
+      ],
+      [
+       41.0,
+       -167
+      ],
+      [
+       41.0,
+       -27.0
+      ],
+      [
+       35.75,
+       -27.0
+      ]
+     ],
+     "fill": "$gold",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "circle",
+     "cx": 0,
+     "cy": -97.5,
+     "r": 29,
+     "fill": "$gold"
+    },
+    {
+     "shape": "path",
+     "d": "M 0.00 -80.50 C -11.64 -70.88 -21.89 -78.67 -25.68 -88.84 C -16.63 -94.84 -3.76 -95.13 0.00 -80.50 Z",
+     "fill": "$petal.shade"
+    },
+    {
+     "shape": "path",
+     "d": "M 0.00 -80.50 C 3.76 -95.13 16.63 -94.84 25.68 -88.84 C 21.89 -78.67 11.64 -70.88 0.00 -80.50 Z",
+     "fill": "$petal.shade"
+    },
+    {
+     "shape": "path",
+     "d": "M 0.00 -80.50 C -15.96 -80.22 -21.47 -94.18 -19.70 -105.72 C -8.08 -104.65 4.14 -95.91 0.00 -80.50 Z",
+     "fill": "$petal"
+    },
+    {
+     "shape": "path",
+     "d": "M 0.00 -80.50 C -4.14 -95.91 8.08 -104.65 19.70 -105.72 C 21.47 -94.18 15.96 -80.22 0.00 -80.50 Z",
+     "fill": "$petal"
+    },
+    {
+     "shape": "path",
+     "d": "M 0.00 -80.50 C -12.75 -91.00 -8.50 -106.75 0.00 -115.50 C 8.50 -106.75 12.75 -91.00 0.00 -80.50 Z",
+     "fill": "$petal.light"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -25.5,
+       -141
+      ],
+      [
+       -19,
+       -147.5
+      ],
+      [
+       -12.5,
+       -141
+      ],
+      [
+       -19,
+       -134.5
+      ]
+     ],
+     "fill": "$gold",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -6.5,
+       -141
+      ],
+      [
+       0,
+       -147.5
+      ],
+      [
+       6.5,
+       -141
+      ],
+      [
+       0,
+       -134.5
+      ]
+     ],
+     "fill": "$gold",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       12.5,
+       -141
+      ],
+      [
+       19,
+       -147.5
+      ],
+      [
+       25.5,
+       -141
+      ],
+      [
+       19,
+       -134.5
+      ]
+     ],
+     "fill": "$gold",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -25.5,
+       -52.0
+      ],
+      [
+       -19,
+       -58.5
+      ],
+      [
+       -12.5,
+       -52.0
+      ],
+      [
+       -19,
+       -45.5
+      ]
+     ],
+     "fill": "$gold",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -6.5,
+       -52.0
+      ],
+      [
+       0,
+       -58.5
+      ],
+      [
+       6.5,
+       -52.0
+      ],
+      [
+       0,
+       -45.5
+      ]
+     ],
+     "fill": "$gold",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       12.5,
+       -52.0
+      ],
+      [
+       19,
+       -58.5
+      ],
+      [
+       25.5,
+       -52.0
+      ],
+      [
+       19,
+       -45.5
+      ]
+     ],
+     "fill": "$gold",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -41.98,
+       -22.0
+      ],
+      [
+       -38.02,
+       -22.0
+      ],
+      [
+       -36.7,
+       0
+      ],
+      [
+       -43.3,
+       0
+      ]
+     ],
+     "fill": "$gold",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -28.646666666666665,
+       -22.0
+      ],
+      [
+       -24.686666666666664,
+       -22.0
+      ],
+      [
+       -23.366666666666664,
+       0
+      ],
+      [
+       -29.966666666666665,
+       0
+      ]
+     ],
+     "fill": "$gold",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -15.313333333333333,
+       -22.0
+      ],
+      [
+       -11.353333333333332,
+       -22.0
+      ],
+      [
+       -10.033333333333331,
+       0
+      ],
+      [
+       -16.633333333333333,
+       0
+      ]
+     ],
+     "fill": "$gold",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -1.9799999999999998,
+       -22.0
+      ],
+      [
+       1.9799999999999998,
+       -22.0
+      ],
+      [
+       3.3,
+       0
+      ],
+      [
+       -3.3,
+       0
+      ]
+     ],
+     "fill": "$gold",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       11.353333333333335,
+       -22.0
+      ],
+      [
+       15.313333333333336,
+       -22.0
+      ],
+      [
+       16.633333333333336,
+       0
+      ],
+      [
+       10.033333333333335,
+       0
+      ]
+     ],
+     "fill": "$gold",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       24.68666666666667,
+       -22.0
+      ],
+      [
+       28.646666666666672,
+       -22.0
+      ],
+      [
+       29.966666666666672,
+       0
+      ],
+      [
+       23.36666666666667,
+       0
+      ]
+     ],
+     "fill": "$gold",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       38.02,
+       -22.0
+      ],
+      [
+       41.98,
+       -22.0
+      ],
+      [
+       43.3,
+       0
+      ],
+      [
+       36.7,
+       0
+      ]
+     ],
+     "fill": "$gold",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -56.0,
+       -184
+      ],
+      [
+       56.0,
+       -184
+      ],
+      [
+       56.0,
+       -175
+      ],
+      [
+       -56.0,
+       -175
+      ]
+     ],
+     "fill": "$wood",
+     "smooth": false
+    }
+   ],
+   "std": "body",
+   "z": 0
+  }
+ ],
+ "units": 2,
+ "line": {
+  "colour": "$line",
+  "width": 2
+ },
+ "asset": {
+  "style": "professional",
+  "id": "wall_hanging",
+  "name": "wall hanging",
+  "group": "objects",
+  "subgroup": "household",
+  "tags": [
+   "wall hanging",
+   "tapestry",
+   "banner",
+   "textile",
+   "lotus",
+   "tassels",
+   "temple",
+   "fixture"
+  ],
+  "kind": "object",
+  "template": "object_rigid",
+  "size_cm": {
+   "h": 160,
+   "w": 98
+  },
+  "drawn": "front",
+  "main": "cloth",
+  "tier": 2,
+  "aliases": [
+   "tapestry",
+   "hanging banner"
+  ]
+ },
+ "views": {
+  "front": {}
+ },
+ "description": "Professional wall hanging seen front-on: a long deep red cloth on a wooden rod, golden borders, a pink lotus on a golden disc, golden tassels along its foot. Room fixture: a wall or side slot."
+}

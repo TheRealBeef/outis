@@ -10,6 +10,9 @@ A rig without arms (quadruped, bird) reaches with its muzzle / beak: chest, neck
 tip lands on it. Out of reach: no automatic step: an error before rendering names the distance, the reach and the
 fix (a walk before it with ``gap: "reach"``). ``then still | pat | stroke`` moves the hand once there; ``give``
 hands its ``what`` (a prop attached to the giver) to the target's hand at the beat's end.
+A held thing: ``tip`` (true | "<part>" | {part, point, angle}) brings its working point to the target, the hand
+follows; ``tilt`` (degrees, + = its front down; number, keys or expression) turns it about the grip; a tap with a tip
+swings it (``then.swing``); ``plays`` a state / clip of it while the hand is there. ``then.alternate``: two hands in turn.
 
     parse(v, where, bl, ch, chars, stage) -> Aim | None     (beat time, cutout._beats)
     check(v, where, aim, ch, chars, t)                      (out of reach -> error)
@@ -44,12 +47,19 @@ class Aim:
         self.use = use
         self.cycle: Dict[str, Any] = dict(C.CUTOUT_AIM_CYCLES.get(then) or {"path": "none"})
         self.repeats: Optional[int] = None
+        self.pace_k = 1.0  # the cycle's period over its own default
         self.grip = False
         self.release: Any = None
         self.meet = ""
         self.ground = False
         self.slide = False
         self.held_end = False
+        self.tip: Optional[Dict[str, Any]] = None  # the held thing's working point reaches, not the palm
+        self.tilt: Any = None  # degrees the held thing turns forward (a motions channel)
+        self.tool: Optional[Dict[str, Any]] = None
+        self.span = (0.0, 1.0)
+        self.who: Any = None  # the reacher
+        self.plays: Any = None  # a state / clip of the held thing while the hand is there
 
     def grips(self) -> bool:
         """The palm / mouth's grip point is the end that reaches (a grip, or a held thing set down)."""
@@ -306,7 +316,8 @@ def parse(v, where: str, bl: Dict[str, Any], kind: str, ch, chars: Dict[str, Any
 
 
 def _extras(v, where: str, bl: Dict[str, Any], aim: Aim, ch, chars: Dict[str, Any], stage) -> Aim:
-    """The beat's cycle (then + repeats / pace), grip / release, meet."""
+    """The beat's cycle (then + repeats / pace), grip / release, meet, the held thing's tip / tilt."""
+    aim.who = ch
     raw = bl.get("then")
     if isinstance(raw, dict):
         cyc, errs = cycle_of(raw, where + ".then")
@@ -327,7 +338,9 @@ def _extras(v, where: str, bl: Dict[str, Any], aim: Aim, ch, chars: Dict[str, An
         k = C.CUTOUT_AIM_PACES.get(_snake(pace)) if isinstance(pace, str) else None
         if k is not None:
             aim.cycle["period"] = aim.cycle.get("period", 1.0) * k
+            aim.pace_k = k
         elif isinstance(pace, (int, float)) and not isinstance(pace, bool) and 0.1 <= pace <= 10:
+            aim.pace_k = float(pace) / max(0.05, float(aim.cycle.get("period", 1.0)))
             aim.cycle["period"] = float(pace)
         else:
             v.err(where + ".pace", f"{' | '.join(C.CUTOUT_AIM_PACES)} or seconds per stroke / pat (0.1-10)")
@@ -348,7 +361,45 @@ def _extras(v, where: str, bl: Dict[str, Any], aim: Aim, ch, chars: Dict[str, An
                                "a high five above the heads; embrace = arms round the other, chest to chest)")
         meet = ""
     aim.meet = meet
+    aim.plays = bl.get("plays") or None
+    aim.tip = _tip_of(v, where + ".tip", bl.get("tip"))
+    if bl.get("tilt") not in (None, ""):
+        from src.gallery.visuals import motions as M
+        chk = M._Chk()
+        aim.tilt = M._channel(chk, bl["tilt"], where + ".tilt", "rotate", False, {})
+        for e in chk.errors:
+            v.err("", e)
     return aim
+
+
+def _tip_of(v, where: str, raw: Any) -> Optional[Dict[str, Any]]:
+    """tip true | "<part>" | {part, point, angle} -> {"part", "point", "angle"} (angle None = the engine's)."""
+    if raw in (None, "", False):
+        return None
+    out: Dict[str, Any] = {"part": "", "point": "", "angle": None, "where": where}
+    if not isinstance(raw, dict):
+        out["part"] = "" if _bool_word(raw) else _snake(raw)
+        return out
+    low = {_snake(k): x for k, x in raw.items()}
+    for k in low:
+        if k not in ("part", "point", "angle"):
+            v.err(f"{where}.{k}", "tip takes part (of the held thing), point, angle")
+    out["part"] = _snake(low.get("part") or "")
+    pt = _snake(low.get("point") or "")
+    if pt and pt not in C.ATTACH_POINTS:
+        v.err(where + ".point", f"one of {', '.join(C.ATTACH_POINTS)}")
+        pt = ""
+    out["point"] = pt
+    a = low.get("angle")
+    if a not in (None, ""):
+        if _snake(a) == "drawn":
+            out["angle"] = "drawn"
+        elif isinstance(a, bool) or not isinstance(a, (int, float)) or not -180 <= a <= 180:
+            v.err(where + ".angle", 'degrees from grip to tip: 0 straight ahead, 90 straight down, -90 up; or "drawn" '
+                                    "(as it is held)")
+        else:
+            out["angle"] = float(a)
+    return out
 
 
 def _bool_word(x: Any) -> bool:
@@ -377,6 +428,11 @@ def cycle_of(raw: Dict[str, Any], where: str) -> Tuple[Dict[str, Any], List[str]
                 errs.append(f"{where}.mode: sweep (one way, lifted back) | rock (to and fro)")
                 continue
             base[k] = _snake(x)
+        elif k == "alternate":
+            if not isinstance(x, bool):
+                errs.append(f"{where}.alternate: true (two hands in turn: goes with hand both) or false")
+                continue
+            base[k] = x
         elif k in C.CUTOUT_AIM_CYCLE_NUMBERS:
             lo, hi = C.CUTOUT_AIM_CYCLE_NUMBERS[k]
             if isinstance(x, bool) or not isinstance(x, (int, float)) or not lo <= x <= hi:
@@ -384,7 +440,7 @@ def cycle_of(raw: Dict[str, Any], where: str) -> Tuple[Dict[str, Any], List[str]
                 continue
             base[k] = float(x)
         else:
-            errs.append(f"{where}.{k}: unknown cycle key; use use, path, mode, axis, "
+            errs.append(f"{where}.{k}: unknown cycle key; use use, path, mode, axis, alternate, "
                         + ", ".join(C.CUTOUT_AIM_CYCLE_NUMBERS))
     base.setdefault("path", "none")
     base["_own"] = tuple(k for k in ("span", "lift", "size") if k in low)  # the call's own amplitude wins
@@ -393,7 +449,7 @@ def cycle_of(raw: Dict[str, Any], where: str) -> Tuple[Dict[str, Any], List[str]
 
 def release_of(v, where: str, raw: Any, ch, chars: Dict[str, Any], stage) -> Optional[Dict[str, Any]]:
     """What letting go does: place (keeps its world place), drop (falls to its ground), or a throw {to: [x, y] |
-    {id, part} (caught there), height (px above the higher end)}."""
+    {id, part} (caught there; its own id = its own hand), height (px above the higher end)}."""
     from src.gallery.visuals import attach as AT
     from src.gallery.visuals import units as U
     if raw is True or _snake(raw) in ("true", "yes", "on", "place", "put", "put_down", "let_go"):
@@ -437,7 +493,9 @@ def release_of(v, where: str, raw: Any, ch, chars: Dict[str, Any], stage) -> Opt
                 return None
             return out
         if to not in (None, ""):
-            evs, errs = AT.parse(to if isinstance(to, dict) else {"to": to}, where + ".to", chars, ch.id,
+            own = isinstance(to, dict) and ch.id in [_snake(to.get(k)) for k in to if _snake(k) in ("id", "to")]
+            evs, errs = AT.parse(to if isinstance(to, dict) else {"to": to}, where + ".to", chars,
+                                 "" if own and to.get("part") else ch.id,  # into its own hand: a toss it catches
                                  timed=False, frame=v.frame)
             for e in errs[:3]:
                 v.err("", e)
@@ -461,8 +519,13 @@ def nearest(aim: Aim, ch, target, t: float, from_xy: Tuple[float, float]) -> Non
     at t, fixed on the part for the beat (a nose goes to the ball's near side, a hand onto the back's top)."""
     from src.gallery.visuals import attach as AT
     T0 = R.pose_transforms(target.rig, {})
-    x, y = target.pos_at(t)
+    x, y = target.rest_at(t)
     f = target.facing_at(t)
+    mine = _own_hold(aim, ch, {target.id: target}, t)
+    if mine is not None:  # held in its other hand: where that has it
+        chars = getattr(ch, "cast", None) or {}
+        (gx, gy), (ahead, down) = _palm_at(aim, ch, mine[1], chars, t, None), _held_anchor(ch, target, mine[1], chars)
+        x, y = gx + ch.facing_at(t) * ahead, gy + down
 
     def stage_of(part):
         def stage(q):
@@ -501,8 +564,17 @@ def _held_box(ch, thing, e: Dict[str, Any], chars: Dict[str, Any]) -> Tuple[floa
     """(back, top, front, bottom) stage px of a held thing from the holder's grip point, the holder facing right (+
     = ahead / down): gripped in the call = where the grip beat touched it, held from the start = from its
     own held point (attach's self / hang)."""
-    from src.gallery.visuals import cutout as CU
     x0, y0, x1, y1 = solid_bounds(thing.rig)
+    t0 = e["t0"]
+    ox, oy = _held_anchor(ch, thing, e, chars)
+    ft = thing.facing_at(t0) * ch.facing_at(t0)
+    xs = (ox + ft * thing.k * x0, ox + ft * thing.k * x1)
+    return min(xs), oy + thing.k * y0, max(xs), oy + thing.k * y1
+
+
+def _held_anchor(ch, thing, e: Dict[str, Any], chars: Dict[str, Any]) -> Tuple[float, float]:
+    """(ahead, down) stage px from the holder's grip point to the held thing's own anchor, before any tilt."""
+    from src.gallery.visuals import cutout as CU
     t0 = e["t0"]
     fh = ch.facing_at(t0)
     seg = next((s for s in ch.segs if getattr(s, "aim_beat", None) is not None and s.aim_beat.grip
@@ -510,14 +582,132 @@ def _held_box(ch, thing, e: Dict[str, Any], chars: Dict[str, Any]) -> Tuple[floa
                 and abs(s.t1 - t0) < 1e-6), None) if e.get("keep") else None
     if seg is not None:
         gx, gy = target_rest(seg.aim_beat, chars, t0)
-        ax, ay = thing.pos_at(t0)
-        ox, oy = (ax - gx) * fh, ay - gy
-    else:
-        sx, sy = CU._self_off(thing, e, t0, 0.0, 1.0)
-        ox, oy = -sx * fh, -sy
-    ft = thing.facing_at(t0) * fh
-    xs = (ox + ft * thing.k * x0, ox + ft * thing.k * x1)
-    return min(xs), oy + thing.k * y0, max(xs), oy + thing.k * y1
+        ax, ay = thing.rest_at(t0)
+        return (ax - gx) * fh, ay - gy
+    sx, sy = CU._self_off(thing, e, t0, 0.0, 1.0)
+    dx, dy = e.get("at") or (0.0, 0.0)
+    return dx - sx * fh, dy - sy
+
+
+def _held_vec(ch, thing, e: Dict[str, Any], chars: Dict[str, Any], q: Tuple[float, float], t: float
+              ) -> Tuple[float, float]:
+    """(ahead, down) stage px from the holder's grip point to a held thing's point ``q`` (its rig at rest)."""
+    ox, oy = _held_anchor(ch, thing, e, chars)
+    return ox + ch.facing_at(t) * thing.facing_at(t) * thing.k * q[0], oy + thing.k * q[1]
+
+
+def _take_tool(v, aim: Aim, ch, chars: Dict[str, Any], t0: float, t1: float,
+               held: Optional[Tuple[Any, Dict[str, Any]]] = None) -> None:
+    """The held thing a step tilts or reaches with: ``aim.tool`` = {"id", "e", "len", "drawn", "angle"} (tip: px and
+    direction from the grip to the working point: 0 ahead, 90 down)."""
+    from src.gallery.visuals import attach as AT
+    aim.tool, aim.span = None, (t0, t1)
+    if aim.tip is None and aim.tilt is None and not aim.cycle.get("swing"):
+        return
+    held = held or _held_by(aim, ch, chars, t0)
+    if held is None:
+        v.notes.append(f"{(aim.tip or {}).get('where') or aim.kind}: {ch.id} holds nothing in that "
+                       f"{'hand' if arms(ch.rig, aim.hand, aim.use) else 'mouth'} at {t0:.2f}s to tilt or reach with: "
+                       "it reaches with its own end")
+        aim.tip = aim.tilt = None
+        return
+    thing, e = held
+    aim.tool = {"id": thing.id, "e": e}
+    if aim.tip is None:
+        return
+    grip = _held_vec(ch, thing, e, chars, (0.0, 0.0), t0)
+    f = ch.facing_at(t0) * thing.facing_at(t0) * thing.k
+    pose = (thing.rig.get("states") or {}).get(_snake(aim.plays)) if isinstance(aim.plays, str) else None
+    pose = {k: x for k, x in (pose or {}).items() if isinstance(x, dict) and k in {p["id"] for p in thing.rig["parts"]}}
+    got = AT.work_point(thing.rig, aim.tip["part"], aim.tip["point"], (-grip[0] / f, -grip[1] / thing.k), pose)
+    if got is None:
+        v.err(aim.tip["where"], f"{thing.id} has no part {aim.tip['part']}; its parts: "
+                                f"{', '.join(AT.part_names(thing.rig)[:24])} (true = its working end)")
+        aim.tip = None
+        return
+    ahead, down = _held_vec(ch, thing, e, chars, got, t0)
+    size, drawn = math.hypot(ahead, down), math.degrees(math.atan2(down, ahead))
+    aim.held_end = True
+    aim.tool.update(len=size, drawn=drawn, angle=drawn if aim.tip["angle"] == "drawn" else aim.tip["angle"])
+    if aim.tool["angle"] is None:
+        base = ch.pos_at(t0)[1] + ch.k * _base_rest(ch, aim.hand, aim.use)[1]
+        to = aim.xy or target_rest(aim, chars, t0)
+        aim.tool["angle"] = tool_angle(to[1] - base, reach_px(ch, aim.hand, aim.use), size)
+
+
+class _Quiet:
+    """Findings a planning pass drops (the beat itself says them)."""
+
+    def __init__(self):
+        self.notes: List[str] = []
+
+    def err(self, _where: str, _msg: str) -> None:
+        pass
+
+
+def tip_stand(ch, target, nxt: Optional[Dict[str, Any]], chars: Dict[str, Any], t: float) -> Tuple[float, float]:
+    """(ahead, down) px the next beat's tool reaches past the palm, so a walk with gap "reach" stops where the tool
+    lands and not the hand; (0, 0) without a tip."""
+    from src.gallery.visuals import attach as AT
+    from src.gallery.visuals import cutout as CU
+    if not nxt or nxt.get("tip") in (None, "", False):
+        return 0.0, 0.0
+    hand, quiet = _snake(nxt.get("hand") or "near"), _Quiet()
+    use = _snake(nxt.get("with") or "")
+    what = _snake(nxt.get("what") or "")
+    probe = Aim("reach", None, None, hand if hand in ("near", "far", "both") else "near", "still",
+                what if what in chars else "", use if use in USES else "")
+    probe.tip, probe.plays = _tip_of(quiet, "", nxt["tip"]), nxt.get("plays")
+    to = nxt.get("to")
+    evs = AT.parse(to, "", chars, ch.id, timed=False)[0] if isinstance(to, dict) else []
+    known = evs and evs[0]["to"] in chars and AT.find_part(chars[evs[0]["to"]].rig, evs[0].get("part") or "") is not None
+    x, y = target.rest_at(t)
+    probe.xy = CU._attach_rest_point(chars[evs[0]["to"]], evs[0], t) if known else (x, y - target.height_px() / 2)
+    held = _held_by(probe, ch, chars, t)
+    if held is None:  # a grip earlier in the call (its hold is made after the beats)
+        took = max((s for s in ch.segs if getattr(s, "aim_beat", None) is not None and s.aim_beat.grip
+                    and s.aim_beat.ev is not None and s.aim_beat.ev["to"] in chars
+                    and probe.what in ("", s.aim_beat.ev["to"])), key=lambda s: s.t1, default=None)
+        if took is None:
+            return 0.0, 0.0
+        held = chars[took.aim_beat.ev["to"]], {"to": ch.id, "keep": True, "t0": took.t1, "t1": math.inf, "at": (0.0, 0.0)}
+    _take_tool(quiet, probe, ch, chars, t, t + 1.0, held)
+    if probe.tool is None or "len" not in probe.tool:
+        return 0.0, 0.0
+    a = math.radians(probe.tool["angle"])
+    return round(probe.tool["len"] * math.cos(a), 3), round(probe.tool["len"] * math.sin(a), 3)
+
+
+def tool_angle(below: float, reach: float, size: float) -> float:
+    """The angle a tool is held at when the call gives none: in line with an arm reaching for a point ``below`` px
+    under its shoulder."""
+    most = C.CUTOUT_TIP_ANGLE_MAX
+    return max(-most, min(most, math.degrees(math.asin(max(-1.0, min(1.0, below / max(
+        1e-6, reach * C.CUTOUT_AIM_GAP_SHARE + size)))))))
+
+
+def _tilt_at(aim: Aim, t: float) -> float:
+    if aim.tilt is None:
+        return 0.0
+    t0, t1 = aim.span
+    dur = max(1e-6, t1 - t0)
+    s = max(0.0, min(dur, t - t0))
+    return float(aim.tilt.value(s / dur, {"p": s / dur, "t": s, "dur": dur}))
+
+
+def _swing(aim: Aim) -> float:
+    """Degrees a tap turns the tool back at the top of its lift."""
+    if aim.tool is None:
+        return 0.0
+    return float(aim.cycle.get("swing", C.CUTOUT_TIP_SWING_DEG if aim.tip and aim.cycle.get("path") == "tap" else 0.0))
+
+
+def _tool_vec(aim: Aim, ch, t: float, back: float = 0.0) -> Tuple[float, float]:
+    """Stage px from the palm to the working point at t (``back``: degrees swung back)."""
+    if aim.tool is None or "len" not in aim.tool:
+        return 0.0, 0.0
+    a = math.radians(aim.tool["angle"] + _tilt_at(aim, t) - back)
+    return ch.facing_at(t) * aim.tool["len"] * math.cos(a), aim.tool["len"] * math.sin(a)
 
 
 def _own_point(aim: Aim, ch, chars: Dict[str, Any], t: float, fr: Optional[Dict[str, Any]] = None
@@ -546,7 +736,53 @@ def target_rest(aim: Aim, chars: Dict[str, Any], t: float) -> Tuple[float, float
     from src.gallery.visuals import cutout as CU
     if getattr(aim, "mouths", False):
         return _mouth_point(chars[aim.ev["to"]], None, t)
+    who = getattr(aim, "who", None)
+    mine = _own_hold(aim, who, chars, t) if who is not None else None
+    if mine is not None:
+        return _held_target(aim, who, *mine, chars, t, None)
     return CU._attach_rest_point(chars[aim.ev["to"]], aim.ev, t)
+
+
+def _own_hold(aim: Aim, ch, chars: Dict[str, Any], t: float) -> Optional[Tuple[Any, Dict[str, Any]]]:
+    """(thing, attach event) when the target is a thing ``ch`` itself holds in its other hand (or mouth) at t."""
+    if aim.ev is None or aim.ev.get("to") not in chars:
+        return None
+    thing = chars[aim.ev["to"]]
+    e = next((e for e in getattr(thing, "attach_events", None) or [] if e["to"] == ch.id and not e.get("flight")
+              and e["t0"] <= t + 1e-6 < e["t1"]), None)
+    if e is None:
+        return None
+    ends = {x for chain in arms(ch.rig, aim.hand, aim.use) for x in chain} or {muzzle_tip(ch.rig)[0]}
+    took = e.get("keep") and aim.grip and any(getattr(s, "aim_beat", None) is aim and abs(s.t1 - e["t0"]) < 1e-6
+                                              for s in ch.segs)
+    return None if took or e.get("part") in ends else (thing, e)
+
+
+def _held_target(aim: Aim, ch, thing, e: Dict[str, Any], chars: Dict[str, Any], t: float,
+                 fr: Optional[Dict[str, Any]]) -> Tuple[float, float]:
+    """The target point on a thing its own other hand holds: from where that hand is in ``fr`` (planning: where its
+    last reach left it, else at rest)."""
+    from src.gallery.visuals import attach as AT
+    from src.gallery.visuals import cutout as CU
+    pid, q = CU._attach_q(thing, aim.ev)
+    ahead, down = _held_vec(ch, thing, e, chars, R.apply(R.pose_transforms(thing.rig, {})[pid], *q), t)
+    gx, gy = _palm_at(aim, ch, e, chars, t, fr)
+    b = (getattr(ch, "_held_turns", None) or {}).get(thing.id, {}).get("b", 0.0) if fr is not None else 0.0
+    dx, dy = AT.turn(b, ch.facing_at(t) * ahead, down)
+    return gx + dx, gy + dy
+
+
+def _palm_at(aim: Aim, ch, e: Dict[str, Any], chars: Dict[str, Any], t: float, fr: Optional[Dict[str, Any]]
+             ) -> Tuple[float, float]:
+    from src.gallery.visuals import attach as AT
+    part = AT.find_part(ch.rig, e.get("part") or "")
+    last = None if fr is not None else max(
+        (s for s in ch.segs if getattr(s, "aim_beat", None) is not None and s.t1 <= t + 1e-6
+         and part["id"] in {x for chain in arms(ch.rig, s.aim_beat.hand, s.aim_beat.use) for x in chain}),
+        key=lambda s: s.t1, default=None)
+    if last is not None and last.aim_beat is not aim:
+        return _gapped(last.aim_beat, ch, t, target_rest(last.aim_beat, chars, t))
+    return _pt(ch, fr or _rest_frame(ch, t), part["id"], AT.grip_point(ch.rig, part))
 
 
 def limits(ch, hand: str, use: str = "") -> Tuple[float, float, float]:
@@ -601,7 +837,7 @@ def _below_grip(thing, e: Dict[str, Any], ch, chars: Dict[str, Any]) -> float:
                     and s.aim_beat.ev is not None and s.aim_beat.ev["to"] == thing.id
                     and abs(s.t1 - e["t0"]) < 1e-6), None)
         if seg is not None:
-            return max(0.0, thing.pos_at(e["t0"])[1] - target_rest(seg.aim_beat, chars, e["t0"])[1])
+            return max(0.0, thing.rest_at(e["t0"])[1] - target_rest(seg.aim_beat, chars, e["t0"])[1])
     x0, y0, x1, y1 = R.bounds(thing.rig)
     p = AT.self_part(thing.rig, e)
     sy = R.apply(R.pose_transforms(thing.rig, {})[p["id"]], *p["joint"])[1] if p is not None else \
@@ -645,13 +881,13 @@ def check(v, where: str, aim: Aim, ch, chars: Dict[str, Any], t: float) -> None:
     sx, sy = x + f * ch.k * bx, y + ch.k * by
     if getattr(aim, "raise_how", None):
         side = "near" if aim.hand == "both" else aim.hand
-        if not aim.hand_given and aim.hand == "near" and arms(ch.rig, "far") and raise_ok(ch, "far", aim.raise_how) \
-                and not holds(ch, chars, "near", t):
-            if not raise_ok(ch, "near", aim.raise_how):
+        if not aim.hand_given and aim.hand == "near" and arms(ch.rig, "far", aim.use) \
+                and raise_ok(ch, "far", aim.raise_how, aim.use) and not holds(ch, chars, "near", t, aim.use):
+            if not raise_ok(ch, "near", aim.raise_how, aim.use):
                 aim.hand = side = "far"
                 aim.raise_far = True
-        aim.rel = raise_rel(ch, side, aim.raise_how)
-        aim.raise_reads = raise_ok(ch, side, aim.raise_how)
+        aim.rel = raise_rel(ch, side, aim.raise_how, aim.use)
+        aim.raise_reads = raise_ok(ch, side, aim.raise_how, aim.use)
     if not getattr(aim, "raise_how", None) and not aim.grip and _held_by(aim, ch, chars, t) is not None:
         aim.held_end = True
     if getattr(aim, "rel", None) is not None:
@@ -665,6 +901,8 @@ def check(v, where: str, aim: Aim, ch, chars: Dict[str, Any], t: float) -> None:
                 aim.xy = (aim.xy[0], y)
     if aim.ev is not None and getattr(aim, "nearest", False):
         nearest(aim, ch, chars[aim.ev["to"]], t, (sx, sy))
+    seg = next((s for s in ch.segs if getattr(s, "aim_beat", None) is aim), None)
+    _take_tool(v, aim, ch, chars, t, seg.t1 if seg is not None else t + 1.0)
     aim.give_gap = None
     _give_gap(aim, ch, chars, t)
     tx, ty = (_meeting(aim, ch, t, chars) if aim.ev is not None else None) or \
@@ -679,8 +917,12 @@ def check(v, where: str, aim: Aim, ch, chars: Dict[str, Any], t: float) -> None:
     inset = (aim.ev or {}).get("_inset", 0.0)
     if aim.kind == "point" or r <= 0 or dist <= r + bend + inset:
         return
-    if max(0.0, probe_miss(ch, x, y, f, (tx, ty), aim.hand, aim.use, aim.grips(), aim.ground) - inset) \
+    if max(0.0, probe_miss(ch, x, y, f, (tx, ty), aim.hand, aim.use, aim.grips(), aim.ground, shift=True) - inset) \
             <= C.CUTOUT_AIM_MISS_PX * max(1.0, ch.k):
+        return
+    if getattr(where, "free", False) and _nearer(aim, ch, chars, t, (sx, sy), r + bend, crouch, (x, y, f)):
+        v.notes.append(f"{where}: {ch.id} does not reach the usual place on {aim.ev['to']}; it goes to the nearest "
+                       "one (name a part to choose)")
         return
     who = aim.ev["to"] if aim.ev else f"[{tx:.0f}, {ty:.0f}]"
     part = f"'s {aim.ev.get('part')}" if aim.ev and aim.ev.get("part") else ""
@@ -691,6 +933,8 @@ def check(v, where: str, aim: Aim, ch, chars: Dict[str, Any], t: float) -> None:
         near = _reachable_parts(aim, chars, t, (sx, sy), r + bend, crouch) if aim.ev else []
         fix = (TOUCHING + (f": aim at a part it reaches ({', '.join(near)})" if near else
                            ": no part of it is in reach from here") + ", or make the character bigger (scale)")
+    elif getattr(aim, "own", None):
+        fix = "its arm is too short for that part of its own body: reach with its mouth instead (no hand)"
     elif -dy > r:
         fix = "the target is above its reach: lower the target or raise the character"
     base = ("hip" if aim.use == "foot" else "shoulder") if arms(ch.rig, aim.hand, aim.use) else "neck"
@@ -699,12 +943,47 @@ def check(v, where: str, aim: Aim, ch, chars: Dict[str, Any], t: float) -> None:
                  f"(limb {r:.0f} + bend {bend:.0f}, crouch {crouch:.0f}). {fix}")
 
 
-def _rows(c, x: float, y: float, face: int) -> Dict[int, Tuple[float, float]]:
-    """{row: (min x, max x)} of a character's rest outline on stage (rows CUTOUT_AIM_ROW_PX tall; edges sampled)."""
-    T0 = R.pose_transforms(c.rig, {})
+def _nearer(aim: Aim, ch, chars: Dict[str, Any], t: float, base: Tuple[float, float], reach: float, crouch: float,
+            at: Tuple[float, float, int]) -> bool:
+    """The place the call left open (a verb's own pick) is out of reach: the point of the target nearest the reacher
+    instead, where that one is in reach (False: nothing changed)."""
+    from src.gallery.visuals import cutout as CU
+    if aim.ev is None or aim.kind != "reach" or getattr(aim, "own", None):
+        return False
+    other = chars[aim.ev["to"]]
+    if not CU.alive_kind(other) and (aim.ev.get("part") or not getattr(aim, "nearest", False)):
+        return False  # its keys, its ladle, its open top: no other place will do
+    was, near = dict(aim.ev), getattr(aim, "nearest", False)
+    # From as low as it can get
+    start = (base[0], min(max(base[1], target_rest(aim, chars, t)[1]), base[1] + crouch))
+    for k in [k for k in aim.ev if k.startswith("_")]:
+        del aim.ev[k]
+    aim.ev["part"] = ""
+    aim.nearest = True
+    nearest(aim, ch, other, t, start)
+    tx, ty = _gapped(aim, ch, t, target_rest(aim, chars, t))
+    inset = aim.ev.get("_inset", 0.0)
+    dy = ty - base[1]
+    if math.hypot(tx - base[0], max(0.0, dy - crouch) if dy > 0 else -dy) <= reach + inset or max(
+            0.0, probe_miss(ch, *at, (tx, ty), aim.hand, aim.use, aim.grips(), aim.ground, shift=True) - inset) \
+            <= C.CUTOUT_AIM_MISS_PX * max(1.0, ch.k):
+        return True
+    aim.ev.clear()
+    aim.ev.update(was)
+    aim.nearest = near
+    return False
+
+
+def _rows(c, x: float, y: float, face: int, T: Optional[Dict[str, Any]] = None, skip: Sequence[str] = ()
+          ) -> Dict[int, Tuple[float, float]]:
+    """{row: (min x, max x)} of a character's outline on stage (pose transforms ``T``, default at rest; without the
+    parts ``skip``; rows CUTOUT_AIM_ROW_PX tall; edges sampled)."""
+    T0 = T or R.pose_transforms(c.rig, {})
     out: Dict[int, Tuple[float, float]] = {}
     step = C.CUTOUT_AIM_ROW_PX
     for p in c.rig["parts"]:
+        if p["id"] in skip:
+            continue
         for pp, closed in R._all_points(p["drawing"]):
             pts = [R.apply(T0[p["id"]], *q) for q in pp]
             pts = [(x + face * c.k * px, y + c.k * py) for px, py in pts]
@@ -721,15 +1000,15 @@ def _rows(c, x: float, y: float, face: int) -> Dict[int, Tuple[float, float]]:
     return out
 
 
-def row_touch_x(ch, target, t: float, d: int, y: float, touch_x: float) -> float:
+def row_touch_x(ch, target, t: float, d: int, y: float, touch_x: float, skip: Sequence[str] = ()) -> float:
     """Where ``ch`` (facing d) stands touching ``target`` row by row: the outlines meet only where both are drawn
     at that height (a dog's head passes under a person's head to the shins; feet on the ground, the lowest
     CUTOUT_AIM_FEET_ROWS, pass beside each other); never further than ``touch_x``."""
-    tx, ty = target.pos_at(t)
+    tx, ty = target.rest_at(t)
     theirs = _rows(target, tx, ty, target.facing_at(t))
-    mine = _rows(ch, 0.0, y, d)
+    mine = _rows(ch, 0.0, y, d, skip=skip)
     need = None
-    feet = min(ty, y) - C.CUTOUT_AIM_FEET_ROWS * min(ch.height_px(), target.height_px())
+    feet = _feet_y(ch, target, y, ty)
     for r, (lo, hi) in mine.items():
         if r not in theirs or r * C.CUTOUT_AIM_ROW_PX > feet:
             continue
@@ -743,10 +1022,129 @@ def row_touch_x(ch, target, t: float, d: int, y: float, touch_x: float) -> float
     return max(touch_x, need) if d > 0 else min(touch_x, need)
 
 
+def _feet_y(ch, target, y: float, ty: float) -> float:
+    """Stage y under which two outlines pass beside each other (the lowest CUTOUT_AIM_FEET_ROWS of the shorter)."""
+    return min(ty, y) - C.CUTOUT_AIM_FEET_ROWS * min(ch.height_px(), target.height_px())
+
+
+def _seg_T(c, seg, phase: Optional[float], t: float, moved: bool = False) -> Optional[Dict[str, Any]]:
+    """Pose transforms ``seg`` gives ``c`` at ``phase`` (or at t); ``moved``: with the clip's own root x (a lunge's
+    thrust and recoil). None without a clip."""
+    from src.gallery.visuals import cutout as CU
+    from src.gallery.visuals import motions as M
+    if seg is None or seg.bound is None:
+        return None
+    ph = phase if phase is not None else seg.phase(t)
+    if seg.clip["kind"] == "cycle":
+        ph %= 1.0
+    pose, root = M.sample(seg.bound, ph, max(0.0, t - seg.t0), seg.env, None)
+    root = {k: x for k, x in root.items() if moved or k != "x"}
+    CU._limb_targets(c.rig, pose, root)
+    return R.pose_transforms(c.rig, {**pose, "__root__": root})
+
+
+def lunge_x(ch, seg, target, t: float, d: int) -> Optional[float]:
+    """Where a one-shot with gap "touch" ends (x) so its outline, as posed when it lands, just meets the target's at
+    the heights both are drawn at; None when no height is shared (it lands over / under it)."""
+    from src.gallery.visuals import cutout as CU
+    tx, ty = target.rest_at(t)
+    theirs = _rows(target, tx, ty, target.facing_at(t), _seg_T(target, CU._seg_at(target, t), None, t))
+    feet = _feet_y(ch, target, ty, ty)
+    span = seg.clip["length"] / max(0.05, seg.env.get("speed", 1.0))
+    met: List[Tuple[float, float]] = []
+    for ph in sorted(set(CU._landed_phases(seg))):
+        need = None
+        mine = _rows(ch, 0.0, ty, d, _seg_T(ch, seg, ph, seg.t0 + ph * seg.clip["length"], moved=True))
+        for r, (lo, hi) in mine.items():
+            if r not in theirs or r * C.CUTOUT_AIM_ROW_PX > feet:
+                continue
+            x = theirs[r][0] - hi if d > 0 else theirs[r][1] - lo
+            need = x if need is None else (min(need, x) if d > 0 else max(need, x))
+        if need is not None:
+            met.append((ph * span, need * d))
+    if not met:
+        return None
+    first = min(x for _t, x in met)
+    # touching for as long as an eye sees it, not for one instant between two frames
+    held = [max(x for t_, x in met if t0 - 1e-6 <= t_ <= t0 + C.CUTOUT_LUNGE_TOUCH_SECONDS) for t0, _x in met
+            if t0 + C.CUTOUT_LUNGE_TOUCH_SECONDS <= met[-1][0] + 1e-6]
+    return d * min(min(held, default=first), first + C.CUTOUT_LUNGE_PRESS_SHARE * min(ch.height_px(), target.height_px()))
+
+
+def _polys_at(c, fr) -> List[List[Tuple[float, float]]]:
+    return [[_pt(c, fr, p["id"], q) for q in pp] for p in c.rig["parts"]
+            for pp, closed in R._all_points(p["drawing"]) if closed and len(pp) > 2]
+
+
+def outline_gap(a: List[List[Tuple[float, float]]], b: List[List[Tuple[float, float]]]) -> float:
+    """Stage px between two drawn bodies' outlines (0 when they touch or cross)."""
+    import numpy as np
+    from src.gallery.visuals import motion_matrix as MM
+    if not a or not b:
+        return math.inf
+
+    def ends(polys):
+        p = np.array([q for poly in polys for q in poly])
+        n = np.array([q for poly in polys for q in poly[1:] + poly[:1]])
+        return p, n
+
+    def to_edges(pts, edges):
+        p, n = edges
+        v = n - p
+        w = pts[:, None, :] - p[None, :, :]
+        u = np.clip((w * v).sum(-1) / np.maximum((v * v).sum(-1), 1e-12), 0.0, 1.0)
+        return float(np.hypot(*np.moveaxis(w - u[..., None] * v, -1, 0)).min())
+    ea, eb = ends(a), ends(b)
+    for pts, polys in ((a, b), (b, a)):
+        for q in (poly[0] for poly in pts):
+            if any(MM._inside(q[0], q[1], poly) for poly in polys):
+                return 0.0
+    mid = min(to_edges(ea[0], eb), to_edges(eb[0], ea))
+    return min(mid, to_edges((ea[0] + ea[1]) / 2, eb))
+
+
+def measure_touch(ch, chars: Dict[str, Any], frames: Dict[str, List[Dict[str, Any]]], times: Sequence[float]) -> None:
+    """Every lunge with gap "touch": ``seg.touch_miss`` = the least px between the two drawn outlines while it lands
+    (the target as it stands before it reacts), ``seg.touch_at`` = when."""
+    for seg in ch.segs:
+        lands = getattr(seg, "lands", None)
+        if lands is None or seg.target not in frames:
+            continue
+        target, mine, theirs = chars[seg.target], frames[ch.id], frames[seg.target]
+        idx = [i for i, t in enumerate(times) if seg.t0 <= t <= seg.t1 + 1e-6
+               and (seg.dist_u(t) >= 0.9 or abs(t - lands) <= C.CUTOUT_LUNGE_TOUCH_SECONDS)]
+        if not idx:
+            continue
+        before = max([i for i, t in enumerate(times) if t <= lands + 1e-6] or [0])
+        best = (math.inf, lands)
+        for i in idx:
+            gap = outline_gap(_polys_at(ch, mine[i]), _polys_at(target, theirs[min(i, before)]))
+            if gap < best[0]:
+                best = (gap, float(times[i]))
+            if gap <= 0.5:
+                break
+        seg.touch_miss, seg.touch_at = best
+
+
+def touch_text(ch, seg, chars: Dict[str, Any]) -> Optional[str]:
+    """What a lunge that never touched says (None when it touched): the px left, and that the target reacts to a hit
+    that did not land."""
+    miss = getattr(seg, "touch_miss", 0.0)
+    if miss <= C.CUTOUT_AIM_MISS_PX * max(1.0, ch.k):
+        return None
+    target = chars[seg.target]
+    hit = any(getattr(s, "reaction", False) and abs(s.t0 - seg.lands) < 1.0 for s in target.segs)
+    return (f"{ch.id}'s {(seg.clip or {}).get('name') or 'lunge'} ({getattr(seg, 'where', '')}) lands "
+            f"{miss:.0f}px short of {target.id} at {seg.touch_at:.2f}s"
+            + (f", yet {target.id} reacts as if hit" if hit else "")
+            + ": start it nearer or give it more room, bring the two closer in size"
+            + (', or react "none"' if hit else ""))
+
+
 def _raise_arc(ch, fr, aim: Aim, target: Tuple[float, float], w: float) -> Tuple[float, float]:
     """A raise's hand on its way up: round the shoulder from where it hangs, the back way (a straight line from the
     hip to above the head crosses the face)."""
-    got = arms(ch.rig, aim.hand)
+    got = arms(ch.rig, aim.hand, aim.use)
     if not got:
         return target
     u_id, l_id, h_id = got[0]
@@ -769,17 +1167,17 @@ def _raise_arc(ch, fr, aim: Aim, target: Tuple[float, float], w: float) -> Tuple
     return sx + f * r * math.sin(a), sy - r * math.cos(a)
 
 
-def holds(ch, chars: Dict[str, Any], hand: str, t: float) -> bool:
+def holds(ch, chars: Dict[str, Any], hand: str, t: float, use: str = "") -> bool:
     """Something is attached to that arm of ``ch`` at t (a held prop)."""
-    ids = {x for chain in arms(ch.rig, hand) for x in chain}
+    ids = {x for chain in arms(ch.rig, hand, use) for x in chain}
     return any(e["to"] == ch.id and str(e.get("part") or "") in ids and e["t0"] <= t + 1e-6 < e["t1"]
                for c in chars.values() if c is not ch for e in (getattr(c, "attach_events", None) or []))
 
 
-def _hand_size(ch, hand: str) -> float:
+def _hand_size(ch, hand: str, use: str = "") -> float:
     """Stage px from the palm (grip point) to the hand's farthest drawn point; 0 without a hand."""
     from src.gallery.visuals import attach as AT
-    got = arms(ch.rig, hand)
+    got = arms(ch.rig, hand, use)
     if not got:
         return 0.0
     h = next(p for p in ch.rig["parts"] if p["id"] == got[0][2])
@@ -810,16 +1208,16 @@ def _near_head(ch, fr, px: float, py: float, clear: float) -> bool:
     return False
 
 
-def _hand_hidden(ch, fr, hand: str) -> bool:
+def _hand_hidden(ch, fr, hand: str, use: str = "") -> bool:
     """The hand's palm inside the head's drawn outline, or nearer it than CUTOUT_AIM_RAISE_CLEAR of the hand's
     size (a raised hand that reads as nothing)."""
     from src.gallery.visuals import attach as AT
-    got = arms(ch.rig, hand)
+    got = arms(ch.rig, hand, use)
     if not got:
         return False
     h = next(p for p in ch.rig["parts"] if p["id"] == got[0][2])
     px, py = _pt(ch, fr, h["id"], AT.grip_point(ch.rig, h))
-    return _near_head(ch, fr, px, py, _hand_size(ch, hand) * C.CUTOUT_AIM_RAISE_CLEAR)
+    return _near_head(ch, fr, px, py, _hand_size(ch, hand, use) * C.CUTOUT_AIM_RAISE_CLEAR)
 
 
 def _rest_frame(ch, t: float) -> Dict[str, Any]:
@@ -829,14 +1227,14 @@ def _rest_frame(ch, t: float) -> Dict[str, Any]:
     return fr
 
 
-def raise_rel(ch, hand: str, how: str = "up") -> Tuple[float, float]:
+def raise_rel(ch, hand: str, how: str = "up", use: str = "") -> Tuple[float, float]:
     """The rig's stated raise as (ahead, up) shares of its reach: the arm straight (CUTOUT_AIM_RAISE_REACH of its
     reach) at the most upright angle whose hand lands and whose arm covers no eye or mouth (pose_read's face
     rule) and whose palm shows beside the head (not inside its outline), tried outward from straight up
     (``back``: from CUTOUT_AIM_RAISE_BACK_DEG behind it, a wind-up). A big-headed rig's raised hand stays
     beside its head: its arm is shorter than shoulder to crown (the guide says so); nothing is stretched."""
     from src.gallery.visuals import pose_read as PR
-    key = (hand, how)
+    key = (hand, how, use)
     memo = ch.rig.setdefault("_raise_memo", {})
     if key in memo:
         return memo[key]
@@ -845,8 +1243,8 @@ def raise_rel(ch, hand: str, how: str = "up") -> Tuple[float, float]:
     if how == "front":  # toward someone ahead (a high five): never behind the head
         steps = [k * C.CUTOUT_AIM_RAISE_STEP_DEG for k in range(0, 13)]
     reach = C.CUTOUT_AIM_RAISE_REACH
-    r = reach_px(ch, hand)
-    bx, by = _base_rest(ch, hand)
+    r = reach_px(ch, hand, use)
+    bx, by = _base_rest(ch, hand, use)
     best = None
     for a in steps:
         u, w = math.sin(math.radians(a)) * reach, math.cos(math.radians(a)) * reach
@@ -854,14 +1252,14 @@ def raise_rel(ch, hand: str, how: str = "up") -> Tuple[float, float]:
         target = (x + ch.k * bx + u * r, y + ch.k * by - w * r)
         fr = {"pose": {}, "root": {}, "face": 1, "xy": (x, y), "t": 0.0}
         _recompute(ch, fr)
-        probe = Aim("reach", None, target, hand, "still", "", "")
+        probe = Aim("reach", None, target, hand, "still", "", use)
         probe.raise_how = how
         miss = _solve_arm(ch, fr, probe, target, 1.0, {})[0]
         if miss > C.CUTOUT_AIM_MISS_PX * max(1.0, ch.k):
             continue
         if any(f["rule"] == "limb_head" for f in PR.frame_faults(ch.rig, fr["T"], fr["pose"])):
             continue
-        if _hand_hidden(ch, fr, hand):
+        if _hand_hidden(ch, fr, hand, use):
             continue
         best = (u, w)
         break
@@ -870,10 +1268,10 @@ def raise_rel(ch, hand: str, how: str = "up") -> Tuple[float, float]:
     return memo[key]
 
 
-def raise_ok(ch, hand: str, how: str = "up") -> bool:
+def raise_ok(ch, hand: str, how: str = "up", use: str = "") -> bool:
     """Whether ``raise_rel`` found a raise that reads (hand beside the head, face clear)."""
-    raise_rel(ch, hand, how)
-    return ch.rig.get("_raise_ok", {}).get((hand, how), False)
+    raise_rel(ch, hand, how, use)
+    return ch.rig.get("_raise_ok", {}).get((hand, how, use), False)
 
 
 def mouth_front(kind: str, ev: Dict[str, Any], ch, target_rig: Dict[str, Any], hand: str, use: str) -> bool:
@@ -886,21 +1284,46 @@ def mouth_front(kind: str, ev: Dict[str, Any], ch, target_rig: Dict[str, Any], h
 
 
 def stand_x(ch, target, raw_to: Any, t: float, d: int, y: float, touch_x: float, hand: str = "near", use: str = "",
-            meet: str = "", kind: str = "", grip: bool = False, gap: float = 0.0) -> float:
+            meet: str = "", kind: str = "", grip: bool = False, gap: float = 0.0, tip: Tuple[float, float] = (0.0, 0.0)) -> float:
     """Where a walk with ``gap: "reach"`` stops (x): the next aim beat's point (``raw_to`` {id, part}; the target's
     middle without one) inside CUTOUT_AIM_GAP_SHARE of the reach from the shoulder / neck base, never past touching
     (``touch_x``)."""
     key = (target.id, round(t, 4), d, round(y, 3), round(touch_x, 3), hand, repr(raw_to),
-           tuple(round(v, 3) for v in target.pos_at(t)), target.facing_at(t), ch.k, target.k, use, meet, kind, grip,
-           round(gap, 3))
+           tuple(round(v, 3) for v in target.rest_at(t)), target.facing_at(t), ch.k, target.k, use, meet, kind, grip,
+           round(gap, 3), tip)
     memo = ch.__dict__.setdefault("_stand_memo", {})
     if key not in memo:
-        memo[key] = _stand_x(ch, target, raw_to, t, d, y, touch_x, hand, use, meet, kind, grip, gap)
+        x = memo[key] = _stand_x(ch, target, raw_to, t, d, y, touch_x, hand, use, meet, kind, grip, gap, tip)
+        if use == "paw":  # stopped by its own head: the head may pass over the thing
+            from src.gallery.visuals import pose_read as PR
+            far = target.rest_at(t)[0]
+            near = row_touch_x(ch, target, t, d, y, min(touch_x, far) if d > 0 else max(touch_x, far),
+                               skip=PR.groups(ch.rig)["head"])
+            if (near - touch_x) * d > 0.5:
+                ok = C.CUTOUT_AIM_STAND_MARGIN * C.CUTOUT_AIM_MISS_PX * max(1.0, ch.k)
+                if tip == (0.0, 0.0) and _stand_miss(ch, target, raw_to, t, d, y, x, hand, use, grip) > ok:
+                    memo[key] = _stand_x(ch, target, raw_to, t, d, y, near, hand, use, meet, kind, grip, gap, tip)
     return memo[key]
 
 
+def _stand_miss(ch, target, raw_to: Any, t: float, d: int, y: float, x: float, hand: str, use: str,
+                grip: bool) -> float:
+    """What the reach of the next beat would miss by, standing at x."""
+    from src.gallery.visuals import attach as AT
+    from src.gallery.visuals import cutout as CU
+    evs = AT.parse(raw_to, "", None, ch.id, timed=False, point_default="top")[0] if isinstance(raw_to, dict) else []
+    if not evs or evs[0]["to"] != target.id or AT.find_part(target.rig, evs[0].get("part") or "") is None:
+        return 0.0
+    ev = evs[0]
+    if not any(_snake(k) == "point" for k in raw_to):
+        bx, by = _base_rest(ch, hand, use)
+        nearest(Aim("reach", ev, None, hand, "still", "", use), ch, target, t, (x + d * ch.k * bx, y + ch.k * by))
+    return max(0.0, probe_miss(ch, x, y, d, CU._attach_rest_point(target, ev, t), hand, use, grip)
+               - (ev.get("_inset") or 0.0))
+
+
 def _stand_x(ch, target, raw_to: Any, t: float, d: int, y: float, touch_x: float, hand: str = "near", use: str = "",
-             meet: str = "", kind: str = "", grip: bool = False, gap: float = 0.0) -> float:
+             meet: str = "", kind: str = "", grip: bool = False, gap: float = 0.0, tip: Tuple[float, float] = (0.0, 0.0)) -> float:
     from src.gallery.visuals import attach as AT
     from src.gallery.visuals import cutout as CU
     if meet == "embrace":
@@ -927,13 +1350,13 @@ def _stand_x(ch, target, raw_to: Any, t: float, d: int, y: float, touch_x: float
         bx0, by0 = _base_rest(ch, hand, use)
         probe = Aim("reach", ev, None, hand, "still", "", use)
         nearest(probe, ch, target, t, (touch_x + d * ch.k * bx0, y + ch.k * by0))
-    px, py = CU._attach_rest_point(target, ev, t) if ev is not None else target.pos_at(t)
+    px, py = CU._attach_rest_point(target, ev, t) if ev is not None else target.rest_at(t)
     if ev is None:
         py -= target.height_px() / 2
     elif gap > 0 and mouth_to_mouth(ch, target, ev.get("part") or "", hand, use):
         px, py = _mouth_point(target, None, t)
-    px -= d * gap
-    grip = grip or gap > 0
+    px, py = px - d * (gap + tip[0]), py - tip[1]
+    grip = grip or gap > 0 or any(tip)
     bx, by = _base_rest(ch, hand, use)
     r = reach_px(ch, hand, use) * C.CUTOUT_AIM_GAP_SHARE
     dy = py - (y + ch.k * by)
@@ -945,41 +1368,58 @@ def _stand_x(ch, target, raw_to: Any, t: float, d: int, y: float, touch_x: float
     # The estimate above is a straight reach; the solver (bend / crouch with the feet planted / a muzzle's
     # chain) may get less: step nearer until it lands there, never past touching
     ok = C.CUTOUT_AIM_STAND_MARGIN * C.CUTOUT_AIM_MISS_PX * max(1.0, ch.k)
-    if probe_miss(ch, x, y, d, (px, py), hand, use, grip) > ok:
+    seen: Dict[float, float] = {}
+
+    def miss_at(at: float) -> float:
+        if at not in seen:
+            seen[at] = probe_miss(ch, at, y, d, (px, py), hand, use, grip)
+        return seen[at]
+    if miss_at(x) > ok:
         far, near = x, touch_x
-        if probe_miss(ch, near, y, d, (px, py), hand, use, grip) <= ok:
+        if miss_at(near) <= ok:
             for _ in range(C.CUTOUT_AIM_STAND_STEPS):
                 mid = (far + near) / 2
-                if probe_miss(ch, mid, y, d, (px, py), hand, use, grip) <= ok:
+                if miss_at(mid) <= ok:
                     near = mid
                 else:
                     far = mid
         x = near
-        if probe_miss(ch, x, y, d, (px, py), hand, use, grip) > ok:
+        if miss_at(x) > ok:
             step = reach_px(ch, hand, use) * C.CUTOUT_AIM_STAND_BACK / C.CUTOUT_AIM_STAND_STEPS
-            last = x
+            last, worse, off = x, 0, math.inf
             for j in range(1, C.CUTOUT_AIM_STAND_STEPS + 1):
                 cand = x - d * j * step
-                if probe_miss(ch, cand, y, d, (px, py), hand, use, grip) <= ok:
+                was, off = off, miss_at(cand)
+                if off <= ok:
                     lo, hi = cand, last
                     for _ in range(C.CUTOUT_AIM_STAND_STEPS):
                         mid = (lo + hi) / 2
-                        lo, hi = (mid, hi) if probe_miss(ch, mid, y, d, (px, py), hand, use, grip) <= ok else (lo, mid)
+                        lo, hi = (mid, hi) if miss_at(mid) <= ok else (lo, mid)
                     x = lo
                     break
+                worse = worse + 1 if off > was else 0
+                if worse > 1:  # further back only gets further off
+                    break
                 last = cand
+        if not getattr(ch, "_plan_shift", False) and miss_at(x) > ok:
+            # nowhere by itself: again with its weight moved over the feet (the trunk's pitch was tried)
+            ch._plan_shift = ch._leaning = True
+            try:
+                return _stand_x(ch, target, raw_to, t, d, y, touch_x, hand, use, meet, kind, grip, gap, tip)
+            finally:
+                ch._plan_shift = ch._leaning = False
     # Beak to beak: its rest tip never starts past the other's front; (morning pass) a muzzle's give: its grip
     # point never past its gapped target (a head curled back over it covers the face)
     if ev is not None and (ev.get("point") == "_front" or (gap > 0 and not arms(ch.rig, hand, use))):
         tid, q = mouth_end(ch.rig, gap > 0)
         tx = R.apply(R.pose_transforms(ch.rig, {})[tid], *q)[0] * ch.k
         back = min(x, px - tx) if d > 0 else max(x, px + tx)
-        if gap > 0 and back != x and probe_miss(ch, back, y, d, (px, py), hand, use, grip) > ok \
-                and probe_miss(ch, x, y, d, (px, py), hand, use, grip) <= ok:
+        if gap > 0 and back != x and miss_at(back) > ok \
+                and miss_at(x) <= ok:
             lo, hi = x, back
             for _ in range(C.CUTOUT_AIM_STAND_STEPS):
                 mid = (lo + hi) / 2
-                lo, hi = (mid, hi) if probe_miss(ch, mid, y, d, (px, py), hand, use, grip) <= ok else (lo, mid)
+                lo, hi = (mid, hi) if miss_at(mid) <= ok else (lo, mid)
             back = lo
         x = back
     return x
@@ -995,16 +1435,35 @@ def torso_front(rig: Dict[str, Any]) -> float:
 
 
 def probe_miss(ch, x: float, y: float, face: int, target: Tuple[float, float], hand: str = "near",
-               use: str = "", grip: bool = False, ground: bool = False) -> float:
+               use: str = "", grip: bool = False, ground: bool = False, shift: bool = False) -> float:
     """How far the solver's reach (from the rest pose, standing at x, y facing ``face``) ends from ``target`` (px):
-    what a reach beat there would get."""
+    what a reach beat there would get. ``shift``: with the body's weight moved over its feet too (the last
+    resort: a place to stand is picked without it)."""
     fr = {"pose": {}, "root": {}, "face": face, "xy": (x, y), "t": 0.0}
     _recompute(ch, fr)
     probe = Aim("reach", None, target, hand, "still", "", use)
     probe.grip, probe.ground = grip, ground
-    if arms(ch.rig, hand, use):
-        return _solve_arm(ch, fr, probe, target, 1.0, {})[0]
-    return _solve_muzzle(ch, fr, target, 1.0, grip)[0]
+    ch._no_shift = not (shift or getattr(ch, "_plan_shift", False))
+    try:
+        if arms(ch.rig, hand, use):
+            return _solve_arm(ch, fr, probe, target, 1.0, {})[0]
+        return _solve_muzzle(ch, fr, target, 1.0, grip)[0]
+    finally:
+        ch._no_shift = False
+
+
+def snout_note(aim: "Aim", ch) -> Optional[str]:
+    """A paw reach by a body whose snout goes far past the paw: said, never changed."""
+    if aim.use != "paw" or not arms(ch.rig, aim.hand, "paw"):
+        return None
+    from src.gallery.visuals import pose_read as PR
+    T0, head = R.pose_transforms(ch.rig, {}), set(PR.groups(ch.rig)["head"])
+    front = max((R.apply(T0[p["id"]], *q)[0] for p in ch.rig["parts"] if p["id"] in head
+                 for pp, _c in R._all_points(p["drawing"]) for q in pp), default=0.0)
+    if (front - _base_rest(ch, aim.hand, "paw")[0]) * ch.k <= C.CUTOUT_AIM_SNOUT_PAST * reach_px(ch, aim.hand, "paw"):
+        return None
+    return (f"{ch.id}'s snout goes far past its paw, so its head covers what the paw touches: reach with the mouth "
+            "instead (no with)")
 
 
 def body_front(ch, hand: str = "near") -> float:
@@ -1026,9 +1485,9 @@ def handoff_apart(ch, other, hand: str = "near", other_hand: str = "near", meet:
     CUTOUT_AIM_HANDOFF_REACH of the shorter reach)."""
     r1, r2 = reach_px(ch, hand, use), reach_px(other, other_hand, other_use)
     if meet == "high":
-        got = raise_rel(ch, hand, "front")[0] * r1 + raise_rel(other, other_hand, "front")[0] * r2
+        got = raise_rel(ch, hand, "front", use)[0] * r1 + raise_rel(other, other_hand, "front", other_use)[0] * r2
         room = (body_front(ch, hand) + body_front(other, other_hand)
-                + 2 * C.CUTOUT_AIM_MEET_CLEAR * max(_hand_size(ch, hand), _hand_size(other, other_hand)))
+                + 2 * C.CUTOUT_AIM_MEET_CLEAR * max(_hand_size(ch, hand, use), _hand_size(other, other_hand, other_use)))
         return max(got, min(room, C.CUTOUT_AIM_MEET_HIGH_REACH * (r1 + r2)))
     want = C.CUTOUT_AIM_HANDOFF_SHARE * (r1 + r2)
     clear = (body_front(ch, hand) + body_front(other, other_hand)
@@ -1050,14 +1509,14 @@ def handoff_note(aim: Aim, ch, chars: Dict[str, Any], t: float) -> Optional[str]
                    and s.aim_beat.ev is not None and s.aim_beat.ev["to"] == ch.id), None)
     if theirs is None or (aim.kind != "give" and (theirs.kind == "give" or ch.id > other.id)):
         return None
-    sx = ch.pos_at(t)[0] + ch.facing_at(t) * ch.k * _base_rest(ch, aim.hand)[0]
-    ox = other.pos_at(t)[0] + other.facing_at(t) * other.k * _base_rest(other, theirs.hand)[0]
+    sx = ch.pos_at(t)[0] + ch.facing_at(t) * ch.k * _base_rest(ch, aim.hand, aim.use)[0]
+    ox = other.pos_at(t)[0] + other.facing_at(t) * other.k * _base_rest(other, theirs.hand, theirs.use)[0]
     apart = abs(ox - sx)
     gap = apart - body_front(ch, aim.hand) - body_front(other, theirs.hand)
     want = C.CUTOUT_AIM_HANDOFF_CLEAR * min(ch.height_px(), other.height_px())
     if gap >= want - 1.0:
         return None
-    need = handoff_apart(ch, other, aim.hand, theirs.hand)
+    need = handoff_apart(ch, other, aim.hand, theirs.hand, use=aim.use, other_use=theirs.use)
     heads = f"heads overlapping by {-gap:.0f}px" if gap < 0 else f"heads {gap:.0f}px apart"
     gap_need = need - body_front(ch, aim.hand) - body_front(other, theirs.hand)
     if gap_need < want - 1.0:
@@ -1098,7 +1557,7 @@ def _give_gap(aim: Aim, ch, chars: Dict[str, Any], t: float) -> float:
     if got is not None:
         return got
     gap = 0.0
-    if aim.kind == "give" and aim.ev is not None and aim.what in chars and _meeting(aim, ch, t, chars) is None:
+    if aim.kind == "give" and not aim.tip and aim.ev is not None and aim.what in chars and _meeting(aim, ch, t, chars) is None:
         gap = held_gap(ch, chars[aim.what], t, aim.use, "near" if aim.hand == "both" else aim.hand)
     aim.give_gap = gap
     aim.mouths = gap > 0 and mouth_to_mouth(ch, chars[aim.ev["to"]], aim.ev.get("part") or "", aim.hand, aim.use) \
@@ -1126,7 +1585,11 @@ def _mouth_point(other, fr: Optional[Dict[str, Any]], t: float) -> Tuple[float, 
 
 
 def _gapped(aim: Aim, ch, t: float, xy: Tuple[float, float]) -> Tuple[float, float]:
-    """A give's target moved back toward the giver by its gap (the thing between them, touching the receiver)."""
+    """Where the palm goes for a target: back toward the giver by a give's gap (the thing between them, touching the
+    receiver), or where the tool's working point is on it."""
+    if aim.tool is not None and aim.tip:
+        dx, dy = _tool_vec(aim, ch, t)
+        return xy[0] - dx, xy[1] - dy
     gap = getattr(aim, "give_gap", None) or 0.0
     return (xy[0] - ch.facing_at(t) * gap, xy[1]) if gap else xy
 
@@ -1200,6 +1663,15 @@ def _weight(seg, t: float) -> float:
     return _ease((t - seg.t0) / span)
 
 
+def _late(aim: Aim) -> float:
+    """Seconds the second hand of an alternating cycle runs behind the first."""
+    return max(0.05, float(aim.cycle.get("period", 1.0))) / 2
+
+
+def _alternates(aim: Aim) -> bool:
+    return aim.hand == "both" and bool(aim.cycle.get("alternate"))
+
+
 def _profile(aim: Aim, t: float, t_in: float) -> Tuple[float, float, bool]:
     """(along, lift, on) of the cycle at t: along = share of the span moved from the contact point (-0.5..1), lift
     = share of ``lift`` off the surface (0..1); on False before it starts / after the repeats (resting on
@@ -1214,7 +1686,10 @@ def _profile(aim: Aim, t: float, t_in: float) -> Tuple[float, float, bool]:
         return 0.0, 0.0, False
     f = u % 1.0
     if path == "tap":
-        return 0.0, math.sin(math.pi * f), True
+        if not _swing(aim):
+            return 0.0, math.sin(math.pi * f), True
+        k = C.CUTOUT_TIP_BACK_SHARE  # a blow: raised slowly, brought down fast
+        return 0.0, _ease(f / k) if f < k else 1.0 - ((f - k) / (1 - k)) ** 2, True
     if path in ("circle", "line"):
         return f, 0.0, True
     if cyc.get("mode", "sweep") == "rock":
@@ -1279,20 +1754,20 @@ def _part_stage(aim: Aim, i: int, q, chars, carriers) -> Tuple[float, float]:
         return CU._stage_pt(target, cfr, *R.apply(cfr["T"][pid], *q))
     T0 = R.pose_transforms(target.rig, {})
     tt = getattr(target, "_aim_now", 0.0)
-    x, y = target.pos_at(tt)
+    x, y = target.rest_at(tt)
     px, py = R.apply(T0[pid], *q)
     return x + target.facing_at(tt) * target.k * px, y + target.k * py
 
 
 def head_px(ch) -> float:
-    """Stage height of the character's head group at rest (what a gesture's size is read against)."""
+    """Stage height of the character's head at rest, no hat or crest (what a gesture's size is read against)."""
     from src.gallery.visuals import pose_read as PR
     got = getattr(ch, "_head_px", None)
     if got is not None and got[0] is ch.rig:
         return got[1]
     T0 = R.pose_transforms(ch.rig, {})
     by_id = {p["id"]: p for p in ch.rig["parts"]}
-    ys = [R.apply(T0[pid], *q)[1] for pid in PR.groups(ch.rig)["head"] if pid in by_id
+    ys = [R.apply(T0[pid], *q)[1] for pid in PR.groups(ch.rig)["head"] if pid in by_id and by_id[pid].get("std")
           for pp, _c in R._all_points(by_id[pid]["drawing"]) for q in pp]
     h = (max(ys) - min(ys)) * ch.k if ys else C.CUTOUT_AIM_CYCLE_HEAD_SHARE * ch.height_px()
     ch._head_px = (ch.rig, h)
@@ -1311,7 +1786,7 @@ def _planned_px(aim: Aim, ch, chars) -> float:
     r = reach_px(ch, aim.hand, aim.use)
     lift = float(cyc.get("lift", 0.0)) * r
     if path == "tap":
-        return lift
+        return lift + 2 * ((aim.tool or {}).get("len") or 0.0) * abs(math.sin(math.radians(_swing(aim) / 2)))
     if path == "circle":
         return 2.0 * float(cyc.get("size", 0.05)) * r
     if path == "line":
@@ -1351,9 +1826,15 @@ def _chord(aim: Aim, info: Dict[str, Any], gain: float) -> float:
     return best
 
 
+def _most_gain(planned: float, ch, aim: Aim) -> float:
+    return max(C.CUTOUT_AIM_CYCLE_MAX_GAIN,
+               C.CUTOUT_AIM_CYCLE_REACH_MAX * reach_px(ch, aim.hand, aim.use) / max(1e-6, planned))
+
+
 def _gain(aim: Aim, ch, chars) -> float:
     """Engine-default cycle amplitudes lifted so the end travels at least ``cycle_min_px`` (the call's own amp
-    keys are kept as given); capped at CUTOUT_AIM_CYCLE_MAX_GAIN."""
+    keys are kept as given); capped at CUTOUT_AIM_CYCLE_MAX_GAIN, for a limb short beside the head at
+    CUTOUT_AIM_CYCLE_REACH_MAX of its reach."""
     got = getattr(aim, "_gain", None)
     if got is not None:
         return got
@@ -1363,12 +1844,13 @@ def _gain(aim: Aim, ch, chars) -> float:
         info = _outline(aim, chars) if aim.ev is not None and aim.cycle.get("path") == "outline" else None
         if info is not None:
             k = chars[aim.ev["to"]].k
-            while g < C.CUTOUT_AIM_CYCLE_MAX_GAIN and _chord(aim, info, g) * k < need:
-                g = min(C.CUTOUT_AIM_CYCLE_MAX_GAIN, g * 1.1)
+            most = _most_gain(_chord(aim, info, 1.0) * k, ch, aim)
+            while g < most and _chord(aim, info, g) * k < need:
+                g = min(most, g * 1.1)
         else:
             planned = _planned_px(aim, ch, chars)
             if planned > 1e-6:
-                g = min(C.CUTOUT_AIM_CYCLE_MAX_GAIN, max(1.0, need / planned))
+                g = min(_most_gain(planned, ch, aim), max(1.0, need / planned))
     aim._gain = g
     return g
 
@@ -1450,14 +1932,26 @@ def _lifted(aim: Aim, ch, t: float, target: Tuple[float, float], lx: float) -> T
     return target[0] + ux * lx, target[1] + uy * lx
 
 
+def _turned(ch, seg, t: float, target: Tuple[float, float]) -> Tuple[float, float]:
+    """A done reach's target once the body has turned round: carried round with it (mirrored about its x), so the head
+    / hand and what it holds stay as they were on the body."""
+    if ch.facing_at(t) == ch.facing_at(seg.t1 - 1e-6):
+        return target
+    return 2 * ch.pos_at(t)[0] - target[0], target[1]
+
+
 def _target_at(aim: Aim, ch, i: int, chars, carriers) -> Optional[Tuple[float, float]]:
     if getattr(aim, "own", None):
         frs = getattr(ch, "_aim_frames", None)
         return _own_point(aim, ch, chars, carriers_t(ch, i), frs[i] if frs is not None else None)
-    if aim.xy is not None:
-        return aim.xy
-    from src.gallery.visuals import cutout as CU
     t = carriers_t(ch, i)
+    if aim.xy is not None:
+        return _gapped(aim, ch, t, aim.xy) if aim.tip else aim.xy
+    from src.gallery.visuals import cutout as CU
+    mine = _own_hold(aim, ch, chars, t)
+    if mine is not None:
+        frs = getattr(ch, "_aim_frames", None)
+        return _gapped(aim, ch, t, _held_target(aim, ch, *mine, chars, t, frs[i] if frs is not None else None))
     meet = _meeting(aim, ch, t, chars)
     if meet is not None:
         return meet
@@ -1496,14 +1990,14 @@ def _meeting(aim: Aim, ch, t: float, chars) -> Optional[Tuple[float, float]]:
     if meet != "high":
         my = max(pts[0][1], pts[1][1])
     if meet == "high":
-        ys = [p[1] - raise_rel(c, a.hand if a.hand != "both" else "near", "front")[1] * reach_px(c, a.hand)
+        ys = [p[1] - raise_rel(c, a.hand if a.hand != "both" else "near", "front", a.use)[1] * reach_px(c, a.hand, a.use)
               for p, (c, a) in zip(pts, ((ch, aim), (other, theirs)))]
-        aim.raise_reads = raise_ok(ch, aim.hand if aim.hand != "both" else "near", "front")
+        aim.raise_reads = raise_ok(ch, aim.hand if aim.hand != "both" else "near", "front", aim.use)
         dx = abs(pts[0][0] - pts[1][0]) / 2
         up = math.sqrt(max(0.0, (reach * C.CUTOUT_AIM_MEET_HIGH_REACH) ** 2 - dx * dx))
         hy = max(max(ys), my - up)
         pair = ((ch, aim), (other, theirs))
-        clear = max(_hand_size(c, a.hand if a.hand != "both" else "near") for c, a in pair) * C.CUTOUT_AIM_MEET_CLEAR
+        clear = max(_hand_size(c, a.hand if a.hand != "both" else "near", a.use) for c, a in pair) * C.CUTOUT_AIM_MEET_CLEAR
         if not any(_near_head(c, _rest_frame(c, t), mx, hy, clear) for c, _a in pair):
             return mx, hy
         # the meeting hands would sit on a face (heads too close for these arms): the engine's height lowered
@@ -1584,11 +2078,12 @@ def _planted(ch, fr) -> Dict[str, Tuple[float, float]]:
             if upper and lower and end in by_id and end not in free}
 
 
-def _grounded(ch, fr) -> Dict[str, Tuple[float, float]]:
-    """Stage points of the ground ends on the ground in frame fr (a lifted paw, a step in the air: not)."""
+def _grounded(ch, fr, near: float = 0.0) -> Dict[str, Tuple[float, float]]:
+    """Stage points of the ground ends on the ground in frame fr, or at most ``near`` px over it (a lifted paw, a
+    step in the air: not)."""
     from src.gallery.visuals import cutout as CU
     by_id = {p["id"]: p for p in ch.rig["parts"]}
-    tol = max(0.75, 0.6 * ch.k)
+    tol = max(0.75, 0.6 * ch.k, near)
     T0 = R.pose_transforms(ch.rig, {})
     out = {}
     for end, lower, upper, _low, pts in CU.ground_ends(ch.rig):
@@ -1607,7 +2102,11 @@ def _hold_ends(ch, fr, prev, hold: Dict[str, Tuple[float, float]]) -> None:
     feet); an end in the air joins where it first touches down."""
     if not hold and prev is not None and prev["face"] == fr["face"]:
         hold.update(_grounded(ch, prev))
-    for end, xy in _grounded(ch, fr).items():
+        for end, lack in _legs_lack(ch, fr, hold).items():
+            if lack > 0.5:  # the body went on past it: the foot takes the end of the step with it
+                hold[end] = (hold[end][0] + fr["xy"][0] - prev["xy"][0], hold[end][1] + fr["xy"][1] - prev["xy"][1])
+    still = prev is not None and prev["xy"] == fr["xy"]
+    for end, xy in _grounded(ch, fr, C.CUTOUT_AIM_STAND_NEAR * ch.height_px() if still else 0.0).items():
         hold.setdefault(end, xy)
 
 
@@ -1683,7 +2182,270 @@ def _crouch(ch, fr, drop_px: float, at: Optional[Dict[str, Tuple[float, float]]]
     attempt(lo)
 
 
-def _solve_arm(ch, fr, aim: Aim, target, w: float, chars: Dict[str, Any]) -> float:
+def _copy_pose(fr) -> Tuple[Dict[str, Dict[str, Any]], Dict[str, float]]:
+    return {pid: dict(p) for pid, p in fr["pose"].items()}, dict(fr["root"])
+
+
+def _put_pose(fr, keep) -> None:
+    fr["pose"], fr["root"] = {pid: dict(p) for pid, p in keep[0].items()}, dict(keep[1])
+
+
+def _lean_by(ch, fr, hips: str, deg: float, at: Dict[str, Tuple[float, float]]) -> None:
+    """Pitch the trunk forward about where its hind legs join it (they keep their length), feet on ``at``."""
+    from src.gallery.visuals import cutout as CU
+    by_id = {p["id"]: p for p in ch.rig["parts"]}
+    joints = [by_id[up]["joint"] for _e, lo, up, _o, _p in CU.ground_ends(ch.rig)
+              if up and lo and by_id[up]["parent"] == hips]
+
+    def hinge() -> Tuple[float, float]:
+        pts = [R.apply(fr["T"][hips], *q) for q in joints]
+        return sum(q[0] for q in pts) / len(pts), sum(q[1] for q in pts) / len(pts)
+    was = hinge() if joints else None
+    pr = fr["pose"].setdefault(hips, {})
+    pr["rotate"] = pr.get("rotate", 0.0) + deg
+    _recompute(ch, fr)
+    if was:
+        now, u = hinge(), float(ch.rig.get("unit") or 1.0)
+        fr["root"]["x"] = fr["root"].get("x", 0.0) + (was[0] - now[0]) / u
+        fr["root"]["y"] = fr["root"].get("y", 0.0) + (was[1] - now[1]) / u
+        _recompute(ch, fr)
+        lack = max(_legs_lack(ch, fr, at).values(), default=0.0)
+        if lack > 0.3:  # a straight leg the hinge drew away from its foot: the body comes down by that
+            fr["root"]["y"] += lack / (max(1e-6, ch.k) * u)
+            _recompute(ch, fr)
+            if max(_legs_lack(ch, fr, at).values(), default=0.0) > lack:
+                fr["root"]["y"] -= lack / (max(1e-6, ch.k) * u)
+                _recompute(ch, fr)
+    _replant(ch, fr, at)
+
+
+def _belly_low(ch, fr) -> float:
+    """Stage px the trunk's or the head's drawing hangs under the character's ground line."""
+    from src.gallery.visuals import pose_read as PR
+    head = set(PR.groups(ch.rig)["head"])
+    return max((_pt(ch, fr, p["id"], q)[1] for p in ch.rig["parts"]
+                if p.get("std") in C.CUTOUT_AIM_TORSO or p["id"] in head
+                for pp, _c in R._all_points(p["drawing"]) for q in pp), default=-math.inf) - fr["xy"][1]
+
+
+def _flat_feet(ch, fr, was: Dict[str, float]) -> None:
+    """Planted feet keep the angle they stood at (``was``) while the legs over them turn."""
+    from src.gallery.visuals import cutout as CU
+    for end, a in was.items():
+        pr = fr["pose"].setdefault(end, {})
+        pr["rotate"] = pr.get("rotate", 0.0) + CU._wrap180(a - fr["T"][end][1])
+    _recompute(ch, fr)
+
+
+def _find_lean(ch, fr, hips: str, once, miss: Tuple[float, float]) -> Tuple[float, Tuple[float, float]]:
+    """(degrees the whole trunk pitches forward over its standing feet, miss) for ``once()`` (a full reach from the
+    frame's pose) to arrive: the least that does, else the one that gets nearest; feet on their spots, the
+    trunk off the ground. The frame is left as it came."""
+    keep = _copy_pose(fr)
+    at = _planted(ch, fr)
+    low = max(0.0, _belly_low(ch, fr)) + C.CUTOUT_AIM_LEAN_LOW * ch.height_px()
+    ok = C.CUTOUT_AIM_LEAN_OK_PX
+
+    def attempt(deg: float) -> Tuple[float, float]:
+        _put_pose(fr, keep)
+        _recompute(ch, fr)
+        short = _legs_lack(ch, fr, at)
+        _lean_by(ch, fr, hips, deg, at)
+        got = once()
+        if _belly_low(ch, fr) > low or any(d > max(0.5, short.get(e, 0.0) + 0.05)
+                                           for e, d in _legs_lack(ch, fr, at).items()):
+            return math.inf, 0.0
+        return got
+    best = (0.0, miss)
+    n = C.CUTOUT_AIM_LEAN_STEPS
+    for k in range(1, n + 1):
+        deg = C.CUTOUT_AIM_LEAN_MAX_DEG * k / n
+        got = attempt(deg)
+        if got[0] <= ok:
+            lo, hi, best = C.CUTOUT_AIM_LEAN_MAX_DEG * (k - 1) / n, deg, (deg, got)
+            for _ in range(n // 2):
+                mid = (lo + hi) / 2
+                got = attempt(mid)
+                if got[0] <= ok:
+                    hi, best = mid, (mid, got)
+                else:
+                    lo = mid
+            break
+        if got[0] < best[1][0] - 0.5:
+            best = (deg, got)
+    _put_pose(fr, keep)
+    _recompute(ch, fr)
+    return best
+
+
+def _leaned(ch, fr, key: Tuple[Any, ...], target, w: float, solve_) -> Tuple[float, float]:
+    """``solve_(w)`` (limb, chest and crouch), and where that stops short of a lower target the whole trunk pitches
+    forward from the hips too (a bird's peck, a big animal down to the ground): legs re-solved, so the feet stay.
+    The pitch found from the rest pose eases in with ``w``; ``ch._aim_body`` (pitch, shift) when the beat has its
+    own (``_body_help``)."""
+    from src.gallery.visuals import cutout as CU
+    hips = _by_std(ch.rig).get("hips")
+    if hips is None or getattr(ch, "_leaning", False) or not any(
+            up and lo for _e, lo, up, _o, _p in CU.ground_ends(ch.rig)):
+        return solve_(w)
+    given = getattr(ch, "_aim_body", None)
+    if given is not None:
+        if not any(given):
+            return solve_(w)
+        at = _planted(ch, fr)
+        flat = {e: fr["T"][e][1] for e in at}
+        if given[1]:
+            fr["root"]["x"] = fr["root"].get("x", 0.0) + given[1]
+            _recompute(ch, fr)
+            _replant(ch, fr, at)
+        if given[0]:
+            _lean_by(ch, fr, hips["id"], given[0], at)
+        got = solve_(w)
+        _flat_feet(ch, fr, flat)
+        return got
+    x, y = fr["xy"]
+    rel = (round((target[0] - x) * fr["face"], 0), round(target[1] - y, 0))
+    if rel[1] < -ch.height_px():
+        return solve_(w)
+    memo = ch.__dict__.setdefault("_lean_memo", {})
+    key = (*key, rel, round(ch.k, 4), getattr(ch, "_no_shift", False))
+    free, hold = getattr(ch, "_aim_free", ()), getattr(ch, "_aim_hold", None)
+    if key not in memo:
+        ch._leaning, ch._aim_hold = True, None
+        try:
+            rest = {"pose": {}, "root": {}, "face": fr["face"], "xy": fr["xy"], "t": fr["t"]}
+            _recompute(ch, rest)
+            keep = _copy_pose(rest)
+            miss = solve_(1.0, rest)
+            deg = 0.0
+            if miss[0] > C.CUTOUT_AIM_LEAN_OK_PX and miss[1] > 0:
+                _put_pose(rest, keep)
+                _recompute(ch, rest)
+                deg = _find_lean(ch, rest, hips["id"], lambda: solve_(1.0, rest), miss)[0]
+            memo[key] = deg
+        finally:
+            ch._leaning, ch._aim_free, ch._aim_hold = False, free, hold
+    deg = memo[key]
+    flat = {e: fr["T"][e][1] for e in _planted(ch, fr)}
+    if deg:
+        _lean_by(ch, fr, hips["id"], deg * w, _planted(ch, fr))
+    got = solve_(w)
+    if deg:
+        _flat_feet(ch, fr, flat)
+    return got
+
+
+def _body_help(ch, seg, frames, times, chars, carriers) -> Tuple[float, float]:
+    """(trunk pitch degrees, shift over the feet in root units) this reach needs once it is there, found on its own
+    first full frame: one value for the beat, so the body eases into it and never jumps."""
+    if getattr(seg, "_help", None) is None:
+        seg._help = (0.0, 0.0)
+        seg._help = _help_for(ch, seg, frames, times, chars, carriers, lambda i, at: at)
+    return seg._help
+
+
+def _cycle_help(ch, seg, contact, target, frames, times, chars, carriers) -> Tuple[float, float]:
+    """``_body_help`` while the cycle has moved the tip from ``contact`` to ``target``: between the body at the
+    contact and the body at the cycle's far end, by how far out it is."""
+    base = _body_help(ch, seg, frames, times, chars, carriers)
+    if not any(base) or contact == target:
+        return base
+    aim, t_in = seg.aim_beat, seg.t0 + in_seconds(seg)
+    if getattr(seg, "_help_out", None) is None:
+        out = []
+        for i, t in enumerate(times):
+            at = _target_at(aim, ch, i, chars, carriers) if t_in <= t < seg.t1 else None
+            if at is not None:
+                to = _cycle_target(aim, ch, i, t, t_in, at, chars, carriers)
+                out.append((to[0] - at[0], to[1] - at[1]))
+        d = max(out, key=lambda q: math.hypot(*q), default=(0.0, 0.0))
+        seg._help_out = (d, _help_for(ch, seg, frames, times, chars, carriers,
+                                      lambda _i, at: (at[0] + d[0], at[1] + d[1])))
+    (dx, dy), far = seg._help_out
+    long = dx * dx + dy * dy
+    if long < 1.0:
+        return base
+    u = max(0.0, min(1.0, ((target[0] - contact[0]) * dx + (target[1] - contact[1]) * dy) / long))
+    return base[0] + (far[0] - base[0]) * u, base[1] + (far[1] - base[1]) * u
+
+
+def _help_for(ch, seg, frames, times, chars, carriers, place) -> Tuple[float, float]:
+    aim, t_in = seg.aim_beat, seg.t0 + in_seconds(seg)
+    hips = _by_std(ch.rig).get("hips")
+    mine = [i for i, t in enumerate(times) if seg.t0 - 1e-9 <= t < seg.t1 + 1e-9]
+    if hips is None or not mine or getattr(aim, "own", None):
+        return 0.0, 0.0
+    there = [i for i in mine if times[i] >= t_in - 1e-9] or mine[-1:]
+    fr: Dict[str, Any] = {}
+    target, keep = None, None
+
+    def at_frame(i: int) -> bool:
+        nonlocal target, keep
+        target = _target_at(aim, ch, i, chars, carriers)
+        if target is None:
+            return False
+        target = place(i, target)
+        fr.update({**frames[i], "pose": _copy_pose(frames[i])[0], "root": dict(frames[i]["root"])})
+        _recompute(ch, fr)
+        keep = _copy_pose(fr)
+        return True
+    was = getattr(ch, "_aim_free", ()), getattr(ch, "_aim_hold", None), getattr(ch, "_aim_body", None)
+    ch._aim_free, ch._aim_body = free_ends(ch, aim) | _reaching_ends(ch, aim), None
+
+    def once() -> Tuple[float, float]:
+        ch._shifted = 0.0
+        if arms(ch.rig, aim.hand, aim.use):
+            return _solve_arm(ch, fr, aim, target, 1.0, chars)
+        return _solve_muzzle(ch, fr, target, 1.0, aim.grips())
+    ch._leaning = True
+    try:
+        ch._aim_body = (0.0, 0.0)
+        ok = C.CUTOUT_AIM_MISS_PX * max(1.0, ch.k) - 0.5
+        off = {i: once()[0] for i in sorted({there[0], there[len(there) // 2], there[-1]}) if at_frame(i)}
+        ch._aim_body = None
+        if max(off.values(), default=0.0) <= ok:  # the limb gets there by itself
+            return 0.0, 0.0
+        at_frame(max(off, key=off.__getitem__))
+        tried: List[Tuple[float, Tuple[float, float]]] = []
+
+        def plays(deg: float, shift: float) -> bool:
+            """The beat's own frame with this help, as ``solve`` plays it: near enough?"""
+            ch._leaning, ch._aim_body = False, (deg, shift)
+            _put_pose(fr, keep)
+            _recompute(ch, fr)
+            tried.append((once()[0], (deg, shift)))
+            return tried[-1][0] <= ok
+        for body in (None, (0.0, 0.0)):  # with the weight moved over the feet, then the trunk's pitch alone
+            ch._leaning, ch._aim_body = True, body
+            _put_pose(fr, keep)
+            _recompute(ch, fr)
+            miss, deg = once(), 0.0
+            if miss[0] > C.CUTOUT_AIM_LEAN_OK_PX and miss[1] > 0 and target[1] > fr["xy"][1] - ch.height_px():
+                _put_pose(fr, keep)
+                _recompute(ch, fr)
+                deg = _find_lean(ch, fr, hips["id"], once, miss)[0]
+                _lean_by(ch, fr, hips["id"], deg, _planted(ch, fr))
+                once()
+            shift = ch._shifted  # no further over the feet than the reach needs
+            if any(plays(deg, shift * share) for share in ((0.25, 0.5, 0.75, 1.0) if shift else (0.0,))):
+                return tried[-1][1]
+        return min(tried)[1]
+    finally:
+        ch._leaning = False
+        ch._aim_free, ch._aim_hold, ch._aim_body = was
+
+
+def _solve_arm(ch, fr, aim: Aim, target, w: float, chars: Dict[str, Any]) -> Tuple[float, float]:
+    """The arm's reach, the trunk pitching forward where it stops short (``_leaned``): (miss px, target below the
+    tip px) of the first hand."""
+    if aim.kind == "point" or aim.use == "foot" or aim.meet == "embrace" or getattr(aim, "raise_how", None) \
+            or (aim.ev is not None and _meeting(aim, ch, fr["t"], chars) is not None):
+        return _arm_reach(ch, fr, aim, target, w, chars)
+    return _leaned(ch, fr, (aim.hand, aim.use, aim.grips(), aim.ground), target, w,
+                   lambda w_, f=None: _arm_reach(ch, f or fr, aim, target, w_, chars))
+
+
+def _arm_reach(ch, fr, aim: Aim, target, w: float, chars: Dict[str, Any]) -> Tuple[float, float]:
     """Bend / crouch as needed, then two-bone each arm. Returns (miss px, target below the tip px) of the first
     hand."""
     from src.gallery.visuals import cutout as CU
@@ -1701,19 +2463,36 @@ def _solve_arm(ch, fr, aim: Aim, target, w: float, chars: Dict[str, Any]) -> flo
     far = math.dist((sx, sy), target)
     chest = std.get("chest")
     meet = aim.ev is not None and _meeting(aim, ch, fr["t"], chars) is not None
-    if chest is not None and far > r * 0.92 and aim.kind != "point" and not meet and aim.use != "foot" \
+    even = aim.tool is not None or _alternates(aim)  # held still for the whole cycle: helps by degrees, not at once
+    full = r * (0.86 if even else 0.92)
+    if chest is not None and far > full and aim.kind != "point" and not meet and aim.use != "foot" \
             and not getattr(aim, "raise_how", None) and aim.meet != "embrace":
-        _turn_toward(ch, fr, chest["id"], chest["joint"], shoulder, target, w * 0.5, C.CUTOUT_AIM_BEND_MAX_DEG * w)
+        k = w * (_ease((far / r - 0.86) / 0.12) if even else 1.0)
+        _turn_toward(ch, fr, chest["id"], chest["joint"], shoulder, target, k * 0.5, C.CUTOUT_AIM_BEND_MAX_DEG * k)
         _replant(ch, fr, at)
         sx, sy = shoulder()
         far = math.dist((sx, sy), target)
-    if far > r * 0.92 and target[1] > sy and aim.kind != "point" and aim.use != "foot" \
+    if far > (r * 0.85 if even else full) and target[1] > sy and aim.kind != "point" and aim.use != "foot" \
             and not getattr(aim, "raise_how", None):
         kneel = aim.ground or _below_knee(ch, fr, target[1])
         room = C.CUTOUT_AIM_KNEEL_MAX if kneel else C.CUTOUT_AIM_CROUCH_MAX
         dy = min(room * ch.height_px(), target[1] - sy - math.sqrt(max(0.0, (r * 0.85) ** 2
                                                                     - (target[0] - sx) ** 2)))
         _crouch(ch, fr, max(0.0, dy) * w, at, kneel=kneel)
+        sx, sy = shoulder()
+        far = math.dist((sx, sy), target)
+        if w >= 0.999 and far > r and abs(target[1] - sy) < r:
+            over = abs(target[0] - sx) - math.sqrt(max(0.0, (r * 0.98) ** 2 - (target[1] - sy) ** 2))
+            _shift_over(ch, fr, math.copysign(max(0.0, over), target[0] - sx), at)
+    return _put_hands(ch, fr, aim, [target] * len(sides), w)
+
+
+def _put_hands(ch, fr, aim: Aim, targets: Sequence[Tuple[float, float]], w: float) -> Tuple[float, float]:
+    """Each arm alone (the body stays) to its own target: (miss px, target below the tip px) of the first hand."""
+    from src.gallery.visuals import cutout as CU
+    by_id = {p["id"]: p for p in ch.rig["parts"]}
+    sides = arms(ch.rig, aim.hand, aim.use)
+    r = reach_px(ch, aim.hand, aim.use)
     miss = (0.0, 0.0)
     for k, (u_id, l_id, h_id) in enumerate(sides):
         ph, pl = by_id[h_id], by_id[l_id]
@@ -1721,7 +2500,7 @@ def _solve_arm(ch, fr, aim: Aim, target, w: float, chars: Dict[str, Any]) -> flo
         hand_len = math.dist(ph["joint"], _end_q(ch, l_id, h_id, grip)) * ch.k
         pu_ = by_id[u_id]
         bx, by = _pt(ch, fr, pu_["parent"], pu_["joint"]) if pu_["parent"] else _pt(ch, fr, u_id, pu_["joint"])
-        tx, ty = target
+        tx, ty = target = targets[k]
         if k == 1:
             tx -= fr["face"] * hand_len * 0.6
         d = math.dist((bx, by), (tx, ty))
@@ -1760,12 +2539,41 @@ def _reaching_ends(ch, aim: Aim) -> set:
     return {e for e, lower, upper, _o, _p in CU.ground_ends(ch.rig) if e in ids or lower in ids or upper in ids}
 
 
-def _legs_hold(ch, fr, at: Dict[str, Tuple[float, float]]) -> bool:
-    """Every leg standing on ``at`` still reaches its spot from its hip as fr stands (no further than its length,
-    folded no tighter than its limit: cutout.leg_spans)."""
+def _shift_over(ch, fr, dx: float, at: Dict[str, Tuple[float, float]]) -> bool:
+    """The body moves ``dx`` stage px over its standing feet (its weight goes to the reach), at most
+    CUTOUT_AIM_SHIFT_MAX of its height and as far as every leg still reaches its spot. True when it moved."""
+    most = C.CUTOUT_AIM_SHIFT_MAX * ch.height_px()
+    dx = max(-most, min(most, dx))
+    if abs(dx) < 1.0 or not at or getattr(ch, "_no_shift", False) \
+            or getattr(ch, "_aim_body", None) is not None:
+        return False
+    x0, per = fr["root"].get("x", 0.0), fr["face"] / (max(1e-6, ch.k) * float(ch.rig.get("unit") or 1.0))
+    short = _legs_lack(ch, fr, at)
+
+    def hold(share: float) -> bool:
+        fr["root"]["x"] = x0 + dx * share * per
+        _recompute(ch, fr)
+        return all(d <= max(0.5, short[e] + C.CUTOUT_AIM_SHIFT_SLIP_PX) for e, d in _legs_lack(ch, fr, at).items())
+    lo, hi = 0.0, 1.0
+    if hold(1.0):
+        lo = 1.0
+    else:
+        for _ in range(6):
+            mid = (lo + hi) / 2
+            lo, hi = (mid, hi) if hold(mid) else (lo, mid)
+        hold(lo)
+    _replant(ch, fr, at)
+    ch._shifted = fr["root"]["x"] - x0
+    return lo * abs(dx) >= 0.5
+
+
+def _legs_lack(ch, fr, at: Dict[str, Tuple[float, float]]) -> Dict[str, float]:
+    """Stage px each leg standing on ``at`` misses its spot by from its hip as fr stands (further than its length, or
+    folded tighter than its limit: cutout.leg_spans)."""
     from src.gallery.visuals import cutout as CU
     by_id = {p["id"]: p for p in ch.rig["parts"]}
     span = CU.leg_spans(ch.rig)
+    out = {}
     for end, _lower, upper, _o, _p in CU.ground_ends(ch.rig):
         if end not in at or end not in span:
             continue
@@ -1773,41 +2581,61 @@ def _legs_hold(ch, fr, at: Dict[str, Tuple[float, float]]) -> bool:
         hip = _pt(ch, fr, pu["parent"], pu["joint"]) if pu["parent"] else _pt(ch, fr, upper, pu["joint"])
         d = math.dist(hip, at[end])
         least, most = span[end]
-        if d > most * ch.k + 0.5 or d < least * ch.k - 0.5:
-            return False
-    return True
+        out[end] = max(0.0, d - most * ch.k, least * ch.k - d)
+    return out
 
 
 def _bend_within_legs(ch, fr, pid: str, was: float, at: Dict[str, Tuple[float, float]]) -> None:
     """A chest bend toward the target goes only as far as the legs standing on ``at`` still reach their spots (a
-    cat's give leaned past its front paws: they slid)."""
+    cat's give leaned past its front paws: they slid); a leg already short of its spot gets no shorter."""
     pr = fr["pose"].setdefault(pid, {})
     now = float(pr.get("rotate", 0.0))
-    if abs(now - was) < 1e-6 or _legs_hold(ch, fr, at):
+    if abs(now - was) < 1e-6 or max(_legs_lack(ch, fr, at).values(), default=0.0) <= 0.5:
         return
     pr["rotate"] = was
     _recompute(ch, fr)
-    if not _legs_hold(ch, fr, at):
-        pr["rotate"] = now  # they did not hold before it either: the bend is not what loses them
+    short = _legs_lack(ch, fr, at)
+
+    def hold(share: float) -> bool:
+        pr["rotate"] = was + (now - was) * share
         _recompute(ch, fr)
+        return all(d <= max(0.5, short[end] + 0.05) for end, d in _legs_lack(ch, fr, at).items())
+    if hold(1.0):
         return
     lo, hi = 0.0, 1.0
     for _ in range(8):
         mid = (lo + hi) / 2
-        pr["rotate"] = was + (now - was) * mid
-        _recompute(ch, fr)
-        lo, hi = (mid, hi) if _legs_hold(ch, fr, at) else (lo, mid)
-    pr["rotate"] = was + (now - was) * lo
-    _recompute(ch, fr)
+        lo, hi = (mid, hi) if hold(mid) else (lo, mid)
+    hold(lo)
 
 
 def _solve_muzzle(ch, fr, target, w: float, grip: bool = False) -> Tuple[float, float]:
-    """CCD over chest, neck, head so the head's tip (a grip: its grip point) reaches the target: (miss px, target
-    below the tip px)."""
+    """The muzzle's / beak's reach, the trunk pitching forward where it stops short: (miss px, target below the tip
+    px)."""
+    return _leaned(ch, fr, ("mouth", grip), target, w,
+                   lambda w_, f=None: _muzzle_reach(ch, f or fr, target, w_, grip))
+
+
+def _trunk(rig: Dict[str, Any], tip: str) -> List[Dict[str, Any]]:
+    """The parts of a trunk between the head and the part that touches (they bend): [] for a snout or beak."""
+    by_id = {p["id"]: p for p in rig["parts"]}
+    out, p = [], by_id.get(tip)
+    while p is not None and p.get("std") != "head":
+        out.append({**p, "std": "trunk"})
+        p = by_id.get(p["parent"] or "")
+    return out[::-1] if p is not None and any("trunk" in q["id"] for q in out) else []
+
+
+def _muzzle_reach(ch, fr, target, w: float, grip: bool = False) -> Tuple[float, float]:
+    """CCD over chest, neck, head (a trunk's parts too) so the head's tip (a grip: its grip point) reaches the
+    target."""
     chain = _muzzle(ch.rig)
     if not chain:
         return 0.0, 0.0
     tid, q = mouth_end(ch.rig, grip)
+    base = chain[1] if len(chain) > 1 else chain[0]
+    bends = _trunk(ch.rig, tid)
+    bent = {p["id"]: float((fr["pose"].get(p["id"]) or {}).get("rotate", 0.0)) for p in bends}
 
     def tip():
         return _pt(ch, fr, tid, q)
@@ -1825,11 +2653,14 @@ def _solve_muzzle(ch, fr, target, w: float, grip: bool = False) -> Tuple[float, 
                     cap = max(0.0, C.CUTOUT_AIM_BEND_MAX_DEG - abs(now))
                 was = float((fr["pose"].get(p["id"]) or {}).get("rotate", 0.0))
                 _turn_toward(ch, fr, p["id"], p["joint"], tip, target, w, cap)
+                if p["id"] in bent:
+                    most, pr = C.CUTOUT_AIM_TRUNK_MAX_DEG, fr["pose"][p["id"]]
+                    pr["rotate"] = max(bent[p["id"]] - most, min(bent[p["id"]] + most, pr["rotate"]))
+                    _recompute(ch, fr)
                 if p["std"] == "chest":
                     _bend_within_legs(ch, fr, p["id"], was, at)
             _replant(ch, fr, at)
     ccd()
-    base = chain[1] if len(chain) > 1 else chain[0]
     length = reach_px(ch)
     dropped = 0.0
     for _ in range(2):
@@ -1850,6 +2681,14 @@ def _solve_muzzle(ch, fr, target, w: float, grip: bool = False) -> Tuple[float, 
         ccd()
         if got < 0.5:
             break
+    if bends and math.dist(tip(), target) > 1.0:
+        body, chain = chain, bends
+        ccd()
+        if math.dist(tip(), target) > 1.0:
+            chain = body + bends
+            ccd()
+    if w >= 0.999 and _shift_over(ch, fr, target[0] - tip()[0], at):
+        ccd()
     tx, ty = tip()
     return math.dist((tx, ty), target), target[1] - ty
 
@@ -1865,6 +2704,16 @@ def _look(ch, fr, target, w: float) -> None:
         if p is not None:
             _turn_toward(ch, fr, p["id"], p["joint"], lambda: _pt(ch, fr, tid, q), target,
                          w * share * C.CUTOUT_AIM_LOOK_SHARE, C.CUTOUT_AIM_LOOK_MAX_DEG)
+
+
+def _head_layer(ch, t: float) -> float:
+    """0-1: a layered clip moves the head / neck at t (its nods are kept, the engine's look at the target gives way)."""
+    std = _by_std(ch.rig)
+    ids = {std[n]["id"] for n in ("neck", "head") if n in std}
+    ease = C.CUTOUT_SWITCH_BLEND_SECONDS
+    return max((max(0.0, min(1.0, (t - s.t0) / ease, (s.t1 - t) / ease)) for s in ch.segs
+                if s.additive and s.t0 <= t <= s.t1 and s.bound is not None
+                and any(b[1] == "rotate" and ids & set(b[0]) for b in s.bound.bindings)), default=0.0)
 
 
 def _pick_hand(ch, seg, frames: List[Dict[str, Any]], times: List[float], chars, carriers) -> None:
@@ -1929,11 +2778,70 @@ def _keep_holding(ch, fr, t: float, chars: Dict[str, Any], kept: Dict[str, Any])
         base = _shoulder_at(ch, fr, aim)
         if base is None:
             continue
+        if getattr(aim, "own", None):  # held at its own mouth: goes on with the head
+            at = _own_point(aim, ch, chars, t, fr)
+            _solve_arm(ch, fr, aim, at, 1.0, chars)
+            last = max((s for s in ch.segs if not s.additive and s.t0 <= t + 1e-9), key=lambda s: s.t0, default=None)
+            if last is not None:
+                last.aim_own = [x for chain in arms(ch.rig, aim.hand, aim.use) for x in chain]
+            continue
         probe = Aim("point", None, None, aim.hand, "still", "", aim.use)
         probe.grip, probe.held_end = aim.grip, aim.held_end
         target = (base[0] + dx * fr["face"], base[1] + dy)
         probe.xy = target
         _solve_arm(ch, fr, probe, target, 1.0, chars)
+
+
+def _keep_other(ch, fr, aim: "Aim", t: float, chars: Dict[str, Any], kept: Dict[str, Any]) -> None:
+    """The hand that is not reaching goes on holding what it holds where its own last reach left it (a book under the
+    pointing hand), unless a layered clip moves that arm."""
+    for hand, (dx, dy, was) in kept.items():
+        if hand == aim.hand or "both" in (hand, aim.hand) or was.use not in ("", "hand") or getattr(was, "own", None) \
+                or _held_by(was, ch, chars, t) is None:
+            continue
+        ids = {x for chain in arms(ch.rig, hand, was.use) for x in chain}
+        if any(s.additive and s.t0 <= t <= s.t1 and s.bound is not None and any(ids & set(b[0]) for b in s.bound.bindings)
+               for s in ch.segs):
+            continue
+        base = _shoulder_at(ch, fr, was)
+        if base is not None:
+            _put_hands(ch, fr, was, [(base[0] + dx * fr["face"], base[1] + dy)], 1.0)
+
+
+def _turn_held(ch, i: int, t: float, seg, w: float, back: float, chars, frames, state: Dict[str, Dict[str, Any]],
+               walks: bool) -> None:
+    """``fr["turns"]``: {held thing: stage degrees it is turned about the grip in frame i}. A step's tool goes to its
+    angle, tilt and swing; the next step of that hand brings it back; a walk with the arm held out keeps it."""
+    from src.gallery.visuals import attach as AT
+    from src.gallery.visuals import cutout as CU
+    aim = seg.aim_beat if seg is not None else None
+    tool = aim.tool if aim is not None else None
+    fr = frames[i]
+    for tid in set(state) | ({tool["id"]} if tool else set()):
+        e = next((e for e in chars[tid].attach_events if e["to"] == ch.id and not e.get("flight")
+                  and e["t0"] <= t + 1e-9 < e["t1"]), None)
+        if e is None:
+            state.pop(tid, None)
+            continue
+        st = state.setdefault(tid, {"b": 0.0, "from": 0.0, "mark": None, "t": t})
+        mark = id(seg) if seg is not None else walks
+        if st["mark"] != mark:
+            st.update(mark=mark, t=t, **{"from": st["b"]})
+        want = None
+        if tool and tool["id"] == tid:
+            want = _tilt_at(aim, t) - back
+            if aim.tip:
+                drawn = CU._attach_point({**e, "at": (0.0, 0.0)}, i, chars, {ch.id: frames})[2]
+                want = CU._wrap180(tool["angle"] - tool["drawn"]) + want - fr["face"] * drawn
+        elif aim is not None and e.get("part") in {x for c in arms(ch.rig, aim.hand, aim.use) for x in c}:
+            want = 0.0
+        elif aim is None and not walks:
+            want, w = 0.0, _ease((t - st["t"]) / C.CUTOUT_SWITCH_BLEND_SECONDS)
+        if want is not None:
+            want *= fr["face"]
+            st["b"] = st["from"] + (want - st["from"]) * w
+        if abs(st["b"]) > 1e-3:
+            fr.setdefault("turns", {})[tid] = st["b"]
 
 
 def _chained(ch, seg, segs) -> Optional[Any]:
@@ -1957,6 +2865,7 @@ def solve(ch, frames: List[Dict[str, Any]], times: List[float], chars: Dict[str,
     for s in segs:
         s._aim_chars = chars
         s.aim_miss, s.aim_below = 0.0, 0.0
+        s._help = s._help_out = None
         s.aim_hold_miss, s.aim_hold_at = 0.0, None
         s.cycle_travel = None
         s.aim_beat._gain = None
@@ -1966,6 +2875,8 @@ def solve(ch, frames: List[Dict[str, Any]], times: List[float], chars: Dict[str,
         s.aim_own = [x for chain in arms(ch.rig, s.aim_beat.hand, s.aim_beat.use) for x in chain] \
             if getattr(s.aim_beat, "own", None) else []
     kept: Dict[str, Any] = {}
+    state = ch._held_turns = {}
+    lifted: Dict[int, Tuple[Any, ...]] = {}
     hold: Dict[str, Tuple[float, float]] = {}
     for s in segs:
         _pick_hand(ch, s, frames, times, chars, carriers)
@@ -1981,19 +2892,36 @@ def solve(ch, frames: List[Dict[str, Any]], times: List[float], chars: Dict[str,
                 seg = held = last
         if seg is None or seg.moves:
             hold = {}
+        elif i and frames[i - 1]["face"] != fr["face"]:  # turned round: its feet with it
+            hold = {e: (2 * fr["xy"][0] - x, y) for e, (x, y) in hold.items()}
         if seg is None:
             _keep_holding(ch, fr, t, chars, kept)
+            if state:
+                _turn_held(ch, i, t, None, 1.0, 0.0, chars, frames, state,
+                           any(_held_by(k[2], ch, chars, t) is not None for k in kept.values()))
             continue
         aim = seg.aim_beat
+        mine = _own_hold(aim, ch, chars, t) is not None
+        if mine:
+            _keep_other(ch, fr, aim, t, chars, kept)
         target = _target_at(aim, ch, i, chars, carriers)
         if target is None:
             continue
+        if held is not None and not getattr(aim, "own", None):
+            took = chars.get(aim.ev["to"]) if aim.grip and aim.ev is not None else None
+            if took is not None and took.facing_at(t) != took.facing_at(seg.t1 - 1e-6):  # it turned with its holder
+                x = carriers[took.id][i]["xy"][0] if took.id in carriers else took.pos_at(t)[0]
+                target = 2 * x - target[0], target[1]
+            target = _turned(ch, seg, t, target)
         if not seg.moves:
             _hold_ends(ch, fr, frames[i - 1] if i else None, hold)
         w = 1.0 if held is not None else _weight(seg, t)
         t_in = seg.t0 + in_seconds(seg)
         contact = target
         _al, cyc_lift, cyc_on = _profile(aim, t, t_in)
+        turns = _alternates(aim)
+        steady = mine or turns or (cyc_on and aim.tool is not None)  # the arm works, the body holds still
+        second = _cycle_target(aim, ch, i, t - _late(aim), t_in, target, chars, carriers) if turns else target
         target = _cycle_target(aim, ch, i, t, t_in, target, chars, carriers)
         ch._aim_free = free_ends(ch, aim) | _reaching_ends(ch, aim)
         ch._aim_hold = {e: xy for e, xy in hold.items() if e not in ch._aim_free}
@@ -2002,24 +2930,41 @@ def solve(ch, frames: List[Dict[str, Any]], times: List[float], chars: Dict[str,
         ws = w
         prev = _chained(ch, seg, segs) if w < 0.999 and held is None else None
         p0 = _target_at(prev.aim_beat, ch, i, chars, carriers) if prev is not None else None
+        if p0 is not None and not getattr(prev.aim_beat, "own", None):
+            p0 = _turned(ch, prev, t, p0)
         if prev is None and w < 0.999 and held is None:
             if not hasattr(seg, "_from_hold"):
                 k = kept.get(aim.hand)
-                seg._from_hold = k if k is not None and _held_by(k[2], ch, chars, seg.t0) is not None else None
+                seg._from_hold = k if k is not None and not getattr(k[2], "raise_how", None) \
+                    and _held_by(k[2], ch, chars, seg.t0) is not None else None
             k = seg._from_hold
             base = _shoulder_at(ch, fr, k[2]) if k is not None else None
             if base is not None:
                 p0 = (base[0] + k[0] * fr["face"], base[1] + k[1])
         if p0 is not None:
             target, ws = (p0[0] + (target[0] - p0[0]) * w, p0[1] + (target[1] - p0[1]) * w), 1.0
+        came = _copy_pose(fr)
+        help_ = _cycle_help(ch, seg, contact, target, frames, times, chars, carriers) if cyc_on and not steady else \
+            _body_help(ch, seg, frames, times, chars, carriers)
+        before = _body_help(ch, prev, frames, times, chars, carriers) if prev is not None else (0.0, 0.0)
+        ch._aim_body = tuple(a + (b - a) * w for a, b in zip(before, help_))
         if arms(ch.rig, aim.hand, aim.use):
-            miss = _solve_arm(ch, fr, aim, target, ws, chars)
+            miss = (0.0, 0.0)
+            if not mine:
+                miss = _solve_arm(ch, fr, aim, contact if steady and p0 is None else target, ws, chars)
+            if steady and (mine or p0 is None):
+                miss = _put_hands(ch, fr, aim, [target, second], ws)
         else:
             miss = _solve_muzzle(ch, fr, target, ws, aim.grips())
         if ch._aim_hold:
             _replant(ch, fr, _planted(ch, fr))
-        ch._aim_free, ch._aim_hold = (), None
+        ch._aim_free, ch._aim_hold, ch._aim_body = (), None, None
+        if not mine:
+            _keep_other(ch, fr, aim, t, chars, kept)
         _note_hold(ch, fr, aim, kept)
+        back = _swing(aim) * cyc_lift if cyc_on else 0.0
+        if aim.tool is not None or state:
+            _turn_held(ch, i, t, seg, w, back, chars, frames, state, False)
         if getattr(aim, "raise_how", None):
             pass
         elif aim.meet == "embrace" or getattr(aim, "own", None):
@@ -2027,19 +2972,37 @@ def solve(ch, frames: List[Dict[str, Any]], times: List[float], chars: Dict[str,
         elif not arms(ch.rig, aim.hand, aim.use):
             pass
         elif aim.ev is None or _meeting(aim, ch, t, chars) is None:
-            _look(ch, fr, target, w)
+            dx, dy = _tool_vec(aim, ch, t) if aim.tip else (0.0, 0.0)
+            _look(ch, fr, (contact[0] + dx, contact[1] + dy) if aim.tip else target, w * (1.0 - _head_layer(ch, t)))
         if cyc_on and held is None:
             end = _end_at(ch, fr, aim)
             if end is not None:
-                seg.cycle_travel = max(seg.cycle_travel or 0.0, math.dist(end, contact))
+                (ax, ay), (bx, by) = _tool_vec(aim, ch, t, back), _tool_vec(aim, ch, t)
+                seg.cycle_travel = max(seg.cycle_travel or 0.0,
+                                       math.dist((end[0] + ax, end[1] + ay), (contact[0] + bx, contact[1] + by)))
         if aim.ev is not None and aim.ev.get("_inset"):
             miss = (max(0.0, miss[0] - aim.ev["_inset"]), miss[1])
         if cyc_on and cyc_lift > C.CUTOUT_AIM_LIFTED_SHARE:
-            pass
+            if held is None and w >= 0.999 and cyc_lift < lifted.get(id(seg), (math.inf,))[0]:
+                lifted[id(seg)] = (cyc_lift, i, contact, came)
         elif w >= 0.999 and held is None:
+            lifted[id(seg)] = (-1.0, i, contact, came)
             if miss[0] > seg.aim_miss:
                 seg.aim_miss, seg.aim_below = miss
         elif held is not None and aim.kind != "point" and miss[0] > seg.aim_hold_miss:
             seg.aim_hold_miss, seg.aim_hold_at = miss[0], t
+    for seg in segs:  # a tap with no frame down on the thing: where it comes down, measured on its lowest frame
+        off, i, contact, came = lifted.get(id(seg), (-1.0, 0, None, None))
+        if off < 0:
+            continue
+        aim = seg.aim_beat
+        fr = {**frames[i], "pose": came[0], "root": came[1]}
+        _recompute(ch, fr)
+        ch._aim_free = free_ends(ch, aim) | _reaching_ends(ch, aim)
+        ch._aim_body = getattr(seg, "_help", None)
+        got = _solve_arm(ch, fr, aim, contact, 1.0, chars) if arms(ch.rig, aim.hand, aim.use) else \
+            _solve_muzzle(ch, fr, contact, 1.0, aim.grips())
+        ch._aim_free, ch._aim_body = (), None
+        seg.aim_miss, seg.aim_below = max(0.0, got[0] - ((aim.ev or {}).get("_inset") or 0.0)), got[1]
     ch._aim_frames = None
 

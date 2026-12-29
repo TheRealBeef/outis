@@ -1,0 +1,503 @@
+{
+ "name": "Cabin windows",
+ "kind": "object",
+ "colours": {
+  "locker": "#e9ecef",
+  "panel": "#d3d9df",
+  "frame": "#f4f5f6",
+  "sky": "#86b4d8",
+  "cloud": "#eef4f8",
+  "lamp": "#f3dc94",
+  "metal": "#8b949d",
+  "line": "#48525d"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0.0,
+    0.0
+   ],
+   "shapes": [
+    {
+     "shape": "rect",
+     "x": -120.0,
+     "y": -92,
+     "w": 240,
+     "h": 92,
+     "r": 0,
+     "fill": "$panel"
+    },
+    {
+     "shape": "rect",
+     "x": -99.0,
+     "y": -63,
+     "w": 38,
+     "h": 56,
+     "r": 14,
+     "fill": "$frame"
+    },
+    {
+     "shape": "rect",
+     "x": -94.0,
+     "y": -58,
+     "w": 28,
+     "h": 46,
+     "r": 9,
+     "fill": "$sky",
+     "stroke_width": 1.4
+    },
+    {
+     "shape": "ellipse",
+     "cx": -81.4,
+     "cy": -24.880000000000003,
+     "rx": 10.08,
+     "ry": 3,
+     "rotate": 0,
+     "fill": "$cloud",
+     "stroke": "none"
+    },
+    {
+     "shape": "ellipse",
+     "cx": -77.2,
+     "cy": -28.880000000000003,
+     "rx": 6.72,
+     "ry": 2.6,
+     "rotate": 0,
+     "fill": "$cloud",
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -78.6,
+       -54
+      ],
+      [
+       -73.0,
+       -54
+      ],
+      [
+       -84.2,
+       -35.0
+      ],
+      [
+       -88.4,
+       -35.0
+      ]
+     ],
+     "fill": "$sky.light",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -19.0,
+     "y": -63,
+     "w": 38,
+     "h": 56,
+     "r": 14,
+     "fill": "$frame"
+    },
+    {
+     "shape": "rect",
+     "x": -14.0,
+     "y": -58,
+     "w": 28,
+     "h": 46,
+     "r": 9,
+     "fill": "$sky",
+     "stroke_width": 1.4
+    },
+    {
+     "shape": "ellipse",
+     "cx": -1.4000000000000004,
+     "cy": -21.199999999999996,
+     "rx": 10.08,
+     "ry": 3,
+     "rotate": 0,
+     "fill": "$cloud",
+     "stroke": "none"
+    },
+    {
+     "shape": "ellipse",
+     "cx": 2.8000000000000007,
+     "cy": -25.199999999999996,
+     "rx": 6.72,
+     "ry": 2.6,
+     "rotate": 0,
+     "fill": "$cloud",
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       1.4000000000000021,
+       -54
+      ],
+      [
+       7.0,
+       -54
+      ],
+      [
+       -4.200000000000001,
+       -35.0
+      ],
+      [
+       -8.399999999999999,
+       -35.0
+      ]
+     ],
+     "fill": "$sky.light",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": 61.0,
+     "y": -63,
+     "w": 38,
+     "h": 56,
+     "r": 14,
+     "fill": "$frame"
+    },
+    {
+     "shape": "rect",
+     "x": 66.0,
+     "y": -58,
+     "w": 28,
+     "h": 46,
+     "r": 9,
+     "fill": "$sky",
+     "stroke_width": 1.4
+    },
+    {
+     "shape": "ellipse",
+     "cx": 78.6,
+     "cy": -24.880000000000003,
+     "rx": 10.08,
+     "ry": 3,
+     "rotate": 0,
+     "fill": "$cloud",
+     "stroke": "none"
+    },
+    {
+     "shape": "ellipse",
+     "cx": 82.8,
+     "cy": -28.880000000000003,
+     "rx": 6.72,
+     "ry": 2.6,
+     "rotate": 0,
+     "fill": "$cloud",
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       81.4,
+       -54
+      ],
+      [
+       87.0,
+       -54
+      ],
+      [
+       75.8,
+       -35.0
+      ],
+      [
+       71.6,
+       -35.0
+      ]
+     ],
+     "fill": "$sky.light",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": 66.0,
+     "y": -58,
+     "w": 28,
+     "h": 21.16,
+     "r": 9,
+     "fill": "$frame.shade",
+     "stroke_width": 1.4
+    }
+   ],
+   "std": "body",
+   "z": 0
+  },
+  {
+   "id": "lockers",
+   "joint": [
+    0.0,
+    -86.0
+   ],
+   "shapes": [
+    {
+     "shape": "rect",
+     "x": -120.0,
+     "y": -89,
+     "w": 240,
+     "h": 9,
+     "r": 0.18,
+     "fill": "$panel.shade"
+    },
+    {
+     "shape": "circle",
+     "cx": -72.0,
+     "cy": -84.5,
+     "r": 3.6,
+     "fill": "$lamp",
+     "stroke_width": 1.0
+    },
+    {
+     "shape": "circle",
+     "cx": -48.0,
+     "cy": -84.5,
+     "r": 3.6,
+     "fill": "$lamp",
+     "stroke_width": 1.0
+    },
+    {
+     "shape": "circle",
+     "cx": 48.0,
+     "cy": -84.5,
+     "r": 3.6,
+     "fill": "$lamp",
+     "stroke_width": 1.0
+    },
+    {
+     "shape": "circle",
+     "cx": 72.0,
+     "cy": -84.5,
+     "r": 3.6,
+     "fill": "$lamp",
+     "stroke_width": 1.0
+    },
+    {
+     "shape": "rect",
+     "x": -120.0,
+     "y": -152,
+     "w": 120.0,
+     "h": 63,
+     "r": 1.26,
+     "fill": "$locker"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -4.41,
+       -147.59
+      ],
+      [
+       0.0,
+       -152
+      ],
+      [
+       0.0,
+       -89
+      ],
+      [
+       -120.0,
+       -89
+      ],
+      [
+       -115.59,
+       -93.41
+      ],
+      [
+       -4.41,
+       -93.41
+      ]
+     ],
+     "fill": "$locker.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -116.22,
+       -148.22
+      ],
+      [
+       -89.82,
+       -148.22
+      ],
+      [
+       -112.44,
+       -144.44
+      ],
+      [
+       -112.44,
+       -120.5
+      ],
+      [
+       -116.22,
+       -117.35
+      ]
+     ],
+     "fill": "$locker.light",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -118.0,
+     "y": -102.86,
+     "w": 114.0,
+     "h": 3,
+     "r": 0,
+     "fill": "$locker.shade",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -73.0,
+     "y": -103.08000000000001,
+     "w": 26,
+     "h": 8,
+     "r": 0,
+     "fill": "$metal"
+    },
+    {
+     "shape": "rect",
+     "x": 0.0,
+     "y": -152,
+     "w": 120.0,
+     "h": 63,
+     "r": 1.26,
+     "fill": "$locker"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       115.59,
+       -147.59
+      ],
+      [
+       120.0,
+       -152
+      ],
+      [
+       120.0,
+       -89
+      ],
+      [
+       0.0,
+       -89
+      ],
+      [
+       4.41,
+       -93.41
+      ],
+      [
+       115.59,
+       -93.41
+      ]
+     ],
+     "fill": "$locker.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       3.78,
+       -148.22
+      ],
+      [
+       30.18,
+       -148.22
+      ],
+      [
+       7.56,
+       -144.44
+      ],
+      [
+       7.56,
+       -120.5
+      ],
+      [
+       3.78,
+       -117.35
+      ]
+     ],
+     "fill": "$locker.light",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": 2.0,
+     "y": -102.86,
+     "w": 114.0,
+     "h": 3,
+     "r": 0,
+     "fill": "$locker.shade",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": 47.0,
+     "y": -103.08000000000001,
+     "w": 26,
+     "h": 8,
+     "r": 0,
+     "fill": "$metal"
+    }
+   ],
+   "parent": "body",
+   "z": 1
+  }
+ ],
+ "units": 2,
+ "line": {
+  "colour": "$line",
+  "width": 2
+ },
+ "asset": {
+  "style": "professional",
+  "id": "cabin_windows",
+  "name": "cabin windows",
+  "group": "objects",
+  "subgroup": "household",
+  "tags": [
+   "cabin windows",
+   "plane window",
+   "aircraft window",
+   "overhead locker",
+   "overhead bin",
+   "cabin wall",
+   "fixture"
+  ],
+  "kind": "object",
+  "template": "object_rigid",
+  "size_cm": {
+   "h": 101,
+   "w": 160,
+   "d": 30
+  },
+  "drawn": "front",
+  "main": "locker",
+  "tier": 2,
+  "aliases": [
+   "airplane window",
+   "overhead lockers",
+   "plane windows"
+  ]
+ },
+ "views": {
+  "front": {}
+ },
+ "description": "Professional section of an airliner cabin wall seen front-on: three windows onto blue sky and cloud, one with its shade half down, a strip of reading lamps and two overhead lockers. Room fixture: hangs on the back wall over the seats; sections join side by side."
+}

@@ -1,0 +1,334 @@
+{
+ "name": "Towel rail",
+ "kind": "object",
+ "colours": {
+  "metal": "#aab4be",
+  "towel": "#ec7766",
+  "band": "#fff1e6",
+  "line": "#3a4d57"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0.0,
+    0.0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -44.3,
+       -150.8
+      ],
+      [
+       44.3,
+       -150.8
+      ],
+      [
+       44.3,
+       -145.2
+      ],
+      [
+       -44.3,
+       -145.2
+      ]
+     ],
+     "fill": "$metal",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -44.3,
+       -123.6
+      ],
+      [
+       44.3,
+       -123.6
+      ],
+      [
+       44.3,
+       -118.0
+      ],
+      [
+       -44.3,
+       -118.0
+      ]
+     ],
+     "fill": "$metal",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -44.3,
+       -96.39999999999999
+      ],
+      [
+       44.3,
+       -96.39999999999999
+      ],
+      [
+       44.3,
+       -90.8
+      ],
+      [
+       -44.3,
+       -90.8
+      ]
+     ],
+     "fill": "$metal",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -44.3,
+       -69.2
+      ],
+      [
+       44.3,
+       -69.2
+      ],
+      [
+       44.3,
+       -63.60000000000001
+      ],
+      [
+       -44.3,
+       -63.60000000000001
+      ]
+     ],
+     "fill": "$metal",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -44.3,
+       -42.0
+      ],
+      [
+       44.3,
+       -42.0
+      ],
+      [
+       44.3,
+       -36.400000000000006
+      ],
+      [
+       -44.3,
+       -36.400000000000006
+      ]
+     ],
+     "fill": "$metal",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -44.3,
+       -14.8
+      ],
+      [
+       44.3,
+       -14.8
+      ],
+      [
+       44.3,
+       -9.2
+      ],
+      [
+       -44.3,
+       -9.2
+      ]
+     ],
+     "fill": "$metal",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -45.0,
+       -160.0
+      ],
+      [
+       -38.0,
+       -160.0
+      ],
+      [
+       -38.0,
+       0.0
+      ],
+      [
+       -45.0,
+       0.0
+      ]
+     ],
+     "fill": "$metal",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       38.0,
+       -160.0
+      ],
+      [
+       45.0,
+       -160.0
+      ],
+      [
+       45.0,
+       0.0
+      ],
+      [
+       38.0,
+       0.0
+      ]
+     ],
+     "fill": "$metal",
+     "smooth": false
+    }
+   ],
+   "std": "body",
+   "z": 0
+  },
+  {
+   "id": "towel",
+   "joint": [
+    0.0,
+    -120.8
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -22.0,
+       -123.1
+      ],
+      [
+       32.0,
+       -123.1
+      ],
+      [
+       32.0,
+       -34.099999999999994
+      ],
+      [
+       -22.0,
+       -34.099999999999994
+      ]
+     ],
+     "fill": "$towel.shade",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -27.0,
+       -127.1
+      ],
+      [
+       27.0,
+       -127.1
+      ],
+      [
+       27.0,
+       -43.099999999999994
+      ],
+      [
+       -27.0,
+       -43.099999999999994
+      ]
+     ],
+     "fill": "$towel",
+     "smooth": false
+    },
+    {
+     "shape": "rect",
+     "x": -25.5,
+     "y": -64.94,
+     "w": 51,
+     "h": 8.4,
+     "r": 0,
+     "fill": "$band",
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       25.5,
+       -110.3
+      ],
+      [
+       25.5,
+       -68.3
+      ],
+      [
+       11.88,
+       -68.3
+      ]
+     ],
+     "fill": "$towel.shade",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": 1
+  }
+ ],
+ "units": 2,
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "simple",
+  "id": "towel_rail",
+  "name": "towel rail",
+  "group": "objects",
+  "subgroup": "household",
+  "tags": [
+   "towel rail",
+   "towel",
+   "radiator",
+   "towel warmer",
+   "bathroom",
+   "fixture"
+  ],
+  "kind": "object",
+  "template": "object_rigid",
+  "size_cm": {
+   "h": 100,
+   "w": 56,
+   "d": 12
+  },
+  "drawn": "front",
+  "main": "towel",
+  "tier": 2,
+  "aliases": [
+   "towel radiator",
+   "towel rack",
+   "heated towel rail"
+  ],
+  "shadow": "none"
+ },
+ "views": {
+  "front": {}
+ },
+ "description": "Simple towel rail seen front-on: a steel ladder radiator with a coral towel folded over an upper bar. Room fixture: hangs in a wall or side wall slot."
+}

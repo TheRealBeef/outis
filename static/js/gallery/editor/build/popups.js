@@ -8,25 +8,25 @@ import { icon } from '../../../ui/widgets/icons.js';
 export function shortcutsPopupHTML() {
   return `
       <div id="ge-shortcuts-handle" style="display:flex;align-items:center;gap:6px;margin:-4px -6px 4px;padding:4px 6px;cursor:grab;user-select:none;touch-action:none;">
-        <span style="display:inline-flex;flex-direction:column;gap:2px;margin-right:2px;opacity:0.35;">
+        <span style="display:inline-flex;flex-direction:column;gap:2px;margin-right:2px;opacity:max(0.35, var(--dim-min));">
           <span style="display:block;width:18px;height:2px;border-radius:1px;background:currentColor;"></span>
           <span style="display:block;width:18px;height:2px;border-radius:1px;background:currentColor;"></span>
         </span>
         ${icon('keyboard', { size: 14, attrs: 'style="opacity:0.8"' })}
         <strong style="font-size:var(--text-sm);letter-spacing:0.3px;">Editor Shortcuts</strong>
         <span style="flex:1"></span>
-        <button id="ge-shortcuts-close" class="ge-btn ge-btn-sm" style="padding:0 6px;height:20px;line-height:1;background:none;border:none;opacity:0.55;cursor:pointer;color:var(--fg);">${icon('x', { size: 12 })}</button>
+        <button id="ge-shortcuts-close" class="ge-btn ge-btn-sm" style="padding:0 6px;height:20px;line-height:1;background:none;border:none;opacity:max(0.55, var(--dim-min));cursor:pointer;color:var(--fg);">${icon('x', { size: 12 })}</button>
       </div>
       <div class="ge-shortcuts-grid">
         <div class="ge-shortcuts-col">
           <h5>Tools</h5>
           <div><kbd>V</kbd> Move</div>
-          <div><kbd>H</kbd> Hand <span style="opacity:0.5">(hold Space temporarily)</span></div>
-          <div><kbd>Arrow</kbd> Move 1 px <span style="opacity:0.5">(Shift = 10 px)</span></div>
+          <div><kbd>H</kbd> Hand <span style="opacity:max(0.5, var(--dim-min))">(hold Space temporarily)</span></div>
+          <div><kbd>Arrow</kbd> Move 1 px <span style="opacity:max(0.5, var(--dim-min))">(Shift = 10 px)</span></div>
           <div><kbd>T</kbd> Text</div>
           <div><kbd>B</kbd> Brush</div>
           <div><kbd>E</kbd> Eraser</div>
-          <div><kbd>${TOOL_SHORTCUTS.clone}</kbd> Clone Stamp <span style="opacity:0.5">(Alt-click = set source)</span></div>
+          <div><kbd>${TOOL_SHORTCUTS.clone}</kbd> Clone Stamp <span style="opacity:max(0.5, var(--dim-min))">(Alt-click = set source)</span></div>
           <div><kbd>L</kbd> Lasso</div>
           <div><kbd>W</kbd> Wand</div>
           <div><kbd>${TOOL_SHORTCUTS.marquee}</kbd> Marquee</div>
@@ -60,7 +60,7 @@ export function shortcutsPopupHTML() {
           <div>Drag tolerance slider → live wand retune</div>
         </div>
       </div>
-      <div style="margin-top:8px;font-size:calc(10px * var(--font-scale));opacity:0.5;text-align:center;">Press <kbd>?</kbd> or click the keyboard icon to toggle.</div>
+      <div style="margin-top:8px;font-size:calc(10px * var(--font-scale));opacity:max(0.5, var(--dim-min));text-align:center;">Press <kbd>?</kbd> or click the keyboard icon to toggle.</div>
     `;
 }
 

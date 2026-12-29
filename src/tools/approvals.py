@@ -16,6 +16,7 @@ import time
 from dataclasses import dataclass, field, replace
 from typing import Any, Callable, TYPE_CHECKING
 
+from core import private_chats
 from src.constants import (
     APPROVAL_ANSWER_LABELS, REVIEW_STOP_ALLOW_LABEL, REVIEW_STOP_DENY_ONLY, REVIEW_STOP_NO_ALLOW,
 )
@@ -309,9 +310,8 @@ def _resolve_bindings(*, owner, session_id, tool_name, content, workspace, docum
 def _approval_summary(tool_name: str, content: str) -> str:
     """Tool row's plain sentence (src/tools/describe.py)."""
     try:
-        from src.trust.keyvault.bound_values import split_secrets_header
-        from src.tools.describe import describe_call
-        return str(describe_call(tool_name, split_secrets_header(tool_name, content)[1]).get("asked") or "")
+        from src.tools.describe import plain_ask
+        return plain_ask(tool_name, content)
     except Exception:
         return ""
 
@@ -343,9 +343,14 @@ def _sealed_target_tool(tool_name) -> bool:
     return str(tool_name or "") in LAUNCH_TOOLS | {JOB_TOOL} | NATIVE_FILESYSTEM_TOOLS
 
 
+def _tell() -> str:
+    from src.agent.subagents import current_helper
+    return "Tell the user" if current_helper() is None else "Say so in your report"
+
+
 def _no_workspace(tool: str) -> str:
     return (f"Not run: {tool} needs a workspace and this chat has none; no approval "
-            "was asked. Tell the user; don't retry until a workspace is set.")
+            f"was asked. {_tell()}; don't retry until a workspace is set.")
 
 
 def _authority_refusal(authority, tool_name, content) -> str:
@@ -560,6 +565,7 @@ class ExactToolApproval:
     pending: PendingToolApproval
     scope: ToolApprovalScope = ToolApprovalScope.TASK
     allow_remaining_actions: bool = True
+    mode_only: frozenset = frozenset()  # refused only by the chat's Ask / Plan: the approved call passes, the rest not
     _claimed: bool = field(default=False, init=False, repr=False)
     _lock: threading.Lock = field(default_factory=threading.Lock, init=False, repr=False)
 
@@ -1252,7 +1258,7 @@ class ToolApprovalStore:
                     self._forget_locked(approval_key)
                     return None
             self._forget_locked(approval_key)
-        if record_decision:
+        if record_decision and not private_chats.has(pending.session_id):
             try:
                 from src.trust.approvals.reviewer import record_user_decision
                 record_user_decision(pending.tool_name, pending.content, normalized_decision,

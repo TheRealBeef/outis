@@ -1,0 +1,288 @@
+{
+ "name": "Wall shower",
+ "kind": "object",
+ "colours": {
+  "metal": "#9fabb7",
+  "hose": "#6f7c88",
+  "face": "#dce6ec",
+  "line": "#3a4d57"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0.0,
+    0.0
+   ],
+   "shapes": [
+    {
+     "shape": "line",
+     "points": [
+      [
+       6.0,
+       -22.0
+      ],
+      [
+       0.0,
+       -8
+      ],
+      [
+       -12.0,
+       -6
+      ],
+      [
+       -19.0,
+       -28
+      ],
+      [
+       -18.0,
+       -70
+      ],
+      [
+       -9.0,
+       -108
+      ]
+     ],
+     "stroke": "$hose",
+     "width": 7.5,
+     "smooth": true
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       6.0,
+       -146
+      ],
+      [
+       18.0,
+       -146
+      ],
+      [
+       18.0,
+       -26.0
+      ],
+      [
+       6.0,
+       -26.0
+      ]
+     ],
+     "fill": "$metal",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -15.0,
+       -36.5
+      ],
+      [
+       39.0,
+       -36.5
+      ],
+      [
+       39.0,
+       -15.5
+      ],
+      [
+       -15.0,
+       -15.5
+      ]
+     ],
+     "fill": "$metal",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -6.0,
+       -35.5
+      ],
+      [
+       -2.0,
+       -35.5
+      ],
+      [
+       -2.0,
+       -16.5
+      ],
+      [
+       -6.0,
+       -16.5
+      ]
+     ],
+     "fill": "$metal.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       26.0,
+       -35.5
+      ],
+      [
+       30.0,
+       -35.5
+      ],
+      [
+       30.0,
+       -16.5
+      ],
+      [
+       26.0,
+       -16.5
+      ]
+     ],
+     "fill": "$metal.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": 0.0,
+     "y": -118,
+     "w": 24,
+     "h": 10,
+     "r": 0,
+     "fill": "$metal"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  },
+  {
+   "id": "spray",
+   "joint": [
+    12.0,
+    -113
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -12.0,
+       -104
+      ],
+      [
+       -6.0,
+       -104
+      ],
+      [
+       -6.0,
+       -139.5
+      ],
+      [
+       -14.0,
+       -139.5
+      ]
+     ],
+     "fill": "$metal",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -8.0,
+       -115
+      ],
+      [
+       12.0,
+       -115
+      ],
+      [
+       12.0,
+       -110
+      ],
+      [
+       -8.0,
+       -110
+      ]
+     ],
+     "fill": "$metal",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -27.799999999999997,
+       -148.0
+      ],
+      [
+       -0.20000000000000107,
+       -148.0
+      ],
+      [
+       9.0,
+       -131.0
+      ],
+      [
+       -37.0,
+       -131.0
+      ]
+     ],
+     "fill": "$metal",
+     "smooth": false
+    },
+    {
+     "shape": "rect",
+     "x": -33.0,
+     "y": -132.0,
+     "w": 38,
+     "h": 5,
+     "r": 0,
+     "fill": "$face"
+    }
+   ],
+   "parent": "body",
+   "z": 1
+  }
+ ],
+ "units": 2,
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "simple",
+  "id": "wall_shower",
+  "name": "wall shower",
+  "group": "objects",
+  "subgroup": "household",
+  "tags": [
+   "wall shower",
+   "shower",
+   "shower head",
+   "hand shower",
+   "hose",
+   "bathroom",
+   "fixture"
+  ],
+  "kind": "object",
+  "template": "object_rigid",
+  "size_cm": {
+   "h": 95,
+   "w": 45,
+   "d": 20
+  },
+  "drawn": "front",
+  "main": "metal",
+  "tier": 2,
+  "aliases": [
+   "hand shower",
+   "bath shower",
+   "shower rail"
+  ],
+  "shadow": "none"
+ },
+ "views": {
+  "front": {}
+ },
+ "description": "Simple wall shower seen front-on: a steel riser rail with a hand shower in its holder, a looped hose and a bar mixer. Room fixture: hangs in a wall slot over a bath."
+}

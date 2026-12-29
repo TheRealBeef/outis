@@ -76,6 +76,13 @@ def live_work(advice: bool = True) -> List[str]:
     except Exception:
         pass
     try:
+        from src.agent import subagents
+        helpers = len(subagents.running())
+        if helpers:
+            out.append(f"{helpers} helper(s) are at work." + (" Stop them or wait until they finish." if advice else ""))
+    except Exception:
+        pass
+    try:
         from src.research import pipeline as rp
         entries = list((getattr(rp, "_runs", {}) or {}).values())
         handler = getattr(rp, "_handler", None)
@@ -109,9 +116,14 @@ def _cancel_task(task) -> None:
 
 
 def stop_live_work() -> Dict[str, int]:
-    """Reset stops live work itself: chat turns, research runs, shell background jobs. Returns {kind: count
-    stopped}."""
-    out = {"chat_turns": 0, "research": 0, "jobs": 0}
+    """Reset stops live work itself: helpers, chat turns, research runs, shell background jobs. Returns {kind:
+    count stopped}."""
+    out = {"chat_turns": 0, "helpers": 0, "research": 0, "jobs": 0}
+    try:
+        from src.agent import subagents
+        out["helpers"] = subagents.stop_running("the data is reset")
+    except Exception:
+        logger.warning("Reset: helpers not stopped", exc_info=True)
     try:
         from src.agent import runs as agent_runs
         for sid, run in list((getattr(agent_runs, "_RUNS", {}) or {}).items()):
@@ -179,7 +191,7 @@ def sync_task_edits() -> int:
 def stopped_text(stopped: Dict[str, int]) -> List[str]:
     """{kind: n} -> ["2 chat turns", ...] (only kinds with a count)."""
     words = {"task_syncs": ("TickTick sync", "TickTick syncs"), "automations": ("automation run", "automation runs"),
-             "chat_turns": ("chat turn", "chat turns"), "research": ("research run", "research runs"),
+             "chat_turns": ("chat turn", "chat turns"), "helpers": ("helper", "helpers"), "research": ("research run", "research runs"),
              "jobs": ("background job", "background jobs")}
     return [f"{n} {words[k][0] if n == 1 else words[k][1]}" for k, n in stopped.items() if n and k in words]
 
@@ -269,7 +281,7 @@ def _purge_tables() -> Dict[str, int]:
         have = existing_tables(raw)
         cur = raw.cursor()
         try:
-            cur.execute("BEGIN")
+            cur.execute("BEGIN IMMEDIATE")
             for t in names:
                 if t in have:
                     out[t] = cur.execute(f'DELETE FROM "{t}"').rowcount
@@ -686,6 +698,12 @@ def run_import(path: str, *, user: Optional[str], area_ids, modes: Optional[Dict
                     from core.disk_full import message_for
                     raise ArchiveError(f"The import stopped part way: {message_for(exc)} "
                                        + _undo_hint(backup_id)) from exc
+                from src.app import convert_lead_chats
+                try:
+                    convert_lead_chats.convert(restored=True)
+                    convert_lead_chats.plain_pages()
+                except Exception:
+                    logger.exception("Lead chats of the restored data not converted; tried again at the next start")
                 if backup is not None:
                     summary["backup"] = backup
                 say("Rebuilding indexes")

@@ -1,0 +1,626 @@
+{
+ "name": "Clutch bag",
+ "kind": "object",
+ "colours": {
+  "bag": "#9b6bff",
+  "strap": "#6f42cf",
+  "gold": "#ffd23f",
+  "lining": "#43267f",
+  "line": "#442a80"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0.0,
+    -50.5
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -66.67,
+       -96.12
+      ],
+      [
+       -66.25,
+       -96.94
+      ],
+      [
+       -65.67,
+       -97.53
+      ],
+      [
+       -64.92,
+       -97.88
+      ],
+      [
+       -64.0,
+       -98.0
+      ],
+      [
+       64.0,
+       -98.0
+      ],
+      [
+       64.92,
+       -97.88
+      ],
+      [
+       65.67,
+       -97.53
+      ],
+      [
+       66.25,
+       -96.94
+      ],
+      [
+       66.67,
+       -96.12
+      ],
+      [
+       85.65,
+       -42.95
+      ],
+      [
+       86.52,
+       -39.66
+      ],
+      [
+       86.78,
+       -36.38
+      ],
+      [
+       86.44,
+       -33.1
+      ],
+      [
+       85.48,
+       -29.83
+      ],
+      [
+       76.16,
+       -5.6
+      ],
+      [
+       74.84,
+       -3.15
+      ],
+      [
+       73.04,
+       -1.4
+      ],
+      [
+       70.76,
+       -0.35
+      ],
+      [
+       68.0,
+       0.0
+      ],
+      [
+       -68.0,
+       0.0
+      ],
+      [
+       -70.76,
+       -0.35
+      ],
+      [
+       -73.04,
+       -1.4
+      ],
+      [
+       -74.84,
+       -3.15
+      ],
+      [
+       -76.16,
+       -5.6
+      ],
+      [
+       -85.48,
+       -29.83
+      ],
+      [
+       -86.44,
+       -33.1
+      ],
+      [
+       -86.78,
+       -36.38
+      ],
+      [
+       -86.52,
+       -39.66
+      ],
+      [
+       -85.65,
+       -42.95
+      ]
+     ],
+     "fill": "$bag",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       82.28,
+       -52.38
+      ],
+      [
+       85.65,
+       -42.95
+      ],
+      [
+       86.52,
+       -39.66
+      ],
+      [
+       86.78,
+       -36.38
+      ],
+      [
+       86.44,
+       -33.1
+      ],
+      [
+       85.48,
+       -29.83
+      ],
+      [
+       76.16,
+       -5.6
+      ],
+      [
+       74.84,
+       -3.15
+      ],
+      [
+       73.04,
+       -1.4
+      ],
+      [
+       70.76,
+       -0.35
+      ],
+      [
+       68.0,
+       0.0
+      ],
+      [
+       10.56,
+       0.0
+      ]
+     ],
+     "fill": "$bag.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -68.36,
+       -99.03
+      ],
+      [
+       -68.08,
+       -99.89
+      ],
+      [
+       -67.59,
+       -100.51
+      ],
+      [
+       -66.9,
+       -100.88
+      ],
+      [
+       -66.0,
+       -101.0
+      ],
+      [
+       66.0,
+       -101.0
+      ],
+      [
+       66.9,
+       -100.88
+      ],
+      [
+       67.59,
+       -100.51
+      ],
+      [
+       68.08,
+       -99.89
+      ],
+      [
+       68.36,
+       -99.03
+      ],
+      [
+       69.64,
+       -91.97
+      ],
+      [
+       69.67,
+       -91.11
+      ],
+      [
+       69.41,
+       -90.49
+      ],
+      [
+       68.85,
+       -90.12
+      ],
+      [
+       68.0,
+       -90.0
+      ],
+      [
+       -68.0,
+       -90.0
+      ],
+      [
+       -68.85,
+       -90.12
+      ],
+      [
+       -69.41,
+       -90.49
+      ],
+      [
+       -69.67,
+       -91.11
+      ],
+      [
+       -69.64,
+       -91.97
+      ]
+     ],
+     "fill": "$gold",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       1.65,
+       -100.69
+      ],
+      [
+       -3.49,
+       -95.55
+      ],
+      [
+       -10.76,
+       -95.55
+      ],
+      [
+       -15.9,
+       -100.69
+      ],
+      [
+       -15.9,
+       -107.96
+      ],
+      [
+       -10.76,
+       -113.1
+      ],
+      [
+       -3.49,
+       -113.1
+      ],
+      [
+       1.65,
+       -107.96
+      ]
+     ],
+     "fill": "$gold",
+     "smooth": false
+    }
+   ],
+   "std": "body",
+   "z": 0
+  },
+  {
+   "id": "back",
+   "joint": [
+    0.0,
+    -95.5
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -65,
+       -95.5
+      ],
+      [
+       65,
+       -95.5
+      ],
+      [
+       46.8,
+       -65.5
+      ],
+      [
+       -46.8,
+       -65.5
+      ]
+     ],
+     "fill": "$gold",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -56,
+       -95.5
+      ],
+      [
+       56,
+       -95.5
+      ],
+      [
+       41.8,
+       -72.5
+      ],
+      [
+       -41.8,
+       -72.5
+      ]
+     ],
+     "fill": "$lining",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": -2
+  },
+  {
+   "id": "clasp",
+   "joint": [
+    7.125,
+    -106.225
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       15.9,
+       -102.59
+      ],
+      [
+       10.76,
+       -97.45
+      ],
+      [
+       3.49,
+       -97.45
+      ],
+      [
+       -1.65,
+       -102.59
+      ],
+      [
+       -1.65,
+       -109.86
+      ],
+      [
+       3.49,
+       -115.0
+      ],
+      [
+       10.76,
+       -115.0
+      ],
+      [
+       15.9,
+       -109.86
+      ]
+     ],
+     "fill": "$gold.shade",
+     "smooth": false
+    }
+   ],
+   "parent": "body",
+   "z": -1
+  },
+  {
+   "id": "strap",
+   "joint": [
+    52,
+    -92.2
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       45,
+       -92.2
+      ],
+      [
+       59,
+       -92.2
+      ],
+      [
+       69.0,
+       -73.60000000000001
+      ],
+      [
+       69.0,
+       -42.6
+      ],
+      [
+       62.5,
+       -26.200000000000003
+      ],
+      [
+       41.5,
+       -26.200000000000003
+      ],
+      [
+       35.0,
+       -42.6
+      ],
+      [
+       35.0,
+       -73.60000000000001
+      ]
+     ],
+     "fill": "$strap",
+     "smooth": false,
+     "stroke": "none",
+     "holes": [
+      [
+       [
+        52,
+        -83.2
+       ],
+       [
+        61.0,
+        -69.88
+       ],
+       [
+        61.0,
+        -45.080000000000005
+       ],
+       [
+        56.5,
+        -34.2
+       ],
+       [
+        47.5,
+        -34.2
+       ],
+       [
+        43.0,
+        -45.080000000000005
+       ],
+       [
+        43.0,
+        -69.88
+       ]
+      ]
+     ]
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       45,
+       -99.2
+      ],
+      [
+       59,
+       -99.2
+      ],
+      [
+       59,
+       -85.2
+      ],
+      [
+       45,
+       -85.2
+      ]
+     ],
+     "fill": "$gold",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "std": "prop",
+   "z": 2
+  },
+  {
+   "id": "grip",
+   "joint": [
+    0.0,
+    -101
+   ],
+   "shapes": [],
+   "parent": "body",
+   "z": 1
+  }
+ ],
+ "units": 2,
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "simple",
+  "id": "clutch_bag",
+  "name": "clutch bag",
+  "emoji": "1F45D",
+  "group": "objects",
+  "subgroup": "clothing",
+  "tags": [
+   "clutch bag",
+   "clutch",
+   "pouch",
+   "purse",
+   "bag",
+   "evening bag",
+   "fashion",
+   "accessory",
+   "wearable"
+  ],
+  "kind": "object",
+  "template": "object_rigid",
+  "size_cm": {
+   "h": 15.5,
+   "w": 24
+  },
+  "drawn": "side",
+  "main": "bag",
+  "tier": 2,
+  "aliases": [
+   "clutch",
+   "pouch",
+   "evening bag",
+   "wristlet"
+  ],
+  "wear": {
+   "part": "hand_r",
+   "point": "centre",
+   "fit": "held",
+   "self": "grip"
+  }
+ },
+ "views": {
+  "side": {}
+ },
+ "states": {
+  "closed": {
+   "back": {
+    "scale_y": 1
+   },
+   "clasp": {
+    "y": 0.0
+   }
+  },
+  "open": {
+   "back": {
+    "scale_y": -1
+   },
+   "clasp": {
+    "y": -0.393043
+   }
+  }
+ },
+ "description": "Simple purple clutch bag, face on: a wide low soft pouch under a gold frame with a kiss-lock of two gold balls, a deeper purple wrist loop hanging from the right end of the frame; states closed and open (the far half of the frame up behind, dark lining showing). Holdable: attach {\"to\": \"<person>\"} puts it in the hand (asset.wear: its drawing-less grip part on the hand_r centre, fit held (its real size against the holder's); attach keys given override it: part hand_l, fit, behind ...); front view on a front-facing person. Standalone it keeps its own drawing."
+}

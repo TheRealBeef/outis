@@ -162,18 +162,52 @@ function _scrolls(el) {
   return oy === 'auto' || oy === 'scroll';
 }
 
+function _under(x, y) {
+  const hit = document.elementsFromPoint(x, y).find(n => !n.closest?.(FLOATER_SEL));
+  return hit?.closest?.(TOOL_ROOTS) ? hit : null;
+}
+
+/** Room `el` gives up now. */
+function _padOf(el) {
+  return el.classList.contains(CLEAR_CLASS) ? parseFloat(getComputedStyle(el).paddingBottom) || 0 : 0;
+}
+
+const _judged = new WeakMap();  // body -> { key, room }
+const _REPLACED = new Set(['CANVAS', 'IFRAME', 'VIDEO', 'IMG', 'OBJECT', 'EMBED']);
+
+/** Does padding `el` move what lies under the floater up? A view that fills the body (graph, page frame) would only
+ * be squashed. */
+function _givesRoom(el, need, pts) {
+  if (el.scrollHeight - _padOf(el) > el.clientHeight + 1) return true;
+  const key = [need, el.clientHeight, el.scrollHeight, [...el.children].map(c => (c.offsetHeight ? 1 : 0)).join('')].join('|');
+  const known = _judged.get(el);
+  if (known?.key === key) return known.room;
+  const had = el.classList.contains(CLEAR_CLASS), top = el.scrollTop, was = el.style.getPropertyValue('--float-clearance');
+  el.classList.remove(CLEAR_CLASS);
+  const hits = pts.map(([x, y]) => _under(x, y)).map(n => (n && _REPLACED.has(n.tagName) ? n.parentElement : n))
+    .filter(n => n && n !== el && el.contains(n));
+  const before = hits.map(n => n.getBoundingClientRect().height);
+  el.style.setProperty('--float-clearance', `${need}px`);
+  el.classList.add(CLEAR_CLASS);
+  const room = hits.some((n, i) => n.getBoundingClientRect().height > before[i] - 1);
+  el.classList.toggle(CLEAR_CLASS, had);
+  if (had) el.style.setProperty('--float-clearance', was); else el.style.removeProperty('--float-clearance');
+  if (el.scrollTop !== top) el.scrollTop = top;
+  _judged.set(el, { key, room });
+  return room;
+}
+
 /** Scroll body under (x, y) needing room; tool windows only. */
 function _bodyAt(x, y) {
-  const hit = document.elementsFromPoint(x, y).find(n => !n.closest?.(FLOATER_SEL));
-  if (!hit || !hit.closest?.(TOOL_ROOTS)) return null;
+  const hit = _under(x, y);
+  if (!hit) return null;
   let first = null;
   let over = null;
   for (let el = hit; el && el !== document.body; el = el.parentElement) {
-    if (el.classList.contains(CLEAR_CLASS)) return el;
     if (!el.closest(TOOL_ROOTS)) break;
     if (!_scrolls(el)) continue;
     if (!first) first = el;
-    if (!over && el.scrollHeight > el.clientHeight + 1) over = el;
+    if (!over && el.scrollHeight - _padOf(el) > el.clientHeight + 1) over = el;
   }
   return over || first;
 }
@@ -189,11 +223,9 @@ function _updateClearance() {
     const y1 = Math.min(vh - 1, r.top + 4);
     const y2 = Math.min(vh - 1, (r.top + r.bottom) / 2);
     const xs = [r.left + 6, (r.left + r.right) / 2, r.right - 6].map(x => clamp(x, 0, vw - 1));
-    for (const y of [y1, y2]) {
-      for (const x of xs) {
-        const el = _bodyAt(x, y);
-        if (el) found.set(el, Math.max(found.get(el) || 0, need));
-      }
+    const pts = [y1, y2].flatMap(y => xs.map(x => [x, y]));
+    for (const el of new Set(pts.map(([x, y]) => _bodyAt(x, y)))) {
+      if (el && _givesRoom(el, need, pts)) found.set(el, Math.max(found.get(el) || 0, need));
     }
   }
   document.documentElement.style.setProperty('--float-clearance', `${root}px`);

@@ -63,11 +63,20 @@ def prepare_stores() -> None:
     except Exception as e:
         logger.warning(f"Single-user data adoption failed: {e}")
     try:
+        from src.app import convert_lead_chats
+        convert_lead_chats.convert()
+    except Exception:
+        logger.exception("Lead chats not converted; tried again at the next start")
+    try:
         with SessionLocal() as sess:
             vault_search.ensure_schema(sess)
             sess.commit()
     except Exception as e:
         logger.warning(f"vault search index: {e}")
+    try:
+        convert_lead_chats.plain_pages()
+    except Exception:
+        logger.exception("Project pages keep an earlier version's words; tried again at the next start")
 
 
 def initialize_managers(base_dir: str, lazy_vectors: bool = False) -> Dict[str, Any]:

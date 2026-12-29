@@ -1,0 +1,86 @@
+{
+ "id": "plane_cabin",
+ "name": "Plane cabin",
+ "about": "an airliner cabin seen from the aisle: rows of seats facing right under the windows and overhead lockers, more windows on the side walls, the curtained galley doorway in the left wall, the flight map on the right wall, an exit sign, the drinks trolley in the aisle, a cabin suitcase",
+ "size": {
+  "kind": "cabin",
+  "width": 4.8,
+  "depth": 2.3
+ },
+ "walls": {
+  "material": "paint",
+  "colour": "#dde4ea"
+ },
+ "floor": {
+  "material": "carpet",
+  "colour": "#5d6f94"
+ },
+ "ceiling": {
+  "colour": "white"
+ },
+ "slots": {
+  "wall_left": {
+   "item": "cabin_windows"
+  },
+  "wall_centre": {
+   "item": "cabin_windows"
+  },
+  "wall_right": {
+   "item": "cabin_windows"
+  },
+  "side_left": {
+   "item": "cabin_curtain",
+   "size_cm": 186,
+   "shift_cm": [
+    0,
+    -70
+   ]
+  },
+  "side_left_front": {
+   "item": "cabin_windows",
+   "shift_cm": [
+    0,
+    -35
+   ]
+  },
+  "side_right": {
+   "item": "flight_screen",
+   "size_cm": 66,
+   "mount_cm": 112,
+   "shift_cm": [
+    0,
+    -90
+   ]
+  },
+  "side_right_front": {
+   "item": "cabin_windows",
+   "shift_cm": [
+    0,
+    -35
+   ]
+  },
+  "ceiling": {
+   "item": "exit_sign"
+  },
+  "floor_back_left": {
+   "item": "airline_seats"
+  },
+  "floor_back_centre": {
+   "item": "airline_seats"
+  },
+  "floor_back_right": {
+   "item": "airline_seats"
+  },
+  "floor_middle_right": {
+   "item": "service_trolley"
+  },
+  "floor_front_right": {
+   "item": "luggage",
+   "size_cm": 60,
+   "shift_cm": [
+    14,
+    0
+   ]
+  }
+ }
+}

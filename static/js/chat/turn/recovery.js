@@ -132,11 +132,11 @@ export function handleTurnError(ctx, err) {
         const staleMsg = 'Stream connection ended. Composer unlocked; send again if needed.';
         if (ctx.holder && !ctx.accumulated) {
           ctx.holder.querySelector('.body').innerHTML =
-            `<div style="opacity:0.7;font-style:italic;padding:4px 0;">[${staleMsg}]</div>`;
+            `<div style="opacity:max(0.7, var(--dim-min));font-style:italic;padding:4px 0;">[${staleMsg}]</div>`;
         } else if (_catchViewHolder && ctx.accumulated) {
           const staleNote = document.createElement('div');
           staleNote.className = 'stopped-indicator';
-          staleNote.innerHTML = `<span style="opacity:0.7;">[${staleMsg}]</span>`;
+          staleNote.innerHTML = `<span style="opacity:max(0.7, var(--dim-min));">[${staleMsg}]</span>`;
           _catchViewHolder.querySelector('.body').appendChild(staleNote);
         }
         if (chatState.currentAbort === ctx.abortCtrl) chatState.currentAbort = null;

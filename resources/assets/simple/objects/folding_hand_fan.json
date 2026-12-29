@@ -1,0 +1,1430 @@
+{
+ "name": "Folding hand fan",
+ "kind": "object",
+ "colours": {
+  "leaf": "#e8443a",
+  "stick": "#d9984f",
+  "trim": "#fff3dc",
+  "line": "#891710"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0,
+    -12
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       12.0,
+       -7.029437251522859
+      ],
+      [
+       4.970562748477142,
+       0.0
+      ],
+      [
+       -4.97056274847714,
+       0.0
+      ],
+      [
+       -12.0,
+       -7.029437251522858
+      ],
+      [
+       -12.000000000000002,
+       -16.97056274847714
+      ],
+      [
+       -4.970562748477137,
+       -24.0
+      ],
+      [
+       4.9705627484771435,
+       -24.0
+      ],
+      [
+       12.000000000000002,
+       -16.970562748477136
+      ]
+     ],
+     "fill": "$stick",
+     "smooth": false
+    },
+    {
+     "shape": "circle",
+     "cx": 0,
+     "cy": -12,
+     "r": 6,
+     "fill": "$trim",
+     "stroke": "none"
+    }
+   ],
+   "std": "body",
+   "z": 15
+  },
+  {
+   "id": "guard_l",
+   "joint": [
+    0,
+    -12
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -1.08,
+       -8.67
+      ],
+      [
+       -1.47,
+       -7.88
+      ],
+      [
+       -2.02,
+       -7.39
+      ],
+      [
+       -2.74,
+       -7.22
+      ],
+      [
+       -3.61,
+       -7.35
+      ],
+      [
+       -129.91,
+       -45.84
+      ],
+      [
+       -130.71,
+       -46.21
+      ],
+      [
+       -131.19,
+       -46.75
+      ],
+      [
+       -131.35,
+       -47.45
+      ],
+      [
+       -131.2,
+       -48.32
+      ],
+      [
+       -127.49,
+       -59.73
+      ],
+      [
+       -127.1,
+       -60.52
+      ],
+      [
+       -126.55,
+       -60.99
+      ],
+      [
+       -125.85,
+       -61.14
+      ],
+      [
+       -124.98,
+       -60.98
+      ],
+      [
+       -0.19,
+       -17.88
+      ],
+      [
+       0.6,
+       -17.48
+      ],
+      [
+       1.07,
+       -16.92
+      ],
+      [
+       1.23,
+       -16.2
+      ],
+      [
+       1.08,
+       -15.33
+      ]
+     ],
+     "fill": "$stick.shade",
+     "smooth": false
+    }
+   ],
+   "parent": "body",
+   "z": 1
+  },
+  {
+   "id": "pleat_1",
+   "joint": [
+    0,
+    -12
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -129.34,
+       -54.03
+      ],
+      [
+       -114.28,
+       -80.12
+      ],
+      [
+       -50.68,
+       -42.21
+      ],
+      [
+       -56.11,
+       -30.23
+      ]
+     ],
+     "fill": "$leaf",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -58.97,
+       -31.16
+      ],
+      [
+       -53.26,
+       -43.75
+      ],
+      [
+       -1.72,
+       -13.02
+      ],
+      [
+       -1.9,
+       -12.62
+      ]
+     ],
+     "fill": "$stick",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -113.82,
+       -48.98
+      ],
+      [
+       -100.56,
+       -71.95
+      ],
+      [
+       -88.78,
+       -64.92
+      ],
+      [
+       -98.3,
+       -43.94
+      ]
+     ],
+     "fill": "$trim",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": 2
+  },
+  {
+   "id": "pleat_2",
+   "joint": [
+    0,
+    -12
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -115.21,
+       -78.51
+      ],
+      [
+       -99.79,
+       -104.4
+      ],
+      [
+       -43.29,
+       -52.09
+      ],
+      [
+       -51.1,
+       -41.5
+      ]
+     ],
+     "fill": "$leaf.shade",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -53.69,
+       -43.0
+      ],
+      [
+       -45.49,
+       -54.13
+      ],
+      [
+       -1.47,
+       -13.36
+      ],
+      [
+       -1.73,
+       -13.0
+      ]
+     ],
+     "fill": "$stick.shade",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -101.79,
+       -69.82
+      ],
+      [
+       -87.81,
+       -93.32
+      ],
+      [
+       -75.84,
+       -82.23
+      ],
+      [
+       -89.87,
+       -63.05
+      ]
+     ],
+     "fill": "$trim.shade",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": 3
+  },
+  {
+   "id": "pleat_3",
+   "joint": [
+    0,
+    -12
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -101.07,
+       -103.0
+      ],
+      [
+       -76.69,
+       -120.71
+      ],
+      [
+       -34.01,
+       -60.21
+      ],
+      [
+       -43.85,
+       -51.48
+      ]
+     ],
+     "fill": "$leaf",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -46.07,
+       -53.49
+      ],
+      [
+       -35.74,
+       -62.66
+      ],
+      [
+       -1.15,
+       -13.63
+      ],
+      [
+       -1.49,
+       -13.34
+      ]
+     ],
+     "fill": "$stick",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -89.5,
+       -91.46
+      ],
+      [
+       -67.49,
+       -107.67
+      ],
+      [
+       -59.58,
+       -96.46
+      ],
+      [
+       -77.29,
+       -80.62
+      ]
+     ],
+     "fill": "$trim",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": 4
+  },
+  {
+   "id": "pleat_4",
+   "joint": [
+    0,
+    -12
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -78.19,
+       -119.62
+      ],
+      [
+       -53.58,
+       -137.0
+      ],
+      [
+       -23.24,
+       -66.23
+      ],
+      [
+       -34.68,
+       -59.73
+      ]
+     ],
+     "fill": "$leaf.shade",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -36.44,
+       -62.16
+      ],
+      [
+       -24.42,
+       -68.99
+      ],
+      [
+       -0.79,
+       -13.84
+      ],
+      [
+       -1.18,
+       -13.62
+      ]
+     ],
+     "fill": "$stick.shade",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -69.47,
+       -106.23
+      ],
+      [
+       -47.15,
+       -122.0
+      ],
+      [
+       -40.72,
+       -107.0
+      ],
+      [
+       -61.34,
+       -95.19
+      ]
+     ],
+     "fill": "$trim.shade",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": 5
+  },
+  {
+   "id": "pleat_5",
+   "joint": [
+    0,
+    -12
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -55.32,
+       -136.24
+      ],
+      [
+       -25.84,
+       -142.51
+      ],
+      [
+       -11.46,
+       -69.88
+      ],
+      [
+       -24.0,
+       -65.9
+      ]
+     ],
+     "fill": "$leaf",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -25.22,
+       -68.64
+      ],
+      [
+       -12.04,
+       -72.82
+      ],
+      [
+       -0.39,
+       -13.96
+      ],
+      [
+       -0.81,
+       -13.83
+      ]
+     ],
+     "fill": "$stick",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -49.44,
+       -120.99
+      ],
+      [
+       -22.74,
+       -126.85
+      ],
+      [
+       -20.08,
+       -113.39
+      ],
+      [
+       -42.7,
+       -106.13
+      ]
+     ],
+     "fill": "$trim",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": 6
+  },
+  {
+   "id": "pleat_6",
+   "joint": [
+    0,
+    -12
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -27.66,
+       -142.12
+      ],
+      [
+       1.9,
+       -147.99
+      ],
+      [
+       0.82,
+       -70.99
+      ],
+      [
+       -12.27,
+       -69.71
+      ]
+     ],
+     "fill": "$leaf.shade",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -12.89,
+       -72.65
+      ],
+      [
+       0.87,
+       -73.99
+      ],
+      [
+       0.03,
+       -14.0
+      ],
+      [
+       -0.42,
+       -13.96
+      ]
+     ],
+     "fill": "$stick.shade",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -25.14,
+       -126.34
+      ],
+      [
+       1.67,
+       -131.67
+      ],
+      [
+       1.44,
+       -115.35
+      ],
+      [
+       -22.2,
+       -112.95
+      ]
+     ],
+     "fill": "$trim.shade",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": 7
+  },
+  {
+   "id": "pleat_7",
+   "joint": [
+    0,
+    -12
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       0.0,
+       -148.0
+      ],
+      [
+       29.48,
+       -141.73
+      ],
+      [
+       13.07,
+       -69.53
+      ],
+      [
+       0.0,
+       -71.0
+      ]
+     ],
+     "fill": "$leaf",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       0.0,
+       -74.0
+      ],
+      [
+       13.74,
+       -72.46
+      ],
+      [
+       0.44,
+       -13.95
+      ],
+      [
+       0.0,
+       -14.0
+      ]
+     ],
+     "fill": "$stick",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -0.84,
+       -131.68
+      ],
+      [
+       25.94,
+       -126.17
+      ],
+      [
+       22.9,
+       -112.79
+      ],
+      [
+       -0.72,
+       -115.36
+      ]
+     ],
+     "fill": "$trim",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": 8
+  },
+  {
+   "id": "pleat_8",
+   "joint": [
+    0,
+    -12
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       27.66,
+       -142.12
+      ],
+      [
+       57.05,
+       -135.46
+      ],
+      [
+       24.75,
+       -65.56
+      ],
+      [
+       12.27,
+       -69.71
+      ]
+     ],
+     "fill": "$leaf.shade",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       12.89,
+       -72.65
+      ],
+      [
+       26.01,
+       -68.28
+      ],
+      [
+       0.84,
+       -13.82
+      ],
+      [
+       0.42,
+       -13.96
+      ]
+     ],
+     "fill": "$stick.shade",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       23.54,
+       -126.68
+      ],
+      [
+       50.2,
+       -120.64
+      ],
+      [
+       43.35,
+       -105.83
+      ],
+      [
+       20.78,
+       -113.25
+      ]
+     ],
+     "fill": "$trim.shade",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": 9
+  },
+  {
+   "id": "pleat_9",
+   "joint": [
+    0,
+    -12
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       55.32,
+       -136.24
+      ],
+      [
+       79.69,
+       -118.53
+      ],
+      [
+       35.34,
+       -59.24
+      ],
+      [
+       24.0,
+       -65.9
+      ]
+     ],
+     "fill": "$leaf",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       25.22,
+       -68.64
+      ],
+      [
+       37.14,
+       -61.65
+      ],
+      [
+       1.2,
+       -13.6
+      ],
+      [
+       0.81,
+       -13.83
+      ]
+     ],
+     "fill": "$stick",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       47.91,
+       -121.67
+      ],
+      [
+       70.13,
+       -105.75
+      ],
+      [
+       61.92,
+       -94.76
+      ],
+      [
+       41.38,
+       -106.72
+      ]
+     ],
+     "fill": "$trim",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": 10
+  },
+  {
+   "id": "pleat_10",
+   "joint": [
+    0,
+    -12
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       78.19,
+       -119.62
+      ],
+      [
+       102.33,
+       -101.58
+      ],
+      [
+       44.39,
+       -50.86
+      ],
+      [
+       34.68,
+       -59.73
+      ]
+     ],
+     "fill": "$leaf.shade",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       36.44,
+       -62.16
+      ],
+      [
+       46.65,
+       -52.84
+      ],
+      [
+       1.5,
+       -13.32
+      ],
+      [
+       1.18,
+       -13.62
+      ]
+     ],
+     "fill": "$stick.shade",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       68.15,
+       -107.19
+      ],
+      [
+       90.05,
+       -90.83
+      ],
+      [
+       77.77,
+       -80.08
+      ],
+      [
+       60.17,
+       -96.04
+      ]
+     ],
+     "fill": "$trim.shade",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": 11
+  },
+  {
+   "id": "pleat_11",
+   "joint": [
+    0,
+    -12
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       101.07,
+       -103.0
+      ],
+      [
+       116.13,
+       -76.91
+      ],
+      [
+       51.5,
+       -40.78
+      ],
+      [
+       43.85,
+       -51.48
+      ]
+     ],
+     "fill": "$leaf",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       46.07,
+       -53.49
+      ],
+      [
+       54.12,
+       -42.25
+      ],
+      [
+       1.75,
+       -12.98
+      ],
+      [
+       1.49,
+       -13.34
+      ]
+     ],
+     "fill": "$stick",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       88.38,
+       -92.7
+      ],
+      [
+       102.2,
+       -69.12
+      ],
+      [
+       90.23,
+       -62.43
+      ],
+      [
+       76.33,
+       -81.7
+      ]
+     ],
+     "fill": "$trim",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": 12
+  },
+  {
+   "id": "pleat_12",
+   "joint": [
+    0,
+    -12
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       115.21,
+       -78.51
+      ],
+      [
+       129.92,
+       -52.22
+      ],
+      [
+       56.36,
+       -29.45
+      ],
+      [
+       51.1,
+       -41.5
+      ]
+     ],
+     "fill": "$leaf.shade",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       53.69,
+       -43.0
+      ],
+      [
+       59.23,
+       -30.33
+      ],
+      [
+       1.91,
+       -12.59
+      ],
+      [
+       1.73,
+       -13.0
+      ]
+     ],
+     "fill": "$stick.shade",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       100.97,
+       -71.24
+      ],
+      [
+       114.33,
+       -47.39
+      ],
+      [
+       98.74,
+       -42.56
+      ],
+      [
+       89.15,
+       -64.3
+      ]
+     ],
+     "fill": "$trim.shade",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": 13
+  },
+  {
+   "id": "guard_r",
+   "joint": [
+    0,
+    -12
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -1.08,
+       -15.33
+      ],
+      [
+       -1.23,
+       -16.2
+      ],
+      [
+       -1.07,
+       -16.92
+      ],
+      [
+       -0.6,
+       -17.48
+      ],
+      [
+       0.19,
+       -17.88
+      ],
+      [
+       124.98,
+       -60.98
+      ],
+      [
+       125.85,
+       -61.14
+      ],
+      [
+       126.55,
+       -60.99
+      ],
+      [
+       127.1,
+       -60.52
+      ],
+      [
+       127.49,
+       -59.73
+      ],
+      [
+       131.2,
+       -48.32
+      ],
+      [
+       131.35,
+       -47.45
+      ],
+      [
+       131.19,
+       -46.75
+      ],
+      [
+       130.71,
+       -46.21
+      ],
+      [
+       129.91,
+       -45.84
+      ],
+      [
+       3.61,
+       -7.35
+      ],
+      [
+       2.74,
+       -7.22
+      ],
+      [
+       2.02,
+       -7.39
+      ],
+      [
+       1.47,
+       -7.88
+      ],
+      [
+       1.08,
+       -8.67
+      ]
+     ],
+     "fill": "$stick",
+     "smooth": false
+    }
+   ],
+   "parent": "body",
+   "z": 14
+  },
+  {
+   "id": "grip",
+   "shapes": [],
+   "parent": "body",
+   "z": 1,
+   "joint": [
+    0.0,
+    -30.6
+   ]
+  }
+ ],
+ "units": 2,
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "simple",
+  "id": "folding_hand_fan",
+  "name": "folding hand fan",
+  "emoji": "1FAAD",
+  "group": "objects",
+  "subgroup": "clothing",
+  "tags": [
+   "fan",
+   "hand fan",
+   "folding fan",
+   "cooling",
+   "hot",
+   "flutter",
+   "dance",
+   "accessory"
+  ],
+  "kind": "object",
+  "template": "object_rigid",
+  "drawn": "front",
+  "main": "leaf",
+  "tier": 2,
+  "aliases": [
+   "fan",
+   "hand fan",
+   "paper fan",
+   "folding fan"
+  ],
+  "size_cm": {
+   "h": 24,
+   "w": 42
+  },
+  "wear": {
+   "part": "hand_r",
+   "point": "centre",
+   "fit": "held",
+   "self": "grip"
+  }
+ },
+ "views": {
+  "front": {}
+ },
+ "states": {
+  "open": {
+   "pleat_1": {
+    "rotate": 0.0
+   },
+   "pleat_2": {
+    "rotate": 0.0
+   },
+   "pleat_3": {
+    "rotate": 0.0
+   },
+   "pleat_4": {
+    "rotate": 0.0
+   },
+   "pleat_5": {
+    "rotate": 0.0
+   },
+   "pleat_6": {
+    "rotate": 0.0
+   },
+   "pleat_7": {
+    "rotate": 0.0
+   },
+   "pleat_8": {
+    "rotate": 0.0
+   },
+   "pleat_9": {
+    "rotate": 0.0
+   },
+   "pleat_10": {
+    "rotate": 0.0
+   },
+   "pleat_11": {
+    "rotate": 0.0
+   },
+   "pleat_12": {
+    "rotate": 0.0
+   },
+   "guard_l": {
+    "rotate": 0.0
+   },
+   "guard_r": {
+    "rotate": 0.0
+   }
+  },
+  "half_open": {
+   "pleat_1": {
+    "rotate": 54.3
+   },
+   "pleat_2": {
+    "rotate": 47.7
+   },
+   "pleat_3": {
+    "rotate": 41.1
+   },
+   "pleat_4": {
+    "rotate": 34.5
+   },
+   "pleat_5": {
+    "rotate": 27.9
+   },
+   "pleat_6": {
+    "rotate": 21.3
+   },
+   "pleat_7": {
+    "rotate": 14.7
+   },
+   "pleat_8": {
+    "rotate": 8.1
+   },
+   "pleat_9": {
+    "rotate": 1.5
+   },
+   "pleat_10": {
+    "rotate": -5.1
+   },
+   "pleat_11": {
+    "rotate": -11.7
+   },
+   "pleat_12": {
+    "rotate": -18.3
+   },
+   "guard_l": {
+    "rotate": 57.6
+   },
+   "guard_r": {
+    "rotate": -21.6
+   }
+  },
+  "closed": {
+   "pleat_1": {
+    "rotate": 104.0
+   },
+   "pleat_2": {
+    "rotate": 92.0
+   },
+   "pleat_3": {
+    "rotate": 80.0
+   },
+   "pleat_4": {
+    "rotate": 68.0
+   },
+   "pleat_5": {
+    "rotate": 56.0
+   },
+   "pleat_6": {
+    "rotate": 44.0
+   },
+   "pleat_7": {
+    "rotate": 32.0
+   },
+   "pleat_8": {
+    "rotate": 20.0
+   },
+   "pleat_9": {
+    "rotate": 8.0
+   },
+   "pleat_10": {
+    "rotate": -4.0
+   },
+   "pleat_11": {
+    "rotate": -16.0
+   },
+   "pleat_12": {
+    "rotate": -28.0
+   },
+   "guard_l": {
+    "rotate": 110.0
+   },
+   "guard_r": {
+    "rotate": -34.0
+   }
+  }
+ },
+ "description": "Simple red folding hand fan with a cream band and wooden sticks, face-on, open; states open, half_open, closed (the pleats fold about the rivet). Holdable: attach {\"to\": \"<person>\"} puts it in the hand (asset.wear: its drawing-less grip part on the hand_r centre, fit held (its real size against the holder's); attach keys given override it: part hand_l, fit, behind ...); front view on a front-facing person. Standalone it keeps its own drawing."
+}

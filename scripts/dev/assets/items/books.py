@@ -33,7 +33,7 @@ from outis_anim import Rig  # noqa: E402
 META = dict(id="books", name="books", emoji="1F4DA", group="objects", subgroup="book-paper",
             tags=["books", "book", "stack", "reading", "library", "study", "school"], kind="object",
             template="object_rigid", size_cm={"h": 14, "w": 26, "d": 19}, ground=[0, 0], drawn="side",
-            main="red", tier=1, aliases=["book stack", "stack of books", "library"])
+            main="red", tier=1, aliases=["book stack", "stack of books"])
 
 SKELETON = {"body": (None, 0), "book_2": ("body", 1), "book_3": ("book_2", 2)}
 PART = ["body", "book_2", "book_3"]

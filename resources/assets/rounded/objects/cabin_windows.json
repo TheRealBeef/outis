@@ -1,0 +1,305 @@
+{
+ "name": "Cabin windows",
+ "kind": "object",
+ "colours": {
+  "locker": "#f4f7fa",
+  "panel": "#dfe7ee",
+  "frame": "#ffffff",
+  "sky": "#8fd0ff",
+  "cloud": "#ffffff",
+  "lamp": "#ffe27a",
+  "metal": "#9aa7b4",
+  "line": "#44546a"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0.0,
+    0.0
+   ],
+   "shapes": [
+    {
+     "shape": "rect",
+     "x": -120.0,
+     "y": -88,
+     "w": 240,
+     "h": 88,
+     "r": 3.0,
+     "fill": "$panel"
+    },
+    {
+     "shape": "rect",
+     "x": -102.0,
+     "y": -63,
+     "w": 44,
+     "h": 56,
+     "r": 18,
+     "fill": "$frame"
+    },
+    {
+     "shape": "rect",
+     "x": -95.0,
+     "y": -56,
+     "w": 30,
+     "h": 42,
+     "r": 11,
+     "fill": "$sky",
+     "stroke_width": 2.0999999999999996
+    },
+    {
+     "shape": "ellipse",
+     "cx": -80.0,
+     "cy": -25.76,
+     "rx": 10.200000000000001,
+     "ry": 5,
+     "rotate": 0,
+     "fill": "$cloud",
+     "stroke": "none"
+    },
+    {
+     "shape": "circle",
+     "cx": -81.5,
+     "cy": -29.76,
+     "r": 5,
+     "fill": "$cloud",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -22.0,
+     "y": -63,
+     "w": 44,
+     "h": 56,
+     "r": 18,
+     "fill": "$frame"
+    },
+    {
+     "shape": "rect",
+     "x": -15.0,
+     "y": -56,
+     "w": 30,
+     "h": 42,
+     "r": 11,
+     "fill": "$sky",
+     "stroke_width": 2.0999999999999996
+    },
+    {
+     "shape": "ellipse",
+     "cx": 0.0,
+     "cy": -22.4,
+     "rx": 10.200000000000001,
+     "ry": 5,
+     "rotate": 0,
+     "fill": "$cloud",
+     "stroke": "none"
+    },
+    {
+     "shape": "circle",
+     "cx": -1.5,
+     "cy": -26.4,
+     "r": 5,
+     "fill": "$cloud",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": 58.0,
+     "y": -63,
+     "w": 44,
+     "h": 56,
+     "r": 18,
+     "fill": "$frame"
+    },
+    {
+     "shape": "rect",
+     "x": 65.0,
+     "y": -56,
+     "w": 30,
+     "h": 42,
+     "r": 11,
+     "fill": "$sky",
+     "stroke_width": 2.0999999999999996
+    },
+    {
+     "shape": "ellipse",
+     "cx": 80.0,
+     "cy": -25.76,
+     "rx": 10.200000000000001,
+     "ry": 5,
+     "rotate": 0,
+     "fill": "$cloud",
+     "stroke": "none"
+    },
+    {
+     "shape": "circle",
+     "cx": 78.5,
+     "cy": -29.76,
+     "r": 5,
+     "fill": "$cloud",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": 65.0,
+     "y": -56,
+     "w": 30,
+     "h": 19.32,
+     "r": 8.4,
+     "fill": "$frame.shade",
+     "stroke_width": 2.0999999999999996
+    }
+   ],
+   "std": "body",
+   "z": 0
+  },
+  {
+   "id": "lockers",
+   "joint": [
+    0.0,
+    -82.0
+   ],
+   "shapes": [
+    {
+     "shape": "rect",
+     "x": -120.0,
+     "y": -85,
+     "w": 240,
+     "h": 9,
+     "r": 1.44,
+     "fill": "$panel.shade"
+    },
+    {
+     "shape": "circle",
+     "cx": -72.0,
+     "cy": -80.5,
+     "r": 3.6,
+     "fill": "$lamp",
+     "stroke_width": 1.5
+    },
+    {
+     "shape": "circle",
+     "cx": -48.0,
+     "cy": -80.5,
+     "r": 3.6,
+     "fill": "$lamp",
+     "stroke_width": 1.5
+    },
+    {
+     "shape": "circle",
+     "cx": 48.0,
+     "cy": -80.5,
+     "r": 3.6,
+     "fill": "$lamp",
+     "stroke_width": 1.5
+    },
+    {
+     "shape": "circle",
+     "cx": 72.0,
+     "cy": -80.5,
+     "r": 3.6,
+     "fill": "$lamp",
+     "stroke_width": 1.5
+    },
+    {
+     "shape": "rect",
+     "x": -120.0,
+     "y": -152,
+     "w": 120.0,
+     "h": 67,
+     "r": 12,
+     "fill": "$locker"
+    },
+    {
+     "shape": "rect",
+     "x": -115.0,
+     "y": -102.42,
+     "w": 110.0,
+     "h": 13.4,
+     "r": 6,
+     "fill": "$locker.shade",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -73.0,
+     "y": -99.72,
+     "w": 26,
+     "h": 8,
+     "r": 3.0,
+     "fill": "$metal"
+    },
+    {
+     "shape": "rect",
+     "x": 0.0,
+     "y": -152,
+     "w": 120.0,
+     "h": 67,
+     "r": 12,
+     "fill": "$locker"
+    },
+    {
+     "shape": "rect",
+     "x": 5.0,
+     "y": -102.42,
+     "w": 110.0,
+     "h": 13.4,
+     "r": 6,
+     "fill": "$locker.shade",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": 47.0,
+     "y": -99.72,
+     "w": 26,
+     "h": 8,
+     "r": 3.0,
+     "fill": "$metal"
+    }
+   ],
+   "parent": "body",
+   "z": 1
+  }
+ ],
+ "units": 2,
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "rounded",
+  "id": "cabin_windows",
+  "name": "cabin windows",
+  "group": "objects",
+  "subgroup": "household",
+  "tags": [
+   "cabin windows",
+   "plane window",
+   "aircraft window",
+   "overhead locker",
+   "overhead bin",
+   "cabin wall",
+   "fixture"
+  ],
+  "kind": "object",
+  "template": "object_rigid",
+  "size_cm": {
+   "h": 101,
+   "w": 160,
+   "d": 30
+  },
+  "drawn": "front",
+  "main": "locker",
+  "tier": 2,
+  "aliases": [
+   "airplane window",
+   "overhead lockers",
+   "plane windows"
+  ]
+ },
+ "views": {
+  "front": {}
+ },
+ "description": "Rounded section of an airliner cabin wall seen front-on: three windows onto blue sky and cloud, one with its shade half down, a strip of reading lamps and two overhead lockers. Room fixture: hangs on the back wall over the seats; sections join side by side."
+}

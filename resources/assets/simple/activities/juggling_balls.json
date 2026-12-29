@@ -1,0 +1,710 @@
+{
+ "name": "Juggling balls",
+ "kind": "object",
+ "colours": {
+  "ball_1": "#e8443a",
+  "ball_2": "#3d8bff",
+  "ball_3": "#ffd23f",
+  "panel": "#fff3dc",
+  "line": "#6b4636"
+ },
+ "parts": [
+  {
+   "id": "set",
+   "joint": [
+    0.055,
+    -44.11
+   ],
+   "shapes": [],
+   "z": 0
+  },
+  {
+   "id": "body",
+   "joint": [
+    0.055,
+    -44.11
+   ],
+   "shapes": [],
+   "parent": "set",
+   "std": "body",
+   "z": 0
+  },
+  {
+   "id": "piece_1",
+   "joint": [
+    -44.945,
+    -44.11
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -9.865,
+       -16.02
+      ],
+      [
+       -28.525,
+       -2.75
+      ],
+      [
+       -51.585,
+       -0.55
+      ],
+      [
+       -72.875,
+       -10.02
+      ],
+      [
+       -86.665,
+       -28.63
+      ],
+      [
+       -89.285,
+       -51.39
+      ],
+      [
+       -80.025,
+       -72.2
+      ],
+      [
+       -61.365,
+       -85.47
+      ],
+      [
+       -38.305,
+       -87.67
+      ],
+      [
+       -17.015,
+       -78.2
+      ],
+      [
+       -3.225,
+       -59.59
+      ],
+      [
+       -0.605,
+       -36.83
+      ]
+     ],
+     "fill": "$ball_1",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -27.865,
+       -82.48
+      ],
+      [
+       -42.865,
+       -75.69
+      ],
+      [
+       -59.085,
+       -50.41
+      ],
+      [
+       -67.025,
+       -21.43
+      ],
+      [
+       -62.025,
+       -5.74
+      ],
+      [
+       -62.025,
+       -5.74
+      ],
+      [
+       -47.025,
+       -12.53
+      ],
+      [
+       -30.805,
+       -37.81
+      ],
+      [
+       -22.865,
+       -66.79
+      ]
+     ],
+     "fill": "$panel",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -11.425,
+       -17.29
+      ],
+      [
+       -28.935,
+       -4.83
+      ],
+      [
+       -5.045,
+       -58.5
+      ],
+      [
+       -2.585,
+       -37.15
+      ]
+     ],
+     "fill": "$panel",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -84.845,
+       -29.72
+      ],
+      [
+       -87.305,
+       -51.07
+      ],
+      [
+       -78.465,
+       -70.93
+      ],
+      [
+       -60.955,
+       -83.39
+      ]
+     ],
+     "fill": "$panel",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "set",
+   "z": 1
+  },
+  {
+   "id": "shade_1",
+   "joint": [
+    -44.945,
+    -44.11
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -4.855,
+       -33.63
+      ],
+      [
+       -15.605,
+       -15.47
+      ],
+      [
+       -34.205,
+       -4.99
+      ],
+      [
+       -55.685,
+       -4.99
+      ],
+      [
+       -57.185,
+       -5.84
+      ],
+      [
+       -5.185,
+       -55.15
+      ],
+      [
+       -4.855,
+       -54.59
+      ]
+     ],
+     "fill": "#000000",
+     "smooth": false,
+     "stroke": "none",
+     "opacity": 0.16
+    }
+   ],
+   "parent": "piece_1",
+   "z": 1.5,
+   "steady": true
+  },
+  {
+   "id": "piece_2",
+   "joint": [
+    45.055,
+    -44.11
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       86.325,
+       -61.9
+      ],
+      [
+       89.285,
+       -39.19
+      ],
+      [
+       80.405,
+       -17.79
+      ],
+      [
+       62.045,
+       -3.45
+      ],
+      [
+       39.135,
+       0.0
+      ],
+      [
+       17.815,
+       -8.37
+      ],
+      [
+       3.785,
+       -26.32
+      ],
+      [
+       0.825,
+       -49.03
+      ],
+      [
+       9.705,
+       -70.43
+      ],
+      [
+       28.065,
+       -84.77
+      ],
+      [
+       50.975,
+       -88.22
+      ],
+      [
+       72.295,
+       -79.85
+      ]
+     ],
+     "fill": "$ball_2",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       19.195,
+       -77.21
+      ],
+      [
+       18.145,
+       -60.77
+      ],
+      [
+       32.855,
+       -34.58
+      ],
+      [
+       54.715,
+       -13.97
+      ],
+      [
+       70.915,
+       -11.01
+      ],
+      [
+       70.915,
+       -11.01
+      ],
+      [
+       71.965,
+       -27.45
+      ],
+      [
+       57.255,
+       -53.64
+      ],
+      [
+       35.395,
+       -74.25
+      ]
+     ],
+     "fill": "$panel",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       84.475,
+       -61.11
+      ],
+      [
+       87.255,
+       -39.79
+      ],
+      [
+       51.065,
+       -86.11
+      ],
+      [
+       71.085,
+       -78.24
+      ]
+     ],
+     "fill": "$panel",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       39.045,
+       -2.11
+      ],
+      [
+       19.025,
+       -9.98
+      ],
+      [
+       5.635,
+       -27.11
+      ],
+      [
+       2.855,
+       -48.43
+      ]
+     ],
+     "fill": "$panel",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "set",
+   "z": 2
+  },
+  {
+   "id": "shade_2",
+   "joint": [
+    45.055,
+    -44.11
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       85.145,
+       -33.63
+      ],
+      [
+       74.395,
+       -15.47
+      ],
+      [
+       55.795,
+       -4.99
+      ],
+      [
+       34.315,
+       -4.99
+      ],
+      [
+       32.815,
+       -5.84
+      ],
+      [
+       84.815,
+       -55.15
+      ],
+      [
+       85.145,
+       -54.59
+      ]
+     ],
+     "fill": "#000000",
+     "smooth": false,
+     "stroke": "none",
+     "opacity": 0.16
+    }
+   ],
+   "parent": "piece_2",
+   "z": 2.5,
+   "steady": true
+  },
+  {
+   "id": "piece_3",
+   "joint": [
+    0.055,
+    -120.734
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -5.165,
+       -76.1
+      ],
+      [
+       -26.325,
+       -84.89
+      ],
+      [
+       -40.415,
+       -103.28
+      ],
+      [
+       -43.655,
+       -126.36
+      ],
+      [
+       -35.185,
+       -147.91
+      ],
+      [
+       -17.265,
+       -162.2
+      ],
+      [
+       5.285,
+       -165.37
+      ],
+      [
+       26.435,
+       -156.57
+      ],
+      [
+       40.515,
+       -138.18
+      ],
+      [
+       43.755,
+       -115.11
+      ],
+      [
+       35.295,
+       -93.55
+      ],
+      [
+       17.375,
+       -79.27
+      ]
+     ],
+     "fill": "$ball_3",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       41.645,
+       -126.58
+      ],
+      [
+       27.945,
+       -135.71
+      ],
+      [
+       -2.095,
+       -136.06
+      ],
+      [
+       -30.875,
+       -127.44
+      ],
+      [
+       -41.535,
+       -114.89
+      ],
+      [
+       -41.535,
+       -114.89
+      ],
+      [
+       -27.835,
+       -105.76
+      ],
+      [
+       2.205,
+       -105.4
+      ],
+      [
+       30.985,
+       -114.03
+      ]
+     ],
+     "fill": "$panel",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -4.935,
+       -78.09
+      ],
+      [
+       -24.765,
+       -86.34
+      ],
+      [
+       33.405,
+       -94.52
+      ],
+      [
+       16.595,
+       -81.12
+      ]
+     ],
+     "fill": "$panel",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -33.305,
+       -146.95
+      ],
+      [
+       -16.495,
+       -160.35
+      ],
+      [
+       5.035,
+       -163.37
+      ],
+      [
+       24.885,
+       -155.12
+      ]
+     ],
+     "fill": "$panel",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "set",
+   "z": 3
+  },
+  {
+   "id": "shade_3",
+   "joint": [
+    0.055,
+    -120.734
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       40.145,
+       -110.25
+      ],
+      [
+       29.395,
+       -92.1
+      ],
+      [
+       10.795,
+       -81.61
+      ],
+      [
+       -10.685,
+       -81.61
+      ],
+      [
+       -12.185,
+       -82.46
+      ],
+      [
+       39.815,
+       -131.77
+      ],
+      [
+       40.145,
+       -131.22
+      ]
+     ],
+     "fill": "#000000",
+     "smooth": false,
+     "stroke": "none",
+     "opacity": 0.16
+    }
+   ],
+   "parent": "piece_3",
+   "z": 3.5,
+   "steady": true
+  },
+  {
+   "id": "grip",
+   "joint": [
+    0.055,
+    -6.11
+   ],
+   "shapes": [],
+   "parent": "set",
+   "z": 0
+  }
+ ],
+ "units": 2,
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "unit": 90.0,
+ "asset": {
+  "style": "simple",
+  "size_cm": {
+   "h": 21.9,
+   "w": 24.0,
+   "d": 12.0
+  },
+  "id": "juggling_balls",
+  "name": "juggling balls",
+  "group": "activities",
+  "subgroup": "game",
+  "tags": [
+   "juggling balls",
+   "juggling",
+   "juggle",
+   "juggler",
+   "three balls",
+   "cascade",
+   "beanbag",
+   "circus",
+   "toy"
+  ],
+  "kind": "object",
+  "template": "object_rigid",
+  "drawn": "side",
+  "main": "ball_1",
+  "tier": 2,
+  "aliases": [
+   "three juggling balls",
+   "juggling set",
+   "beanbag balls"
+  ],
+  "wear": {
+   "part": "hand_r",
+   "point": "centre",
+   "fit": "held",
+   "self": "grip"
+  }
+ },
+ "description": "Simple set of three juggling balls, red, blue and yellow with light panels, 12 cm each: at rest two with the third on top. Parts piece_1, piece_2, piece_3 = the balls (each moves on its own: juggle throws them in a cascade). Holdable: attach {\"to\": \"<person>\"} puts it in the hand (asset.wear: its drawing-less grip part on the hand_r centre, fit held (its real size against the holder's); attach keys given override it: part hand_l, fit, behind ...); front view on a front-facing person. Standalone it keeps its own drawing."
+}

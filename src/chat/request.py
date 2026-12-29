@@ -10,6 +10,7 @@ import time
 from dataclasses import dataclass, field
 from typing import Any, Dict, Optional
 
+from core import private_chats
 from core.models import ChatMessage
 from core.database import SessionLocal
 from core.database import Session as DBSession, ModelEndpoint
@@ -154,7 +155,7 @@ def _append_sft_trace_record(
     message_id: Any = None,
 ) -> None:
     """Append one training trace record for synthetic SFT users."""
-    if not _sft_trace_capture_enabled(owner):
+    if not _sft_trace_capture_enabled(owner) or private_chats.private_work(session_id):
         return
     try:
         from src.constants import DATA_DIR
@@ -338,6 +339,24 @@ def _incognito_messages(session_id: str) -> list[dict[str, Any]]:
     if not bundle:
         return []
     return [dict(m) for m in bundle.get("messages", []) if isinstance(m, dict)]
+
+
+def incognito_has(session_id: str, key: str, value: str) -> bool:
+    bundle = _INCOGNITO_CONTEXTS.get(str(session_id or "")) or {}
+    return any((m.get("metadata") or {}).get(key) == value for m in list(bundle.get("messages", [])) if isinstance(m, dict))
+
+
+def forget_incognito_messages(session_id: str) -> None:
+    _INCOGNITO_CONTEXTS.pop(str(session_id or ""), None)
+
+
+def incognito_touched_at(session_id: str) -> float:
+    return float((_INCOGNITO_CONTEXTS.get(str(session_id or "")) or {}).get("updated_at") or 0)
+
+
+def _incognito_context(session_id: str) -> list[dict[str, Any]]:
+    """What the model gets: commands and their replies stay out, as in a saved chat."""
+    return [m for m in _incognito_messages(session_id) if (m.get("metadata") or {}).get("source") != "slash"]
 
 
 def _append_incognito_message(session_id: str, role: str, content: Any, metadata: dict | None = None):
@@ -1079,6 +1098,9 @@ async def build_chat_context(
             user_meta["auto_escalated"] = True
         if injected_context:
             user_meta["injected_context"] = injected_context
+        from src.chat.received import META_KEY as _message_id_key
+        if (user_meta_extra or {}).get(_message_id_key):
+            user_meta[_message_id_key] = user_meta_extra[_message_id_key]
         _append_incognito_message(session_id, "user", preprocessed.user_content, user_meta)
     elif persist_user_message:
         add_user_message(
@@ -1310,7 +1332,9 @@ async def build_chat_context(
 
     _early_preface = [m for m in preface if m.get("_placement") != "late"]
     _late_preface = [m for m in preface if m.get("_placement") == "late"]
-    messages = _early_preface + (_incognito_messages(session_id) if incognito
+    from src.agent.context.compactor import wait_compaction_ahead
+    await wait_compaction_ahead(session_id)  # before the history is read: a summary made meanwhile is in it
+    messages = _early_preface + (_incognito_context(session_id) if incognito
                                  else await asyncio.to_thread(sess.get_context_messages))
     from src.agent.personas.registry import mark_foreign_answers
     messages = mark_foreign_answers(messages)
@@ -1339,8 +1363,6 @@ async def build_chat_context(
             from src.agent.prompt.usage import compaction_extra_tokens
             _extra_prompt_tokens = compaction_extra_tokens(
                 messages, owner=user, session_id=session_id)
-        from src.agent.context.compactor import wait_compaction_ahead
-        await wait_compaction_ahead(session_id)
         messages, context_length, was_compacted = await maybe_compact(
             sess, sess.endpoint_url, sess.model, messages, sess.headers, owner=user,
             compaction_state=_compaction_state,
@@ -1493,7 +1515,7 @@ def take_steer_messages(session_id) -> list:
 
 
 def take_step_context(session_id) -> list:
-    """Helper results / lead messages the turn took, off the buffer."""
+    """Helper results the turn took, off the buffer."""
     if not session_id:
         return []
     try:
@@ -1502,6 +1524,16 @@ def take_step_context(session_id) -> list:
     except Exception:
         logger.debug("step context not taken for %s", session_id, exc_info=True)
         return []
+
+
+def _helpers_taken(md: dict, *, incognito: bool = False) -> None:
+    """The helper results this turn took are delivered with the row that carries them."""
+    from src.agent import subagents
+    taken = subagents.taken_here()
+    if taken and incognito:
+        subagents.settle_now(taken)
+    elif taken:
+        md["helpers_taken"] = taken
 
 
 def _continuation_meta(md: dict) -> None:
@@ -1539,6 +1571,7 @@ def save_stopped_response(sess, session_manager, session_id: str, content: str,
         md["steer_messages"] = _steer
     if _step_ctx:
         md["step_context"] = _step_ctx
+    _helpers_taken(md)
     _continuation_meta(md)
     if session_id:
         try:
@@ -1572,7 +1605,6 @@ def save_assistant_response(
     web_sources: list = None,
     research_sources: list = None,
     used_memories: list = None,
-    do_research: bool = False,
     tool_events: list = None,
     incognito: bool = False,
     executed_spans=None,
@@ -1601,8 +1633,6 @@ def save_assistant_response(
         md["research_sources"] = research_sources
     if used_memories:
         md["memories_used"] = used_memories
-    if do_research and not research_sources:
-        md["research_clarification"] = True
     if tool_events:
         md["tool_events"] = tool_events
     _steer = take_steer_messages(session_id)
@@ -1611,6 +1641,7 @@ def save_assistant_response(
     _step_ctx = take_step_context(session_id)
     if _step_ctx and not incognito:
         md["step_context"] = _step_ctx
+    _helpers_taken(md, incognito=incognito)
     _continuation_meta(md)
     if not incognito and session_id:
         try:
@@ -1963,7 +1994,7 @@ def run_post_response_tasks(
                 tool_failures=_failures, signals=_signals, complex_run=_complex,
             ))))
 
-    if needs_auto_name(sess.name):
+    if needs_auto_name(sess.name) and not incognito:
         _extraction_jobs.insert(0, ("auto_name", auto_name_session_after_stream(session_id, session_manager, sess)))
     if _extraction_jobs:
         _spawn_bg(_run_extraction_jobs_sequentially(session_id, _extraction_jobs))
@@ -1977,7 +2008,7 @@ def run_post_response_tasks(
         except Exception:
             logger.debug("compaction ahead not started", exc_info=True)
 
-    if webhook_manager:
+    if webhook_manager and not incognito:
         webhook_manager.fire_and_forget("chat.completed", {
             "session_id": session_id, "model": sess.model,
             "user_message": message, "response": full_response[:2000],

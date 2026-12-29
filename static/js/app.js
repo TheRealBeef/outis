@@ -15,6 +15,7 @@ import {
 import markdownModule from './ui/widgets/markdown.js';
 import chatRenderer from './chat/renderer.js?v=20261027b9';
 import sessionModule from './chat/sessions.js';
+import { wireComposer } from './chat/drafts.js';
 import { startBackgroundToolJobs } from './chat/backgroundToolJobs.js';
 import memoryModule from './memory/index.js';
 import './data/housekeepingRuns.js';
@@ -45,7 +46,6 @@ import './ui/boot/appHistory.js';
 import './ui/window/appFocus.js';
 import './lookout/pane.js';
 import './notify/needsYou.js';
-import './questions/stack.js';
 import { startFeed } from './notify/feed.js';
 import './ui/boot/homeDashboard.js';
 import './projects/index.js';
@@ -54,6 +54,8 @@ import themeModule from './ui/theme/index.js?v=20261027b9';
 import './ui/theme/mode.js';
 import './ui/window/layoutCard.js';
 import './ui/window/topBar.js';
+import './ui/connectionLine.js';
+import './chat/floaterClear.js';
 import { startPrefsMirror } from './ui/boot/prefsMirror.js';
 import './chat/chatSwitcher.js';
 import './chat/recentStrip.js';
@@ -100,6 +102,7 @@ function initializeEventListeners() {
   wireAppearance();
   wireLayout();
   wireNewChat({ _deactivateIncognito });
+  wireComposer(el('message'), sessionModule);
   wireComposerInput({ _deactivateIncognito });
 }
 

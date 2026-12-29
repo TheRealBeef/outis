@@ -3,10 +3,9 @@ import { contextAround } from '../ui/widgets/mdBlock.js';
 import { addZoom, drawRich, extractCallouts, fillCallouts, foldArrows, livePreview, liveTheme, loadCM, polishRendered } from '../ui/widgets/livePreview.js';
 import { navPush, navStep, navState, navRename, noteRecent, starredIds, isStarred, setStarred, sortTreePages, setPageCommands } from './wikiNav.js';
 import { linkOver, MARKS, mountSelectionBubble, pageCommandList, runMark, slashSource, tableKeys } from './editorCommands.js';
-import { BRAND_NAME } from '../ui/theme/branding.js';
 import vaultGraph from './graph.js';
 import { localLinksHtml, setLocalLinks } from '../ui/widgets/graphView.js';
-import { renderLoading, renderError, emptyHtml, errorHtml, errorText, loadingHtml } from '../ui/widgets/panelStates.js';
+import { emptyHtml, errorHtml, errorText, loadingHtml } from '../ui/widgets/panelStates.js';
 import { buildPropertyCard, datetimeParts, hiddenFmKey, isEntityFm, PROP_TYPES, propFromInput, propType, skillPage, specialPage, visibleFmText } from './propertyCard.js';
 import { HISTORY_ICON } from './history.js';
 import { mountPageTabs } from './pageTabs.js';
@@ -682,12 +681,12 @@ function _renderCard(ctl) {
   if (!ctl.page?.draft && !isSkill && ctl.page?.id && (ctl.page?.review?.tracked || ctl.page?.entity || specialPage(ctl.page?.path, ctl.fm) === 'project')) {
     const sl = pageSlice(ctl.page);
     const what = { moc: 'this map\'s pages', entity: 'pages about this entity', project: 'this project\'s pages' }[sl.kind] || 'this page';
-    actions.push({ label: 'Review this…', cls: 'vault-pcard-review-start', title: `Start a review of ${what} (a project lead reads them, writes a brief, waits for your Start)`,
+    actions.push({ label: 'Review this…', cls: 'vault-pcard-review-start', title: `Start a review of ${what} (the agent reads them, writes a plan, waits for your Start)`,
       onClick: (btn) => startReview(sl, btn) });
   }
   if (!ctl.page?.draft && ctl.page?.id && (specialPage(ctl.page?.path, ctl.fm) === 'rules' || specialPage(ctl.page?.path, ctl.fm) === 'project')) {
     const scope = specialPage(ctl.page.path, ctl.fm) === 'rules' ? 'global' : `project:${ctl.fm?.project || ''}`;
-    actions.push({ label: 'Review rules & preferences…', cls: 'vault-pcard-review-rules', title: 'Walk through these rules and preferences with a lead, line by line',
+    actions.push({ label: 'Review rules & preferences…', cls: 'vault-pcard-review-rules', title: 'Walk through these rules and preferences with the agent, line by line',
       onClick: () => import('../projects/reviewStart.js').then(m => m.openListReview('rules', { kind: 'scope', value: scope })) });
   }
   if (!ctl.page?.draft && ctl.page?.id && (specialPage(ctl.page?.path, ctl.fm) === 'rules' || specialPage(ctl.page?.path, ctl.fm) === 'project')) {

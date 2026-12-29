@@ -21,7 +21,7 @@ sealed interface SlashAction {
 }
 
 enum class NativeCmd {
-    ATTACH, PLAN, GOAL, SEARCH, TOGGLE_WEB, TOGGLE_SHELL, TOGGLE_RESEARCH, TOGGLE_SHOW, MODEL, WORKSPACE, NEW_CHAT,
+    ATTACH, PLAN, ASK, GOAL, RESEARCH, SEARCH, TOGGLE_WEB, TOGGLE_SHELL, TOGGLE_SHOW, MODEL, WORKSPACE, NEW_CHAT,
     TODO, NOTE, MEMORY_ADD, TEMPLATE, RETRY, UNDO, COMPACT, LOOKOUT, THEME, HELP, OPEN_LIST, RELOAD_SKILLS,
     CHAT_RENAME, CHAT_DELETE, CHAT_ARCHIVE, CHAT_EXPORT, CHAT_FAVORITE, CHAT_UNFAVORITE, CHAT_SWITCH, CHAT_INFO, DAILY,
     CHAT_FORK, CHAT_SORT, SKILLS, MEMORY_LIST, MEMORY_SEARCH, MEMORY_DELETE, LEARN, REFINE, SETUP, PROMPT, FILE, TIDY,
@@ -123,7 +123,6 @@ object SlashCommands {
         add(n("/toggle", "Show all toggle states", NativeCmd.TOGGLE_SHOW, TOGGLES, "/toggle"))
         add(n("/toggle web", "Toggle web search", NativeCmd.TOGGLE_WEB, TOGGLES, "/toggle web", listOf("/toggle w")))
         add(n("/toggle bash", "Toggle bash/shell", NativeCmd.TOGGLE_SHELL, TOGGLES, "/toggle bash", listOf("/toggle b")))
-        add(n("/toggle research", "Toggle research mode", NativeCmd.TOGGLE_RESEARCH, TOGGLES, "/toggle research", listOf("/toggle r")))
         add(w("/toggle doc", "Toggle document editor", TOGGLES, "/toggle doc"))
         add(n("/workspace", "Set the folder the agent works in", NativeCmd.WORKSPACE, AGENT, "/workspace [set <path> | clear | pick]", listOf("/ws")))
         add(f("/memory", "Manage persistent memories", "memory", MEMORY, "/memory", listOf("/m")))
@@ -158,8 +157,10 @@ object SlashCommands {
         add(n("/tidy", "Tidy the wiki (or one folder)", NativeCmd.TIDY, TOOLS, "/tidy [folder]"))
         add(n("/template", "Fill a prompt template into the message box; /t alone lists them", NativeCmd.TEMPLATE, TOOLS, "/t [name] [args]", listOf("/t")))
         add(n("/daily", "Open today's daily note", NativeCmd.DAILY, TOOLS, "/daily [YYYY-MM-DD]", listOf("/today")))
-        add(n("/plan", "Set Plan: plan (default) proposes a plan and stops, autoplan plans every message and lets auto-review approve it, goal keeps working until the goal is met, auto / off lets the agent decide; words after it are sent", NativeCmd.PLAN, CHATS, "/plan [plan|autoplan|goal|auto|off] [request]"))
-        add(n("/goal", "Set a goal: the chat keeps working turn after turn until a checker confirms it is met (Plan pill amber)", NativeCmd.GOAL, CHATS, "/goal <what to reach>"))
+        add(n("/ask", "The chat only looks and answers, and changes nothing; words after it are sent as the question", NativeCmd.ASK, CHATS, "/ask [question]"))
+        add(n("/plan", "What the chat does with your messages: plan (makes a plan before it changes anything; the default), auto / off (the agent picks), ask, goal, research; words after it are sent as the request", NativeCmd.PLAN, CHATS, "/plan [plan|auto|off|ask|goal|research] [request]"))
+        add(n("/goal", "Set a goal: the chat keeps working turn after turn until a checker confirms it is met (Stop ends it)", NativeCmd.GOAL, CHATS, "/goal <text>"))
+        add(n("/research", "Start research: many sources are read and a report is written; the words after it are the question", NativeCmd.RESEARCH, CHATS, "/research <question>"))
         add(n("/wizard", "Start a wizard: automation, persona, skill, project, research, rule, wiki", NativeCmd.WIZARD, TOOLS, "/wizard [name] [what it should do]", listOf("/wizards")))
         add(n("/mcp", "Show MCP server status", NativeCmd.MCP, TOOLS, "/mcp"))
         add(n("/model", "Show or change the chat model", NativeCmd.MODEL, SETTINGS, "/model · /model list"))

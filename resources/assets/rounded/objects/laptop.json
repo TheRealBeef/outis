@@ -6414,8 +6414,19 @@
      "shapes": []
     }
    }
+  },
+  {
+   "id": "keys",
+   "joint": [
+    -3.52,
+    -38.08
+   ],
+   "shapes": [],
+   "parent": "body",
+   "z": 1
   }
  ],
+ "units": 2,
  "line": {
   "colour": "$line",
   "width": 3
@@ -6467,6 +6478,10 @@
    },
    "rim": {
     "swap": "side"
+   },
+   "keys": {
+    "joint_x": 0.0,
+    "joint_y": -13
    }
   }
  },
@@ -6550,6 +6565,5 @@
    }
   }
  },
- "description": "Rounded silver laptop, three-quarter view from the front; side view; states open (screen on), off, closed (the lid folds on its hinge).",
- "units": 2
+ "description": "Rounded silver laptop, three-quarter view from the front; side view; states open (screen on), off, closed (the lid folds on its hinge)."
 }

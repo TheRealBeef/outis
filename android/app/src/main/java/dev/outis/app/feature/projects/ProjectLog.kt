@@ -22,20 +22,16 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.Stroke
-import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.unit.dp
 import dev.outis.app.core.network.OutisApi
 import dev.outis.app.core.network.decode
 import dev.outis.app.core.ui.DateText
 import dev.outis.app.core.ui.EuDatePicker
 import dev.outis.app.core.ui.OutisIcons
-import dev.outis.app.core.ui.OutisShapes
-import dev.outis.app.core.ui.ServerImage
 import dev.outis.app.core.ui.Space
 import dev.outis.app.core.ui.accent
 import dev.outis.app.core.ui.components.EmptyState
@@ -71,10 +67,10 @@ import java.time.LocalDate
 
 
 @Serializable
-data class LogPhoto(val url: String = "", val title: String = "", val day: String = "")
+data class LogPhoto(val url: String = "", val title: String = "", val day: String = "", val width: Int? = null, val height: Int? = null)
 
 @Serializable
-data class TopicRef(val id: String = "", val name: String = "")
+data class TopicRef(val id: String = "", val name: String = "", val picture: ProjectPicture? = null)
 
 /** An entry (src/projects/log_book.py `parse`); [from], [fromName], [suggested]: ideas; [project]: weekly review. */
 @Serializable
@@ -112,7 +108,7 @@ class ProjectViewsApi(val api: OutisApi) {
 
     suspend fun change(pid: String, body: JsonObject): LogChanged = api.patchJson("/api/projects/$pid/log", body).decode(LogChanged.serializer())
     suspend fun undo(u: JsonObject) { api.postJson("/api/projects/log/undo", u) }
-    suspend fun timeline(back: Int): TimelineView = api.get("/api/projects/timeline", mapOf("back" to back)).decode(TimelineView.serializer())
+    suspend fun timeline(back: Int): TimelineView = api.get("/api/projects/timeline", mapOf("back" to back, "one_off" to true)).decode(TimelineView.serializer())
     suspend fun ideas(): IdeasView = api.get("/api/projects/ideas").decode(IdeasView.serializer())
     suspend fun addIdea(text: String) { api.postJson("/api/projects/ideas", body("text" to text)) }
     /** [topic]: an id, a new name, or "" (out of its topic). */
@@ -156,7 +152,7 @@ internal fun LogMark(look: String, modifier: Modifier = Modifier) {
 @Composable
 internal fun LogPhotos(api: OutisApi, photos: List<LogPhoto>) {
     if (photos.isNotEmpty()) LazyRow(horizontalArrangement = Arrangement.spacedBy(Space.xs)) {
-        items(photos) { p -> ServerImage(api, p.url, p.title.ifEmpty { "Photo" }, Modifier.size(64.dp).clip(OutisShapes.control), ContentScale.Crop) }
+        items(photos) { p -> ProjectPic(api, p.url, p.width, p.height, PicBox.CARD, description = p.title.ifEmpty { "Photo" }) }
     }
 }
 

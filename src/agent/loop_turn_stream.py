@@ -1,5 +1,6 @@
 """Model stream consumption and tool-block resolution for one round."""
 
+import asyncio
 import contextlib
 import json
 import logging
@@ -32,34 +33,62 @@ from src.models.llm_core import (
     stream_llm_with_fallback,
 )
 from src.tools.parsing import executed_tool_spans, strip_tool_blocks, tool_call_spans, unpaired_tool_tags
-from src.constants import TOOL_MARKUP_REPAIRED_NOTE
+from src.constants import EMPTY_ANSWER_RETRY_SECONDS, TOOL_MARKUP_REPAIRED_NOTE
 from src.trust.capabilities import tool_result_is_successful
 from src.trust.security import email_tool_policy_names
 
 logger = logging.getLogger("src.agent.loop")
 
 
+def _empty_answer(chunk: str) -> bool:
+    """The model answered with nothing at all (the error frame of ``stream_llm_with_fallback``)."""
+    if not chunk.startswith("event: error"):
+        return False
+    try:
+        return bool(json.loads(chunk.partition("data: ")[2].splitlines()[0]).get("empty_answer"))
+    except (ValueError, IndexError, AttributeError):
+        return False
+
+
+async def _model_frames(st):
+    """The round's frames; in a chat's own turn an empty answer is asked for once more after a short wait (a helper
+    has its own tries)."""
+    tries = 2 if st.session_id and st.review_source is None and st._parent_run_id is None else 1
+    for left in range(tries - 1, -1, -1):
+        again = False
+        async with contextlib.aclosing(stream_llm_with_fallback(
+            st._candidates,
+            st.messages,
+            temperature=st.temperature,
+            max_tokens=st.max_tokens,
+            prompt_type=st.prompt_type if st.round_num == 1 else None,
+            tools=st.all_tool_schemas if st.all_tool_schemas else None,
+            timeout=st.agent_stream_timeout,
+            session_id=st.session_id,
+            workload=st.workload,
+            thinking_mode="off" if st._empty_final_thinking_off else st.thinking_mode,
+            reasoning_effort=st.reasoning_effort,
+            fallback_statuses=st.fallback_statuses,
+            fallback_on_empty=st.fallback_on_empty,
+            candidate_request_factory=st._candidate_request,
+            candidate_capability_recovery_factory=st._candidate_capability_recovery,
+            candidate_route_descriptors=st._candidate_route_descriptors,
+            retry_degenerate_stream_once=st._terminal_completion_contract,
+        )) as frames:
+            async for chunk in frames:
+                if left and _empty_answer(chunk):
+                    again = True
+                    break
+                yield chunk
+        if not again:
+            return
+        logger.info("[agent] empty answer in round %s; asked once more in %s s", st.round_num, EMPTY_ANSWER_RETRY_SECONDS)
+        await asyncio.sleep(EMPTY_ANSWER_RETRY_SECONDS)
+
+
 async def consume_model_stream(st):
     """Read the model stream for this round."""
-    async for st.chunk in stream_llm_with_fallback(
-        st._candidates,
-        st.messages,
-        temperature=st.temperature,
-        max_tokens=st.max_tokens,
-        prompt_type=st.prompt_type if st.round_num == 1 else None,
-        tools=st.all_tool_schemas if st.all_tool_schemas else None,
-        timeout=st.agent_stream_timeout,
-        session_id=st.session_id,
-        workload=st.workload,
-        thinking_mode="off" if st._empty_final_thinking_off else st.thinking_mode,
-        reasoning_effort=st.reasoning_effort,
-        fallback_statuses=st.fallback_statuses,
-        fallback_on_empty=st.fallback_on_empty,
-        candidate_request_factory=st._candidate_request,
-        candidate_capability_recovery_factory=st._candidate_capability_recovery,
-        candidate_route_descriptors=st._candidate_route_descriptors,
-        retry_degenerate_stream_once=st._terminal_completion_contract,
-    ):
+    async for st.chunk in _model_frames(st):
         if not st._round_first_event_logged:
             st._round_first_event_logged = True
             logger.info(
@@ -698,9 +727,11 @@ async def resolve_round_tool_blocks(st):
     )
     if _unoffered_names:
         st._unoffered_call_feedback_count += 1
+        st._unoffered_asked = _unoffered_names
         st.messages.append({
             "role": "system",
-            "content": _unoffered_call_feedback(_unoffered_names),
+            "content": _unoffered_call_feedback(
+                _unoffered_names, st._tool_names_sent, _callable_tool_names(st.turn_contract, st._tool_names_sent)),
         })
         yield format_sse({"type": "agent_step", "round": st.round_num + 1})
         st.flow = CONTINUE

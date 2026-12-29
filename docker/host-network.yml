@@ -18,7 +18,7 @@ services:
     command:
       - sh
       - -c
-      - exec uvicorn app:app --host "$${APP_BIND:-0.0.0.0}" --port "$${APP_PORT:-7011}"
+      - exec uvicorn app:app --host "$${APP_BIND:-0.0.0.0}" --port "$${APP_PORT:-7011}" --timeout-graceful-shutdown 3
     # With host networking uvicorn listens on $APP_BIND:$APP_PORT, not the image's 7000, so the base
     # healthcheck would never pass (and `compose up --wait` would time out). Probe the real address;
     # 0.0.0.0 / :: are probed via loopback.

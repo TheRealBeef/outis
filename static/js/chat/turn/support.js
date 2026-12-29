@@ -158,9 +158,8 @@ export async function _adoptOpenedSessionBeforeAutoCreate() {
   const targetId = activeRowId || hashId || lastSelectedId;
   if (!targetId) return false;
   try {
-    window.__outisComposerUserEdited = true;
     if (sessionModule.selectSession) {
-      await sessionModule.selectSession(targetId, { showLoading: false });
+      await sessionModule.selectSession(targetId, { showLoading: false, keepText: true });
     } else if (sessionModule.setCurrentSessionId) {
       sessionModule.setCurrentSessionId(targetId);
     }
@@ -576,6 +575,16 @@ export function openModelPickerForSend() {
   const menu = document.getElementById('model-picker-menu');
   if (menu && !menu.classList.contains('hidden')) return;
   document.getElementById('model-picker-btn')?.click();
+}
+
+/** What was typed in the box after `sent` was taken from it. */
+export function typedSince(sent, now) {
+  if (now === sent) return '';
+  let a = 0;
+  while (a < sent.length && now[a] === sent[a]) a++;
+  let b = 0;
+  while (b < sent.length - a && now[now.length - 1 - b] === sent[sent.length - 1 - b]) b++;
+  return a + b >= sent.length ? now.slice(a, now.length - b) : now;
 }
 
 export function sendKeepingDraft(message, { mergeInto = null } = {}) {

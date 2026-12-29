@@ -17,6 +17,7 @@ import uuid
 from datetime import datetime, timezone
 from typing import Any, Callable, Dict, List, Optional, Tuple
 
+from core import private_chats
 from core.json_store import read_json, remove_json, write_json
 from core.off_loop import spawn
 from src.settings.read import setting
@@ -44,6 +45,7 @@ from src.lookout import since as lookout_since
 logger = logging.getLogger(__name__)
 
 _LOCK = threading.RLock()
+_PROCESS_START = time.time()
 _TASKS: set = set()
 # True inside Lookout run: never asks itself.
 _IN_LOOKOUT: contextvars.ContextVar[bool] = contextvars.ContextVar("lookout_run", default=False)
@@ -101,14 +103,21 @@ def _blank(session_id: str) -> Dict[str, Any]:
             "interrupts": [], "delivered": [], "view": ""}
 
 
+OFF_INCOGNITO = "Lookout is off in incognito chats."
+
+
 def load(session_id: str) -> Dict[str, Any]:
     with _LOCK:
         base = _blank(session_id)
         base.update(read_json(_path(session_id), dict))
+        if 0 < float(base.get("running_since") or 0) < _PROCESS_START:  # its review went with that process
+            base["running_since"], base["model_waiting"] = 0, False
         return base
 
 
 def save(session_id: str, state: Dict[str, Any]) -> None:
+    if private_chats.has(session_id):
+        return
     with _LOCK:
         settled = [s for s in state.get("suggestions", []) if s.get("status") != "new"]
         if len(state.get("suggestions", [])) > LOOKOUT_KEEP_SUGGESTIONS and settled:
@@ -460,7 +469,7 @@ def review_plan(sess, state: Dict[str, Any], *, owner, persona_name: str = "Gene
                 post_turn: bool = False) -> Dict[str, Any]:
     """One check over the chat's own Lookout log (src/lookout/convo.py). -> {"messages": system + log + new
     messages, "delta", "base", "fresh_convo", "last_key", "summary", "cards", "sent"}; ``commit`` appends
-    delta + reply. ``trail`` = running turn's work; ``ask`` = {question, focus, asker, asker_tools, worker}
+    delta + reply. ``trail`` = running turn's work; ``ask`` = {question, focus, asker, asker_tools}
     for a question instead of a review; ``convo`` = the chat's log (``load_convo``; None = fresh); ``scale``
     = share of context budgets fitting the model window."""
     from src.lookout import convo as lc
@@ -1834,7 +1843,7 @@ def _auto_block(sess, owner, preset_manager, *, incognito: bool = False):
     """``(reason, persona choice)``: why no auto run may start (None = may)."""
     if not enabled():
         return "off", None
-    if incognito:
+    if incognito or private_chats.has(sess.id):
         return "incognito", None
     if not _user_messages(sess):
         return "empty", None
@@ -1871,7 +1880,7 @@ def run_now(sess, owner, *, incognito: bool = False, memory_manager=None, skills
     """User's "Review now": ignores counter and mute."""
     if not enabled():
         return {"started": False, "reason": "off"}
-    if incognito:
+    if incognito or private_chats.has(sess.id):
         return {"started": False, "reason": "incognito"}
     if not _user_messages(sess):
         return {"started": False, "reason": "empty"}
@@ -2053,15 +2062,21 @@ async def run_first(sess, owner, *, memory_manager=None, preset_manager=None, ca
     messages = build_quick_request(sess, state, persona_name=lists["persona_name"], memories=lists["memories"],
                                    summary=lists["summary"],
                                    memories_untrusted=memories_untrusted, knowledge=knowledge)
+    from src.models import kv_admission
     try:
         async with asyncio.timeout(LOOKOUT_FIRST_TIMEOUT_SECONDS):
-            raw = await (call(sess, owner, messages) if call else _quick_call(sess, owner, messages))
+            with kv_admission.no_wait():
+                raw = await (call(sess, owner, messages) if call else _quick_call(sess, owner, messages))
         if isinstance(raw, dict):
             raw = raw.get("text") or ""
         _notes, items = await asyncio.to_thread(
             validate, raw if isinstance(raw, str) else "", personas=[], skills=[],
             memories=lists["memories"], dismissed=state.get("dismissed", []),
             existing=state.get("suggestions", []), owner=owner)
+    except kv_admission.WouldWait:  # the answer never waits for a check that waits itself
+        if entry is not None:
+            entry["skipped"] = True
+        return {"ok": False, "reason": "no_slot", "suggestions": []}
     except Exception as exc:
         msg = "timed out" if isinstance(exc, TimeoutError) else str(exc)[:200]
         logger.info("Lookout quick check of %s failed: %s", sid, msg)
@@ -2453,19 +2468,10 @@ ASK_ERRAND_RULE = (
     "You are a second opinion on the assistant's plan or answer, not its errand runner. When the question "
     "asks you to find, read or do something one of its own tools does, don't do it: answer in a line or two "
     "with which tool and action to use.")
-ASK_WORKER_RULE = (
-    "The assistant is a worker chat of a project lead run: its run's brief and move table come from "
-    "lead_workers brief / proposal (folder=...), questions and news for the lead go through lead_workers "
-    "message_lead. "
-    "Point it there; never fetch or guess run data for it.")
-
-
-def asker_tools_text(tools: List[str], *, worker: bool = False) -> str:
-    """Rule block for an agent's ask: its offered tools, the errand rule, the worker pointer."""
+def asker_tools_text(tools: List[str]) -> str:
+    """Rule block for an agent's ask: its offered tools, the errand rule."""
     names = sorted({str(t) for t in tools or () if t})
     parts = [ASK_TOOLS_HEAD + " " + ", ".join(names), ASK_ERRAND_RULE] if names else [ASK_ERRAND_RULE]
-    if worker:
-        parts.append(ASK_WORKER_RULE)
     return "\n".join(parts)
 
 
@@ -2476,11 +2482,10 @@ def _ask_messages(ask: Dict[str, Any]) -> List[Dict[str, Any]]:
     """The question as the last messages of a check (asker's tools, question, answer ask)."""
     who = "The user" if ask.get("asker") == "user" else "The assistant"
     out = []
-    tools, worker = ask.get("asker_tools"), bool(ask.get("worker"))
-    if ask.get("asker") != "user" and (tools is not None or worker):
-        out.append({"role": "user", "content": asker_tools_text(tools or [], worker=worker),
-                    "metadata": {"asker_tools": sorted({str(t) for t in tools or () if t}),
-                                 "asker_worker": worker}})
+    tools = ask.get("asker_tools")
+    if ask.get("asker") != "user" and tools is not None:
+        out.append({"role": "user", "content": asker_tools_text(tools),
+                    "metadata": {"asker_tools": sorted({str(t) for t in tools if t})}})
     text = (ASK_REQUEST.replace("{persona}", ask.get("persona") or "Generalist")
             + f"\nQUESTION ({who.lower()}): {ask.get('question') or ''}")
     if ask.get("focus"):
@@ -2494,14 +2499,14 @@ def ask_plan(sess, state: Dict[str, Any], question: str, *, focus: str = "", ask
              web: bool = False, builtin: bool = False,
              memories_untrusted: bool = True,
              knowledge: Optional[Dict[str, Any]] = None, scale: float = 1.0,
-             asker_tools: Optional[List[str]] = None, worker: bool = False, owner=None,
+             asker_tools: Optional[List[str]] = None, owner=None,
              personas: list = (), skills: list = (), convo: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
     """A question as one check over the chat's Lookout log (``review_plan``)."""
     return review_plan(sess, state, owner=owner, persona_name=persona_name or "Generalist", personas=personas,
                        skills=skills, memories=memories, summary=summary, web=web, builtin=builtin,
                        memories_untrusted=memories_untrusted, knowledge=knowledge, scale=scale, convo=convo,
                        ask={"question": question, "focus": focus, "asker": asker, "asker_tools": asker_tools,
-                            "worker": worker, "persona": persona_name})
+                            "persona": persona_name})
 
 
 def build_ask_request(sess, state: Dict[str, Any], question: str, **kw) -> List[Dict[str, Any]]:
@@ -2510,13 +2515,14 @@ def build_ask_request(sess, state: Dict[str, Any], question: str, **kw) -> List[
 
 async def ask(sess, owner, question: str, *, focus: str = "", asker: str = "agent", memory_manager=None,
               skills_manager=None, preset_manager=None, call=None,
-              timeout: Optional[float] = None, asker_tools: Optional[List[str]] = None,
-              worker: bool = False) -> Dict[str, Any]:
+              timeout: Optional[float] = None, asker_tools: Optional[List[str]] = None) -> Dict[str, Any]:
     """Ask Lookout one question about ``sess``; nothing stored. ``asker_tools`` = the asking agent's offered
-    tools (with ``worker``: a lead run's worker chat).
+    tools.
     Returns {"ok", "answer", "question", "untrusted", "calls"} or {"ok": False, "error"}."""
     if in_lookout():
         return {"ok": False, "error": "Lookout can't ask itself."}
+    if private_chats.has(sess.id):
+        return {"ok": False, "error": OFF_INCOGNITO}
     if not enabled():
         return {"ok": False, "error": "Lookout is off (Settings > Lookout)."}
     question = _clip(question, LOOKOUT_ASK_QUESTION_MAX)
@@ -2554,7 +2560,7 @@ async def ask(sess, owner, question: str, *, focus: str = "", asker: str = "agen
                             summary=lists["summary"], web=web, builtin=builtin,
                             memories_untrusted=memories_untrusted,
                             knowledge=knowledge, scale=scale,
-                            asker_tools=asker_tools, worker=worker, owner=owner,
+                            asker_tools=asker_tools, owner=owner,
                             personas=lists["personas"], skills=lists["skills"],
                             convo=load_convo(sid) if sid else None)
             messages = plan["messages"]
@@ -3371,6 +3377,8 @@ def send_to_chat(session_id: str, text: str, *, untrusted: bool, kind: str, orig
     text = str(text or "").strip()
     if not text:
         raise ValueError("Nothing to send.")
+    if private_chats.has(session_id):
+        raise ValueError(OFF_INCOGNITO)
     note = {"id": "s" + uuid.uuid4().hex[:11], "text": text[:LOOKOUT_SEND_TEXT_MAX], "approved": True,
             "untrusted": bool(untrusted), "kind": str(kind or "sent"), "sent": True,
             "origin": str(origin or "")[:200], "summary": str(summary or "")[:LOOKOUT_CHIP_TEXT_MAX * 2],

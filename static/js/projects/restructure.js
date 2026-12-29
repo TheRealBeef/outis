@@ -1,8 +1,10 @@
 import { walking, progressText, pluralOf } from './reviewWalk.js';
 import { ABOUT_ICON } from './questions.js';
 import { icon } from '../ui/widgets/icons.js';
+import { esc as _esc } from '../ui/widgets/escape.js';
 
-const START_KINDS = new Set(['wiki_structure', 'wiki_review', 'memory_review', 'entity_review', 'rules_review', 'skill_review']);
+export const STRUCTURE_KIND = 'wiki_structure';
+const START_KINDS = new Set([STRUCTURE_KIND, 'wiki_review', 'memory_review', 'entity_review', 'rules_review', 'skill_review']);
 const SVG = (name, size = 13) => icon(name, { size });
 const ICON = {
   ...ABOUT_ICON,
@@ -15,12 +17,12 @@ const STATUS_WORD = { new: 'new', renamed: 'renamed', moved: 'moved', merged: 'm
 const LEAVES = { merge: 'consolidated', compact: 'compacted', remove: 'removed' };
 const SEARCH_MAX = 60;
 
-let _esc = (s) => String(s ?? '');
 let _pid = '';
 let _rs = null;
 
-export function setup({ esc, pid }) {
-  _esc = esc;
+export const START_TITLE = 'The agent works through the plan step by step; each change is undoable in Activity';
+
+export function setup(pid) {
   if (pid !== _pid) { _pid = pid; _rs = null; }
 }
 
@@ -29,7 +31,7 @@ const _review = (run) => /_review$/.test(run?.project_kind || '');
 
 // ── step indicator ──────────────────────────────────────────────
 
-/** 1 Questions, 2 Proposal, 3 Start, 4 Restructuring, 5 Done (lead.py phases + the round). */
+/** 1 Questions, 2 Proposal, 3 Start, 4 Restructuring, 5 Done (phase + question round). */
 export function stepOf(run) {
   if (run.status === 'done') return 6;
   if (run.phase === 'working') return 4;
@@ -43,12 +45,12 @@ export function stepOf(run) {
 
 export function stepperHtml(run) {
   const review = _review(run);
-  const labels = ['Questions', review ? 'Brief' : 'Proposal', 'Start', review ? 'Reviewing' : 'Restructuring', 'Done'];
-  const hints = ['The lead asks what it can’t place', `The lead writes the ${review ? 'brief' : 'proposal'}`,
-    `Your turn: check the ${review ? 'brief' : 'proposal'}, then Start`, 'Workers carry it out', 'Finished'];
+  const labels = ['Questions', 'Plan', 'Start', review ? 'Reviewing' : 'Restructuring', 'Done'];
+  const hints = ['The agent asks what it can’t place', 'The agent writes the plan',
+    'Waiting for you: check the plan, then press Start', 'The agent and its helpers carry it out', 'Finished'];
   const cur = stepOf(run);
   if (run.phase === 'awaiting_start' && run.start?.block === 'questions') hints[0] = `Follow-up questions · round ${run.round || 2}`;
-  if (run.phase === 'awaiting_start' && run.start?.block === 'revising') hints[1] = `The lead revises the ${review ? 'brief' : 'proposal'} after what you sent`;
+  if (run.phase === 'awaiting_start' && run.start?.block === 'revising') hints[1] = 'The agent revises the plan after what you sent';
   if (review && walking(run)) hints[3] = `Walking the ${pluralOf(run.review_walk)} with you: ${progressText(run.review_walk)}`;
   const ended = run.status !== 'active' && run.status !== 'done';
   const items = labels.map((label, i) => {
@@ -74,7 +76,7 @@ export function clearExclusions() { _rs?.excl.clear(); }
 /** Placeholder the panel draws into (`mountPanel` after the HTML is in the page). */
 export function panelHtml() { return '<div class="rs-panel" data-rs-panel></div>'; }
 
-export async function mountPanel(root, run, api) {
+export async function mountPanel(root, run, tree) {
   const el = root?.querySelector('[data-rs-panel]');
   if (!el) return;
   const key = _key(run);
@@ -85,7 +87,7 @@ export async function mountPanel(root, run, api) {
   if (_rs.tree || !_rs.loading || _rs.fetching) return;
   _rs.fetching = true;
   const mine = _rs;
-  try { mine.tree = await api('GET', '/tree'); } catch (e) { mine.error = e?.message || 'Could not load the tree.'; }
+  try { mine.tree = await tree(); } catch (e) { mine.error = e?.message || 'Could not load the tree.'; }
   mine.loading = false; mine.fetching = false;
   if (_rs === mine) document.querySelectorAll('[data-rs-panel]').forEach(x => _draw(x, run));
 }
@@ -107,7 +109,7 @@ function _countLine(t) {
 function _draw(el, run) {
   const s = _rs;
   if (s.loading && !s.tree) { el.innerHTML = '<p class="project-muted">Working out the resulting tree…</p>'; return; }
-  if (s.error) { el.innerHTML = `<p class="project-muted">${_esc(s.error)} <button type="button" class="project-strip-link" data-act="lead-rs-retry">Retry</button></p>`; return; }
+  if (s.error) { el.innerHTML = `<p class="project-muted">${_esc(s.error)} <button type="button" class="project-strip-link" data-act="rs-retry">Retry</button></p>`; return; }
   const t = s.tree || {};
   if (!t.pages) { el.innerHTML = ''; return; }
   const wait = run.status === 'active' && run.needs_start;
@@ -118,8 +120,8 @@ function _draw(el, run) {
     <div class="rs-bar">
       <input type="search" class="memory-search-input rs-search" placeholder="Where does a page go?" aria-label="Where does a page go?" value="${_esc(s.q)}" autocomplete="off">
       <div class="rs-side-switch" role="group" aria-label="Tree shown">
-        <button type="button" class="memory-toolbar-btn${s.side === 'now' ? ' active' : ''}" data-act="lead-rs-side" data-side="now" aria-pressed="${s.side === 'now'}">Now</button>
-        <button type="button" class="memory-toolbar-btn${s.side === 'proposed' ? ' active' : ''}" data-act="lead-rs-side" data-side="proposed" aria-pressed="${s.side === 'proposed'}">Proposed</button>
+        <button type="button" class="memory-toolbar-btn${s.side === 'now' ? ' active' : ''}" data-act="rs-side" data-side="now" aria-pressed="${s.side === 'now'}">Now</button>
+        <button type="button" class="memory-toolbar-btn${s.side === 'proposed' ? ' active' : ''}" data-act="rs-side" data-side="proposed" aria-pressed="${s.side === 'proposed'}">Proposed</button>
       </div>
     </div>
     <div class="rs-results"${s.q ? '' : ' hidden'}>${s.q ? _resultsHtml(t, s.q, wait) : ''}</div>
@@ -129,7 +131,7 @@ function _draw(el, run) {
     </div>
     <div class="rs-folds">${_movesHtml(t, wait)}</div>
     ${wait ? `<div class="rs-send"><span class="project-muted rs-excl-count">${_exclText()}</span>
-      <button type="button" class="memory-toolbar-btn project-primary" data-act="lead-rs-send" ${s.excl.size ? '' : 'disabled'}>Send changes</button></div>` : ''}`;
+      <button type="button" class="memory-toolbar-btn project-primary" data-act="rs-send" ${s.excl.size ? '' : 'disabled'}>Send changes</button></div>` : ''}`;
   s.folds = s.folds || new Set();
   el.querySelectorAll('details > summary').forEach(x => { if (s.folds.has(x.textContent.trim())) x.parentElement.open = true; });
   if (!el._foldWatch) {
@@ -149,16 +151,16 @@ function _draw(el, run) {
 
 function _exclText() {
   const n = _rs?.excl.size || 0;
-  return n ? `${n} left out: send them so the lead revises the proposal (Start waits until then)` : 'Tick Exclude on a move, folder or page to leave it out.';
+  return n ? `${n} left out: send them so the agent revises the plan (Start waits until then)` : 'Tick Exclude on a move, folder or page to leave it out.';
 }
 
 function _issuesHtml(t) {
   const list = t.issues || [];
   if (!list.length) return '';
   const row = (i) => {
-    const paths = (i.paths || []).map(p => `<li><button type="button" class="project-strip-link" data-act="lead-q-open" data-path="${_esc(p)}" data-kind="page">${_esc(p)}</button></li>`).join('');
+    const paths = (i.paths || []).map(p => `<li><button type="button" class="project-strip-link" data-act="open-page" data-path="${_esc(p)}" data-kind="page">${_esc(p)}</button></li>`).join('');
     const more = i.count > (i.paths || []).length ? `<li class="project-muted">and ${i.count - i.paths.length} more</li>` : '';
-    return `<details class="rs-issue${i.blocking ? ' rs-issue-block' : ''}"${i.blocking ? ' open' : ''}><summary>${ICON.warn}<span>${_esc(i.text)}</span></summary>${paths ? `<ul class="lead-list rs-issue-paths">${paths}${more}</ul>` : ''}</details>`;
+    return `<details class="rs-issue${i.blocking ? ' rs-issue-block' : ''}"${i.blocking ? ' open' : ''}><summary>${ICON.warn}<span>${_esc(i.text)}</span></summary>${paths ? `<ul class="project-plain-list rs-issue-paths">${paths}${more}</ul>` : ''}</details>`;
   };
   return `<div class="rs-issues" role="note">${list.map(row).join('')}</div>`;
 }
@@ -166,7 +168,7 @@ function _issuesHtml(t) {
 function _instructionsHtml(t) {
   const list = t.instructions || [];
   if (!list.length) return '';
-  return `<details class="rs-issue rs-instructions"><summary>${ICON.check}<span>Done when running: ${list.length} step${list.length === 1 ? '' : 's'} the workers carry out as written</span></summary><ul class="lead-list rs-issue-paths">${list.map(i => `<li>${_esc(i.text)}</li>`).join('')}</ul></details>`;
+  return `<details class="rs-issue rs-instructions"><summary>${ICON.check}<span>Done when running: ${list.length} step${list.length === 1 ? '' : 's'} carried out as written</span></summary><ul class="project-plain-list rs-issue-paths">${list.map(i => `<li>${_esc(i.text)}</li>`).join('')}</ul></details>`;
 }
 
 const _folderOf = (p) => (p.includes('/') ? p.slice(0, p.lastIndexOf('/')) : '');
@@ -180,7 +182,7 @@ function _checkbox(kind, item, wait, label) {
   if (!wait) return '';
   const { id } = _ex(kind, item);
   const on = _rs.excl.has(id);
-  return `<label class="rs-exclude" title="${_esc(label)}"><input type="checkbox" data-act="lead-rs-exclude" data-kind="${kind}" data-item="${_esc(JSON.stringify(item))}"${on ? ' checked' : ''}><span>Exclude</span></label>`;
+  return `<label class="rs-exclude" title="${_esc(label)}"><input type="checkbox" data-act="rs-exclude" data-kind="${kind}" data-item="${_esc(JSON.stringify(item))}"${on ? ' checked' : ''}><span>Exclude</span></label>`;
 }
 
 const _changed = (p) => p.to !== p.from || p.how === 'remove' || p.rewrite != null || !!p.split?.length;
@@ -206,7 +208,7 @@ function _pageRows(t, folder, side, wait, depth) {
           : `← ${_folderOf(p.from) || 'top level'}/${LEAVES[p.how] ? ` (${LEAVES[p.how]})` : ''}${rw}`));
     const flag = p.unplaced ? ' rs-unplaced' : (p.collision ? ' rs-collision' : (p.how === 'remove' ? ' rs-removed' : ''));
     return `<li class="vault-tree-row vault-tree-page rs-page-row${flag}" style="--depth:${depth}" data-path="${_esc(p.from)}">
-      <span class="vault-tree-chev"></span>${ICON.page}<button type="button" class="vault-tree-name rs-page-open" data-act="lead-q-open" data-kind="page" data-path="${_esc(p.from)}" title="${_esc(p.from)}">${_esc(_title(side === 'now' ? p.from : p.to))}</button>
+      <span class="vault-tree-chev"></span>${ICON.page}<button type="button" class="vault-tree-name rs-page-open" data-act="open-page" data-kind="page" data-path="${_esc(p.from)}" title="${_esc(p.from)}">${_esc(_title(side === 'now' ? p.from : p.to))}</button>
       <span class="vault-tree-sub rs-where${moved ? ' rs-where-moved' : ''}">${_esc(where)}</span>${_pageBox(p, wait)}</li>`;
   }).join('');
 }
@@ -233,13 +235,13 @@ function _treeHtml(t, side, wait) {
     const chip = r.status !== 'unchanged' ? `<span class="project-badge rs-chip" data-status="${_esc(r.status)}">${STATUS_WORD[r.status] || _esc(r.status)}</span>` : '';
     const ex = side === 'now' && r.path && r.status !== 'unchanged' ? _checkbox('folder', { path: r.path }, wait, 'Leave this folder as it is') : '';
     out.push(`<li class="vault-tree-row vault-tree-folder rs-folder${open ? ' open' : ''}" style="--depth:${depth}" data-status="${_esc(r.status)}">
-      <button type="button" class="rs-folder-btn" data-act="lead-rs-folder" data-key="${_esc(key)}" aria-expanded="${open}" title="${_esc(`${r.pages} page(s) here, ${r.total} with subfolders`)}">
+      <button type="button" class="rs-folder-btn" data-act="rs-folder" data-key="${_esc(key)}" aria-expanded="${open}" title="${_esc(`${r.pages} page(s) here, ${r.total} with subfolders`)}">
         <span class="vault-tree-chev">${ICON.chevron}</span>${ICON.folder}<span class="vault-tree-name">${_esc(name)}</span>
         <span class="vault-tree-sub rs-arrow">${_esc(arrow)}</span><span class="rs-count">${r.path ? r.total : r.pages}${_esc(delta)}</span></button>${chip}${ex}</li>`);
     if (open) out.push(_pageRows(t, r.path, side, wait, depth + 1));
   }
   if (hidden.length) {
-    out.push(`<li class="rs-unchanged-row"><button type="button" class="project-strip-link" data-act="lead-rs-unchanged">${_rs.unchanged ? 'Hide' : 'Show'} ${hidden.length} unchanged folder${hidden.length === 1 ? '' : 's'}</button></li>`);
+    out.push(`<li class="rs-unchanged-row"><button type="button" class="project-strip-link" data-act="rs-unchanged">${_rs.unchanged ? 'Hide' : 'Show'} ${hidden.length} unchanged folder${hidden.length === 1 ? '' : 's'}</button></li>`);
   }
   return `<ul class="vault-tree rs-tree" role="tree">${out.join('') || '<li class="project-muted">No folders</li>'}</ul>`;
 }
@@ -259,7 +261,7 @@ function _resultsHtml(t, q, wait) {
   const rows = hits.slice(0, SEARCH_MAX).map(p => {
     const moved = _changed(p);
     return `<li class="vault-tree-row vault-tree-page rs-page-row${p.unplaced ? ' rs-unplaced' : ''}">${ICON.page}
-      <button type="button" class="vault-tree-name rs-page-open" data-act="lead-q-open" data-kind="page" data-path="${_esc(p.from)}" title="${_esc(p.from)}">${_esc(_title(p.from))}</button>
+      <button type="button" class="vault-tree-name rs-page-open" data-act="open-page" data-kind="page" data-path="${_esc(p.from)}" title="${_esc(p.from)}">${_esc(_title(p.from))}</button>
       <span class="vault-tree-sub rs-where${moved ? ' rs-where-moved' : ''}">${_esc(_folderOf(p.from) || 'top level')}/ ${moved ? (p.to === p.from && p.split?.length ? `· ${_esc(_splitWord(p))}` : p.to === p.from && p.how !== 'remove' ? '· rewritten' : `→ ${_esc(_dest(p))}${p.rewrite != null ? ' · rewritten' : ''}`) : (p.unplaced ? '· no destination' : '· stays')}</span>
       ${_pageBox(p, wait)}</li>`;
   }).join('');
@@ -279,7 +281,7 @@ function _movesHtml(t, wait) {
   const compacts = (t.compacts || []).map(m => group(m, 'compact', 'Keep these pages as they are')).join('');
   const removes = (t.removes || []).flatMap(m => (m.pages || []).map(pg => `<li class="rs-move"><span class="rs-move-text">${_esc(pg)}</span>${why(m)}${_checkbox('remove', { path: pg }, wait, 'Keep this page')}</li>`)).join('');
   const rewrites = (t.rewrites || []).filter(m => m.status === 'ok').map(m => `<li class="rs-move"><span class="rs-move-text">${_esc(m.page)}</span>${why(m)}${_checkbox('rewrite', { path: m.page }, wait, 'Leave its text as it is')}</li>`).join('');
-  const fold = (label, n, body, hint = '') => (n ? `<details class="rs-fold"><summary><span class="project-field-label">${label} (${n})</span>${hint ? ` <span class="project-muted">${hint}</span>` : ''}</summary><ul class="lead-list rs-moves">${body}</ul></details>` : '');
+  const fold = (label, n, body, hint = '') => (n ? `<details class="rs-fold"><summary><span class="project-field-label">${label} (${n})</span>${hint ? ` <span class="project-muted">${hint}</span>` : ''}</summary><ul class="project-plain-list rs-moves">${body}</ul></details>` : '');
   const nRemoved = (t.removes || []).reduce((n, m) => n + (m.pages || []).length, 0);
   return fold('Moves', (t.moves || []).length, moves)
     + fold('Consolidations', (t.merges || []).length, merges, 'rewritten by subject into the page(s) named; every fact kept, or the write is refused')
@@ -291,43 +293,40 @@ function _movesHtml(t, wait) {
 /** Sync the Start buttons with unsent exclusions (Start waits until they are sent). */
 export function syncStart(root) {
   const block = hasExclusions();
-  root?.querySelectorAll('[data-act="lead-start"]').forEach(b => {
+  root?.querySelectorAll('[data-act="run-start"]').forEach(b => {
     b.disabled = block;
-    b.title = block ? 'Send your changes first: the lead revises the proposal' : 'The lead plans the work section by section and runs it in worker chats; each change is undoable in Activity';
+    b.title = block ? 'Send your changes first: the agent revises the plan' : START_TITLE;
   });
 }
 
-/** `lead-rs-*` / `lead-q-open` acts; true when handled. ``post(body)`` sends a Change. */
-export async function onAct(act, btn, { root, run, api, openPath, post }) {
-  if (act === 'lead-q-open') { openPath(btn.dataset.path, btn.dataset.kind); return true; }
-  if (!_rs) return act.startsWith('lead-rs-');
+/** `rs-*` / `open-page` acts; true when handled. ``send()`` sends the ticked exclusions. */
+export async function onAct(act, btn, { root, run, tree, openPath, send }) {
+  if (act === 'open-page') { openPath(btn.dataset.path, btn.dataset.kind); return true; }
+  if (!_rs) return act.startsWith('rs-');
   const redraw = () => root.querySelectorAll('[data-rs-panel]').forEach(x => _draw(x, run));
-  if (act === 'lead-rs-folder') {
+  if (act === 'rs-folder') {
     const k = btn.dataset.key;
     if (_rs.open.has(k)) _rs.open.delete(k); else _rs.open.add(k);
     redraw();
-  } else if (act === 'lead-rs-side') { _rs.side = btn.dataset.side; redraw(); }
-  else if (act === 'lead-rs-unchanged') { _rs.unchanged = !_rs.unchanged; redraw(); }
-  else if (act === 'lead-rs-retry') { _rs.error = ''; _rs.loading = true; _rs.tree = null; await mountPanel(root, run, api); }
-  else if (act === 'lead-rs-exclude') {
+  } else if (act === 'rs-side') { _rs.side = btn.dataset.side; redraw(); }
+  else if (act === 'rs-unchanged') { _rs.unchanged = !_rs.unchanged; redraw(); }
+  else if (act === 'rs-retry') { _rs.error = ''; _rs.loading = true; _rs.tree = null; await mountPanel(root, run, tree); }
+  else if (act === 'rs-exclude') {
     let item = {};
     try { item = JSON.parse(btn.dataset.item || '{}'); } catch (_) { /* bad data */ }
     const { id, item: full } = _ex(btn.dataset.kind, item);
     if (btn.checked) _rs.excl.set(id, full); else _rs.excl.delete(id);
-    root.querySelectorAll(`[data-act="lead-rs-exclude"][data-kind="${CSS.escape(btn.dataset.kind)}"]`).forEach(b => {
+    root.querySelectorAll(`[data-act="rs-exclude"][data-kind="${CSS.escape(btn.dataset.kind)}"]`).forEach(b => {
       if (b !== btn && b.dataset.item === btn.dataset.item) b.checked = btn.checked;
     });
     root.querySelectorAll('.rs-excl-count').forEach(x => { x.textContent = _exclText(); });
-    root.querySelectorAll('[data-act="lead-rs-send"]').forEach(b => { b.disabled = !_rs.excl.size; });
+    root.querySelectorAll('[data-act="rs-send"]').forEach(b => { b.disabled = !_rs.excl.size; });
     syncStart(root);
-  } else if (act === 'lead-rs-send') {
+  } else if (act === 'rs-send') {
     if (!_rs.excl.size) return true;
-    await post({ message: '', exclude: [..._rs.excl.values()] });
-    _rs.excl.clear();
+    await send();
     redraw();
     syncStart(root);
   } else return false;
   return true;
 }
-
-export default { setup, isStartKind, stepperHtml, panelHtml, mountPanel, onAct, syncStart, hasProposal, hasExclusions };

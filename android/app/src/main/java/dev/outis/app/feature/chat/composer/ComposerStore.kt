@@ -1,6 +1,7 @@
 package dev.outis.app.feature.chat.composer
 
 import dev.outis.app.core.ui.attempt
+import dev.outis.app.feature.chat.list.IncognitoChats
 import android.content.Context
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
@@ -26,8 +27,31 @@ class ComposerStore(context: Context) {
     private suspend fun prefs(): Preferences? = attempt { store.data.first() }.getOrNull()
 
     suspend fun draft(chat: String): String = prefs()?.get(stringPreferencesKey("draft:$chat")).orEmpty()
+
+    /** Never for a Nobody chat; the oldest go past [MAX_DRAFTS]. */
     suspend fun setDraft(chat: String, text: String) = attempt {
-        store.edit { if (text.isEmpty()) it.remove(stringPreferencesKey("draft:$chat")) else it[stringPreferencesKey("draft:$chat")] = text }
+        if (text.isNotEmpty() && IncognitoChats.contains(chat)) return@attempt
+        store.edit { p ->
+            val order = p[DRAFT_ORDER]?.split('\n').orEmpty().filter { it != chat && it.isNotEmpty() }
+            if (text.isEmpty()) p.remove(stringPreferencesKey("draft:$chat")) else p[stringPreferencesKey("draft:$chat")] = text.take(MAX_DRAFT_CHARS)
+            val next = if (text.isEmpty()) order else order + chat
+            next.dropLast(MAX_DRAFTS).forEach { p.remove(stringPreferencesKey("draft:$it")) }
+            p[DRAFT_ORDER] = next.takeLast(MAX_DRAFTS).joinToString("\n")
+        }
+    }
+
+    /** A deleted chat's drafts, its helpers' included; returns them for Undo. */
+    suspend fun dropDrafts(chat: String): Map<String, String> {
+        val had = mutableMapOf<String, String>()
+        attempt {
+            store.edit { p ->
+                p.asMap().keys.map { it.name }.filter { it == "draft:$chat" || it.startsWith("draft:${helperKey(chat, "")}") }.forEach { k ->
+                    p.remove(stringPreferencesKey(k))?.let { had[k.removePrefix("draft:")] = it }
+                }
+                p[DRAFT_ORDER] = p[DRAFT_ORDER]?.split('\n').orEmpty().filter { it !in had }.joinToString("\n")
+            }
+        }
+        return had
     }
 
     suspend fun recentMessages(): List<String> = prefs()?.get(RECENT_MSGS)?.split(SEP)?.filter { it.isNotBlank() }.orEmpty()
@@ -44,16 +68,16 @@ class ComposerStore(context: Context) {
     suspend fun recents(): List<String> = prefs()?.get(RECENTS)?.split('\n')?.filter { it.isNotBlank() }.orEmpty()
     suspend fun setRecents(list: List<String>) = attempt { store.edit { it[RECENTS] = list.joinToString("\n") } }
 
-    data class Toggles(val webAgent: Boolean, val webChat: Boolean, val shell: Boolean, val research: Boolean)
+    data class Toggles(val webAgent: Boolean, val webChat: Boolean, val shell: Boolean)
 
     /** Defaults as the web: on in agent mode, off in chat mode (static/js/app.js:1701-1720). */
     suspend fun toggles(): Toggles {
         val p = prefs()
-        return Toggles(p?.get(WEB_AGENT) ?: true, p?.get(WEB_CHAT) ?: false, p?.get(SHELL) ?: true, p?.get(RESEARCH) ?: false)
+        return Toggles(p?.get(WEB_AGENT) ?: true, p?.get(WEB_CHAT) ?: false, p?.get(SHELL) ?: true)
     }
 
     suspend fun setToggles(t: Toggles) = attempt {
-        store.edit { it[WEB_AGENT] = t.webAgent; it[WEB_CHAT] = t.webChat; it[SHELL] = t.shell; it[RESEARCH] = t.research }
+        store.edit { it[WEB_AGENT] = t.webAgent; it[WEB_CHAT] = t.webChat; it[SHELL] = t.shell }
     }
 
     suspend fun workspace(): String = prefs()?.get(WORKSPACE).orEmpty()
@@ -63,16 +87,20 @@ class ComposerStore(context: Context) {
     suspend fun promptUsed(): Boolean = prefs()?.get(PROMPT_USED) ?: false
     suspend fun setPromptUsed() = attempt { store.edit { it[PROMPT_USED] = true } }
 
-    private companion object {
-        val PROMPT_USED = booleanPreferencesKey("prompt_used")
-        const val SEP = "\u001e"
-        val RECENT_MSGS = stringPreferencesKey("recent_messages")
-        val FAVS = stringPreferencesKey("model_favorites")
-        val RECENTS = stringPreferencesKey("model_recents")
-        val WEB_AGENT = booleanPreferencesKey("web_agent")
-        val WEB_CHAT = booleanPreferencesKey("web_chat")
-        val SHELL = booleanPreferencesKey("shell")
-        val RESEARCH = booleanPreferencesKey("research")
-        val WORKSPACE = stringPreferencesKey("workspace")
+    companion object {
+        fun helperKey(chat: String, helper: String) = "helper:$chat:$helper"
+
+        private const val MAX_DRAFTS = 50
+        private const val MAX_DRAFT_CHARS = 20_000
+        private val DRAFT_ORDER = stringPreferencesKey("draft_order")
+        private val PROMPT_USED = booleanPreferencesKey("prompt_used")
+        private const val SEP = "\u001e"
+        private val RECENT_MSGS = stringPreferencesKey("recent_messages")
+        private val FAVS = stringPreferencesKey("model_favorites")
+        private val RECENTS = stringPreferencesKey("model_recents")
+        private val WEB_AGENT = booleanPreferencesKey("web_agent")
+        private val WEB_CHAT = booleanPreferencesKey("web_chat")
+        private val SHELL = booleanPreferencesKey("shell")
+        private val WORKSPACE = stringPreferencesKey("workspace")
     }
 }

@@ -45,6 +45,8 @@ PROPS = {
                      "rr": 2, "ls": 5.5},
 }
 
+KEYS_V = 0.66  # middle of the key field, front to back
+
 
 class Geo:
     """The three-quarter projection shared by every style: deck(u, v) is a point on the deck top (u 0..1 left to
@@ -333,9 +335,10 @@ def build(style: str) -> Rig:
     r.asset(style=style, **META)
     DRAW[style](r, J, P)
     lid_and_rim(r, J, G, P, style)
+    r.part("keys", G.deck(0.5, KEYS_V), parent="body", z=1)
     r.view("three_quarter", {})
     r.view("side", {"body": {"swap": "side"}, "screen": {"swap": "side"}, "screen_side": {"swap": "side"},
-                    "lid": {"swap": "side"}, "rim": {"swap": "side"}})
+                    "lid": {"swap": "side"}, "rim": {"swap": "side"}, "keys": {"joint_x": 0.0, "joint_y": -P["T"]}})
     close = 90 + P["back"]
     lid_up = {"swap": "open", "scale_y": 1, "scale_x": G.lid_sx_open}
     r.state("open", {"screen": {"swap": "plain", "scale_y": 1, "scale_x": 1}, "lid": lid_up})

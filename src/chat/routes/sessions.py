@@ -9,19 +9,23 @@ from pathlib import Path
 from fastapi import APIRouter, Form, HTTPException, Response, Request, Depends, Query
 import logging
 
+from core import private_chats
 from core.database import contains
 from core.session_manager import SessionManager
 from core.models import ChatMessage
+from src.chat import private_cleanup
 from src.chat.request_models import SessionResponse
 from core.database import Session as DbSession, SessionLocal, Document, GalleryImage, utcnow_naive, utc_iso
 from core.deps import (
-    effective_user, _auth_disabled, owner_filter, is_delegated_credential, require_chat_api_token_scope,
+    effective_user, _auth_disabled, is_agent_request, owner_filter, is_delegated_credential, require_chat_api_token_scope,
 )
 from src.chat.session_actions import is_session_recently_active
 from src.documents import item_tags
 from core.upload_refs import reserve_message_upload_references
 from src.trust.approvals.scopes import sanitize_client_message_metadata
+from core.jsonutil import loads_or
 from core.request_body import json_object
+from src.trust.security import blocked_tools_for_owner
 
 
 def _sanitize_export_filename(name: str) -> str:
@@ -305,15 +309,14 @@ def _is_hidden_session_name(name: str | None) -> bool:
     """Omit session from the chat list?"""
     clean = (name or "").strip()
     return (
-        clean in ("Nobody", "Incognito")
-        or clean in _HIDDEN_SYSTEM_SESSION_NAMES
+        clean in _HIDDEN_SYSTEM_SESSION_NAMES
         or clean.startswith("SFT trace batch ")
     )
 
 
-# Project marks for the chat lists. User rows typed in the chat itself: project-page steers / hand-offs and
+# Project marks for the chat lists. User rows typed in the chat itself: project-page messages and
 # blank continuation rows don't count.
-_PROJECT_PAGE_META = ('%"lead_steer"%', '%"lead_handoff"%')
+_PROJECT_PAGE_META = ('%"guided_run"%', '%"lead_steer"%', '%"lead_handoff"%')
 
 
 def _project_marks(db, session_ids) -> tuple:
@@ -338,20 +341,6 @@ def _project_marks(db, session_ids) -> tuple:
                 table.session_id.in_(part), table.role == "user", func.trim(table.content) != "",
                 or_(table.meta_data == None, own)).distinct().all())  # noqa: E711
     return proj, wrote
-
-
-def _purge_ghosts(ghosts) -> int:
-    """Old incognito chats (id, owner) deleted for good one by one, each in its own transaction, with the
-    chat purge's hooks and workspace cleanup. Returns how many went."""
-    from src.data import trash
-    n = 0
-    for gid, owner in ghosts:
-        try:
-            trash.purge_chat(owner or None, gid)
-            n += 1
-        except Exception:
-            logger.debug("incognito ghost %s not purged", gid, exc_info=True)
-    return n
 
 
 def setup_session_routes(
@@ -385,14 +374,7 @@ def setup_session_routes(
         # each purged on its own (session.deleted hooks, workspace folder), never inside an open write.
         if not only:
             try:
-                from datetime import timedelta as _td
-                _cutoff = utcnow_naive() - _td(minutes=10)
-                with SessionLocal() as _purge_db:
-                    _ghosts = _purge_db.query(DbSession.id, DbSession.owner).filter(
-                        DbSession.name.in_(("Nobody", "Incognito")),
-                        DbSession.created_at < _cutoff,
-                    ).all()
-                _purge_ghosts([(gid, gowner) for gid, gowner in _ghosts if gid != active_incognito_id])
+                private_cleanup.purge_old(user, active_incognito_id)
             except Exception:
                 logger.debug("incognito ghost purge skipped", exc_info=True)
         user_sessions = session_manager.get_sessions_for_user(user)
@@ -405,10 +387,9 @@ def setup_session_routes(
             q = owner_filter(q, DbSession, user)
             if only:
                 q = q.filter(DbSession.id.in_(only))
-            rows = [
-                row for row in q.all()
-                if not _is_hidden_session_name(row.name)
-            ]
+            rows = q.all()
+            _temp = private_cleanup.disposable(db, [row.id for row in rows])
+            rows = [row for row in rows if not _is_hidden_session_name(row.name) and row.id not in _temp]
             from sqlalchemy import func
             doc_session_ids = set(
                 r[0] for r in owner_filter(
@@ -470,6 +451,7 @@ def setup_session_routes(
                     and s.id not in doc_session_ids
                     and s.id not in img_session_ids
                     and s.id not in user_sessions
+                    and not private_chats.has(s.id)
                 ):
                     continue
                 last_message_at = utc_iso(s.last_message_at or s.updated_at or s.created_at)
@@ -504,6 +486,7 @@ def setup_session_routes(
                     "mode": s.mode,
                     "message_count": s.message_count or 0,
                     "thinking_mode": getattr(s, "thinking_mode", "") or "",
+                    "incognito": private_chats.has(s.id),
                     "running": _turn["state"] in ("preparing", "running", "waiting"),
                     "waiting": _turn["reason"] if _turn["state"] == "waiting_you" else "",
                     "status": _turn,
@@ -527,7 +510,11 @@ def setup_session_routes(
         api_key: str = Form(""),
         endpoint_id: str = Form(""),
         cwd: str = Form(None),
+        mcp: str = Form(None),
+        incognito: str = Form(None),
     ):
+        """``mcp``: the user's choices for the new chat, {"server id": on}. ``incognito``: nothing of it is stored."""
+        private = str(incognito).lower() == "true"
         skip_val = str(skip_validation).lower() == "true"
         user = effective_user(request)
         _reject_delegated_session_options(
@@ -629,7 +616,11 @@ def setup_session_routes(
             owner=user,
             cwd=cwd or None,
             endpoint_id=endpoint_id.strip() if endpoint_id else None,
+            incognito=private,
         )
+        if mcp and not is_agent_request(request) and not blocked_tools_for_owner(user):
+            from src.mcp_host import chat_servers
+            chat_servers.set_links(sid, loads_or(mcp, None), chat_servers.servers())
         resolved_key = request_api_key
         resolved_base = endpoint_url
         if not resolved_key and endpoint_api_key:
@@ -639,12 +630,13 @@ def setup_session_routes(
             from src.models.endpoints import build_headers
             session.headers = build_headers(resolved_key, resolved_base)
             _persist_session_headers(sid, session.headers)
-        if webhook_manager:
+        if webhook_manager and not private:
             webhook_manager.fire_and_forget("session.created", {
                 "session_id": sid, "name": session.name, "model": model_to_use,
             })
-        from src.automations.event_bus import fire_event
-        fire_event("session_created", user, data={"session_id": sid, "name": session.name})
+        if not private:
+            from src.automations.event_bus import fire_event
+            fire_event("session_created", user, data={"session_id": sid, "name": session.name})
         return SessionResponse(
             id=sid,
             name=session.name,
@@ -706,6 +698,8 @@ def setup_session_routes(
                     endpoint_api_key = ep.api_key or ""
                     endpoint_url = build_chat_url(normalize_base(endpoint_base_url))
         if name is not None:
+            if str(name).strip() and private_chats.renamed(sid):
+                result["note"] = private_chats.KEPT_NOTE
             session_manager.update_session_name(sid, name)
             result["name"] = name
         if folder is not None:
@@ -806,8 +800,13 @@ def setup_session_routes(
 
     @router.delete("/session/{sid}")
     def delete_session(request: Request, sid: str):
-        """Purge chat for good (Delete forever; UI deletes go to Trash)."""
+        """Purge chat for good (Delete forever; UI deletes go to Trash). Apps call this by themselves for a Nobody
+        chat they leave: one worth keeping stays, the user deletes it from the list."""
         verify_session_owner(request, sid, session_manager)
+        if private_chats.has(sid):
+            with SessionLocal() as db:
+                if sid not in private_cleanup.disposable(db, [sid]):
+                    return {"status": "kept"}
         try:
             # Favorites can't be deleted
             with SessionLocal() as db:
@@ -854,29 +853,23 @@ def setup_session_routes(
         from core.middleware import require_admin
         require_admin(request)
 
+        from src.data import trash
         with SessionLocal() as db:
+            chats = db.query(DbSession.id, DbSession.owner).all()
+        kept = []
+        for sid, owner in chats:
             try:
-                from core.database import ChatMessage as DbChatMessage
-                session_ids = [row[0] for row in db.query(DbSession.id).all()]
-                count = db.query(DbSession).count()
-                db.query(GalleryImage).filter(GalleryImage.session_id.in_(session_ids)).update(
-                    {GalleryImage.session_id: None}, synchronize_session=False
-                )
-                db.query(DbChatMessage).delete()
-                from core.database import ChatMessageArchive as _DbArchive, ChatSummary as _DbSummary
-                db.query(_DbArchive).delete()
-                db.query(_DbSummary).delete()
-                db.query(DbSession).delete()
-                db.commit()
-                session_manager.sessions.clear()
-                from src.agent.prompt.manifest import purge_all as _purge_prompt_texts
-                _purge_prompt_texts()
-                logger.info(f"Admin deleted all {count} sessions")
-                return {"status": "deleted", "count": count}
+                trash.purge_chat(owner or None, sid)
             except Exception as e:
-                db.rollback()
-                logger.error(f"Error deleting all sessions: {e}")
-                raise HTTPException(500, "Failed to delete sessions")
+                logger.warning(f"Session {sid} not deleted: {e}")
+                kept.append(sid)
+        count = len(chats) - len(kept)
+        logger.info(f"Admin deleted {count} of {len(chats)} sessions")
+        if kept:
+            raise HTTPException(503, f"{len(kept)} of {len(chats)} chats could not be deleted (database busy). Try again.")
+        from src.agent.prompt.manifest import purge_all as _purge_prompt_texts
+        _purge_prompt_texts()
+        return {"status": "deleted", "count": count}
 
     @router.post("/session/{sid}/archive")
     def archive_session(request: Request, sid: str):
@@ -917,6 +910,10 @@ def setup_session_routes(
             if not user:
                 raise HTTPException(403, "Authentication required")
             q = q.filter(DbSession.owner == user)
+            from src.data.lifecycle_reads import parked_project_chats
+            parked = parked_project_chats(db)
+            if parked:
+                q = q.filter(DbSession.id.notin_(parked))
             if search:
                 tag_like = item_tags.like_pattern(search)
                 cond = contains(DbSession.name, search)

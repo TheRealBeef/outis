@@ -1,0 +1,90 @@
+{
+ "id": "office",
+ "name": "Office",
+ "about": "a small company office: two desks with screens and swivel chairs, a meeting whiteboard over the photocopier, a binder shelf under a clock, a filing cabinet below a window with a blind, a glazed door in the left wall, a world map on the right wall, a strip light, a snake plant",
+ "size": "office",
+ "walls": {
+  "material": "paint",
+  "colour": "#cfe0dc"
+ },
+ "floor": {
+  "material": "carpet",
+  "colour": "#7f8fa3"
+ },
+ "ceiling": {
+  "colour": "white"
+ },
+ "slots": {
+  "wall_left": {
+   "item": "wall_clock",
+   "shift_cm": [
+    35,
+    0
+   ]
+  },
+  "wall_centre": {
+   "item": "whiteboard",
+   "mount_cm": 115
+  },
+  "wall_right": {
+   "item": "office_window",
+   "size_cm": 95,
+   "mount_cm": 118
+  },
+  "side_left": {
+   "item": "glazed_door"
+  },
+  "side_right": {
+   "item": "world_map",
+   "size_cm": 80
+  },
+  "ceiling": {
+   "item": "strip_light",
+   "state": "on",
+   "shift_cm": [
+    0,
+    40
+   ]
+  },
+  "floor_back_left": {
+   "item": "binder_shelf"
+  },
+  "floor_back_centre": {
+   "item": "photocopier"
+  },
+  "floor_back_right": {
+   "item": "file_cabinet",
+   "shift_cm": [
+    -70,
+    0
+   ]
+  },
+  "floor_middle_left": {
+   "item": "office_desk"
+  },
+  "floor_middle_centre": {
+   "item": "office_chair",
+   "shift_cm": [
+    125,
+    72
+   ]
+  },
+  "floor_middle_right": {
+   "item": "office_desk"
+  },
+  "floor_front_left": {
+   "item": "office_chair",
+   "shift_cm": [
+    38,
+    -146
+   ]
+  },
+  "floor_front_right": {
+   "item": "snake_plant",
+   "shift_cm": [
+    20,
+    0
+   ]
+  }
+ }
+}

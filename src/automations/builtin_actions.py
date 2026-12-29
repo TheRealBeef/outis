@@ -2559,7 +2559,8 @@ async def action_organise_cards(owner: str = None, **kwargs) -> Tuple[str, bool]
             raise AutomationNoop("Every page has its aliases.")
         return out["summary"], True
     if not (out["built"] or out["failed"] or out["pruned"] or out["summaries"] or out.get("moc_lines")
-            or out.get("tagged") or out.get("tag_projects") or out.get("lookout_compacted")):
+            or out.get("tagged") or out.get("tag_projects") or out.get("lookout_compacted")
+            or out.get("inbox_filed") or out.get("inbox_dropped") or out.get("upkeep")):
         raise AutomationNoop("Cards up to date.")
     return out["summary"], not (out["failed"] and not out["built"])
 
@@ -2640,7 +2641,7 @@ async def action_photo_read(owner: str = None, **kwargs) -> Tuple[str, bool]:
         raise AutomationNoop(out["text"])
     if out["status"] == "skipped":
         raise AutomationSkipped(out["text"])
-    return out["text"], bool(out["read"])
+    return out["text"], bool(out["read"]) or not out["failed"]
 
 
 async def action_second_pass(owner: str = None, **kwargs) -> Tuple[str, bool]:
@@ -2678,6 +2679,17 @@ async def action_purge_trash(owner: str = None, **kwargs) -> Tuple[str, bool]:
         logs = await asyncio.to_thread(notifications.prune_logs)
     except Exception:
         logger.warning("notification log prune failed", exc_info=True)
+    try:
+        from src.agent import helper_work
+        await asyncio.to_thread(helper_work.prune)
+    except Exception:
+        logger.warning("old helper messages not pruned", exc_info=True)
+    try:
+        from src.agent import autonomy, helper_work, wakeups
+        for prune in (autonomy.prune_log, wakeups.prune, helper_work.prune_steps):
+            await asyncio.to_thread(prune)
+    except Exception:
+        logger.warning("old background work records not pruned", exc_info=True)
     try:
         from core import activity_log
         events = await asyncio.to_thread(activity_log.prune)
@@ -2729,13 +2741,15 @@ async def action_memory_extract(owner: str = None, **kwargs) -> Tuple[str, bool]
 
 
 async def action_projects_lifecycle(owner: str = None, **kwargs) -> Tuple[str, bool]:
-    """Trash long-archived projects."""
+    """Archive finished one-off projects, trash long-archived projects."""
     import asyncio
     from src.projects import store as projects
     counts = await asyncio.to_thread(projects.run_lifecycle)
-    if not counts.get("trashed"):
+    said = [text for n, text in ((counts.get("archived"), f"{counts.get('archived')} finished one-off archived"),
+                                 (counts.get("trashed"), f"{counts.get('trashed')} archived moved to the Trash")) if n]
+    if not said:
         raise AutomationNoop("No project due.")
-    return f"Projects: {counts['trashed']} archived moved to the Trash.", True
+    return f"Projects: {'; '.join(said)}.", True
 
 
 async def action_data_backup(owner: str = None, progress_cb=None, **kwargs) -> Tuple[str, bool]:
@@ -2786,7 +2800,7 @@ HOUSEKEEPING_STEPS = {
     "trash": ("Trash purge", "Delete Trash items, Activity runs and notification log entries older than their "
               "retention settings",
               action_purge_trash, False),
-    "projects": ("Projects lifecycle", "Archive quiet projects, move long-archived ones to the Trash (admin)",
+    "projects": ("Projects lifecycle", "Archive finished one-off projects, move long-archived ones to the Trash (admin)",
                  action_projects_lifecycle, True),
     "unused_uploads": ("Unused uploads", "Delete upload-folder files older than 30 days that nothing uses "
                        "(chats, documents, Gallery, notes, wiki pages, automations, research, scheduled email, "
@@ -3468,7 +3482,7 @@ BUILTIN_ACTION_INFO = {
     "watch_release": "New GitHub releases or Hugging Face model updates. Prompt JSON: {\"repo\": \"owner/name\"} or {\"model\": \"org/name\"}",
     "email_starred_tasks": "Turn each newly starred email into a task. Prompt JSON (optional): {\"list\": \"Inbox\", \"due\": \"tomorrow\"}",
     "file_inbox": "Scan & download filer: each file in the Inbox folder is read (text layer, local OCR), renamed YYYY-MM-DD issuer subject.ext, moved into a folder from your fixed category list, added to the Library with its date, issuer, amount and due date, and linked to the issuer's entity on an exact name match (else proposed in Needs you). The Utility model is asked only for what the text leaves open. Every move, document and link has its Undo; Test (no changes) shows the plan. Prompt JSON: {\"filed\": \"Shared/Filed\", \"categories\": [\"Bills\", \"Bank\", \"Other\"], \"fallback\": \"Other\"}",
-    "voice_memo_inbox": "Voice memo inbox: each audio file in the memo folder is transcribed (Settings > Voice; long ones overnight), summarised and split: the transcript and notes become notes, tasks go to your list, calendar events wait for your OK (Approve on the automation). Handled memos move to Done; every change has its Undo; Test (no changes) shows the plan. Prompt JSON: {\"list\": \"Inbox\", \"transcribe\": \"auto\"}",
+    "voice_memo_inbox": "Voice memo inbox: each audio file in the memo folder is transcribed (Settings > Voice; long ones overnight), summarised and split: the transcript and notes become notes, tasks go to your list, calendar events wait for your approval (Approve on the automation). Handled memos move to Done; every change has its Undo; Test (no changes) shows the plan. Prompt JSON: {\"list\": \"Inbox\", \"transcribe\": \"auto\"}",
     "project_review": "Weekly review of one project (code, build or both): reads its page, Log, tasks and issues, parts and dates, CI and milestones; refreshes the board card (TLDR + size; a card you wrote stays), proposes next steps as task cards in the project's review chat (nothing is added until you save a card) and writes one Log line. Switched on from the project's Overview. Prompt JSON: {\"project_id\": \"pj-...\"}",
 }
 

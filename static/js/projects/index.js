@@ -3,30 +3,32 @@
 
 import uiModule from '../ui/widgets/ui.js?v=20261027b9';
 import sessionModule from '../chat/sessions.js';
-import { registerContextMenu, openContextMenu } from '../ui/widgets/contextMenu.js';
+import { registerContextMenu } from '../ui/widgets/contextMenu.js';
 import { undoToast } from '../data/trash.js';
 import { buildToolWindow, closeToolWindow, settleClosingWindow } from '../ui/window/shell.js';
 import { isMinimized as modalIsMinimized, restore as modalRestore, minimize as modalMinimize } from '../ui/window/modalManager.js';
 import { mdToHtml, renderMermaid } from '../ui/widgets/markdown.js';
-import { wikiLinksToLabels } from '../ui/widgets/wikiLinkText.js';
 import { renderLoading, renderError, errorText } from '../ui/widgets/panelStates.js';
 import { renderEmpty, enhanceTabStrip, fitTabRow } from '../ui/widgets/libraryChrome.js';
 import { registerStripChips, renderStrip } from '../chat/contextRefs.js';
 import { isWindowShown } from '../ui/window/toolWindowZOrder.js';
 import { applyEdgeDock } from '../ui/window/modalSnap.js';
-import { renderLead, refreshLead, focusLeadStep, limitsFoldHtml, limitsFrom, pickLeadRun } from './lead.js';
-import { renderCode, forgetCode } from './code.js';
-import { renderSections, forgetSections } from './sections.js';
-import { mountWeeklyReview } from './weeklyReview.js';
-import { renderBoard, refreshBoard, renderSummaryBlock } from './board.js';
+import { mountRun, refreshRun } from './run.js';
+import { forgetCode } from './code.js';
+import { forgetSections } from './sections.js';
+import { mountOverview, refreshOverview, overviewShown, drawPhotos, goalHtml } from './overview.js';
+import { mountWork, refreshWork, workShown } from './work.js';
+import { mountLogTab, refreshLog, logShown } from './logTab.js';
+import { renderInner, turnOn, INNER } from './settings.js';
+import { pageOf } from './pageData.js';
+import { renderBoard, refreshBoard, renderSummaryBlock, refreshGlance, summaryKey } from './board.js';
 import { PAGE_VIEWS, renderPage, refreshPage } from './pages.js';
 import { mountStory, refreshStory } from './story.js';
-import { renderLinks } from './links.js';
 import { afterPress, pressing } from './questions.js';
-import { workerWord } from './words.js';
 import { syncStrip } from './strip.js';
-import { REVIEW_KINDS, reviewListsHtml, wireReviewLists } from './reviewStart.js';
+import { REVIEW_KINDS, hasRun, reviewListsHtml, wireReviewLists } from './reviewStart.js';
 import { want as liveWant, onPing, connected as liveConnected, covered as liveCovered, debounce as liveDebounce, FALLBACK_MS } from './live.js';
+import { watch as liveWatch } from '../ui/live.js';
 import { relTime } from '../ui/widgets/relTime.js';
 import { fmtDate } from '../ui/widgets/fmtTime.js';
 import { registerView, pushView, sameView } from '../ui/window/viewHistory.js';
@@ -38,11 +40,12 @@ import Storage from '../ui/boot/storage.js';
 import { registerOpener, openWindow } from '../ui/window/registry.js';
 import { isPlanPath, planTextEditor } from '../plans/editor.js';
 import { mountNewFrom, newFromValue, newFromPending } from './newFrom.js';
-import { renderSpotBar, spotKey, logSectionHtml, wireLog, renderPullProposals, askDeleteProject, askArchiveProject, loadCategories, categoryOptions } from './spot.js';
-import { groupRows, statusOf } from './boardFilters.js';
+import { askDeleteProject, askArchiveProject, loadCategories, categoryOptions } from './spot.js';
+import { groupRows, statusOf, categoryLabel, STATUS_WORDS } from './boardFilters.js';
 
 const API = '/api/projects';
 const PANEL_ID = 'project-panel';
+const ONE_OFF_DAYS = 7;
 const LANDING_KEY = 'outis-project-landing';
 const TEXT_EDIT_MAX = 2 * 1024 * 1024;
 
@@ -102,17 +105,15 @@ const P = {
   view: 'project',
   id: null,
   tab: 'overview',
-  pageFold: null,
-  leadActive: false,
   detail: null,
   archived: [],
   editMain: false,
   editFile: null,
   folder: '',
   fileQ: '',
-  keep: false,
+  inner: '',  // settings | keep | a section's editor
+  toRun: false,  // Work opens at the review or Restructure run
   q: '',
-  logImages: null,
 };
 
 function _err(e, prefix = '') { try { uiModule.showError((prefix ? prefix + ': ' : '') + errorText(e)); } catch (_) { /* no toast host */ } }
@@ -162,7 +163,7 @@ export async function loadProjects() {
     try { sessionModule.renderSessionList(); } catch (_) { /* chat list not mounted */ }
     if (_panelOpen()) {
       _renderNav();
-      if (P.view === 'project' && P.tab === 'chats' && P.detail && !P.keep && !P.editFile) _renderMain();
+      if (P.view === 'project' && P.tab === 'chats' && P.detail && !P.inner && !P.editFile) _renderMain();
     }
     try { syncStrip(); } catch (_) { /* chat view not mounted */ }
     return _projects;
@@ -226,19 +227,19 @@ function _templatesHtml() {
 }
 
 /** POST /api/projects body from the New project form. */
-export function newProjectBody({ goal = '', doneWhen = '', name = '', handOff = true, limits = {}, sid = '', template = '', category = '' } = {}) {
+export function newProjectBody({ goal = '', doneWhen = '', name = '', sid = '', template = '', category = '', oneOff = false } = {}) {
   goal = goal.trim(); doneWhen = doneWhen.trim(); name = name.trim();
   const body = {};
   if (template) body.template = template;
-  if (category) body.category = category;
+  if (oneOff) body.one_off = true;
+  else if (category) body.category = category;
   if (name) body.name = name;
   if (sid) body.session_id = sid;
-  if (handOff) body.hand_off = { goal, done_when: doneWhen, ...(Object.keys(limits).length ? { limits } : {}) };
-  else body.goals = goal + (doneWhen ? `\n\nDone when: ${doneWhen}` : '');
+  body.goals = goal + (doneWhen ? `\n\nDone when: ${doneWhen}` : '');
   return body;
 }
 
-/** One-step New project: goal, done when, name (optional), Hand off switch, folded Limits. */
+/** One-step New project: goal, done when, name (optional), and a chat that starts on the goal. */
 export async function openNewProjectDialog({ sid = '' } = {}) {
   if (!Object.keys(_settings).length) await loadProjects();
   const form = document.createElement('form');
@@ -248,16 +249,16 @@ export async function openNewProjectDialog({ sid = '' } = {}) {
     <label class="project-field-label" for="project-new-goal">Goal</label>
     <textarea id="project-new-goal" class="styled-prompt-input project-textarea" rows="3" placeholder="What the project should reach"></textarea>
     <label class="project-field-label" for="project-new-done">Done when <span class="project-muted">(optional)</span></label>
-    <textarea id="project-new-done" class="styled-prompt-input project-textarea" rows="2" placeholder="Empty: the lead works it out in its brief"></textarea>
+    <textarea id="project-new-done" class="styled-prompt-input project-textarea" rows="2" placeholder="How you will know it is done"></textarea>
     <label class="project-field-label" for="project-new-name">Name <span class="project-muted">(optional)</span></label>
     <input id="project-new-name" class="styled-prompt-input" maxlength="120" placeholder="Empty: named from the goal">
     <span class="project-field-label" id="project-new-template-label">Kind <span class="project-muted">(switches sections on; change them later)</span></span>
     <div class="project-new-templates" role="radiogroup" aria-labelledby="project-new-template-label">${_templatesHtml()}</div>
-    <label class="project-field-label" for="project-new-category">Category <span class="project-muted">(its wiki folder goes under this area)</span></label>
+    <label class="project-new-switch"><span class="admin-switch"><input type="checkbox" id="project-new-oneoff"><span class="admin-slider"></span></span><span>One-off <span class="project-muted">(no wiki folder, not on the Board; archived ${ONE_OFF_DAYS} days after it is done)</span></span></label>
+    <label class="project-field-label project-new-category" for="project-new-category">Category <span class="project-muted">(its wiki folder goes under this area)</span></label>
     <select id="project-new-category" class="memory-sort-select"><option value="">Default</option></select>
-    <label class="project-new-switch"><span class="admin-switch"><input type="checkbox" id="project-new-handoff" checked><span class="admin-slider"></span></span><span>Hand off to a lead</span></label>
+    <label class="project-new-switch"><span class="admin-switch"><input type="checkbox" id="project-new-start"${sid ? '' : ' checked'}><span class="admin-slider"></span></span><span>Start a chat with this goal</span></label>
     <p class="project-muted project-new-hint"></p>
-    <div class="project-new-limits">${limitsFoldHtml(_settings.lead_limits || {}, _settings.lead_limit_caps || {})}</div>
     <div class="project-edit-error" role="alert" hidden></div>
     ${sid ? '' : reviewListsHtml()}`;
   const $f = (s) => form.querySelector(s);
@@ -268,49 +269,35 @@ export async function openNewProjectDialog({ sid = '' } = {}) {
     sel.innerHTML = categoryOptions(cats, cats.default);
   }).catch(() => { /* default category */ });
   const sync = () => {
-    const on = $f('#project-new-handoff').checked;
-    $f('.project-new-limits').hidden = !on;
-    $f('.project-new-hint').textContent = on
-      ? 'A lead chat starts now: it reads the project, asks what is unclear or writes its brief, then plans the work and runs it in chats of this project.'
-      : 'A plain project; the goal goes to its page. Hand off later from its Overview.';
-    $f('#project-new-done').placeholder = on ? 'Empty: the lead works it out in its brief' : 'How you will know it is done';
+    $f('.project-new-hint').textContent = $f('#project-new-start').checked
+      ? 'A normal chat of this project works at the goal until it is met; watch and steer it there or on the project page.'
+      : 'The goal goes on the project page; start a chat with it there any time.';
+    $f('.project-new-category').hidden = $f('#project-new-category').hidden = $f('#project-new-oneoff').checked;
   };
-  $f('#project-new-handoff').addEventListener('change', sync);
+  $f('#project-new-start').addEventListener('change', sync);
+  $f('#project-new-oneoff').addEventListener('change', sync);
   $f('.project-new-templates').addEventListener('click', (e) => {
     const b = e.target.closest('[data-template]');
     if (!b) return;
     form.querySelectorAll('[data-template]').forEach(x => { const on = x === b; x.classList.toggle('active', on); x.setAttribute('aria-checked', String(on)); });
   });
   sync();
-  const limitsFold = async () => {
-    const box = $f('.project-new-limits');
-    if (Object.keys(_settings).length) {
-      box.innerHTML = limitsFoldHtml(_settings.lead_limits || {}, _settings.lead_limit_caps || {});
-      $f('.project-new-templates').innerHTML = _templatesHtml();
-      return;
-    }
-    renderError(box, { text: "Couldn't load the lead limits.", error: _loadError,
-      onRetry: async () => { renderLoading(box); await loadProjects(); limitsFold(); } });
-  };
-  if (!Object.keys(_settings).length) limitsFold();
   let busy = false;
   const create = async (dlg) => {
     if (busy) return;
     const errBox = $f('.project-edit-error');
     const body = newProjectBody({ goal: $f('#project-new-goal').value, doneWhen: $f('#project-new-done').value,
-      name: $f('#project-new-name').value, handOff: $f('#project-new-handoff').checked, limits: limitsFrom(form), sid,
+      name: $f('#project-new-name').value, sid,
       template: form.querySelector('[data-template][aria-checked="true"]')?.dataset.template || '',
-      category: $f('#project-new-category')?.value || '' });
+      category: $f('#project-new-category')?.value || '', oneOff: $f('#project-new-oneoff').checked });
     if (newFromPending($f('.project-new-from'))) {
       errBox.hidden = false; errBox.textContent = 'Pick what to start from, or choose Nothing.'; return;
     }
     const from = newFromValue($f('.project-new-from'));
     if (from) body.from = from;
-    if (!body.hand_off?.goal && !body.goals && !body.name) {
+    const start = $f('#project-new-start').checked && !!$f('#project-new-goal').value.trim();
+    if (!body.goals && !body.name) {
       errBox.hidden = false; errBox.textContent = 'Write the goal first.'; $f('#project-new-goal').focus(); return;
-    }
-    if (body.hand_off && !body.hand_off.goal) {
-      errBox.hidden = false; errBox.textContent = 'The lead needs a goal.'; $f('#project-new-goal').focus(); return;
     }
     busy = true;
     const btn = dlg.foot.querySelector('.confirm-btn-primary');
@@ -318,7 +305,7 @@ export async function openNewProjectDialog({ sid = '' } = {}) {
     errBox.hidden = true;
     try {
       const p = await _api('POST', '', body);
-      dlg.close(p);
+      dlg.close({ ...p, start: start ? body.goals : '' });
     } catch (e) {
       errBox.hidden = false; errBox.textContent = errorText(e, 'The project was not created.');
       if (btn) { btn.disabled = false; btn.textContent = 'Create'; }
@@ -334,11 +321,12 @@ export async function openNewProjectDialog({ sid = '' } = {}) {
   wireReviewLists(form, () => dlg.close(null));
   const p = await dlg.done;
   if (!p) return null;
-  uiModule.showToast(p.lead ? `Made project ${p.name}: the lead is reading it` : (sid ? `Made project ${p.name} with this chat` : `Made project ${p.name}`));
+  uiModule.showToast(sid ? `Made project ${p.name} with this chat` : `Made project ${p.name}`);
   if (p.from?.warnings?.length) uiModule.showToast(p.from.warnings.join(' '));
   await loadProjects();
   _changed();
-  openProject(p.id);
+  await openProject(p.id);
+  if (p.start) startGoalChat(p.id, p.start);
   return p;
 }
 
@@ -353,12 +341,26 @@ export function newChatInProject(pid) {
   uiModule.showToast(`New chat in ${p.name}: it joins the project when you send the first message`);
 }
 
+/** A normal chat of `pid` that works at `goal` until it is met ('' = the composer waits for the goal). */
+async function startGoalChat(pid, goal = '') {
+  if (window.personaChooser?.current?.()?.plan_locked) { uiModule.showToast('This persona always plans first; pick another one to work at a goal.'); return; }
+  newChatInProject(pid);
+  _leaveForChat();
+  window.chatType?.set?.('goal');
+  const text = String(goal).trim();
+  if (!text) { document.getElementById('message')?.focus(); return; }
+  setTimeout(() => {
+    if (_pendingProject?.id === pid) window.chatModule.sendKeepingDraft(text);
+    else uiModule.showToast('Chat changed: the goal was not sent');
+  }, 400);
+}
+
 /** sessions.js hook: pending chat created, before first turn. */
 export async function claimPendingChat(sid) {
   const pend = _pendingProject;
   _pendingProject = null;
   renderStrip();
-  if (pend && !sid) uiModule.showToast("Incognito chats can't join a project");
+  if (pend && !sid) uiModule.showToast("Nobody chats can't join a project");
   if (!pend || !sid) return;
   try {
     await _api('POST', `/${encodeURIComponent(pend.id)}/chats`, { session_id: sid });
@@ -401,18 +403,12 @@ window.addEventListener('outis:chat-busy-change', (e) => {
   }, 1500);
 });
 
-const WORKER_LIVE = new Set(['queued', 'running', 'blocked', 'checking']);
-const RUN_BADGE = { active: 'leading', done: 'done', stopped: 'stopped', limit: 'at a limit' };
-
-function _leadsOf(lead) {
-  return lead?.leads?.length ? lead.leads : (lead?.session_id ? [{ session_id: lead.session_id, status: lead.status, run_id: lead.run_id }] : []);
-}
-
 function _projectMenu(p) {
   return [
     { label: 'Open project', icon: projectIcon('open'), action: () => openProject(p.id) },
     { label: 'New chat in project', icon: projectIcon('plus'), action: () => newChatInProject(p.id) },
     { label: 'Rename', icon: projectIcon('rename'), action: () => _rename(p) },
+    ...(p.one_off ? [{ label: 'Keep as project', icon: projectIcon('project'), action: () => _keepAsProject(p) }] : []),
     { label: 'New video', icon: projectIcon('video'), action: () => _newVideo(p) },
     { label: 'New storyboard', icon: projectIcon('storyboard'), action: () => _newStoryboard(p) },
     ...((p.chat_ids || []).length ? [{ label: 'Remove chats…', icon: projectIcon('leave'), action: () => _removeChats(p) }] : []),
@@ -440,6 +436,17 @@ async function _rename(p) {
   } catch (e) { _err(e, 'Not renamed'); }
 }
 
+/** One-off -> normal project: it gets its wiki folder; goals and Log move there. */
+async function _keepAsProject(p) {
+  try {
+    const row = await _api('PATCH', `/${encodeURIComponent(p.id)}`, { one_off: false });
+    uiModule.showToast(`${p.name} is a normal project now${row.spot ? `, in ${row.spot}/` : ''}`);
+    await loadProjects();
+    _changed();
+    if (_panelOpen() && P.id === p.id) { await _loadDetail(); }
+  } catch (e) { _err(e, 'Not changed'); }
+}
+
 async function _archive(p) {
   if (!(await askArchiveProject(p))) return false;
   uiModule.showToast(`Archiving ${p.name}: keeping its files…`);
@@ -456,15 +463,9 @@ async function _archive(p) {
 }
 
 async function _removeChats(p) {
-  const all = p.chat_ids || [];
-  const leads = _leadsOf(p.lead).filter(l => l.status === 'active');
-  const live = new Set(leads.map(l => l.run_id));
-  const busy = new Set([...leads.map(l => l.session_id),
-    ...(p.lead?.workers || []).filter(w => WORKER_LIVE.has(w.status) && live.has(w.run_id)).map(w => w.session_id)]);
-  const ids = all.filter(id => !busy.has(id));
-  if (!ids.length) { uiModule.showToast('Only the running lead and its workers are in this project; stop the run first.'); return; }
+  const ids = p.chat_ids || [];
   const body = document.createElement('div');
-  body.innerHTML = `<p id="project-chats-msg">Take ${ids.length} chat${ids.length === 1 ? '' : 's'} out of "${_esc(p.name)}"? The project keeps its page, Log, sections and files.${busy.size ? ' The running lead and its workers stay.' : ''}</p>
+  body.innerHTML = `<p id="project-chats-msg">Take ${ids.length} chat${ids.length === 1 ? '' : 's'} out of "${_esc(p.name)}"? The project keeps its page, Log, sections and files.</p>
     <div role="radiogroup" aria-label="The chats">
       <label class="project-new-switch"><input type="radio" name="project-chats-how" value="leave" checked><span>Keep them as plain chats</span></label>
       <label class="project-new-switch"><input type="radio" name="project-chats-how" value="trash"><span>Move them to the Trash <span class="project-muted">(favourites are kept)</span></span></label>
@@ -523,7 +524,7 @@ async function _openKeep() {
   if (!P.detail) return;
   if (!(await _flushEdits())) return;
   _clearMainEdit();
-  P.keep = true;
+  P.inner = 'keep';
   P.editMain = false; P.editFile = null;
   _renderMain();
 }
@@ -541,7 +542,7 @@ function _renderKeep(body) {
         <button type="button" class="memory-toolbar-btn" data-act="keep-cancel">${projectIcon('back', 12)}<span>Back</span></button>
         <span class="project-muted">Empty = the setting (Settings > Library & Wiki > Projects); 0 = never.</span>
       </div>
-      ${field('project-keep-delete', 'Move to the Trash after this many archived days', `The setting is ${_esc(deleteDflt)} days. Projects are never archived automatically; its files are kept when you archive it.`)}
+      ${field('project-keep-delete', 'Move to the Trash after this many archived days', `The setting is ${_esc(deleteDflt)} days. ${P.detail?.one_off ? 'A finished one-off is archived after 7 days' : 'Projects are never archived automatically'}; its files are kept when you archive it.`)}
       <div class="project-edit-error" role="alert" hidden></div>
       <div class="project-actions">
         <button type="button" class="memory-toolbar-btn" data-act="keep-cancel">Cancel</button>
@@ -573,7 +574,7 @@ async function _saveKeep() {
   }
   try {
     await _api('PATCH', `/${encodeURIComponent(p.id)}`, body);
-    P.keep = false;
+    P.inner = '';
     uiModule.showToast('Saved');
     await loadProjects();
     if (p.status === 'archived') await _loadArchived();
@@ -610,8 +611,10 @@ export async function openProjects(opts = {}) {
   if (opts.id) { P.view = 'project'; P.id = opts.id; }
   else if (_isPage(opts.view)) P.view = opts.view;
   else if (opts.view === 'board' || (fresh && !opts.tab && _landing() === 'board')) P.view = 'board';
+  if (opts.id || opts.tab) P.inner = '';
   if (opts.tab) P.tab = tabKey(opts.tab);
   liveWant('projects-window', true);
+  _watchWork(true);
   const existing = _panel();
   if (existing) {
     if (modalIsMinimized(PANEL_ID)) modalRestore(PANEL_ID);
@@ -638,7 +641,7 @@ const _isPage = (v) => PAGE_VIEWS.some(([k]) => k === v);
 async function _showBoard(view = 'board') {
   if (!(await _flushEdits())) return;
   _clearMainEdit();
-  P.editMain = false; P.editFile = null; P.keep = false;
+  P.editMain = false; P.editFile = null; P.inner = '';
   P.view = view;
   _renderNav();
   _renderMain();
@@ -652,17 +655,16 @@ async function _openFromBoard(pid, tab) {
   _noteView();
 }
 
-/** Old link names: `main` (Project page) and `lead` (Lead) are the Overview now. */
+const TABS = new Set(['overview', 'work', 'review', 'timeline', 'story', 'files', 'chats', 'video', 'storyboard']);
+const OLD_TABS = { plan: 'work', tasks: 'work', lead: 'work' };  // links made by earlier versions
 export function tabKey(tab) {
-  const t = String(tab || '');
-  return t === 'main' || t === 'lead' || t === 'overview' ? 'overview' : (t === 'plan' || t === 'review' || t === 'timeline' || t === 'story' || t === 'tasks' || t === 'files' || t === 'chats' || t === 'video' || t === 'storyboard' ? t : 'overview');
+  const t = OLD_TABS[tab] || String(tab || '');
+  return TABS.has(t) ? t : 'overview';
 }
 
-/** `opts.step`: scroll the Plan tab to that plan step (project strip link, Overview step). */
-export async function openProject(pid, tab, opts = {}) {
-  if (opts.run) pickLeadRun(pid, opts.run);
+export async function openProject(pid, tab) {
+  P.toRun = tabKey(tab) === 'work';
   await openProjects({ id: pid, tab });
-  if (opts.step && P.tab === 'plan') focusLeadStep(opts.step);
 }
 
 export async function closeProjects() {
@@ -670,10 +672,11 @@ export async function closeProjects() {
   if (!modal) return;
   if (!(await _flushEdits())) return;
   _clearMainEdit();
-  P.editMain = false; P.editFile = null; P.keep = false;
+  P.editMain = false; P.editFile = null; P.inner = '';
   _fb?.destroy(); _fb = null;
   _escSync?.drop(); _escSync = null;
   liveWant('projects-window', false);
+  _watchWork(false);
   if (!closeToolWindow(modal)) modal.remove();
 }
 
@@ -728,7 +731,7 @@ function _renderNav() {
   const nav = $('.project-nav-items');
   if (!nav) return;
   const q = P.q.trim().toLowerCase();
-  const shown = _projects.filter(p => _projectMatches(p, q) && (q || statusOf(p) !== 'done') && p.nav.topic !== 'loose');
+  const shown = _projects.filter(p => _projectMatches(p, q) && (q || p.one_off || statusOf(p) !== 'done') && p.nav.topic !== 'loose');
   const item = (attrs, iconName, label, count, active, extra = '') => `<button type="button" class="todos-nav-item${active ? ' active' : ''}${extra}" ${attrs}>`
     + `${projectIcon(iconName, 13)}<span class="todos-nav-label">${_esc(label)}</span>`
     + (count != null ? `<span class="todos-nav-count">${count}</span>` : '') + '</button>';
@@ -742,7 +745,13 @@ function _renderNav() {
     return item(`data-id="${_esc(p.id)}" title="${_esc(p.name)}${n ? ` · ${n} chat${n === 1 ? '' : 's'}` : ''}"`, p.nav.topic ? 'idea' : 'project', p.name, n || null,
       P.view === 'project' && P.id === p.id);
   };
-  const groups = _navGroups(shown);
+  const once = shown.filter(p => p.one_off);
+  const lasting = shown.filter(p => !p.one_off);
+  let groups = _navGroups(lasting);
+  if (once.length) {
+    groups = [...(groups || (lasting.length ? [{ key: 'all', label: 'All projects', rows: lasting, total: lasting.length, depth: 0 }] : [])),
+      { key: 'once', label: 'One-off', rows: once, total: once.length, depth: 0 }];
+  }
   if (!groups) for (const p of shown) html += row(p);
   else {
     const folded = _navFolded();
@@ -801,7 +810,7 @@ async function _onNavClick(e) {
   if (_isPage(b.dataset.view)) { _showBoard(b.dataset.view); return; }
   if (!(await _flushEdits())) return;
   _clearMainEdit();
-  P.editMain = false; P.editFile = null; P.keep = false;
+  P.editMain = false; P.editFile = null; P.inner = '';
   if (b.dataset.id) {
     _setLanding('list');
     P.view = 'project'; P.id = b.dataset.id;
@@ -854,11 +863,14 @@ function _statusLine(p) {
     parts.push(p.delete_on ? `to the Trash on ${_day(p.delete_on)}` : 'kept until you delete it');
     return parts.join(' · ');
   }
-  return `Active ${_ago(p.last_activity) || _day(p.last_activity)}`;
+  const where = STATUS_WORDS[statusOf(p)] || '';
+  const priority = p.priority && p.priority !== 'none' ? `${p.priority[0].toUpperCase()}${p.priority.slice(1)} priority` : '';
+  if (!p.one_off) return [categoryLabel(p.category || ''), where, priority].filter(Boolean).join(' · ');
+  return `One-off · ${where}${p.archive_on ? ` · done, archived on ${_day(p.archive_on)}` : ''}`;
 }
 
 /** What a Log entry's actions need (logBits.js): its chat, the projects it can move to. */
-const _logCtx = () => ({ openChat: (sid) => _openChat({ id: sid }), projects: () => _projects.filter(x => !x.nav.topic).map(x => ({ id: x.id, name: x.name, hint: x.category || '' })) });
+const _logCtx = () => ({ openChat: (sid) => _openChat({ id: sid }), projects: () => _projects.filter(x => !x.nav.topic && !x.one_off).map(x => ({ id: x.id, name: x.name, hint: x.category || '' })) });
 
 function _renderMain() {
   _syncDataset();
@@ -892,54 +904,116 @@ function _renderMain() {
   const files = (p.files || []).length;
   const chats = (p.chats || []).filter(c => !c.trashed).length;
   const review = REVIEW_KINDS.has(p.kind);
-  if (P.tab === 'review' && !review || P.tab === 'story' && review) P.tab = 'overview';
+  const paged = _paged(p);
+  if (P.tab === 'review' && !review || P.tab === 'story' && review || !paged && P.tab === 'story') P.tab = 'overview';
   if (P.tab === 'video' && !p.videos) P.tab = 'overview';
   if (P.tab === 'storyboard' && !p.storyboards) P.tab = 'overview';
-  const steps = _sectionOn('steps') || !!P.leadActive;
-  if (!steps && (P.tab === 'plan' || P.tab === 'tasks')) P.tab = 'overview';
-  const on = (key) => P.tab === key && !P.keep;
+  const work = _hasWork();
+  if (!work && P.tab === 'work') P.tab = 'overview';
+  const on = (key) => P.tab === key && !P.inner;
   const tab = (key, label, n) => `<button type="button" class="lib-tab${on(key) ? ' active' : ''}" data-tab="${key}" role="tab" aria-selected="${on(key)}">${label}${n ? `<span class="memory-count project-tab-count">${n}</span>` : ''}</button>`;
   const tabFocus = !!document.activeElement?.closest?.('.project-tabs');
   main.innerHTML = `
-    <div class="todos-toolbar project-head">
+    <div class="todos-toolbar project-head project-page-head">
       <h5 class="todos-view-title project-title"></h5>
-      ${ro ? '' : `<button type="button" class="btn btn-primary btn-sm project-new-chat" data-act="new-chat" title="Start a chat in this project">${projectIcon('plus', 12)}<span>New chat</span></button>`}
-      <button type="button" class="todo-icon-btn" data-act="menu" title="More actions" aria-label="More actions">${projectIcon('more', 13)}</button>
+      <span class="project-status${p.expiring ? ' project-status-warn' : ''}"></span>
+      <span class="project-head-acts">
+        <button type="button" class="memory-toolbar-btn" data-act="settings" aria-pressed="${P.inner === 'settings'}">${drawIcon('settings', { size: 12 })}<span>Project settings</span></button>
+        ${ro ? '' : `<button type="button" class="btn btn-primary btn-sm project-new-chat" data-act="new-chat" title="Start a chat in this project">${projectIcon('plus', 12)}<span>New chat</span></button>`}
+      </span>
     </div>
-    <div class="project-status${p.expiring ? ' project-status-warn' : ''}"></div>
     ${ro ? `<div class="project-banner">${projectIcon('archive', 13)}<span>Archived: read-only. Restore it to work in it again.</span><button type="button" class="memory-toolbar-btn" data-act="restore">${projectIcon('restore', 12)}<span>Restore</span></button></div>` : ''}
-    <div class="lib-tabs project-tabs" role="tablist" aria-label="Project">${tab('overview', 'Overview')}${steps ? tab('plan', 'Plan') : ''}${review ? tab('review', 'Review') : ''}${tab('timeline', 'Timeline')}${review ? '' : tab('story', 'Story')}${p.videos ? tab('video', 'Video', p.videos) : ''}${p.storyboards ? tab('storyboard', 'Storyboard', p.storyboards) : ''}${steps ? tab('tasks', 'Tasks') : ''}${tab('files', 'Files', files)}${tab('chats', 'Chats', chats)}</div>
+    <div class="lib-tabs project-tabs" role="tablist" aria-label="Project">${tab('overview', 'Overview')}${work ? tab('work', 'Work', pageOf(p.id)?.counts.work) : ''}${review ? tab('review', 'Review') : ''}${tab('timeline', 'Timeline')}${review || !paged ? '' : tab('story', 'Story')}${p.videos ? tab('video', 'Video', p.videos) : ''}${p.storyboards ? tab('storyboard', 'Storyboard', p.storyboards) : ''}${tab('files', 'Files', files)}${tab('chats', 'Chats', chats)}</div>
     <div class="project-tab-body"></div>`;
   main.querySelector('.project-title').textContent = p.name;
   main.querySelector('.project-status').textContent = _statusLine(p);
-  main.dataset.drawn = `${p.id}|${P.tab}|${ro}|${!!P.keep}|${(p.sections || []).join()}`;
+  main.dataset.drawn = _drawnKey();
   enhanceTabStrip(main.querySelector('.project-tabs'), { label: 'Project' });
   if (tabFocus) main.querySelector('.project-tabs .lib-tab.active')?.focus({ preventScroll: true });
   const body = main.querySelector('.project-tab-body');
-  if (P.keep) _renderKeep(body);
+  const toRun = P.toRun;
+  P.toRun = false;
+  if (P.inner === 'keep') _renderKeep(body);
+  else if (P.inner) renderInner(body, P.inner, { ..._innerCtx(), part: P.part });
   else if (P.tab === 'files') _renderFiles(body);
   else if (P.tab === 'chats') _renderChats(body);
-  else if (P.tab === 'plan') _renderPlanTab(body);
   else if (P.tab === 'review') _renderReviewTab(body);
-  else if (P.tab === 'timeline') _renderTimelineTab(body);
+  else if (P.tab === 'timeline') mountLogTab(body, { pid: p.id, writable: !ro, paged, changed: _changedHere, logCtx: _logCtx() });
+  else if (P.tab === 'work') mountWork(body, { ..._pageCtx(), run: hasRun(p.kind) ? _runCtx() : null }, { toRun });
   else if (P.tab === 'story') {
     body.innerHTML = '<div class="project-story-tab"></div>';
     mountStory(body.firstElementChild, { pid: P.id, writable: !ro, ..._logCtx() });
   }
   else if (P.tab === 'video') _renderVideoTab(body);
   else if (P.tab === 'storyboard') _renderStoryboardTab(body);
-  else if (P.tab === 'tasks') _renderTasksTab(body);
-  else _renderOverview(body);
+  else mountOverview(body, _pageCtx());
 }
 
-function _renderTimelineTab(body) {
+const _paged = (p) => !p.one_off || !!p.spot;  // Goals, events and Story live on wiki pages
+const _drawnKey = () => [P.id, P.tab, !_writable(), P.inner, P.detail.sections.join(), _hasWork()].join('|');
+/** Work is there while its section is on or something in it is open, and always for a review or Restructure. */
+function _hasWork() {
+  const d = pageOf(P.id);
+  return _sectionOn('steps') || !!d && d.counts.work > 0 || hasRun(P.detail.kind);
+}
+
+/** What this window changed: the row, the page, the counts. */
+async function _changedHere() {
+  loadProjects();
+  await refreshOpenProject();
+}
+
+function _pageCtx() {
   const pid = P.id;
-  body.innerHTML = '<div class="project-timeline-tab"></div>';
-  const host = body.firstElementChild;
-  renderLoading(host, 'Loading the Timeline…');
-  import('../ui/widgets/timeline.js')
-    .then(m => { if (host.isConnected && P.id === pid) m.mountTimeline(host, { type: 'project', id: pid }); })
-    .catch((error) => { if (host.isConnected) renderError(host, { text: "Couldn't load the Timeline.", error, onRetry: () => _renderTimelineTab(body) }); });
+  return {
+    pid, writable: _writable(), detail: () => P.detail, hasWork: _hasWork, logCtx: _logCtx(),
+    openChat: (sid) => _openChat((P.detail.chats || []).find(c => c.id === sid) || { id: sid }),
+    openTab: (tab) => _setTab(tab), openSection: _openSection, openProject: (id) => openProject(id),
+    startGoal: (goal) => startGoalChat(pid, goal), editPlan: _editPlan, changed: _changedHere, gotPage: _syncWorkTab,
+    drawSummary: _drawSummary, drawGoal: _drawGoal,
+  };
+}
+
+function _innerCtx() {
+  return {
+    pid: P.id, writable: _writable(), detail: () => P.detail, openChat: (sid) => _openChat({ id: sid }), openProject: (id) => openProject(id),
+    projects: () => _projects.filter(p => p.id !== P.id).map(p => ({ id: p.id, name: p.name })), actions: () => _detailMenu().filter(a => !a.separator),
+    reload: async () => { await Promise.all([loadProjects(), _loadDetail({ render: false })]); _syncHead(); },
+  };
+}
+
+/** A section's editor; `steps` (Work) has none: it is switched on and shown. */
+async function _openSection(key, part = '') {
+  if (key === 'steps') { await turnOn(_innerCtx(), key); await _setTab('work'); return; }
+  await _openInner(key, part);
+}
+
+async function _openInner(key, part = '') {
+  if (!(await _flushEdits())) return;
+  _clearMainEdit();
+  P.editMain = false; P.editFile = null; P.inner = key;
+  P.part = part;
+  _renderMain();
+  P.part = '';
+  $('.project-main').scrollTop = 0;
+  _noteView();
+}
+
+async function _closeInner() {
+  P.inner = P.inner === 'keep' ? 'settings' : '';
+  await _loadDetail();
+  _noteView();
+  if (!P.inner) $('.project-page-head [data-act="settings"]')?.focus({ preventScroll: true });
+}
+
+function _syncWorkTab(d) {
+  const tab = $('.project-tabs [data-tab="work"]') || document.querySelector(`#${PANEL_ID} .lib-tab[data-tab="work"]`);
+  const n = d.counts.work;
+  const count = tab?.querySelector('.project-tab-count');
+  if (!tab !== !_hasWork()) { _renderMain(); return; }
+  if (tab && !count && n) { tab.insertAdjacentHTML('beforeend', `<span class="memory-count project-tab-count">${n}</span>`); return; }
+  if (count && !n) { count.remove(); return; }
+  if (count && count.textContent !== String(n)) count.textContent = String(n);
 }
 
 function _renderVideoTab(body) {
@@ -978,112 +1052,24 @@ async function _newVideo(p) {
   if (P.id === p.id && P.tab !== 'video') { await _loadDetail({ render: false }); await _setTab('video'); }
 }
 
-function _renderTasksTab(body) {
-  const pid = P.id;
-  body.innerHTML = '<div class="project-tasks-tab"></div>';
-  const host = body.firstElementChild;
-  renderLoading(host, 'Loading the tasks…');
-  import('../tasks/projectTasks.js')
-    .then(m => { if (host.isConnected && P.id === pid) m.mountProjectTasks(host, { id: pid, name: P.detail?.name || '' }); })
-    .catch((error) => { if (host.isConnected) renderError(host, { text: "Couldn't load the tasks.", error, onRetry: () => _renderTasksTab(body) }); });
-}
-
 function _renderReviewTab(body) {
-  body.innerHTML = '<div class="project-review-tab"><div class="lead-pane"></div></div>';
-  renderLead(body, { ..._leadCtx(), mode: 'review' });
-}
-
-function _renderOverview(body) {
-  const code = _sectionOn('code');
-  const codeHtml = `
-      <details class="project-code-fold"${P.codeFold ? ' open' : ''}${code ? '' : ' hidden'}>
-        <summary class="project-code-fold-head"><span class="project-field-label">Code</span><span class="project-muted project-code-fold-sub">Repository, where it lives, Claude Code, agent's work</span></summary>
-        <div class="project-code-slot"></div>
-      </details>`;
-  body.innerHTML = `
-    <div class="project-overview">
-      <div class="project-summary-slot"></div>
-      <div class="project-spot-slot"></div>
-      <div class="project-pulls-slot"></div>
-      ${code ? codeHtml : ''}
-      <div class="lead-pane"></div>
-      <details class="project-page-fold project-home-fold">
-        <summary class="project-page-fold-head"><span class="project-field-label">Project page</span><span class="project-muted">Goals, Log, Rules</span></summary>
-        <div class="project-page-slot"></div>
-      </details>
-      <div class="project-sections-slot"></div>
-      ${code ? '' : codeHtml}
-      <details class="project-page-fold project-links-fold"${P.linksFold ? ' open' : ''}>
-        <summary class="project-page-fold-head"><span class="project-field-label">Tags and links</span><span class="project-muted project-links-sub">${_esc(_linksSub())}</span></summary>
-        <div class="project-links-slot"></div>
-      </details>
-      <div class="project-review-slot"></div>
-      <div class="lead-handoff-slot"></div>
-    </div>`;
-  _drawSummary(body.querySelector('.project-summary-slot'));
-  _drawSpot(body.querySelector('.project-spot-slot'));
-  _drawPulls(body.querySelector('.project-pulls-slot'));
-  const codeFold = body.querySelector('.project-code-fold');
-  codeFold.addEventListener('toggle', () => { P.codeFold = codeFold.open; });
-  renderCode(body.querySelector('.project-code-slot'), { pid: P.id, writable: _writable() });
-  renderSections(body.querySelector('.project-sections-slot'), { pid: P.id, writable: _writable(),
-    onOn: (on) => { if (P.detail) P.detail.sections = on; codeFold.hidden = !on.includes('code'); _renderMain(); } });
-  const linksFold = body.querySelector('.project-links-fold');
-  const drawLinks = linksFold._draw = () => renderLinks(body.querySelector('.project-links-slot'), { pid: P.id, tags: P.detail?.nav?.tags || [],
-    projects: _projects.filter(p => p.id !== P.id).map(p => ({ id: p.id, name: p.name })), writable: _writable(),
-    open: (pid) => openProject(pid), onChange: (patch) => { if (patch?.tags && P.detail) P.detail.nav = { ...(P.detail.nav || {}), tags: patch.tags }; _syncLinksSub(body); loadProjects(); },
-    onLinks: (links) => { if (P.detail) P.detail.nav = { ...(P.detail.nav || {}), links: links.filter(l => l.kind === 'project') }; _syncLinksSub(body); } });
-  linksFold.addEventListener('toggle', () => { P.linksFold = linksFold.open; if (linksFold.open) drawLinks(); });
-  if (linksFold.open) drawLinks();
-  mountWeeklyReview(body.querySelector('.project-review-slot'), { pid: P.id, writable: _writable(), openChat: (sid) => _openChat({ id: sid }) });
-  const fold = body.querySelector('.project-home-fold');
-  fold._auto = _foldOpen();
-  fold.open = fold._auto;
-  fold.addEventListener('toggle', () => { if (fold.open !== fold._auto) P.pageFold = fold.open; fold._auto = fold.open; });
-  const slot = body.querySelector('.project-page-slot');
-  slot.dataset.key = JSON.stringify([P.detail?.state || null, !_writable()]);
-  _renderMainDoc(slot);
-  renderLead(body, { ..._leadCtx(), mode: 'overview' });
-}
-
-function _syncLinksSub(body) { const el = body.querySelector('.project-links-sub'); if (el) el.textContent = _linksSub(); }
-function _linksSub() {
-  const n = P.detail?.nav;
-  const tags = n?.tags || [];
-  const links = (n?.links || []).length;
-  const bits = [tags.length ? tags.map(t => `#${t}`).join(' ') : '', links ? `${links} linked project${links === 1 ? '' : 's'}` : ''].filter(Boolean);
-  return bits.join(' · ') || 'Tags, linked projects and entities';
+  body.innerHTML = '<div class="project-review-tab"></div>';
+  mountRun(body.firstElementChild, _runCtx(), 'review');
 }
 
 function _sectionOn(key) { return P.detail.sections.includes(key); }
 
-function _drawSpot(slot) {
-  if (!slot || !P.detail) return;
-  renderSpotBar(slot, { pid: P.id, detail: P.detail, writable: _writable(), onChange: async () => { await loadProjects(); await _loadDetail(); } });
-}
-function _drawPulls(slot) {
-  if (slot) renderPullProposals(slot, { pid: P.id, writable: _writable(), onChange: () => _loadDetail() });
-}
-
 function _drawSummary(slot) {
   if (!slot || !P.detail) return;
-  renderSummaryBlock(slot, { pid: P.id, project: P.detail, writable: _writable(), onChange: () => refreshOpenProject() });
-}
-
-function _renderPlanTab(body) {
-  body.innerHTML = `<div class="project-plan-tab"><div class="lead-pane"></div>
-    <section class="project-doc-section project-open-items" aria-label="Open items"><h6>Open items</h6><p class="project-muted">Tasks and questions written in this project's wiki pages.</p><div class="project-open-items-host"></div></section></div>`;
-  renderLead(body, { ..._leadCtx(), mode: 'plan' });
-  import('../vault/openItems.js').then((m) => m.renderOpenItems(body.querySelector('.project-open-items-host'), { project: P.id, compact: true }))
-    .catch(() => { /* view stays empty */ });
+  renderSummaryBlock(slot, { pid: P.id, project: P.detail, writable: _writable(), onChange: () => refreshOpenProject(), onData: drawPhotos });
 }
 
 let _planEdit = null;
 async function _editPlan(path) {
   if (!path) return;
   if (!isPlanPath(path)) { window.libraryModule?.openPage?.(path); return; }
-  if (P.tab !== 'plan') await _setTab('plan');
-  const tab = $('.project-plan-tab');
+  if (P.tab !== 'work' || P.inner) await _setTab('work');
+  const tab = $('.project-plan-edit');
   if (!tab) return;
   _flushPlanEdit();
   const slot = document.createElement('section');
@@ -1091,7 +1077,7 @@ async function _editPlan(path) {
   slot.setAttribute('aria-label', 'Plan text');
   const form = planTextEditor({ path, onClose: _closePlanEdit });
   slot.appendChild(form);
-  tab.prepend(slot);
+  tab.appendChild(slot);
   _planEdit = { slot, form };
   slot.scrollIntoView?.({ block: 'nearest' });
   _escSync?.();
@@ -1101,7 +1087,7 @@ function _closePlanEdit() {
   _planEdit?.slot?.remove();
   _planEdit = null;
   _escSync?.();
-  refreshLead();
+  refreshWork();
 }
 
 function _planEditOpen() { return !!_planEdit?.slot?.isConnected; }
@@ -1115,100 +1101,44 @@ function _flushPlanEdit() {
   open.slot.remove();
 }
 
-function _foldOpen() { return !!(P.editMain || (P.pageFold ?? !P.leadActive)); }
-
-function _syncFold() {
-  const fold = $('.project-home-fold');
-  if (!fold) return;
-  const want = _foldOpen();
-  fold._auto = want;
-  if (fold.open !== want) fold.open = want;
-}
-
-function _leadCtx() {
+function _runCtx() {
   return {
-    pid: P.id, writable: _writable(), goals: P.detail?.state?.goals || '', icon: projectIcon, toast: uiModule.showToast, err: _err,
+    pid: P.id, kind: P.detail.kind, writable: _writable(), icon: projectIcon, toast: uiModule.showToast, err: _err,
     openChat: async (sid) => {
       try { await sessionModule.selectSession(sid); _leaveForChat(); } catch (e) { _err(e, 'Not opened'); }
     },
-    onRun: (active) => { P.leadActive = !!active; _syncFold(); },
-    onPlan: (sum) => { P.planSummary = sum ? { ...sum, pid: P.id } : null; _drawPagePlan(); },
     openNote: (path) => _editPlan(path),
     openProject: (pid) => openProject(pid),
     board: () => openProjects({ view: 'board' }),
     archive: _archive,
-    openTab: async (tab) => { if (P.tab !== tab) await _setTab(tab); },
-    openPlanTab: async (n, opts = {}) => {
-      await _setTab('plan');
-      if (n) focusLeadStep(n, opts);
-    },
-    focusStep: (n) => {
-      const li = $(`.lead-step[data-step="${CSS.escape(String(n))}"]`);
-      if (!li) return;
-      li.scrollIntoView({ block: 'center', behavior: 'smooth' });
-      li.classList.add('lead-step-focus');
-      setTimeout(() => li.classList.remove('lead-step-focus'), 2400);
-    },
+    openTab: (tab) => { P.toRun = tab === 'work'; return _setTab(tab); },
   };
 }
 
-
-function _renderMainDoc(body) {
-  const p = P.detail;
-  const m = p.state || { goals: '', log: '', hash: '' };
-  const ro = !_writable();
-  if (P.editMain && !ro) {
+/** Goal card of the Overview, or its form. */
+function _drawGoal(body) {
+  if (!body) return;
+  const m = P.detail.state || {};
+  if (P.editMain && _writable()) {
     body.innerHTML = `
-      <div class="project-main-edit">
-        <label class="project-field-label" for="project-goals-input">Goals</label>
+      <section class="project-box project-main-edit">
+        <label class="project-field-label" for="project-goals-input">Goal</label>
         <textarea id="project-goals-input" class="styled-prompt-input project-textarea" rows="5" placeholder="What this project is for and what done looks like"></textarea>
         <div class="project-edit-error" role="alert" hidden></div>
         <div class="project-actions">
           <button type="button" class="memory-toolbar-btn" data-act="main-cancel">Cancel</button>
           <button type="button" class="memory-toolbar-btn project-primary" data-act="main-save">Save</button>
         </div>
-      </div>`;
+      </section>`;
     const goalsTa = body.querySelector('#project-goals-input');
     goalsTa.value = P._draftGoals ?? m.goals ?? '';
     goalsTa.addEventListener('input', () => { P._draftGoals = goalsTa.value; });
     setTimeout(() => body.querySelector('#project-goals-input')?.focus({ preventScroll: true }), 30);
     return;
   }
-  const section = (title, text, empty) => `<section class="project-doc-section"><h6>${title}</h6>`
-    + (String(text || '').trim() ? `<div class="project-md">${mdToHtml(wikiLinksToLabels(text))}</div>` : `<p class="project-muted">${empty}</p>`)
-    + '</section>';
-  body.innerHTML = `
-    <div class="project-doc">
-      <div class="project-doc-bar">
-        <span class="project-muted project-doc-meta"></span>
-        <span class="project-doc-actions">
-          ${ro ? '' : `<button type="button" class="memory-toolbar-btn" data-act="recap" title="Add what the project's latest chat did to its Log">${projectIcon('recap', 11)}<span>Update now</span></button>`}
-          ${m.path ? `<button type="button" class="memory-toolbar-btn" data-act="open-page" title="Open the project page in the wiki (rules, notes, history)">${projectIcon('wiki', 12)}<span>Open page</span></button>` : ''}
-          ${ro ? '' : `<button type="button" class="memory-toolbar-btn" data-act="main-edit">${projectIcon('edit', 12)}<span>Edit</span></button>`}
-        </span>
-      </div>
-      <div class="project-muted project-page-plan" hidden></div>
-      ${section('Goals', m.goals, ro ? 'No goals written.' : 'No goals yet. Edit to write them, or let a recap fill them from the first chat.')}
-      ${logSectionHtml(m, { writable: !ro, md: t => mdToHtml(wikiLinksToLabels(t)), showImages: P.logImages === P.id })}
-      ${section('Rules', m.rules, 'No rules. Rules here apply to this project\'s chats only; write them on the page (Open page).')}
-      ${m.preferences ? section('Preferences', m.preferences, '') : ''}
-    </div>`;
+  body.dataset.key = JSON.stringify([m, _writable()]);
+  body.innerHTML = goalHtml(m, _writable());
   renderMermaid(body);
-  _drawPagePlan();
-  body.querySelector('.project-doc-meta').textContent = [m.path, m.updated ? `saved ${_ago(m.updated)}` : ''].filter(Boolean).join(' · ');
-  wireLog(body, { pid: P.id, state: m, onAdded: () => _loadDetail(),
-    onLoadImages: () => { P.logImages = P.id; _renderMainDoc(body); } });
-}
-
-// The project page shows the live plan line (never copied into Goals / the Log)
-function _drawPagePlan() {
-  const el = $('.project-page-plan');
-  if (!el) return;
-  const p = P.planSummary?.pid === P.id ? P.planSummary : null;
-  el.hidden = !p;
-  if (!p) { el.innerHTML = ''; return; }
-  el.innerHTML = `<span>Plan${p.where && p.where !== 'lead' ? ` (${_esc(p.where)})` : ''}: ${_esc(p.title)} · ${p.done}/${p.total} done</span>`
-    + ` <button type="button" class="project-strip-link" data-act="plan-tab">${projectIcon('open', 11)}<span>Plan tab</span></button>`;
 }
 
 async function _saveMain() {
@@ -1223,8 +1153,9 @@ async function _saveMain() {
     P.detail.state = st;
     P.editMain = false;
     _clearMainEdit();
-    uiModule.showToast('Project page saved');
-    _renderMain();
+    uiModule.showToast('Goal saved');
+    _drawGoal($('.project-goal-slot'));
+    _escSync?.();
     return true;
   } catch (e) {
     _busyBtn(btn, null);
@@ -1276,7 +1207,8 @@ async function _recapNow() {
   } catch (e) {
     _err(e, 'Not updated');
   }
-  _renderMain();
+  if (btn) { btn.disabled = false; btn.querySelector('span').textContent = 'Update now'; }
+  refreshLog();
 }
 
 function _openProjectPage() {
@@ -1294,7 +1226,7 @@ function _renderFiles(body) {
   const pid = P.id;
   _fb = createFileBrowser(body, {
     projectId: pid,
-    isOpen: () => _panelOpen() && P.id === pid && P.tab === 'files' && !P.editFile && !P.keep,
+    isOpen: () => _panelOpen() && P.id === pid && P.tab === 'files' && !P.editFile && !P.inner,
     escSync: () => _escSync?.(),
     badge: (e) => (e.path === 'PROJECT.md' ? ' <span class="project-badge">workspace notes</span>' : ''),
     extraMenu: (items, one, { readOnly }) => (one && one.kind !== 'folder' ? _fileExtras(one, readOnly) : []),
@@ -1430,20 +1362,24 @@ async function _closeFileEditor() {
 
 // Inner views Escape leaves first
 function _innerView() {
-  return P.view === 'project' && !!(P.keep || P.editMain || P.editFile || _filesInner() || _planEditOpen());
+  return P.view === 'project' && !!(P.inner || P.editMain || P.editFile || _filesInner() || _planEditOpen());
 }
 
 // Files tab browser: preview, multi-selection, find (Escape leaves them first)
-function _filesInner() { return P.tab === 'files' && !P.editFile && !P.keep && !!_fb?.hasInner(); }
+function _filesInner() { return P.tab === 'files' && !P.editFile && !P.inner && !!_fb?.hasInner(); }
 
 async function _leaveInnerView() {
   if (_filesInner()) { _fb.leaveInner(); _escSync?.(); return; }
   if (_planEditOpen()) { _planEdit.form.requestClose(); return; }
-  if (P.keep) P.keep = false;
-  else if (P.editFile) { await _closeFileEditor(); _escSync?.(); return; }
+  if (P.inner) { await _closeInner(); _escSync?.(); return; }
+  if (P.editFile) { await _closeFileEditor(); _escSync?.(); return; }
   else if (P.editMain) {
     if (!(await _flushEdits())) { _escSync?.(); return; }
     P.editMain = false; _clearMainEdit();
+    _drawGoal($('.project-goal-slot'));
+    _escSync?.();
+    $('.project-goal-slot [data-act="main-edit"]')?.focus();
+    return;
   }
   _renderMain();
 }
@@ -1517,32 +1453,16 @@ function _renderChats(body) {
       action: ro ? null : { label: 'New chat', onClick: () => { newChatInProject(P.id); _leaveForChat(); } } });
     return;
   }
-  const role = _chatRoles(P.id);
   const cur = _currentSid();
   list.innerHTML = chats.map(c => `
     <div class="memory-item project-row project-chat" role="listitem" tabindex="0" data-sid="${_esc(c.id)}"${c.id === cur ? ' aria-current="true"' : ''}>
       <span class="project-row-icon">${projectIcon('chat', 13)}</span>
       <span class="project-row-main">
-        <span class="memory-item-title">${_esc(c.name)}${role(c.id)}${c.archived ? ' <span class="project-badge">archived</span>' : ''}<span class="project-badge project-chat-open">open</span></span>
+        <span class="memory-item-title">${_esc(c.name)}${c.archived ? ' <span class="project-badge">archived</span>' : ''}<span class="project-badge project-chat-open">open</span></span>
         <span class="memory-item-meta project-muted">${c.message_count} message${c.message_count === 1 ? '' : 's'}${c.last_message_at ? ' · ' + _esc(_ago(c.last_message_at)) : ''}</span>
       </span>
       ${ro ? '' : `<button type="button" class="todo-icon-btn" data-act="chat-leave" title="Take this chat out of the project" aria-label="Take ${_esc(c.name)} out of the project">${projectIcon('leave', 13)}</button>`}
     </div>`).join('');
-}
-
-function _chatRoles(pid) {
-  const lead = _projects.find(p => p.id === pid)?.lead;
-  if (!lead) return () => '';
-  const ws = new Map((lead.workers || []).map(w => [w.session_id, w]));
-  const leads = new Map(_leadsOf(lead).map(l => [l.session_id, l]));
-  return (sid) => {
-    const l = leads.get(sid);
-    if (l) {
-      return ` <span class="project-badge project-role-badge${l.status === 'active' ? ' project-role-live' : ''}">${l.status === 'active' ? 'Lead' : `Lead · ${_esc(RUN_BADGE[l.status] || l.status)}`}</span>`;
-    }
-    const w = ws.get(sid);
-    return w ? ` <span class="project-badge project-role-badge"><span class="project-worker-dot" data-state="${_esc(w.status)}" aria-hidden="true"></span>${_esc(w.label)} · ${_esc(workerWord(w.status))}</span>` : '';
-  };
 }
 
 function _chatMenu(sid) {
@@ -1644,7 +1564,7 @@ async function _setTab(tab) {
   if (!(await _flushEdits())) return;
   _clearMainEdit();
   P.tab = tab;
-  P.editMain = false; P.editFile = null; P.keep = false;
+  P.editMain = false; P.editFile = null; P.inner = '';
   _renderMain();
   _noteView();
 }
@@ -1654,7 +1574,7 @@ function _viewState() {
   if (P.view !== 'project') return { page: P.view };
   if (!P.id) return null;
   const files = P.tab === 'files';
-  return { id: P.id, tab: P.tab, folder: files ? P.folder || '' : '', file: files && P.editFile ? P.editFile.path : '' };
+  return { id: P.id, tab: P.tab, inner: P.inner === 'keep' ? 'settings' : P.inner, folder: files ? P.folder || '' : '', file: files && P.editFile ? P.editFile.path : '' };
 }
 function _noteView() {
   const s = _viewState();
@@ -1665,9 +1585,9 @@ registerView('projects', async (state) => {
   if (!s || !_panel()) return false;
   if (!(await _flushEdits())) return false;
   _clearMainEdit();
-  P.editMain = false; P.editFile = null; P.keep = false;
+  P.editMain = false; P.editFile = null; P.inner = '';
   if (s.page) { P.view = s.page; _renderNav(); _renderMain(); return true; }
-  P.view = 'project'; P.id = s.id; P.tab = tabKey(s.tab);
+  P.view = 'project'; P.id = s.id; P.tab = tabKey(s.tab); P.inner = INNER.includes(s.inner) ? s.inner : '';
   _renderNav();
   if (P.detail?.id !== s.id) await _loadDetail({ render: false });
   if (P.id !== s.id) return false;
@@ -1691,6 +1611,7 @@ function _detailMenu() {
   }
   return [
     { label: 'Rename', icon: projectIcon('rename'), action: () => _rename(p) },
+    ...(p.one_off ? [{ label: 'Keep as project', icon: projectIcon('project'), action: () => _keepAsProject(p) }] : []),
     { label: 'Keep how long…', icon: projectIcon('clock'), action: _openKeep },
     { label: 'New video', icon: projectIcon('video'), action: () => _newVideo(p) },
     { label: 'New storyboard', icon: projectIcon('storyboard'), action: () => _newStoryboard(p) },
@@ -1699,11 +1620,6 @@ function _detailMenu() {
     { label: 'Archive…', icon: projectIcon('archive'), action: () => _archive(p) },
     { label: 'Move to Trash', icon: projectIcon('trash'), danger: true, action: () => _delete(p) },
   ];
-}
-
-function _openMenu(anchor, items) {
-  const r = anchor.getBoundingClientRect();
-  openContextMenu(items, { x: r.left, y: r.bottom + 4, returnFocus: anchor });
 }
 
 async function _onMainClick(e) {
@@ -1720,13 +1636,13 @@ async function _onMainClick(e) {
   switch (act) {
     case 'new-chat': newChatInProject(P.id); _leaveForChat(); break;
     case 'add-chat': _addChat(); break;
-    case 'menu': _openMenu(btn, _detailMenu()); break;
+    case 'settings': if (P.inner === 'settings') _closeInner(); else _openInner('settings'); break;
+    case 'inner-back': _closeInner(); break;
     case 'restore': if (p) _restore(p); break;
     case 'recap': _recapNow(); break;
     case 'open-page': _openProjectPage(); break;
-    case 'plan-tab': _setTab('plan'); break;
-    case 'main-edit': P.editMain = true; _clearMainEdit(); P._editBaseHash = P.detail?.state?.hash || ''; _renderMain(); break;
-    case 'main-cancel': P.editMain = false; _clearMainEdit(); _renderMain(); break;
+    case 'main-edit': P.editMain = true; _clearMainEdit(); P._editBaseHash = P.detail?.state?.hash || ''; _drawGoal($('.project-goal-slot')); _escSync?.(); break;
+    case 'main-cancel': P.editMain = false; _clearMainEdit(); _drawGoal($('.project-goal-slot')); _escSync?.(); break;
     case 'main-save': _saveMain(); break;
     case 'main-reload': P.editMain = false; _clearMainEdit(); await _loadDetail(); break;
     case 'main-overwrite': _overwriteMain(); break;
@@ -1734,14 +1650,14 @@ async function _onMainClick(e) {
     case 'file-save': _saveText(); break;
     case 'file-preview': P.editFile.preview = !P.editFile.preview; _renderMain(); break;
     case 'chat-leave': if (row) leaveProject(row.dataset.sid); break;
-    case 'keep-cancel': P.keep = false; _renderMain(); break;
+    case 'keep-cancel': _closeInner(); break;
     case 'keep-save': _saveKeep(); break;
     default: break;
   }
 }
 
 // Outside changes show at once: project pings (live.js, server src/projects/events.py) refetch the window and the
-// chat list; a chat the list never saw (a lead's new worker) reloads the chat list; while the stream is down, a
+// chat list; a chat the list never saw (started elsewhere) reloads the chat list; while the stream is down, a
 // slow poll (live.FALLBACK_MS) while shown.
 const REFRESH_MS = FALLBACK_MS;
 let _seenSids = null;
@@ -1779,19 +1695,20 @@ function _typingInWindow() {
 export async function refreshOpenProject() {
   if (!_panelOpen() || P.view !== 'project' || !P.id) return;
   _lastSoft = Date.now();
-  if (P.tab === 'overview' || P.tab === 'plan' || P.tab === 'review') refreshLead();
+  if (P.tab === 'review' && !P.inner) refreshRun();
+  if (!P.inner) { if (overviewShown()) refreshOverview(); else if (workShown()) refreshWork(); else if (logShown()) refreshLog(); }
   if (P.editMain) _checkEditBase();
-  if (P.editFile || P.editMain || P.keep) return;
+  if (P.editFile || P.editMain || P.inner) return;
   const pid = P.id;
   let d;
   try { d = await _api('GET', `/${encodeURIComponent(pid)}`); } catch (_) { return; }
-  if (P.id !== pid || P.editFile || P.editMain || P.keep) return;
+  if (P.id !== pid || P.editFile || P.editMain || P.inner) return;
   const old = P.detail || null;
   if (JSON.stringify(d) === JSON.stringify(old)) return;
   P.detail = d;
   const inFind = P.tab === 'files' && document.activeElement?.matches?.('.ws-find-q');
-  if ((_typingInWindow() && !inFind) || _selectingInWindow()) { _pendingDraw = _pendingDraw || old || true; return; }
-  if (_softUpdate(old)) return;
+  if ((_typingInWindow() && !inFind) || _selectingInWindow()) { _pendingDraw = true; return; }
+  if (_softUpdate()) return;
   const scroll = $('.project-main')?.scrollTop || 0;
   _renderMain();
   const main = $('.project-main');
@@ -1803,13 +1720,26 @@ function _selectingInWindow() {
   return !!sel && !sel.isCollapsed && sel.rangeCount > 0 && !!_panel()?.contains(sel.getRangeAt(0).commonAncestorContainer);
 }
 
-// Same project, tab and mode on screen: refresh the head, tab counts and project page in place; the lead section
-// (lead.js) updates itself section by section, so nothing flashes or loses its folds.
-function _softUpdate(before = null) {
+// Same project, tab and mode on screen: refresh the head, tab counts and project page in place; the run's card
+// (run.js) updates itself section by section, so nothing flashes or loses its folds.
+function _softUpdate() {
   const main = $('.project-main');
   const p = P.detail;
-  if (!main || !p || main.dataset.drawn !== `${p.id}|${P.tab}|${!_writable()}|${!!P.keep}|${(p.sections || []).join()}`) return false;
-  if (P.tab !== 'overview' && P.tab !== 'plan' && P.tab !== 'review' && !(P.tab === 'files' && !P.editFile)) return false;
+  if (!main || !p || main.dataset.drawn !== _drawnKey()) return false;
+  if (!['overview', 'work', 'timeline', 'review'].includes(P.tab) && !(P.tab === 'files' && !P.editFile)) return false;
+  if (!_syncHead()) return false;
+  const sum = main.querySelector('.project-summary-slot');
+  if (sum) { if (sum.dataset.key !== summaryKey(p, _writable())) _drawSummary(sum); else refreshGlance(sum); }
+  const goal = main.querySelector('.project-goal-slot');
+  if (goal && goal.dataset.key !== JSON.stringify([p.state || {}, _writable()])) _drawGoal(goal);
+  return true;
+}
+
+/** Title, state and counts as they are now; false = the tab row needs drawing again. */
+function _syncHead() {
+  const main = $('.project-main');
+  const p = P.detail;
+  if (!main || !p) return true;
   const set = (el, text) => { if (el && el.textContent !== text) el.textContent = text; };
   set(main.querySelector('.project-title'), p.name);
   set(main.querySelector('.project-status'), _statusLine(p));
@@ -1819,30 +1749,14 @@ function _softUpdate(before = null) {
     if (!count !== !n) return false;
     if (count) set(count, String(n));
   }
-  if (P.tab === 'files') return true;
-  const sum = main.querySelector('.project-summary-slot');
-  if (sum && !sum._editing && sum.dataset.key !== JSON.stringify([p.code_summary?.summary || {}, _writable()])) _drawSummary(sum);
-  const spot = main.querySelector('.project-spot-slot');
-  if (spot && !spot.contains(document.activeElement) && spot.dataset.key !== spotKey(p, _writable())) _drawSpot(spot);
-  const links = main.querySelector('.project-links-fold');
-  if (links && before && JSON.stringify(before.nav || null) !== JSON.stringify(p.nav || null)) {
-    _syncLinksSub(main);
-    if (links.open) links._draw?.();
-  }
-  const slot = main.querySelector('.project-page-slot');
-  if (slot) {
-    const key = JSON.stringify([p.state || null, !_writable()]);
-    if (slot.dataset.key !== key) { slot.dataset.key = key; _renderMainDoc(slot); }
-  }
   return true;
 }
 
 let _pendingDraw = false;
 function _drawPending(released = false) {
-  if (!_pendingDraw || (!released && pressing()) || _typingInWindow() || _selectingInWindow() || !_panelOpen() || P.editFile || P.editMain || P.keep) return;
-  const old = _pendingDraw === true ? null : _pendingDraw;
+  if (!_pendingDraw || (!released && pressing()) || _typingInWindow() || _selectingInWindow() || !_panelOpen() || P.editFile || P.editMain || P.inner) return;
   _pendingDraw = false;
-  if (!_softUpdate(old)) _renderMain();
+  if (!_softUpdate()) _renderMain();
 }
 document.addEventListener('focusout', () => { if (_pendingDraw) setTimeout(() => _drawPending(), 0); });
 document.addEventListener('selectionchange', () => { if (_pendingDraw && !_selectingInWindow()) _drawPending(); });
@@ -1868,7 +1782,6 @@ onPing((ping) => {
   if (ping.has('sections')) forgetSections(ping.project_id);
   if (_panelOpen() && P.view === 'project' && (!ping.project_id || ping.project_id === P.id)) {
     _pingWindow();
-    if (P.tab === 'overview' && ping.has('project')) _drawPulls($('.project-pulls-slot'));
   }
   if (_panelOpen() && P.view === 'board' && !ping.only('plan')) _pingBoard(ping.has('code') ? ping.project_id : '');
   if (_panelOpen() && _isPage(P.view) && !ping.only('plan')) _pingPage();
@@ -1876,6 +1789,17 @@ onPing((ping) => {
   if (!ping.only('plan')) _pingProjects();
 });
 
+const WORK_MS = 15000;
+let _workOff = null;
+function _redrawWork() { if (overviewShown()) refreshOverview(); else if (workShown()) refreshWork(); else if (P.tab === 'review') refreshRun(); }
+function _watchWork(on) {
+  if (!on) { _workOff?.(); _workOff = null; return; }
+  if (_workOff) return;
+  const isOpen = () => !document.hidden && _panelOpen() && P.view === 'project' && !P.inner;
+  const off = liveWatch(['chats', 'tasks', 'status'], _redrawWork, { isOpen, root: _panel, ms: 800 });
+  const timer = setInterval(() => { if (isOpen() && pageOf(P.id)?.running.length) _redrawWork(); }, WORK_MS);
+  _workOff = () => { off(); clearInterval(timer); };
+}
 window.addEventListener('outis:chat-busy-change', (e) => {
   if (e?.detail?.active || liveConnected()) return;
   setTimeout(() => { loadProjects(); refreshOpenProject(); }, 1200);
@@ -1885,6 +1809,10 @@ _scheduleRefresh();
 
 
 window.addEventListener('outis:projects-changed', () => { loadProjects(); });
+window.addEventListener('gallery-albums-changed', () => {
+  const sum = document.querySelector('#project-panel .project-summary-slot');
+  if (sum) refreshGlance(sum);
+});
 window.addEventListener('outis:project-file-saved', (e) => {
   if (e?.detail?.projectId && P.id === e.detail.projectId && _panelOpen()) _loadDetail();
 });

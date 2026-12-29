@@ -1,0 +1,1190 @@
+{
+ "name": "Building construction",
+ "kind": "object",
+ "colours": {
+  "concrete": "#b9c0ca",
+  "inside": "#5b6675",
+  "brick": "#e8703a",
+  "glass": "#bfe3ff",
+  "crane": "#ffd23f",
+  "steel": "#e8443a",
+  "hook": "#6b7584",
+  "line": "#474d57"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0,
+    0
+   ],
+   "shapes": [
+    {
+     "shape": "rect",
+     "x": -93.5,
+     "y": -72,
+     "w": 125.0,
+     "h": 72,
+     "r": 1.5,
+     "fill": "$concrete"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -93.5,
+       -108
+      ],
+      [
+       -44.5,
+       -108
+      ],
+      [
+       -44.5,
+       -66
+      ],
+      [
+       -93.5,
+       -66
+      ]
+     ],
+     "fill": "$concrete",
+     "smooth": false,
+     "holes": [
+      [
+       [
+        -82.5,
+        -100
+       ],
+       [
+        -55.5,
+        -100
+       ],
+       [
+        -55.5,
+        -72
+       ],
+       [
+        -82.5,
+        -72
+       ]
+      ]
+     ]
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -93.5,
+       -123
+      ],
+      [
+       -82.5,
+       -123
+      ],
+      [
+       -82.5,
+       -104
+      ],
+      [
+       -93.5,
+       -104
+      ]
+     ],
+     "fill": "$concrete",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -55.5,
+       -123
+      ],
+      [
+       -44.5,
+       -123
+      ],
+      [
+       -44.5,
+       -104
+      ],
+      [
+       -55.5,
+       -104
+      ]
+     ],
+     "fill": "$concrete",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -93.5,
+       -72
+      ],
+      [
+       31.5,
+       -72
+      ],
+      [
+       31.5,
+       -55.91
+      ],
+      [
+       -22.0,
+       0.0
+      ],
+      [
+       -93.5,
+       0
+      ]
+     ],
+     "fill": "$concrete",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       31.5,
+       -55.91
+      ],
+      [
+       31.5,
+       0
+      ],
+      [
+       -22.0,
+       0.0
+      ]
+     ],
+     "fill": "$concrete.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -82.5,
+       -28
+      ],
+      [
+       -55.5,
+       -28
+      ],
+      [
+       -55.5,
+       0
+      ],
+      [
+       -82.5,
+       0
+      ]
+     ],
+     "fill": "$inside",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -82.5,
+       -28
+      ],
+      [
+       -55.5,
+       -28
+      ],
+      [
+       -55.5,
+       0
+      ],
+      [
+       -82.5,
+       0
+      ]
+     ],
+     "fill": "$brick",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -75.5,
+       -22
+      ],
+      [
+       -62.5,
+       -22
+      ],
+      [
+       -62.5,
+       -9
+      ],
+      [
+       -75.5,
+       -9
+      ]
+     ],
+     "fill": "$glass",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -44.5,
+       -28
+      ],
+      [
+       -17.5,
+       -28
+      ],
+      [
+       -17.5,
+       0
+      ],
+      [
+       -44.5,
+       0
+      ]
+     ],
+     "fill": "$inside",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -6.5,
+       -28
+      ],
+      [
+       20.5,
+       -28
+      ],
+      [
+       20.5,
+       0
+      ],
+      [
+       -6.5,
+       0
+      ]
+     ],
+     "fill": "$inside",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -6.5,
+       -16.2
+      ],
+      [
+       -6.5,
+       -28
+      ],
+      [
+       4.79,
+       -28.0
+      ]
+     ],
+     "fill": "$brick",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -6.5,
+       -16.2
+      ],
+      [
+       4.79,
+       -28.0
+      ],
+      [
+       20.5,
+       -28
+      ],
+      [
+       20.5,
+       0
+      ],
+      [
+       -6.5,
+       0
+      ]
+     ],
+     "fill": "$brick.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       0.5,
+       -22
+      ],
+      [
+       13.5,
+       -22
+      ],
+      [
+       13.5,
+       -9
+      ],
+      [
+       0.5,
+       -9
+      ]
+     ],
+     "fill": "$glass",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -82.5,
+       -64
+      ],
+      [
+       -55.5,
+       -64
+      ],
+      [
+       -55.5,
+       -36
+      ],
+      [
+       -82.5,
+       -36
+      ]
+     ],
+     "fill": "$inside",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -82.5,
+       -36
+      ],
+      [
+       -82.5,
+       -64
+      ],
+      [
+       -73.5,
+       -64.0
+      ],
+      [
+       -73.5,
+       -55.76470588235294
+      ],
+      [
+       -64.5,
+       -55.76470588235294
+      ],
+      [
+       -64.5,
+       -47.529411764705884
+      ],
+      [
+       -55.5,
+       -47.529411764705884
+      ],
+      [
+       -55.5,
+       -36
+      ]
+     ],
+     "fill": "$brick",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -44.5,
+       -64
+      ],
+      [
+       -17.5,
+       -64
+      ],
+      [
+       -17.5,
+       -36
+      ],
+      [
+       -44.5,
+       -36
+      ]
+     ],
+     "fill": "$inside",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -6.5,
+       -64
+      ],
+      [
+       20.5,
+       -64
+      ],
+      [
+       20.5,
+       -36
+      ],
+      [
+       -6.5,
+       -36
+      ]
+     ],
+     "fill": "$inside",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  },
+  {
+   "id": "mast",
+   "joint": [
+    62,
+    0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       53,
+       -164
+      ],
+      [
+       71,
+       -164
+      ],
+      [
+       71,
+       -4
+      ],
+      [
+       53,
+       -4
+      ]
+     ],
+     "fill": "$crane",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       45,
+       0
+      ],
+      [
+       49,
+       -12
+      ],
+      [
+       75,
+       -12
+      ],
+      [
+       79,
+       0
+      ]
+     ],
+     "fill": "$concrete",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       54,
+       -14
+      ],
+      [
+       54,
+       -27.5
+      ],
+      [
+       65,
+       -20.75
+      ]
+     ],
+     "fill": "$crane.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       70,
+       -32.5
+      ],
+      [
+       70,
+       -46.0
+      ],
+      [
+       59,
+       -39.25
+      ]
+     ],
+     "fill": "$crane.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       54,
+       -51.0
+      ],
+      [
+       54,
+       -64.5
+      ],
+      [
+       65,
+       -57.75
+      ]
+     ],
+     "fill": "$crane.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       70,
+       -69.5
+      ],
+      [
+       70,
+       -83.0
+      ],
+      [
+       59,
+       -76.25
+      ]
+     ],
+     "fill": "$crane.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       54,
+       -88.0
+      ],
+      [
+       54,
+       -101.5
+      ],
+      [
+       65,
+       -94.75
+      ]
+     ],
+     "fill": "$crane.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       70,
+       -106.5
+      ],
+      [
+       70,
+       -120.0
+      ],
+      [
+       59,
+       -113.25
+      ]
+     ],
+     "fill": "$crane.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       54,
+       -125.0
+      ],
+      [
+       54,
+       -138.5
+      ],
+      [
+       65,
+       -131.75
+      ]
+     ],
+     "fill": "$crane.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       70,
+       -143.5
+      ],
+      [
+       70,
+       -157.0
+      ],
+      [
+       59,
+       -150.25
+      ]
+     ],
+     "fill": "$crane.shade",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": -2
+  },
+  {
+   "id": "jib",
+   "joint": [
+    62,
+    -162
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -92,
+       -162
+      ],
+      [
+       -92,
+       -170
+      ],
+      [
+       54,
+       -175
+      ],
+      [
+       58,
+       -198
+      ],
+      [
+       66,
+       -198
+      ],
+      [
+       70,
+       -175
+      ],
+      [
+       112,
+       -172
+      ],
+      [
+       112,
+       -162
+      ]
+     ],
+     "fill": "$crane",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -88.0,
+       -163
+      ],
+      [
+       -76.77777777777777,
+       -163
+      ],
+      [
+       -82.38888888888889,
+       -168.2
+      ]
+     ],
+     "fill": "$crane.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -73.77777777777777,
+       -163
+      ],
+      [
+       -62.55555555555555,
+       -163
+      ],
+      [
+       -68.16666666666666,
+       -168.57777777777778
+      ]
+     ],
+     "fill": "$crane.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -59.55555555555556,
+       -163
+      ],
+      [
+       -48.333333333333336,
+       -163
+      ],
+      [
+       -53.94444444444444,
+       -168.95555555555555
+      ]
+     ],
+     "fill": "$crane.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -45.333333333333336,
+       -163
+      ],
+      [
+       -34.111111111111114,
+       -163
+      ],
+      [
+       -39.72222222222223,
+       -169.33333333333334
+      ]
+     ],
+     "fill": "$crane.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -31.111111111111114,
+       -163
+      ],
+      [
+       -19.888888888888893,
+       -163
+      ],
+      [
+       -25.500000000000004,
+       -169.7111111111111
+      ]
+     ],
+     "fill": "$crane.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -16.888888888888886,
+       -163
+      ],
+      [
+       -5.666666666666664,
+       -163
+      ],
+      [
+       -11.277777777777775,
+       -170.0888888888889
+      ]
+     ],
+     "fill": "$crane.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -2.6666666666666714,
+       -163
+      ],
+      [
+       8.55555555555555,
+       -163
+      ],
+      [
+       2.9444444444444393,
+       -170.46666666666667
+      ]
+     ],
+     "fill": "$crane.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       11.555555555555543,
+       -163
+      ],
+      [
+       22.777777777777764,
+       -163
+      ],
+      [
+       17.166666666666654,
+       -170.84444444444443
+      ]
+     ],
+     "fill": "$crane.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       25.77777777777777,
+       -163
+      ],
+      [
+       36.99999999999999,
+       -163
+      ],
+      [
+       31.388888888888886,
+       -171.22222222222223
+      ]
+     ],
+     "fill": "$crane.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       94,
+       -172
+      ],
+      [
+       112,
+       -172
+      ],
+      [
+       112,
+       -147
+      ],
+      [
+       94,
+       -147
+      ]
+     ],
+     "fill": "$concrete",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       112,
+       -164
+      ],
+      [
+       112,
+       -147
+      ],
+      [
+       98,
+       -147
+      ]
+     ],
+     "fill": "$concrete.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       38,
+       -164
+      ],
+      [
+       64,
+       -164
+      ],
+      [
+       64,
+       -140
+      ],
+      [
+       44,
+       -140
+      ],
+      [
+       38,
+       -149
+      ]
+     ],
+     "fill": "$crane",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       41.5,
+       -159
+      ],
+      [
+       52,
+       -159
+      ],
+      [
+       52,
+       -149
+      ],
+      [
+       41.5,
+       -149
+      ]
+     ],
+     "fill": "$glass",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "mast",
+   "z": 1
+  },
+  {
+   "id": "prop",
+   "joint": [
+    0,
+    -162
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -28,
+       -117
+      ],
+      [
+       28,
+       -117
+      ],
+      [
+       28,
+       -106
+      ],
+      [
+       -28,
+       -106
+      ]
+     ],
+     "fill": "$steel",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       28,
+       -116
+      ],
+      [
+       28,
+       -106
+      ],
+      [
+       -4,
+       -106
+      ]
+     ],
+     "fill": "$steel.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -5,
+       -134
+      ],
+      [
+       5,
+       -134
+      ],
+      [
+       5,
+       -115
+      ],
+      [
+       -5,
+       -115
+      ]
+     ],
+     "fill": "$hook",
+     "smooth": false
+    }
+   ],
+   "parent": "jib",
+   "std": "prop",
+   "z": 4
+  },
+  {
+   "id": "cable",
+   "joint": [
+    0,
+    -132
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -2.6,
+       -163
+      ],
+      [
+       2.6,
+       -163
+      ],
+      [
+       2.6,
+       -132
+      ],
+      [
+       -2.6,
+       -132
+      ]
+     ],
+     "fill": "$hook",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "prop",
+   "z": -1
+  }
+ ],
+ "units": 2,
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "simple",
+  "id": "building_construction",
+  "name": "building construction",
+  "emoji": "1F3D7 FE0F",
+  "group": "travel_places",
+  "subgroup": "place-building",
+  "tier": 2,
+  "kind": "place",
+  "template": "object_rigid",
+  "drawn": "side",
+  "main": "concrete",
+  "tags": [
+   "construction",
+   "building",
+   "building site",
+   "crane",
+   "tower crane",
+   "scaffold",
+   "concrete",
+   "city"
+  ],
+  "aliases": [
+   "construction site",
+   "building site",
+   "tower crane"
+  ],
+  "size_cm": {
+   "h": 2000,
+   "w": 2080.0
+  }
+ },
+ "states": {
+  "lowered": {
+   "prop": {
+    "y": 0.343434
+   },
+   "cable": {
+    "scale_y": 2.133
+   }
+  },
+  "raised": {
+   "prop": {
+    "y": -0.121212
+   },
+   "cable": {
+    "scale_y": 0.6
+   }
+  }
+ },
+ "views": {
+  "side": {}
+ },
+ "description": "Simple building construction, side (a crisp cut-card frame with one straight shade cut and triangles on the crane): an unfinished grey concrete frame with some brick walls in, a yellow tower crane beside it holding a red steel beam on its hook; large scenery (no motion of its own); states lowered (the beam set down on the roof slab) / raised (up under the boom)."
+}

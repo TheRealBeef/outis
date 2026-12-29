@@ -584,13 +584,13 @@ async def run_teacher_inline(
 
     from src.agent.loop import stream_agent_loop
     from src.agent.stream_events import Answer, iter_events
-    from src.models.llm_core import cache_affinity
+    from src.models.conversation import key_for, own_conversation
     captured_tool_events: List[Dict[str, Any]] = []
     answer = Answer()
     captured_metrics: Dict[str, Any] = {}
     captured_decision: Dict[str, Any] = {}
 
-    async with cache_affinity(f"teacher:{session_id or 'none'}"), aclosing(stream_agent_loop(
+    async with own_conversation(key_for(session_id, "teacher"), chat_waits=True), aclosing(stream_agent_loop(
         endpoint_url=teacher_url,
         model=teacher_model,
         messages=teacher_messages,

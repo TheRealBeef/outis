@@ -197,7 +197,8 @@ def project_of_rel(owner, rel: str) -> Optional[str]:
         return None
     from src.vault import store as vs
     want = str(rel or "").replace("\\", "/").strip("/")
-    rels = {p["id"]: project_rel(p.get("name") or "", owner=owner, pid=p["id"]) for p in rows if p.get("id")}
+    rels = {p["id"]: project_rel(p.get("name") or "", owner=owner, pid=p["id"]) for p in rows
+            if p.get("id") and (p.get("spot") or not p.get("one_off"))}
     try:
         hit = vs.pick_case(list(rels.values()), want)
     except Exception:
@@ -397,10 +398,14 @@ def ensure_project_page(owner, pid: str, name: str, *, folder: Optional[str] = N
     (else the stored spot, else ``<PROJECT_DEFAULT_CATEGORY>/<name>``; level ``app``)."""
     from src.constants import PROJECT_DEFAULT_CATEGORY
     from src.vault import editor as vault_editor, history as vault_history, store as vs, trust as vault_trust
+    # None for a one-off project: it has no page
     if not vs.enabled() or not pid or not str(name or "").strip():
         return None
     rel = project_pages(owner).get(pid)
     if not rel:
+        from src.projects import one_off
+        if one_off.is_one_off(owner, pid):
+            return None
         from src.projects import spot_move
         spot_move.ensure_moved(owner)
     with _ENSURE_LOCK:

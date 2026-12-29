@@ -1,0 +1,1093 @@
+{
+ "name": "Cafe",
+ "kind": "object",
+ "colours": {
+  "walls": "#3cbf9f",
+  "cream": "#fff3dc",
+  "red": "#e8443a",
+  "board": "#8f5228",
+  "wood": "#b8733c",
+  "glass": "#bfe3ff",
+  "inside": "#ffd98a",
+  "line": "#1c6b58"
+ },
+ "parts": [
+  {
+   "id": "sign",
+   "joint": [
+    32.5,
+    -96
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       59.13,
+       -112.348
+      ],
+      [
+       48.958,
+       -98.348
+      ],
+      [
+       32.5,
+       -93.0
+      ],
+      [
+       16.042,
+       -98.348
+      ],
+      [
+       5.87,
+       -112.348
+      ],
+      [
+       5.87,
+       -129.652
+      ],
+      [
+       16.042,
+       -143.652
+      ],
+      [
+       32.5,
+       -149.0
+      ],
+      [
+       48.958,
+       -143.652
+      ],
+      [
+       59.13,
+       -129.652
+      ]
+     ],
+     "fill": "$board",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       59.13,
+       -124.59
+      ],
+      [
+       59.13,
+       -112.35
+      ],
+      [
+       48.96,
+       -98.35
+      ],
+      [
+       32.5,
+       -93.0
+      ],
+      [
+       29.46,
+       -93.99
+      ]
+     ],
+     "fill": "$board.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       20.32,
+       -125.7
+      ],
+      [
+       43.5,
+       -125.7
+      ],
+      [
+       40.46,
+       -110.5
+      ],
+      [
+       23.36,
+       -110.5
+      ]
+     ],
+     "fill": "$cream",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       41.98,
+       -120.76
+      ],
+      [
+       47.3,
+       -120.76
+      ],
+      [
+       45.94,
+       -116.77
+      ],
+      [
+       40.46,
+       -116.77
+      ],
+      [
+       40.46,
+       -112.97
+      ],
+      [
+       48.66,
+       -112.97
+      ],
+      [
+       52.62,
+       -124.56
+      ],
+      [
+       41.98,
+       -124.56
+      ]
+     ],
+     "fill": "$cream",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       18.8,
+       -108.6
+      ],
+      [
+       45.4,
+       -108.6
+      ],
+      [
+       45.4,
+       -102.9
+      ],
+      [
+       18.8,
+       -102.9
+      ]
+     ],
+     "fill": "$cream",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       28.41,
+       -127.72
+      ],
+      [
+       31.71,
+       -131.78
+      ],
+      [
+       29.24,
+       -134.82
+      ],
+      [
+       30.88,
+       -136.84
+      ],
+      [
+       28.38,
+       -138.88
+      ],
+      [
+       25.08,
+       -134.82
+      ],
+      [
+       27.55,
+       -131.78
+      ],
+      [
+       25.91,
+       -129.76
+      ]
+     ],
+     "fill": "$cream",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       37.91,
+       -127.72
+      ],
+      [
+       41.21,
+       -131.78
+      ],
+      [
+       38.74,
+       -134.82
+      ],
+      [
+       40.38,
+       -136.84
+      ],
+      [
+       37.88,
+       -138.88
+      ],
+      [
+       34.58,
+       -134.82
+      ],
+      [
+       37.05,
+       -131.78
+      ],
+      [
+       35.41,
+       -129.76
+      ]
+     ],
+     "fill": "$cream",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": -1
+  },
+  {
+   "id": "body",
+   "joint": [
+    11.5,
+    0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -38.5,
+       -92
+      ],
+      [
+       103.5,
+       -92
+      ],
+      [
+       103.5,
+       0
+      ],
+      [
+       -38.5,
+       0
+      ]
+     ],
+     "fill": "$walls",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       103.5,
+       -84.92
+      ],
+      [
+       103.5,
+       0
+      ],
+      [
+       31.5,
+       0.0
+      ]
+     ],
+     "fill": "$walls.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -44.5,
+       -100
+      ],
+      [
+       109.5,
+       -100
+      ],
+      [
+       109.5,
+       -88
+      ],
+      [
+       -44.5,
+       -88
+      ]
+     ],
+     "fill": "$cream",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -32.5,
+       -54
+      ],
+      [
+       46.5,
+       -54
+      ],
+      [
+       46.5,
+       -11
+      ],
+      [
+       -32.5,
+       -11
+      ]
+     ],
+     "fill": "$cream",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -28.5,
+       -49
+      ],
+      [
+       42.5,
+       -49
+      ],
+      [
+       42.5,
+       -15
+      ],
+      [
+       -28.5,
+       -15
+      ]
+     ],
+     "fill": "$glass",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -28.5,
+       -24
+      ],
+      [
+       42.5,
+       -24
+      ],
+      [
+       42.5,
+       -15
+      ],
+      [
+       -28.5,
+       -15
+      ]
+     ],
+     "fill": "$board",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -18.5,
+       -32
+      ],
+      [
+       -6.5,
+       -32
+      ],
+      [
+       -8.5,
+       -24
+      ],
+      [
+       -16.5,
+       -24
+      ]
+     ],
+     "fill": "$red",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       1.0,
+       -32
+      ],
+      [
+       13.0,
+       -32
+      ],
+      [
+       11.0,
+       -24
+      ],
+      [
+       3.0,
+       -24
+      ]
+     ],
+     "fill": "$cream",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       20.5,
+       -32
+      ],
+      [
+       32.5,
+       -32
+      ],
+      [
+       30.5,
+       -24
+      ],
+      [
+       22.5,
+       -24
+      ]
+     ],
+     "fill": "$red",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       50.5,
+       -50
+      ],
+      [
+       94.5,
+       -50
+      ],
+      [
+       94.5,
+       0
+      ],
+      [
+       50.5,
+       0
+      ]
+     ],
+     "fill": "$cream",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       54.5,
+       -46
+      ],
+      [
+       90.5,
+       -46
+      ],
+      [
+       90.5,
+       0
+      ],
+      [
+       54.5,
+       0
+      ]
+     ],
+     "fill": "$inside",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  },
+  {
+   "id": "door",
+   "joint": [
+    90.5,
+    -23.0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       54.5,
+       -27.13
+      ],
+      [
+       54.5,
+       -46
+      ],
+      [
+       70.5,
+       -46.0
+      ]
+     ],
+     "fill": "$wood",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       54.5,
+       -27.13
+      ],
+      [
+       70.5,
+       -46.0
+      ],
+      [
+       90.5,
+       -46
+      ],
+      [
+       90.5,
+       0
+      ],
+      [
+       54.5,
+       0
+      ]
+     ],
+     "fill": "$wood.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       61.5,
+       -33
+      ],
+      [
+       83.5,
+       -33
+      ],
+      [
+       83.5,
+       -16
+      ],
+      [
+       61.5,
+       -16
+      ]
+     ],
+     "fill": "$glass",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       58.5,
+       -14
+      ],
+      [
+       64.5,
+       -14
+      ],
+      [
+       64.5,
+       -8
+      ],
+      [
+       58.5,
+       -8
+      ]
+     ],
+     "fill": "$cream",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": 1
+  },
+  {
+   "id": "awning",
+   "joint": [
+    32.5,
+    -74
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -39.5,
+       -74
+      ],
+      [
+       104.5,
+       -74
+      ],
+      [
+       111.5,
+       -55
+      ],
+      [
+       -46.5,
+       -55
+      ]
+     ],
+     "fill": "$red",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -39.5,
+       -74
+      ],
+      [
+       -18.929,
+       -74
+      ],
+      [
+       -23.929,
+       -56
+      ],
+      [
+       -35.214,
+       -49
+      ],
+      [
+       -46.5,
+       -56
+      ]
+     ],
+     "fill": "$red",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -18.929,
+       -74
+      ],
+      [
+       1.643,
+       -74
+      ],
+      [
+       -1.357,
+       -56
+      ],
+      [
+       -12.643,
+       -49
+      ],
+      [
+       -23.929,
+       -56
+      ]
+     ],
+     "fill": "$cream",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       1.643,
+       -74
+      ],
+      [
+       22.214,
+       -74
+      ],
+      [
+       21.214,
+       -56
+      ],
+      [
+       9.929,
+       -49
+      ],
+      [
+       -1.357,
+       -56
+      ]
+     ],
+     "fill": "$red",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       22.214,
+       -74
+      ],
+      [
+       42.786,
+       -74
+      ],
+      [
+       43.786,
+       -56
+      ],
+      [
+       32.5,
+       -49
+      ],
+      [
+       21.214,
+       -56
+      ]
+     ],
+     "fill": "$cream",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       42.786,
+       -74
+      ],
+      [
+       63.357,
+       -74
+      ],
+      [
+       66.357,
+       -56
+      ],
+      [
+       55.071,
+       -49
+      ],
+      [
+       43.786,
+       -56
+      ]
+     ],
+     "fill": "$red",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       63.357,
+       -74
+      ],
+      [
+       83.929,
+       -74
+      ],
+      [
+       88.929,
+       -56
+      ],
+      [
+       77.643,
+       -49
+      ],
+      [
+       66.357,
+       -56
+      ]
+     ],
+     "fill": "$cream",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       83.929,
+       -74
+      ],
+      [
+       104.5,
+       -74
+      ],
+      [
+       111.5,
+       -56
+      ],
+      [
+       100.214,
+       -49
+      ],
+      [
+       88.929,
+       -56
+      ]
+     ],
+     "fill": "$red",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": 2
+  },
+  {
+   "id": "table",
+   "joint": [
+    -81.5,
+    0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -84.7,
+       -60
+      ],
+      [
+       -78.3,
+       -60
+      ],
+      [
+       -78.3,
+       -3
+      ],
+      [
+       -84.7,
+       -3
+      ]
+     ],
+     "fill": "$wood",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -91.5,
+       -6
+      ],
+      [
+       -71.5,
+       -6
+      ],
+      [
+       -71.5,
+       0
+      ],
+      [
+       -91.5,
+       0
+      ]
+     ],
+     "fill": "$wood",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -100.5,
+       -25
+      ],
+      [
+       -62.5,
+       -25
+      ],
+      [
+       -62.5,
+       -18
+      ],
+      [
+       -100.5,
+       -18
+      ]
+     ],
+     "fill": "$cream",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -111.5,
+       -56
+      ],
+      [
+       -85.5,
+       -77
+      ],
+      [
+       -77.5,
+       -77
+      ],
+      [
+       -51.5,
+       -56
+      ]
+     ],
+     "fill": "$red",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -70.7,
+       -56
+      ],
+      [
+       -79.5,
+       -77
+      ],
+      [
+       -77.5,
+       -77
+      ],
+      [
+       -51.5,
+       -56
+      ]
+     ],
+     "fill": "$red.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -92.3,
+       -56
+      ],
+      [
+       -83.5,
+       -77
+      ],
+      [
+       -79.5,
+       -77
+      ],
+      [
+       -70.7,
+       -56
+      ]
+     ],
+     "fill": "$cream",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": 3
+  }
+ ],
+ "units": 2,
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "simple",
+  "id": "cafe_building",
+  "name": "cafe",
+  "group": "travel_places",
+  "subgroup": "place-building",
+  "kind": "place",
+  "template": "object_rigid",
+  "drawn": "side",
+  "main": "walls",
+  "tags": [
+   "cafe",
+   "coffee shop",
+   "coffee",
+   "building",
+   "shop",
+   "city",
+   "street",
+   "breakfast",
+   "terrace"
+  ],
+  "aliases": [
+   "cafe",
+   "coffee shop",
+   "coffee house",
+   "tea room",
+   "tearoom",
+   "cafe building",
+   "cafe exterior"
+  ],
+  "size_cm": {
+   "h": 700,
+   "w": 1050.0
+  }
+ },
+ "views": {
+  "side": {}
+ },
+ "states": {
+  "closed": {
+   "door": {
+    "scale_x": 1
+   }
+  },
+  "open": {
+   "door": {
+    "scale_x": 0.2
+   }
+  }
+ },
+ "variants": {
+  "lights": {
+   "on": {
+    "colours": {
+     "glass": "#ffe27a",
+     "walls": "#2a967c"
+    }
+   }
+  }
+ },
+ "description": "Simple cafe (coffee shop) from outside, street front: crisp cut-card blocks and a pointed awning; teal walls, a round sign with a steaming cup on the roof edge, a red and white striped awning, cups in the window, a table under a parasol; wooden door (states closed / open); variant lights on (dusk, warm windows); large scenery; inside: the room set cafe."
+}

@@ -36,13 +36,13 @@ _BINARY_ARTIFACT_SUFFIXES = _STRUCTURED_DOCUMENT_SUFFIXES | frozenset({
 })
 
 
-def _visible_bound_resource(path):
+def _visible_bound_resource(path, snapshot=None):
     from src.tools.runtime.resource_binding import active_resource_operation
     bound = active_resource_operation()
     if bound is None:
         return True
     try:
-        bound.resolve_path(path)
+        bound.resolve_path(path, snapshot=snapshot)
         return True
     except (ValueError, OSError, RuntimeError):
         return False
@@ -892,7 +892,7 @@ class LsTool:
                         if entry.name.startswith("."):
                             continue
                         if (_is_denied_tool_path(os.path.realpath(entry.path), snapshot=snapshot)
-                                or not _visible_bound_resource(entry.path)):
+                                or not _visible_bound_resource(entry.path, snapshot)):
                             continue
                         try:
                             is_dir = entry.is_dir(follow_symlinks=False)
@@ -965,7 +965,7 @@ class GlobTool:
                 inside = is_inside(rbase, cand)
                 # Security: sensitive literal falls to walk, which skips it.
                 if (inside and os.path.exists(cand) and not _is_denied_tool_path(cand, snapshot=snapshot)
-                        and _visible_bound_resource(cand)):
+                        and _visible_bound_resource(cand, snapshot)):
                     return [cand], None
             regex = _glob_to_regex(norm_pat)
             matched = []
@@ -985,7 +985,7 @@ class GlobTool:
                         rel = os.path.relpath(full, base).replace(os.sep, "/")
                         if regex.fullmatch(rel) or regex.fullmatch(name):
                             if (_is_denied_tool_path(os.path.realpath(full), snapshot=snapshot)
-                                    or not _visible_bound_resource(full)):
+                                    or not _visible_bound_resource(full, snapshot)):
                                 continue
                             try:
                                 mtime = os.stat(full).st_mtime
@@ -1069,7 +1069,7 @@ class GrepTool:
                     return
                 if bound is not None:
                     try:
-                        bound.resolve_path(canonical)
+                        bound.resolve_path(canonical, snapshot=snapshot)
                     except ValueError:
                         return
                 info = os.stat(canonical, follow_symlinks=False)
@@ -1115,7 +1115,7 @@ class GrepTool:
                                     if (entry.name not in _CODENAV_SKIP_DIRS
                                             and _can_traverse_tool_path(canonical, snapshot=snapshot)
                                             and (bound is None or _is_denied_tool_path(canonical, snapshot=snapshot)
-                                                 or _visible_bound_resource(canonical))):
+                                                 or _visible_bound_resource(canonical, snapshot))):
                                         pending_directories.append(canonical)
                                 else:
                                     observe_file(entry.path)

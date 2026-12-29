@@ -23,6 +23,7 @@ let _top = 0;
 let _applying = false;
 let _ready = false;
 let _adopted = null;
+let _expectBlank = 0;  // Back / Forward opens the new chat
 
 const SETTINGS = { key: 'settings', el: 'settings-modal', buttons: [], close: '#settings-modal .close-btn' };
 
@@ -142,9 +143,12 @@ export function on(kind, handlers) {
   _handlers.set(kind, handlers);
 }
 
-/** Called by sessions.js on chat switch. */
+/** Called by sessions.js on chat switch; '' = the new chat. */
 export function chatSwitched(from, to, url) {
-  if (!from || !to || from === to || _applying || !_ready) return false;
+  from = from || '';
+  to = to || '';
+  if (from === to || _applying || !_ready) return false;
+  if (!to && _expectBlank > Date.now()) { _expectBlank = 0; return false; }
   const base = window.location.pathname + window.location.search;
   const step = { kind: 'chat', from, to };
   const adopted = _adopted;
@@ -160,7 +164,16 @@ export function chatSwitched(from, to, url) {
     _save();
     return true;
   }
-  return push(step, { url: url ? base + url : undefined });
+  return push(step, { url: url ? base + url : to ? undefined : base });
+}
+
+/** The new chat got its id. */
+export function chatCreated(id) {
+  const cur = _steps.get(_idx);
+  if (!cur || cur.kind !== 'chat' || cur.to) return;
+  cur.to = id;
+  _origReplace(_marker(cur), '', window.location.href);
+  _save();
 }
 
 
@@ -208,6 +221,13 @@ function _selectChat(id) {
   return true;
 }
 
+function _openNewChat() {
+  if (!_currentChat() || !window.newChat) return false;
+  _expectBlank = Date.now() + EXPECT_MS;
+  window.newChat({ carryDocument: false, focus: false });
+  return true;
+}
+
 on('window', {
   back(step) { const w = _windowDef(step.key); return w ? _closeWindow(w, step) : false; },
   forward(step) { const w = _windowDef(step.key); return w ? _openWindow(w) : false; },
@@ -217,8 +237,8 @@ on('view', {
   forward(step) { return _viewWindowOpen(step.key) ? restoreView(step.key, step.to) : false; },
 });
 on('chat', {
-  back(step) { return _selectChat(step.from); },
-  forward(step) { return _selectChat(step.to); },
+  back(step) { return step.from ? _selectChat(step.from) : _openNewChat(); },
+  forward(step) { return step.to ? _selectChat(step.to) : _openNewChat(); },
 });
 
 function _apply(step, dir) {
@@ -320,7 +340,7 @@ function _guardNavButtons(e) {
   e.stopImmediatePropagation();
 }
 
-const appHistory = { push, pushStep, replaceTopView, on, chatSwitched, debugState };
+const appHistory = { push, pushStep, replaceTopView, on, chatSwitched, chatCreated, debugState };
 if (typeof window !== 'undefined') {
   window.appHistory = appHistory;
   for (const t of ['pointerdown', 'pointerup', 'mousedown', 'mouseup', 'auxclick']) {

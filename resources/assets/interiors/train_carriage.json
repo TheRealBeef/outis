@@ -1,0 +1,73 @@
+{
+ "id": "train_carriage",
+ "name": "Train carriage",
+ "about": "a passenger train carriage seen along its aisle: double seats facing the viewer on both sides, three windows along each side wall with hills and fields outside, the glazed gangway door to the next carriage at the end, a luggage rack beside it, a line map on the end wall, the next-stop display hanging over the aisle, a suitcase standing at the front",
+ "size": {
+  "kind": "carriage",
+  "depth": 3.4
+ },
+ "walls": {
+  "material": "paint",
+  "colour": "#e9e2d2"
+ },
+ "floor": {
+  "material": "carpet",
+  "colour": "#7d8ca0"
+ },
+ "ceiling": {
+  "colour": "white"
+ },
+ "slots": {
+  "wall_centre": {
+   "item": "gangway_door"
+  },
+  "wall_right": {
+   "item": "train_line_map"
+  },
+  "side_left_back": {
+   "item": "train_window"
+  },
+  "side_left": {
+   "item": "train_window",
+   "shift_cm": [
+    0,
+    36
+   ]
+  },
+  "side_left_front": {
+   "item": "train_window"
+  },
+  "side_right_back": {
+   "item": "train_window"
+  },
+  "side_right": {
+   "item": "train_window",
+   "shift_cm": [
+    0,
+    36
+   ]
+  },
+  "side_right_front": {
+   "item": "train_window"
+  },
+  "ceiling": {
+   "item": "carriage_display",
+   "state": "on"
+  },
+  "floor_back_left": {
+   "item": "luggage_shelf"
+  },
+  "floor_middle_left": {
+   "item": "train_seat"
+  },
+  "floor_middle_right": {
+   "item": "train_seat"
+  },
+  "floor_front_right": {
+   "item": "luggage",
+   "variant": {
+    "colour": "red"
+   }
+  }
+ }
+}

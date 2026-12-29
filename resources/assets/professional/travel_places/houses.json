@@ -1,0 +1,1175 @@
+{
+ "name": "Houses",
+ "kind": "object",
+ "colours": {
+  "walls": "#e2b843",
+  "roof": "#c94a3f",
+  "blue": "#6f9fcf",
+  "wood": "#975f3c",
+  "frame": "#f8efdc",
+  "glass": "#a9cbe6",
+  "lit": "#ffe08a",
+  "stone": "#9b9ea3",
+  "leaf": "#4e9a58",
+  "line": "#5a4a1b"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0,
+    0
+   ],
+   "shapes": [
+    {
+     "shape": "rect",
+     "x": -126,
+     "y": -6,
+     "w": 252,
+     "h": 6,
+     "r": 1,
+     "fill": "$leaf"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       17,
+       -119.85
+      ],
+      [
+       17,
+       -146
+      ],
+      [
+       28,
+       -146
+      ],
+      [
+       28,
+       -109.4
+      ]
+     ],
+     "fill": "$roof",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       24,
+       -116.2
+      ],
+      [
+       24,
+       -146
+      ],
+      [
+       28,
+       -146
+      ],
+      [
+       28,
+       -112.4
+      ]
+     ],
+     "fill": "$roof.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": 15,
+     "y": -149,
+     "w": 15,
+     "h": 4,
+     "r": 1,
+     "fill": "$stone"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -34,
+       0
+      ],
+      [
+       -34,
+       -109.7
+      ],
+      [
+       0,
+       -142
+      ],
+      [
+       34,
+       -109.7
+      ],
+      [
+       34,
+       0
+      ]
+     ],
+     "fill": "$walls",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       28,
+       -100
+      ],
+      [
+       34,
+       -103
+      ],
+      [
+       34,
+       -4
+      ],
+      [
+       28,
+       -4
+      ]
+     ],
+     "fill": "$walls.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -35.5,
+     "y": -5,
+     "w": 71,
+     "h": 5,
+     "r": 0,
+     "fill": "$stone"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -40,
+       -104.0
+      ],
+      [
+       0,
+       -142
+      ],
+      [
+       40,
+       -104.0
+      ],
+      [
+       40,
+       -96.0
+      ],
+      [
+       0,
+       -131
+      ],
+      [
+       -40,
+       -96.0
+      ]
+     ],
+     "fill": "$roof",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       0,
+       -141
+      ],
+      [
+       39.5,
+       -103.5
+      ],
+      [
+       39.5,
+       -97.0
+      ],
+      [
+       0,
+       -132
+      ]
+     ],
+     "fill": "$roof.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -9.5,
+     "y": -38,
+     "w": 19,
+     "h": 38,
+     "r": 0,
+     "fill": "$frame"
+    },
+    {
+     "shape": "rect",
+     "x": -7.5,
+     "y": -36,
+     "w": 15,
+     "h": 33,
+     "r": 0,
+     "fill": "$wood"
+    },
+    {
+     "shape": "rect",
+     "x": -4.5,
+     "y": -32,
+     "w": 9,
+     "h": 8,
+     "r": 0.5,
+     "fill": "$wood.shade",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -25,
+     "y": -91,
+     "w": 16,
+     "h": 22,
+     "r": 0.5,
+     "fill": "$frame"
+    },
+    {
+     "shape": "rect",
+     "x": 9,
+     "y": -91,
+     "w": 16,
+     "h": 22,
+     "r": 0.5,
+     "fill": "$frame"
+    },
+    {
+     "shape": "rect",
+     "x": -28,
+     "y": -42,
+     "w": 12,
+     "h": 20,
+     "r": 0.5,
+     "fill": "$frame"
+    },
+    {
+     "shape": "rect",
+     "x": 16,
+     "y": -42,
+     "w": 12,
+     "h": 20,
+     "r": 0.5,
+     "fill": "$frame"
+    },
+    {
+     "shape": "circle",
+     "cx": 0,
+     "cy": -120,
+     "r": 6,
+     "fill": "$frame"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  },
+  {
+   "id": "house_l",
+   "joint": [
+    -88,
+    0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -121,
+       0
+      ],
+      [
+       -121,
+       -61.23076923076923
+      ],
+      [
+       -88,
+       -90
+      ],
+      [
+       -55,
+       -61.23076923076923
+      ],
+      [
+       -55,
+       0
+      ]
+     ],
+     "fill": "$blue",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -61,
+       -52
+      ],
+      [
+       -55,
+       -55
+      ],
+      [
+       -55,
+       -4
+      ],
+      [
+       -61,
+       -4
+      ]
+     ],
+     "fill": "$blue.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -122.5,
+     "y": -5,
+     "w": 69,
+     "h": 5,
+     "r": 0,
+     "fill": "$stone"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -127,
+       -56.0
+      ],
+      [
+       -88,
+       -90
+      ],
+      [
+       -49,
+       -56.0
+      ],
+      [
+       -49,
+       -48.0
+      ],
+      [
+       -88,
+       -79
+      ],
+      [
+       -127,
+       -48.0
+      ]
+     ],
+     "fill": "$wood",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -88,
+       -89
+      ],
+      [
+       -49.5,
+       -55.5
+      ],
+      [
+       -49.5,
+       -49.0
+      ],
+      [
+       -88,
+       -80
+      ]
+     ],
+     "fill": "$wood.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -113.5,
+     "y": -37,
+     "w": 19,
+     "h": 37,
+     "r": 0,
+     "fill": "$frame"
+    },
+    {
+     "shape": "rect",
+     "x": -111.5,
+     "y": -35,
+     "w": 15,
+     "h": 32,
+     "r": 0,
+     "fill": "$roof"
+    },
+    {
+     "shape": "rect",
+     "x": -108.5,
+     "y": -31,
+     "w": 9,
+     "h": 8,
+     "r": 0.5,
+     "fill": "$roof.shade",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -86,
+     "y": -40.5,
+     "w": 22,
+     "h": 21.0,
+     "r": 0.5,
+     "fill": "$frame"
+    }
+   ],
+   "parent": "body",
+   "z": 1
+  },
+  {
+   "id": "house_r",
+   "joint": [
+    88,
+    0
+   ],
+   "shapes": [
+    {
+     "shape": "rect",
+     "x": 55,
+     "y": -60,
+     "w": 66,
+     "h": 60,
+     "r": 0,
+     "fill": "$frame"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       55,
+       -60
+      ],
+      [
+       121,
+       -60
+      ],
+      [
+       121,
+       -54
+      ],
+      [
+       55,
+       -54
+      ]
+     ],
+     "fill": "$frame.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       115,
+       -56
+      ],
+      [
+       121,
+       -59
+      ],
+      [
+       121,
+       -4
+      ],
+      [
+       115,
+       -4
+      ]
+     ],
+     "fill": "$frame.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": 53.5,
+     "y": -5,
+     "w": 69,
+     "h": 5,
+     "r": 0,
+     "fill": "$stone"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       49,
+       -60.0
+      ],
+      [
+       67,
+       -88
+      ],
+      [
+       109,
+       -88
+      ],
+      [
+       127,
+       -60.0
+      ]
+     ],
+     "fill": "$roof",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       107,
+       -87
+      ],
+      [
+       109,
+       -87
+      ],
+      [
+       125,
+       -61.0
+      ],
+      [
+       108.46000000000001,
+       -61.0
+      ]
+     ],
+     "fill": "$roof.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       68,
+       -84
+      ],
+      [
+       97,
+       -84
+      ],
+      [
+       96,
+       -80.4
+      ],
+      [
+       65,
+       -80.4
+      ]
+     ],
+     "fill": "$roof.light",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       49,
+       -60
+      ],
+      [
+       127,
+       -60
+      ],
+      [
+       127,
+       -56
+      ],
+      [
+       49,
+       -56
+      ]
+     ],
+     "fill": "$wood",
+     "smooth": false
+    },
+    {
+     "shape": "rect",
+     "x": 94.5,
+     "y": -37,
+     "w": 19,
+     "h": 37,
+     "r": 0,
+     "fill": "$wood"
+    },
+    {
+     "shape": "rect",
+     "x": 96.5,
+     "y": -35,
+     "w": 15,
+     "h": 32,
+     "r": 0,
+     "fill": "$roof"
+    },
+    {
+     "shape": "rect",
+     "x": 99.5,
+     "y": -31,
+     "w": 9,
+     "h": 8,
+     "r": 0.5,
+     "fill": "$roof.shade",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": 64,
+     "y": -42.5,
+     "w": 22,
+     "h": 21.0,
+     "r": 0.5,
+     "fill": "$wood"
+    }
+   ],
+   "parent": "body",
+   "z": 2
+  },
+  {
+   "id": "garden",
+   "joint": [
+    0,
+    0
+   ],
+   "shapes": [
+    {
+     "shape": "ellipse",
+     "cx": -45,
+     "cy": -7.5,
+     "rx": 9,
+     "ry": 7.5,
+     "rotate": 0,
+     "fill": "$leaf"
+    },
+    {
+     "shape": "ellipse",
+     "cx": -44.1,
+     "cy": -3.3,
+     "rx": 7.2,
+     "ry": 3.0,
+     "rotate": 0,
+     "fill": "$leaf.shade",
+     "stroke": "none"
+    },
+    {
+     "shape": "ellipse",
+     "cx": -48.15,
+     "cy": -11.4,
+     "rx": 3.2399999999999998,
+     "ry": 1.65,
+     "rotate": -14,
+     "fill": "$leaf.light",
+     "stroke": "none"
+    },
+    {
+     "shape": "ellipse",
+     "cx": 45,
+     "cy": -7.5,
+     "rx": 9,
+     "ry": 7.5,
+     "rotate": 0,
+     "fill": "$leaf"
+    },
+    {
+     "shape": "ellipse",
+     "cx": 45.9,
+     "cy": -3.3,
+     "rx": 7.2,
+     "ry": 3.0,
+     "rotate": 0,
+     "fill": "$leaf.shade",
+     "stroke": "none"
+    },
+    {
+     "shape": "ellipse",
+     "cx": 41.85,
+     "cy": -11.4,
+     "rx": 3.2399999999999998,
+     "ry": 1.65,
+     "rotate": -14,
+     "fill": "$leaf.light",
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": 3
+  },
+  {
+   "id": "panes",
+   "joint": [
+    0,
+    -40
+   ],
+   "shapes": [
+    {
+     "shape": "rect",
+     "x": -23,
+     "y": -89,
+     "w": 12,
+     "h": 18,
+     "r": 0,
+     "fill": "$glass",
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -22,
+       -79
+      ],
+      [
+       -14.5,
+       -88
+      ],
+      [
+       -12,
+       -88
+      ],
+      [
+       -22,
+       -76
+      ]
+     ],
+     "fill": "#ffffff",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -23,
+     "y": -81.6,
+     "w": 12,
+     "h": 3.2,
+     "r": 0,
+     "fill": "$frame",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": 11,
+     "y": -89,
+     "w": 12,
+     "h": 18,
+     "r": 0,
+     "fill": "$glass",
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       12,
+       -79
+      ],
+      [
+       19.5,
+       -88
+      ],
+      [
+       22,
+       -88
+      ],
+      [
+       12,
+       -76
+      ]
+     ],
+     "fill": "#ffffff",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": 11,
+     "y": -81.6,
+     "w": 12,
+     "h": 3.2,
+     "r": 0,
+     "fill": "$frame",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -26,
+     "y": -40,
+     "w": 8,
+     "h": 16,
+     "r": 0,
+     "fill": "$glass",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -26,
+     "y": -33.6,
+     "w": 8,
+     "h": 3.2,
+     "r": 0,
+     "fill": "$frame",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": 18,
+     "y": -40,
+     "w": 8,
+     "h": 16,
+     "r": 0,
+     "fill": "$glass",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": 18,
+     "y": -33.6,
+     "w": 8,
+     "h": 3.2,
+     "r": 0,
+     "fill": "$frame",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -84,
+     "y": -38.5,
+     "w": 18,
+     "h": 17.0,
+     "r": 0,
+     "fill": "$glass",
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -83,
+       -29
+      ],
+      [
+       -69.5,
+       -37.5
+      ],
+      [
+       -67,
+       -37.5
+      ],
+      [
+       -83,
+       -26
+      ]
+     ],
+     "fill": "#ffffff",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -84,
+     "y": -31.6,
+     "w": 18,
+     "h": 3.2,
+     "r": 0,
+     "fill": "$frame",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": 66,
+     "y": -40.5,
+     "w": 18,
+     "h": 17.0,
+     "r": 0,
+     "fill": "$glass",
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       67,
+       -31
+      ],
+      [
+       80.5,
+       -39.5
+      ],
+      [
+       83,
+       -39.5
+      ],
+      [
+       67,
+       -28
+      ]
+     ],
+     "fill": "#ffffff",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": 66,
+     "y": -33.6,
+     "w": 18,
+     "h": 3.2,
+     "r": 0,
+     "fill": "$wood",
+     "stroke": "none"
+    },
+    {
+     "shape": "circle",
+     "cx": 0,
+     "cy": -120,
+     "r": 4.2,
+     "fill": "$glass",
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": 4,
+   "swaps": {
+    "lit": {
+     "shapes": [
+      {
+       "shape": "rect",
+       "x": -23,
+       "y": -89,
+       "w": 12,
+       "h": 18,
+       "r": 0,
+       "fill": "$lit",
+       "stroke": "none"
+      },
+      {
+       "shape": "rect",
+       "x": -23,
+       "y": -81.6,
+       "w": 12,
+       "h": 3.2,
+       "r": 0,
+       "fill": "$frame",
+       "stroke": "none"
+      },
+      {
+       "shape": "rect",
+       "x": 11,
+       "y": -89,
+       "w": 12,
+       "h": 18,
+       "r": 0,
+       "fill": "$lit",
+       "stroke": "none"
+      },
+      {
+       "shape": "rect",
+       "x": 11,
+       "y": -81.6,
+       "w": 12,
+       "h": 3.2,
+       "r": 0,
+       "fill": "$frame",
+       "stroke": "none"
+      },
+      {
+       "shape": "rect",
+       "x": -26,
+       "y": -40,
+       "w": 8,
+       "h": 16,
+       "r": 0,
+       "fill": "$lit",
+       "stroke": "none"
+      },
+      {
+       "shape": "rect",
+       "x": -26,
+       "y": -33.6,
+       "w": 8,
+       "h": 3.2,
+       "r": 0,
+       "fill": "$frame",
+       "stroke": "none"
+      },
+      {
+       "shape": "rect",
+       "x": 18,
+       "y": -40,
+       "w": 8,
+       "h": 16,
+       "r": 0,
+       "fill": "$lit",
+       "stroke": "none"
+      },
+      {
+       "shape": "rect",
+       "x": 18,
+       "y": -33.6,
+       "w": 8,
+       "h": 3.2,
+       "r": 0,
+       "fill": "$frame",
+       "stroke": "none"
+      },
+      {
+       "shape": "rect",
+       "x": -84,
+       "y": -38.5,
+       "w": 18,
+       "h": 17.0,
+       "r": 0,
+       "fill": "$lit",
+       "stroke": "none"
+      },
+      {
+       "shape": "rect",
+       "x": -84,
+       "y": -31.6,
+       "w": 18,
+       "h": 3.2,
+       "r": 0,
+       "fill": "$frame",
+       "stroke": "none"
+      },
+      {
+       "shape": "rect",
+       "x": 66,
+       "y": -40.5,
+       "w": 18,
+       "h": 17.0,
+       "r": 0,
+       "fill": "$lit",
+       "stroke": "none"
+      },
+      {
+       "shape": "rect",
+       "x": 66,
+       "y": -33.6,
+       "w": 18,
+       "h": 3.2,
+       "r": 0,
+       "fill": "$wood",
+       "stroke": "none"
+      },
+      {
+       "shape": "circle",
+       "cx": 0,
+       "cy": -120,
+       "r": 4.2,
+       "fill": "$lit",
+       "stroke": "none"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "prop",
+   "joint": [
+    22.5,
+    -148
+   ],
+   "shapes": [
+    {
+     "shape": "ellipse",
+     "cx": 21.5,
+     "cy": -157,
+     "rx": 6,
+     "ry": 4.8,
+     "rotate": 0,
+     "fill": "$stone.light",
+     "stroke": "none"
+    },
+    {
+     "shape": "ellipse",
+     "cx": 26.5,
+     "cy": -164,
+     "rx": 4.6,
+     "ry": 3.8,
+     "rotate": 0,
+     "fill": "$stone.light",
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "std": "prop",
+   "z": -1,
+   "emit": {
+    "preset": "steam",
+    "copies": 2,
+    "distance": 2.2
+   }
+  }
+ ],
+ "units": 2,
+ "line": {
+  "colour": "$line",
+  "width": 2
+ },
+ "asset": {
+  "style": "professional",
+  "id": "houses",
+  "name": "houses",
+  "emoji": "1F3D8 FE0F",
+  "group": "travel_places",
+  "subgroup": "place-building",
+  "tags": [
+   "houses",
+   "homes",
+   "buildings",
+   "village",
+   "neighbourhood",
+   "street",
+   "place"
+  ],
+  "kind": "place",
+  "template": "object_rigid",
+  "size_cm": {
+   "h": 1000,
+   "w": 1720
+  },
+  "drawn": "side",
+  "main": "walls",
+  "tier": 2,
+  "aliases": [
+   "homes",
+   "neighbourhood",
+   "village"
+  ]
+ },
+ "states": {
+  "off": {
+   "panes": {
+    "swap": "plain"
+   }
+  },
+  "lights": {
+   "panes": {
+    "swap": "lit"
+   }
+  }
+ },
+ "description": "Professional houses, front: three neighbouring homes, a tall yellow one with a red roof and a smoking chimney (rising puffs, emit steam) between a low blue one with a brown roof (left) and a low cream one with a red roof (right), on a green lawn with a bush in each gap; states off / lights (every window lit); large scenery (street, village, neighbourhood); clean clipart at real ratios, eaves, foundations, gloss on the glass."
+}

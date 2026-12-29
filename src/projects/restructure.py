@@ -1,9 +1,9 @@
-"""Restructure = a project lead run over the wiki.
+"""Restructure = a guided run (``guided``) over the wiki.
 
 One "Wiki structure" project per owner, found by its kind (``projects.kind``), never by name. Library > Wiki
-"Restructure" makes it and hands off with a fixed goal, opens it while its lead works, continues an ended run
-(limit / stopped) and hands off again after a finished one. The lead scopes with ``find_wiki overview``,
-writes the proposal as its brief and waits for the user's Start (``lead.AWAITING``).
+"Restructure" makes it and starts a chat with a fixed goal, opens it while the run works, continues a paused or
+unfinished one and starts a new run after a finished one. The agent scopes with ``find_wiki overview``, writes the proposal into its plan
+and waits for the user's Start.
 """
 from __future__ import annotations
 
@@ -32,7 +32,7 @@ def find(owner: Any) -> Optional[Dict[str, Any]]:
 
 def _create(owner: Any) -> str:
     from src.projects import store as projects
-    goals = C.WIKI_STRUCTURE_GOAL + "\n\nDone when: " + C.WIKI_STRUCTURE_DONE_WHEN
+    goals = "{}\n\nDone when: {}".format(*C.WIKI_STRUCTURE_SHOWN)
     return projects.create(owner or None, C.WIKI_STRUCTURE_PROJECT_NAME, goals=goals,
                            kind=C.PROJECT_KIND_WIKI_STRUCTURE)["id"]
 
@@ -43,13 +43,12 @@ def _drop(owner: Any, pid: str) -> None:
         projects.trash_project(owner or None, pid)
         projects.trash_purge(owner or None, pid)
     except Exception:
-        logger.warning("Wiki structure project %s not removed after a failed hand-off", pid, exc_info=True)
+        logger.warning("Wiki structure project %s not removed after a failed start", pid, exc_info=True)
 
 
 async def start(owner: Any) -> Dict[str, Any]:
     """Make or reopen the Wiki structure project. -> ``{project_id, action: started | opened | resumed}``."""
-    from src.agent import lead
-    from src.projects import store as projects
+    from src.projects import guided, store as projects
     found = await asyncio.to_thread(find, owner)
     made = False
     if found is None:
@@ -59,15 +58,11 @@ async def start(owner: Any) -> Dict[str, Any]:
         pid = found["id"]
         if found["status"] == projects.ARCHIVED:
             await asyncio.to_thread(projects.restore, owner or None, pid)
-    run = await asyncio.to_thread(lead.latest_for_project, owner, pid)
+    run = await asyncio.to_thread(guided.latest, owner, pid)
     try:
-        if run is not None and run["status"] == "active" and (run.get("control") or {}).get("state") == "paused":
-            await asyncio.to_thread(lead.resume, owner, run["id"])
-            action = "resumed"
-        elif run is not None and run["status"] == "active":
-            action = "opened"
-        else:
-            await lead.hand_off(owner, pid, goal=C.WIKI_STRUCTURE_GOAL, done_when=C.WIKI_STRUCTURE_DONE_WHEN)
+        action = await asyncio.to_thread(guided.go_on, owner, pid, run)
+        if not action:
+            await guided.begin(owner, pid, goal=C.WIKI_STRUCTURE_GOAL, done_when=C.WIKI_STRUCTURE_DONE_WHEN)
             action = "started"
     except BaseException:
         if made:

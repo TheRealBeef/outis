@@ -124,7 +124,7 @@
   {
    "id": "plans",
    "page": "Plans and checklists",
-   "summary": "Plan mode, plan cards to approve, the turn's checklist and plan, step results, plan notes and items the agent adds as it goes.",
+   "summary": "What a chat does (Auto, Ask, Plan, Goal, Research), plan cards to approve, the turn's checklist and plan, step results, plan notes and items the agent adds as it goes.",
    "tools": [
     "update_steps",
     "log_plan_item",
@@ -138,13 +138,13 @@
     "plan_edits_ask",
     "plan_outside_adds",
     "plan_verify",
-    "goal_max_turns",
-    "goal_max_hours",
     "goal_max_idle"
    ],
    "slash": [
     "plan",
-    "goal"
+    "goal",
+    "ask",
+    "research"
    ],
    "actions": [],
    "wizards": [],
@@ -223,7 +223,7 @@
   {
    "id": "wiki-structure",
    "page": "Wiki structure",
-   "summary": "What goes where in the wiki and how it stays findable (page kinds, summary, aliases, maps of contents, the nightly pass); Inbox and its nightly filing; folders, internal folders, folder notes; Restructure (a project lead proposes a structure, you press Start); folder rename and move.",
+   "summary": "What goes where in the wiki and how it stays findable (page kinds, summary, aliases, maps of contents, the nightly pass); Inbox and its nightly filing; folders, internal folders, folder notes; Restructure (the agent proposes a structure, you press Start); folder rename and move.",
    "tools": [],
    "settings": [
     "organise_inbox_filing"
@@ -238,7 +238,7 @@
   {
    "id": "wiki-review",
    "page": "Wiki review",
-   "summary": "Reviewing the wiki: per-page review fields (reviewed, review_every, due, needs_more, todo), the review queue and Review view, review slices as project lead runs with read-only scoping workers and a Start gate, move section, the area's expects on its MOC.",
+   "summary": "Reviewing the wiki: per-page review fields (reviewed, review_every, due, needs_more, todo), the review queue and Review view, review slices that wait for your Start, with read-only helpers before it, move section, the area's expects on its MOC.",
    "tools": [
     "manage_review"
    ],
@@ -562,12 +562,10 @@
    "page": "Projects",
    "summary": "Projects: chats sharing one folder of files (Projects/<id> in the shared workspace, seen by the shell too) and a project page (Goals, Progress, Rules); archived only by the user (files kept first), then deleted through the Trash.",
    "tools": [
-    "manage_project",
-    "lead_workers"
+    "manage_project"
    ],
    "settings": [
-    "project_*",
-    "lead_*"
+    "project_*"
    ],
    "slash": [
     "project"
@@ -584,7 +582,7 @@
   {
    "id": "project-progress",
    "page": "Project progress",
-   "summary": "Following a project lead's run at a glance: the Overview's progress bar and summary, Now, Since you last looked, compact steps and plan changes to approve; the Plan tab's Tree and Board, filters, step panel (steer or stop a worker) and outputs.",
+   "summary": "How a review or a wiki Restructure run stands: run state with its one action, questions and Start, the plan with its helpers, the Review tab.",
    "tools": [],
    "settings": [],
    "slash": [],
@@ -1188,9 +1186,11 @@
    "summary": "Helpers (background sub-agents), pre-armed loops and wakeups that continue a chat, plans that continue by themselves.",
    "tools": [
     "delegate_task",
+    "ask_main",
     "schedule_wakeup"
    ],
    "settings": [
+    "autonomous_run_check",
     "wakeup_*",
     "helper_*",
     "model_share_helpers*"

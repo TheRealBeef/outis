@@ -1,0 +1,354 @@
+{
+ "name": "Entrance doors",
+ "kind": "object",
+ "colours": {
+  "wood": "#80543a",
+  "glass": "#acc9d6",
+  "brass": "#cfa650",
+  "line": "#2e2019"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0.0,
+    0.0
+   ],
+   "shapes": [
+    {
+     "shape": "rect",
+     "x": -115.0,
+     "y": -270.0,
+     "w": 230.0,
+     "h": 270.0,
+     "r": 4.6,
+     "fill": "$wood"
+    },
+    {
+     "shape": "rect",
+     "x": -106.0,
+     "y": -261.0,
+     "w": 48.275,
+     "h": 38.0,
+     "r": 1,
+     "fill": "$glass"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -96.5932,
+       -229.84
+      ],
+      [
+       -90.51055,
+       -229.84
+      ],
+      [
+       -79.69695,
+       -254.16
+      ],
+      [
+       -85.7796,
+       -254.16
+      ]
+     ],
+     "fill": "$glass.light",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -51.425000000000004,
+     "y": -261.0,
+     "w": 48.275,
+     "h": 38.0,
+     "r": 1,
+     "fill": "$glass"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -42.01820000000001,
+       -229.84
+      ],
+      [
+       -35.935550000000006,
+       -229.84
+      ],
+      [
+       -25.121950000000005,
+       -254.16
+      ],
+      [
+       -31.204600000000006,
+       -254.16
+      ]
+     ],
+     "fill": "$glass.light",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": 3.1499999999999915,
+     "y": -261.0,
+     "w": 48.275,
+     "h": 38.0,
+     "r": 1,
+     "fill": "$glass"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       12.556799999999992,
+       -229.84
+      ],
+      [
+       18.63944999999999,
+       -229.84
+      ],
+      [
+       29.45304999999999,
+       -254.16
+      ],
+      [
+       23.37039999999999,
+       -254.16
+      ]
+     ],
+     "fill": "$glass.light",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": 57.724999999999994,
+     "y": -261.0,
+     "w": 48.275,
+     "h": 38.0,
+     "r": 1,
+     "fill": "$glass"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       67.1318,
+       -229.84
+      ],
+      [
+       73.21445,
+       -229.84
+      ],
+      [
+       84.02805,
+       -254.16
+      ],
+      [
+       77.94539999999999,
+       -254.16
+      ]
+     ],
+     "fill": "$glass.light",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -106.0,
+       -214.0
+      ],
+      [
+       0.0,
+       -214.0
+      ],
+      [
+       0.0,
+       0.0
+      ],
+      [
+       -106.0,
+       0.0
+      ]
+     ],
+     "fill": "$wood",
+     "smooth": false
+    },
+    {
+     "shape": "rect",
+     "x": -93.85,
+     "y": -201.85,
+     "w": 81.7,
+     "h": 149.85,
+     "r": 1.5,
+     "fill": "$glass"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -79.41799999999999,
+       -110.72919999999999
+      ],
+      [
+       -65.43199999999999,
+       -110.72919999999999
+      ],
+      [
+       -40.56799999999999,
+       -179.0608
+      ],
+      [
+       -54.553999999999995,
+       -179.0608
+      ]
+     ],
+     "fill": "$glass.light",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -93.85,
+     "y": -36,
+     "w": 81.7,
+     "h": 24,
+     "r": 1.5,
+     "fill": "$brass"
+    },
+    {
+     "shape": "rect",
+     "x": -8.818000000000001,
+     "y": -136,
+     "w": 5.0,
+     "h": 54,
+     "r": 1,
+     "fill": "$brass"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       0.0,
+       -214.0
+      ],
+      [
+       106.0,
+       -214.0
+      ],
+      [
+       106.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0
+      ]
+     ],
+     "fill": "$wood",
+     "smooth": false
+    },
+    {
+     "shape": "rect",
+     "x": 12.15,
+     "y": -201.85,
+     "w": 81.7,
+     "h": 149.85,
+     "r": 1.5,
+     "fill": "$glass"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       26.582,
+       -110.72919999999999
+      ],
+      [
+       40.568000000000005,
+       -110.72919999999999
+      ],
+      [
+       65.432,
+       -179.0608
+      ],
+      [
+       51.446,
+       -179.0608
+      ]
+     ],
+     "fill": "$glass.light",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": 12.15,
+     "y": -36,
+     "w": 81.7,
+     "h": 24,
+     "r": 1.5,
+     "fill": "$brass"
+    },
+    {
+     "shape": "rect",
+     "x": 3.8180000000000005,
+     "y": -136,
+     "w": 5.0,
+     "h": 54,
+     "r": 1,
+     "fill": "$brass"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  }
+ ],
+ "units": 2,
+ "line": {
+  "colour": "$line",
+  "width": 2
+ },
+ "asset": {
+  "style": "professional",
+  "kind": "object",
+  "template": "object_rigid",
+  "drawn": "front",
+  "tier": 2,
+  "group": "objects",
+  "id": "entrance_doors",
+  "name": "entrance doors",
+  "subgroup": "household",
+  "main": "wood",
+  "tags": [
+   "entrance doors",
+   "double doors",
+   "glass doors",
+   "main entrance",
+   "station",
+   "lobby",
+   "school",
+   "door",
+   "fixture"
+  ],
+  "size_cm": {
+   "h": 270,
+   "w": 230,
+   "d": 12
+  },
+  "aliases": [
+   "double doors",
+   "main entrance"
+  ],
+  "shadow": "none"
+ },
+ "views": {
+  "front": {}
+ },
+ "description": "Professional entrance doors seen front-on: a wide wooden double door with tall glass panes, brass pull handles and kick plates, a strip of panes above. Room fixture: stands in a wall slot; people walk through it."
+}

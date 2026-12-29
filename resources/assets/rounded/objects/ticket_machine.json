@@ -1,0 +1,394 @@
+{
+ "name": "Ticket machine",
+ "kind": "object",
+ "colours": {
+  "case": "#ef5f56",
+  "head": "#ffd35a",
+  "screen": "#8fd6f5",
+  "metal": "#c3ccd5",
+  "dark": "#5f6b79",
+  "white": "#ffffff",
+  "green": "#4fbf7b",
+  "line": "#4a2020"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0.0,
+    0.0
+   ],
+   "shapes": [
+    {
+     "shape": "rect",
+     "x": -58.0,
+     "y": -12,
+     "w": 116.0,
+     "h": 12,
+     "r": 3.0,
+     "fill": "$dark"
+    },
+    {
+     "shape": "rect",
+     "x": -62.0,
+     "y": -200.0,
+     "w": 124.0,
+     "h": 190.0,
+     "r": 14.0,
+     "fill": "$case"
+    },
+    {
+     "shape": "rect",
+     "x": -65.0,
+     "y": -240.0,
+     "w": 130.0,
+     "h": 46,
+     "r": 7.36,
+     "fill": "$head"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -28.0,
+       -229.32
+      ],
+      [
+       -22.19,
+       -231.56
+      ],
+      [
+       -15.0,
+       -231.56
+      ],
+      [
+       -7.81,
+       -231.56
+      ],
+      [
+       -0.63,
+       -231.56
+      ],
+      [
+       6.56,
+       -231.56
+      ],
+      [
+       13.75,
+       -231.56
+      ],
+      [
+       20.94,
+       -231.56
+      ],
+      [
+       27.76,
+       -230.54
+      ],
+      [
+       27.93,
+       -223.38
+      ],
+      [
+       23.88,
+       -217.61
+      ],
+      [
+       27.59,
+       -211.82
+      ],
+      [
+       28.0,
+       -204.68
+      ],
+      [
+       22.19,
+       -202.44
+      ],
+      [
+       15.0,
+       -202.44
+      ],
+      [
+       7.81,
+       -202.44
+      ],
+      [
+       0.63,
+       -202.44
+      ],
+      [
+       -6.56,
+       -202.44
+      ],
+      [
+       -13.75,
+       -202.44
+      ],
+      [
+       -20.94,
+       -202.44
+      ],
+      [
+       -27.76,
+       -203.46
+      ],
+      [
+       -27.93,
+       -210.62
+      ],
+      [
+       -23.88,
+       -216.39
+      ],
+      [
+       -27.59,
+       -222.18
+      ]
+     ],
+     "fill": "$case",
+     "smooth": true,
+     "stroke": "none"
+    },
+    {
+     "shape": "line",
+     "points": [
+      [
+       11.200000000000001,
+       -226.9008
+      ],
+      [
+       11.200000000000001,
+       -207.0992
+      ]
+     ],
+     "stroke": "$white",
+     "width": 3.3280000000000003,
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -17.92,
+       -220.2
+      ],
+      [
+       2.2399999999999984,
+       -220.2
+      ],
+      [
+       2.2399999999999984,
+       -213.79999999999998
+      ],
+      [
+       -17.92,
+       -213.79999999999998
+      ]
+     ],
+     "fill": "$white",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -49.0,
+     "y": -183.0,
+     "w": 98.0,
+     "h": 62.0,
+     "r": 9,
+     "fill": "$dark"
+    },
+    {
+     "shape": "rect",
+     "x": -44.0,
+     "y": -178.0,
+     "w": 88.0,
+     "h": 52.0,
+     "r": 6,
+     "fill": "$screen",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -37.0,
+     "y": -170.0,
+     "w": 38,
+     "h": 9,
+     "r": 3,
+     "fill": "$white",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -37.0,
+     "y": -152.0,
+     "w": 31,
+     "h": 9,
+     "r": 3,
+     "fill": "$white",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": 15.0,
+     "y": -147.0,
+     "w": 22,
+     "h": 14,
+     "r": 4,
+     "fill": "$green",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -49.0,
+     "y": -109.0,
+     "w": 46.0,
+     "h": 46,
+     "r": 7,
+     "fill": "$metal"
+    },
+    {
+     "shape": "rect",
+     "x": -42.333333333333336,
+     "y": -102.33333333333333,
+     "w": 13.0,
+     "h": 13.0,
+     "r": 4,
+     "fill": "$dark",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -42.333333333333336,
+     "y": -82.66666666666666,
+     "w": 13.0,
+     "h": 13.0,
+     "r": 4,
+     "fill": "$dark",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -22.666666666666668,
+     "y": -102.33333333333333,
+     "w": 13.0,
+     "h": 13.0,
+     "r": 4,
+     "fill": "$dark",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -22.666666666666668,
+     "y": -82.66666666666666,
+     "w": 13.0,
+     "h": 13.0,
+     "r": 4,
+     "fill": "$dark",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": 13.0,
+     "y": -109.0,
+     "w": 36,
+     "h": 20,
+     "r": 6,
+     "fill": "$metal"
+    },
+    {
+     "shape": "rect",
+     "x": 20.0,
+     "y": -101.0,
+     "w": 22,
+     "h": 5,
+     "r": 2,
+     "fill": "$dark",
+     "stroke": "none"
+    },
+    {
+     "shape": "circle",
+     "cx": 31.0,
+     "cy": -74.0,
+     "r": 8,
+     "fill": "$green"
+    },
+    {
+     "shape": "rect",
+     "x": -49.0,
+     "y": -51.0,
+     "w": 98.0,
+     "h": 30,
+     "r": 8,
+     "fill": "$dark"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -20,
+       -42.0
+      ],
+      [
+       14,
+       -45.0
+      ],
+      [
+       16,
+       -30.0
+      ],
+      [
+       -18,
+       -27.0
+      ]
+     ],
+     "fill": "$head",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  }
+ ],
+ "units": 2,
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "rounded",
+  "kind": "object",
+  "template": "object_rigid",
+  "drawn": "front",
+  "tier": 2,
+  "group": "objects",
+  "id": "ticket_machine",
+  "name": "ticket machine",
+  "subgroup": "household",
+  "main": "case",
+  "tags": [
+   "ticket machine",
+   "ticket vending machine",
+   "fare machine",
+   "station",
+   "metro",
+   "parking",
+   "fixture"
+  ],
+  "size_cm": {
+   "h": 185,
+   "w": 95,
+   "d": 60
+  },
+  "aliases": [
+   "ticket vending machine",
+   "fare machine"
+  ]
+ },
+ "views": {
+  "front": {}
+ },
+ "description": "Rounded ticket machine seen front-on: a tall red cabinet with a yellow header showing a ticket, a light blue screen, a keypad, a coin slot and a ticket tray. Room fixture: stands in a floor_back_* slot."
+}

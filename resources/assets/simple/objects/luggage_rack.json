@@ -1,0 +1,447 @@
+{
+ "name": "Luggage rack",
+ "kind": "object",
+ "colours": {
+  "case": "#2a9f8e",
+  "belt": "#80502f",
+  "wood": "#c98a4b",
+  "strap": "#6b5442",
+  "metal": "#f2c43c",
+  "tag": "#f6f1e7",
+  "line": "#3f3a30"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0.0,
+    0.0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       42.54,
+       0
+      ],
+      [
+       55.13999999999999,
+       0
+      ],
+      [
+       -42.54,
+       -64
+      ],
+      [
+       -55.13999999999999,
+       -64
+      ]
+     ],
+     "fill": "$wood.shade",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -55.13999999999999,
+       0
+      ],
+      [
+       -42.54,
+       0
+      ],
+      [
+       55.13999999999999,
+       -64
+      ],
+      [
+       42.54,
+       -64
+      ]
+     ],
+     "fill": "$wood",
+     "smooth": false
+    },
+    {
+     "shape": "circle",
+     "cx": 0,
+     "cy": -34.0,
+     "r": 3.2399999999999998,
+     "fill": "$metal",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -62.0,
+     "y": -70,
+     "w": 124,
+     "h": 9,
+     "r": 0.54,
+     "fill": "$wood"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -45.6,
+       -70
+      ],
+      [
+       -33.6,
+       -70
+      ],
+      [
+       -33.6,
+       -61
+      ],
+      [
+       -45.6,
+       -61
+      ]
+     ],
+     "fill": "$strap",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -6.0,
+       -70
+      ],
+      [
+       6.0,
+       -70
+      ],
+      [
+       6.0,
+       -61
+      ],
+      [
+       -6.0,
+       -61
+      ]
+     ],
+     "fill": "$strap",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       33.6,
+       -70
+      ],
+      [
+       45.6,
+       -70
+      ],
+      [
+       45.6,
+       -61
+      ],
+      [
+       33.6,
+       -61
+      ]
+     ],
+     "fill": "$strap",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  },
+  {
+   "id": "suitcase",
+   "joint": [
+    0.0,
+    -70
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -19,
+       -116
+      ],
+      [
+       -15,
+       -132
+      ],
+      [
+       15,
+       -132
+      ],
+      [
+       19,
+       -116
+      ],
+      [
+       12,
+       -116
+      ],
+      [
+       10,
+       -127
+      ],
+      [
+       -10,
+       -127
+      ],
+      [
+       -12,
+       -116
+      ]
+     ],
+     "fill": "$belt",
+     "smooth": false
+    },
+    {
+     "shape": "rect",
+     "x": -66.0,
+     "y": -118,
+     "w": 132,
+     "h": 48,
+     "r": 2.88,
+     "fill": "$case"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       66.0,
+       -87.46
+      ],
+      [
+       66.0,
+       -70
+      ],
+      [
+       20.99,
+       -70.0
+      ]
+     ],
+     "fill": "$case.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -63.0,
+       -97.84
+      ],
+      [
+       63.0,
+       -97.84
+      ],
+      [
+       63.0,
+       -93.84
+      ],
+      [
+       -63.0,
+       -93.84
+      ]
+     ],
+     "fill": "$case.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -41.64,
+       -118
+      ],
+      [
+       -29.64,
+       -118
+      ],
+      [
+       -29.64,
+       -70
+      ],
+      [
+       -41.64,
+       -70
+      ]
+     ],
+     "fill": "$belt",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -40.64,
+       -101.68
+      ],
+      [
+       -30.64,
+       -101.68
+      ],
+      [
+       -30.64,
+       -92.68
+      ],
+      [
+       -40.64,
+       -92.68
+      ]
+     ],
+     "fill": "$metal",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       29.64,
+       -118
+      ],
+      [
+       41.64,
+       -118
+      ],
+      [
+       41.64,
+       -70
+      ],
+      [
+       29.64,
+       -70
+      ]
+     ],
+     "fill": "$belt",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       30.64,
+       -101.68
+      ],
+      [
+       40.64,
+       -101.68
+      ],
+      [
+       40.64,
+       -92.68
+      ],
+      [
+       30.64,
+       -92.68
+      ]
+     ],
+     "fill": "$metal",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -9,
+       -91.12
+      ],
+      [
+       13,
+       -91.12
+      ],
+      [
+       13,
+       -77.68
+      ],
+      [
+       -9,
+       -77.68
+      ]
+     ],
+     "fill": "$tag",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -5,
+       -85.84
+      ],
+      [
+       9,
+       -85.84
+      ],
+      [
+       9,
+       -81.84
+      ],
+      [
+       -5,
+       -81.84
+      ]
+     ],
+     "fill": "$belt",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": 1
+  }
+ ],
+ "units": 2,
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "simple",
+  "id": "luggage_rack",
+  "name": "luggage rack",
+  "group": "objects",
+  "subgroup": "household",
+  "tags": [
+   "luggage rack",
+   "suitcase stand",
+   "suitcase",
+   "luggage",
+   "hotel room",
+   "travel",
+   "folding stand",
+   "furniture",
+   "fixture"
+  ],
+  "kind": "object",
+  "template": "object_rigid",
+  "size_cm": {
+   "h": 72,
+   "w": 74,
+   "d": 50
+  },
+  "drawn": "front",
+  "main": "case",
+  "tier": 2,
+  "aliases": [
+   "suitcase rack",
+   "luggage stand",
+   "baggage rack"
+  ]
+ },
+ "views": {
+  "front": {}
+ },
+ "description": "Simple hotel luggage rack seen front-on: crossed wooden legs and dark straps, on it a closed green suitcase lying flat with two brown belts, brass buckles, a handle and a paper label. Room furniture: middle row, near the bed or the door."
+}

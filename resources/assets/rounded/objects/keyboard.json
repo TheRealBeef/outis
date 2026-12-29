@@ -3620,8 +3620,19 @@
    ],
    "std": "body",
    "z": 0
+  },
+  {
+   "id": "keys",
+   "joint": [
+    0.0,
+    -61.36
+   ],
+   "shapes": [],
+   "parent": "body",
+   "z": 1
   }
  ],
+ "units": 2,
  "line": {
   "colour": "$line",
   "width": 3
@@ -3659,6 +3670,5 @@
  "views": {
   "side": {}
  },
- "description": "Rounded computer keyboard seen from the front and a little above: chunky soft toy grey slab with rows of light keys and a long space bar.",
- "units": 2
+ "description": "Rounded computer keyboard seen from the front and a little above: chunky soft toy grey slab with rows of light keys and a long space bar."
 }

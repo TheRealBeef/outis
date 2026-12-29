@@ -25,7 +25,7 @@ sealed interface DeepLink {
  * - the server's own https links (`https://<server>/#<fragment>`), using the web's hash forms:
  *   `#todo-<id>` (a task), `#automation-<id>[&run=<run id>]` (an automation / one run: automations `run:<id>`),
  *   `#open=chat:<id>`, `#open=<memory|entity|automation|project|research>:<id>` (that item), `#entity-<id>`, `#document-<id>`, `#note-<id>`, `#session-<id>`,
- *   a bare chat UUID, `#open=notes&note=<id>`, `#open=<window>`, `#<window>`, `#email=<folder>:<uid>`
+ *   `#open=helper:<session id>/<helper id>`, a bare chat UUID, `#open=notes&note=<id>`, `#open=<window>`, `#<window>`, `#email=<folder>:<uid>`
  *   (static/js/chat/renderer.js:2245-2251, static/js/ui/boot/lazyModules.js:575-595, static/js/mail/inbox.js:419-435).
  *
  * Item kinds map to native features (`KIND_TO_FEATURE`); web window keys that have another native
@@ -85,7 +85,9 @@ object DeepLinks {
      * (MainShell `openFeature("plan")` opens the chat on screen and asks for the tab, ChatDrawerRequests).
      */
     const val PLAN_WINDOW = "plan"
-    val CHAT_WINDOWS: Set<String> = setOf(PLAN_WINDOW)
+    /** One helper of a chat (arg `<session id>/<helper id>`, web `#open=helper:<sid>/<hid>`): its sub-chat over that chat. */
+    const val HELPER_WINDOW = "helper"
+    val CHAT_WINDOWS: Set<String> = setOf(PLAN_WINDOW, HELPER_WINDOW)
 
     /** Archive & Trash window (web registry `archive`, view `trash`; data/archiveWindow.js). */
     const val ARCHIVE = "archive"
@@ -176,6 +178,7 @@ object DeepLinks {
         val fragment = fragmentRaw.trim()
         if (fragment.isEmpty()) return null
         if (fragment.startsWith("open=chat:")) return decode(fragment.removePrefix("open=chat:").substringBefore('&')).takeIf { it.isNotBlank() }?.let { DeepLink.Chat(it) }
+        if (fragment.startsWith("open=helper:")) return decode(fragment.removePrefix("open=helper:")).takeIf { '/' in it }?.let { feature(HELPER_WINDOW, it, known) }
         AUTOMATION_RUN.find(fragment)?.let { m ->
             val run = m.groupValues[2].takeIf { it.isNotEmpty() }?.let(::decode)
             return feature("automations", if (run != null) "run:$run" else decode(m.groupValues[1]), known)
@@ -193,8 +196,8 @@ object DeepLinks {
             if (window == ARCHIVE || window == TRASH_ARG) return feature(ARCHIVE, archiveArg(params["kind"], if (window == TRASH_ARG) TRASH_ARG else params["view"], params["source"]), known)
             if (window == RUNNING) return feature(RUNNING, params["view"]?.takeIf { it == ACTIVITY_ARG }, known)
             WINDOW_VIEWS[window]?.let { (f, a) -> return feature(f, a, known) }
-            if (window == "projects" && !params["id"].isNullOrBlank() && params["tab"] == "lead")
-                return feature("projects", params.getValue("id") + "/overview" + (params["run"]?.takeIf { it.isNotBlank() }?.let { "?run=$it" } ?: ""), known)
+            if (window == "projects" && !params["id"].isNullOrBlank() && !params["tab"].isNullOrBlank())
+                return feature("projects", params.getValue("id") + "/" + params.getValue("tab"), known)
             val arg = params["note"] ?: params["id"] ?: params["item"]
             return feature(WINDOW_ALIASES[window] ?: window, arg?.takeIf { it.isNotEmpty() }, known)
         }

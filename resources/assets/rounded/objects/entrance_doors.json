@@ -1,0 +1,260 @@
+{
+ "name": "Entrance doors",
+ "kind": "object",
+ "colours": {
+  "wood": "#c07a43",
+  "glass": "#bfe8f8",
+  "brass": "#ffd35a",
+  "line": "#40281a"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0.0,
+    0.0
+   ],
+   "shapes": [
+    {
+     "shape": "rect",
+     "x": -115.0,
+     "y": -270.0,
+     "w": 230.0,
+     "h": 270.0,
+     "r": 14.0,
+     "fill": "$wood"
+    },
+    {
+     "shape": "rect",
+     "x": -102.0,
+     "y": -257.0,
+     "w": 97.45,
+     "h": 38.0,
+     "r": 6,
+     "fill": "$glass"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -87.0856,
+       -225.84
+      ],
+      [
+       -74.8069,
+       -225.84
+      ],
+      [
+       -52.9781,
+       -250.16
+      ],
+      [
+       -65.2568,
+       -250.16
+      ]
+     ],
+     "fill": "$glass.light",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": 4.549999999999997,
+     "y": -257.0,
+     "w": 97.45,
+     "h": 38.0,
+     "r": 6,
+     "fill": "$glass"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       19.464399999999998,
+       -225.84
+      ],
+      [
+       31.7431,
+       -225.84
+      ],
+      [
+       53.5719,
+       -250.16
+      ],
+      [
+       41.2932,
+       -250.16
+      ]
+     ],
+     "fill": "$glass.light",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -102.0,
+     "y": -206.0,
+     "w": 102.0,
+     "h": 206.0,
+     "r": 5,
+     "fill": "$wood"
+    },
+    {
+     "shape": "rect",
+     "x": -84.45,
+     "y": -188.45,
+     "w": 66.9,
+     "h": 136.45,
+     "r": 8,
+     "fill": "$glass"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -72.386,
+       -104.4044
+      ],
+      [
+       -61.064,
+       -104.4044
+      ],
+      [
+       -40.936,
+       -166.6256
+      ],
+      [
+       -52.258,
+       -166.6256
+      ]
+     ],
+     "fill": "$glass.light",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -84.45,
+     "y": -36,
+     "w": 66.9,
+     "h": 24,
+     "r": 5,
+     "fill": "$brass"
+    },
+    {
+     "shape": "rect",
+     "x": -12.626000000000001,
+     "y": -136,
+     "w": 7.0,
+     "h": 54,
+     "r": 3.5,
+     "fill": "$brass"
+    },
+    {
+     "shape": "rect",
+     "x": 0.0,
+     "y": -206.0,
+     "w": 102.0,
+     "h": 206.0,
+     "r": 5,
+     "fill": "$wood"
+    },
+    {
+     "shape": "rect",
+     "x": 17.55,
+     "y": -188.45,
+     "w": 66.9,
+     "h": 136.45,
+     "r": 8,
+     "fill": "$glass"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       29.614000000000004,
+       -104.4044
+      ],
+      [
+       40.93600000000001,
+       -104.4044
+      ],
+      [
+       61.06400000000001,
+       -166.6256
+      ],
+      [
+       49.742000000000004,
+       -166.6256
+      ]
+     ],
+     "fill": "$glass.light",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": 17.55,
+     "y": -36,
+     "w": 66.9,
+     "h": 24,
+     "r": 5,
+     "fill": "$brass"
+    },
+    {
+     "shape": "rect",
+     "x": 5.626000000000001,
+     "y": -136,
+     "w": 7.0,
+     "h": 54,
+     "r": 3.5,
+     "fill": "$brass"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  }
+ ],
+ "units": 2,
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "rounded",
+  "kind": "object",
+  "template": "object_rigid",
+  "drawn": "front",
+  "tier": 2,
+  "group": "objects",
+  "id": "entrance_doors",
+  "name": "entrance doors",
+  "subgroup": "household",
+  "main": "wood",
+  "tags": [
+   "entrance doors",
+   "double doors",
+   "glass doors",
+   "main entrance",
+   "station",
+   "lobby",
+   "school",
+   "door",
+   "fixture"
+  ],
+  "size_cm": {
+   "h": 270,
+   "w": 230,
+   "d": 12
+  },
+  "aliases": [
+   "double doors",
+   "main entrance"
+  ],
+  "shadow": "none"
+ },
+ "views": {
+  "front": {}
+ },
+ "description": "Rounded entrance doors seen front-on: a wide wooden double door with tall glass panes, brass pull handles and kick plates, a strip of panes above. Room fixture: stands in a wall slot; people walk through it."
+}

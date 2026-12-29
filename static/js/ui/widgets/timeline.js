@@ -116,7 +116,7 @@ function _metaHtml(e, subject) {
 function _derivedWord(e) {
   return {
     relation: 'from a relation', field: 'from a field', fact: 'from a fact', project: 'from the project', log: 'from the Log',
-    lead: 'from the lead', frontmatter: 'from the page properties', open_item: 'an open item on the page',
+    frontmatter: 'from the page properties', open_item: 'an open item on the page',
   }[e.basis] || 'worked out from your data';
 }
 
@@ -233,9 +233,6 @@ function _openLink(link) {
     case 'project':
       window.dispatchEvent(new CustomEvent('outis:open-project', { detail: { id: link.id } }));
       break;
-    case 'lead':
-      window.dispatchEvent(new CustomEvent('outis:open-project', { detail: { id: link.project, tab: 'lead' } }));
-      break;
     case 'page':
       if (link.path) window.libraryModule?.openPage?.(link.path);
       break;
@@ -309,7 +306,7 @@ function _form(entry, { kinds = ['goal', 'deadline', 'event', 'change'] } = {}) 
  * Draw the Timeline of `subject` ({type, id}) into `host`. opts: data (first reply), signal,
  * onLink(link) -> true when handled, onChanged() after each write, areas (live areas, default ['timeline']).
  */
-export function mountTimeline(host, subject, { data = null, signal = null, onLink = null, onChanged = null, areas = ['timeline'] } = {}) {
+export function mountTimeline(host, subject, { data = null, signal = null, onLink = null, onChanged = null, areas = ['timeline'], without = '' } = {}) {
   host._tlCtl?.destroy();
   host.classList.add('tl');
   let cur = data;
@@ -356,6 +353,7 @@ export function mountTimeline(host, subject, { data = null, signal = null, onLin
     loading = ctl;
     try {
       cur = await timelineApi.read(subject, { signal: ctl.signal });
+      if (without) cur.entries = (cur.entries || []).filter(e => e.basis !== without);
       if (!destroyed && loading === ctl) draw();
     } catch (err) {
       if (ctl.signal.aborted || destroyed) return;

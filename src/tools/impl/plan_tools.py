@@ -153,6 +153,34 @@ def _checklist_text(new, old) -> str:
     return "\n".join(lines)
 
 
+def _helper_at_work(sid, card, n) -> str:
+    """Note on a ticked step its helper still works on."""
+    from src.agent import subagents
+    h = subagents.step_helpers(str(sid), card.get("id")).get(int(n)) if sid else None
+    return (f" Helper #{h['number']} still works on this step: check its report when it comes, reopen the step if "
+            "something is missing, or stop the helper if it isn't needed.") if h else ""
+
+
+def _unworked(sid, card, n) -> str:
+    """Note on a ticked step nothing was done for: its helper never ran, or no call of this turn could be its work."""
+    from src.agent import subagents
+    from src.plans.start_gate import OWN_TOOLS
+    from src.tools.runtime.journal import current_journal
+    step = ((card or {}).get("steps") or [{}] * int(n))[int(n) - 1]
+    if not sid or subagents.step_helpers(str(sid), card.get("id"), statuses=(*subagents.LIVE, *subagents.TERMINAL)).get(int(n)):
+        return ""
+    if step.get("delegate"):
+        return (f" Step {n} is marked for a helper and none ran for it: if you did it yourself, say so in its result; else "
+                "reopen it (done false) and start its helper.")
+    journal = current_journal()
+    if journal is None or step.get("results") or any(
+            (a.outcome or {}).get("success") and a.tool not in OWN_TOOLS - {"delegate_task", "use_tool"}
+            for a in journal.actions):
+        return ""
+    return (f" No call in this turn did any work for step {n}: if it was done earlier or needs none, say what in its "
+            "result; else reopen it (done false) and do it.")
+
+
 class UpdateStepsTool:
     execute = _scoped(lambda self, content, ctx: self._execute(content, ctx))
 
@@ -253,10 +281,8 @@ class UpdateStepsTool:
                 n_done = sum(1 for s in card.get("steps") or [] if s.get("done"))
                 total = len(card.get("steps") or [])
                 line = (f"{'Checklist' if own else 'Steps'} saved ({n_done}/{total} done).")
-                if card.get("status") == "done" and not own:
-                    line += " Every step is done; the plan is marked done."
-                elif card.get("status") == "verifying":
-                    line += " " + plans_store.VERIFY_NEXT_NOTE
+                if not own and plans_store.ticked_note(card):
+                    line += " " + plans_store.ticked_note(card)
                 out.append(line + (f" {msg}" if msg else ""))
                 applied.append("steps list")
                 if codex:
@@ -279,10 +305,9 @@ class UpdateStepsTool:
                         k = sum(1 for s in card.get("steps") or [] if s.get("done"))
                         out.append(f"Step {int(n)} {'done' if done else 'open again'} "
                                    f"({k}/{len(card.get('steps') or [])} done)."
-                                   + (" Every step is done; the plan is marked done."
-                                      if card.get("status") == "done" else "")
-                                   + (" " + plans_store.VERIFY_NEXT_NOTE if card.get("status") == "verifying" else "")
-                                   + (f" {msg}" if msg else ""))
+                                   + (" " + plans_store.ticked_note(card) if plans_store.ticked_note(card) else "")
+                                   + (f" {msg}" if msg else "")
+                                   + ((_helper_at_work(sid, card, n) or _unworked(sid, card, n)) if done else ""))
                         applied.append(f"step {n} {'tick' if done else 'reopen'}")
             if result_text and steps_to_tick:
                 from src.tools.execution import run_taint_seen

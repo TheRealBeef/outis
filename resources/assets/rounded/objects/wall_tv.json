@@ -1,0 +1,226 @@
+{
+ "name": "Wall television",
+ "kind": "object",
+ "colours": {
+  "case": "#565d69",
+  "sky": "#8fd0ff",
+  "sea": "#3d8bff",
+  "sand": "#ffdf8e",
+  "sail": "#ffffff",
+  "sun": "#ffb020",
+  "glass": "#2b313b",
+  "line": "#2e3440"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0.0,
+    0.0
+   ],
+   "shapes": [
+    {
+     "shape": "rect",
+     "x": -102.0,
+     "y": -120,
+     "w": 204,
+     "h": 120,
+     "r": 12,
+     "fill": "$case"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  },
+  {
+   "id": "screen",
+   "joint": [
+    0.0,
+    -62.0
+   ],
+   "shapes": [
+    {
+     "shape": "rect",
+     "x": -93.0,
+     "y": -111,
+     "w": 186,
+     "h": 98,
+     "r": 7,
+     "fill": "$sky"
+    },
+    {
+     "shape": "circle",
+     "cx": 52.08000000000001,
+     "cy": -83.56,
+     "r": 12.74,
+     "fill": "$sun",
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -91.5,
+       -56.12
+      ],
+      [
+       91.5,
+       -56.12
+      ],
+      [
+       91.5,
+       -26.72
+      ],
+      [
+       -91.5,
+       -26.72
+      ]
+     ],
+     "fill": "$sea",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "path",
+     "d": "M -91.5 -36.519999999999996 C -37.2 -18.88000000000001 37.19999999999999 -28.680000000000007 91.5 -38.480000000000004 L 91.5 -18.0 L 88.0 -14.5 L -88.0 -14.5 L -91.5 -18.0 Z",
+     "fill": "$sand",
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -20.599999999999994,
+       -52.28
+      ],
+      [
+       -20.599999999999994,
+       -90.28
+      ],
+      [
+       -42.599999999999994,
+       -52.28
+      ]
+     ],
+     "fill": "$sail",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -16.599999999999994,
+       -52.28
+      ],
+      [
+       -16.599999999999994,
+       -82.28
+      ],
+      [
+       -0.5999999999999943,
+       -52.28
+      ]
+     ],
+     "fill": "$sail.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -45.599999999999994,
+       -49.28
+      ],
+      [
+       4.400000000000006,
+       -49.28
+      ],
+      [
+       -4.599999999999994,
+       -39.28
+      ],
+      [
+       -36.599999999999994,
+       -39.28
+      ]
+     ],
+     "fill": "$case",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "std": "screen",
+   "z": 2,
+   "swaps": {
+    "off": {
+     "shapes": [
+      {
+       "shape": "rect",
+       "x": -93.0,
+       "y": -111,
+       "w": 186,
+       "h": 98,
+       "r": 7,
+       "fill": "$glass",
+       "stroke": "none"
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "units": 2,
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "rounded",
+  "id": "wall_tv",
+  "name": "wall television",
+  "group": "objects",
+  "subgroup": "household",
+  "tags": [
+   "wall tv",
+   "television",
+   "flat screen",
+   "tv",
+   "screen",
+   "hotel room",
+   "waiting room",
+   "fixture"
+  ],
+  "kind": "object",
+  "template": "object_rigid",
+  "size_cm": {
+   "h": 66,
+   "w": 112,
+   "d": 8
+  },
+  "drawn": "front",
+  "main": "case",
+  "tier": 2,
+  "aliases": [
+   "wall mounted tv",
+   "flat screen on the wall",
+   "wall screen"
+  ]
+ },
+ "views": {
+  "front": {}
+ },
+ "states": {
+  "on": {
+   "screen": 0
+  },
+  "off": {
+   "screen": {
+    "swap": "off"
+   }
+  }
+ },
+ "description": "Rounded flat television seen front-on, hung on the wall: a dark frame, on the screen a sailing boat on a blue sea with sun and beach (state on), or dark glass (off). Room fixture: a wall item, back or side wall."
+}

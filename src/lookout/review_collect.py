@@ -225,7 +225,7 @@ def _load_messages(owner, since: datetime):
         sess = {s.id: {"name": s.name or "Chat", "archived": bool(s.archived), "model": s.model or ""}
                 for s in db.query(Session).filter(_owner_cond(Session.owner, owner),
                                                   Session.trashed_at.is_(None)).all()
-                if (s.name or "").strip() not in ("Nobody", "Incognito")}
+                if not s.incognito}
         rows = []
         ids = list(sess)
         from core.database import in_chunks

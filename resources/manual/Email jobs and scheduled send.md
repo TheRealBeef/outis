@@ -15,7 +15,7 @@ Seeded email jobs (summaries, AI replies, translation, tags, calendar items) and
 ## Where in the UI
 
 - Automations panel > **Built-in** group (collapsed; click its header): the seeded email jobs (Run now, Pause / Resume, Edit).
-- Email panel > folder picker > Scheduled: queued mail with status and last error; cancel from there. On top, **Waiting for your OK**: mail to others the agent staged without a reviewer or card OK (`agent_email_confirm`), each with To / Cc / Bcc, account, staged / expires time, body (3 lines; click for all) and Send (asks first), Edit (opens it in the composer, the staged copy goes) and Discard (asks first; Undo in the toast).
+- Email panel > folder picker > Scheduled: queued mail with status and last error; cancel from there. On top, **Waiting for your approval**: mail to others the agent staged without a reviewer or card OK (`agent_email_confirm`), each with To / Cc / Bcc, account, staged / expires time, body (3 lines; click for all) and Send (asks first), Edit (opens it in the composer, the staged copy goes) and Discard (asks first; Undo in the toast).
 - Editor send menu > **Schedule Send...** queues a draft.
 
 ## What you can do
@@ -37,7 +37,7 @@ Seeded email jobs (summaries, AI replies, translation, tags, calendar items) and
 - Outis restarted while a mail was sending: on the next start it shows as failed with "Outis restarted while sending this email; it may or may not have gone out. Check Sent before sending it again." It is never resent on its own.
 - Any other send error: failed with the server's reason; the draft stays in Drafts.
 - A mail that ends failed (not one still being retried) also sends an "Automation failures" notification, "Scheduled email not sent", with subject, recipient and error; tapping it opens Email ([[Manual/Phone and push]]).
-- Agent mail waiting for your OK: sent only after Send (here, or Needs you > Emails to send); expires after 7 days (`AGENT_EMAIL_DRAFT_EXPIRE_DAYS`), then can't be sent.
+- Agent mail waiting for your approval: sent only after Send (here, or Needs you > Emails to send); expires after 7 days (`AGENT_EMAIL_DRAFT_EXPIRE_DAYS`), then can't be sent.
 
 ## Agent tools
 

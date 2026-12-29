@@ -22,7 +22,7 @@ logger = logging.getLogger(__name__)
 VISUAL_TOOLS = VISUAL_MAKE_TOOLS | {"render_video"}
 LOOK_TOOLS = frozenset({"inspect_media"})
 NOT_EVIDENCE = frozenset({"propose_plan", "request_tools", "ask_user", "schedule_wakeup",
-                          "use_tool", "ask_lookout", "update_goal", "set_delivery", "send_user",
+                          "use_tool", "ask_main", "ask_lookout", "update_goal", "set_delivery", "send_user",
                           "continue_later"}) | PLAN_TOOLS
 
 
@@ -135,7 +135,10 @@ def stale_reason(owner: Any, ev: Dict[str, Any]) -> str:
 
 def line(rid: str, ev_text: str) -> str:
     """The one line a tool result carries for the model."""
-    return f"Evidence id {rid}: {ev_text} (cite it in update_acceptance ticks evidence)."
+    from src.agent.subagents import current_helper
+    use = ("put the id in your report: the main assistant cites it" if current_helper() is not None
+           else "cite it in update_acceptance ticks evidence")
+    return f"Evidence id {rid}: {ev_text} ({use})."
 
 
 # ── recording from tool results ───────────────────────────────────────────

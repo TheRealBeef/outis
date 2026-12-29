@@ -17,6 +17,7 @@ import uuid
 from datetime import datetime, timedelta, timezone
 from typing import Any, Awaitable, Callable, Dict, List, Optional, Tuple
 
+from core import private_chats
 from src.research import store as research_store
 from src.constants import (
     ENTITY_KINDS, ENTITY_WANTED_PROMPT, RESEARCH_DEFAULT_WEB_ROUNDS, RESEARCH_DIG_DEFAULT_ROUNDS, RESEARCH_PROPOSALS_MAX,
@@ -431,6 +432,8 @@ async def create(owner: str, question: str, spec_raw: Optional[Dict[str, Any]] =
     question = " ".join(str(question or "").split()) if "\n" not in str(question or "") else str(question).strip()
     if not question:
         raise PipelineError("A research question is required.", 400)
+    if private_chats.private_work(session_id):
+        raise PipelineError(private_chats.NO_RESEARCH, 409)
     if spec is None:
         try:
             from src.research.spec import list_user_presets

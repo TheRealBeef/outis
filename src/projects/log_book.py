@@ -2,7 +2,7 @@
 
 - ``parse(line) -> {line, key, day, kind, look, text, raw, by, chat}``; ``raw`` = the words with their links, for editing; ``look`` = ``PROJECT_LOG_LOOKS`` (progress | decision |
   failed | tried | idea | note). ``key`` = the words, stable when only the date or kind changes.
-- ``timeline(owner, weeks, back)``: every project with its entries and photo days in that window.
+- ``timeline(owner, weeks, back, one_off=)``: every project with its entries and photo days in that window; one-offs only when asked.
 - ``weekly(owner)``: entries since the last review + quiet projects to decide on; ``keep`` / ``finish_weekly``.
 - ``change(owner, pid, line, ...)``: reword, re-date, change kind, move to another project, remove; the card's progress
   mark follows. ``undo_change`` puts line and mark back where they were; ``take_back``: the newest mark and its entry go.
@@ -21,7 +21,7 @@ from typing import Any, Callable, Dict, Iterable, List, Optional
 from core.text_clip import clip
 from core.timefmt import parse_iso, to_user
 from src import constants as C
-from src.projects import marks, nav, spot, store as projects
+from src.projects import marks, nav, one_off as one_offs, spot, store as projects
 from src.trust import taint
 from src.vault import history as vault_history, trust as vault_trust
 
@@ -71,7 +71,8 @@ def entries_of(owner: Optional[str], rows: List[Dict[str, Any]]) -> Dict[str, Li
     out = {}
     for r in rows:
         where = r.get("spot") or ""
-        got = [parse(ln) for ln in spot.log_entries(owner, where, rel=logs.get(where))] if where else []
+        lines = spot.log_entries(owner, where, rel=logs.get(where)) if where else one_offs.entries(owner, r["id"]) if r.get("one_off") else []
+        got = [parse(ln) for ln in lines]
         out[r["id"]] = sorted((e for e in got if e["day"]), key=lambda e: e["day"])
     return out
 
@@ -90,17 +91,18 @@ def albums_of(pids: Iterable[str]) -> Dict[str, str]:
 
 
 def photos(album: str, *, since: Optional[datetime] = None, limit: Optional[int] = None) -> List[Dict[str, Any]]:
-    """Still images of an album, newest first: ``{id, url, day, title, favorite}``."""
+    """Still images of an album, newest first: ``{id, url, day, title, favorite, width, height}``."""
     from core import database
     from src.vault.gallery import is_video_name, stable_url
     img = database.GalleryImage
     with database.SessionLocal() as db:
-        q = db.query(img.id, img.vault_path, img.created_at, img.taken_at, img.favorite).filter(
+        q = db.query(img.id, img.vault_path, img.created_at, img.taken_at, img.favorite, img.width, img.height).filter(
             img.album_id == album, img.is_active == True, img.vault_path.isnot(None))  # noqa: E712
         if since:
             q = q.filter(img.created_at >= since.astimezone(timezone.utc).replace(tzinfo=None))
         rows = [r for r in q.order_by(img.created_at.desc()).all() if not is_video_name(r.vault_path)]
     return [{"id": r.id, "url": stable_url(r.id) + "?thumb=1", "favorite": bool(r.favorite), "title": r.vault_path.rsplit("/", 1)[-1].rsplit(".", 1)[0],
+             "width": r.width, "height": r.height,
              "day": (r.taken_at.date() if r.taken_at else to_user(r.created_at.replace(tzinfo=timezone.utc)).date()).isoformat()
              if r.taken_at or r.created_at else ""}
             for r in rows[:limit]]
@@ -114,18 +116,18 @@ def _today() -> date:
 def _head(r: Dict[str, Any]) -> Dict[str, Any]:
     n = r.get("nav") or {}
     return {"id": r["id"], "name": r["name"], "category": r.get("category") or "", "status": r.get("board_status") or r["status"],
-            "topic": n.get("topic") or "", "tags": n.get("tags") or [], "picture": r.get("picture"),
+            "one_off": bool(r.get("one_off")), "topic": n.get("topic") or "", "tags": n.get("tags") or [], "picture": r.get("picture"),
             "progress": r.get("progress"), "waiting": r.get("waiting")}
 
 
-def timeline(owner: Optional[str], weeks: Any = None, back: Any = 0) -> Dict[str, Any]:
+def timeline(owner: Optional[str], weeks: Any = None, back: Any = 0, *, one_off: bool = False) -> Dict[str, Any]:
     """The ``weeks`` that end ``back`` weeks ago. ``older``: entries before the window exist."""
     weeks = min(max(int(weeks or C.PROJECT_TIMELINE_WEEKS), 1), C.PROJECT_TIMELINE_WEEKS_MAX)
     most = (_today() - date.min).days // 7 - weeks - 1
     end = _today() - timedelta(weeks=min(max(int(back or 0), 0), most))
     start = end - timedelta(days=7 * weeks - 1)
     first, last = start.isoformat(), end.isoformat()
-    rows = projects.list_projects(owner, "all")
+    rows = [r for r in projects.list_projects(owner, "all") if one_off or not r["one_off"]]
     logs, albums, out, older = entries_of(owner, rows), albums_of([r["id"] for r in rows]), [], False
     for r in rows:
         mine = logs[r["id"]]
@@ -175,7 +177,9 @@ def weekly(owner: Optional[str]) -> Dict[str, Any]:
     done, today = _last_weekly(owner), _today()
     since = min(to_user(done).date(), today - timedelta(days=C.PROJECT_LOOK_BACK_DAYS)) if done else today - timedelta(days=C.PROJECT_LOOK_BACK_DAYS)
     since = max(since, today - timedelta(days=C.PROJECT_LOOK_BACK_DAYS_MAX))
-    rows = [r for r in projects.list_projects(owner, "active") if r["nav"]["topic"] != "loose"]
+    rows = [r for r in projects.list_projects(owner, "active")
+            if r["nav"]["topic"] != "loose" and not r["one_off"]]
+    marks.sized(rows)
     logs = entries_of(owner, rows)
     logged = [{"project": _head(r), **e} for r in rows for e in logs[r["id"]] if e["day"] >= since.isoformat()]
     still = quiet(owner, rows)
@@ -237,7 +241,7 @@ def mark_of(owner: Optional[str], pid: str, line: str) -> Optional[Dict[str, Any
 
 
 def _progress_entries(owner: Optional[str], pid: str, day: str, note: str) -> List[str]:
-    return [e for e in spot.log_entries(owner, spot.spot_path(owner, pid)) if _is_progress(_parts(e), day, note)] if note else []
+    return [e for e in spot.entries(owner, pid) if _is_progress(_parts(e), day, note)] if note else []
 
 
 def progress_entry(owner: Optional[str], pid: str, day: str, note: str) -> str:
@@ -277,7 +281,7 @@ def change(owner: Optional[str], pid: str, line: Any, *, text: Any = None, kind:
         raise projects.ProjectError("Nothing to change.")
     now, mark = parse(new) if new else None, None
     with projects._LOCK, spot._LOG_LOCK, actor(by, session_id):
-        if line not in spot.log_entries(owner, spot.spot_path(owner, pid)):
+        if line not in spot.entries(owner, pid):
             raise projects.ProjectError(_GONE, 409)
         was = mark_of(owner, pid, line)
         if now and now["look"] == "progress" and (was or old["look"] != "progress"):
@@ -289,7 +293,8 @@ def change(owner: Optional[str], pid: str, line: Any, *, text: Any = None, kind:
             if place is None:
                 raise projects.ProjectError(_GONE, 409)
         else:
-            level = vault_trust.level_of_path(owner or None, spot.log_path(owner, pid))
+            level = one_offs.worst_level(one_offs._load(pid)) or vault_trust.APP if one_offs.is_local(owner, pid) \
+                else vault_trust.level_of_path(owner or None, spot.log_path(owner, pid))
             place = _across(owner, pid, line, dest, new, lambda: spot.append_lines(
                 owner, dest, [new], trust=None if vault_trust.is_trusted(level) else level))
         if dest == pid:
@@ -347,8 +352,8 @@ def undo_change(owner: Optional[str], *, project_id: str, line: str, mark: Any =
     now_id, line, now_line = now_id or project_id, spot.as_entry(line), spot.as_entry(now_line)
     place = place if isinstance(place, dict) else None
     with projects._LOCK, spot._LOG_LOCK:
-        if now_line and now_line not in spot.log_entries(owner, spot.spot_path(owner, now_id)):
-            if line in spot.log_entries(owner, spot.spot_path(owner, project_id)):
+        if now_line and now_line not in spot.entries(owner, now_id):
+            if line in spot.entries(owner, project_id):
                 return
             raise projects.ProjectError("changed since", 409)
         if now_line and now_id == project_id:

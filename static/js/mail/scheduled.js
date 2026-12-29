@@ -49,7 +49,7 @@ function _textEl(tag, text, css) {
 function _scheduledTag(text, danger = false) {
   return _textEl('span', text, danger
     ? 'font-size:calc(9px * var(--font-scale));color:var(--red);border:1px solid var(--red);padding:1px 4px;border-radius:4px;flex-shrink:0;'
-    : 'font-size:calc(9px * var(--font-scale));opacity:0.6;border:1px solid var(--border);padding:1px 4px;border-radius:4px;flex-shrink:0;');
+    : 'font-size:calc(9px * var(--font-scale));opacity:max(0.6, var(--dim-min));border:1px solid var(--border);padding:1px 4px;border-radius:4px;flex-shrink:0;');
 }
 
 function _scheduledBtn(title, svg, onClick) {
@@ -152,7 +152,7 @@ function _agentDraftCard(it) {
   if (it.cc) meta.push(`Cc: ${it.cc}`);
   if (it.bcc) meta.push(`Bcc: ${it.bcc}`);
   if (acct) meta.push(`From: ${acct.name || acct.from_address || acct.imap_user || ''}`);
-  const metaEl = _textEl('div', meta.join(' · '), 'font-size:calc(10px * var(--font-scale));opacity:0.7;margin-top:2px;overflow-wrap:anywhere;');
+  const metaEl = _textEl('div', meta.join(' · '), 'font-size:calc(10px * var(--font-scale));opacity:max(0.7, var(--dim-min));margin-top:2px;overflow-wrap:anywhere;');
   metaEl.className = 'email-agent-draft-meta';
   content.appendChild(metaEl);
   const staged = parseTime(it.created_at);
@@ -227,7 +227,7 @@ export async function _loadScheduled(grid, sp) {
   }
 
   if (pending.length) {
-    grid.appendChild(_createEmailDateHeader('Waiting for your OK'));
+    grid.appendChild(_createEmailDateHeader('Waiting for your approval'));
     for (const it of pending) grid.appendChild(_agentDraftCard(it));
     if (items.length) grid.appendChild(_createEmailDateHeader('Scheduled'));
   }
@@ -247,9 +247,9 @@ export async function _loadScheduled(grid, sp) {
     content.innerHTML = `
       <div style="display:flex;align-items:center;gap:6px;">
         <span class="memory-item-title">${_esc(subject)}</span>
-        ${it.status === 'failed' ? '<span style="font-size:calc(9px * var(--font-scale));color:var(--red);border:1px solid var(--red);padding:1px 4px;border-radius:4px;">FAILED</span>' : '<span style="font-size:calc(9px * var(--font-scale));opacity:0.6;border:1px solid var(--border);padding:1px 4px;border-radius:4px;">PENDING</span>'}
+        ${it.status === 'failed' ? '<span style="font-size:calc(9px * var(--font-scale));color:var(--red);border:1px solid var(--red);padding:1px 4px;border-radius:4px;">FAILED</span>' : '<span style="font-size:calc(9px * var(--font-scale));opacity:max(0.6, var(--dim-min));border:1px solid var(--border);padding:1px 4px;border-radius:4px;">PENDING</span>'}
       </div>
-      <div style="font-size:calc(10px * var(--font-scale));opacity:0.7;margin-top:2px;">
+      <div style="font-size:calc(10px * var(--font-scale));opacity:max(0.7, var(--dim-min));margin-top:2px;">
         To: ${_esc(toDisplay)} · Sends ${_esc(dateStr)}
       </div>
       ${it.error ? `<div style="font-size:calc(10px * var(--font-scale));color:var(--red);margin-top:2px;">${_esc(it.error)}</div>` : ''}

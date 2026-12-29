@@ -279,12 +279,12 @@ async function _mount(host) {
       { key: 'import', label: 'Import JSON or vCard…', icon: 'plus', run: () => _pickImport() },
       { key: 'carddav', label: 'Phone contacts (CardDAV)…', icon: 'external-link', title: 'Read-only address book for phone contacts', run: () => _phoneContacts() },
     ],
-    review: { title: 'Review: walk through these with a lead, one by one (it asks, you confirm, correct or add; Timelines too)',
+    review: { title: 'Review: walk through these with the agent, one by one (it asks, you confirm, correct or add; Timelines too)',
       run: () => import('../projects/reviewStart.js').then(m => m.openListReview('entities', _reviewPreset())).catch(() => {}) },
     tidy: () => tidyControl('entities', { id: 'entities-tidy-btn', onDone: () => _kit?.reload({ keepScroll: true }) }),
     select: {
       actions: [{ key: 'review', label: 'Review picked', icon: 'circle-check', id: 'entities-bulk-review',
-        title: 'Walk through the picked ones with a lead',
+        title: 'Walk through the picked ones with the agent',
         run: async (ids) => {
           const m = await import('../projects/reviewStart.js');
           const out = await m.reviewPicked('entities', ids, document.getElementById('entities-bulk-review'));

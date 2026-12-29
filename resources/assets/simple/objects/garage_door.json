@@ -1,0 +1,386 @@
+{
+ "name": "Garage door",
+ "kind": "object",
+ "colours": {
+  "panel": "#f0c24e",
+  "frame": "#7f5c3e",
+  "glass": "#a9d8ec",
+  "metal": "#87929d",
+  "line": "#4a3828"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0.0,
+    0.0
+   ],
+   "shapes": [
+    {
+     "shape": "rect",
+     "x": -130.0,
+     "y": -234,
+     "w": 260,
+     "h": 14,
+     "r": 0.84,
+     "fill": "$frame"
+    },
+    {
+     "shape": "rect",
+     "x": -130.0,
+     "y": -232,
+     "w": 11,
+     "h": 232,
+     "r": 0.66,
+     "fill": "$frame"
+    },
+    {
+     "shape": "rect",
+     "x": 119.0,
+     "y": -232,
+     "w": 11,
+     "h": 232,
+     "r": 0.66,
+     "fill": "$frame"
+    },
+    {
+     "shape": "rect",
+     "x": -119.0,
+     "y": -223,
+     "w": 238,
+     "h": 223,
+     "r": 2,
+     "fill": "$panel.shade"
+    },
+    {
+     "shape": "rect",
+     "x": -119.0,
+     "y": -220.0,
+     "w": 238,
+     "h": 50.0,
+     "r": 3.0,
+     "fill": "$panel"
+    },
+    {
+     "shape": "rect",
+     "x": -110.0,
+     "y": -211.0,
+     "w": 48.25,
+     "h": 32.0,
+     "r": 1.92,
+     "fill": "$panel.light"
+    },
+    {
+     "shape": "rect",
+     "x": -52.75,
+     "y": -211.0,
+     "w": 48.25,
+     "h": 32.0,
+     "r": 1.92,
+     "fill": "$panel.light"
+    },
+    {
+     "shape": "rect",
+     "x": 4.5,
+     "y": -211.0,
+     "w": 48.25,
+     "h": 32.0,
+     "r": 1.92,
+     "fill": "$panel.light"
+    },
+    {
+     "shape": "rect",
+     "x": 61.75,
+     "y": -211.0,
+     "w": 48.25,
+     "h": 32.0,
+     "r": 1.92,
+     "fill": "$panel.light"
+    },
+    {
+     "shape": "rect",
+     "x": -119.0,
+     "y": -165.0,
+     "w": 238,
+     "h": 50.0,
+     "r": 3.0,
+     "fill": "$panel"
+    },
+    {
+     "shape": "rect",
+     "x": -110.0,
+     "y": -156.0,
+     "w": 48.25,
+     "h": 32.0,
+     "r": 1.92,
+     "fill": "$glass"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -100.35,
+       -128.0
+      ],
+      [
+       -92.63,
+       -128.0
+      ],
+      [
+       -80.08500000000001,
+       -152.0
+      ],
+      [
+       -87.805,
+       -152.0
+      ]
+     ],
+     "fill": "$glass.light",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -52.75,
+     "y": -156.0,
+     "w": 48.25,
+     "h": 32.0,
+     "r": 1.92,
+     "fill": "$glass"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -43.1,
+       -128.0
+      ],
+      [
+       -35.379999999999995,
+       -128.0
+      ],
+      [
+       -22.835,
+       -152.0
+      ],
+      [
+       -30.555,
+       -152.0
+      ]
+     ],
+     "fill": "$glass.light",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": 4.5,
+     "y": -156.0,
+     "w": 48.25,
+     "h": 32.0,
+     "r": 1.92,
+     "fill": "$glass"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       14.15,
+       -128.0
+      ],
+      [
+       21.87,
+       -128.0
+      ],
+      [
+       34.415,
+       -152.0
+      ],
+      [
+       26.695,
+       -152.0
+      ]
+     ],
+     "fill": "$glass.light",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": 61.75,
+     "y": -156.0,
+     "w": 48.25,
+     "h": 32.0,
+     "r": 1.92,
+     "fill": "$glass"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       71.4,
+       -128.0
+      ],
+      [
+       79.12,
+       -128.0
+      ],
+      [
+       91.66499999999999,
+       -152.0
+      ],
+      [
+       83.945,
+       -152.0
+      ]
+     ],
+     "fill": "$glass.light",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -119.0,
+     "y": -110.0,
+     "w": 238,
+     "h": 50.0,
+     "r": 3.0,
+     "fill": "$panel"
+    },
+    {
+     "shape": "rect",
+     "x": -110.0,
+     "y": -101.0,
+     "w": 48.25,
+     "h": 32.0,
+     "r": 1.92,
+     "fill": "$panel.light"
+    },
+    {
+     "shape": "rect",
+     "x": -52.75,
+     "y": -101.0,
+     "w": 48.25,
+     "h": 32.0,
+     "r": 1.92,
+     "fill": "$panel.light"
+    },
+    {
+     "shape": "rect",
+     "x": 4.5,
+     "y": -101.0,
+     "w": 48.25,
+     "h": 32.0,
+     "r": 1.92,
+     "fill": "$panel.light"
+    },
+    {
+     "shape": "rect",
+     "x": 61.75,
+     "y": -101.0,
+     "w": 48.25,
+     "h": 32.0,
+     "r": 1.92,
+     "fill": "$panel.light"
+    },
+    {
+     "shape": "rect",
+     "x": -119.0,
+     "y": -55.0,
+     "w": 238,
+     "h": 55.0,
+     "r": 3.3,
+     "fill": "$panel"
+    },
+    {
+     "shape": "rect",
+     "x": -110.0,
+     "y": -46.0,
+     "w": 48.25,
+     "h": 32.0,
+     "r": 1.92,
+     "fill": "$panel.light"
+    },
+    {
+     "shape": "rect",
+     "x": -52.75,
+     "y": -46.0,
+     "w": 48.25,
+     "h": 32.0,
+     "r": 1.92,
+     "fill": "$panel.light"
+    },
+    {
+     "shape": "rect",
+     "x": 4.5,
+     "y": -46.0,
+     "w": 48.25,
+     "h": 32.0,
+     "r": 1.92,
+     "fill": "$panel.light"
+    },
+    {
+     "shape": "rect",
+     "x": 61.75,
+     "y": -46.0,
+     "w": 48.25,
+     "h": 32.0,
+     "r": 1.92,
+     "fill": "$panel.light"
+    },
+    {
+     "shape": "rect",
+     "x": -20,
+     "y": -31.5,
+     "w": 40,
+     "h": 8,
+     "r": 0.48,
+     "fill": "$metal"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  }
+ ],
+ "units": 2,
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "simple",
+  "id": "garage_door",
+  "name": "garage door",
+  "group": "objects",
+  "subgroup": "tool",
+  "tags": [
+   "garage door",
+   "sectional door",
+   "overhead door",
+   "roller door",
+   "garage",
+   "workshop",
+   "door",
+   "fixture"
+  ],
+  "kind": "object",
+  "template": "object_rigid",
+  "size_cm": {
+   "h": 225,
+   "w": 250,
+   "d": 12
+  },
+  "drawn": "front",
+  "main": "panel",
+  "tier": 2,
+  "aliases": [
+   "overhead door",
+   "workshop door",
+   "up-and-over door"
+  ]
+ },
+ "views": {
+  "front": {}
+ },
+ "description": "Simple garage door seen front-on: a wide yellow sectional door of four panels, one with a row of windows, a handle low in the middle, a brown frame. Room fixture: stands in a wall or side wall slot; people walk through it."
+}

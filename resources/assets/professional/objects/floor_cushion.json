@@ -1,0 +1,124 @@
+{
+ "name": "Floor cushion",
+ "kind": "object",
+ "colours": {
+  "cloth": "#7c5a9e",
+  "trim": "#dcb24a",
+  "line": "#38264a"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0.0,
+    0.0
+   ],
+   "shapes": [
+    {
+     "shape": "path",
+     "d": "M -79.0 -41.0 C -84.4 -23.200000000000003 -83.0 -2 -60.599999999999994 0 L 60.599999999999994 0 C 83.0 -2 84.4 -23.200000000000003 79.0 -41.0 Z",
+     "fill": "$cloth.shade"
+    },
+    {
+     "shape": "line",
+     "points": [
+      [
+       -77.0,
+       -24.36
+      ],
+      [
+       -41.5,
+       -12.36
+      ],
+      [
+       0,
+       -9.36
+      ],
+      [
+       41.5,
+       -12.36
+      ],
+      [
+       77.0,
+       -24.36
+      ]
+     ],
+     "stroke": "$trim",
+     "width": 5.2,
+     "smooth": true
+    },
+    {
+     "shape": "ellipse",
+     "cx": 0,
+     "cy": -41.0,
+     "rx": 81.0,
+     "ry": 17.0,
+     "rotate": 0,
+     "fill": "$cloth"
+    },
+    {
+     "shape": "ellipse",
+     "cx": -33.2,
+     "cy": -47.0,
+     "rx": 21.580000000000002,
+     "ry": 4.0,
+     "rotate": -5,
+     "fill": "$cloth.light",
+     "stroke": "none"
+    },
+    {
+     "shape": "ellipse",
+     "cx": 0,
+     "cy": -41.0,
+     "rx": 13,
+     "ry": 6,
+     "rotate": 0,
+     "fill": "$trim"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  }
+ ],
+ "units": 2,
+ "line": {
+  "colour": "$line",
+  "width": 2
+ },
+ "asset": {
+  "style": "professional",
+  "id": "floor_cushion",
+  "name": "floor cushion",
+  "group": "objects",
+  "subgroup": "household",
+  "tags": [
+   "floor cushion",
+   "cushion",
+   "meditation cushion",
+   "prayer cushion",
+   "seat",
+   "pouffe",
+   "temple",
+   "fixture"
+  ],
+  "kind": "object",
+  "template": "object_rigid",
+  "size_cm": {
+   "h": 22,
+   "w": 62,
+   "d": 60
+  },
+  "drawn": "front",
+  "main": "cloth",
+  "tier": 2,
+  "aliases": [
+   "meditation cushion",
+   "zafu",
+   "sitting cushion"
+  ]
+ },
+ "views": {
+  "front": {}
+ },
+ "description": "Professional round floor cushion seen front-on and a little from above: a plump purple sitting cushion with a golden button and piping. Room fixture: a floor slot."
+}

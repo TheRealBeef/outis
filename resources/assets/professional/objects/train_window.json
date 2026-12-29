@@ -1,0 +1,399 @@
+{
+ "name": "Train window",
+ "kind": "object",
+ "colours": {
+  "frame": "#cfd5db",
+  "seal": "#3a424c",
+  "sky": "#a9cbe6",
+  "far": "#7d9c94",
+  "field": "#86a866",
+  "crop": "#cdb468",
+  "night": "#1f2a48",
+  "blind": "#b89a5c",
+  "line": "#2d353e"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0.0,
+    0.0
+   ],
+   "shapes": [
+    {
+     "shape": "rect",
+     "x": -102.0,
+     "y": -125,
+     "w": 204,
+     "h": 125,
+     "r": 16,
+     "fill": "$frame"
+    },
+    {
+     "shape": "rect",
+     "x": -86.0,
+     "y": -122.5,
+     "w": 172,
+     "h": 2,
+     "r": 1,
+     "fill": "$frame.light",
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -86.0,
+       -4.5
+      ],
+      [
+       86.0,
+       -4.5
+      ],
+      [
+       86.0,
+       -2.0
+      ],
+      [
+       -86.0,
+       -2.0
+      ]
+     ],
+     "fill": "$frame.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -94.0,
+     "y": -117,
+     "w": 188,
+     "h": 109,
+     "r": 11.2,
+     "fill": "$seal",
+     "stroke": "none"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  },
+  {
+   "id": "view",
+   "joint": [
+    0.0,
+    -62.5
+   ],
+   "shapes": [
+    {
+     "shape": "rect",
+     "x": -90.0,
+     "y": -113,
+     "w": 180,
+     "h": 101,
+     "r": 8.0,
+     "fill": "$sky",
+     "stroke": "none"
+    },
+    {
+     "shape": "path",
+     "d": "M -90.0 -58.5 C -67.5 -58.5 -67.5 -72.6 -45.0 -72.6 C -22.5 -72.6 -22.5 -54.4 0.0 -54.4 C 22.5 -54.4 22.5 -68.6 45.0 -68.6 C 67.5 -68.6 67.5 -52.4 90.0 -52.4 L 90.0 -20.0 Q 90.0 -12.0 82.0 -12.0 L -82.0 -12.0 Q -90.0 -12.0 -90.0 -20.0 Z",
+     "fill": "$far",
+     "stroke": "none"
+    },
+    {
+     "shape": "path",
+     "d": "M -90.0 -42.3 C -67.5 -42.3 -67.5 -36.2 -45.0 -36.2 C -22.5 -36.2 -22.5 -45.3 0.0 -45.3 C 22.5 -45.3 22.5 -38.3 45.0 -38.3 C 67.5 -38.3 67.5 -44.3 90.0 -44.3 L 90.0 -20.0 Q 90.0 -12.0 82.0 -12.0 L -82.0 -12.0 Q -90.0 -12.0 -90.0 -20.0 Z",
+     "fill": "$field",
+     "stroke": "none"
+    },
+    {
+     "shape": "path",
+     "d": "M -90.0 -20.1 C -67.5 -20.1 -67.5 -28.2 -45.0 -28.2 C -22.5 -28.2 -22.5 -25.1 0.0 -25.1 C 22.5 -25.1 22.5 -21.1 45.0 -21.1 C 67.5 -21.1 67.5 -19.1 90.0 -19.1 L 90.0 -20.0 Q 90.0 -12.0 82.0 -12.0 L -82.0 -12.0 Q -90.0 -12.0 -90.0 -20.0 Z",
+     "fill": "$crop",
+     "stroke": "none"
+    },
+    {
+     "shape": "ellipse",
+     "cx": -59.4,
+     "cy": -40.684,
+     "rx": 8.7264,
+     "ry": 11.514,
+     "rotate": 0,
+     "fill": "$field.shade",
+     "stroke": "none"
+    },
+    {
+     "shape": "ellipse",
+     "cx": -45.0,
+     "cy": -38.563,
+     "rx": 6.5447999999999995,
+     "ry": 8.635499999999999,
+     "rotate": 0,
+     "fill": "$field.shade",
+     "stroke": "none"
+    },
+    {
+     "shape": "ellipse",
+     "cx": 57.599999999999994,
+     "cy": -41.5324,
+     "rx": 9.59904,
+     "ry": 12.6654,
+     "rotate": 0,
+     "fill": "$field.shade",
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": 1,
+   "swaps": {
+    "night": {
+     "shapes": [
+      {
+       "shape": "rect",
+       "x": -90.0,
+       "y": -113,
+       "w": 180,
+       "h": 101,
+       "r": 8.0,
+       "fill": "$night",
+       "stroke": "none"
+      },
+      {
+       "shape": "path",
+       "d": "M -90.0 -58.5 C -67.5 -58.5 -67.5 -72.6 -45.0 -72.6 C -22.5 -72.6 -22.5 -54.4 0.0 -54.4 C 22.5 -54.4 22.5 -68.6 45.0 -68.6 C 67.5 -68.6 67.5 -52.4 90.0 -52.4 L 90.0 -20.0 Q 90.0 -12.0 82.0 -12.0 L -82.0 -12.0 Q -90.0 -12.0 -90.0 -20.0 Z",
+       "fill": "$night.shade",
+       "stroke": "none"
+      },
+      {
+       "shape": "circle",
+       "cx": -72.0,
+       "cy": -32.2,
+       "r": 1.9,
+       "fill": "$crop",
+       "stroke": "none"
+      },
+      {
+       "shape": "circle",
+       "cx": -61.2,
+       "cy": -29.17,
+       "r": 1.9,
+       "fill": "$crop",
+       "stroke": "none"
+      },
+      {
+       "shape": "circle",
+       "cx": -14.400000000000006,
+       "cy": -34.22,
+       "r": 1.9,
+       "fill": "$crop",
+       "stroke": "none"
+      },
+      {
+       "shape": "circle",
+       "cx": -5.400000000000006,
+       "cy": -30.18,
+       "r": 1.9,
+       "fill": "$crop",
+       "stroke": "none"
+      },
+      {
+       "shape": "circle",
+       "cx": 5.400000000000006,
+       "cy": -33.21,
+       "r": 1.9,
+       "fill": "$crop",
+       "stroke": "none"
+      },
+      {
+       "shape": "circle",
+       "cx": 54.0,
+       "cy": -28.16,
+       "r": 1.9,
+       "fill": "$crop",
+       "stroke": "none"
+      },
+      {
+       "shape": "circle",
+       "cx": 64.80000000000001,
+       "cy": -32.2,
+       "r": 1.9,
+       "fill": "$crop",
+       "stroke": "none"
+      },
+      {
+       "shape": "circle",
+       "cx": 46.80000000000001,
+       "cy": -82.7,
+       "r": 8.585,
+       "fill": "$crop",
+       "stroke": "none"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "fittings",
+   "joint": [
+    0.0,
+    -113
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       3.6000000000000085,
+       -97
+      ],
+      [
+       27.0,
+       -97
+      ],
+      [
+       -9.0,
+       -16
+      ],
+      [
+       -32.4,
+       -16
+      ]
+     ],
+     "fill": "#ffffff",
+     "smooth": false,
+     "opacity": 0.22,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       35.999999999999986,
+       -97
+      ],
+      [
+       45.0,
+       -97
+      ],
+      [
+       9.000000000000014,
+       -16
+      ],
+      [
+       -1.4210854715202004e-14,
+       -16
+      ]
+     ],
+     "fill": "#ffffff",
+     "smooth": false,
+     "opacity": 0.22,
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -91.0,
+     "y": -115,
+     "w": 182,
+     "h": 12,
+     "r": 0.24,
+     "fill": "$blind"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       89.0,
+       -113.0
+      ],
+      [
+       91.0,
+       -115
+      ],
+      [
+       91.0,
+       -103
+      ],
+      [
+       -91.0,
+       -103
+      ],
+      [
+       -89.0,
+       -105.0
+      ],
+      [
+       89.0,
+       -105.0
+      ]
+     ],
+     "fill": "$blind.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -13,
+     "y": -105,
+     "w": 26,
+     "h": 7,
+     "r": 0.14,
+     "fill": "$frame"
+    }
+   ],
+   "parent": "body",
+   "z": 2
+  }
+ ],
+ "units": 2,
+ "line": {
+  "colour": "$line",
+  "width": 2
+ },
+ "asset": {
+  "style": "professional",
+  "id": "train_window",
+  "name": "train window",
+  "group": "objects",
+  "subgroup": "household",
+  "tags": [
+   "train window",
+   "carriage window",
+   "railway",
+   "train",
+   "window",
+   "landscape",
+   "view",
+   "travel",
+   "fixture"
+  ],
+  "kind": "object",
+  "template": "object_rigid",
+  "size_cm": {
+   "h": 92,
+   "w": 150,
+   "d": 8
+  },
+  "drawn": "front",
+  "main": "frame",
+  "tier": 2,
+  "aliases": [
+   "carriage window",
+   "coach window",
+   "railway window"
+  ]
+ },
+ "views": {
+  "front": {}
+ },
+ "states": {
+  "day": {
+   "view": 0
+  },
+  "night": {
+   "view": {
+    "swap": "night"
+   }
+  }
+ },
+ "description": "Professional wide train window seen from inside: a light rounded frame with a dark seal, a rolled-up yellow blind, hills, fields and trees outside (state day) or a dark land with far lights and a moon (night). Room fixture: a wall item."
+}

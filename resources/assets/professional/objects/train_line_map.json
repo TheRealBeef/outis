@@ -1,0 +1,406 @@
+{
+ "name": "Train line map",
+ "kind": "object",
+ "colours": {
+  "paper": "#f6f4ee",
+  "frame": "#7c858f",
+  "red": "#bd4840",
+  "blue": "#33608f",
+  "green": "#4c8a5e",
+  "river": "#cfdfe9",
+  "line": "#2d353e"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0.0,
+    0.0
+   ],
+   "shapes": [
+    {
+     "shape": "rect",
+     "x": -75.0,
+     "y": -88,
+     "w": 150,
+     "h": 88,
+     "r": 1.76,
+     "fill": "$frame"
+    },
+    {
+     "shape": "rect",
+     "x": -70.5,
+     "y": -83.5,
+     "w": 141.0,
+     "h": 79.0,
+     "r": 1.58,
+     "fill": "$paper"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -19.740000000000002,
+       -81.5
+      ],
+      [
+       -4.230000000000004,
+       -81.5
+      ],
+      [
+       -14.099999999999994,
+       -6.5
+      ],
+      [
+       -32.43,
+       -6.5
+      ]
+     ],
+     "fill": "$river",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "line",
+     "points": [
+      [
+       -58.3176,
+       -20.299999999999997
+      ],
+      [
+       -26.50800000000001,
+       -20.299999999999997
+      ],
+      [
+       0.0,
+       -44.0
+      ],
+      [
+       23.857200000000006,
+       -69.28
+      ],
+      [
+       58.3176,
+       -69.28
+      ]
+     ],
+     "stroke": "$green",
+     "width": 4.2,
+     "smooth": false
+    },
+    {
+     "shape": "line",
+     "points": [
+      [
+       -58.3176,
+       -67.7
+      ],
+      [
+       -29.1588,
+       -67.7
+      ],
+      [
+       0.0,
+       -44.0
+      ],
+      [
+       26.507999999999996,
+       -20.299999999999997
+      ],
+      [
+       58.3176,
+       -20.299999999999997
+      ]
+     ],
+     "stroke": "$blue",
+     "width": 4.2,
+     "smooth": false
+    },
+    {
+     "shape": "line",
+     "points": [
+      [
+       -58.3176,
+       -44.0
+      ],
+      [
+       58.3176,
+       -44.0
+      ]
+     ],
+     "stroke": "$red",
+     "width": 4.2,
+     "smooth": false
+    },
+    {
+     "shape": "circle",
+     "cx": -43.7382,
+     "cy": -20.299999999999997,
+     "r": 6.3,
+     "fill": "$green",
+     "stroke": "none"
+    },
+    {
+     "shape": "circle",
+     "cx": -43.7382,
+     "cy": -20.299999999999997,
+     "r": 2.418,
+     "fill": "$paper",
+     "stroke": "none"
+    },
+    {
+     "shape": "circle",
+     "cx": 39.762,
+     "cy": -69.28,
+     "r": 6.3,
+     "fill": "$green",
+     "stroke": "none"
+    },
+    {
+     "shape": "circle",
+     "cx": 39.762,
+     "cy": -69.28,
+     "r": 2.418,
+     "fill": "$paper",
+     "stroke": "none"
+    },
+    {
+     "shape": "circle",
+     "cx": 58.3176,
+     "cy": -69.28,
+     "r": 6.3,
+     "fill": "$green",
+     "stroke": "none"
+    },
+    {
+     "shape": "circle",
+     "cx": 58.3176,
+     "cy": -69.28,
+     "r": 2.418,
+     "fill": "$paper",
+     "stroke": "none"
+    },
+    {
+     "shape": "circle",
+     "cx": -58.3176,
+     "cy": -67.7,
+     "r": 6.3,
+     "fill": "$blue",
+     "stroke": "none"
+    },
+    {
+     "shape": "circle",
+     "cx": -58.3176,
+     "cy": -67.7,
+     "r": 2.418,
+     "fill": "$paper",
+     "stroke": "none"
+    },
+    {
+     "shape": "circle",
+     "cx": -39.762,
+     "cy": -67.7,
+     "r": 6.3,
+     "fill": "$blue",
+     "stroke": "none"
+    },
+    {
+     "shape": "circle",
+     "cx": -39.762,
+     "cy": -67.7,
+     "r": 2.418,
+     "fill": "$paper",
+     "stroke": "none"
+    },
+    {
+     "shape": "circle",
+     "cx": 39.762,
+     "cy": -20.299999999999997,
+     "r": 6.3,
+     "fill": "$blue",
+     "stroke": "none"
+    },
+    {
+     "shape": "circle",
+     "cx": 39.762,
+     "cy": -20.299999999999997,
+     "r": 2.418,
+     "fill": "$paper",
+     "stroke": "none"
+    },
+    {
+     "shape": "circle",
+     "cx": 58.3176,
+     "cy": -20.299999999999997,
+     "r": 6.3,
+     "fill": "$blue",
+     "stroke": "none"
+    },
+    {
+     "shape": "circle",
+     "cx": 58.3176,
+     "cy": -20.299999999999997,
+     "r": 2.418,
+     "fill": "$paper",
+     "stroke": "none"
+    },
+    {
+     "shape": "circle",
+     "cx": -58.3176,
+     "cy": -44.0,
+     "r": 6.3,
+     "fill": "$red",
+     "stroke": "none"
+    },
+    {
+     "shape": "circle",
+     "cx": -58.3176,
+     "cy": -44.0,
+     "r": 2.418,
+     "fill": "$paper",
+     "stroke": "none"
+    },
+    {
+     "shape": "circle",
+     "cx": -39.762,
+     "cy": -44.0,
+     "r": 6.3,
+     "fill": "$red",
+     "stroke": "none"
+    },
+    {
+     "shape": "circle",
+     "cx": -39.762,
+     "cy": -44.0,
+     "r": 2.418,
+     "fill": "$paper",
+     "stroke": "none"
+    },
+    {
+     "shape": "circle",
+     "cx": -21.206399999999995,
+     "cy": -44.0,
+     "r": 6.3,
+     "fill": "$red",
+     "stroke": "none"
+    },
+    {
+     "shape": "circle",
+     "cx": -21.206399999999995,
+     "cy": -44.0,
+     "r": 2.418,
+     "fill": "$paper",
+     "stroke": "none"
+    },
+    {
+     "shape": "circle",
+     "cx": 21.206400000000002,
+     "cy": -44.0,
+     "r": 6.3,
+     "fill": "$red",
+     "stroke": "none"
+    },
+    {
+     "shape": "circle",
+     "cx": 21.206400000000002,
+     "cy": -44.0,
+     "r": 2.418,
+     "fill": "$paper",
+     "stroke": "none"
+    },
+    {
+     "shape": "circle",
+     "cx": 39.762,
+     "cy": -44.0,
+     "r": 6.3,
+     "fill": "$red",
+     "stroke": "none"
+    },
+    {
+     "shape": "circle",
+     "cx": 39.762,
+     "cy": -44.0,
+     "r": 2.418,
+     "fill": "$paper",
+     "stroke": "none"
+    },
+    {
+     "shape": "circle",
+     "cx": 58.3176,
+     "cy": -44.0,
+     "r": 6.3,
+     "fill": "$red",
+     "stroke": "none"
+    },
+    {
+     "shape": "circle",
+     "cx": 58.3176,
+     "cy": -44.0,
+     "r": 2.418,
+     "fill": "$paper",
+     "stroke": "none"
+    },
+    {
+     "shape": "circle",
+     "cx": 0.0,
+     "cy": -44.0,
+     "r": 9.36,
+     "fill": "$line",
+     "stroke": "none"
+    },
+    {
+     "shape": "circle",
+     "cx": 0.0,
+     "cy": -44.0,
+     "r": 5.85,
+     "fill": "$paper",
+     "stroke": "none"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  }
+ ],
+ "units": 2,
+ "line": {
+  "colour": "$line",
+  "width": 2
+ },
+ "asset": {
+  "style": "professional",
+  "id": "train_line_map",
+  "name": "train line map",
+  "group": "objects",
+  "subgroup": "household",
+  "tags": [
+   "train line map",
+   "route map",
+   "metro map",
+   "network map",
+   "railway",
+   "train",
+   "stops",
+   "fixture"
+  ],
+  "kind": "object",
+  "template": "object_rigid",
+  "size_cm": {
+   "h": 42,
+   "w": 72,
+   "d": 3
+  },
+  "drawn": "front",
+  "main": "paper",
+  "tier": 2,
+  "aliases": [
+   "route map",
+   "line map",
+   "network map",
+   "subway map"
+  ]
+ },
+ "views": {
+  "front": {}
+ },
+ "description": "Professional railway line map in a grey frame: red, blue and green lines with ringed stops crossing at one interchange, a pale river. No lettering. Room fixture: a wall item."
+}

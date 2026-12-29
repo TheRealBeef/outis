@@ -18,12 +18,12 @@ Agent: find the section with `find_wiki` action `manual` (filter `area`, `tool`,
 - [[Manual/Lookout]]: The second model that watches a chat or window and suggests; the Lookout popup.
 - [[Manual/Lookout settings]]: Settings > Lookout: feedback types, window actions, triggers, instructions, limits, the System review and the Lookout log.
 - [[Manual/System review]]: Lookout System Review: a weekly outside look at how you use Outis (chats, tools, models, automations, knowledge, research, content; admins also logs, hosts, all users): report in the wiki Reviews folder, memories / entities / wiki pages with Undo, setting / automation / skill cards in Lookout.
-- [[Manual/Plans and checklists]]: Plan mode, plan cards to approve, the turn's checklist and plan, items the agent adds as it goes.
+- [[Manual/Plans and checklists]]: what a chat does (Auto, Ask, Plan, Goal, Research), plan cards to approve, the turn's checklist and plan, items the agent adds as it goes.
 - [[Manual/Context and compaction]]: Context budget, compaction, recap cards, what the model saw, usage.
 - [[Manual/Context settings]]: Settings > Agent Tools > Context: every context budget, trim, compaction and injection limit, with what each gains and costs.
 - [[Manual/Wiki]]: The Wiki of linked pages: links, graph, export/import, tidy, bulk edit, filing, daily notes, gallery link.
-- [[Manual/Wiki structure]]: How the wiki is organized and how to change it: what goes where, folders, internal folders, folder notes, templates, the Inbox, Restructure (a project lead proposes a structure), folder rename and move.
-- [[Manual/Wiki review]]: Reviewing the wiki: each page's review fields (reviewed, rhythm, due, needs more, to-dos), the Review… dialog (walk or restructure, coverage per folder), review slices run by a project lead with your Start, move a section, an area's expects.
+- [[Manual/Wiki structure]]: How the wiki is organized and how to change it: what goes where, folders, internal folders, folder notes, templates, the Inbox, Restructure (the agent proposes a structure), folder rename and move.
+- [[Manual/Wiki review]]: Reviewing the wiki: each page's review fields (reviewed, rhythm, due, needs more, to-dos), the Review… dialog (walk or restructure, coverage per folder), review slices that wait for your Start, move a section, an area's expects.
 - [[Manual/Open items]]: Tasks and questions written in wiki pages: one list per project or for the whole wiki, ticked, answered or scheduled as a Tasks item that ticks both ways.
 - [[Manual/Formats]]: Writing guides Outis reads before writing a kind of document; projects tailor them.
 - [[Manual/Timeline]]: Dated events, changes, deadlines and goals on entities, projects, wiki pages and memories, with fuzzy dates; Tasks and Calendar items as roll-ups.
@@ -43,7 +43,7 @@ Agent: find the section with `find_wiki` action `manual` (filter `area`, `tool`,
 - [[Manual/Reference shelf]]: PDFs kept as reference (datasheets, manuals, standards, papers): the original in Library > Documents > Reference with its text per page, a wiki card with a page map, page links from wiki pages, how the assistant reads pages and looks at diagrams.
 - [[Manual/Research]]: Research runs, reports, findings, sources, topic watches.
 - [[Manual/Projects]]: Real projects: files, a wiki home (project page, Log, notes), sections, a board and optional chats.
-- [[Manual/Project progress]]: Following a project lead's run: the Overview's progress bar, Now, Since you last looked, plan changes to approve; the Plan tab's Tree and Board, filters, step panel (steer or stop a worker), outputs.
+- [[Manual/Project progress]]: How a review or a wiki Restructure run stands: run state with its one action, questions and Start, the plan with its helpers, the Review tab.
 - [[Manual/Automations and wizards]]: Scheduled and event automations, built-in actions, starters, wizards.
 - [[Manual/Automation scheduler]]: When automations run: model slots, chat priority, timeouts, missed runs, retries, restarts mid-run, scheduler settings.
 - [[Manual/Wizards]]: Step-by-step flows: Set up connects something once (email, TickTick, tool servers, model hosts; /setup); Wizards walk you through things you do again and again (/wizard); Settings > Set up > Wizards shows, hides and presets the wizards.

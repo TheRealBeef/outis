@@ -45,6 +45,7 @@ from src.tools.execution import execute_tool_block, format_tool_result
 from src.tools.outcome import stamp as _outcome_stamp
 from core.tool_outcome import failure_kind
 from src.tools.parsing import strip_tool_blocks
+from src.tools.runtime.journal import current_journal
 from src.tools.types import ToolBlock
 from src.trust.capabilities import (
     tool_result_is_own_data, tool_result_is_successful, tool_result_should_arm_gate,
@@ -128,6 +129,7 @@ async def tool_result_followups(st):
             ok=failure_kind(st.result) in ("ok", "partial", "held"), structured=st.result)
     except Exception:
         st._tool_describe = {}
+    st._changed_paths = []
     tool_output_data = {"type": "tool_output", "tool": st.block.tool_type, "command": st.cmd_display, "output": st.output_text, "exit_code": st.result.get("exit_code"), "execution_attempted": st._execution_attempted, "blocked": bool(st.result.get("blocked", False))}
     _outcome_stamp(tool_output_data, st.result)
     tool_output_data["armed"] = bool(tool_result_should_arm_gate(st.block.tool_type, st.result, st.block.content))
@@ -151,6 +153,10 @@ async def tool_result_followups(st):
         st._runtime_action.normalize(st.block, 'agent_loop compatibility adapters')
         st._runtime_action.finish(st.result)
         tool_output_data['action_receipt'] = st._runtime_action.to_dict()
+        _journal = current_journal()
+        st._changed_paths = _journal.changed_paths(st._runtime_action.action_id)[:20] if _journal is not None else []
+        if st._changed_paths:
+            tool_output_data["changed_paths"] = st._changed_paths
     if st.block.tool_type in {
         "manage_email",
         "mcp__email__manage_email",
@@ -503,7 +509,10 @@ async def tool_terminal_shortcuts(st):
         if not str(st.full_response or "").strip():
             _plan_note = (f"Proposed plan: {st._plan_card_payload.get('title') or 'Plan'}. "
                           "Approve and run it, edit it, or drop it below.")
-            if st._plan_card_payload.get("status") == "approved":
+            if (st._plan_card_payload.get("brief") or {}).get("waiting"):
+                _plan_note = (f"Proposed plan: {st._plan_card_payload.get('title') or 'Plan'}. It waits for your Start; "
+                              "nothing changes before that.")
+            elif st._plan_card_payload.get("status") == "approved":
                 _plan_note = (f"Plan: {st._plan_card_payload.get('title') or 'Plan'}. Approved by "
                               "auto-review; it continues by itself (Stop or Drop below).")
             st.full_response = _plan_note
@@ -513,7 +522,7 @@ async def tool_terminal_shortcuts(st):
         yield format_sse({"type": "plan_card", "data": st._plan_card_payload})
     if st._plan_change_payload is not None:
         if not str(st.full_response or "").strip():
-            _change_note = "The plan step change waits for your OK on the card below."
+            _change_note = "The plan step change waits for your approval on the card below."
             st.full_response = _change_note
             if st.round_texts:
                 st.round_texts[-1] = _change_note
@@ -645,6 +654,8 @@ async def tool_terminal_shortcuts(st):
         st.tool_event["card_turn_end"] = True
     if st._draft_card_payload is not None:
         st.tool_event["draft"] = st._draft_card_payload
+    if st._runtime_action is not None and getattr(st, "_changed_paths", None):
+        st.tool_event["changed_paths"] = st._changed_paths
     if st.tool_call_id:
         st.tool_event["call_id"] = st.tool_call_id
     st.tool_events.append(st.tool_event)

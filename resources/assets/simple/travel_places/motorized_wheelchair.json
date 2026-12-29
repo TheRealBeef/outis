@@ -1,0 +1,1777 @@
+{
+ "name": "Motorized wheelchair",
+ "kind": "vehicle",
+ "colours": {
+  "body": "#3d8bff",
+  "cloth": "#5d6675",
+  "tyre": "#575d68",
+  "hub": "#d3dbe4",
+  "metal": "#b8c4d2",
+  "knob": "#e8443a",
+  "lamp": "#fff3dc",
+  "line": "#1b4f9e"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0,
+    -50
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -54.0,
+       -23.92
+      ],
+      [
+       -56.37,
+       -24.72
+      ],
+      [
+       -57.49,
+       -26.96
+      ],
+      [
+       -59.51,
+       -39.04
+      ],
+      [
+       -59.48,
+       -41.89
+      ],
+      [
+       -58.4,
+       -44.54
+      ],
+      [
+       -49.6,
+       -58.46
+      ],
+      [
+       -47.65,
+       -60.37
+      ],
+      [
+       -45.0,
+       -61.0
+      ],
+      [
+       11.0,
+       -61.0
+      ],
+      [
+       13.97,
+       -60.8
+      ],
+      [
+       16.89,
+       -60.19
+      ],
+      [
+       43.11,
+       -52.81
+      ],
+      [
+       45.66,
+       -51.56
+      ],
+      [
+       47.51,
+       -49.41
+      ],
+      [
+       51.49,
+       -42.59
+      ],
+      [
+       52.29,
+       -39.98
+      ],
+      [
+       51.66,
+       -37.32
+      ],
+      [
+       49.34,
+       -32.68
+      ],
+      [
+       47.61,
+       -30.46
+      ],
+      [
+       45.12,
+       -29.18
+      ],
+      [
+       22.88,
+       -22.82
+      ],
+      [
+       19.97,
+       -22.23
+      ],
+      [
+       17.0,
+       -22.08
+      ]
+     ],
+     "fill": "$body",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       30,
+       -72
+      ],
+      [
+       41,
+       -72
+      ],
+      [
+       68,
+       -14
+      ],
+      [
+       58,
+       -14
+      ]
+     ],
+     "fill": "$metal",
+     "smooth": false
+    },
+    {
+     "shape": "rect",
+     "x": -16,
+     "y": -72,
+     "w": 34,
+     "h": 14,
+     "r": 1,
+     "fill": "$metal"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -1.49,
+       -22.56
+      ],
+      [
+       47.11,
+       -50.1
+      ],
+      [
+       53,
+       -40
+      ],
+      [
+       48,
+       -30
+      ],
+      [
+       20,
+       -22
+      ]
+     ],
+     "fill": "$body.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": 40,
+     "y": -46,
+     "w": 9,
+     "h": 9,
+     "r": 1,
+     "fill": "$lamp",
+     "stroke": "none"
+    }
+   ],
+   "std": "body",
+   "z": 0,
+   "swaps": {
+    "front": {
+     "shapes": [
+      {
+       "shape": "rect",
+       "x": -12,
+       "y": -80,
+       "w": 24,
+       "h": 30,
+       "r": 1,
+       "fill": "$metal"
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -29.24,
+         -58.27
+        ],
+        [
+         -27.56,
+         -60.32
+        ],
+        [
+         -25.0,
+         -61.0
+        ],
+        [
+         25.0,
+         -61.0
+        ],
+        [
+         27.56,
+         -60.32
+        ],
+        [
+         29.24,
+         -58.27
+        ],
+        [
+         31.76,
+         -52.73
+        ],
+        [
+         32.69,
+         -49.93
+        ],
+        [
+         33.0,
+         -47.0
+        ],
+        [
+         33.0,
+         -25.0
+        ],
+        [
+         32.25,
+         -22.75
+        ],
+        [
+         30.0,
+         -22.0
+        ],
+        [
+         -30.0,
+         -22.0
+        ],
+        [
+         -32.25,
+         -22.75
+        ],
+        [
+         -33.0,
+         -25.0
+        ],
+        [
+         -33.0,
+         -47.0
+        ],
+        [
+         -32.69,
+         -49.93
+        ],
+        [
+         -31.76,
+         -52.73
+        ]
+       ],
+       "fill": "$body",
+       "smooth": false
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         33.0,
+         -45.53
+        ],
+        [
+         33,
+         -22
+        ],
+        [
+         4.43,
+         -22.0
+        ]
+       ],
+       "fill": "$body.shade",
+       "smooth": false,
+       "stroke": "none"
+      },
+      {
+       "shape": "rect",
+       "x": -9,
+       "y": -53,
+       "w": 18,
+       "h": 8,
+       "r": 1,
+       "fill": "$lamp",
+       "stroke": "none"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "wheel_1",
+   "joint": [
+    -24,
+    -25
+   ],
+   "shapes": [
+    {
+     "shape": "circle",
+     "cx": -24,
+     "cy": -25,
+     "r": 25,
+     "fill": "$tyre"
+    },
+    {
+     "shape": "circle",
+     "cx": -24,
+     "cy": -25,
+     "r": 15.0,
+     "fill": "$hub",
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -35.0,
+       -27.6
+      ],
+      [
+       -13.0,
+       -27.6
+      ],
+      [
+       -13.0,
+       -22.400000000000002
+      ],
+      [
+       -35.0,
+       -22.400000000000002
+      ]
+     ],
+     "fill": "$hub.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -26.6,
+       -36.0
+      ],
+      [
+       -21.400000000000002,
+       -36.0
+      ],
+      [
+       -21.400000000000002,
+       -14.0
+      ],
+      [
+       -26.6,
+       -14.0
+      ]
+     ],
+     "fill": "$hub.shade",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "std": "wheel_1",
+   "z": 3,
+   "swaps": {
+    "front": {
+     "shapes": [
+      {
+       "shape": "rect",
+       "x": -46.0,
+       "y": -50,
+       "w": 14,
+       "h": 50,
+       "r": 2,
+       "fill": "$tyre"
+      },
+      {
+       "shape": "rect",
+       "x": 32.0,
+       "y": -50,
+       "w": 14,
+       "h": 50,
+       "r": 2,
+       "fill": "$tyre"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "wheel_2",
+   "joint": [
+    43,
+    -15
+   ],
+   "shapes": [
+    {
+     "shape": "circle",
+     "cx": 43,
+     "cy": -15,
+     "r": 15,
+     "fill": "$tyre"
+    },
+    {
+     "shape": "circle",
+     "cx": 43,
+     "cy": -15,
+     "r": 7.800000000000001,
+     "fill": "$hub",
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       38.5,
+       -17.1
+      ],
+      [
+       47.5,
+       -17.1
+      ],
+      [
+       47.5,
+       -12.900000000000002
+      ],
+      [
+       38.5,
+       -12.900000000000002
+      ]
+     ],
+     "fill": "$hub.shade",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "std": "wheel_2",
+   "z": 2,
+   "swaps": {
+    "front": {
+     "shapes": [
+      {
+       "shape": "rect",
+       "x": -29.5,
+       "y": -30,
+       "w": 11,
+       "h": 30,
+       "r": 1.6,
+       "fill": "$tyre"
+      },
+      {
+       "shape": "rect",
+       "x": 18.5,
+       "y": -30,
+       "w": 11,
+       "h": 30,
+       "r": 1.6,
+       "fill": "$tyre"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "back",
+   "joint": [
+    -33,
+    -78
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -48.894451986775564,
+       -124.61937790275721
+      ],
+      [
+       -52.94357096496513,
+       -142.15803906889144
+      ],
+      [
+       -45.14861044668325,
+       -143.95764750364236
+      ],
+      [
+       -41.09949146849368,
+       -126.41898633750813
+      ]
+     ],
+     "fill": "$metal",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -46.72,
+       -70.73
+      ],
+      [
+       -48.27,
+       -70.88
+      ],
+      [
+       -49.02,
+       -72.25
+      ],
+      [
+       -57.97,
+       -121.5
+      ],
+      [
+       -57.75,
+       -123.09
+      ],
+      [
+       -56.38,
+       -123.92
+      ],
+      [
+       -46.2,
+       -126.27
+      ],
+      [
+       -44.62,
+       -126.12
+      ],
+      [
+       -43.8,
+       -124.77
+      ],
+      [
+       -32.55,
+       -76.05
+      ],
+      [
+       -32.7,
+       -74.48
+      ],
+      [
+       -34.05,
+       -73.65
+      ]
+     ],
+     "fill": "$body",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -38.19,
+       -77.07
+      ],
+      [
+       -40.02,
+       -77.06
+      ],
+      [
+       -40.99,
+       -78.62
+      ],
+      [
+       -51.84,
+       -125.58
+      ],
+      [
+       -51.64,
+       -127.35
+      ],
+      [
+       -49.98,
+       -127.98
+      ],
+      [
+       -39.69,
+       -128.26
+      ],
+      [
+       -37.71,
+       -127.73
+      ],
+      [
+       -36.59,
+       -126.03
+      ],
+      [
+       -23.88,
+       -84.61
+      ],
+      [
+       -23.92,
+       -82.7
+      ],
+      [
+       -25.45,
+       -81.53
+      ]
+     ],
+     "fill": "$cloth",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -51.3,
+       -133.6
+      ],
+      [
+       -52.96,
+       -133.56
+      ],
+      [
+       -53.85,
+       -134.97
+      ],
+      [
+       -57.81,
+       -152.12
+      ],
+      [
+       -57.63,
+       -153.77
+      ],
+      [
+       -56.11,
+       -154.44
+      ],
+      [
+       -46.89,
+       -155.18
+      ],
+      [
+       -45.08,
+       -154.78
+      ],
+      [
+       -44.03,
+       -153.26
+      ],
+      [
+       -39.86,
+       -140.24
+      ],
+      [
+       -39.87,
+       -138.48
+      ],
+      [
+       -41.25,
+       -137.38
+      ]
+     ],
+     "fill": "$cloth",
+     "smooth": false
+    }
+   ],
+   "parent": "body",
+   "z": 1,
+   "swaps": {
+    "front": {
+     "shapes": [
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -6,
+         -141.35057137931153
+        ],
+        [
+         6,
+         -141.35057137931153
+        ],
+        [
+         6,
+         -117.35057137931153
+        ],
+        [
+         -6,
+         -117.35057137931153
+        ]
+       ],
+       "fill": "$metal",
+       "smooth": false
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -29.34,
+         -130.32
+        ],
+        [
+         -27.59,
+         -132.33
+        ],
+        [
+         -25.0,
+         -133.0
+        ],
+        [
+         25.0,
+         -133.0
+        ],
+        [
+         27.59,
+         -132.33
+        ],
+        [
+         29.34,
+         -130.32
+        ],
+        [
+         32.66,
+         -123.68
+        ],
+        [
+         33.66,
+         -120.92
+        ],
+        [
+         34.0,
+         -118.0
+        ],
+        [
+         34.0,
+         -77.0
+        ],
+        [
+         33.25,
+         -74.75
+        ],
+        [
+         31.0,
+         -74.0
+        ],
+        [
+         -31.0,
+         -74.0
+        ],
+        [
+         -33.25,
+         -74.75
+        ],
+        [
+         -34.0,
+         -77.0
+        ],
+        [
+         -34.0,
+         -118.0
+        ],
+        [
+         -33.66,
+         -120.92
+        ],
+        [
+         -32.66,
+         -123.68
+        ]
+       ],
+       "fill": "$body",
+       "smooth": false
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -24,
+         -127
+        ],
+        [
+         24,
+         -127
+        ],
+        [
+         28,
+         -118
+        ],
+        [
+         28,
+         -76
+        ],
+        [
+         -28,
+         -76
+        ],
+        [
+         -28,
+         -118
+        ]
+       ],
+       "fill": "$cloth",
+       "smooth": false,
+       "stroke": "none"
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         28.0,
+         -103.71
+        ],
+        [
+         28,
+         -76
+        ],
+        [
+         3.75,
+         -76.0
+        ]
+       ],
+       "fill": "$cloth.shade",
+       "smooth": false,
+       "stroke": "none"
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -15.79,
+         -152.51
+        ],
+        [
+         -14.7,
+         -153.89
+        ],
+        [
+         -13.0,
+         -154.35
+        ],
+        [
+         13.0,
+         -154.35
+        ],
+        [
+         14.7,
+         -153.89
+        ],
+        [
+         15.79,
+         -152.51
+        ],
+        [
+         17.21,
+         -149.19
+        ],
+        [
+         17.7,
+         -147.32
+        ],
+        [
+         17.58,
+         -145.39
+        ],
+        [
+         15.42,
+         -135.31
+        ],
+        [
+         14.6,
+         -133.84
+        ],
+        [
+         13.0,
+         -133.35
+        ],
+        [
+         -13.0,
+         -133.35
+        ],
+        [
+         -14.6,
+         -133.84
+        ],
+        [
+         -15.42,
+         -135.31
+        ],
+        [
+         -17.58,
+         -145.39
+        ],
+        [
+         -17.7,
+         -147.32
+        ],
+        [
+         -17.21,
+         -149.19
+        ]
+       ],
+       "fill": "$cloth",
+       "smooth": false
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "seat",
+   "joint": [
+    2.0,
+    -77.5
+   ],
+   "shapes": [
+    {
+     "shape": "rect",
+     "x": -36,
+     "y": -86,
+     "w": 76,
+     "h": 17,
+     "r": 2.4,
+     "fill": "$cloth"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       40.0,
+       -80.28
+      ],
+      [
+       40,
+       -69
+      ],
+      [
+       8.77,
+       -69.0
+      ]
+     ],
+     "fill": "$cloth.shade",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": 4,
+   "swaps": {
+    "front": {
+     "shapes": [
+      {
+       "shape": "rect",
+       "x": -34,
+       "y": -86,
+       "w": 68,
+       "h": 17,
+       "r": 2.4,
+       "fill": "$cloth"
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         34.0,
+         -80.19
+        ],
+        [
+         34,
+         -69
+        ],
+        [
+         6.46,
+         -69.0
+        ]
+       ],
+       "fill": "$cloth.shade",
+       "smooth": false,
+       "stroke": "none"
+      }
+     ]
+    }
+   },
+   "use": "sit"
+  },
+  {
+   "id": "armrest",
+   "joint": [
+    10,
+    -69
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       7,
+       -109
+      ],
+      [
+       17,
+       -109
+      ],
+      [
+       15,
+       -71
+      ],
+      [
+       6,
+       -71
+      ]
+     ],
+     "fill": "$metal",
+     "smooth": false
+    },
+    {
+     "shape": "rect",
+     "x": -34,
+     "y": -115,
+     "w": 54,
+     "h": 10,
+     "r": 1.5,
+     "fill": "$cloth"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       17.0,
+       -116.4
+      ],
+      [
+       17.4,
+       -117.6
+      ],
+      [
+       18.6,
+       -118.0
+      ],
+      [
+       35.4,
+       -118.0
+      ],
+      [
+       36.78,
+       -117.64
+      ],
+      [
+       37.72,
+       -116.57
+      ],
+      [
+       39.28,
+       -113.43
+      ],
+      [
+       39.64,
+       -112.0
+      ],
+      [
+       39.28,
+       -110.57
+      ],
+      [
+       36.72,
+       -105.43
+      ],
+      [
+       35.78,
+       -104.36
+      ],
+      [
+       34.4,
+       -104.0
+      ],
+      [
+       18.6,
+       -104.0
+      ],
+      [
+       17.4,
+       -104.4
+      ],
+      [
+       17.0,
+       -105.6
+      ]
+     ],
+     "fill": "$metal",
+     "smooth": false
+    }
+   ],
+   "parent": "body",
+   "z": 6,
+   "swaps": {
+    "front": {
+     "shapes": [
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -44.5,
+         -111
+        ],
+        [
+         -35.5,
+         -111
+        ],
+        [
+         -35.5,
+         -69
+        ],
+        [
+         -44.5,
+         -69
+        ]
+       ],
+       "fill": "$metal",
+       "smooth": false
+      },
+      {
+       "shape": "rect",
+       "x": -48.0,
+       "y": -115,
+       "w": 16,
+       "h": 10,
+       "r": 1.5,
+       "fill": "$cloth"
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         35.5,
+         -111
+        ],
+        [
+         44.5,
+         -111
+        ],
+        [
+         44.5,
+         -69
+        ],
+        [
+         35.5,
+         -69
+        ]
+       ],
+       "fill": "$metal",
+       "smooth": false
+      },
+      {
+       "shape": "rect",
+       "x": 32.0,
+       "y": -115,
+       "w": 16,
+       "h": 10,
+       "r": 1.5,
+       "fill": "$cloth"
+      },
+      {
+       "shape": "rect",
+       "x": -49.0,
+       "y": -118,
+       "w": 19,
+       "h": 14,
+       "r": 1.8,
+       "fill": "$metal"
+      }
+     ]
+    }
+   },
+   "use": "over"
+  },
+  {
+   "id": "stick",
+   "joint": [
+    28,
+    -118
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       24.6,
+       -115
+      ],
+      [
+       25.4,
+       -130
+      ],
+      [
+       30.6,
+       -130
+      ],
+      [
+       31.4,
+       -115
+      ]
+     ],
+     "fill": "$tyre",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       22,
+       -128
+      ],
+      [
+       22,
+       -135
+      ],
+      [
+       25,
+       -138
+      ],
+      [
+       31,
+       -138
+      ],
+      [
+       34,
+       -135
+      ],
+      [
+       34,
+       -128
+      ]
+     ],
+     "fill": "$knob",
+     "smooth": false
+    }
+   ],
+   "parent": "armrest",
+   "z": 5,
+   "swaps": {
+    "front": {
+     "shapes": [
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -42.9,
+         -115
+        ],
+        [
+         -42.1,
+         -130
+        ],
+        [
+         -36.9,
+         -130
+        ],
+        [
+         -36.1,
+         -115
+        ]
+       ],
+       "fill": "$tyre",
+       "smooth": false
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -45.5,
+         -128
+        ],
+        [
+         -45.5,
+         -135
+        ],
+        [
+         -42.5,
+         -138
+        ],
+        [
+         -36.5,
+         -138
+        ],
+        [
+         -33.5,
+         -135
+        ],
+        [
+         -33.5,
+         -128
+        ]
+       ],
+       "fill": "$knob",
+       "smooth": false
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "footplate",
+   "joint": [
+    63,
+    -16
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       58.0,
+       -19.3
+      ],
+      [
+       58.3,
+       -20.2
+      ],
+      [
+       59.2,
+       -20.5
+      ],
+      [
+       85.8,
+       -20.5
+      ],
+      [
+       86.7,
+       -20.2
+      ],
+      [
+       87.0,
+       -19.3
+      ],
+      [
+       87.0,
+       -12.7
+      ],
+      [
+       86.7,
+       -11.8
+      ],
+      [
+       85.8,
+       -11.5
+      ],
+      [
+       59.2,
+       -11.5
+      ],
+      [
+       58.3,
+       -11.8
+      ],
+      [
+       58.0,
+       -12.7
+      ]
+     ],
+     "fill": "$metal",
+     "smooth": false
+    }
+   ],
+   "parent": "body",
+   "z": 1,
+   "swaps": {
+    "front": {
+     "shapes": [
+      {
+       "shape": "rect",
+       "x": -17,
+       "y": -21,
+       "w": 34,
+       "h": 10,
+       "r": 1.5,
+       "fill": "$metal"
+      }
+     ]
+    },
+    "up@front": {
+     "shapes": [
+      {
+       "shape": "rect",
+       "x": -17,
+       "y": -39,
+       "w": 34,
+       "h": 28,
+       "r": 2,
+       "fill": "$metal"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "glow",
+   "joint": [
+    46,
+    -42
+   ],
+   "shapes": [],
+   "parent": "body",
+   "z": 5,
+   "swaps": {
+    "on": {
+     "shapes": [
+      {
+       "shape": "circle",
+       "cx": 46,
+       "cy": -42,
+       "r": 11.9,
+       "fill": "#ffcf3a",
+       "opacity": 0.12,
+       "stroke": "none"
+      },
+      {
+       "shape": "circle",
+       "cx": 46,
+       "cy": -42,
+       "r": 9.8,
+       "fill": "#ffcf3a",
+       "opacity": 0.18,
+       "stroke": "none"
+      },
+      {
+       "shape": "circle",
+       "cx": 46,
+       "cy": -42,
+       "r": 8.05,
+       "fill": "#ffcf3a",
+       "opacity": 0.26,
+       "stroke": "none"
+      }
+     ]
+    },
+    "on@front": {
+     "shapes": [
+      {
+       "shape": "circle",
+       "cx": 0,
+       "cy": -47,
+       "r": 11.9,
+       "fill": "#ffcf3a",
+       "opacity": 0.12,
+       "stroke": "none"
+      },
+      {
+       "shape": "circle",
+       "cx": 0,
+       "cy": -47,
+       "r": 9.8,
+       "fill": "#ffcf3a",
+       "opacity": 0.18,
+       "stroke": "none"
+      },
+      {
+       "shape": "circle",
+       "cx": 0,
+       "cy": -47,
+       "r": 8.05,
+       "fill": "#ffcf3a",
+       "opacity": 0.26,
+       "stroke": "none"
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "units": 2,
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "simple",
+  "id": "motorized_wheelchair",
+  "name": "motorized wheelchair",
+  "emoji": "1F9BC",
+  "group": "travel_places",
+  "subgroup": "transport-ground",
+  "tags": [
+   "motorized wheelchair",
+   "power wheelchair",
+   "electric wheelchair",
+   "wheelchair",
+   "powerchair",
+   "accessibility",
+   "disability",
+   "mobility",
+   "joystick",
+   "vehicle"
+  ],
+  "kind": "vehicle",
+  "template": "vehicle_wheeled",
+  "size_cm": {
+   "h": 118,
+   "w": 112,
+   "d": 66
+  },
+  "drawn": "side",
+  "main": "body",
+  "tier": 2,
+  "aliases": [
+   "power wheelchair",
+   "electric wheelchair",
+   "powerchair",
+   "motorised wheelchair"
+  ]
+ },
+ "views": {
+  "side": {},
+  "front": {
+   "body": {
+    "swap": "front",
+    "z": 0
+   },
+   "wheel_1": {
+    "swap": "front",
+    "z": -1
+   },
+   "wheel_2": {
+    "swap": "front",
+    "z": 5
+   },
+   "back": {
+    "swap": "front",
+    "z": -2,
+    "joint_x": 0
+   },
+   "seat": {
+    "swap": "front",
+    "z": 4
+   },
+   "armrest": {
+    "swap": "front",
+    "z": 3
+   },
+   "stick": {
+    "swap": "front",
+    "z": 4,
+    "joint_x": -39.5
+   },
+   "footplate": {
+    "swap": "front",
+    "z": 6
+   },
+   "glow": {
+    "joint_x": 0,
+    "joint_y": -47
+   }
+  }
+ },
+ "states": {
+  "off": {
+   "back": {
+    "rotate": 0,
+    "scale_y": 1
+   },
+   "stick": {
+    "rotate": 0,
+    "scale_y": 1
+   },
+   "footplate": {
+    "rotate": 0,
+    "scale_y": 1
+   }
+  },
+  "off@front": {
+   "back": {
+    "swap": "front",
+    "rotate": 0,
+    "scale_y": 1
+   },
+   "stick": {
+    "swap": "front",
+    "rotate": 0,
+    "scale_y": 1
+   },
+   "footplate": {
+    "swap": "front",
+    "rotate": 0,
+    "scale_y": 1
+   }
+  },
+  "on": {
+   "back": {
+    "rotate": 0,
+    "scale_y": 1
+   },
+   "stick": {
+    "rotate": 0,
+    "scale_y": 1
+   },
+   "footplate": {
+    "rotate": 0,
+    "scale_y": 1
+   },
+   "glow": {
+    "swap": "on"
+   }
+  },
+  "on@front": {
+   "back": {
+    "swap": "front",
+    "rotate": 0,
+    "scale_y": 1
+   },
+   "stick": {
+    "swap": "front",
+    "rotate": 0,
+    "scale_y": 1
+   },
+   "footplate": {
+    "swap": "front",
+    "rotate": 0,
+    "scale_y": 1
+   },
+   "glow": {
+    "swap": "on@front"
+   }
+  },
+  "forward": {
+   "back": {
+    "rotate": 0,
+    "scale_y": 1
+   },
+   "stick": {
+    "rotate": 22.0,
+    "scale_y": 1
+   },
+   "footplate": {
+    "rotate": 0,
+    "scale_y": 1
+   },
+   "glow": {
+    "swap": "on"
+   }
+  },
+  "forward@front": {
+   "back": {
+    "swap": "front",
+    "rotate": 0,
+    "scale_y": 1
+   },
+   "stick": {
+    "swap": "front",
+    "rotate": 0,
+    "scale_y": 0.8
+   },
+   "footplate": {
+    "swap": "front",
+    "rotate": 0,
+    "scale_y": 1
+   },
+   "glow": {
+    "swap": "on@front"
+   }
+  },
+  "reclined": {
+   "back": {
+    "rotate": -28.0,
+    "scale_y": 1
+   },
+   "stick": {
+    "rotate": 0,
+    "scale_y": 1
+   },
+   "footplate": {
+    "rotate": 0,
+    "scale_y": 1
+   }
+  },
+  "reclined@front": {
+   "back": {
+    "swap": "front",
+    "rotate": 0,
+    "scale_y": 0.8
+   },
+   "stick": {
+    "swap": "front",
+    "rotate": 0,
+    "scale_y": 1
+   },
+   "footplate": {
+    "swap": "front",
+    "rotate": 0,
+    "scale_y": 1
+   }
+  },
+  "footplate_up": {
+   "back": {
+    "rotate": 0,
+    "scale_y": 1
+   },
+   "stick": {
+    "rotate": 0,
+    "scale_y": 1
+   },
+   "footplate": {
+    "rotate": -78.0,
+    "scale_y": 1
+   }
+  },
+  "footplate_up@front": {
+   "back": {
+    "swap": "front",
+    "rotate": 0,
+    "scale_y": 1
+   },
+   "stick": {
+    "swap": "front",
+    "rotate": 0,
+    "scale_y": 1
+   },
+   "footplate": {
+    "swap": "up@front",
+    "rotate": 0,
+    "scale_y": 1
+   }
+  }
+ },
+ "variants": {
+  "colour": {
+   "red": {
+    "colours": {
+     "body": "#e8443a",
+     "line": "#891710"
+    }
+   },
+   "green": {
+    "colours": {
+     "body": "#5cc46a",
+     "line": "#2e7a38"
+    }
+   },
+   "purple": {
+    "colours": {
+     "body": "#9b6bff",
+     "line": "#4d2a9c"
+    }
+   },
+   "yellow": {
+    "colours": {
+     "body": "#ffd23f",
+     "line": "#8c6512"
+    }
+   }
+  }
+ },
+ "description": "Simple blue motorized wheelchair (power chair with a joystick, side view facing right): cut-card blocks with small corners and straight-chord shades; front view (headrest, backrest, seat, joystick on the viewer's left); colour variants red, green, purple, yellow. Drives with turning wheels. States off / on (lamp lit) / forward (lamp lit, joystick pushed) / reclined (backrest tilted back) / footplate_up (footplate folded up to get in or out). A rider sits on part seat; stick is the joystick a hand reaches for."
+}

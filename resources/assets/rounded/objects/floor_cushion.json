@@ -1,0 +1,114 @@
+{
+ "name": "Floor cushion",
+ "kind": "object",
+ "colours": {
+  "cloth": "#a86ae0",
+  "trim": "#ffd23f",
+  "line": "#3a1a5a"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0.0,
+    0.0
+   ],
+   "shapes": [
+    {
+     "shape": "path",
+     "d": "M -78.0 -42.0 C -84.0 -23.6 -82.0 -2 -50.0 0 L 50.0 0 C 82.0 -2 84.0 -23.6 78.0 -42.0 Z",
+     "fill": "$cloth.shade"
+    },
+    {
+     "shape": "line",
+     "points": [
+      [
+       -76.0,
+       -24.779999999999998
+      ],
+      [
+       -41.0,
+       -12.779999999999998
+      ],
+      [
+       0,
+       -9.779999999999998
+      ],
+      [
+       41.0,
+       -12.779999999999998
+      ],
+      [
+       76.0,
+       -24.779999999999998
+      ]
+     ],
+     "stroke": "$trim",
+     "width": 7.2,
+     "smooth": true
+    },
+    {
+     "shape": "ellipse",
+     "cx": 0,
+     "cy": -42.0,
+     "rx": 80.0,
+     "ry": 17.0,
+     "rotate": 0,
+     "fill": "$cloth"
+    },
+    {
+     "shape": "ellipse",
+     "cx": 0,
+     "cy": -42.0,
+     "rx": 13,
+     "ry": 6,
+     "rotate": 0,
+     "fill": "$trim"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  }
+ ],
+ "units": 2,
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "rounded",
+  "id": "floor_cushion",
+  "name": "floor cushion",
+  "group": "objects",
+  "subgroup": "household",
+  "tags": [
+   "floor cushion",
+   "cushion",
+   "meditation cushion",
+   "prayer cushion",
+   "seat",
+   "pouffe",
+   "temple",
+   "fixture"
+  ],
+  "kind": "object",
+  "template": "object_rigid",
+  "size_cm": {
+   "h": 22,
+   "w": 62,
+   "d": 60
+  },
+  "drawn": "front",
+  "main": "cloth",
+  "tier": 2,
+  "aliases": [
+   "meditation cushion",
+   "zafu",
+   "sitting cushion"
+  ]
+ },
+ "views": {
+  "front": {}
+ },
+ "description": "Rounded round floor cushion seen front-on and a little from above: a plump purple sitting cushion with a golden button and piping. Room fixture: a floor slot."
+}

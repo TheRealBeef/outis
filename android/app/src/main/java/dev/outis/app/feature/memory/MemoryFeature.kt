@@ -192,7 +192,7 @@ private fun MemoryScreen(ctx: FeatureContext) {
         topBar = {
             OutisTopBar("Memory", onBack = ctx.onBack, icon = OutisIcons.Agent) {
                 OutisIconButton(MemoryIcons.Suggest, contentDescription = "Suggest from memories", onClick = { sheet = MemSheet.Suggest })
-                dev.outis.app.feature.projects.ListReviewButton("memories", ctx.container.api, openProject = { ctx.openFeature("projects", "$it/overview") })
+                dev.outis.app.feature.projects.ListReviewButton("memories", ctx.container.api, openProject = { ctx.openFeature("projects", "$it/work") })
                 OutisIconButton(OutisIcons.Settings, contentDescription = "Memory settings", onClick = { sheet = MemSheet.Settings })
             }
         },

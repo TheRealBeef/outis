@@ -90,6 +90,13 @@ export async function revert(id) {
   await nav.refresh();
 }
 
+export function setCadence(id, cadence) {
+  return _once(`cadence:${id}`, async () => {
+    try { await api.setCadence(id, cadence); uiModule.showToast(cadence === 'daily' ? 'Runs every day now' : 'Runs every week now'); } catch (e) { fail(e.message); }
+    await nav.refresh();
+  });
+}
+
 export function cacheLabel(automationOrEntry) {
   return CACHE_LABELS[automationOrEntry?.action || ''] || '';
 }

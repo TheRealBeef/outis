@@ -26,10 +26,10 @@ import kotlinx.serialization.json.put
 /** One "You said" row (`answer.shown`). */
 data class QShown(val id: String, val question: String, val answer: String)
 
-/** A settled card's `answer`: [skip] = a scoping round left to the lead. */
+/** A settled card's `answer`: [skip] = a scoping round left to the agent. */
 data class QAnswer(val text: String = "", val shown: List<QShown> = emptyList(), val via: String = "", val skip: Boolean = false)
 
-/** status: open | answered | dismissed | closed; scope: chat | project; source: ask_user | walk; asker: agent | lead | worker | walk. */
+/** status: open | answered | dismissed | closed; scope: chat | project; source: ask_user | walk; asker: agent | walk; [runId] = asked by a review or Restructure run. */
 @Serializable(with = QuestionCardSerializer::class)
 data class QuestionCard(
     val id: String,
@@ -56,6 +56,8 @@ data class QuestionCard(
     val readAt: String? = null,
 ) {
     val isOpen: Boolean get() = status == "open"
+    /** Skip leaves it to the agent's assumptions. */
+    val skips: Boolean get() = scoping && asker == "agent"
 }
 
 /** Pure card rules: parse (server card, chat payload), states, request bodies. */
@@ -84,7 +86,7 @@ object QuestionCards {
         return QAnswer(o.s("text").orEmpty(), shown, o.s("via").orEmpty(), o.b("skip"))
     }
 
-    /** One question from a bare `question` (+ `options`, `multi`): older payloads and lead rows without a form. */
+    /** One question from a bare `question` (+ `options`, `multi`): older payloads without a form. */
     private fun single(text: String, o: JsonObject): List<QItem> {
         if (text.isBlank()) return emptyList()
         val opts = o.a("options").mapNotNull(QuestionForm::option)
@@ -134,18 +136,18 @@ object QuestionCards {
     /** Line above the title: who asks, and the round. */
     fun askerLine(c: QuestionCard): String {
         val who = c.askerLabel.ifBlank {
-            when (c.asker) { "lead" -> "The lead"; "walk" -> "Review walk"; "worker" -> "A worker"; else -> "" }
+            if (c.asker == "walk") "Review walk" else ""
         }
         val round = if (c.scoping && c.round > 1) "round ${c.round}" else ""
         return listOf(who, round).filter { it.isNotBlank() }.joinToString(" · ")
     }
 
-    /** The title is shown apart from the questions unless the one question says it already. */
-    fun showTitle(c: QuestionCard): Boolean = c.title.isNotBlank() && !(c.questions.size == 1 && c.questions[0].question.trim() == c.title.trim())
+    /** The title is shown apart from the questions unless the first question says it already. */
+    fun showTitle(c: QuestionCard): Boolean = c.title.isNotBlank() && c.questions.firstOrNull()?.question?.trim() != c.title.trim()
 
-    /** One line for a settled card that has no rows: "Dismissed", "Skipped", "Closed: <reason>"; null otherwise. */
+    /** One line for a settled card that has no rows: "Skipped", "Closed: <reason>"; null otherwise. */
     fun settledLine(c: QuestionCard): String? = when (c.status) {
-        "dismissed" -> if (c.answer?.skip == true && c.scoping) "Skipped: left to the lead" else "Dismissed"
+        "dismissed" -> if (c.answer?.skip == true && c.scoping) "Skipped: left to the agent" else "Skipped"
         "closed" -> if (c.closedReason.isNotBlank()) "Closed: ${c.closedReason}" else "Closed"
         "answered" -> if (youSaid(c).isEmpty()) "Answered" else null
         else -> null
@@ -160,7 +162,7 @@ object QuestionCards {
     }
 
     /** Answered, not yet read by the asker's next turn ("Sent"). */
-    fun isSent(c: QuestionCard): Boolean = c.status == "answered" && c.readAt == null && c.asker in setOf("lead", "walk", "worker")
+    fun isSent(c: QuestionCard): Boolean = c.status == "answered" && c.readAt == null && !c.runId.isNullOrEmpty()
 
     const val SENT_NOTE = "Sent: read on the next turn"
 
@@ -182,7 +184,7 @@ object QuestionCards {
     /** `POST /api/questions/{id}/answer` from a typed reply. */
     fun textBody(text: String): JsonObject = buildJsonObject { put("text", text.trim()); put("via", VIA) }
 
-    /** `POST /api/questions/{id}/dismiss`; [skip] = a scoping round's "Skip all". */
+    /** `POST /api/questions/{id}/dismiss`; [skip] = the agent goes on its assumptions. */
     fun dismissBody(skip: Boolean): JsonObject = buildJsonObject { put("via", VIA); if (skip) put("skip", true) }
 
     /** Chat send fields of an answer typed (or formed) in the asking chat. */

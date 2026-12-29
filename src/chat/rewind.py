@@ -44,8 +44,9 @@ def restore(session_manager, session_id: str, owner: Optional[str], token: str,
             if last != held["extra"].get("kept_last"):
                 message_undo.give_back(token, held)
                 raise RewindUndoError("The chat has new messages since the rewind; Undo would mix them up.", 409)
-            for r in held["rows"]:
-                db.add(DbChatMessage(**r))
+            back = [DbChatMessage(**r) for r in held["rows"]]
+            db.add_all(back)
+            message_undo.restoring(db, session_id, back)
             sess = db.query(DbSession).filter(DbSession.id == session_id).first()
             if sess is not None:
                 sess.message_count = len(rows) + len(held["rows"])

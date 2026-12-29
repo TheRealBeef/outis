@@ -64,9 +64,6 @@ data class SpotUpdate(val id: String = "", val stage: String = "active", val spo
                       val moved: SpotMoved? = null)
 
 @Serializable
-data class SpotLog(val path: String = "", val entries: List<String> = emptyList())
-
-@Serializable
 data class PullProposal(val id: String = "", val paths: List<String> = emptyList(), val why: String = "",
                         val how: String = "move", val at: String? = null)
 
@@ -100,8 +97,6 @@ class ProjectSpotApi(private val api: OutisApi) {
 
     suspend fun setCategory(pid: String, category: String): SpotUpdate =
         api.patchJson("/api/projects/$pid", buildJsonObject { put("category", category) }).decode(SpotUpdate.serializer())
-
-    suspend fun log(pid: String): SpotLog = api.get("/api/projects/$pid/log").decode(SpotLog.serializer())
 
     suspend fun addLog(pid: String, text: String, kind: String?) {
         api.postJson("/api/projects/$pid/log", buildJsonObject { put("text", text); if (!kind.isNullOrBlank()) put("kind", kind) })
@@ -156,32 +151,20 @@ object SpotText {
     fun categoryMessage(m: SpotMoved?): String =
         if (m == null || m.job.isBlank()) "Category unchanged" else "Moved its folder to ${m.spot}"
 
-    /** Newest first for display, capped. */
-    fun newestFirst(entries: List<String>, max: Int = 12): List<String> = entries.takeLast(max).reversed()
-
-    /** Entry text without the list marker. */
-    fun entryText(line: String): String = line.trim().removePrefix("- ").removePrefix("* ").trim()
-
     /** Category choices: in-use and area folders, the current one first. */
     fun categoryChoices(all: List<SpotCategory>, current: String): List<String> =
         (listOfNotNull(current.ifBlank { null }) + all.map { it.name }).distinct()
 }
 
-/** Overview card: stage, category (folder move with Undo), Log (newest entries + add one). */
+/** Settings card: stage, category (folder move with Undo). */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 internal fun ProjectSpotCard(api: OutisApi, pid: String, state: ProjectState?, stage: String, readOnly: Boolean,
-                             refreshKey: Int, snack: SnackbarHostState, notify: (String) -> Unit, onChanged: () -> Unit,
-                             onOpenPage: (String) -> Unit) {
+                             snack: SnackbarHostState, notify: (String) -> Unit, onChanged: () -> Unit) {
     val spot = remember { ProjectSpotApi(api) }
     val scope = rememberCoroutineScope()
-    var log by remember(pid) { mutableStateOf<SpotLog?>(null) }
-    var bump by remember { mutableIntStateOf(0) }
-    var entry by remember { mutableStateOf("") }
-    var kind by remember { mutableStateOf("") }
     var picking by remember { mutableStateOf(false) }
-    LaunchedEffect(pid, refreshKey, bump) { try { log = spot.log(pid) } catch (_: Exception) { } }
-    OutisCard(title = "Status and log", icon = OutisIcons.History) {
+    OutisCard(title = "Status and category") {
         FlowRow(horizontalArrangement = Arrangement.spacedBy(Space.xs), verticalArrangement = Arrangement.spacedBy(Space.xs)) {
             SpotText.STAGES.forEach { s ->
                 when {
@@ -198,30 +181,9 @@ internal fun ProjectSpotCard(api: OutisApi, pid: String, state: ProjectState?, s
         val where = state?.spot.orEmpty()
         Row(Modifier.fillMaxWidth().padding(top = Space.xs), verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(Space.xs)) {
-            Text(if (where.isBlank()) "No wiki folder" else "Folder: $where/", style = MaterialTheme.typography.bodySmall,
+            Text(if (state?.local == true) "One-off: no wiki folder" else if (where.isBlank()) "No wiki folder" else "Folder: $where/", style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.muted, modifier = Modifier.weight(1f))
-            if (!readOnly) GhostButton("Category…", { picking = true }, icon = OutisIcons.Folder, small = true)
-        }
-        Text("Log", style = MaterialTheme.typography.labelLarge, modifier = Modifier.padding(top = Space.sm))
-        val entries = SpotText.newestFirst(log?.entries.orEmpty())
-        if (entries.isEmpty()) Text("No entries yet. Recaps, plan steps and your own notes land here.",
-            style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.muted)
-        entries.forEach { Text(SpotText.entryText(it), style = MaterialTheme.typography.bodySmall) }
-        log?.path?.takeIf { it.isNotBlank() && entries.isNotEmpty() }?.let { p ->
-            GhostButton("Open the whole Log", { onOpenPage(p) }, small = true)
-        }
-        if (!readOnly) {
-            OutisTextField(entry, { entry = it }, label = "Add an entry", placeholder = "What happened or was decided")
-            Row(horizontalArrangement = Arrangement.spacedBy(Space.xs), verticalAlignment = Alignment.CenterVertically) {
-                OutisTextField(kind, { kind = it }, label = "Kind (optional)", placeholder = "Decision, Problem…",
-                    modifier = Modifier.weight(1f))
-                PrimaryButton("Add", {
-                    val t = entry.trim()
-                    if (t.isNotEmpty()) scope.launch {
-                        try { spot.addLog(pid, t, kind.trim()); entry = ""; kind = ""; bump++ } catch (e: Exception) { notify(e.userText()) }
-                    }
-                }, small = true, enabled = entry.isNotBlank())
-            }
+            if (!readOnly && state?.local != true) GhostButton("Category…", { picking = true }, icon = OutisIcons.Folder, small = true)
         }
     }
     if (picking) CategorySheet(spot, state?.category.orEmpty(), onDismiss = { picking = false }) { cat ->

@@ -24,6 +24,7 @@ from src.models.llm.providers import (
 from src.models.llm.request_shape import (
     _apply_ninfer_contract, _format_upstream_error, _provider_headers, explicit_temperature,
 )
+from src.models.llm.stream import new_call_id
 
 SAMPLING_FIELDS = ("temperature", "top_p", "top_k", "min_p", "repeat_penalty", "stop", "max_tokens")
 _OPENAI_KEYS = {"temperature": "temperature", "top_p": "top_p", "stop": "stop", "max_tokens": "max_tokens"}
@@ -132,13 +133,13 @@ def _finish(value: Any) -> str:
 def parse_reply(provider: str, data: Dict[str, Any], model: str) -> RunReply:
     reply = RunReply(model=str(data.get("model") or model))
     if provider == "anthropic":
-        for i, block in enumerate(data.get("content") or []):
+        for block in data.get("content") or []:
             if not isinstance(block, dict):
                 continue
             if block.get("type") == "text":
                 reply.text += block.get("text") or ""
             elif block.get("type") == "tool_use":
-                reply.tool_calls.append({"id": block.get("id") or f"call_{i}", "name": block.get("name") or "",
+                reply.tool_calls.append({"id": block.get("id") or new_call_id(), "name": block.get("name") or "",
                                          "arguments": json.dumps(block.get("input") or {})})
         reply.finish_reason = _finish(data.get("stop_reason"))
         usage = data.get("usage") or {}
@@ -147,10 +148,10 @@ def parse_reply(provider: str, data: Dict[str, Any], model: str) -> RunReply:
     elif provider == "ollama":
         message = data.get("message") or {}
         reply.text = message.get("content") or data.get("response") or ""
-        for i, call in enumerate(message.get("tool_calls") or []):
+        for call in message.get("tool_calls") or []:
             fn = call.get("function") or {}
             args = fn.get("arguments")
-            reply.tool_calls.append({"id": call.get("id") or f"call_{i}", "name": fn.get("name") or "",
+            reply.tool_calls.append({"id": call.get("id") or new_call_id(), "name": fn.get("name") or "",
                                      "arguments": args if isinstance(args, str) else json.dumps(args or {})})
         reply.finish_reason = _finish(data.get("done_reason"))
         reply.usage = {"prompt_tokens": int(data.get("prompt_eval_count") or 0),
@@ -162,10 +163,10 @@ def parse_reply(provider: str, data: Dict[str, Any], model: str) -> RunReply:
         if isinstance(content, list):
             content = "".join(p.get("text") or "" for p in content if isinstance(p, dict))
         reply.text = content or ""
-        for i, call in enumerate(message.get("tool_calls") or []):
+        for call in message.get("tool_calls") or []:
             fn = call.get("function") or {}
             args = fn.get("arguments")
-            reply.tool_calls.append({"id": call.get("id") or f"call_{i}", "name": fn.get("name") or "",
+            reply.tool_calls.append({"id": call.get("id") or new_call_id(), "name": fn.get("name") or "",
                                      "arguments": args if isinstance(args, str) else json.dumps(args or {})})
         reply.finish_reason = _finish(choice.get("finish_reason"))
         usage = data.get("usage") or {}

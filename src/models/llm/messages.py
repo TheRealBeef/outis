@@ -278,13 +278,13 @@ def _provider_role_order(messages: List[Dict], provider: str) -> List[Dict]:
 
 def _sanitize_llm_messages(messages: List[Dict]) -> List[Dict]:
     """Strip Outis-only metadata before send; keeps tool_calls-only messages."""
-    allowed = {"role", "content", "name", "tool_call_id", "tool_calls", "function_call", "reasoning_content"}
+    allowed = ("role", "content", "name", "tool_call_id", "tool_calls", "function_call", "reasoning_content")
     cleaned = []
     from src.models.ninfer_wire import restore_unchanged
     for msg in restore_unchanged(messages or []):
         if not isinstance(msg, dict):
             continue
-        item = {k: v for k, v in msg.items() if k in allowed and v is not None}
+        item = {k: msg[k] for k in allowed if msg.get(k) is not None}  # one key order, live or loaded: same bytes
         role = item.get("role")
         if not role:
             continue

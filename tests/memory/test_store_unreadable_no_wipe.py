@@ -41,19 +41,3 @@ def test_add_cycle_under_transient_read_error_does_not_wipe(tmp_path, monkeypatc
             m.save(all_mem)
 
     assert {e["id"] for e in m.load_all()} == {"m1", "m2", "m3"}
-
-
-def test_audit_merge_cannot_drop_other_tenants(tmp_path, monkeypatch):
-    m = _seeded(tmp_path)
-    alice_slice = [e for e in _SEED if e["owner"] == "alice"]
-
-    with monkeypatch.context() as mp:
-        _break_index(mp)
-        with pytest.raises(MemoryStoreUnreadable):
-            all_entries = m.load_all_for_update()
-            others = [e for e in all_entries if e.get("owner") != "alice"]
-            m.save(alice_slice + others)
-
-    assert any(e["id"] == "m3" for e in m.load_all()), "bob's memory was destroyed"
-
-

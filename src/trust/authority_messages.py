@@ -58,6 +58,11 @@ _IDENTITY_HEADS = {
 }
 
 
+def _say() -> str:
+    from src.agent.subagents import current_helper
+    return "tell the user" if current_helper() is None else "say so in your report"
+
+
 def _scope_kind(detail: str, identity: Optional[str] = None) -> str:
     if identity in _IDENTITY_HEADS:
         return "identity"
@@ -186,7 +191,7 @@ def sentence(tool: str, failure_kind: str, detail: str, *, automation: Optional[
         if detail and not detail.startswith("The exact operation is outside server request authority"):
             return f"{detail} Where to allow it: {CHAT_TOOLS_PLACE}."
         head = (f"{what} is not allowed in this run (it was not part of the tools this run was given). "
-                f"Carry on without it or tell the user; it is allowed in {CHAT_TOOLS_PLACE}.")
+                f"Carry on without it or {_say()}; it is allowed in {CHAT_TOOLS_PLACE}.")
     elif failure_kind == "turn_contract_denied":
         head = (f"{what} was not offered in this turn. Ask for it with request_tools if it is listed there; "
                 f"otherwise it is switched off in {CHAT_TOOLS_PLACE}.")

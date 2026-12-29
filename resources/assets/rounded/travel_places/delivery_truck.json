@@ -2417,7 +2417,7 @@
    ],
    "shapes": [],
    "parent": "body",
-   "z": -5,
+   "z": 4,
    "swaps": {
     "on": {
      "shapes": [
@@ -2425,7 +2425,7 @@
        "shape": "circle",
        "cx": 113.0,
        "cy": -47.0,
-       "r": 14.03,
+       "r": 14.96,
        "fill": "#ffd84a",
        "opacity": 0.12,
        "stroke": "none"
@@ -2434,7 +2434,7 @@
        "shape": "circle",
        "cx": 113.0,
        "cy": -47.0,
-       "r": 11.55,
+       "r": 12.32,
        "fill": "#ffd84a",
        "opacity": 0.18,
        "stroke": "none"
@@ -2443,7 +2443,7 @@
        "shape": "circle",
        "cx": 113.0,
        "cy": -47.0,
-       "r": 9.49,
+       "r": 10.12,
        "fill": "#ffd84a",
        "opacity": 0.26,
        "stroke": "none"
@@ -2456,7 +2456,7 @@
        "shape": "circle",
        "cx": -41.0,
        "cy": -38.0,
-       "r": 13.26,
+       "r": 16.32,
        "fill": "#ffd84a",
        "opacity": 0.12,
        "stroke": "none"
@@ -2465,7 +2465,7 @@
        "shape": "circle",
        "cx": -41.0,
        "cy": -38.0,
-       "r": 10.92,
+       "r": 13.44,
        "fill": "#ffd84a",
        "opacity": 0.18,
        "stroke": "none"
@@ -2474,7 +2474,7 @@
        "shape": "circle",
        "cx": -41.0,
        "cy": -38.0,
-       "r": 8.97,
+       "r": 11.04,
        "fill": "#ffd84a",
        "opacity": 0.26,
        "stroke": "none"
@@ -2483,7 +2483,7 @@
        "shape": "circle",
        "cx": 39.0,
        "cy": -38.0,
-       "r": 13.26,
+       "r": 16.32,
        "fill": "#ffd84a",
        "opacity": 0.12,
        "stroke": "none"
@@ -2492,7 +2492,7 @@
        "shape": "circle",
        "cx": 39.0,
        "cy": -38.0,
-       "r": 10.92,
+       "r": 13.44,
        "fill": "#ffd84a",
        "opacity": 0.18,
        "stroke": "none"
@@ -2501,7 +2501,7 @@
        "shape": "circle",
        "cx": 39.0,
        "cy": -38.0,
-       "r": 8.97,
+       "r": 11.04,
        "fill": "#ffd84a",
        "opacity": 0.26,
        "stroke": "none"
@@ -2511,6 +2511,7 @@
    }
   }
  ],
+ "units": 2,
  "line": {
   "colour": "$line",
   "width": 3
@@ -2566,6 +2567,11 @@
    },
    "door": {
     "swap": "front"
+   },
+   "glow": {
+    "z": 4,
+    "joint_x": -1.0,
+    "joint_y": -38.0
    }
   }
  },
@@ -2629,6 +2635,5 @@
    }
   }
  },
- "description": "Rounded delivery (box) truck, side view facing right: a pillowy cream box and a bubble cab with chunky wheels set in front, round lamps; orange cab, cream cargo box with an orange stripe, colour variants red / blue (the cab); front view; drives with rolling wheels (wheel_1 rear, wheel_2 front). States off (rest) / on (headlamps lit and glowing, flicker wavers them) / open (the cab door, part door on its front hinge, swings out and shows the dark doorway).",
- "units": 2
+ "description": "Rounded delivery (box) truck, side view facing right: a pillowy cream box and a bubble cab with chunky wheels set in front, round lamps; orange cab, cream cargo box with an orange stripe, colour variants red / blue (the cab); front view; drives with rolling wheels (wheel_1 rear, wheel_2 front). States off (rest) / on (headlamps lit and glowing, flicker wavers them) / open (the cab door, part door on its front hinge, swings out and shows the dark doorway)."
 }

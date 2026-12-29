@@ -7,10 +7,11 @@ import time
 import xml.etree.ElementTree as ET
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from contextlib import contextmanager
-from contextvars import ContextVar
+from contextvars import ContextVar, copy_context
 from datetime import datetime, timedelta
 from typing import Dict, Any, Optional, List, Set
 from urllib.parse import urlparse
+from core import private_chats
 from src.constants import (
     ARXIV_API_URL,
     OPENALEX_API_URL,
@@ -908,6 +909,7 @@ def searxng_search_results(query: str, count: int = 10, time_filter: str = None,
     if success:
         results = rank_search_results(provider_query, results)
         results = _augment_scholarly_results(provider_query, results, count)
+    if success and not private_chats.private_work():
         try:
             expiry = datetime.now() + _cache_duration_for_query(query)
             cache_data = {
@@ -1133,7 +1135,7 @@ def comprehensive_web_search(
     fetched_content = []
     with ThreadPoolExecutor(max_workers=max_workers) as executor:
         future_to_url = {
-            executor.submit(fetch_webpage_content, url, 8, retry_attempt=0): url
+            executor.submit(copy_context().run, fetch_webpage_content, url, 8, retry_attempt=0): url
             for url in filtered_urls
         }
         for future in as_completed(future_to_url):

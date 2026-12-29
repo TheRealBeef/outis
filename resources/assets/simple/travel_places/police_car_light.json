@@ -1,0 +1,995 @@
+{
+ "name": "Police car light",
+ "kind": "object",
+ "colours": {
+  "dome": "#e8443a",
+  "dome_off": "#bd3a33",
+  "mirror": "#ff9c86",
+  "mirror_off": "#d4726a",
+  "lamp": "#fff0a0",
+  "lamp_off": "#e2d6d3",
+  "housing": "#66707f",
+  "metal": "#b8c4d2",
+  "light": "#ff6a5a",
+  "line": "#94261f"
+ },
+ "parts": [
+  {
+   "id": "screen",
+   "joint": [
+    0.0,
+    -32
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       20,
+       -134
+      ],
+      [
+       39,
+       -120
+      ],
+      [
+       47,
+       -98
+      ],
+      [
+       47,
+       -32
+      ],
+      [
+       -47,
+       -32
+      ],
+      [
+       -47,
+       -98
+      ],
+      [
+       -39,
+       -120
+      ],
+      [
+       -20,
+       -134
+      ]
+     ],
+     "fill": "$dome",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       47.0,
+       -94.41
+      ],
+      [
+       47,
+       -32
+      ],
+      [
+       14.11,
+       -32.0
+      ]
+     ],
+     "fill": "$dome.shade",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "std": "screen",
+   "z": -1,
+   "swaps": {
+    "off": {
+     "shapes": [
+      {
+       "shape": "poly",
+       "points": [
+        [
+         20,
+         -134
+        ],
+        [
+         39,
+         -120
+        ],
+        [
+         47,
+         -98
+        ],
+        [
+         47,
+         -32
+        ],
+        [
+         -47,
+         -32
+        ],
+        [
+         -47,
+         -98
+        ],
+        [
+         -39,
+         -120
+        ],
+        [
+         -20,
+         -134
+        ]
+       ],
+       "fill": "$dome_off",
+       "smooth": false
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         47.0,
+         -94.41
+        ],
+        [
+         47,
+         -32
+        ],
+        [
+         14.11,
+         -32.0
+        ]
+       ],
+       "fill": "$dome_off.shade",
+       "smooth": false,
+       "stroke": "none"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "rotor",
+   "joint": [
+    0.0,
+    -76.0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -14,
+       -106
+      ],
+      [
+       14,
+       -106
+      ],
+      [
+       20,
+       -100
+      ],
+      [
+       20,
+       -52
+      ],
+      [
+       14,
+       -46
+      ],
+      [
+       -14,
+       -46
+      ],
+      [
+       -20,
+       -52
+      ],
+      [
+       -20,
+       -100
+      ]
+     ],
+     "fill": "$mirror",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -5,
+       -95
+      ],
+      [
+       5,
+       -95
+      ],
+      [
+       8,
+       -92
+      ],
+      [
+       8,
+       -60
+      ],
+      [
+       5,
+       -57
+      ],
+      [
+       -5,
+       -57
+      ],
+      [
+       -8,
+       -60
+      ],
+      [
+       -8,
+       -92
+      ]
+     ],
+     "fill": "$lamp",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "screen",
+   "z": 1,
+   "swaps": {
+    "off": {
+     "shapes": [
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -14,
+         -106
+        ],
+        [
+         14,
+         -106
+        ],
+        [
+         20,
+         -100
+        ],
+        [
+         20,
+         -52
+        ],
+        [
+         14,
+         -46
+        ],
+        [
+         -14,
+         -46
+        ],
+        [
+         -20,
+         -52
+        ],
+        [
+         -20,
+         -100
+        ]
+       ],
+       "fill": "$mirror_off",
+       "smooth": false,
+       "stroke": "none"
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -5,
+         -95
+        ],
+        [
+         5,
+         -95
+        ],
+        [
+         8,
+         -92
+        ],
+        [
+         8,
+         -60
+        ],
+        [
+         5,
+         -57
+        ],
+        [
+         -5,
+         -57
+        ],
+        [
+         -8,
+         -60
+        ],
+        [
+         -8,
+         -92
+        ]
+       ],
+       "fill": "$lamp_off",
+       "smooth": false,
+       "stroke": "none"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "body",
+   "joint": [
+    0.0,
+    0.0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -58,
+       -28
+      ],
+      [
+       58,
+       -28
+      ],
+      [
+       66,
+       0
+      ],
+      [
+       -66,
+       0
+      ]
+     ],
+     "fill": "$housing",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       50.5,
+       -28.0
+      ],
+      [
+       58,
+       -28
+      ],
+      [
+       66,
+       0
+      ],
+      [
+       29.5,
+       0.0
+      ]
+     ],
+     "fill": "$housing.shade",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  },
+  {
+   "id": "collar",
+   "joint": [
+    0.0,
+    -26
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -54,
+       -40
+      ],
+      [
+       54,
+       -40
+      ],
+      [
+       56,
+       -38
+      ],
+      [
+       56,
+       -28
+      ],
+      [
+       54,
+       -26
+      ],
+      [
+       -54,
+       -26
+      ],
+      [
+       -56,
+       -28
+      ],
+      [
+       -56,
+       -38
+      ]
+     ],
+     "fill": "$metal",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       34.44,
+       -40.0
+      ],
+      [
+       54,
+       -40
+      ],
+      [
+       56,
+       -38
+      ],
+      [
+       56,
+       -28
+      ],
+      [
+       54,
+       -26
+      ],
+      [
+       23.56,
+       -26.0
+      ]
+     ],
+     "fill": "$metal.shade",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": 1
+  },
+  {
+   "id": "glow",
+   "joint": [
+    -19,
+    -80
+   ],
+   "shapes": [
+    {
+     "shape": "circle",
+     "cx": -19,
+     "cy": -80,
+     "r": 61.2,
+     "fill": "$light",
+     "opacity": 0.12,
+     "stroke": "none"
+    },
+    {
+     "shape": "circle",
+     "cx": -19,
+     "cy": -80,
+     "r": 50.4,
+     "fill": "$light",
+     "opacity": 0.18,
+     "stroke": "none"
+    },
+    {
+     "shape": "circle",
+     "cx": -19,
+     "cy": -80,
+     "r": 41.4,
+     "fill": "$light",
+     "opacity": 0.26,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -67.22,
+       -100.42
+      ],
+      [
+       -92.18,
+       -103.27
+      ],
+      [
+       -93.67,
+       -96.23
+      ],
+      [
+       -69.72,
+       -88.68
+      ]
+     ],
+     "fill": "$light",
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -48.01,
+       -131.3
+      ],
+      [
+       -68.19,
+       -146.24
+      ],
+      [
+       -73.01,
+       -140.89
+      ],
+      [
+       -56.03,
+       -122.38
+      ]
+     ],
+     "fill": "$light",
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -15.92,
+       -148.43
+      ],
+      [
+       -25.93,
+       -171.46
+      ],
+      [
+       -32.78,
+       -169.24
+      ],
+      [
+       -27.34,
+       -144.72
+      ]
+     ],
+     "fill": "$light",
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": -5,
+   "swaps": {
+    "on": {
+     "shapes": [
+      {
+       "shape": "circle",
+       "cx": -19,
+       "cy": -80,
+       "r": 61.2,
+       "fill": "$light",
+       "opacity": 0.12,
+       "stroke": "none"
+      },
+      {
+       "shape": "circle",
+       "cx": -19,
+       "cy": -80,
+       "r": 50.4,
+       "fill": "$light",
+       "opacity": 0.18,
+       "stroke": "none"
+      },
+      {
+       "shape": "circle",
+       "cx": -19,
+       "cy": -80,
+       "r": 41.4,
+       "fill": "$light",
+       "opacity": 0.26,
+       "stroke": "none"
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -67.22,
+         -100.42
+        ],
+        [
+         -92.18,
+         -103.27
+        ],
+        [
+         -93.67,
+         -96.23
+        ],
+        [
+         -69.72,
+         -88.68
+        ]
+       ],
+       "fill": "$light",
+       "stroke": "none"
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -48.01,
+         -131.3
+        ],
+        [
+         -68.19,
+         -146.24
+        ],
+        [
+         -73.01,
+         -140.89
+        ],
+        [
+         -56.03,
+         -122.38
+        ]
+       ],
+       "fill": "$light",
+       "stroke": "none"
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -15.92,
+         -148.43
+        ],
+        [
+         -25.93,
+         -171.46
+        ],
+        [
+         -32.78,
+         -169.24
+        ],
+        [
+         -27.34,
+         -144.72
+        ]
+       ],
+       "fill": "$light",
+       "stroke": "none"
+      }
+     ]
+    },
+    "off": {
+     "shapes": []
+    }
+   }
+  },
+  {
+   "id": "glow_2",
+   "joint": [
+    19,
+    -80
+   ],
+   "shapes": [
+    {
+     "shape": "circle",
+     "cx": 19,
+     "cy": -80,
+     "r": 61.2,
+     "fill": "$light",
+     "opacity": 0.12,
+     "stroke": "none"
+    },
+    {
+     "shape": "circle",
+     "cx": 19,
+     "cy": -80,
+     "r": 50.4,
+     "fill": "$light",
+     "opacity": 0.18,
+     "stroke": "none"
+    },
+    {
+     "shape": "circle",
+     "cx": 19,
+     "cy": -80,
+     "r": 41.4,
+     "fill": "$light",
+     "opacity": 0.26,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       69.72,
+       -88.68
+      ],
+      [
+       93.67,
+       -96.23
+      ],
+      [
+       92.18,
+       -103.27
+      ],
+      [
+       67.22,
+       -100.42
+      ]
+     ],
+     "fill": "$light",
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       56.03,
+       -122.38
+      ],
+      [
+       73.01,
+       -140.89
+      ],
+      [
+       68.19,
+       -146.24
+      ],
+      [
+       48.01,
+       -131.3
+      ]
+     ],
+     "fill": "$light",
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       27.34,
+       -144.72
+      ],
+      [
+       32.78,
+       -169.24
+      ],
+      [
+       25.93,
+       -171.46
+      ],
+      [
+       15.92,
+       -148.43
+      ]
+     ],
+     "fill": "$light",
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": -5,
+   "swaps": {
+    "on": {
+     "shapes": [
+      {
+       "shape": "circle",
+       "cx": 19,
+       "cy": -80,
+       "r": 61.2,
+       "fill": "$light",
+       "opacity": 0.12,
+       "stroke": "none"
+      },
+      {
+       "shape": "circle",
+       "cx": 19,
+       "cy": -80,
+       "r": 50.4,
+       "fill": "$light",
+       "opacity": 0.18,
+       "stroke": "none"
+      },
+      {
+       "shape": "circle",
+       "cx": 19,
+       "cy": -80,
+       "r": 41.4,
+       "fill": "$light",
+       "opacity": 0.26,
+       "stroke": "none"
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         69.72,
+         -88.68
+        ],
+        [
+         93.67,
+         -96.23
+        ],
+        [
+         92.18,
+         -103.27
+        ],
+        [
+         67.22,
+         -100.42
+        ]
+       ],
+       "fill": "$light",
+       "stroke": "none"
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         56.03,
+         -122.38
+        ],
+        [
+         73.01,
+         -140.89
+        ],
+        [
+         68.19,
+         -146.24
+        ],
+        [
+         48.01,
+         -131.3
+        ]
+       ],
+       "fill": "$light",
+       "stroke": "none"
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         27.34,
+         -144.72
+        ],
+        [
+         32.78,
+         -169.24
+        ],
+        [
+         25.93,
+         -171.46
+        ],
+        [
+         15.92,
+         -148.43
+        ]
+       ],
+       "fill": "$light",
+       "stroke": "none"
+      }
+     ]
+    },
+    "off": {
+     "shapes": []
+    }
+   }
+  }
+ ],
+ "units": 2,
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "simple",
+  "size_cm": {
+   "h": 19.5,
+   "w": 21.6,
+   "d": 14.8
+  },
+  "id": "police_car_light",
+  "name": "police car light",
+  "emoji": "1F6A8",
+  "group": "travel_places",
+  "subgroup": "transport-ground",
+  "template": "object_rigid",
+  "kind": "object",
+  "drawn": "side",
+  "main": "dome",
+  "tier": 2,
+  "tags": [
+   "beacon",
+   "siren",
+   "police",
+   "emergency",
+   "warning light",
+   "alarm",
+   "alert",
+   "light",
+   "rotor",
+   "revolving"
+  ],
+  "aliases": [
+   "siren light",
+   "emergency light",
+   "rotating beacon",
+   "blue light",
+   "flashing light"
+  ]
+ },
+ "views": {
+  "side": {}
+ },
+ "states": {
+  "on": {
+   "screen": {
+    "swap": "plain"
+   },
+   "rotor": {
+    "swap": "plain"
+   },
+   "glow": {
+    "swap": "on"
+   },
+   "glow_2": {
+    "swap": "on"
+   }
+  },
+  "off": {
+   "screen": {
+    "swap": "off"
+   },
+   "rotor": {
+    "swap": "off"
+   },
+   "glow": {
+    "swap": "off"
+   },
+   "glow_2": {
+    "swap": "off"
+   }
+  }
+ },
+ "variants": {
+  "colour": {
+   "blue": {
+    "colours": {
+     "dome": "#3d8bff",
+     "dome_off": "#3a6cc0",
+     "mirror": "#9cc8ff",
+     "mirror_off": "#7fa3dc",
+     "light": "#5aa0ff",
+     "line": "#1f4f99"
+    }
+   },
+   "amber": {
+    "colours": {
+     "dome": "#ff9a2e",
+     "dome_off": "#cf7d2c",
+     "mirror": "#ffd08a",
+     "mirror_off": "#e0aa70",
+     "light": "#ffa53a",
+     "line": "#95500f"
+    }
+   }
+  }
+ },
+ "description": "Simple police car light: a rotating emergency beacon, a clear red dome with a lamp and reflector inside on a grey housing with a silver collar. Lit at rest with rays and a halo; states on and off (dull dome, no light); colour variants blue and amber. The default beacon motion flashes the left and right glow in turn, the rotor motion turns the reflector (part rotor). Stands on its flat foot: on a car roof, a desk or a wall top."
+}

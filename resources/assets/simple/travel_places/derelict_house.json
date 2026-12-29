@@ -1,0 +1,1048 @@
+{
+ "name": "Derelict house",
+ "kind": "object",
+ "colours": {
+  "walls": "#9aa3ad",
+  "roof": "#b5653c",
+  "brick": "#e8443a",
+  "boards": "#e0a860",
+  "door": "#8f5a34",
+  "frame": "#fff3dc",
+  "glass": "#8fc4ff",
+  "dark": "#3f4552",
+  "weeds": "#5cc46a",
+  "line": "#454d58"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0,
+    0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -10,
+       0
+      ],
+      [
+       74,
+       0
+      ],
+      [
+       76,
+       -58
+      ],
+      [
+       -10,
+       -58
+      ]
+     ],
+     "fill": "$walls",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       41.74,
+       0.0
+      ],
+      [
+       74,
+       0
+      ],
+      [
+       75.33,
+       -38.63
+      ]
+     ],
+     "fill": "$walls.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -14,
+       -52
+      ],
+      [
+       88,
+       -54
+      ],
+      [
+       76,
+       -108
+      ],
+      [
+       38,
+       -95
+      ],
+      [
+       -14,
+       -106
+      ]
+     ],
+     "fill": "$roof",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       60,
+       -53.5
+      ],
+      [
+       88,
+       -54
+      ],
+      [
+       76,
+       -108
+      ],
+      [
+       68,
+       -105
+      ]
+     ],
+     "fill": "$roof.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       24,
+       -88
+      ],
+      [
+       38,
+       -84
+      ],
+      [
+       50,
+       -89
+      ],
+      [
+       62,
+       -74
+      ],
+      [
+       52,
+       -66
+      ],
+      [
+       44,
+       -72
+      ],
+      [
+       32,
+       -64
+      ],
+      [
+       20,
+       -74
+      ]
+     ],
+     "fill": "$dark",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       33.17,
+       -89.25
+      ],
+      [
+       39.13,
+       -88.63
+      ],
+      [
+       36.83,
+       -66.75
+      ],
+      [
+       30.87,
+       -67.37
+      ]
+     ],
+     "fill": "$boards",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       47.01,
+       -87.76
+      ],
+      [
+       52.98,
+       -87.13
+      ],
+      [
+       50.99,
+       -68.24
+      ],
+      [
+       45.02,
+       -68.87
+      ]
+     ],
+     "fill": "$boards",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -70,
+       0
+      ],
+      [
+       0,
+       0
+      ],
+      [
+       -3,
+       -78
+      ],
+      [
+       -40,
+       -132
+      ],
+      [
+       -75,
+       -78
+      ]
+     ],
+     "fill": "$walls",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -22,
+       0
+      ],
+      [
+       0,
+       0
+      ],
+      [
+       -2.2,
+       -56
+      ]
+     ],
+     "fill": "$walls.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -90,
+       -70
+      ],
+      [
+       -40,
+       -150
+      ],
+      [
+       14,
+       -74
+      ],
+      [
+       4,
+       -66
+      ],
+      [
+       -39,
+       -127
+      ],
+      [
+       -79,
+       -63
+      ]
+     ],
+     "fill": "$roof",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -40,
+       -150
+      ],
+      [
+       14,
+       -74
+      ],
+      [
+       4,
+       -66
+      ],
+      [
+       -39,
+       -127
+      ]
+     ],
+     "fill": "$roof.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -52,
+     "y": -104,
+     "w": 26,
+     "h": 28,
+     "r": 1,
+     "fill": "$dark",
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -58.31,
+       -97.48
+      ],
+      [
+       -20.78,
+       -103.43
+      ],
+      [
+       -19.69,
+       -96.52
+      ],
+      [
+       -57.22,
+       -90.57
+      ]
+     ],
+     "fill": "$boards",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -57.53,
+       -89.47
+      ],
+      [
+       -19.74,
+       -85.49
+      ],
+      [
+       -20.47,
+       -78.53
+      ],
+      [
+       -58.26,
+       -82.51
+      ]
+     ],
+     "fill": "$boards",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -54,
+     "y": -58,
+     "w": 32,
+     "h": 36,
+     "r": 2,
+     "fill": "$frame",
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -50,
+       -54
+      ],
+      [
+       -26,
+       -54
+      ],
+      [
+       -26,
+       -26
+      ],
+      [
+       -50,
+       -26
+      ]
+     ],
+     "fill": "$dark",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -50,
+       -26
+      ],
+      [
+       -50,
+       -48
+      ],
+      [
+       -43,
+       -34
+      ],
+      [
+       -37,
+       -42
+      ],
+      [
+       -32,
+       -26
+      ]
+     ],
+     "fill": "$glass",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -26,
+       -54
+      ],
+      [
+       -26,
+       -42
+      ],
+      [
+       -36,
+       -54
+      ]
+     ],
+     "fill": "$glass",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       48,
+       -44
+      ],
+      [
+       60,
+       -44
+      ],
+      [
+       60,
+       -38
+      ],
+      [
+       48,
+       -38
+      ]
+     ],
+     "fill": "$brick",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       62,
+       -44
+      ],
+      [
+       69,
+       -44
+      ],
+      [
+       69,
+       -38
+      ],
+      [
+       62,
+       -38
+      ]
+     ],
+     "fill": "$brick",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       48,
+       -36
+      ],
+      [
+       54,
+       -36
+      ],
+      [
+       54,
+       -30
+      ],
+      [
+       48,
+       -30
+      ]
+     ],
+     "fill": "$brick",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       56,
+       -36
+      ],
+      [
+       68,
+       -36
+      ],
+      [
+       68,
+       -30
+      ],
+      [
+       56,
+       -30
+      ]
+     ],
+     "fill": "$brick",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       50,
+       -28
+      ],
+      [
+       62,
+       -28
+      ],
+      [
+       62,
+       -22
+      ],
+      [
+       50,
+       -22
+      ]
+     ],
+     "fill": "$brick",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": 14,
+     "y": -48,
+     "w": 28,
+     "h": 48,
+     "r": 1,
+     "fill": "$dark",
+     "stroke": "none"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  },
+  {
+   "id": "chimney",
+   "joint": [
+    54,
+    -90
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       44,
+       -80
+      ],
+      [
+       44,
+       -130
+      ],
+      [
+       52,
+       -130
+      ],
+      [
+       55,
+       -121
+      ],
+      [
+       60,
+       -126
+      ],
+      [
+       66,
+       -119
+      ],
+      [
+       66,
+       -80
+      ]
+     ],
+     "fill": "$brick",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       56,
+       -80
+      ],
+      [
+       56,
+       -122
+      ],
+      [
+       60,
+       -126
+      ],
+      [
+       66,
+       -119
+      ],
+      [
+       66,
+       -80
+      ]
+     ],
+     "fill": "$brick.shade",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": -1
+  },
+  {
+   "id": "door",
+   "joint": [
+    16,
+    0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       19.92,
+       -44.83
+      ],
+      [
+       43.83,
+       -42.74
+      ],
+      [
+       40.08,
+       0.1
+      ],
+      [
+       16.17,
+       -1.99
+      ]
+     ],
+     "fill": "$door",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       41.86,
+       -20.2
+      ],
+      [
+       40.08,
+       0.1
+      ],
+      [
+       28.1,
+       -0.95
+      ]
+     ],
+     "fill": "$door.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       33,
+       -23
+      ],
+      [
+       38,
+       -23
+      ],
+      [
+       38,
+       -18
+      ],
+      [
+       33,
+       -18
+      ]
+     ],
+     "fill": "$boards",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "std": "door",
+   "z": 1
+  },
+  {
+   "id": "shutter",
+   "joint": [
+    -22,
+    -58
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -22.31,
+       -59.98
+      ],
+      [
+       -7.5,
+       -62.32
+      ],
+      [
+       -1.55,
+       -24.79
+      ],
+      [
+       -16.37,
+       -22.44
+      ]
+     ],
+     "fill": "$door",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -16.67,
+       -24.33
+      ],
+      [
+       -4.07,
+       -40.7
+      ],
+      [
+       -1.55,
+       -24.79
+      ],
+      [
+       -16.37,
+       -22.44
+      ]
+     ],
+     "fill": "$door.shade",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": 2
+  },
+  {
+   "id": "weeds",
+   "joint": [
+    0,
+    0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -86,
+       0
+      ],
+      [
+       -90,
+       -15.399999999999999
+      ],
+      [
+       -80,
+       -8.8
+      ],
+      [
+       -75,
+       -22
+      ],
+      [
+       -69,
+       -8.8
+      ],
+      [
+       -59,
+       -16.5
+      ],
+      [
+       -62,
+       0
+      ]
+     ],
+     "fill": "$weeds",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -73,
+       0
+      ],
+      [
+       -69,
+       -8.8
+      ],
+      [
+       -59,
+       -16.5
+      ],
+      [
+       -62,
+       0
+      ]
+     ],
+     "fill": "$weeds.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -24,
+       0
+      ],
+      [
+       -28,
+       -12.6
+      ],
+      [
+       -18,
+       -7.2
+      ],
+      [
+       -13,
+       -18
+      ],
+      [
+       -7,
+       -7.2
+      ],
+      [
+       3,
+       -13.5
+      ],
+      [
+       0,
+       0
+      ]
+     ],
+     "fill": "$weeds",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -11,
+       0
+      ],
+      [
+       -7,
+       -7.2
+      ],
+      [
+       3,
+       -13.5
+      ],
+      [
+       0,
+       0
+      ]
+     ],
+     "fill": "$weeds.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       60,
+       0
+      ],
+      [
+       56,
+       -16.799999999999997
+      ],
+      [
+       66,
+       -9.600000000000001
+      ],
+      [
+       71,
+       -24
+      ],
+      [
+       77,
+       -9.600000000000001
+      ],
+      [
+       87,
+       -18.0
+      ],
+      [
+       84,
+       0
+      ]
+     ],
+     "fill": "$weeds",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       73,
+       0
+      ],
+      [
+       77,
+       -9.600000000000001
+      ],
+      [
+       87,
+       -18.0
+      ],
+      [
+       84,
+       0
+      ]
+     ],
+     "fill": "$weeds.shade",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": 3
+  }
+ ],
+ "units": 2,
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "simple",
+  "id": "derelict_house",
+  "name": "derelict house",
+  "emoji": "1F3DA FE0F",
+  "group": "travel_places",
+  "subgroup": "place-building",
+  "kind": "place",
+  "template": "object_rigid",
+  "size_cm": {
+   "h": 760,
+   "w": 880
+  },
+  "drawn": "side",
+  "main": "walls",
+  "tier": 2,
+  "aliases": [
+   "abandoned house",
+   "ruined house",
+   "old house"
+  ],
+  "tags": [
+   "house",
+   "derelict",
+   "abandoned",
+   "ruin",
+   "haunted",
+   "old",
+   "building",
+   "place"
+  ]
+ },
+ "states": {
+  "closed": {
+   "door": {
+    "scale_x": 1
+   },
+   "shutter": {
+    "rotate": 0
+   }
+  },
+  "open": {
+   "door": {
+    "scale_x": 0.25
+   },
+   "shutter": {
+    "rotate": 0
+   }
+  },
+  "windy": {
+   "door": {
+    "scale_x": 0.7
+   },
+   "shutter": {
+    "rotate": -16
+   }
+  }
+ },
+ "description": "Simple derelict house, front: weathered grey walls with bare brick showing, a boarded-up attic window, a broken window with a hanging shutter, a sagging brown roof with a hole and bare rafters, a broken chimney, a crooked door and weeds (states: closed / open = the door, windy = door half open and the shutter swung out); straight-cut blocks with one hard shade."
+}

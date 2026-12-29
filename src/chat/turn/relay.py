@@ -2,9 +2,7 @@
 import asyncio
 import json
 import time
-from core.database import set_session_mode
 from core.deps import effective_user
-from core.log_safety import redact_url
 from core.models import ChatMessage
 from core.sse import format_sse
 from src.agent import runs as agent_runs
@@ -14,6 +12,7 @@ from src.chat.request import (
     accumulate_token_usage, run_post_response_tasks, save_assistant_response,
     save_stopped_response,
 )
+from src.chat import open_turns as _open_turns
 from src.chat.turn import steps as _turn_steps
 from src.constants import NINFER_WIRE_KEY
 from src.models.context import estimate_tokens
@@ -24,7 +23,6 @@ from src.models.llm_core import (
     _normalize_http_status, explicit_temperature, provider_failure_message,
     stream_error_user_reason, stream_llm_with_fallback,
 )
-from src.research.routes import _resolve_research_endpoint
 from src.settings.read import setting
 from src.trust.policy import WEB_TOOL_NAMES
 from typing import Any, AsyncGenerator, Dict
@@ -152,111 +150,18 @@ async def stream_with_save(
         yield format_sse({'type': 'injected_context', 'data': _injected_context})
 
     if effective_do_research:
-        _r_ep, _r_model, _r_headers = _resolve_research_endpoint(sess)
-        _auth_keys = list(_r_headers.keys()) if _r_headers else []
-        logger.info(f"Research endpoint resolved: model={_r_model}, endpoint={redact_url(_r_ep)}, auth_keys={_auth_keys}, sess_headers_keys={list(sess.headers.keys()) if isinstance(sess.headers, dict) else type(sess.headers)}")
-
-        _prior_json = research_handler._get_session_json(session)
-        _history_len = len(sess.history) if hasattr(sess, 'history') else 0
-        _is_first_research = not _prior_json and _history_len <= 2
-
-        if _is_first_research:
-            logger.info(f"First research message — asking clarifying questions for: {message[:60]}")
-            yield format_sse({"type": "model_info", "model": sess.model, "suffix": "Research",
-                              "user_message_id": _turn_user_message_id(sess)})
-            set_session_mode(session, "research_pending")
-            ctx.messages.insert(0, {"role": "system", "content":
-                "The user wants to start deep web research. Before searching, ask 2-3 brief "
-                "clarifying questions to understand exactly what they want to know. For example: "
-                "what aspects matter most, are they comparing to something, what's their context "
-                "(moving, traveling, curiosity). Be conversational. Keep it short."
-            })
-            if foreground_policy.enabled:
-                getattr(ctx, "route_messages", ctx.messages).insert(0, dict(ctx.messages[0]))
-            _skip_research = True
-        else:
-            _skip_research = False
-
-        if not _skip_research:
-            def _on_research_done(_sid, _result, _sources, _findings):
-                """Persist research on finish. Failed save raises for one retry."""
-                if incognito:
-                    return
-                from src.research.handler import persist_chat_research
-                if persist_chat_research(session_manager, _sid, _result, _sources, _findings):
-                    from src.trust import taint as _chat_taint
-                    _chat_taint.mark(_sid, ["research"])
-
-            _prior_report = ""
-            _prior_findings = None
-            _prior_urls = None
-            _prior_json = research_handler._get_session_json(session)
-            if _prior_json:
-                _prior_report = _prior_json.get("raw_report", "")
-                _prior_findings = _prior_json.get("raw_findings")
-                _src_urls = {s.get("url", "") for s in (_prior_json.get("sources") or []) if s.get("url")}
-                _prior_urls = _src_urls if _src_urls else None
-                if _prior_report:
-                    logger.info(f"Continuing research for session {session} with {len(_src_urls)} prior URLs")
-
-            _research_query = await research_handler.synthesize_query(
-                sess, message, _r_ep, _r_model, _r_headers,
-            )
-            logger.info(f"Research query: {_research_query[:120]}")
-
-            research_handler.start_research(
-                session, _research_query, _r_ep, _r_model,
-                llm_headers=_r_headers,
-                prior_report=_prior_report,
-                prior_findings=_prior_findings,
-                prior_urls=_prior_urls,
-                on_complete=_on_research_done,
-                owner=_user,
-                chat_id=session,
-            )
-
-            _heartbeat_counter = 0
-            _last_progress = {}
-            _sent_avg = False
-            while True:
-                status = research_handler.get_status(session)
-                if not status or status["status"] != "running":
-                    break
-                progress = status.get("progress", {})
-                if progress and progress != _last_progress:
-                    _last_progress = progress
-                    if not _sent_avg:
-                        _sent_avg = True
-                        progress = dict(progress)
-                        progress["started_at"] = status.get("started_at")
-                        avg = status.get("avg_duration")
-                        if avg:
-                            progress["avg_duration"] = avg
-                    yield format_sse({'type': 'research_progress', 'data': progress})
-                    _heartbeat_counter = 0
-                else:
-                    _heartbeat_counter += 1
-                    yield f": heartbeat {_heartbeat_counter}\n\n"
-                await asyncio.sleep(1.0)
-
-            research_sources = research_handler.get_sources(session)
-            if research_sources:
-                yield format_sse({'type': 'research_sources', 'data': research_sources})
-
-            research_findings = research_handler.get_raw_findings(session)
-            if research_findings:
-                yield format_sse({'type': 'research_findings', 'data': research_findings})
-
-            from src.constants import RESEARCH_STATUS_STOPPED as _R_STOPPED
-            _done = {'session_id': session}
-            if status and status.get("status") == _R_STOPPED:
-                _done.update(status=_R_STOPPED, stopped_reason=status.get("stopped_reason") or "")
-            yield format_sse({'type': 'research_done', 'data': _done})
-            yield "data: [DONE]\n\n"
-            research_handler.clear_result(session)
-            _stream_set(session, status="done")
-            _active_streams.pop(session, None)
-            return
+        from src.research.chat_start import start_from_chat
+        _research_ev, full_response = await start_from_chat(
+            message, _user, session, refused=tool_policy.reason_for("trigger_research") if tool_policy.blocks("trigger_research") else "")
+        yield format_sse(_research_ev)
+        yield format_sse({"delta": full_response})
+        sess.add_message(ChatMessage("assistant", full_response, metadata={"tool_events": [
+            {k: v for k, v in _research_ev.items() if k != "type"}]}))
+        session_manager.save_sessions()
+        yield "data: [DONE]\n\n"
+        _stream_set(session, status="done")
+        _active_streams.pop(session, None)
+        return
 
     context_source = (
         getattr(ctx, "route_messages", ctx.messages)
@@ -325,7 +230,6 @@ async def stream_with_save(
             owner=_user,
         )
 
-    _model_suffix = "Research" if effective_do_research else None
     _selected_route = _foreground_route_descriptors[0]
     _model_info = {
         "type": "model_info",
@@ -333,8 +237,6 @@ async def stream_with_save(
         "endpoint_id": _selected_route.get("endpoint_id"),
         "endpoint_label": _selected_route.get("endpoint_label"),
     }
-    if _model_suffix:
-        _model_info["suffix"] = _model_suffix
     if not incognito:
         _model_info["user_message_id"] = _turn_user_message_id(sess)
     yield format_sse(_model_info)
@@ -449,6 +351,20 @@ async def stream_with_save(
         _actual_route = _requested_route
         _actual_candidate_index = 0
         _chat_terminal_saved = False
+
+        def _chat_so_far() -> Dict[str, Any]:
+            return {
+                "content": full_response,
+                "metadata": stopped_metadata(PartialTurn(), {
+                    "model": _actual_model or _answered_by or _requested_model,
+                    "requested_model": _requested_model,
+                    "endpoint_id": _actual_route.get("endpoint_id"),
+                    "endpoint_label": _actual_route.get("endpoint_label"),
+                    "requested_endpoint_id": _requested_route.get("endpoint_id"),
+                    "requested_endpoint_label": _requested_route.get("endpoint_label"),
+                }, thinking=thinking_response),
+            }
+
         def _commit_chat_compaction(candidate_index: int) -> bool:
             return apply_compaction_state(
                 sess,
@@ -486,6 +402,8 @@ async def stream_with_save(
                             else:
                                 full_response += data["delta"]
                                 _stream_set(session, partial=full_response)
+                            if not _chat_terminal_saved:
+                                _open_turns.keep(session, _chat_so_far)
                             yield chunk
                         elif data.get("type") == "fallback":
                             _answered_by = data.get("answered_by") or _answered_by
@@ -762,7 +680,6 @@ async def stream_with_save(
                             web_sources=web_sources,
                             research_sources=research_sources,
                             used_memories=ctx.used_memories,
-                            do_research=effective_do_research,
                             incognito=incognito,
                         )
                         _chat_terminal_saved = True
@@ -786,21 +703,9 @@ async def stream_with_save(
             try:
                 if not incognito and not _chat_terminal_saved:
                     logger.info("Client disconnected mid-stream (chat mode) for session %s, saving partial (%d chars)", session, len(full_response))
-                    save_stopped_response(
-                        sess, session_manager, session, full_response,
-                        _turn_steps.with_steps(session, stopped_metadata(
-                            PartialTurn(),
-                            {
-                                "model": _actual_model or _answered_by or _requested_model,
-                                "requested_model": _requested_model,
-                                "endpoint_id": _actual_route.get("endpoint_id"),
-                                "endpoint_label": _actual_route.get("endpoint_label"),
-                                "requested_endpoint_id": _requested_route.get("endpoint_id"),
-                                "requested_endpoint_label": _requested_route.get("endpoint_label"),
-                            },
-                            thinking=thinking_response,
-                        )),
-                    )
+                    _cut = _chat_so_far()
+                    save_stopped_response(sess, session_manager, session, _cut["content"],
+                                          _turn_steps.with_steps(session, _cut["metadata"]))
             except Exception:
                 logger.exception("Failed to save partial response on disconnect (session %s)", session)
             raise
@@ -820,6 +725,34 @@ async def stream_with_save(
         _agent_round_endpoint_labels = {1: _agent_actual_endpoint_label}
         _terminal_saved = False
         _no_tool_post = None
+
+        def _so_far() -> Dict[str, Any]:
+            content = stopped_content(_partial_turn, full_response)
+            return {
+                "content": content,
+                "spans": _partial_turn.spans_for(content),
+                "metadata": _render_state.thinking_metadata(stopped_metadata(_partial_turn, {
+                    "model": _actual_model or _answered_by or _requested_model,
+                    "requested_model": _requested_model,
+                    "endpoint_id": _agent_actual_endpoint_id,
+                    "endpoint_label": _agent_actual_endpoint_label,
+                    "requested_endpoint_id": _agent_requested_route.get("endpoint_id"),
+                    "requested_endpoint_label": _agent_requested_route.get("endpoint_label"),
+                    "round_models": [
+                        _agent_round_models.get(i, _actual_model or _requested_model)
+                        for i in range(1, max(_agent_round_models, default=1) + 1)
+                    ],
+                    "round_endpoint_ids": [
+                        _agent_round_endpoint_ids.get(i)
+                        for i in range(1, max(_agent_round_models, default=1) + 1)
+                    ],
+                    "round_endpoint_labels": [
+                        _agent_round_endpoint_labels.get(i)
+                        for i in range(1, max(_agent_round_models, default=1) + 1)
+                    ],
+                }, thinking=_render_state.thinking())),
+            }
+
         try:
             from src.settings.store import DEFAULT_SETTINGS as _DEFAULT_SETTINGS
             _DEFAULT_ROUNDS = int(_DEFAULT_SETTINGS["agent_max_rounds"])
@@ -863,6 +796,7 @@ async def stream_with_save(
                 active_email=active_email_ctx,
                 session_id=session,
                 history_session=sess,
+                suppress_skills=incognito,
                 disabled_tools=disabled_tools if disabled_tools else None,
                 tool_policy=tool_policy,
                 owner=_user,
@@ -871,7 +805,7 @@ async def stream_with_save(
                 fallback_statuses=_foreground_policy.eligible_statuses,
                 fallback_on_empty=_foreground_policy.fallback_on_empty,
                 plan_mode=plan_mode,
-                plan_review=_plan_state_store.plan_review(plan_state),
+                plan_review=_plan_state_store.plan_review(plan_state, session, _user),
                 approved_plan=approved_plan or None,
                 workspace=workspace or None,
                 relevant_tools=(
@@ -900,6 +834,8 @@ async def stream_with_save(
                     try:
                         data = _render_state.consume(json.loads(chunk[6:]))
                         _partial_turn.consume(data)
+                        if not _terminal_saved:
+                            _open_turns.keep(session, _so_far)
                         if data.get("type") == "tool_text_spans":
                             continue
                         chunk = "data: " + json.dumps(data) + "\n\n"
@@ -924,7 +860,7 @@ async def stream_with_save(
                             "draft_card", "draft_resolved",
                             "plan_card",
                             "plan_change",
-                            "persona_event",
+                            "persona_event", "chat_type",
                             "lookout_note",
                             "lookout_wait", "lookout_review",
                             "steer_taken",
@@ -1164,33 +1100,12 @@ async def stream_with_save(
             try:
                 if not incognito and not _terminal_saved:
                     logger.info("Client disconnected mid-stream for session %s, saving partial response (%d chars, %d tools)", session, len(full_response), len(_partial_turn.tool_events))
+                    _cut = _so_far()
                     save_stopped_response(
-                        sess, session_manager, session,
-                        stopped_content(_partial_turn, full_response),
-                        _turn_steps.with_steps(session, _render_state.thinking_metadata(stopped_metadata(_partial_turn, {
-                            "model": _actual_model or _answered_by or _requested_model,
-                            "requested_model": _requested_model,
-                            "endpoint_id": _agent_actual_endpoint_id,
-                            "endpoint_label": _agent_actual_endpoint_label,
-                            "requested_endpoint_id": _agent_requested_route.get("endpoint_id"),
-                            "requested_endpoint_label": _agent_requested_route.get("endpoint_label"),
-                            "round_models": [
-                                _agent_round_models.get(i, _actual_model or _requested_model)
-                                for i in range(1, max(_agent_round_models, default=1) + 1)
-                            ],
-                            "round_endpoint_ids": [
-                                _agent_round_endpoint_ids.get(i)
-                                for i in range(1, max(_agent_round_models, default=1) + 1)
-                            ],
-                            "round_endpoint_labels": [
-                                _agent_round_endpoint_labels.get(i)
-                                for i in range(1, max(_agent_round_models, default=1) + 1)
-                            ],
-                        }, thinking=_render_state.thinking()))),
-                        executed_spans=_partial_turn.spans_for(
-                            stopped_content(_partial_turn, full_response)),
+                        sess, session_manager, session, _cut["content"],
+                        _turn_steps.with_steps(session, _cut["metadata"]), executed_spans=_cut["spans"],
                     )
-                    if user_requested_agent and agent_runs.is_active(session):
+                    if user_requested_agent and agent_runs.is_active(session) and not agent_runs.going_down():
                         from src.chat.request import queue_skill_review_signal
                         queue_skill_review_signal(sess, session, _user, "stop",
                                                   turn_id=_request_authority.request_id,

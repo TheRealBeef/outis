@@ -182,7 +182,8 @@ def stopped_metadata(partial: PartialTurn, base: Dict[str, Any], *, thinking: st
     """Saved metadata of stopped turn (``base`` = model/route ids)."""
     md = dict(base)
     md["stopped"] = True
-    md["stopped_by"] = "user"
+    from src.agent import runs as agent_runs
+    md["stopped_by"] = "restart" if agent_runs.going_down() else "user"
     if partial.tool_events or partial.in_parts():
         if partial.tool_events:
             md["tool_events"] = [dict(e) for e in partial.tool_events]
@@ -216,7 +217,7 @@ def stopped_content(partial: PartialTurn, full_response: str) -> str:
 
 def mark_cancelled_if_empty(content: str, md: Dict[str, Any]) -> None:
     """Nothing arrived: "Cancelled by user" placeholder."""
-    if not str(content or "").strip() and not md.get("tool_events") and not md.get("thinking"):
+    if md.get("stopped_by") != "restart" and not str(content or "").strip() and not md.get("tool_events") and not md.get("thinking"):
         md["cancelled"] = True
 
 
@@ -232,6 +233,7 @@ RESULT_BLOCK_PREFIX = "--- "
 TRAIL_NOTE_HEAD = "[Outis note] Tool calls made before the next answer (already run; a record, not reply text):"
 LEGACY_TRAIL_HEAD = "[Work before this answer:"
 STOP_LINE_HEAD = "[Stopped by user mid-turn."
+CUT_LINE_HEAD = "[Outis restarted; this answer was cut."
 TRAIL_RECORD = "_trail_record"
 TRAIL_RECORD_SHORT = "_trail_record_short"
 _FILE_WRITE_TOOLS = frozenset({"write_file", "edit_file", "apply_patch"})
@@ -531,7 +533,8 @@ def stopped_context(metadata: Dict[str, Any], *, args: bool = True) -> Tuple[str
     results = _data_message(_STOP_LABEL, blocks, shown)
     if results:
         parts.append("Results follow as data.")
-    line = STOP_LINE_HEAD + "".join("\n" + p for p in parts) + "]"
+    head = CUT_LINE_HEAD if md.get("stopped_by") == "restart" else STOP_LINE_HEAD
+    line = head + "".join("\n" + p for p in parts) + "]"
     return line, results
 
 

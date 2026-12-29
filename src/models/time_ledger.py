@@ -143,6 +143,12 @@ def close_run(run: Optional[Run], restore, outcome: Optional[str] = None) -> Non
          outcome=outcome or run.outcome, round=run.round)
 
 
+def logged(text: Any, limit: int = 200) -> str:
+    """``text`` as a log line shows it: nothing of an incognito chat."""
+    run = _RUN.get()
+    return "(incognito)" if run is not None and run.incognito else str(text or "")[:limit]
+
+
 def set_round(n: int) -> None:
     run = _RUN.get()
     if run is not None:

@@ -84,14 +84,12 @@ TABLE_AREAS: Dict[str, Tuple[str, ...]] = {
     "chat_autonomy": ("status",),
     "chat_queue_items": ("status",),
     "background_tool_jobs": ("status",),
-    "lead_runs": ("status",),
-    "lead_workers": ("status",),
     "notification_feed": ("notifications",),
 }
 STATUS_AREA = C.STATUS_PING_AREA
 NOTIFICATIONS_AREA = C.NOTIFICATIONS_PING_AREA
 SCOPED_ID_TABLES = frozenset({"chat_helpers", "chat_wakeups", "chat_goals", "chat_autonomy", "chat_queue_items",
-                              "background_tool_jobs", "lead_runs", "lead_workers", "chat_plans",
+                              "background_tool_jobs", "chat_plans",
                               "research_projects"})
 
 # Chat rows ping "chats" (other tabs mirror the open chat). Bookkeeping columns alone stay quiet (an opened
@@ -99,9 +97,12 @@ SCOPED_ID_TABLES = frozenset({"chat_helpers", "chat_wakeups", "chat_goals", "cha
 CHAT_QUIET_COLUMNS = frozenset({
     "last_accessed", "updated_at", "last_prompt", "harvested_at", "harvest_hash", "extracted_count",
     "total_input_tokens", "total_output_tokens", "total_cost_usd", "outside_content", "tool_grants",
+    "mcp_catalog",
 })
+CHAT_TYPE_COLUMNS = frozenset({"plan_state", "plan_approval", "plan_state_by"})  # also "status": phones follow it
 CHAT_MESSAGE_COLUMNS = frozenset({"message_count", "last_message_at"})
 QUIET_ROW_COLUMNS: Dict[str, frozenset] = {
+    "chat_helpers": frozenset({"open_round", "run_state", "steps", "updated_at"}),
     "organise_cards": frozenset({"summary", "fm_summary", "facts", "vec", "vec_model", "marker", "neighbours",
                                  "links_in", "links_out", "built_at", "model", "model_tags", "model_entities"}),
 }
@@ -452,6 +453,11 @@ def _row_ping(obj: Any, out: Dict[Tuple[str, str], list], dirty: bool = False,
                 return
             if cols & CHAT_MESSAGE_COLUMNS:
                 what = "messages"
+            if cols & CHAT_TYPE_COLUMNS:
+                slot = out.setdefault((owner, STATUS_AREA), [set(), set()])
+                if slot[0] is not None:
+                    slot[0].update(ids)
+                slot[1].add("chat_type")
     elif table == "vault_pages":
         path = str(getattr(obj, "path", "") or "")
         ids = [str(obj.id or ""), path]

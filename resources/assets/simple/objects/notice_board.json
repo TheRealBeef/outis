@@ -1,0 +1,428 @@
+{
+ "name": "Notice board",
+ "kind": "object",
+ "colours": {
+  "cork": "#dfae70",
+  "wood": "#a0622f",
+  "page": "#fbf6ea",
+  "note": "#f5c93a",
+  "red": "#d9483b",
+  "blue": "#3f86e0",
+  "green": "#5aa356",
+  "sun": "#ee8a2c",
+  "line": "#5a3f28"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0.0,
+    0.0
+   ],
+   "shapes": [
+    {
+     "shape": "rect",
+     "x": -91.0,
+     "y": -126,
+     "w": 182,
+     "h": 126,
+     "r": 7.56,
+     "fill": "$wood"
+    },
+    {
+     "shape": "rect",
+     "x": -83.0,
+     "y": -118,
+     "w": 166,
+     "h": 110,
+     "r": 6.6,
+     "fill": "$cork"
+    },
+    {
+     "shape": "rect",
+     "x": -74.0,
+     "y": -109,
+     "w": 60,
+     "h": 46,
+     "r": 2.76,
+     "fill": "$page"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -69.0,
+       -73
+      ],
+      [
+       -19.0,
+       -73
+      ],
+      [
+       -19.0,
+       -67
+      ],
+      [
+       -69.0,
+       -67
+      ]
+     ],
+     "fill": "$green",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -55.0,
+       -88
+      ],
+      [
+       -31.0,
+       -88
+      ],
+      [
+       -31.0,
+       -72
+      ],
+      [
+       -55.0,
+       -72
+      ]
+     ],
+     "fill": "$blue",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -60.0,
+       -87
+      ],
+      [
+       -43.0,
+       -101
+      ],
+      [
+       -26.0,
+       -87
+      ]
+     ],
+     "fill": "$red",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -65.0,
+     "y": -53,
+     "w": 48,
+     "h": 38,
+     "r": 2.28,
+     "fill": "$page"
+    },
+    {
+     "shape": "circle",
+     "cx": -41.0,
+     "cy": -32,
+     "r": 9,
+     "fill": "$sun",
+     "stroke": "none"
+    },
+    {
+     "shape": "line",
+     "points": [
+      [
+       -41.0,
+       -43.5
+      ],
+      [
+       -41.0,
+       -48
+      ]
+     ],
+     "stroke": "$sun",
+     "width": 3,
+     "smooth": false
+    },
+    {
+     "shape": "line",
+     "points": [
+      [
+       -31.799999999999997,
+       -38.9
+      ],
+      [
+       -28.2,
+       -41.6
+      ]
+     ],
+     "stroke": "$sun",
+     "width": 3,
+     "smooth": false
+    },
+    {
+     "shape": "line",
+     "points": [
+      [
+       -29.5,
+       -30.85
+      ],
+      [
+       -25.0,
+       -30.4
+      ]
+     ],
+     "stroke": "$sun",
+     "width": 3,
+     "smooth": false
+    },
+    {
+     "shape": "line",
+     "points": [
+      [
+       -50.2,
+       -38.9
+      ],
+      [
+       -53.8,
+       -41.6
+      ]
+     ],
+     "stroke": "$sun",
+     "width": 3,
+     "smooth": false
+    },
+    {
+     "shape": "line",
+     "points": [
+      [
+       -52.5,
+       -30.85
+      ],
+      [
+       -57.0,
+       -30.4
+      ]
+     ],
+     "stroke": "$sun",
+     "width": 3,
+     "smooth": false
+    },
+    {
+     "shape": "line",
+     "points": [
+      [
+       -32.95,
+       -23.375
+      ],
+      [
+       -29.8,
+       -20.0
+      ]
+     ],
+     "stroke": "$sun",
+     "width": 3,
+     "smooth": false
+    },
+    {
+     "shape": "line",
+     "points": [
+      [
+       -49.05,
+       -23.375
+      ],
+      [
+       -52.2,
+       -20.0
+      ]
+     ],
+     "stroke": "$sun",
+     "width": 3,
+     "smooth": false
+    },
+    {
+     "shape": "rect",
+     "x": 2.0,
+     "y": -106,
+     "w": 34,
+     "h": 34,
+     "r": 2.04,
+     "fill": "$note"
+    },
+    {
+     "shape": "rect",
+     "x": 43.0,
+     "y": -109,
+     "w": 32,
+     "h": 42,
+     "r": 1.92,
+     "fill": "$page"
+    },
+    {
+     "shape": "circle",
+     "cx": 59.0,
+     "cy": -92,
+     "r": 7,
+     "fill": "$red",
+     "stroke": "none"
+    },
+    {
+     "shape": "line",
+     "points": [
+      [
+       59.0,
+       -85
+      ],
+      [
+       59.0,
+       -73
+      ]
+     ],
+     "stroke": "$green",
+     "width": 3,
+     "smooth": false
+    },
+    {
+     "shape": "rect",
+     "x": 12.0,
+     "y": -55,
+     "w": 60,
+     "h": 40,
+     "r": 2.4,
+     "fill": "$page"
+    },
+    {
+     "shape": "line",
+     "points": [
+      [
+       20.0,
+       -43
+      ],
+      [
+       64.0,
+       -43
+      ]
+     ],
+     "stroke": "$blue",
+     "width": 3,
+     "smooth": false
+    },
+    {
+     "shape": "line",
+     "points": [
+      [
+       20.0,
+       -34
+      ],
+      [
+       64.0,
+       -34
+      ]
+     ],
+     "stroke": "$line",
+     "width": 3,
+     "smooth": false
+    },
+    {
+     "shape": "line",
+     "points": [
+      [
+       20.0,
+       -25
+      ],
+      [
+       48.0,
+       -25
+      ]
+     ],
+     "stroke": "$line",
+     "width": 3,
+     "smooth": false
+    },
+    {
+     "shape": "circle",
+     "cx": -44.0,
+     "cy": -106,
+     "r": 4.2,
+     "fill": "$blue"
+    },
+    {
+     "shape": "circle",
+     "cx": -41.0,
+     "cy": -50,
+     "r": 4.2,
+     "fill": "$red"
+    },
+    {
+     "shape": "circle",
+     "cx": 19.0,
+     "cy": -102,
+     "r": 4.2,
+     "fill": "$red"
+    },
+    {
+     "shape": "circle",
+     "cx": 59.0,
+     "cy": -105,
+     "r": 4.2,
+     "fill": "$blue"
+    },
+    {
+     "shape": "circle",
+     "cx": 42.0,
+     "cy": -52,
+     "r": 4.2,
+     "fill": "$red"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  }
+ ],
+ "units": 2,
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "simple",
+  "id": "notice_board",
+  "name": "notice board",
+  "group": "objects",
+  "subgroup": "household",
+  "tags": [
+   "notice board",
+   "pin board",
+   "cork board",
+   "bulletin board",
+   "classroom",
+   "office",
+   "drawings",
+   "fixture"
+  ],
+  "kind": "object",
+  "template": "object_rigid",
+  "size_cm": {
+   "h": 90,
+   "w": 130,
+   "d": 4
+  },
+  "drawn": "front",
+  "main": "cork",
+  "tier": 2,
+  "aliases": [
+   "pin board",
+   "bulletin board",
+   "cork board"
+  ],
+  "shadow": "none"
+ },
+ "views": {
+  "front": {}
+ },
+ "description": "Simple notice board seen front-on: a cork board in a wooden frame with a drawing of a house, a drawing of a sun, a yellow note and a lined sheet, each on a pin. Room fixture: hangs in a wall or side wall slot."
+}

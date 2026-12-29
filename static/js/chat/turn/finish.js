@@ -1,4 +1,3 @@
-import Storage from '../../ui/boot/storage.js';
 import { BRAND_NAME } from '../../ui/theme/branding.js';
 import uiModule from '../../ui/widgets/ui.js?v=20261027b9';
 import sessionModule from '../sessions.js';
@@ -63,7 +62,7 @@ export async function renderFinalTurn(ctx) {
         const _stall = document.createElement('div');
         _stall.className = 'stopped-indicator';
         const _lbl = document.createElement('span');
-        _lbl.style.cssText = 'font-style:italic;opacity:0.7;';
+        _lbl.style.cssText = 'font-style:italic;opacity:max(0.7, var(--dim-min));';
         _lbl.textContent = 'Paused mid-task';
         _stall.appendChild(_lbl);
         const _cont = document.createElement('button');
@@ -301,10 +300,6 @@ export function finishTurn(ctx) {
     if (_chatLogDone) _chatLogDone.setAttribute('aria-busy', 'false');
   }
   if (_ownsStreamState) _researchingStreamIds.delete(ctx.streamSessionId);
-  if (_researchingStreamIds.size === 0) {
-    var _rToggleCleanup = document.getElementById('research-toggle-btn');
-    if (_rToggleCleanup) _rToggleCleanup.classList.remove('research-running');
-  }
 
   // Reset UI only if same session, never backgrounded, no replacement owner.
   const _isBgFinally = (sessionModule.getCurrentSessionId() !== ctx.streamSessionId) || _backgroundStreams.has(ctx.streamSessionId);
@@ -328,27 +323,8 @@ export function finishTurn(ctx) {
     chatState.currentHolder = null;
     chatState.currentSpinner = null;
     _researchingStreamIds.delete(ctx.streamSessionId);
-    if (_researchingStreamIds.size === 0) {
-      var _rToggle2 = document.getElementById('research-toggle-btn');
-      if (_rToggle2) _rToggle2.classList.remove('research-running');
-    }
     _clearResearchTimer();
-
-    const _el = uiModule.el;
-    const _researchBtn = _el('research-toggle-btn');
-    const _researchToggle = _el('research-toggle');
-    if (_researchToggle && _researchToggle.checked) {
-      _researchToggle.checked = false;
-      Storage.setToggle('research', false);
-    }
-    if (_researchBtn) {
-      _researchBtn.disabled = false;
-      _researchBtn.classList.remove('active');
-      _researchBtn.style.display = 'none';
-    }
-
   }
-
   if (ctx.holder && ctx.holder._roleSuffix === 'Research' && !_researchingStreamIds.has(ctx.streamSessionId)) {
     var _timeoutSessionId = ctx.streamSessionId;
     var _timeoutTimer = setTimeout(async function() {
@@ -357,7 +333,7 @@ export function finishTurn(ctx) {
         if (_box && sessionModule.getCurrentSessionId() === _timeoutSessionId) {
           var _timeoutMsg = document.createElement('div');
           _timeoutMsg.className = 'msg msg-ai';
-          _timeoutMsg.innerHTML = '<div class="role">' + BRAND_NAME + '</div><div class="body" style="opacity:0.6;font-style:italic;">Research clarification timed out. Toggle research again to start over.</div>';
+          _timeoutMsg.innerHTML = '<div class="role">' + BRAND_NAME + '</div><div class="body" style="opacity:max(0.6, var(--dim-min));font-style:italic;">Research clarification timed out. Toggle research again to start over.</div>';
           _box.appendChild(_timeoutMsg);
           uiModule.scrollHistory();
         }

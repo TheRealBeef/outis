@@ -3,8 +3,9 @@ import uiModule from '../../ui/widgets/ui.js?v=20261027b9';
 import sessionModule from '../sessions.js';
 import turnStatus from '../turnStatus.js';
 import fileHandlerModule from '../fileHandler.js?v=20261027b9';
-import { chatState } from '../chatState.js';
-import { API_KEY_RE, _adoptOpenedSessionBeforeAutoCreate, _answerApprovalByWord, _createChatSendPerf, _expandComposerMentions, _setForegroundChatBusy, askForModel, chatNeedsModel, handleSlashCommand, isCommand, openModelPickerForSend, updateSubmitButton } from './support.js';
+import { REFUSED, chatState } from '../chatState.js';
+import { commandRuns } from '../drafts.js';
+import { API_KEY_RE, _adoptOpenedSessionBeforeAutoCreate, _answerApprovalByWord, _createChatSendPerf, _expandComposerMentions, _setForegroundChatBusy, askForModel, chatNeedsModel, handleSlashCommand, isCommand, openModelPickerForSend, typedSince, updateSubmitButton } from './support.js';
 import { _sendStates, _streamGenerations, _streamRunIds, _syncForegroundStreamGlobals, _terminalSavedStreams, _touchStreamActivity, chatRunGoesOn } from '../streamRegistry.js';
 import { submitWhileStreaming } from './streamingSubmit.js';
 import { initTurnLocals } from './context.js';
@@ -14,6 +15,7 @@ import { installThinking, initThinkingState } from './thinking.js';
 import { readTurnStream } from './dispatch.js';
 import { renderFinalTurn, finishTurn } from './finish.js';
 import { handleTurnError } from './recovery.js';
+import { takeBackUnsent } from './unsent.js';
 
 export async function handleChatSubmit(e) {
   const ctx = {};
@@ -37,17 +39,23 @@ export async function handleChatSubmit(e) {
     return;
   }
 
-  if (chatState._sendInFlight) return;
+  if (chatState._sendInFlight || chatState._boxTaken) return;
   ctx._sendPerf = _createChatSendPerf();
   ctx._ttftStartedAt = performance.now();
   chatState._sendInFlight = true;
   ctx.approvalForSend = chatState._pendingToolApproval;
   _setForegroundChatBusy(true);
   const _earlyMessageInput = uiModule.el('message');
-  if (_earlyMessageInput) _earlyMessageInput.disabled = true;
+  // Desktop: the box stays usable; what is typed from here on is the next message
+  if (_earlyMessageInput && window.innerWidth <= 768) _earlyMessageInput.disabled = true;
+  else if (_earlyMessageInput && document.activeElement === _earlyMessageInput) {
+    _earlyMessageInput.setSelectionRange(_earlyMessageInput.value.length, _earlyMessageInput.value.length);
+  }
+  chatState._boxTaken = true;
   if (ctx.submitBtn) ctx.submitBtn.classList.add('send-pending');
   ctx._releaseSendFlag = () => {
     chatState._sendInFlight = false;
+    chatState._boxTaken = false;
     _syncForegroundStreamGlobals();
     if (_earlyMessageInput) _earlyMessageInput.disabled = false;
     if (ctx.submitBtn) ctx.submitBtn.classList.remove('send-pending');
@@ -60,14 +68,15 @@ export async function handleChatSubmit(e) {
 
   if (!ctx.approvalForSend && isCommand(ctx.msg.trim())) {
     let handled;
+    commandRuns(true);
     try {
       handled = await handleSlashCommand(ctx.msg.trim());
     } catch (_) {
       ctx._releaseSendFlag();
       return;
-    }
+    } finally { commandRuns(false); }
     if (handled) {
-      ctx.el('message').value = '';
+      if (handled !== REFUSED) ctx.el('message').value = typedSince(ctx.msg, ctx.el('message').value);
       if (window._syncModelPickerAutohide) window._syncModelPickerAutohide();
       if (uiModule.autoResize) uiModule.autoResize(ctx.el('message'));
       ctx._releaseSendFlag();
@@ -215,7 +224,7 @@ export async function handleChatSubmit(e) {
       await pendingSwitch;
     }
   } catch (_) {}
-  if (_streamGenerations.get(ctx.streamSessionId) !== ctx.streamGeneration) return;
+  if (_streamGenerations.get(ctx.streamSessionId) !== ctx.streamGeneration) { chatState._boxTaken = false; return; }
 
   _terminalSavedStreams.delete(ctx.streamSessionId);
   ctx.streamQuery = ctx.msg;
@@ -241,8 +250,9 @@ export async function handleChatSubmit(e) {
     await renderFinalTurn(ctx);
 
   } catch (err) {
-    handleTurnError(ctx, err);
+    if (!await takeBackUnsent(ctx)) handleTurnError(ctx, err);
   } finally {
+    chatState._boxTaken = false;
     finishTurn(ctx);
   }
 }

@@ -125,6 +125,7 @@ class ChatListViewModel(private val c: AppContainer, context: android.content.Co
         viewModelScope.launch {
             try {
                 val rows = api.sessions(IncognitoChats.current)
+                IncognitoChats.mark(rows.filter { it.private }.map { it.id })
                 val open = openId
                 if (open != null && rows.any { it.id == open && it.unread }) markRead(open)
                 _state.update { it.copy(rows = rows, loading = false, error = null, unread = ChatListLogic.unreadIds(rows, open)) }
@@ -287,7 +288,10 @@ class ChatListViewModel(private val c: AppContainer, context: android.content.Co
     fun rename(id: String, name: String) {
         val n = name.trim()
         if (n.isEmpty()) return
-        viewModelScope.launch { if (guarded("Rename failed") { api.rename(id, n) }) patchRow(id) { it.copy(name = n) } }
+        viewModelScope.launch {
+            var note: String? = null
+            if (guarded("Rename failed") { note = api.rename(id, n) }) { patchRow(id) { it.copy(name = n) }; note?.let(::notice) }
+        }
     }
 
     fun moveToFolder(id: String, folder: String?) {
@@ -338,6 +342,8 @@ class ChatListViewModel(private val c: AppContainer, context: android.content.Co
      * A favorite is kept, as the web does ("Unfavourite before deleting", chat/sessions.js:1326, 2975); the server
      * refuses it too (409).
      */
+    private val drafts = dev.outis.app.feature.chat.composer.ComposerStore(context)
+
     fun trash(ids: Set<String>) {
         if (ids.isEmpty()) return
         val pinned = _state.value.rows.filter { it.id in ids && it.pinned }.map { it.id }.toSet()
@@ -349,10 +355,12 @@ class ChatListViewModel(private val c: AppContainer, context: android.content.Co
             val done = target.filter { id -> guarded("Delete failed") { api.trash(id) } }
             if (done.size < target.size) refresh()
             if (done.isEmpty()) return@launch
+            val dropped = done.map { drafts.dropDrafts(it) }
             val label = if (done.size == 1) "Chat moved to Trash" else "${done.size} chats moved to Trash"
             _notices.emit(ListNotice(label, "chats") {
                 viewModelScope.launch {
                     done.forEach { id -> guarded("Undo failed") { api.restore(id) } }
+                    dropped.forEach { had -> had.forEach { (k, text) -> drafts.setDraft(k, text) } }
                     refresh()
                 }
             })

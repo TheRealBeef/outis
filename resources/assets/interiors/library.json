@@ -1,0 +1,68 @@
+{
+ "id": "library",
+ "name": "Library",
+ "about": "a public library reading room: tall wall shelves full of books left and right of the window and along the right wall, the librarian's issue desk by the door, two reading tables with green lamps, a book cart, an aisle from the front to the window",
+ "size": "library",
+ "walls": {
+  "material": "paint",
+  "colour": "#efe2c4"
+ },
+ "floor": {
+  "material": "carpet",
+  "colour": "#6f8f86"
+ },
+ "ceiling": {
+  "colour": "white"
+ },
+ "slots": {
+  "wall_left": {
+   "item": "library_shelves"
+  },
+  "wall_centre": {
+   "item": "window",
+   "mount_cm": 100,
+   "size_cm": 170
+  },
+  "wall_right": {
+   "item": "library_shelves"
+  },
+  "side_left": {
+   "item": "door"
+  },
+  "side_right": {
+   "item": "library_shelves"
+  },
+  "ceiling": {
+   "item": "ceiling_lamp",
+   "state": "on"
+  },
+  "floor_middle_left": {
+   "item": "issue_desk",
+   "shift_cm": [
+    35,
+    0
+   ]
+  },
+  "floor_middle_centre": {
+   "item": "reading_table",
+   "shift_cm": [
+    40,
+    -100
+   ]
+  },
+  "floor_middle_right": {
+   "item": "reading_table",
+   "shift_cm": [
+    -20,
+    60
+   ]
+  },
+  "floor_front_left": {
+   "item": "book_cart",
+   "shift_cm": [
+    -5,
+    0
+   ]
+  }
+ }
+}

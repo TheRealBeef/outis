@@ -5,6 +5,7 @@ deliver: "chat" (default, play link), "file" (workspace).
 from __future__ import annotations
 
 import asyncio
+import errno
 import hashlib
 import os
 import re
@@ -13,6 +14,7 @@ import time
 from datetime import datetime, timezone
 from typing import Any, Optional
 
+from core import private_chats, private_files
 from src.tools.utils import invalid_args, tool_args, tool_err
 
 from src.constants import (
@@ -54,10 +56,11 @@ def find_audio(owner: Optional[str], audio_id: str) -> Optional[str]:
     if not AUDIO_ID_RE.fullmatch(str(audio_id or "")):
         return None
     folder = owner_folder(owner)
-    for ext in ("mp3", "wav", "ogg"):
-        path = os.path.join(folder, f"{audio_id}.{ext}")
-        if os.path.isfile(path) and not os.path.islink(path):
-            return path
+    for folder in (folder, *private_files.folders(os.path.basename(folder))):
+        for ext in ("mp3", "wav", "ogg"):
+            path = os.path.join(folder, f"{audio_id}.{ext}")
+            if os.path.isfile(path) and not os.path.islink(path):
+                return path
     return None
 
 
@@ -115,8 +118,12 @@ def _write_new(path: str, data: bytes) -> None:
         fh.write(data)
 
 
-def _save_for_chat(owner: Optional[str], data: bytes) -> tuple[str, str]:
+def _save_for_chat(owner: Optional[str], data: bytes, session_id: Optional[str] = None) -> tuple[str, str]:
     folder = owner_folder(owner)
+    if private_chats.private_work(session_id):
+        folder = private_files.folder(session_id, os.path.basename(folder))
+        if folder is None:
+            raise OSError(errno.EROFS, "nothing of a Nobody chat is stored, and there is no memory folder")
     os.makedirs(folder, exist_ok=True)
     sweep_all()
     audio_id = secrets.token_hex(16)
@@ -202,7 +209,7 @@ async def do_text_to_speech(content: Any, *, owner: Optional[str] = None, sessio
 
     if deliver == "chat":
         try:
-            audio_id, ext = await asyncio.to_thread(_save_for_chat, owner, data)
+            audio_id, ext = await asyncio.to_thread(_save_for_chat, owner, data, session_id)
         except OSError as exc:
             return _error(f"Could not keep the audio: {exc.strerror or type(exc).__name__}")
         return _told({

@@ -21,7 +21,7 @@ Dated real-world events, changes, deadlines and goals on entities, projects, wik
 
 - **Entities**: tabs Details | Timeline | History on the open entity.
 - **Wiki**: tabs Page | History | Timeline under the page name; the `## Timeline` section also reads as ordinary page text.
-- **Projects**: tabs Overview | Plan | Timeline | Files | Chats.
+- **Projects**: a project's **Timeline** tab, after its Log.
 - **Memory**: True from / until under Kind on an open memory (Year, Quarter, Month or Day; About = rough).
 - Layout: **Goals and deadlines** (open ones, soonest first, Overdue marked), then **Scheduled** (one folded Tasks row and one Calendar row: count, overdue, next; open shows the first 5 and "N more in Tasks"), then the rest by year, newest first.
 - Entries the assistant or Organise wrote are dimmed with **Confirm** until you confirm them. Derived rows have an open button to where they live.

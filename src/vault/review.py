@@ -278,19 +278,18 @@ def tree(owner, now: Optional[float] = None, rows=None) -> List[Dict[str, Any]]:
 
 def open_projects(owner) -> List[Dict[str, Any]]:
     """Active review slice projects: ``[{id, name, slice, phase, status}]``."""
-    from core.database import LeadRun, Project
-    from src.projects import store as projects
+    from core.database import Project
+    from src.projects import guided, store as projects
     db = projects._db()
     try:
         rows = projects._query(db, projects._owner(owner)).filter(
             Project.kind == C.PROJECT_KIND_WIKI_REVIEW, Project.status == projects.ACTIVE).all()
         out = []
         for p in sorted(rows, key=lambda r: r.created_at, reverse=True):
-            run = (db.query(LeadRun).filter(LeadRun.project_id == p.id).order_by(LeadRun.started_at.desc())
-                   .first())
+            run = guided._facts(db, p)
             out.append({"id": p.id, "name": p.name, "slice": slice_of_row(p),
-                        "status": run.status if run is not None else "",
-                        "phase": (run.phase or "") if run is not None else ""})
+                        "status": run["status"] if run is not None else "",
+                        "phase": guided.phase(run) if run is not None else ""})
         return out
     finally:
         db.close()
@@ -501,6 +500,13 @@ def slice_paths(owner, sl: Dict[str, Any], now: Optional[float] = None, rows=Non
     return list(dict.fromkeys(picked))[:C.WIKI_REVIEW_SLICE_MAX]
 
 
+def live_paths(owner, sl: Dict[str, Any], now: Optional[float] = None) -> List[str]:
+    """``slice_paths`` of a slice under review; its map of contents removed meanwhile = nothing left."""
+    if sl.get("kind") == "moc" and _page_row(_rows(owner), sl.get("value")) is None:
+        return []
+    return slice_paths(owner, sl, now)
+
+
 def _entity_page_ids(owner, name: str) -> List[str]:
     from core.database import VaultPage
     sess = vs._default_session()
@@ -512,24 +518,45 @@ def _entity_page_ids(owner, name: str) -> List[str]:
     return [i for i, p in rows if p.casefold().startswith(folder) and Path(p).stem.casefold() == name]
 
 
-def _project_paths(owner, pid: str, rows) -> List[str]:
+def _project_place(owner, pid: str) -> Tuple[Any, str]:
+    """(page id or None, wiki folder) of a project."""
     from src.projects import store as projects
     from src.vault import library
     try:
         project = projects.get(owner or None, pid, detail=False)
     except Exception:
         raise VaultError(f"No project {pid!r} for this slice.")
-    name = str(project.get("name") or "")
-    folder = library.project_spot(owner or None, pid, name)
-    page = library.find(owner or None, library.PROJECT, project=pid)
-    page_id = (page or {}).get("id")
+    folder = library.project_spot(owner or None, pid, str(project.get("name") or ""))
+    return (library.find(owner or None, library.PROJECT, project=pid) or {}).get("id"), folder
+
+
+def project_pages(owner, pid: str, rows) -> Tuple[List[str], Dict[str, set]]:
+    """(own, linking): the project's page and folder; other pages that link to its page: {path: link targets used}."""
+    from core.database import VaultLink
+    page_id, folder = _project_place(owner, pid)
+    own = [r.path for r, _fm in rows if r.id == page_id or _in(r.path, folder)]
+    targets: Dict[str, set] = {}
+    if page_id:
+        sess = vs._default_session()
+        try:
+            q = vs._owner_filter(sess.query(VaultLink.src_id, VaultLink.target), VaultLink.owner, owner or None)
+            for src, target in q.filter(VaultLink.target_id == page_id).all():
+                targets.setdefault(src, set()).add(str(target).strip().casefold())
+        finally:
+            sess.close()
+    mine = set(own)
+    return own, {r.path: targets[r.id] for r, _fm in rows if r.id in targets and r.path not in mine}
+
+
+def _project_paths(owner, pid: str, rows) -> List[str]:
+    page_id, folder = _project_place(owner, pid)
     linking = set(_links_to(owner, [page_id]).get(page_id, [])) if page_id else set()
     out = [r.path for r, _fm in rows if r.id == page_id]
     out += [r.path for r, _fm in rows if _in(r.path, folder) or r.id in linking]
     return out
 
 
-# ── slice pack (scoping input for the lead) ───────────────────────────────
+# ── slice pack (scoping input) ───────────────────────────────
 
 def pack(owner, sl: Dict[str, Any], now: Optional[float] = None) -> Dict[str, Any]:
     """Structural pack: slice pages (title, summary, outline, review fields, todos) and related pages outside
@@ -850,11 +877,12 @@ def close(owner, sl: Dict[str, Any], *, expects: Any = None, moc: Any = None,
     needs_more)."""
     from src.vault import editor as vault_editor
     from src.vault.meta import as_list
-    items = [" ".join(str(x).split())[:C.LEAD_BRIEF_ITEM_CHARS] for x in as_list(expects)
+    items = [" ".join(str(x).split())[:C.BRIEF_ITEM_CHARS] for x in as_list(expects)
              if str(x or "").strip()][:C.WIKI_REVIEW_EXPECTS_MAX] if expects not in (None, "") else []
     target = _locate(owner, moc) if moc else moc_of(owner, sl)
     saved = ""
-    if items:
+    paths = live_paths(owner, sl, now)
+    if items and (target or paths):
         if not target:
             raise VaultError("No MOC for this slice: give moc (the area's map of contents page).")
         _check_page(owner, target)
@@ -862,10 +890,11 @@ def close(owner, sl: Dict[str, Any], *, expects: Any = None, moc: Any = None,
         body = vs.split_frontmatter(data.decode("utf-8", errors="replace"))[1]
         vault_editor.save_page(owner, target, body=body, base_hash=vs._hash(data), set_props={"expects": items})
         saved = target
-    paths = slice_paths(owner, sl, now)
     q = queue(owner, paths=paths, now=now)
     done = q["total"] - q["counts"]["unreviewed"] - q["counts"]["due"]
     lines = [f"Slice {sl.get('name') or slice_name(sl)}: {done}/{q['total']} page(s) reviewed."]
+    if items and not saved:
+        lines.append("expects not saved: no page and no MOC is left in this slice.")
     if saved:
         lines.append(f"expects ({len(items)}) saved on [[{Path(saved).stem}]].")
     for kind, label in (("unreviewed", "Not reviewed"), ("due", "Still due"), ("needs_more", "Needs more"),

@@ -49,7 +49,7 @@ body.switch-bar-autohide .window-switch-bar:not(.wsb-revealed) { transform: tran
   flex: 0 1 auto; min-width: 0; max-width: 220px; height: 24px;
   padding: 0 10px;
   background: transparent;
-  color: color-mix(in srgb, var(--fg) 72%, transparent);
+  color: color-mix(in srgb, var(--fg) max(72%, var(--fg-min)), transparent);
   border: 1px solid transparent;
   border-radius: 999px;
   font: inherit; cursor: pointer;

@@ -4,11 +4,13 @@ from __future__ import annotations
 import logging
 import os
 import re
+from contextvars import ContextVar
 from typing import Any
 from urllib.parse import urlparse, urlunparse
 
 from core import hooks
 
+HIDE_TEXT: ContextVar[bool] = ContextVar("hide_log_text", default=False)  # set in an incognito chat's work
 UVICORN_LOGGERS = ("uvicorn", "uvicorn.error", "uvicorn.access")
 
 
@@ -87,6 +89,15 @@ def _redact(text: str) -> str:
         return text
 
 
+def _without_text(record: logging.LogRecord) -> logging.LogRecord:
+    """Where and how bad, not what: a line or an exception's message can quote the chat."""
+    data = dict(record.__dict__)
+    kind = record.exc_info[0].__name__ if record.exc_info and record.exc_info[0] else ""
+    data.update(msg=f"(incognito) {record.module}:{record.lineno}{' ' + kind if kind else ''}", args=None,
+                exc_info=None, exc_text=None, stack_info=None)
+    return logging.makeLogRecord(data)
+
+
 class RedactingFormatter(logging.Formatter):
     """Format with ``inner``, then redact."""
 
@@ -95,6 +106,8 @@ class RedactingFormatter(logging.Formatter):
         self.inner = inner
 
     def format(self, record: logging.LogRecord) -> str:
+        if HIDE_TEXT.get():
+            record = _without_text(record)
         text = self.inner.format(record) if self.inner is not None else super().format(record)
         text = _scrub_bound(text)
         from src.constants import LOG_REDACT_MAX_CHARS

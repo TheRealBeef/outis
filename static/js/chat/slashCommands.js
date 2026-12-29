@@ -30,9 +30,9 @@ import '../ui/boot/http.js';
 import { slashState } from './slash/state.js';
 import { _addMessage, _invokeSkillByName, _isCmd, _loadSkillSlashCatalog, _persistMsg, slashReply, typewriterReply } from './slash/shared.js';
 import { _cmdSessionArchive, _cmdSessionClear, _cmdSessionDelete, _cmdSessionExport, _cmdSessionFork, _cmdSessionImportant, _cmdSessionInfo, _cmdSessionNew, _cmdSessionRename, _cmdSessionSort, _cmdSessionSwitch, _cmdSessionUnimportant } from './slash/sessionCmds.js';
-import { _cmdLayout, _cmdSettings, _cmdTheme, _cmdToggleBash, _cmdToggleDoc, _cmdToggleResearch, _cmdToggleShow, _cmdToggleWeb, _cmdWorkspace, _openSubs } from './slash/uiCmds.js';
+import { _cmdLayout, _cmdSettings, _cmdTheme, _cmdToggleBash, _cmdToggleDoc, _cmdToggleShow, _cmdToggleWeb, _cmdWorkspace, _openSubs } from './slash/uiCmds.js';
 import { _cmdAttach, _cmdMcp, _cmdMemoryAdd, _cmdMemoryDelete, _cmdMemoryList, _cmdMemorySearch, _cmdModel, _cmdModels, _cmdNote, _cmdReloadSkills, _cmdSkills, _cmdTemplate, _cmdTodo, _cmdUsage, _cmdWebSearch } from './slash/dataCmds.js';
-import { _cmdCompact, _cmdDaily, _cmdFileChat, _cmdGoal, _cmdLearn, _cmdLookout, _cmdPlan, _cmdRecap, _cmdRefine, _cmdRetry, _cmdTidy, _cmdMessages, _cmdUndo, _cmdWizard } from './slash/flowCmds.js';
+import { _cmdCompact, _cmdDaily, _cmdFileChat, _cmdGoal, _cmdLearn, _cmdLookout, _cmdPlan, _cmdAsk, _cmdResearch, _cmdRecap, _cmdRefine, _cmdRetry, _cmdTidy, _cmdMessages, _cmdUndo, _cmdWizard } from './slash/flowCmds.js';
 import { _cmdDemo, _cmdPrompt, _cmdSetup, _cmdShortcuts, _cmdTourAutomation1, _cmdTourAutomation2, _cmdTourBrain, _cmdTourLibrary, _cmdTourResearch, _cmdTourSettings, _cmdTourStudio, _cmdTourTheme } from './slash/tourCmds.js';
 import { _cmdProject } from './slash/projectCmd.js';
 import { _cmd8Ball, _cmdAscii, _cmdColor, _cmdFlip, _cmdFortune, _cmdMatrix, _cmdOdyssey, _cmdPing, _cmdProbe, _cmdRoll, _cmdSay, _cmdUptime, _cmdWisdom } from './slash/funCmds.js';
@@ -125,7 +125,6 @@ const COMMANDS = {
     subs: {
       'web':       { handler: _cmdToggleWeb,       alias: ['w'],              help: 'Toggle web search',       usage: '/toggle web' },
       'bash':      { handler: _cmdToggleBash,      alias: ['b'],             help: 'Toggle bash/shell',       usage: '/toggle bash' },
-      'research':  { handler: _cmdToggleResearch,  alias: ['r'],               help: 'Toggle research mode',    usage: '/toggle research' },
       'doc':       { handler: _cmdToggleDoc,       alias: [],     help: 'Toggle document editor',  usage: '/toggle doc' },
       '_show':     { handler: _cmdToggleShow,      alias: [],     help: 'Show all toggle states',  usage: '/toggle' }
     }
@@ -335,21 +334,37 @@ const COMMANDS = {
     handler: _cmdDaily,
     usage: '/daily [YYYY-MM-DD]'
   },
+  ask: {
+    alias: [],
+    category: 'Chats',
+    noUserBubble: true,
+    help: 'The chat only looks and answers, and changes nothing; words after it are sent as the question',
+    handler: _cmdAsk,
+    usage: '/ask [question]'
+  },
   plan: {
     alias: [],
     category: 'Chats',
     noUserBubble: true,
-    help: 'Set the chat\'s Plan button: plan (plan first: a plan card to approve before anything changes; default), autoplan (every message planned first, auto-review approves, it runs on), goal (the message is a goal the chat works on until met), auto / off (agent decides); words after it are sent as the request',
+    help: 'What the chat does with your messages: plan (makes a plan before it changes anything; the default), auto / off (the agent picks), ask, goal, research; words after it are sent as the request',
     handler: _cmdPlan,
-    usage: '/plan [plan|autoplan|goal|auto|off] [request]'
+    usage: '/plan [plan|auto|off|ask|goal|research] [request]'
   },
   goal: {
     alias: [],
     category: 'Chats',
     noUserBubble: true,
-    help: 'Set a goal: the chat keeps working turn after turn until a checker confirms it is met (Plan button orange; Stop in the Goal tab ends it)',
+    help: 'Set a goal: the chat keeps working turn after turn until a checker confirms it is met (Stop ends it)',
     handler: _cmdGoal,
-    usage: '/goal <what to achieve>'
+    usage: '/goal <text>'
+  },
+  research: {
+    alias: [],
+    category: 'Chats',
+    noUserBubble: true,
+    help: 'Start research: many sources are read and a report is written; the words after it are the question',
+    handler: _cmdResearch,
+    usage: '/research <question>'
   },
   wizard: {
     alias: ['wizards'],

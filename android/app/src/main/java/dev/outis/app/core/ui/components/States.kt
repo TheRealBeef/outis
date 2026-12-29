@@ -69,7 +69,7 @@ fun InlineSpinner(modifier: Modifier = Modifier, size: androidx.compose.ui.unit.
 
 /**
  * The empty state: an optional icon in a faint circle, a title, muted body and an optional action
- * (the web's italic "Nothing is waiting on you." line when there is only a [title]).
+ * (the web's italic "Nothing is waiting for you." line when there is only a [title]).
  */
 @Composable
 fun EmptyState(

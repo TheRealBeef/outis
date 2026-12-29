@@ -2,7 +2,7 @@
 import asyncio
 import functools
 import json
-from core.database import Document as DBDocument, SessionLocal, get_session_mode, set_session_mode
+from core.database import Document as DBDocument, SessionLocal, set_session_mode
 from core.deps import (
     effective_user, get_current_user, is_delegated_credential, require_api_token_scope,
 )
@@ -107,7 +107,8 @@ def build_chat_stream(
                 raise HTTPException(400, "temperature must be a number between 0 and 2")
         incognito = str(form_data.get("incognito", "")).lower() == "true"
         from src.plans import state as _plan_state_store
-        _form_plan_state = _plan_state_store.clean(form_data.get("plan_state") or (body or {}).get("plan_state"))
+        _form_plan_state, _form_approval = _plan_state_store.parse(
+            form_data.get("plan_state") or (body or {}).get("plan_state"))
         plan_state = _form_plan_state or "auto"
         plan_mode = plan_state == "plan"
         chat_mode = str(form_data.get("mode", "")).lower()
@@ -137,18 +138,43 @@ def build_chat_stream(
         )
         resume_kind = str(form_data.get("resume_kind") or (body or {}).get("resume_kind") or "").strip()
         resume_id = str(form_data.get("resume_id") or (body or {}).get("resume_id") or "").strip()
-        # Resumed turns use stored state, never Plan mode.
         _plan_owner = effective_user(request)
+        # Before anything is written: a repeat changes nothing
+        from src.chat import received as _received
+        _client_message_id = "" if tool_approval_id or is_internal_tool_request(request) else _received.clean_id(
+            form_data.get(_received.META_KEY) or (body or {}).get(_received.META_KEY))
+        _message_chat = str(session or (body or {}).get("session") or "")
+        if _client_message_id and _message_chat:
+            verify_session_owner(request, _message_chat)
+            try:
+                _known = session_manager.get_session(_message_chat)
+            except (KeyError, SessionNotFoundError):
+                _known = None
+            _taken = _received.take(_message_chat, _client_message_id, _known)
+            if _taken == _received.STORED:
+                raise HTTPException(409, {"code": "already_received", "message": "This message is already in the chat."})
+            if _taken == _received.PREPARING:
+                raise HTTPException(409, {"code": "being_prepared", "message": "This message is already on its way."})
+            request.state.outis_client_message = (_message_chat, _client_message_id)
         if (resume_kind and resume_kind != "queue") or tool_approval_id:
             plan_state = await asyncio.to_thread(_plan_state_store.for_resume, session, _plan_owner)
         elif _form_plan_state is None:
             plan_state = await asyncio.to_thread(_plan_state_store.get, session, _plan_owner)
+        elif resume_kind == "queue" and (_held_type := await asyncio.to_thread(
+                _plan_state_store.reads_only, session, _plan_owner)):
+            plan_state = _held_type  # Ask / Plan picked after the message was queued
         elif not is_internal_tool_request(request) and not is_delegated_credential(request):
-            await asyncio.to_thread(_plan_state_store.set, session, _form_plan_state, _plan_owner)
-        if plan_state in ("plan", "autoplan") and str(form_data.get("plan_cards") or "").lower() == "off":
+            plan_state = await asyncio.to_thread(_plan_state_store.set, session, _form_plan_state, _plan_owner,
+                                                 approval=_form_approval) or plan_state
+        elif (await asyncio.to_thread(_plan_state_store.view, session, _plan_owner))["running"]:
+            plan_state = "goal"
+        if str(use_research).lower() == "true" and plan_state in ("auto", "research"):
+            plan_state = "research"
+        if plan_state == "plan" and str(form_data.get("plan_cards") or "").lower() == "off":
             plan_state = "auto"
         _plan_user_turn = not ((resume_kind and resume_kind != "queue") or tool_approval_id)
-        plan_mode = _plan_state_store.plan_mode(plan_state, user_turn=_plan_user_turn)
+        plan_mode = await asyncio.to_thread(functools.partial(
+            _plan_state_store.plan_mode, plan_state, session_id=session, owner=_plan_owner))
         card_resume_state = None
         card_sibling_state = None
         continuation_state = None
@@ -175,7 +201,7 @@ def build_chat_stream(
             _turn_persona = _personas.resolve(preset_id, getattr(chat_handler, "preset_manager", None))
             if _persona_overrode or chat_mode not in ("chat", "agent"):
                 chat_mode = _turn_persona.get("mode") or "agent"
-            if _turn_persona.get("plan_locked"):
+            if _turn_persona.get("plan_locked") and plan_state not in ("ask", "goal"):
                 plan_mode, plan_state = True, "plan"
         if plan_mode:
             chat_mode = "agent"
@@ -219,7 +245,8 @@ def build_chat_stream(
             except Exception as _plan_exc:
                 logger.warning("Active plan not read: %s", _plan_exc)
         user_requested_agent = (chat_mode == "agent")
-        if allow_web_search is None and use_web is None and not is_internal_tool_request(request):
+        _web_not_said = allow_web_search is None and use_web is None
+        if _web_not_said and not is_internal_tool_request(request):
             from src.trust.policy import web_toggle_setting
             allow_web_search = "true" if await asyncio.to_thread(
                 web_toggle_setting, effective_user(request), chat_mode) else "false"
@@ -231,7 +258,7 @@ def build_chat_stream(
         auto_escalated = False
         # Native terminal callers: isolated execution contract  declared by runtime context, never wording
         _workspace_agent_intent = _native_context_has_workspace_inputs(client_runtime_context)
-        if chat_mode == "chat" and _search_enabled and str(use_research).lower() != "true":
+        if chat_mode == "chat" and _search_enabled and plan_state != "research":
             chat_mode = "agent"
             auto_escalated = True
             logger.info("chat→agent: search toggle on")
@@ -287,11 +314,14 @@ def build_chat_stream(
                 allow_empty=(_has_atts or bool(tool_approval_id) or bool(resume_kind)),
             )
             verify_session_owner(request, session)
-            if _plan_user_turn and resume_kind != "queue" and not is_internal_tool_request(request):
-                from src.agent import lead as _lead_run
-                _held = await asyncio.to_thread(_lead_run.paused_lead_refusal, session)
-                if _held:
-                    raise HTTPException(409, _held)
+            from core import private_chats
+            incognito = await asyncio.to_thread(private_chats.of_turn, session, incognito)
+            if incognito:
+                private_chats.hide_log_text()
+                _no_type = _plan_state_store.private_refusal(plan_state) if _plan_user_turn else ""
+                if _no_type:
+                    await asyncio.to_thread(_plan_state_store.set, session, "auto", _plan_owner)
+                    raise HTTPException(400, _no_type)
             if not tool_approval_id and not is_internal_tool_request(request):
                 from core import app_pause as _app_pause
                 _paused = _app_pause.blocks(str(session))
@@ -315,7 +345,7 @@ def build_chat_stream(
             _project_ws, _project_status = await asyncio.to_thread(
                 _projects.workspace_for_session, session, effective_user(request) or "")
             if _project_status and _project_status != _projects.ACTIVE:
-                raise HTTPException(409, "This chat's project is archived. Restore the project to continue.")
+                raise HTTPException(409, _projects.closed_text(_project_status))
             if getattr(sess, "archived", False):
                 from src.data import lifecycle as _lifecycle
                 await asyncio.to_thread(_lifecycle.restore_for_turn, effective_user(request) or None, session)
@@ -376,11 +406,6 @@ def build_chat_stream(
                     if (_outside_run_mod.effective_approval_mode() == _outside_run_mod.APPROVAL_CHAT
                             and _outside_scope in _outside_run_mod.OUTSIDE_SCOPES):
                         _outside_chat_scope = _outside_scope
-                if plan_mode:
-                    raise HTTPException(
-                        409,
-                        "Tool approvals cannot be consumed while plan mode is active.",
-                    )
                 exact_tool_approval = tool_approval_store.consume(
                     tool_approval_id,
                     decision=decision,
@@ -475,8 +500,8 @@ def build_chat_stream(
                     external_untrusted_context_seen = external_untrusted_context_seen or card_resume_state.tainted
                     message = card_resume_state.query or message
                 chat_mode = "agent"
-                plan_mode = False
-                plan_state = "auto" if plan_state == "plan" else plan_state
+                if continuation_state.origin == "verify" and plan_state != "ask":
+                    plan_mode = False  # the plan check has its own read-only limits
             elif resume_kind and resume_kind != "queue":
                 _reject_delegated_tool_approval(request)
                 from src.tools.runtime.authority import require_user_approval_request
@@ -510,8 +535,6 @@ def build_chat_stream(
                         from src.agent import autonomy as _autonomy_mod, wakeups as _wakeups_mod
                         _autonomy_mod.resume(str(session), owner)
                         _wakeups_mod.on_user_turn(str(session))
-                        from src.agent import lead as _lead_wait
-                        await asyncio.to_thread(_lead_wait.on_user_message, str(session))
                     except Exception:
                         logger.debug("background state not updated for the user turn", exc_info=True)
                 if plan_state == "goal" and not incognito:
@@ -548,16 +571,8 @@ def build_chat_stream(
 
         resolve_session_auth(sess, session, owner=effective_user(request))
 
-        # research_pending checked before mode persist; approval resume must not consume grant on research
-        # path
-        do_research = (
-            not tool_approval_continuation
-            and str(use_research).lower() == "true"
-        )
-        if not do_research and not tool_approval_continuation:
-            if get_session_mode(session) == 'research_pending':
-                do_research = True
-                logger.info(f"Session {session} in research_pending — auto-triggering research")
+        do_research = plan_state == "research" and not tool_approval_continuation and not incognito \
+            and _plan_user_turn
 
         att_ids = []
         if tool_approval_continuation:
@@ -600,6 +615,16 @@ def build_chat_stream(
             if _image_switch is not None:
                 request.state.outis_image_switch = (_image_switch, sess)
 
+        if incognito:
+            # Only the Web button gives tools there, whatever the client, persona or wizard asks for
+            plan_mode, plan_state, _wizard_active, _adjust_automation = False, "auto", False, None
+            allow_bash = "false"
+            if _web_not_said and _search_enabled and not is_internal_tool_request(request):
+                from src.trust.policy import web_toggle_setting
+                _search_enabled = await asyncio.to_thread(web_toggle_setting, effective_user(request), "chat")
+                allow_web_search = "true" if _search_enabled else "false"
+            if not tool_approval_continuation:
+                chat_mode = "agent" if _search_enabled else "chat"
         image_generation_session = _is_image_generation_session(sess, owner=effective_user(request))
         no_memory = str(form_data.get("no_memory", "")).lower() == "true"
         if continuation_state is not None and continuation_state.origin == "verify":
@@ -643,7 +668,8 @@ def build_chat_stream(
             auto_escalated=auto_escalated,
             refs=ctx_refs,
             ref_workspace=workspace,
-            user_meta_extra=(_question_meta or None),
+            user_meta_extra=({**(_question_meta or {}), **(
+                {_received.META_KEY: _client_message_id} if _client_message_id else {})} or None),
         )
         if is_internal_tool_request(request):
             _append_internal_chat_context(ctx, message)
@@ -662,8 +688,6 @@ def build_chat_stream(
                 for _m in _adjust_msgs[:1]:
                     _msgs.insert(_at, dict(_m))
                 _insert_late(_msgs, [dict(_m) for _m in _adjust_msgs[1:]])
-
-        _research_flags = {"do": do_research}
 
         # visible editor tab authoritative; closed editor never resurrected
         active_doc = None
@@ -777,6 +801,7 @@ def build_chat_stream(
                     getattr(ctx, 'route_messages', ctx.messages).insert(0, dict(image_edit_context))
         disabled_tools = set()
         _verify_denied: set = set()
+        _mode_denied: set = set()  # what Ask / Plan refuse
         _denial_causes: dict = {}  # Name -> DENIAL_CAUSES key (first cause wins)
 
         def _deny(names, cause):
@@ -793,16 +818,9 @@ def build_chat_stream(
             _deny(WEB_OFF_TOOLS, "web_off")
 
         if incognito:
-            _deny({
-                "manage_memory",
-                "search_chats",
-                "manage_skills",
-                "create_session",
-                "list_sessions",
-                "manage_session",
-                "send_to_session",
-                "chat_with_model",
-            }, "incognito")
+            from src.constants import PRIVATE_CHAT_TOOLS
+            from src.tools.runtime.authority import turn_tool_inventory as _all_tools
+            _deny(_all_tools() - PRIVATE_CHAT_TOOLS, "incognito")
 
         if active_email_ctx and active_email_ctx.get("uid"):
             _deny({
@@ -826,7 +844,6 @@ def build_chat_stream(
             if not _privs.get("can_manage_memory", True):
                 _deny({"manage_memory", "manage_skills"}, "privileges")
             if not _privs.get("can_use_research", True):
-                _research_flags["do"] = False
                 _deny({"trigger_research", "manage_research"}, "privileges")
             if not _privs.get("can_use_agent", True):
                 _effective_mode = 'chat'
@@ -839,8 +856,11 @@ def build_chat_stream(
 
 
         if plan_mode:
-            from src.trust.security import plan_mode_disabled_tools
-            _deny(plan_mode_disabled_tools(), "plan_mode")
+            # Refused by the turn's authority, not left out: tools[] and the catalog stay as in every other type
+            from src.trust.security import chat_mode_disabled_tools, plan_mode_markers
+            _mode_names = chat_mode_disabled_tools(ask=plan_state == "ask")
+            _mode_denied = _mode_names - plan_mode_markers(_mode_names)
+            disabled_tools.update(plan_mode_markers(_mode_names))
         elif continuation_state is not None and continuation_state.origin == "verify":
             from src.plans import verify as _plan_verify
             from src.trust.security import plan_mode_markers as _verify_markers
@@ -861,23 +881,9 @@ def build_chat_stream(
         if not _lookout_mod.enabled() or incognito:
             disabled_tools.add("ask_lookout")
         disabled_tools.update(("set_delivery", "continue_later"))
-        from src.agent import goals as _goals_gate
-        if incognito or await asyncio.to_thread(_goals_gate.active, str(session)) is None:
-            disabled_tools.add("update_goal")
-        from src.agent import lead as _lead_gate
-        _withheld_reasons = {}  # Tool -> cause + next step (request_tools refusal)
         if incognito:
-            disabled_tools.add("lead_workers")
-            _withheld_reasons["lead_workers"] = ("incognito chat: no project lead here. Use a normal project "
-                                                 "chat for lead work.")
-        elif not (await asyncio.to_thread(_lead_gate.is_lead_chat, str(session))
-                  or await asyncio.to_thread(_lead_gate.is_live_worker_chat, str(session))):
-            _lead_why = await asyncio.to_thread(_lead_gate.lead_tool_absence, str(session))
-            if _lead_why:
-                disabled_tools.add("lead_workers")
-                _withheld_reasons["lead_workers"] = _lead_why
-            else:
-                _lead_gate._forget_members()
+            disabled_tools.add("update_goal")
+        _withheld_reasons = {}  # Tool -> cause + next step (request_tools refusal)
         from src.integrations import forge as _forge_gate
         if not _forge_gate.forge_url():
             disabled_tools.update(ISSUE_TOOLS)
@@ -935,8 +941,19 @@ def build_chat_stream(
                 and not _native_workspace_contract
             ):
                 disabled_tools.update(_SFT_DISABLED_WORKSPACE_TOOLS)
-            if _contract_mgr and not plan_mode and not tool_policy.disable_mcp and not _owner_blocked:
-                _contract_schemas.extend(_contract_mgr.get_all_openai_schemas(_load_mcp_disabled_map()))
+            _mcp_view = None
+            if _contract_mgr and not tool_policy.disable_mcp and not _owner_blocked and not incognito:
+                from src.mcp_host import chat_servers as _mcp_chat
+                from src.trust.chat_grants import turn_anchor as _turn_anchor
+                _mcp_hist = list(getattr(sess, "history", None) or [])
+                _mcp_view = await asyncio.to_thread(
+                    _mcp_chat.view, "" if is_internal_tool_request(request) else session, _mcp_hist,
+                    anchor=_turn_anchor(_mcp_hist), mode=plan_state.capitalize() if plan_mode else "", mgr=_contract_mgr)
+                _mcp_schemas = _contract_mgr.get_all_openai_schemas(_load_mcp_disabled_map())
+                _mcp_schemas += _contract_mgr.last_schemas(await asyncio.to_thread(_mcp_chat.fixed_tools, session))
+                _mcp_out = _mcp_chat.withheld(_mcp_view, [s["function"]["name"] for s in _mcp_schemas]) \
+                    - await asyncio.to_thread(_mcp_chat.fixed_tools, session)
+                _contract_schemas.extend(s for s in _mcp_schemas if s["function"]["name"] not in _mcp_out)
             _contract_policy = build_effective_tool_policy(
                 disabled_tools=disabled_tools | set(_owner_blocked),
             )
@@ -976,8 +993,10 @@ def build_chat_stream(
                              if t not in disabled_tools) if _project_ws else ())
                     + (tuple(t for t in ("find_automations", "save_automation", "automation_settings",
                                          "control_automation")
-                             if t not in disabled_tools) if _adjust_automation else ()),
+                             if t not in disabled_tools) if _adjust_automation else ())
+                    + (tuple(sorted(PRIVATE_CHAT_TOOLS - disabled_tools)) if incognito else ()),
                 )
+            _turn_contract.set_mcp(_mcp_view)
             if exact_tool_approval is None and _fixed_tool_array:
                 _turn_contract.fix_array()
             if exact_tool_approval is None and _chat_grant_scope is not None:
@@ -1038,11 +1057,12 @@ def build_chat_stream(
                         n for n in _turn_contract.executable
                         if _canon_tool(n) not in _ceiling_names
                         or (_ceiling_no_mcp and n.startswith("mcp__"))})
-            _catalog, _catalog_state = catalog_parts(_turn_contract)
+            _catalog, _catalog_state = catalog_parts(
+                _turn_contract, _verify_denied or (_mode_denied | {"report_plan_check"}))
             if _catalog:
                 _catalog_msgs = [{"role": "system", "content": _catalog}]
-                if _catalog_state:
-                    _catalog_msgs.append({"role": "system", "content": _catalog_state, "_turn_rule": True})
+                _late = [_catalog_state, *([_mcp_view.note(), *_mcp_view.news] if _mcp_view is not None else ())]
+                _catalog_msgs += [{"role": "system", "content": t, "_turn_rule": True} for t in _late if t]
                 for _msgs in ((ctx.messages,) + (
                         (ctx.route_messages,)
                         if getattr(ctx, "route_messages", None) is not None
@@ -1099,6 +1119,17 @@ def build_chat_stream(
                 _request_authority = queued_state.seal(_request_authority)
         if _request_authority is not None and _denial_causes:
             _request_authority = _request_authority.with_causes(_denial_causes)  # Refusals say why
+        if _mode_denied and _request_authority is not None:
+            from src.trust.security import plan_mode_markers as _mode_markers
+            if exact_tool_approval is not None:
+                from src.tools.turn_contract import canonical_tool as _canon_mode
+                exact_tool_approval.mode_only = frozenset(
+                    ({_canon_mode(n) for n in _mode_denied} - _request_authority.denied)
+                    | (_mode_markers(disabled_tools) - _mode_markers(getattr(
+                        exact_tool_approval.pending.request_authority, "denied", None))))
+            _request_authority = _request_authority.restrict(
+                disabled_tools=_mode_denied | _mode_markers(disabled_tools),
+                cause="ask" if plan_state == "ask" else "plan_mode")
         _followup_authority = _request_authority
         if _verify_denied and _request_authority is not None:
             # Only the check's own limits carry its cause, so a failed verdict lifts exactly them (back to
@@ -1129,13 +1160,6 @@ def build_chat_stream(
         elif getattr(ctx, "knowledge_shown", None):
             await asyncio.to_thread(_knowledge_uses.record_shown, _user, session,
                                     getattr(_request_authority, "request_id", ""), ctx.knowledge_shown)
-        research_blocked_by_policy = bool(
-            tool_policy.blocks("trigger_research")
-            or tool_policy.blocks("manage_research")
-        )
-        effective_do_research = bool(
-            do_research and _research_flags["do"] and not research_blocked_by_policy
-        )
 
         if chat_mode == "agent":
             runtime_msg = _client_runtime_context_system_message(
@@ -1152,8 +1176,8 @@ def build_chat_stream(
             if foreground_policy.enabled:
                 getattr(ctx, "route_messages", ctx.messages).insert(len(ctx.preface), dict(plan_outside_notes_msg))
 
-        _effective_mode = 'research' if effective_do_research else (chat_mode or 'chat')
-        if _effective_mode in ('agent', 'research', 'chat'):
+        _effective_mode = 'research' if do_research else (chat_mode or 'chat')
+        if _effective_mode in ('agent', 'chat'):
             set_session_mode(session, _effective_mode)
 
         stream_with_save = functools.partial(
@@ -1180,7 +1204,7 @@ def build_chat_stream(
             continuation_state=continuation_state,
             ctx=ctx,
             disabled_tools=disabled_tools,
-            effective_do_research=effective_do_research,
+            effective_do_research=do_research,
             exact_tool_approval=exact_tool_approval,
             external_untrusted_context_seen=external_untrusted_context_seen,
             foreground_policy=foreground_policy,
@@ -1222,13 +1246,19 @@ def build_chat_stream(
                     request=_autonomy_turn_request, authority=_followup_authority)
             return None
 
+        _turn_box: list = []
+
         def _finish_turn(_turn_obs, *, stopped: bool, errored: bool = False, error_reason: str = "") -> None:
             """Turn-end cleanup; also for a detached run replaced before it started."""
             from src.agent import turn_status as _turn_status_mod
             _image_guard.leave(_image_switch, sess)
+            _released = _autonomy_obs.end_turn(_turn_box.pop()) if _turn_box else 0
             if _turn_obs is not None:
+                _turn_obs.released = _released
                 _turn_obs.errored = _turn_obs.errored or errored
                 _autonomy_obs.on_turn_end(_turn_obs, stopped=stopped)
+            elif incognito and chat_mode == "agent" and not stopped:
+                _autonomy_obs.on_incognito_turn_end(str(session), _user)
             if errored and not incognito:
                 try:
                     _turn_status_mod.mark_error_end(sess, session, reason=error_reason)
@@ -1255,9 +1285,13 @@ def build_chat_stream(
             _turn_errored = False
             _turn_error_reason = ""
             _turn_obs = _new_turn_obs()
+            _turn_box.append(_autonomy_obs.begin_turn())
             _turn_stopped = False
             from src.chat.turn import steps as _turn_steps
             _steps_rec, _steps_bind = _turn_steps.begin(session, _user)
+            from src.chat import open_turns as _open_turns
+            _open_turn = "" if incognito or is_internal_tool_request(request) else _open_turns.begin(
+                session, sess, continuation=continuation_state is not None)
             try:
                 try:
                     _chat_steer.bind_turn(session, _steer_turn)
@@ -1277,6 +1311,7 @@ def build_chat_stream(
                 _turn_stopped = True
                 raise
             finally:
+                _open_turns.end(session, _open_turn, going_down=agent_runs.going_down())
                 _active_streams.pop(session, None)
                 _turn_steps.end(session, _steps_rec, _steps_bind)
                 _finish_turn(_turn_obs, stopped=_turn_stopped, errored=_turn_errored,

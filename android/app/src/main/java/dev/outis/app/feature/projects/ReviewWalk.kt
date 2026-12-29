@@ -2,7 +2,6 @@ package dev.outis.app.feature.projects
 
 import dev.outis.app.core.ui.attempt
 import dev.outis.app.core.network.decode
-import dev.outis.app.core.network.parsed
 import dev.outis.app.core.network.userText
 import dev.outis.app.core.ui.components.FoldLine
 import androidx.compose.foundation.layout.Arrangement
@@ -14,7 +13,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.lazy.LazyColumn
-import dev.outis.app.core.ui.components.OutisTextField
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Checkbox
@@ -31,21 +29,17 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
 import dev.outis.app.core.network.OutisApi
-import dev.outis.app.core.network.OutisJson
 import dev.outis.app.core.ui.components.GhostButton
 import dev.outis.app.core.ui.components.OutisCard
 import dev.outis.app.core.ui.components.PrimaryButton
 import dev.outis.app.core.ui.Space
 import dev.outis.app.core.ui.border
 import dev.outis.app.core.ui.muted
-import dev.outis.app.core.ui.warn
 import dev.outis.app.feature.notes.NotesApi
 import dev.outis.app.feature.notes.WikiMarkdown
-import io.ktor.client.statement.bodyAsText
 import io.ktor.http.encodeURLPathPart
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
@@ -86,7 +80,7 @@ data class WalkItem(
 @Serializable
 data class WalkAhead(val state: String = "", val why: String = "")
 
-/** The page (or list item: [path] = its ref, [item] its view) being walked. status: pending | checking | checked | skipped. */
+/** The page (or list item: [path] = its ref, [item] its view) being walked. status: pending | checking | checked | skipped | later (left with an open question). */
 @Serializable
 data class WalkPage(
     val path: String = "",
@@ -107,6 +101,7 @@ data class WalkCounts(
     val checking: Int = 0,
     val checked: Int = 0,
     val skipped: Int = 0,
+    val later: Int = 0,
     @SerialName("open_checks") val openChecks: Int = 0,
 )
 
@@ -120,7 +115,7 @@ data class RippleRow(
     val status: String = "open",
 )
 
-/** One correction offered elsewhere: rows pre-ticked by the lead's judgement. */
+/** One correction offered elsewhere: rows pre-ticked by the agent's judgement. */
 @Serializable
 data class RippleBatch(
     val id: String = "",
@@ -133,7 +128,7 @@ data class RippleBatch(
 
 /** `review_walk.view_of` (run view `review_walk`). */
 @Serializable
-data class LeadWalk(
+data class ReviewWalk(
     val active: Boolean = false,
     val done: Boolean = false,
     val index: Int = -1,
@@ -145,7 +140,7 @@ data class LeadWalk(
     /** List reviews: wiki | memories | entities | rules | skills | projects; noun page | memory | entity | line | skill | project. */
     val list: String = "wiki",
     val noun: String = "page",
-    /** The user goes through it without waiting for the lead. */
+    /** The user goes through it without waiting for the agent. */
     val alone: Boolean = false,
     val ahead: WalkAhead? = null,
 )
@@ -156,34 +151,39 @@ class WalkApi(private val api: OutisApi) {
 
     /** go: start | next | skip | back | goto (path); the run's Pause holds the walk. [at]: the item on
      * screen, so a second tap moves nothing. */
-    suspend fun move(pid: String, go: String, path: String? = null, at: String? = null): LeadView =
-        api.postJson("${base(pid)}/walk", buildJsonObject { put("go", go); path?.let { put("path", it) }; at?.let { put("at", it) } }).decode(LeadView.serializer())
+    suspend fun move(pid: String, go: String, path: String? = null, at: String? = null): RunView =
+        api.postJson("${base(pid)}/walk", buildJsonObject { put("go", go); path?.let { put("path", it) }; at?.let { put("at", it) } }).decode(RunView.serializer())
 
-    suspend fun apply(pid: String, rid: String, paths: List<String>): LeadView =
+    suspend fun apply(pid: String, rid: String, paths: List<String>): RunView =
         api.postJson("${base(pid)}/ripple/${rid.encodeURLPathPart()}", buildJsonObject {
             put("paths", JsonArray(paths.map { JsonPrimitive(it) }))
-        }).decode(LeadView.serializer())
+        }).decode(RunView.serializer())
 
-    suspend fun dismiss(pid: String, rid: String): LeadView =
-        api.postJson("${base(pid)}/ripple/${rid.encodeURLPathPart()}", buildJsonObject { put("dismiss", true) }).decode(LeadView.serializer())
+    suspend fun dismiss(pid: String, rid: String): RunView =
+        api.postJson("${base(pid)}/ripple/${rid.encodeURLPathPart()}", buildJsonObject { put("dismiss", true) }).decode(RunView.serializer())
 }
 
 /** Walk wording (web reviewWalk.js). */
 object WalkText {
     val KIND = mapOf("unconfirmed" to "unconfirmed", "doubt" to "doubt", "contradiction" to "contradiction", "gap" to "gap", "placement" to "placement")
-    val STATUS = mapOf("pending" to "to walk", "checking" to "now", "checked" to "checked", "skipped" to "skipped")
+    val STATUS = mapOf("pending" to "to walk", "checking" to "now", "checked" to "checked", "skipped" to "skipped", "later" to "to come back to")
 
-    fun has(w: LeadWalk?): Boolean = w != null && (w.pages.isNotEmpty() || w.ripples.isNotEmpty())
+    fun has(w: ReviewWalk?): Boolean = w != null && (w.pages.isNotEmpty() || w.ripples.isNotEmpty())
 
     fun stem(path: String): String = path.substringAfterLast('/').removeSuffix(".md")
 
     /** A walk row's name: its label (list items), else the page's stem. */
     fun name(path: String, label: String): String = label.ifEmpty { stem(path) }
 
+    /** The run's noun: its walk's, else (before the walk) from the slice's list. */
+    fun nounOf(run: GuidedRun): String = run.reviewWalk?.noun?.ifEmpty { null } ?: when (run.reviewSlice?.list) {
+        "memories" -> "memory"; "entities" -> "entity"; "rules" -> "line"; "skills" -> "skill"; "projects" -> "project"; else -> "page"
+    }
+
     /** pages, memories, entities, lines, skills. */
     fun plural(noun: String): String = when (noun) { "memory" -> "memories"; "entity" -> "entities"; "" -> "pages"; else -> "${noun}s" }
 
-    fun intro(noun: String): String = "Go through each ${noun.ifEmpty { "page" }} with the lead: it asks what it inferred or doubts, you confirm, correct or add."
+    fun intro(noun: String): String = "Go through each ${noun.ifEmpty { "page" }} with the agent: it asks what it inferred or doubts, you confirm, correct or add."
 
     /** A list item's "where it lives · reviewed …" line. */
     fun itemLine(i: WalkItem): String = listOf(i.where, if (i.reviewed.isNotEmpty()) "reviewed ${i.reviewed}" else "never reviewed")
@@ -192,23 +192,30 @@ object WalkText {
     fun progress(c: WalkCounts): Float = if (c.total == 0) 0f else (c.checked + c.skipped).toFloat() / c.total
 
     /** Walk under way (started, not done). */
-    fun walking(w: LeadWalk?): Boolean = w != null && w.started && !w.done
+    fun walking(w: ReviewWalk?): Boolean = w != null && w.started && !w.done
 
     /** Current page number (1-based; 0 = none). */
-    fun pageNo(w: LeadWalk): Int = if (w.index >= 0) w.index + 1 else 0
+    fun pageNo(w: ReviewWalk): Int = if (w.index >= 0) w.index + 1 else 0
 
     /** Review tab: "Page 4 of 12 · 3 checked · 1 skipped · 8 to walk". */
-    fun tabLine(w: LeadWalk): String {
+    fun tabLine(w: ReviewWalk): String {
         val c = w.counts
         val total = c.total.takeIf { it > 0 } ?: w.pages.size
-        val left = (total - c.checked - c.skipped).coerceAtLeast(0)
+        val left = (total - c.checked - c.skipped - c.later).coerceAtLeast(0)
         val noun = w.noun.ifEmpty { "page" }.replaceFirstChar { it.uppercase() }
         return listOfNotNull(pageNo(w).takeIf { it > 0 && !w.done }?.let { "$noun $it of $total" },
-            "${c.checked} ${if (w.alone) "reviewed" else "checked"}", "${c.skipped} skipped", "$left ${if (w.alone) "to go" else "to walk"}").joinToString(" · ")
+            "${c.checked} ${if (w.alone) "reviewed" else "checked"}", "${c.skipped} skipped", "$left ${if (w.alone) "to go" else "to walk"}",
+            c.later.takeIf { it > 0 }?.let { "$it to come back to" }).joinToString(" · ")
     }
 
+    /** Pages a finished walk left with an open question. */
+    fun left(w: ReviewWalk?): List<WalkPageRow> = w?.takeIf { it.done }?.pages.orEmpty().filter { it.status == "later" }
+
+    fun leftLine(rows: List<WalkPageRow>): String = rows.sumOf { it.open }.let { "$it question${if (it == 1) "" else "s"} left: " } +
+        rows.joinToString(", ") { name(it.path, it.label) }
+
     /** Summary / stepper line while walking: "Walking pages: 4 of 12" (null = not walking). */
-    fun summaryLine(w: LeadWalk?): String? = w?.takeIf { walking(it) }?.let {
+    fun summaryLine(w: ReviewWalk?): String? = w?.takeIf { walking(it) }?.let {
         "Walking ${plural(it.noun)}: ${pageNo(it)} of ${it.counts.total.takeIf { t -> t > 0 } ?: it.pages.size}"
     }
 
@@ -227,31 +234,30 @@ object WalkText {
 
     fun settled(p: WalkPage?): List<WalkCheck> = p?.checks.orEmpty().filter { it.state != "open" }
 
-    fun judgement(r: RippleRow): String = (if (r.apply) "Lead: fix here" else "Lead: leave it, still true here") +
+    fun judgement(r: RippleRow): String = (if (r.apply) "Agent: fix here" else "Agent: leave it, still true here") +
         (if (r.reason.isNotBlank()) " · ${r.reason}" else "")
 
-    /** Ticked paths: the user's ticks over the lead's pre-ticks. */
+    /** Ticked paths: the user's ticks over the agent's pre-ticks. */
     fun ticked(b: RippleBatch, user: Map<String, Boolean>): List<String> = b.rows.filter { user[it.path] ?: it.apply }.map { it.path }
 
-    const val INTRO = "Go through each page with the lead: it asks what it inferred or doubts, you confirm, correct or add."
-    const val RIPPLE_NOTE = "The lead ticked the pages where the correction holds; untick any where the old statement is still true."
+    const val RIPPLE_NOTE = "The agent ticked the pages where the correction holds; untick any where the old statement is still true."
 }
 
 /**
  * Review tab (wiki review projects): [control] (the run's badge + action), walk progress, Back / Skip / Next, the
- * current page, its questions ([pageQuestions]), all pages, ripple cards, then "Message the lead".
+ * current page, its questions ([pageQuestions]), all pages, ripple cards, then [message].
  */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 internal fun ReviewTab(
-    run: LeadRun,
+    run: GuidedRun,
     notes: NotesApi,
     busy: Boolean,
     control: @Composable () -> Unit,
     onGo: (String, String?) -> Unit,
     onApply: (String, List<String>) -> Unit,
     onDismiss: (String) -> Unit,
-    onSteer: (String, () -> Unit) -> Unit,
+    message: @Composable () -> Unit,
     openNote: (String) -> Unit,
     pageQuestions: @Composable (pagePath: String) -> Unit = {},
     reviewProject: @Composable (String, String, () -> Unit) -> Unit = { _, _, _ -> },
@@ -260,15 +266,15 @@ internal fun ReviewTab(
     val w = run.reviewWalk
     val muted = MaterialTheme.colorScheme.muted
     val small = MaterialTheme.typography.bodySmall
-    var steer by remember { mutableStateOf("") }
     var showPages by remember { mutableStateOf(false) }
     LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(Space.gutter), verticalArrangement = Arrangement.spacedBy(Space.md)) {
         item { control() }
         item {
-            OutisCard(title = "Walk through the ${WalkText.plural(w?.noun ?: nounOf(run))}") {
+            OutisCard(title = "Walk through the ${WalkText.plural(WalkText.nounOf(run))}") {
                 if (w == null || !w.started) {
-                    Text(WalkText.intro(w?.noun ?: nounOf(run)), style = small, color = muted)
-                    if (run.isActive && run.phase == "working") PrimaryButton("Start the walk", small = true, enabled = !busy, onClick = { onGo("start", null) })
+                    Text(WalkText.intro(WalkText.nounOf(run)), style = small, color = muted)
+                    if (run.isActive && run.phase != "working") Text("The walk starts after you press Start on the plan (under Work).", style = small, color = muted)
+                    else if (run.isActive) PrimaryButton("Start the walk", small = true, enabled = !busy, onClick = { onGo("start", null) })
                     return@OutisCard
                 }
                 LinearProgressIndicator(progress = { WalkText.progress(w.counts) }, modifier = Modifier.fillMaxWidth())
@@ -317,6 +323,15 @@ internal fun ReviewTab(
             }
             item(key = "questions:${cur.path}") { pageQuestions(cur.path) }
         }
+        val left = if (run.isActive) WalkText.left(w) else emptyList()
+        if (left.isNotEmpty()) item(key = "left") { Text(WalkText.leftLine(left), style = MaterialTheme.typography.titleSmall) }
+        left.forEach { p ->
+            item(key = "left:${p.path}") {
+                pageQuestions(p.path)
+                GhostButton(if (left.size > 1) "Leave as it is: ${WalkText.name(p.path, p.label)}" else "Leave as it is", small = true,
+                    enabled = !busy, onClick = { onGo("skip", p.path) })
+            }
+        }
         if (w != null && w.pages.isNotEmpty()) {
             item { FoldLine("All ${w.pages.size} ${WalkText.plural(w.noun)}", showPages, { showPages = !showPages }, color = muted, style = small, fill = false) }
             if (showPages) item {
@@ -332,20 +347,8 @@ internal fun ReviewTab(
             }
         }
         w?.ripples.orEmpty().forEach { b -> item(key = "ripple:${b.id}") { OutisCard { RippleBlock(b, busy, onApply, onDismiss, openNote) } } }
-        if (run.isActive && run.sessionId.isNotEmpty()) item {
-            OutisCard(title = "Message the lead") {
-                OutisTextField(steer, { steer = it }, Modifier.fillMaxWidth(), placeholder = "Something the lead should know about these ${WalkText.plural(w?.noun ?: nounOf(run))}…", singleLine = false, minLines = 2)
-                PrimaryButton("Send", icon = dev.outis.app.core.ui.OutisIcons.Send, small = true, enabled = steer.isNotBlank() && !busy, onClick = {
-                    onSteer(steer.trim()) { steer = "" }
-                })
-            }
-        }
+        if (run.isActive && run.sessionId.isNotEmpty()) item { message() }
     }
-}
-
-/** Noun before the walk exists: from the slice's list. */
-private fun nounOf(run: LeadRun): String = when (run.reviewSlice?.list) {
-    "memories" -> "memory"; "entities" -> "entity"; "rules" -> "line"; "skills" -> "skill"; "projects" -> "project"; else -> "page"
 }
 
 @Composable

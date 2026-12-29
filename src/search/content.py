@@ -13,6 +13,7 @@ from urllib.parse import urljoin, urlsplit, quote
 import httpx
 from bs4 import BeautifulSoup
 
+from core import private_chats
 from src.constants import WEB_FETCH_SOFT_MAX_BYTES, WEB_FETCH_HARD_MAX_BYTES, WEB_FETCH_USER_AGENT
 from src.trust import outbound_fetch as _outbound_fetch
 
@@ -565,6 +566,8 @@ def fetch_webpage_content(url: str, timeout: int = 5, retry_attempt: int = 0,
 
 def _cache_result(cache_file, cache_key: str, result: dict, url: str):
     """Write result to content cache."""
+    if private_chats.private_work():
+        return
     try:
         cache_data = {"timestamp": datetime.now().isoformat(), "data": result}
         with open(cache_file, "w", encoding="utf-8") as f:

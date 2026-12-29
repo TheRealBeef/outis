@@ -19,7 +19,7 @@ from src.agent.loop_evidence_requests import (
     _direct_source_media_extraction_requested, _local_media_needs_web_lookup, _native_local_media_inputs,
     _visible_media_caption_requested, _visual_text_extraction_requested,
 )
-from src.agent.loop_plan import plan_cards_directive_key, plan_cards_mode
+from src.agent.loop_plan import has_steps_to_do, plan_cards_directive_key, plan_cards_mode, stored_plan
 from src.agent.loop_prompt_text import (
     _BACKEND_LOCAL_COMPUTER_TOOLS, _DOMAIN_TOOL_MAP, _load_mcp_disabled_map, _mentions_workspace_script,
     _SFT_DISABLED_WORKSPACE_TOOLS, _strip_workspace_tools_for_sft, _workspace_tools_disabled_for_request,
@@ -38,32 +38,50 @@ from src.agent.loop_tool_surface import (
 )
 from src.agent.loop_web import _has_recent_web_tool_context
 from src.constants import SURFACE_NATIVE, SURFACE_TUI
-from src.constants import AUTOMATION_RUN_TOOLS, PLAN_TOOLS
+from src.constants import AUTOMATION_RUN_TOOLS, DELEGATED_TASK_HEAD, PLAN_TOOLS
 from src.constants import VISUAL_MAKE_TOOLS
 from src.models.context import estimate_tokens
+from src.tools.runtime.authority import active_request_authority
 from src.tools.schemas import FUNCTION_TOOL_SCHEMAS
+from src.tools.turn_contract import canonical_tool
 from src.tools.utils import get_mcp_manager
 from src.trust.capabilities import messages_contain_external_untrusted_context, ToolRunSecurityContext
 from src.trust.policy import known_tool_names, WEB_OFF_TOOLS, WEB_TOOL_NAMES
 from src.trust.security import (
-    blocked_tools_for_owner, delegated_credential_blocked_tools, email_tool_policy_names,
-    plan_mode_disabled_tools,
+    blocked_tools_for_owner, chat_mode_disabled_tools, delegated_credential_blocked_tools, email_tool_policy_names,
+    is_ask, plan_mode_markers,
 )
 
 logger = logging.getLogger("src.agent.loop")
 
 
+def _mode_denied(st) -> set:
+    """What Ask / Plan refuse this turn."""
+    return set(chat_mode_disabled_tools(ask=is_ask(st.disabled_tools))) if st.plan_mode else set()
+
+
+def _mode_hidden(st) -> set:
+    """The part left out of the offer. A chat turn whose authority already refuses these names keeps its tools[] and
+    system prompt as in every other chat type (prompt cache); only the action markers count there."""
+    markers = plan_mode_markers(st._mode_denied)
+    names = st._mode_denied - markers
+    authority = active_request_authority()
+    refused = (st.turn_contract is not None and st.turn_contract.selection_mode == "model"
+               and authority is not None and {canonical_tool(n) for n in names} <= set(authority.denied))
+    return markers if refused else set(st._mode_denied)
+
+
 async def setup_denials_and_intent(st):
     """Caller/credential denials, tool policy, routes, uploads, plan cards, persona switch."""
     st.disabled_tools = set(st.disabled_tools or ())
+    st._mode_denied = _mode_denied(st)
     if st.delegated_credential:
         st.disabled_tools.update(delegated_credential_blocked_tools())
         if st.tool_policy is not None:
             st.tool_policy = replace(st.tool_policy, disabled_tools=frozenset(
                 set(st.tool_policy.disabled_tools) | st.disabled_tools))
 
-    if st.plan_mode:
-        st.disabled_tools.update(plan_mode_disabled_tools())
+    st.disabled_tools |= _mode_hidden(st)
 
     from src.trust.capabilities import delegated_tool_is_blocked
     st.delegated_tool_is_blocked = delegated_tool_is_blocked
@@ -146,6 +164,7 @@ async def setup_denials_and_intent(st):
     )
     from src.trust.security import plan_mode_markers as _pm_markers
     st.run_security.plan_mode = bool(st.plan_mode or _pm_markers(st.disabled_tools))
+    st.run_security.ask_only = is_ask(st.disabled_tools)
     st._has_tui_host_bridge = _tui_host_bridge_is_usable(st.client_runtime_context)
     if (
         st._has_tui_host_bridge
@@ -249,8 +268,7 @@ async def setup_denials_and_intent(st):
         st.disabled_tools.update(st.public_blocked_tools)
         st.mcp_mgr = None
 
-    if st.plan_mode:
-        st.disabled_tools.update(plan_mode_disabled_tools())
+    st.disabled_tools |= _mode_hidden(st)
     if _sft_personal_fixture_mode:
         st.disabled_tools.update(_SFT_DISABLED_WORKSPACE_TOOLS)
 
@@ -293,6 +311,9 @@ async def setup_denials_and_intent(st):
     st._last_user_full = _extract_last_user_message(st.messages)
     _last_user_split = split_request(st._last_user_full)
     st._last_user = _last_user_split.request
+    if any((m.get("metadata") or {}).get("delegated_task") for m in st.messages if isinstance(m, dict)):
+        # a sub-agent's request is its task; the working rules before it are ours
+        st._last_user = st._last_user.partition(DELEGATED_TASK_HEAD)[2] or st._last_user
     if _last_user_split.has_payload:
         st.messages = _insert_before_latest_user(st.messages, {"role": "system", "content": PAYLOAD_NOTE,
                                                               "_placement": "late"})
@@ -331,6 +352,9 @@ async def setup_denials_and_intent(st):
                                   or st.workload == "background")
     _plan_cards_mode = plan_cards_mode()
     st._plan_cards_key = plan_cards_directive_key(_plan_cards_mode, st.messages)
+    st._pinned_plan = stored_plan(st.session_id, st.owner) if (st.approved_plan or "").strip() else None
+    if _in_guided_run(st):  # the run's own how-to says when to plan
+        st._plan_cards_key = ""
     if st._plan_cards_key == "first" and st.session_id:
         try:
             from src.settings import wizards as _pf_wizards
@@ -347,8 +371,8 @@ async def setup_denials_and_intent(st):
     st._plan_first_writes_held = bool(
         st._interactive_chat_turn and not _native_terminal_turn
         and st._plan_cards_key == "first" and not st.plan_mode
-        and not (st.approved_plan and st.approved_plan.strip()) and "propose_plan" not in st.disabled_tools
-        and not _plan_checking(st))
+        and not has_steps_to_do(st) and "propose_plan" not in st.disabled_tools
+        and not _plan_checking(st) and not _start_gate_closed(st))
     st._plan_first_small_left = None
     st._plan_first_grew = False
     st._pf_counted = False
@@ -369,7 +393,6 @@ async def setup_denials_and_intent(st):
     if not st._interactive_chat_turn:
         st.disabled_tools.add("ask_lookout")
         st.disabled_tools.add("update_goal")
-        st.disabled_tools.add("lead_workers")
 
 
 def setup_turn_intent(st):
@@ -482,24 +505,26 @@ def setup_turn_intent(st):
     )
     st._prompt_active_document = st.active_document if _active_document_present else None
     st._retrieval_query = str(_intent.get("retrieval_query") or st._last_user)
+    from src.agent.helper_work import incognito
+    _private = incognito({"client_runtime_context": st.client_runtime_context})
     logger.info(
         "[agent-intent] latest=%r continuation=%s low_signal=%s domains=%s active_doc_relevant=%s retrieval_query=%r",
-        st._last_user[:120],
+        "" if _private else st._last_user[:120],
         bool(_intent.get("continuation")),
         st._low_signal_turn,
         sorted(_intent.get("domains") or []),
         st._active_document_relevant,
-        st._retrieval_query[:200],
+        "" if _private else st._retrieval_query[:200],
     )
     if st._low_signal_turn and _existing_conversation:
         logger.info(
             "[agent] keeping contextual path for low-signal turn in existing conversation latest=%r",
-            st._last_user[:80],
+            "" if _private else st._last_user[:80],
         )
     st._mcp_disabled_map = _load_mcp_disabled_map() if st.mcp_mgr else {}
 
     st._mcp_block_q = ()
-    if st.plan_mode and st.mcp_mgr:
+    if st.plan_mode and st.mcp_mgr and _mode_hidden(st) == st._mode_denied:
         _mcp_block_map, st._mcp_block_q = st.mcp_mgr.plan_mode_blocked_mcp()
         for _sid, _names in _mcp_block_map.items():
             st._mcp_disabled_map.setdefault(_sid, set()).update(_names)
@@ -877,6 +902,23 @@ def setup_tool_routing(st):
         st._base_relevant_tools = set(st.forced_set)
 
     st._hard_blocked_tools = set(st.public_blocked_tools) | st._caller_disabled_tools | st._caller_hard_denials
+
+
+def _start_gate_closed(st) -> bool:
+    """A plan of this chat waits for Start: its gate refuses changes, plan-first holds none."""
+    from src.plans import start_gate
+    try:
+        return bool(start_gate.closed(st.session_id))
+    except Exception:
+        return False
+
+
+def _in_guided_run(st) -> bool:
+    from src.projects import guided
+    try:
+        return guided.live(st.session_id) is not None
+    except Exception:
+        return False
 
 
 def _plan_checking(st) -> bool:

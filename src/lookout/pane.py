@@ -889,7 +889,7 @@ async def look(owner: str, pane: Dict[str, Any], context: Any, *, question: str 
     area = area_for(pane_id, raw_ctx)
     ctx = clean_context(area, raw_ctx)
     if area == "chat" and incognito:
-        return {"ok": False, "error": "Lookout does not look at incognito chats."}
+        return {"ok": False, "error": "Lookout does not look at Nobody chats."}
     if auto and (question or area not in lookout_config.pane_auto()):
         return {"ok": False, "skipped": True, "area": area, "error": ""}
     if timeout is None:

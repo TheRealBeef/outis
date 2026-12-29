@@ -1,0 +1,128 @@
+{
+ "name": "Wall mirror",
+ "kind": "object",
+ "colours": {
+  "wood": "#c98a4b",
+  "glass": "#cbe6f5",
+  "line": "#4a3a2c"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0.0,
+    0.0
+   ],
+   "shapes": [
+    {
+     "shape": "rect",
+     "x": -45.0,
+     "y": -234,
+     "w": 90,
+     "h": 234,
+     "r": 5.4,
+     "fill": "$wood"
+    },
+    {
+     "shape": "rect",
+     "x": -36.0,
+     "y": -225,
+     "w": 72,
+     "h": 216,
+     "r": 4.32,
+     "fill": "$glass"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -31.0,
+       -151.56
+      ],
+      [
+       31.0,
+       -209.16
+      ],
+      [
+       31.0,
+       -181.07999999999998
+      ],
+      [
+       -31.0,
+       -123.48
+      ]
+     ],
+     "fill": "#ffffff",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -31.0,
+       -108.35999999999999
+      ],
+      [
+       31.0,
+       -165.95999999999998
+      ],
+      [
+       31.0,
+       -155.15999999999997
+      ],
+      [
+       -31.0,
+       -97.55999999999999
+      ]
+     ],
+     "fill": "#ffffff",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  }
+ ],
+ "units": 2,
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "simple",
+  "id": "wall_mirror",
+  "name": "wall mirror",
+  "group": "objects",
+  "subgroup": "household",
+  "tags": [
+   "wall mirror",
+   "mirror",
+   "full-length mirror",
+   "looking glass",
+   "bedroom",
+   "hall",
+   "fixture"
+  ],
+  "kind": "object",
+  "template": "object_rigid",
+  "size_cm": {
+   "h": 130,
+   "w": 50,
+   "d": 4
+  },
+  "drawn": "front",
+  "main": "wood",
+  "tier": 2,
+  "aliases": [
+   "full-length mirror",
+   "long mirror"
+  ],
+  "shadow": "none"
+ },
+ "views": {
+  "front": {}
+ },
+ "description": "Simple full-length wall mirror seen front-on: a wooden frame, pale blue glass with two white light streaks. Room fixture: wall and side wall slots."
+}

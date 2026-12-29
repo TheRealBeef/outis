@@ -1,0 +1,195 @@
+{
+ "name": "Wall shower",
+ "kind": "object",
+ "colours": {
+  "metal": "#aab6c2",
+  "hose": "#7c8995",
+  "face": "#dfe8ee",
+  "line": "#2c3a42"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0.0,
+    0.0
+   ],
+   "shapes": [
+    {
+     "shape": "line",
+     "points": [
+      [
+       6.0,
+       -22.0
+      ],
+      [
+       0.0,
+       -8
+      ],
+      [
+       -12.0,
+       -6
+      ],
+      [
+       -19.0,
+       -28
+      ],
+      [
+       -18.0,
+       -70
+      ],
+      [
+       -9.0,
+       -108
+      ]
+     ],
+     "stroke": "$hose",
+     "width": 8,
+     "smooth": true
+    },
+    {
+     "shape": "capsule",
+     "a": [
+      12.0,
+      -26.0
+     ],
+     "b": [
+      12.0,
+      -119
+     ],
+     "r": 6.5,
+     "r2": 6.5,
+     "fill": "$metal"
+    },
+    {
+     "shape": "capsule",
+     "a": [
+      -4.0,
+      -26.0
+     ],
+     "b": [
+      28.0,
+      -26.0
+     ],
+     "r": 11.0,
+     "r2": 11.0,
+     "fill": "$metal"
+    },
+    {
+     "shape": "rect",
+     "x": -1.0,
+     "y": -118,
+     "w": 26,
+     "h": 10,
+     "r": 3,
+     "fill": "$metal"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  },
+  {
+   "id": "spray",
+   "joint": [
+    12.0,
+    -113
+   ],
+   "shapes": [
+    {
+     "shape": "capsule",
+     "a": [
+      -9.0,
+      -106
+     ],
+     "b": [
+      -10.0,
+      -135.0
+     ],
+     "r": 7.15,
+     "r2": 7.15,
+     "fill": "$metal"
+    },
+    {
+     "shape": "capsule",
+     "a": [
+      -8.0,
+      -113
+     ],
+     "b": [
+      12.0,
+      -113
+     ],
+     "r": 5.8500000000000005,
+     "r2": 5.8500000000000005,
+     "fill": "$metal"
+    },
+    {
+     "shape": "capsule",
+     "a": [
+      -28.0,
+      -139.0
+     ],
+     "b": [
+      0.0,
+      -139.0
+     ],
+     "r": 9.0,
+     "r2": 9.0,
+     "fill": "$metal"
+    },
+    {
+     "shape": "rect",
+     "x": -33.0,
+     "y": -131.0,
+     "w": 38,
+     "h": 5,
+     "r": 2,
+     "fill": "$face"
+    }
+   ],
+   "parent": "body",
+   "z": 1
+  }
+ ],
+ "units": 2,
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "rounded",
+  "id": "wall_shower",
+  "name": "wall shower",
+  "group": "objects",
+  "subgroup": "household",
+  "tags": [
+   "wall shower",
+   "shower",
+   "shower head",
+   "hand shower",
+   "hose",
+   "bathroom",
+   "fixture"
+  ],
+  "kind": "object",
+  "template": "object_rigid",
+  "size_cm": {
+   "h": 95,
+   "w": 45,
+   "d": 20
+  },
+  "drawn": "front",
+  "main": "metal",
+  "tier": 2,
+  "aliases": [
+   "hand shower",
+   "bath shower",
+   "shower rail"
+  ],
+  "shadow": "none"
+ },
+ "views": {
+  "front": {}
+ },
+ "description": "Rounded wall shower seen front-on: a steel riser rail with a hand shower in its holder, a looped hose and a bar mixer. Room fixture: hangs in a wall slot over a bath."
+}

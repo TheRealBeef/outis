@@ -66,6 +66,16 @@ def _with_thinking(message: Dict[str, Any], keep: bool) -> Dict[str, Any]:
     return {**message, "reasoning_content": thinking}
 
 
+NOTICE_HEAD = "[Outis note] Shown to the user by the app, not your words: "
+
+
+def _as_notice(message: Dict[str, Any]) -> Dict[str, Any]:
+    """A server line of the chat (``autonomy.chat_notice``), marked as such for the model."""
+    if message.get("role") != "assistant" or not (message.get("metadata") or {}).get("autonomy_notice"):
+        return message
+    return {**message, "content": NOTICE_HEAD + str(message.get("content") or "")}
+
+
 def context_messages(session: Any, messages: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
     """Background results, stop lines, saved turns as sent, steer, earlier trails, thinking, chat grant marker.
 
@@ -73,6 +83,7 @@ def context_messages(session: Any, messages: List[Dict[str, Any]]) -> List[Dict[
     was sent; an older or unsaveable one as its trail (deterministic, no thinking). Thinking follows the
     route (``reasoning_effort.replay_thinking``): every replayed round, answer and stopped answer keeps it,
     else none does. ``context_earlier_work`` off: answers only."""
+    messages = [_as_notice(message) for message in messages if not (message.get("metadata") or {}).get("chat_type")]
     messages = [part for message in messages for part in (
         *background_tool_jobs.background_result_context(message.get('metadata')), message,
     )]

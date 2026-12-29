@@ -28,7 +28,7 @@ def clean_about(raw: Any) -> Optional[Dict[str, str]]:
     if not isinstance(raw, dict):
         return None
     kind = str(raw.get("kind") or "").strip().lower()
-    path = " ".join(str(raw.get("path") or "").replace("\\", "/").split()).strip("/")[:C.LEAD_BRIEF_ITEM_CHARS]
+    path = " ".join(str(raw.get("path") or "").replace("\\", "/").split()).strip("/")[:C.BRIEF_ITEM_CHARS]
     label = _line(raw.get("label") or (path.rsplit("/", 1)[-1] if path else ""))[:120]
     if kind not in C.QUESTION_ABOUT_KINDS:
         kind = "page" if path.lower().endswith(".md") else ("folder" if path else "term")

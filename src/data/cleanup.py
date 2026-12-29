@@ -35,6 +35,7 @@ def _short_chats(db, owner: Optional[str], cutoff: datetime) -> list:
         DbSession.archived == True,  # noqa: E712
         DbSession.last_accessed < cutoff,
         DbSession.is_important == False,  # noqa: E712
+        DbSession.incognito.isnot(True),  # its messages are not stored, so none to count
     )
     sessions = _apply_owner_filter(q, DbSession, owner).all()
     counts: Dict[str, int] = {}

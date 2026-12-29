@@ -1617,21 +1617,7 @@ function _renderStripes(g) {
     if (focusKey) el.querySelector(`[data-key="${CSS.escape(focusKey)}"]`)?.focus();
   }
   _syncStripeTitles();
-  _alignDividerMarks();
 }
-
-/** Left / right divider marks at one height (shorter first half: mark shifts down). */
-function _alignDividerMarks() {
-  const divs = SIDE_AREAS.map(a => document.querySelector(`#dock-stripe-${a} > .dock-stripe-divider`)).filter(Boolean);
-  const tops = divs.map(d => d.getBoundingClientRect().top);
-  const target = Math.max(...tops, 0);
-  divs.forEach((d, i) => {
-    const room = Math.max(0, d.getBoundingClientRect().height - 8);
-    const v = `${Math.round(Math.min(target - tops[i], room))}px`;
-    if (d.style.getPropertyValue('--stripe-mark-shift') !== v) d.style.setProperty('--stripe-mark-shift', v);
-  });
-}
-
 
 function _stripeDims() {
   return STRIPE_ICON_SIZES[_layout.stripeIcons] || STRIPE_ICON_SIZES[STRIPE_ICON_DEFAULT];

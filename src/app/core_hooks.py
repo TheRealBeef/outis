@@ -2,9 +2,9 @@
 from __future__ import annotations
 
 from core import device_sessions, hooks
-from src.agent import autonomy
+from src.agent import autonomy, subagents
 from src.agent.prompt import manifest
-from src.chat import session_image_cleanup
+from src.chat import received, session_image_cleanup
 from src.chat.context_messages import context_messages
 from src.entities import store as entity_store
 from src.integrations.ticktick import sync as ticktick_sync
@@ -50,24 +50,39 @@ def _forget_chat_request(session_id):
     ninfer_wire.forget_session(session_id)
 
 
-def _read_only_worker_refusal(session_id, tool, content):
-    """Wiki review: a read-only research worker's write refused (src/agent/lead/)."""
-    from src.agent import lead
-    return lead.read_only_refusal(session_id, tool, content)
+def _keep_private_message(session_id, role, content, metadata=None):
+    from src.chat.request import _append_incognito_message
+    _append_incognito_message(session_id, role, content, metadata)
 
 
-def _live_lead_worker(session_id):
-    """Chat is a live worker of a project lead run (src/agent/lead/); for ask_lookout."""
-    from src.agent import lead
-    return lead.is_live_worker_chat(session_id)
+def _forget_private_messages(session_id):
+    from src.chat import steer
+    from src.chat.request import forget_incognito_messages
+    from src.mcp_host import held
+    from src.sandbox import bg_jobs
+    forget_incognito_messages(session_id)
+    steer.purge(session_id)
+    held.forget_private(session_id)
+    bg_jobs.forget_private(session_id)
 
 
-def _stop_background_work(session_id, _db):
+def _mcp_switch_refusal(session_id, tool, _content) -> str:
+    from src.mcp_host import chat_servers
+    return chat_servers.refused(session_id, tool)
+
+
+def _start_gate_refusal(session_id, tool, content):
+    """Changes wait for the user's Start; a helper stays inside its part (src/plans/start_gate.py)."""
+    from src.plans import start_gate
+    return start_gate.refusal(session_id, tool, content)
+
+
+def _stop_background_work(session_id):
     autonomy.forget_session(session_id)
 
 
-def _purge_chat_work(session_id, _db):
-    """Purge: the chat's work ends (lead, goal, cards, plans dropped, drafts, jobs; src/data/lifecycle.py)."""
+def _purge_chat_work(session_id):
+    """Purge: the chat's work ends (goal, cards, plans dropped, drafts, jobs; src/data/lifecycle.py)."""
     from src.data import lifecycle
     lifecycle.on_purge(session_id)
 
@@ -517,6 +532,10 @@ def register_core_hooks() -> None:
     hooks.register("session.endpoint_auth", _session_endpoint_auth)  # Auth never stored
     hooks.register("reviewer.turn_home", _reviewer_turn_home)
     hooks.register("agent.run_origin", autonomy.run_origin)
+    hooks.register("message.saving", subagents.settle_taken)
+    hooks.register("messages.removing", subagents.give_back)
+    hooks.register("messages.removing", received.removing)
+    hooks.register("messages.restoring", subagents.taken_again)
     hooks.register("agent.busy_sessions", _agent_busy_sessions)
     hooks.register("status.job_wait", _status_job_wait)
     hooks.register("status.job_end", _status_job_end)
@@ -545,7 +564,10 @@ def register_core_hooks() -> None:
     hooks.register("log.scrub_bound", _scrub_bound_values)
     hooks.register("document_version.turn", _document_version_turn)
     device_sessions.on_revoke(_drop_push_subscriptions)
-    hooks.register("session.deleting", _purge_chat_work)
+    # ending: no transaction open, may write on own connections; deleting: writes on the given db only, a second
+    # connection would wait for its lock
+    hooks.register("session.ending", _purge_chat_work)
+    hooks.register("session.ending", _stop_background_work)
     hooks.register("session.archived", _park_chat)
     hooks.register("session.unarchived", _unpark_chat)
     from src.data import lifecycle_reads
@@ -553,16 +575,17 @@ def register_core_hooks() -> None:
     hooks.register("session.deleting", _keep_session_images)
     hooks.register("session.deleting", _note_prompt_texts)
     hooks.register("session.deleting", _note_wire_media)
-    hooks.register("session.deleting", _stop_background_work)
     hooks.register("session.deleted", _drop_tool_approvals)
     hooks.register("session.deleted", _forget_chat_request)
+    hooks.register("private.message", _keep_private_message)
+    hooks.register("private.forgotten", _forget_private_messages)
     hooks.register("session.deleted", _drop_chat_spills)
     from core import activity_log
     hooks.register("session.deleted", activity_log.forget_session)
     hooks.register("session.deleted", notification_feed.forget_chat)
     hooks.register("vault.graph_pairs", _entity_graph_pairs)
-    hooks.register("tool.refusal", _read_only_worker_refusal)
-    hooks.register("lead.live_worker", _live_lead_worker)
+    hooks.register("tool.refusal", _start_gate_refusal)
+    hooks.register("tool.refusal", _mcp_switch_refusal)
     hooks.register("tasks.changed", _ticktick_tasks_changed)
     hooks.register("tasks.synced", _ticktick_owns_tasks)
     hooks.register("tasks.tick", _ticktick_tick)

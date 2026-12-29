@@ -16,6 +16,8 @@ export const chatState = {
   _pendingToolApproval: null,
   _pendingContinue: null,
   _draftAfterSend: null,
+  _sentAt: -1e9,
+  _boxTaken: false,  // the text in the box is being sent
   _autoNudges: 0,
   _autoContinuePending: false,
   _researchTimerEl: null,
@@ -37,3 +39,6 @@ export const chatState = {
   _imageGuardChoice: null,
   _pendingRegenAttachInfo: null,
 };
+
+/** A slash command's answer when it did nothing: its text stays in (or goes back to) the message box. */
+export const REFUSED = 'refused';

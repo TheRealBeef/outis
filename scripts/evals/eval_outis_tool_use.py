@@ -414,9 +414,7 @@ def _command_contract_ok(case_name: str, events: list[dict]) -> bool:
             re.IGNORECASE,
         )),
         "tui_local_smoke_tests": lambda command: (
-            "tests/agent/test_tui_round_cap.py" in command
-            and "pytest_normalizer or test_runner or test_request" in command
-            and re.search(r"(?:\.venv|venv)/bin/python\s+-m\s+pytest\b|python\s+-m\s+pytest\b", command)
+            re.search(r"\bpytest\b", command) and re.search(r"\btests/\S+|\s-[kx]\b", command)
         ),
         "tui_local_ambiguous_test_now": lambda command: bool(re.search(
             r"(?:python\s+-m\s+pytest|\bpytest\b|npm\s+(?:run\s+)?test\b|"

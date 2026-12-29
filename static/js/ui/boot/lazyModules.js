@@ -573,12 +573,12 @@ export function openFromHash(hash) {
       .catch(_noop);
     return true;
   }
-  const proj = String(hash || '').match(/^#open=projects&id=([^&]+)(?:&tab=(overview|main|lead|plan|files|chats|review))?(?:&step=(\d{1,3}))?(?:&run=([^&]+))?$/);
+  const proj = String(hash || '').match(/^#open=projects&id=([^&]+)(?:&tab=(overview|main|work|lead|plan|files|chats|review|timeline|story|tasks|video|storyboard))?(?:&step=\d{1,3})?(?:&run=[^&]+)?$/);
   if (proj) {
     const dec = (s) => { try { return decodeURIComponent(s); } catch (_) { return s; } };
     _sayIfGone(`/api/projects/${encodeURIComponent(dec(proj[1]))}`);
     importFresh('../../projects/index.js')
-      .then((m) => (m.openProject || m.default?.openProject)?.(dec(proj[1]), proj[2] || undefined, { step: Number(proj[3]) || 0, run: proj[4] ? dec(proj[4]) : '' }))
+      .then((m) => (m.openProject || m.default?.openProject)?.(dec(proj[1]), proj[2] || undefined))
       .catch(_noop);
     return true;
   }
@@ -608,6 +608,11 @@ export function openFromHash(hash) {
   const tv = String(hash || '').match(/^#open=tasks&view=(board|matrix|gantt|list)$/);
   if (tv) {
     setTimeout(() => { try { openWindow('tasks', { view: tv[1] }); } catch (err) { console.error('[lazy] open tasks', err); } }, 0);
+    return true;
+  }
+  const helper = String(hash || '').match(/^#open=helper:([A-Za-z0-9_.-]{1,200})\/([A-Za-z0-9_-]{1,64})$/);
+  if (helper) {
+    import('../../chat/autonomy.js').then(m => m.openHelper(helper[1], helper[2])).catch(_noop);
     return true;
   }
   const chat = String(hash || '').match(/^#open=chat:([A-Za-z0-9_.:-]{1,200})$/);
@@ -646,7 +651,7 @@ export function openFromHash(hash) {
 
 const _ANCHOR_RE = /^#(?:(?:session|document|note|memory|image|email|event|automation|todo|entity|skill|research)-.+|open=library(?:&.*)?|[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})$/i;
 
-/** Follow any in-app link (status records, notifications, Archive, lead, Running): every openFromHash form plus
+/** Follow any in-app link (status records, notifications, Archive, Running): every openFromHash form plus
  * the chat link kinds. Same-page URLs reduce to their hash. True when it named a place. */
 export function openHref(href) {
   let h = String(href || '').trim();

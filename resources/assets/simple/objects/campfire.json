@@ -1,0 +1,772 @@
+{
+ "name": "Campfire",
+ "kind": "object",
+ "colours": {
+  "rock": "#a4a9b1",
+  "log": "#8a5a36",
+  "ash": "#4a3d3a",
+  "flame": "#ff7a2e",
+  "core": "#ffd23f",
+  "line": "#6b3f28"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0.0,
+    0.0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -38.04,
+       -17
+      ],
+      [
+       -39.0,
+       -23.0
+      ],
+      [
+       -33.72,
+       -29
+      ],
+      [
+       -22.2,
+       -29
+      ],
+      [
+       -15.0,
+       -23.6
+      ],
+      [
+       -15.959999999999999,
+       -17
+      ]
+     ],
+     "fill": "$rock",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -22.73,
+       -17.0
+      ],
+      [
+       -24.07,
+       -29.0
+      ],
+      [
+       -22.2,
+       -29.0
+      ],
+      [
+       -15.0,
+       -23.6
+      ],
+      [
+       -15.96,
+       -17.0
+      ]
+     ],
+     "fill": "$rock.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -11.040000000000001,
+       -17
+      ],
+      [
+       -12.0,
+       -23.0
+      ],
+      [
+       -6.720000000000001,
+       -29
+      ],
+      [
+       4.800000000000001,
+       -29
+      ],
+      [
+       12.0,
+       -23.6
+      ],
+      [
+       11.040000000000001,
+       -17
+      ]
+     ],
+     "fill": "$rock",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       4.27,
+       -17.0
+      ],
+      [
+       2.93,
+       -29.0
+      ],
+      [
+       4.8,
+       -29.0
+      ],
+      [
+       12.0,
+       -23.6
+      ],
+      [
+       11.04,
+       -17.0
+      ]
+     ],
+     "fill": "$rock.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       15.959999999999999,
+       -17
+      ],
+      [
+       15.0,
+       -23.0
+      ],
+      [
+       20.28,
+       -29
+      ],
+      [
+       31.8,
+       -29
+      ],
+      [
+       39.0,
+       -23.6
+      ],
+      [
+       38.04,
+       -17
+      ]
+     ],
+     "fill": "$rock",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       31.27,
+       -17.0
+      ],
+      [
+       29.93,
+       -29.0
+      ],
+      [
+       31.8,
+       -29.0
+      ],
+      [
+       39.0,
+       -23.6
+      ],
+      [
+       38.04,
+       -17.0
+      ]
+     ],
+     "fill": "$rock.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "ellipse",
+     "cx": 0,
+     "cy": -12,
+     "rx": 38,
+     "ry": 9,
+     "rotate": 0,
+     "fill": "$ash",
+     "stroke": "none"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  },
+  {
+   "id": "fire",
+   "joint": [
+    0.0,
+    -20.0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -22.68,
+       -18
+      ],
+      [
+       22.68,
+       -18
+      ],
+      [
+       27.0,
+       -40.44
+      ],
+      [
+       21.6,
+       -66.84
+      ],
+      [
+       11.88,
+       -51.0
+      ],
+      [
+       1.08,
+       -84
+      ],
+      [
+       -10.8,
+       -52.32
+      ],
+      [
+       -20.52,
+       -70.80000000000001
+      ],
+      [
+       -27.0,
+       -41.76
+      ]
+     ],
+     "fill": "$flame",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -12.6,
+       -18
+      ],
+      [
+       12.6,
+       -18
+      ],
+      [
+       15.0,
+       -31.6
+      ],
+      [
+       12.0,
+       -47.6
+      ],
+      [
+       6.6,
+       -38.0
+      ],
+      [
+       0.6,
+       -58
+      ],
+      [
+       -6.0,
+       -38.8
+      ],
+      [
+       -11.4,
+       -50.0
+      ],
+      [
+       -15.0,
+       -32.4
+      ]
+     ],
+     "fill": "$core",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": 2,
+   "swaps": {
+    "out": {
+     "shapes": []
+    }
+   }
+  },
+  {
+   "id": "logs",
+   "joint": [
+    0.0,
+    -12.0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       27,
+       -20.0
+      ],
+      [
+       -24,
+       -33.0
+      ],
+      [
+       -24,
+       -21.0
+      ],
+      [
+       27,
+       -8.0
+      ]
+     ],
+     "fill": "$log",
+     "smooth": false
+    },
+    {
+     "shape": "ellipse",
+     "cx": -24,
+     "cy": -27,
+     "rx": 3.3000000000000003,
+     "ry": 4.199999999999999,
+     "rotate": 0,
+     "fill": "$log.light",
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -27,
+       -20.0
+      ],
+      [
+       24,
+       -33.0
+      ],
+      [
+       24,
+       -21.0
+      ],
+      [
+       -27,
+       -8.0
+      ]
+     ],
+     "fill": "$log",
+     "smooth": false
+    },
+    {
+     "shape": "ellipse",
+     "cx": 24,
+     "cy": -27,
+     "rx": 3.3000000000000003,
+     "ry": 4.199999999999999,
+     "rotate": 0,
+     "fill": "$log.light",
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": 3
+  },
+  {
+   "id": "ring",
+   "joint": [
+    0.0,
+    0.0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -47.120000000000005,
+       -6
+      ],
+      [
+       -48.0,
+       -14.5
+      ],
+      [
+       -43.16,
+       -23
+      ],
+      [
+       -32.6,
+       -23
+      ],
+      [
+       -26.0,
+       -15.350000000000001
+      ],
+      [
+       -26.88,
+       -6
+      ]
+     ],
+     "fill": "$rock",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -32.95,
+       -6.0
+      ],
+      [
+       -34.45,
+       -23.0
+      ],
+      [
+       -32.6,
+       -23.0
+      ],
+      [
+       -26.0,
+       -15.35
+      ],
+      [
+       -26.88,
+       -6.0
+      ]
+     ],
+     "fill": "$rock.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       26.88,
+       -6
+      ],
+      [
+       26.0,
+       -14.5
+      ],
+      [
+       30.84,
+       -23
+      ],
+      [
+       41.4,
+       -23
+      ],
+      [
+       48.0,
+       -15.350000000000001
+      ],
+      [
+       47.120000000000005,
+       -6
+      ]
+     ],
+     "fill": "$rock",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       41.05,
+       -6.0
+      ],
+      [
+       39.55,
+       -23.0
+      ],
+      [
+       41.4,
+       -23.0
+      ],
+      [
+       48.0,
+       -15.35
+      ],
+      [
+       47.12,
+       -6.0
+      ]
+     ],
+     "fill": "$rock.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -26.42,
+       0
+      ],
+      [
+       -27.5,
+       -8.5
+      ],
+      [
+       -21.560000000000002,
+       -17
+      ],
+      [
+       -8.6,
+       -17
+      ],
+      [
+       -0.5,
+       -9.350000000000001
+      ],
+      [
+       -1.58,
+       0
+      ]
+     ],
+     "fill": "$rock",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -9.03,
+       0.0
+      ],
+      [
+       -10.87,
+       -17.0
+      ],
+      [
+       -8.6,
+       -17.0
+      ],
+      [
+       -0.5,
+       -9.35
+      ],
+      [
+       -1.58,
+       0.0
+      ]
+     ],
+     "fill": "$rock.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       2.119999999999999,
+       0
+      ],
+      [
+       1.0,
+       -8.0
+      ],
+      [
+       7.159999999999999,
+       -16
+      ],
+      [
+       20.6,
+       -16
+      ],
+      [
+       29.0,
+       -8.8
+      ],
+      [
+       27.880000000000003,
+       0
+      ]
+     ],
+     "fill": "$rock",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       20.12,
+       0.0
+      ],
+      [
+       18.28,
+       -16.0
+      ],
+      [
+       20.6,
+       -16.0
+      ],
+      [
+       29.0,
+       -8.8
+      ],
+      [
+       27.88,
+       0.0
+      ]
+     ],
+     "fill": "$rock.shade",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": 4
+  },
+  {
+   "id": "glow",
+   "joint": [
+    0.0,
+    -42.0
+   ],
+   "shapes": [
+    {
+     "shape": "circle",
+     "cx": 0.0,
+     "cy": -42.0,
+     "r": 37.4,
+     "fill": "#ffb347",
+     "opacity": 0.12,
+     "stroke": "none"
+    },
+    {
+     "shape": "circle",
+     "cx": 0.0,
+     "cy": -42.0,
+     "r": 30.8,
+     "fill": "#ffb347",
+     "opacity": 0.18,
+     "stroke": "none"
+    },
+    {
+     "shape": "circle",
+     "cx": 0.0,
+     "cy": -42.0,
+     "r": 25.3,
+     "fill": "#ffb347",
+     "opacity": 0.26,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": 1,
+   "swaps": {
+    "on": {
+     "shapes": [
+      {
+       "shape": "circle",
+       "cx": 0.0,
+       "cy": -42.0,
+       "r": 37.4,
+       "fill": "#ffb347",
+       "opacity": 0.12,
+       "stroke": "none"
+      },
+      {
+       "shape": "circle",
+       "cx": 0.0,
+       "cy": -42.0,
+       "r": 30.8,
+       "fill": "#ffb347",
+       "opacity": 0.18,
+       "stroke": "none"
+      },
+      {
+       "shape": "circle",
+       "cx": 0.0,
+       "cy": -42.0,
+       "r": 25.3,
+       "fill": "#ffb347",
+       "opacity": 0.26,
+       "stroke": "none"
+      }
+     ]
+    },
+    "off": {
+     "shapes": []
+    }
+   }
+  }
+ ],
+ "units": 2,
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "simple",
+  "id": "campfire",
+  "name": "campfire",
+  "group": "objects",
+  "subgroup": "household",
+  "tags": [
+   "campfire",
+   "camp fire",
+   "bonfire",
+   "fire",
+   "camping",
+   "logs",
+   "cave",
+   "outdoors",
+   "warm",
+   "fixture"
+  ],
+  "kind": "object",
+  "template": "object_rigid",
+  "size_cm": {
+   "h": 84,
+   "w": 96,
+   "d": 90
+  },
+  "drawn": "front",
+  "main": "flame",
+  "tier": 2,
+  "aliases": [
+   "camp fire",
+   "bonfire",
+   "fire pit"
+  ]
+ },
+ "views": {
+  "front": {}
+ },
+ "states": {
+  "lit": {
+   "fire": 0,
+   "glow": {
+    "swap": "on"
+   }
+  },
+  "out": {
+   "fire": {
+    "swap": "out"
+   },
+   "glow": {
+    "swap": "off"
+   }
+  }
+ },
+ "description": "Simple campfire seen front-on: a ring of grey stones, two crossed logs and an orange and yellow fire; state lit (as drawn, glows) / out (logs and ash only). Room fixture and outdoor prop: any floor slot."
+}

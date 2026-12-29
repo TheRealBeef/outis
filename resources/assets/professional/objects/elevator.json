@@ -1,0 +1,1049 @@
+{
+ "name": "Elevator",
+ "kind": "object",
+ "colours": {
+  "paint": "#3a7cc4",
+  "metal": "#c4cad1",
+  "steel": "#8b929b",
+  "cabin": "#d9b98c",
+  "carpet": "#a8453c",
+  "panel": "#3b4452",
+  "off": "#c9d3dd",
+  "lit": "#f0b040",
+  "line": "#17324f"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0.0,
+    0.0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -61.0,
+       0
+      ],
+      [
+       -61.0,
+       -153.5
+      ],
+      [
+       -58.5,
+       -156
+      ],
+      [
+       58.5,
+       -156
+      ],
+      [
+       61.0,
+       -153.5
+      ],
+      [
+       61.0,
+       0
+      ]
+     ],
+     "fill": "$paint",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -32.0,
+       -133
+      ],
+      [
+       32.0,
+       -133
+      ],
+      [
+       32.0,
+       -5
+      ],
+      [
+       -32.0,
+       -5
+      ]
+     ],
+     "fill": "$cabin",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -32.0,
+       -131
+      ],
+      [
+       -19.799999999999997,
+       -119.84
+      ],
+      [
+       -19.799999999999997,
+       -21.88
+      ],
+      [
+       -32.0,
+       -7
+      ]
+     ],
+     "fill": "$cabin.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       32.0,
+       -131
+      ],
+      [
+       19.799999999999997,
+       -119.84
+      ],
+      [
+       19.799999999999997,
+       -21.88
+      ],
+      [
+       32.0,
+       -7
+      ]
+     ],
+     "fill": "$cabin.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -32.0,
+       -133
+      ],
+      [
+       32.0,
+       -133
+      ],
+      [
+       19.799999999999997,
+       -119.84
+      ],
+      [
+       -19.799999999999997,
+       -119.84
+      ]
+     ],
+     "fill": "$off",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -32.0,
+       -5
+      ],
+      [
+       -19.799999999999997,
+       -21.88
+      ],
+      [
+       19.799999999999997,
+       -21.88
+      ],
+      [
+       32.0,
+       -5
+      ]
+     ],
+     "fill": "$carpet",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -17.799999999999997,
+       -60.78
+      ],
+      [
+       17.799999999999997,
+       -60.78
+      ],
+      [
+       17.799999999999997,
+       -57.38
+      ],
+      [
+       -17.799999999999997,
+       -57.38
+      ]
+     ],
+     "fill": "$steel",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -14.799999999999997,
+       -111.84
+      ],
+      [
+       14.799999999999997,
+       -111.84
+      ],
+      [
+       14.799999999999997,
+       -74.64000000000001
+      ],
+      [
+       -14.799999999999997,
+       -74.64000000000001
+      ]
+     ],
+     "fill": "$metal",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -11.799999999999997,
+       -108.84
+      ],
+      [
+       -2.799999999999997,
+       -108.84
+      ],
+      [
+       -11.799999999999997,
+       -89.84
+      ]
+     ],
+     "fill": "$metal.light",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  },
+  {
+   "id": "ropes",
+   "joint": [
+    0.0,
+    -177.0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -11.0,
+       -208
+      ],
+      [
+       -8.0,
+       -208
+      ],
+      [
+       -8.0,
+       -177
+      ],
+      [
+       -11.0,
+       -177
+      ]
+     ],
+     "fill": "$steel",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       8.0,
+       -208
+      ],
+      [
+       11.0,
+       -208
+      ],
+      [
+       11.0,
+       -177
+      ],
+      [
+       8.0,
+       -177
+      ]
+     ],
+     "fill": "$steel",
+     "smooth": false
+    }
+   ],
+   "parent": "body",
+   "z": -3
+  },
+  {
+   "id": "beam",
+   "joint": [
+    0.0,
+    -156.0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -46,
+       -165
+      ],
+      [
+       46,
+       -165
+      ],
+      [
+       46,
+       -153
+      ],
+      [
+       -46,
+       -153
+      ]
+     ],
+     "fill": "$steel",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -45,
+       -159
+      ],
+      [
+       45,
+       -159
+      ],
+      [
+       45,
+       -156
+      ],
+      [
+       -45,
+       -156
+      ]
+     ],
+     "fill": "$steel.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -6.82,
+       -177
+      ],
+      [
+       6.82,
+       -177
+      ],
+      [
+       10.23,
+       -162
+      ],
+      [
+       -10.23,
+       -162
+      ]
+     ],
+     "fill": "$steel",
+     "smooth": false
+    }
+   ],
+   "parent": "body",
+   "z": -2
+  },
+  {
+   "id": "pulley",
+   "joint": [
+    0.0,
+    -177.0
+   ],
+   "shapes": [
+    {
+     "shape": "circle",
+     "cx": 0,
+     "cy": -177,
+     "r": 11,
+     "fill": "$metal"
+    },
+    {
+     "shape": "circle",
+     "cx": 0,
+     "cy": -177,
+     "r": 8,
+     "fill": "$metal.shade",
+     "stroke": "none"
+    },
+    {
+     "shape": "capsule",
+     "a": [
+      0,
+      -177
+     ],
+     "b": [
+      4.531193156845207e-16,
+      -184.4
+     ],
+     "r": 1.3,
+     "r2": 1.3,
+     "fill": "$steel",
+     "stroke": "none"
+    },
+    {
+     "shape": "capsule",
+     "a": [
+      0,
+      -177
+     ],
+     "b": [
+      6.408587988004847,
+      -173.3
+     ],
+     "r": 1.3,
+     "r2": 1.3,
+     "fill": "$steel",
+     "stroke": "none"
+    },
+    {
+     "shape": "capsule",
+     "a": [
+      0,
+      -177
+     ],
+     "b": [
+      -6.408587988004845,
+      -173.3
+     ],
+     "r": 1.3,
+     "r2": 1.3,
+     "fill": "$steel",
+     "stroke": "none"
+    }
+   ],
+   "parent": "beam",
+   "z": -1
+  },
+  {
+   "id": "door_l",
+   "joint": [
+    0.0,
+    -7.0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -32.0,
+       -133
+      ],
+      [
+       0.0,
+       -133
+      ],
+      [
+       0.0,
+       -5
+      ],
+      [
+       -32.0,
+       -5
+      ]
+     ],
+     "fill": "$metal",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -25.0,
+       -124
+      ],
+      [
+       -18.0,
+       -124
+      ],
+      [
+       -22.0,
+       -62.8
+      ],
+      [
+       -25.0,
+       -62.8
+      ]
+     ],
+     "fill": "$metal.light",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": 1
+  },
+  {
+   "id": "door_r",
+   "joint": [
+    0.0,
+    -7.0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       0.0,
+       -133
+      ],
+      [
+       32.0,
+       -133
+      ],
+      [
+       32.0,
+       -5
+      ],
+      [
+       0.0,
+       -5
+      ]
+     ],
+     "fill": "$metal",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       5.0,
+       -124
+      ],
+      [
+       12.0,
+       -124
+      ],
+      [
+       8.0,
+       -62.8
+      ],
+      [
+       5.0,
+       -62.8
+      ]
+     ],
+     "fill": "$metal.light",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -1.3,
+       -133
+      ],
+      [
+       1.3,
+       -133
+      ],
+      [
+       1.3,
+       -5
+      ],
+      [
+       -1.3,
+       -5
+      ]
+     ],
+     "fill": "$steel",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": 1
+  },
+  {
+   "id": "front",
+   "joint": [
+    0.0,
+    0.0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -61.0,
+       0
+      ],
+      [
+       -61.0,
+       -153.5
+      ],
+      [
+       -58.5,
+       -156
+      ],
+      [
+       58.5,
+       -156
+      ],
+      [
+       61.0,
+       -153.5
+      ],
+      [
+       61.0,
+       0
+      ]
+     ],
+     "fill": "$paint",
+     "smooth": false,
+     "holes": [
+      [
+       [
+        -30.0,
+        -6
+       ],
+       [
+        -30.0,
+        -131
+       ],
+       [
+        30.0,
+        -131
+       ],
+       [
+        30.0,
+        -6
+       ]
+      ]
+     ]
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       56.0,
+       -7
+      ],
+      [
+       56.0,
+       -150
+      ],
+      [
+       61.0,
+       -153.5
+      ],
+      [
+       61.0,
+       -7
+      ]
+     ],
+     "fill": "$paint.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -33.4,
+       -7
+      ],
+      [
+       -33.4,
+       -134.4
+      ],
+      [
+       33.4,
+       -134.4
+      ],
+      [
+       33.4,
+       -7
+      ],
+      [
+       30.0,
+       -7
+      ],
+      [
+       30.0,
+       -131
+      ],
+      [
+       -30.0,
+       -131
+      ],
+      [
+       -30.0,
+       -7
+      ]
+     ],
+     "fill": "$metal",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -56.0,
+       -149
+      ],
+      [
+       -48.0,
+       -149
+      ],
+      [
+       -52.0,
+       -65.52
+      ],
+      [
+       -56.0,
+       -65.52
+      ]
+     ],
+     "fill": "$paint.light",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": 2
+  },
+  {
+   "id": "sill",
+   "joint": [
+    0.0,
+    0.0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -61.0,
+       -7
+      ],
+      [
+       61.0,
+       -7
+      ],
+      [
+       61.0,
+       0
+      ],
+      [
+       -61.0,
+       0
+      ]
+     ],
+     "fill": "$steel",
+     "smooth": false
+    }
+   ],
+   "parent": "body",
+   "z": 3
+  },
+  {
+   "id": "panel",
+   "joint": [
+    0.0,
+    -144.5
+   ],
+   "shapes": [
+    {
+     "shape": "rect",
+     "x": -22.0,
+     "y": -152.0,
+     "w": 44,
+     "h": 15,
+     "r": 1.6,
+     "fill": "$panel",
+     "stroke": "none"
+    }
+   ],
+   "parent": "front",
+   "z": 3
+  },
+  {
+   "id": "arrow_up",
+   "joint": [
+    -10.120000000000001,
+    -144.5
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -10.120000000000001,
+       -149.18
+      ],
+      [
+       -4.920000000000001,
+       -140.34
+      ],
+      [
+       -15.32,
+       -140.34
+      ]
+     ],
+     "fill": "$off",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "panel",
+   "z": 4,
+   "swaps": {
+    "lit": {
+     "shapes": [
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -10.120000000000001,
+         -149.18
+        ],
+        [
+         -4.920000000000001,
+         -140.34
+        ],
+        [
+         -15.32,
+         -140.34
+        ]
+       ],
+       "fill": "$lit",
+       "smooth": false,
+       "stroke": "none"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "arrow_down",
+   "joint": [
+    10.120000000000001,
+    -144.5
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       10.120000000000001,
+       -139.82
+      ],
+      [
+       15.32,
+       -148.66
+      ],
+      [
+       4.920000000000001,
+       -148.66
+      ]
+     ],
+     "fill": "$off",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "panel",
+   "z": 4,
+   "swaps": {
+    "lit": {
+     "shapes": [
+      {
+       "shape": "poly",
+       "points": [
+        [
+         10.120000000000001,
+         -139.82
+        ],
+        [
+         15.32,
+         -148.66
+        ],
+        [
+         4.920000000000001,
+         -148.66
+        ]
+       ],
+       "fill": "$lit",
+       "smooth": false,
+       "stroke": "none"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "deck",
+   "joint": [
+    0.0,
+    -7.0
+   ],
+   "shapes": [],
+   "parent": "body",
+   "z": 5
+  },
+  {
+   "id": "hook",
+   "joint": [
+    0.0,
+    -208.0
+   ],
+   "shapes": [],
+   "parent": "ropes",
+   "z": 5
+  }
+ ],
+ "units": 2,
+ "line": {
+  "colour": "$line",
+  "width": 2
+ },
+ "asset": {
+  "style": "professional",
+  "id": "elevator",
+  "name": "elevator",
+  "group": "objects",
+  "subgroup": "household",
+  "emoji": "1F6D7",
+  "kind": "object",
+  "template": "object_rigid",
+  "size_cm": {
+   "h": 300,
+   "w": 180,
+   "d": 150
+  },
+  "drawn": "front",
+  "main": "paint",
+  "tier": 2,
+  "aliases": [
+   "lift",
+   "lift car",
+   "elevator car"
+  ],
+  "tags": [
+   "elevator",
+   "lift",
+   "lift car",
+   "doors",
+   "building",
+   "hotel",
+   "office",
+   "up",
+   "down"
+  ]
+ },
+ "views": {
+  "front": {}
+ },
+ "states": {
+  "closed": {
+   "door_l": {
+    "x": 0.0
+   },
+   "door_r": {
+    "x": 0.0
+   },
+   "pulley": {
+    "rotate": 0
+   },
+   "arrow_up": {
+    "swap": "plain"
+   },
+   "arrow_down": {
+    "swap": "plain"
+   }
+  },
+  "open": {
+   "door_l": {
+    "x": -0.269231
+   },
+   "door_r": {
+    "x": 0.269231
+   },
+   "pulley": {
+    "rotate": 0
+   },
+   "arrow_up": {
+    "swap": "plain"
+   },
+   "arrow_down": {
+    "swap": "plain"
+   }
+  },
+  "up": {
+   "door_l": {
+    "x": 0.0
+   },
+   "door_r": {
+    "x": 0.0
+   },
+   "pulley": {
+    "rotate": 120
+   },
+   "arrow_up": {
+    "swap": "lit"
+   },
+   "arrow_down": {
+    "swap": "plain"
+   }
+  },
+  "down": {
+   "door_l": {
+    "x": 0.0
+   },
+   "door_r": {
+    "x": 0.0
+   },
+   "pulley": {
+    "rotate": -120
+   },
+   "arrow_up": {
+    "swap": "plain"
+   },
+   "arrow_down": {
+    "swap": "lit"
+   }
+  }
+ },
+ "description": "Professional elevator (lift) car seen front-on: blue front, two silver sliding doors, an indicator with an up and a down arrow over them, a pulley and ropes on the roof. States: closed, open (doors slide behind the front; the cabin shows), up and down (doors shut, that arrow amber, the pulley turns). Move the whole car up or down for a ride. Someone standing in the open doorway: attach to part deck. Part hook is where the ropes end: run a line on from there to a taller shaft. The doorway set in a wall is lift_doors."
+}

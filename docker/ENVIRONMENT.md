@@ -37,7 +37,7 @@ Names with `<NAME>` are patterns. You choose the full name in Settings.
 |---|---|---|---|
 | `ALLOWED_ORIGINS` | `'http://localhost,http://127.0.0.1'` | `app.py` | Comma-separated CORS origins the API accepts. |
 | `APP_BIND` | `'127.0.0.1'` | `app.py` | Address the server binds to; 0.0.0.0 to listen on every interface. |
-| `APP_PORT` | `'7011'` | `app.py` (+5 more) | Port the server listens on; also used to build loopback URLs and companion pairing links. |
+| `APP_PORT` | `'7011'` | `app.py` (+4 more) | Port the server listens on; also used to build loopback URLs and companion pairing links. |
 | `AUTH_ENABLED` | `'true'` | `core/owner_identity.py` | Security-relevant. `false` turns off login and treats every request as the single owner; for a private single-user machine only. |
 | `COMPANION_BASE_URL` | *unset* | `src/notify/companion/pairing.py` | Base URL the companion app pairs against when it differs from the server's own address. |
 | `DATABASE_URL` | `_default_database_url()` | `core/database.py` (+6 more) | SQLAlchemy database URL; default SQLite under the data directory. |
@@ -325,7 +325,7 @@ Don't set these on a normal install.
 | `HF_HUB_DISABLE_SYMLINKS` | `'1'` | `app.py` (+1 more) | Set to 1 by the app so Hugging Face downloads work on file systems without symlinks. |
 | `HF_HUB_DISABLE_SYMLINKS_WARNING` | `'1'` | `app.py` (+1 more) | Set to 1 by the app to silence the matching Hugging Face warning. |
 | `ODY_TOOLS_FD` | `''` | `src/sandbox/tools_client.py` | File descriptor of the script tool bridge, passed by the app to agent scripts and read once by the client. |
-| `PATH` | `'/usr/local/bin:/usr/bin:/bin'` | `webexplorer/frames.py` (+4 more) | Executable search path handed to tool subprocesses. |
+| `PATH` | `'/usr/local/bin:/usr/bin:/bin'` | `webexplorer/frames.py` (+3 more) | Executable search path handed to tool subprocesses. |
 | `PYTHONPATH` | `''` | `src/mcp_host/builtin.py` (+1 more) | Extended for the built-in MCP server subprocesses so they can import the app. |
 | `REQUESTS_CA_BUNDLE` | *unset* | `src/tasks/routes/calendar.py` | CA bundle for CalDAV requests when SSL_CERT_FILE is unset. |
 | `SSL_CERT_FILE` | *unset* | `src/tasks/routes/calendar.py` | CA bundle for CalDAV requests. |
@@ -365,7 +365,6 @@ Don't set these on a normal install.
 | `OUTIS_TEST_ORDER` | `''` | `tests/conftest.py` | Set to collected to keep the collected test order under -n N --dist worksteal; by default tests/_infra/xdist_order.py starts each worker's slice with the browser tests. |
 | `OUTIS_TEST_STATIC_ORIGIN` | *unset* | `scripts/dev/css_snapshot.py` (+1 more) | Origin an already-running static server is serving the repository from, so snapshot tooling reuses it instead of starting its own. |
 | `OUTIS_TEST_STATIC_PORT` | *unset* | `tests/conftest.py` | Fixed port for the test suite's static server. Unset takes an ephemeral port, which is what keeps parallel runs from colliding. |
-| `OUTIS_UPDATE_GOLDEN` | *unset* | `tests/agent/test_turn_golden_stream.py` | Set to 1 to re-record the golden files of the refactor guard tests (agent turn stream, LLM stream parsing, document pane snapshot) instead of comparing against them. Run with -n 0 and review the diff. |
 | `OUTIS_UX_SHOTS` | `''` | `tests/helpers/browser.py` | Directory where some local browser tests also save screenshots for a visual check. |
 | `OUTIS_WEB_VIEW_SYNC` | `'1'` | `src/ui/web_view_prefs.py` | Set to 0 to keep web view settings per browser instead of syncing them to the account (test servers use 0 so seeded localStorage holds). |
 | `PYTEST_XDIST_AUTO_NUM_WORKERS` | *unset* | `tests/conftest.py` | Worker count for `pytest -n auto`; unset = a third of the cores (all of them under CI). |

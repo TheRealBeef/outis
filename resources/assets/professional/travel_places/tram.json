@@ -1310,6 +1310,7 @@
    }
   }
  ],
+ "units": 2,
  "line": {
   "colour": "$line",
   "width": 2
@@ -1343,7 +1344,6 @@
   "tier": 1,
   "aliases": [
    "streetcar",
-   "trolley car",
    "light rail car"
   ]
  },
@@ -1400,6 +1400,5 @@
    }
   }
  },
- "description": "Professional tram (streetcar): long yellow car with a white roof band, a row of windows, a middle double door, a pantograph on the roof and two bogies of small wheels; side view facing right, front view; drives with rolling wheels; states closed / open (the door leaves slide apart).",
- "units": 2
+ "description": "Professional tram (streetcar): long yellow car with a white roof band, a row of windows, a middle double door, a pantograph on the roof and two bogies of small wheels; side view facing right, front view; drives with rolling wheels; states closed / open (the door leaves slide apart)."
 }

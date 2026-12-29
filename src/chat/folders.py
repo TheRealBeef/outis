@@ -53,10 +53,6 @@ def _cached(key: Tuple[str, str], make):
     return _CACHE.put(key, make()) if hit is MISSING else hit
 
 
-def forget_cache() -> None:
-    _CACHE.clear()
-
-
 def _project_of(session_id: str) -> Optional[Dict[str, Any]]:
     from src.projects import store as projects
     return projects.project_of_session(session_id, None)

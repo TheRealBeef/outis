@@ -1,0 +1,630 @@
+{
+ "name": "Binder shelf",
+ "kind": "object",
+ "colours": {
+  "wood": "#d9a066",
+  "back": "#8a6240",
+  "b1": "#3f8fd2",
+  "b2": "#e0544a",
+  "b3": "#4fa866",
+  "b4": "#f2b53d",
+  "label": "#ffffff",
+  "box": "#ecd9b8",
+  "leaf": "#4cae5f",
+  "line": "#3a2c22"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0.0,
+    0.0
+   ],
+   "shapes": [
+    {
+     "shape": "rect",
+     "x": -59.0,
+     "y": -248,
+     "w": 118,
+     "h": 248,
+     "r": 14.0,
+     "fill": "$wood"
+    },
+    {
+     "shape": "rect",
+     "x": -50.0,
+     "y": -239,
+     "w": 100,
+     "h": 225,
+     "r": 3,
+     "fill": "$back",
+     "stroke_width": 1.6
+    },
+    {
+     "shape": "rect",
+     "x": -48.5,
+     "y": -170.6,
+     "w": 14.4,
+     "h": 39.6,
+     "r": 3,
+     "fill": "$b1",
+     "stroke_width": 1.6
+    },
+    {
+     "shape": "rect",
+     "x": -45.2,
+     "y": -163.472,
+     "w": 7.5,
+     "h": 10.296000000000001,
+     "r": 1,
+     "fill": "$label",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -33.5,
+     "y": -170.6,
+     "w": 14.4,
+     "h": 39.6,
+     "r": 3,
+     "fill": "$b1",
+     "stroke_width": 1.6
+    },
+    {
+     "shape": "rect",
+     "x": -30.2,
+     "y": -163.472,
+     "w": 7.5,
+     "h": 10.296000000000001,
+     "r": 1,
+     "fill": "$label",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -18.5,
+     "y": -170.6,
+     "w": 14.4,
+     "h": 39.6,
+     "r": 3,
+     "fill": "$b1",
+     "stroke_width": 1.6
+    },
+    {
+     "shape": "rect",
+     "x": -15.2,
+     "y": -163.472,
+     "w": 7.5,
+     "h": 10.296000000000001,
+     "r": 1,
+     "fill": "$label",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -3.5,
+     "y": -170.6,
+     "w": 14.4,
+     "h": 39.6,
+     "r": 3,
+     "fill": "$b2",
+     "stroke_width": 1.6
+    },
+    {
+     "shape": "rect",
+     "x": -0.20000000000000018,
+     "y": -163.472,
+     "w": 7.5,
+     "h": 10.296000000000001,
+     "r": 1,
+     "fill": "$label",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": 11.5,
+     "y": -170.6,
+     "w": 14.4,
+     "h": 39.6,
+     "r": 3,
+     "fill": "$b2",
+     "stroke_width": 1.6
+    },
+    {
+     "shape": "rect",
+     "x": 14.8,
+     "y": -163.472,
+     "w": 7.5,
+     "h": 10.296000000000001,
+     "r": 1,
+     "fill": "$label",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": 26.5,
+     "y": -170.6,
+     "w": 14.4,
+     "h": 39.6,
+     "r": 3,
+     "fill": "$b4",
+     "stroke_width": 1.6
+    },
+    {
+     "shape": "rect",
+     "x": 29.8,
+     "y": -163.472,
+     "w": 7.5,
+     "h": 10.296000000000001,
+     "r": 1,
+     "fill": "$label",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -48.5,
+     "y": -229.1,
+     "w": 14.4,
+     "h": 39.6,
+     "r": 3,
+     "fill": "$b3",
+     "stroke_width": 1.6
+    },
+    {
+     "shape": "rect",
+     "x": -45.2,
+     "y": -221.972,
+     "w": 7.5,
+     "h": 10.296000000000001,
+     "r": 1,
+     "fill": "$label",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -33.5,
+     "y": -229.1,
+     "w": 14.4,
+     "h": 39.6,
+     "r": 3,
+     "fill": "$b3",
+     "stroke_width": 1.6
+    },
+    {
+     "shape": "rect",
+     "x": -30.2,
+     "y": -221.972,
+     "w": 7.5,
+     "h": 10.296000000000001,
+     "r": 1,
+     "fill": "$label",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -18.5,
+     "y": -229.1,
+     "w": 14.4,
+     "h": 39.6,
+     "r": 3,
+     "fill": "$b2",
+     "stroke_width": 1.6
+    },
+    {
+     "shape": "rect",
+     "x": -15.2,
+     "y": -221.972,
+     "w": 7.5,
+     "h": 10.296000000000001,
+     "r": 1,
+     "fill": "$label",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": 3.5,
+     "y": -112.1,
+     "w": 14.4,
+     "h": 39.6,
+     "r": 3,
+     "fill": "$b2",
+     "stroke_width": 1.6
+    },
+    {
+     "shape": "rect",
+     "x": 6.8,
+     "y": -104.97200000000001,
+     "w": 7.5,
+     "h": 10.296000000000001,
+     "r": 1,
+     "fill": "$label",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": 18.5,
+     "y": -112.1,
+     "w": 14.4,
+     "h": 39.6,
+     "r": 3,
+     "fill": "$b4",
+     "stroke_width": 1.6
+    },
+    {
+     "shape": "rect",
+     "x": 21.8,
+     "y": -104.97200000000001,
+     "w": 7.5,
+     "h": 10.296000000000001,
+     "r": 1,
+     "fill": "$label",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": 33.5,
+     "y": -112.1,
+     "w": 14.4,
+     "h": 39.6,
+     "r": 3,
+     "fill": "$b4",
+     "stroke_width": 1.6
+    },
+    {
+     "shape": "rect",
+     "x": 36.8,
+     "y": -104.97200000000001,
+     "w": 7.5,
+     "h": 10.296000000000001,
+     "r": 1,
+     "fill": "$label",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -46.5,
+     "y": -103.19,
+     "w": 40,
+     "h": 30.69,
+     "r": 4.91,
+     "fill": "$box"
+    },
+    {
+     "shape": "rect",
+     "x": -48.0,
+     "y": -105.19,
+     "w": 43,
+     "h": 9,
+     "r": 1.44,
+     "fill": "$box"
+    },
+    {
+     "shape": "rect",
+     "x": -33.7,
+     "y": -90.3002,
+     "w": 14.399999999999999,
+     "h": 7,
+     "r": 3,
+     "fill": "$line",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -45.5,
+     "y": -48.65,
+     "w": 42.5,
+     "h": 34.65,
+     "r": 5.54,
+     "fill": "$box"
+    },
+    {
+     "shape": "rect",
+     "x": -47.0,
+     "y": -50.65,
+     "w": 45.5,
+     "h": 9,
+     "r": 1.44,
+     "fill": "$box"
+    },
+    {
+     "shape": "rect",
+     "x": -31.9,
+     "y": -34.096999999999994,
+     "w": 15.299999999999999,
+     "h": 7,
+     "r": 3,
+     "fill": "$line",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": 3.0,
+     "y": -48.65,
+     "w": 42.5,
+     "h": 34.65,
+     "r": 5.54,
+     "fill": "$box"
+    },
+    {
+     "shape": "rect",
+     "x": 1.5,
+     "y": -50.65,
+     "w": 45.5,
+     "h": 9,
+     "r": 1.44,
+     "fill": "$box"
+    },
+    {
+     "shape": "rect",
+     "x": 16.6,
+     "y": -34.096999999999994,
+     "w": 15.299999999999999,
+     "h": 7,
+     "r": 3,
+     "fill": "$line",
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       23.5,
+       -202.5
+      ],
+      [
+       9.5,
+       -211.25
+      ],
+      [
+       14.5,
+       -218.5
+      ],
+      [
+       19.5,
+       -211.25
+      ],
+      [
+       31.5,
+       -202.5
+      ]
+     ],
+     "fill": "$leaf",
+     "smooth": true,
+     "stroke_width": 1.6
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       23.5,
+       -202.5
+      ],
+      [
+       35.5,
+       -211.25
+      ],
+      [
+       40.5,
+       -218.5
+      ],
+      [
+       45.5,
+       -211.25
+      ],
+      [
+       31.5,
+       -202.5
+      ]
+     ],
+     "fill": "$leaf",
+     "smooth": true,
+     "stroke_width": 1.6
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       23.5,
+       -202.5
+      ],
+      [
+       22.5,
+       -217.25
+      ],
+      [
+       27.5,
+       -226.5
+      ],
+      [
+       32.5,
+       -217.25
+      ],
+      [
+       31.5,
+       -202.5
+      ]
+     ],
+     "fill": "$leaf",
+     "smooth": true,
+     "stroke_width": 1.6
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       16.87,
+       -203.53
+      ],
+      [
+       18.24,
+       -205.48
+      ],
+      [
+       21.05,
+       -205.5
+      ],
+      [
+       23.86,
+       -205.5
+      ],
+      [
+       26.67,
+       -205.5
+      ],
+      [
+       29.48,
+       -205.5
+      ],
+      [
+       32.3,
+       -205.5
+      ],
+      [
+       35.11,
+       -205.5
+      ],
+      [
+       37.82,
+       -205.08
+      ],
+      [
+       37.92,
+       -202.39
+      ],
+      [
+       37.4,
+       -199.63
+      ],
+      [
+       36.88,
+       -196.86
+      ],
+      [
+       36.36,
+       -194.1
+      ],
+      [
+       35.83,
+       -191.34
+      ],
+      [
+       33.95,
+       -189.54
+      ],
+      [
+       31.14,
+       -189.5
+      ],
+      [
+       28.33,
+       -189.5
+      ],
+      [
+       25.52,
+       -189.5
+      ],
+      [
+       22.7,
+       -189.5
+      ],
+      [
+       19.98,
+       -189.95
+      ],
+      [
+       18.94,
+       -192.47
+      ],
+      [
+       18.42,
+       -195.24
+      ],
+      [
+       17.91,
+       -198.0
+      ],
+      [
+       17.39,
+       -200.77
+      ]
+     ],
+     "fill": "$b2",
+     "smooth": true,
+     "stroke_width": 1.6
+    },
+    {
+     "shape": "rect",
+     "x": -50.0,
+     "y": -189.5,
+     "w": 100,
+     "h": 9,
+     "r": 2,
+     "fill": "$wood",
+     "stroke_width": 1.6
+    },
+    {
+     "shape": "rect",
+     "x": -50.0,
+     "y": -131.0,
+     "w": 100,
+     "h": 9,
+     "r": 2,
+     "fill": "$wood",
+     "stroke_width": 1.6
+    },
+    {
+     "shape": "rect",
+     "x": -50.0,
+     "y": -72.5,
+     "w": 100,
+     "h": 9,
+     "r": 2,
+     "fill": "$wood",
+     "stroke_width": 1.6
+    }
+   ],
+   "std": "body",
+   "z": 0
+  }
+ ],
+ "units": 2,
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "rounded",
+  "id": "binder_shelf",
+  "name": "binder shelf",
+  "group": "objects",
+  "subgroup": "office",
+  "tags": [
+   "binder shelf",
+   "office shelf",
+   "shelving",
+   "binders",
+   "ring binders",
+   "archive",
+   "office",
+   "fixture"
+  ],
+  "kind": "object",
+  "template": "object_rigid",
+  "size_cm": {
+   "h": 190,
+   "w": 90,
+   "d": 36
+  },
+  "drawn": "front",
+  "main": "wood",
+  "tier": 2,
+  "aliases": [
+   "office shelf",
+   "filing shelf"
+  ]
+ },
+ "views": {
+  "front": {}
+ },
+ "description": "Rounded tall office shelf seen front-on: four open shelves with rows of coloured ring binders, two archive boxes and a small plant. Room fixture: stands on the floor against the back wall."
+}

@@ -8,7 +8,6 @@ import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.booleanOrNull
 import kotlinx.serialization.json.contentOrNull
 import kotlinx.serialization.json.intOrNull
-import java.time.OffsetDateTime
 
 /**
  * One chat-list row, read loosely from a `GET /api/sessions` item (src/chat/routes/sessions.py:352-494)
@@ -35,6 +34,8 @@ data class ChatRow(
     val running: Boolean = false,
     val waiting: Boolean = false,
     val unread: Boolean = false,
+    /** The server keeps none of its messages. */
+    val private: Boolean = false,
     /** The chat turn's status record words (`status {state, reason, label}`); null from an older server. */
     val status: dev.outis.app.feature.status.StatusBrief? = null,
 ) {
@@ -74,6 +75,7 @@ data class ChatRow(
                     else -> false
                 },
                 unread = o.b("unread"),
+                private = o.b("incognito"),
                 status = dev.outis.app.feature.status.StatusBrief.from(o["status"] as? JsonObject),
             )
         }
@@ -229,38 +231,4 @@ object ChatListLogic {
     /** Every folder name: from prefs, then the ones chats carry. */
     fun folders(rows: List<ChatRow>, folderOrder: List<String>): List<String> =
         (folderOrder + rows.mapNotNull { it.folder }.sortedWith(String.CASE_INSENSITIVE_ORDER)).distinct()
-}
-
-
-/** One row of a project's Chats tab (chat ids): lead first, its workers beneath, other chats, finished workers folded. */
-sealed interface RoleEntry {
-    data class Lead(val id: String, val status: String) : RoleEntry
-    data class Worker(val id: String, val w: LeadWorkerRow) : RoleEntry
-    data class Done(val count: Int, val open: Boolean) : RoleEntry
-    data class Member(val id: String) : RoleEntry
-}
-
-/** Role order of a project's chats. */
-object ProjectRoles {
-    private val FINISHED = setOf("done", "stopped", "failed")
-
-    /** [ids] already sorted; [showDone] = the "N done" fold is open. */
-    fun order(ids: List<String>, lead: ProjectLeadRow?, showDone: Boolean): List<RoleEntry> {
-        if (lead == null) return ids.map { RoleEntry.Member(it) }
-        val out = mutableListOf<RoleEntry>()
-        val leads = lead.leads.distinctBy { it.sessionId }
-        leads.forEach { l -> if (l.sessionId in ids) out += RoleEntry.Lead(l.sessionId, l.status) }
-        val leadIds = leads.map { it.sessionId }.toSet()
-        val active = lead.leads.filter { it.status == "active" }.map { it.runId }.toSet()
-        val workers = lead.workers.filter { it.sessionId in ids && it.sessionId !in leadIds }.distinctBy { it.sessionId }
-        val (live, done) = workers.partition { it.status !in FINISHED && (it.runId.isBlank() || it.runId in active) }
-        live.forEach { out += RoleEntry.Worker(it.sessionId, it) }
-        if (done.isNotEmpty()) {
-            out += RoleEntry.Done(done.size, showDone)
-            if (showDone) done.forEach { out += RoleEntry.Worker(it.sessionId, it) }
-        }
-        val taken = leadIds + workers.map { it.sessionId }
-        ids.filter { it !in taken }.forEach { out += RoleEntry.Member(it) }
-        return out
-    }
 }

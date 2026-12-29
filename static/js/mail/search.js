@@ -478,7 +478,7 @@ export function _renderSearchPills() {
   const folderPill = showingFolderPill
     ? `<span class="email-lib-pill email-lib-folder-pill" data-folder-pill="${esc(folder)}" title="${esc(folderLabel)}" style="display:inline-flex;align-items:center;gap:3px;padding:0 5px 0 7px;border-radius:999px;background:color-mix(in srgb, var(--accent) 14%, transparent);color:var(--accent);font-size:var(--text-xs);line-height:20px;height:20px;font-weight:600;max-width:170px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex-shrink:0;">
       <span style="overflow:hidden;text-overflow:ellipsis;">${esc(folderLabel)}</span>
-      <button type="button" class="email-lib-folder-pill-x" title="Back to Inbox" style="background:transparent;border:0;color:inherit;cursor:pointer;font-size:var(--text-sm);line-height:1;padding:0 2px;opacity:0.7;">${CLOSE_ICON}</button>
+      <button type="button" class="email-lib-folder-pill-x" title="Back to Inbox" style="background:transparent;border:0;color:inherit;cursor:pointer;font-size:var(--text-sm);line-height:1;padding:0 2px;opacity:max(0.7, var(--dim-min));">${CLOSE_ICON}</button>
     </span>`
     : '';
   const filterPillHtml = filterPills.map(p => {
@@ -486,14 +486,14 @@ export function _renderSearchPills() {
     return `<span class="email-lib-pill email-lib-filter-pill" data-email-filter-pill="${esc(p.value)}" title="${titleAttr}" style="display:inline-flex;align-items:center;gap:3px;padding:0 5px 0 7px;border-radius:999px;background:color-mix(in srgb, var(--accent) 14%, transparent);color:var(--accent);font-size:var(--text-xs);line-height:20px;height:20px;font-weight:600;max-width:170px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex-shrink:0;">
         <span class="email-lib-pill-icon" style="display:inline-flex;align-items:center;width:13px;height:13px;flex-shrink:0;">${_libFilterIconFor(`filter:${p.value}`)}</span>
         <span class="email-lib-filter-pill-label" style="overflow:hidden;text-overflow:ellipsis;">${esc(p.label)}</span>
-        <button type="button" class="email-lib-filter-pill-x" data-email-filter-pill="${esc(p.value)}" title="Remove" style="background:transparent;border:0;color:inherit;cursor:pointer;font-size:var(--text-sm);line-height:1;padding:0 2px;opacity:0.7;">${CLOSE_ICON}</button>
+        <button type="button" class="email-lib-filter-pill-x" data-email-filter-pill="${esc(p.value)}" title="Remove" style="background:transparent;border:0;color:inherit;cursor:pointer;font-size:var(--text-sm);line-height:1;padding:0 2px;opacity:max(0.7, var(--dim-min));">${CLOSE_ICON}</button>
       </span>`;
   }).join('');
   wrap.innerHTML = folderPill + filterPillHtml + pills.map((p, i) => {
     const label = p.type === 'contact' ? (p.name || p.email || '?') : (p.text || '');
     return `<span class="email-lib-pill" data-pill-idx="${i}" style="display:inline-flex;align-items:center;gap:3px;padding:0 5px 0 7px;border-radius:999px;background:color-mix(in srgb, var(--accent) 14%, transparent);color:var(--accent);font-size:var(--text-xs);line-height:20px;height:20px;font-weight:600;max-width:170px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex-shrink:0;">
       <span style="overflow:hidden;text-overflow:ellipsis;">${esc(label)}</span>
-      <button type="button" class="email-lib-pill-x" data-pill-idx="${i}" title="Remove" style="background:transparent;border:0;color:inherit;cursor:pointer;font-size:var(--text-sm);line-height:1;padding:0 2px;opacity:0.7;">${CLOSE_ICON}</button>
+      <button type="button" class="email-lib-pill-x" data-pill-idx="${i}" title="Remove" style="background:transparent;border:0;color:inherit;cursor:pointer;font-size:var(--text-sm);line-height:1;padding:0 2px;opacity:max(0.7, var(--dim-min));">${CLOSE_ICON}</button>
     </span>`;
   }).join('');
   requestAnimationFrame(() => {
@@ -679,15 +679,15 @@ function _renderSearchSuggestions(items) {
     }
     if (s.kind === 'email') {
       return `<div class="email-lib-suggest-item" data-idx="${i}" style="display:flex;align-items:center;gap:6px;padding:6px 10px;cursor:pointer;font-size:var(--text-sm);${highlight}">
-        <span style="display:inline-flex;align-items:center;width:13px;height:13px;color:var(--color-muted);opacity:0.55;flex-shrink:0;">${icon('mail', { size: 13 })}</span>
+        <span style="display:inline-flex;align-items:center;width:13px;height:13px;color:var(--color-muted);opacity:max(0.55, var(--dim-min));flex-shrink:0;">${icon('mail', { size: 13 })}</span>
         <span style="font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(s.subject)}</span>
-        ${s.from_name ? `<span style="opacity:0.55;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">— ${esc(s.from_name)}</span>` : ''}
-        ${s.date_label ? `<span style="margin-left:auto;opacity:0.48;font-size:var(--text-xs);white-space:nowrap;flex-shrink:0;">${esc(s.date_label)}</span>` : ''}
+        ${s.from_name ? `<span style="opacity:max(0.55, var(--dim-min));overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">— ${esc(s.from_name)}</span>` : ''}
+        ${s.date_label ? `<span style="margin-left:auto;opacity:max(0.48, var(--dim-min));font-size:var(--text-xs);white-space:nowrap;flex-shrink:0;">${esc(s.date_label)}</span>` : ''}
       </div>`;
     }
     return `<div class="email-lib-suggest-item" data-idx="${i}" style="display:flex;align-items:center;gap:6px;padding:6px 10px;cursor:pointer;font-size:var(--text-sm);${highlight}">
       <span style="font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(s.name || s.email)}</span>
-      ${s.name ? `<span style="opacity:0.55;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(s.email)}</span>` : ''}
+      ${s.name ? `<span style="opacity:max(0.55, var(--dim-min));overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(s.email)}</span>` : ''}
     </div>`;
   }).join('');
   menu.style.display = '';

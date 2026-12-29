@@ -1,0 +1,384 @@
+{
+ "name": "Workbench",
+ "kind": "object",
+ "colours": {
+  "wood": "#d99a55",
+  "top": "#efbd7c",
+  "dark": "#7a4c2a",
+  "vise": "#4f86c6",
+  "metal": "#b8c2cc",
+  "box": "#e8694f",
+  "tin": "#f4c84a",
+  "line": "#3a2c22"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0.0,
+    0.0
+   ],
+   "shapes": [
+    {
+     "shape": "rect",
+     "x": -83.0,
+     "y": -98,
+     "w": 166,
+     "h": 76,
+     "r": 12.16,
+     "fill": "$dark"
+    },
+    {
+     "shape": "rect",
+     "x": -80.0,
+     "y": -94.0,
+     "w": 65.03999999999999,
+     "h": 20.666666666666668,
+     "r": 3.31,
+     "fill": "$wood"
+    },
+    {
+     "shape": "rect",
+     "x": -60.480000000000004,
+     "y": -86.66666666666667,
+     "w": 26,
+     "h": 6,
+     "r": 0.96,
+     "fill": "$metal"
+    },
+    {
+     "shape": "rect",
+     "x": -80.0,
+     "y": -71.33333333333333,
+     "w": 65.03999999999999,
+     "h": 20.666666666666668,
+     "r": 3.31,
+     "fill": "$wood"
+    },
+    {
+     "shape": "rect",
+     "x": -60.480000000000004,
+     "y": -63.99999999999999,
+     "w": 26,
+     "h": 6,
+     "r": 0.96,
+     "fill": "$metal"
+    },
+    {
+     "shape": "rect",
+     "x": -80.0,
+     "y": -48.666666666666664,
+     "w": 65.03999999999999,
+     "h": 20.666666666666668,
+     "r": 3.31,
+     "fill": "$wood"
+    },
+    {
+     "shape": "rect",
+     "x": -60.480000000000004,
+     "y": -41.33333333333333,
+     "w": 26,
+     "h": 6,
+     "r": 0.96,
+     "fill": "$metal"
+    },
+    {
+     "shape": "rect",
+     "x": -6.960000000000008,
+     "y": -50.0,
+     "w": 36,
+     "h": 26,
+     "r": 4.16,
+     "fill": "$box"
+    },
+    {
+     "shape": "rect",
+     "x": 4.039999999999992,
+     "y": -43.0,
+     "w": 14,
+     "h": 6,
+     "r": 0.96,
+     "fill": "$metal"
+    },
+    {
+     "shape": "rect",
+     "x": 35.03999999999999,
+     "y": -50.0,
+     "w": 23,
+     "h": 26,
+     "r": 3.68,
+     "fill": "$metal"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       36.03999999999999,
+       -44.0
+      ],
+      [
+       57.03999999999999,
+       -44.0
+      ],
+      [
+       57.03999999999999,
+       -30.0
+      ],
+      [
+       36.03999999999999,
+       -30.0
+      ]
+     ],
+     "fill": "$tin",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -85.0,
+     "y": -24.0,
+     "w": 170,
+     "h": 11,
+     "r": 1.76,
+     "fill": "$wood"
+    },
+    {
+     "shape": "rect",
+     "x": -96.0,
+     "y": -99,
+     "w": 19,
+     "h": 99,
+     "r": 3.04,
+     "fill": "$wood"
+    },
+    {
+     "shape": "rect",
+     "x": 77.0,
+     "y": -99,
+     "w": 19,
+     "h": 99,
+     "r": 3.04,
+     "fill": "$wood"
+    },
+    {
+     "shape": "rect",
+     "x": -92.0,
+     "y": -128,
+     "w": 184,
+     "h": 25,
+     "r": 4.0,
+     "fill": "$top.light"
+    },
+    {
+     "shape": "rect",
+     "x": -100.0,
+     "y": -113,
+     "w": 200,
+     "h": 17,
+     "r": 2.72,
+     "fill": "$top"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -76.0,
+       -119.0
+      ],
+      [
+       -71.11,
+       -117.0
+      ],
+      [
+       -64.99,
+       -117.0
+      ],
+      [
+       -58.87,
+       -117.0
+      ],
+      [
+       -52.75,
+       -117.0
+      ],
+      [
+       -46.62,
+       -117.0
+      ],
+      [
+       -40.5,
+       -117.0
+      ],
+      [
+       -34.38,
+       -117.0
+      ],
+      [
+       -28.25,
+       -117.0
+      ],
+      [
+       -22.13,
+       -117.0
+      ],
+      [
+       -16.01,
+       -117.0
+      ],
+      [
+       -9.89,
+       -117.01
+      ],
+      [
+       -8.0,
+       -122.0
+      ],
+      [
+       -12.89,
+       -124.0
+      ],
+      [
+       -19.01,
+       -124.0
+      ],
+      [
+       -25.13,
+       -124.0
+      ],
+      [
+       -31.25,
+       -124.0
+      ],
+      [
+       -37.38,
+       -124.0
+      ],
+      [
+       -43.5,
+       -124.0
+      ],
+      [
+       -49.62,
+       -124.0
+      ],
+      [
+       -55.75,
+       -124.0
+      ],
+      [
+       -61.87,
+       -124.0
+      ],
+      [
+       -67.99,
+       -124.0
+      ],
+      [
+       -74.11,
+       -123.99
+      ]
+     ],
+     "fill": "$wood",
+     "smooth": true
+    },
+    {
+     "shape": "rect",
+     "x": 43.0,
+     "y": -118,
+     "w": 34,
+     "h": 7,
+     "r": 1.12,
+     "fill": "$vise.shade"
+    },
+    {
+     "shape": "rect",
+     "x": 50.0,
+     "y": -125,
+     "w": 20,
+     "h": 9,
+     "r": 1.44,
+     "fill": "$vise"
+    },
+    {
+     "shape": "rect",
+     "x": 74.0,
+     "y": -128,
+     "w": 16,
+     "h": 6,
+     "r": 0.96,
+     "fill": "$metal"
+    },
+    {
+     "shape": "rect",
+     "x": 40.0,
+     "y": -135,
+     "w": 17,
+     "h": 13,
+     "r": 2.08,
+     "fill": "$vise"
+    },
+    {
+     "shape": "rect",
+     "x": 61.0,
+     "y": -135,
+     "w": 14,
+     "h": 13,
+     "r": 2.08,
+     "fill": "$vise"
+    },
+    {
+     "shape": "rect",
+     "x": 88.0,
+     "y": -135,
+     "w": 5,
+     "h": 20,
+     "r": 0.8,
+     "fill": "$metal"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  }
+ ],
+ "units": 2,
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "rounded",
+  "id": "workbench",
+  "name": "workbench",
+  "group": "objects",
+  "subgroup": "tool",
+  "tags": [
+   "workbench",
+   "work bench",
+   "bench",
+   "vise",
+   "carpentry",
+   "workshop",
+   "garage",
+   "woodwork",
+   "fixture"
+  ],
+  "kind": "object",
+  "template": "object_rigid",
+  "size_cm": {
+   "h": 108,
+   "w": 160,
+   "d": 70
+  },
+  "drawn": "front",
+  "main": "wood",
+  "tier": 2,
+  "aliases": [
+   "work table",
+   "carpenters bench"
+  ]
+ },
+ "views": {
+  "front": {}
+ },
+ "description": "Rounded workbench seen front-on: a thick wooden top on heavy legs, three drawers on the left, a low shelf with a red box and a yellow paint tin, a blue bench vise and a wood offcut on the top. Room fixture: stands in a floor slot."
+}

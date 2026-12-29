@@ -1,0 +1,1247 @@
+{
+ "name": "Produce stand",
+ "kind": "object",
+ "colours": {
+  "wood": "#a8784e",
+  "red": "#c94a3f",
+  "green": "#4e9a58",
+  "yellow": "#e2b843",
+  "orange": "#d98243",
+  "label": "#f5f2ea",
+  "line": "#3d3a36"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0.0,
+    0.0
+   ],
+   "shapes": [
+    {
+     "shape": "rect",
+     "x": -83.0,
+     "y": -174,
+     "w": 6,
+     "h": 174,
+     "r": 0.12,
+     "fill": "$wood.shade"
+    },
+    {
+     "shape": "rect",
+     "x": 77.0,
+     "y": -174,
+     "w": 6,
+     "h": 174,
+     "r": 0.12,
+     "fill": "$wood.shade"
+    },
+    {
+     "shape": "rect",
+     "x": -83.0,
+     "y": -30,
+     "w": 166,
+     "h": 20,
+     "r": 0.4,
+     "fill": "$wood.shade"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -68.95,
+       -112.05
+      ],
+      [
+       -71.41,
+       -121.89
+      ],
+      [
+       -65.67,
+       -124.35
+      ],
+      [
+       -60.75,
+       -131.73
+      ],
+      [
+       -55.83,
+       -124.35
+      ],
+      [
+       -50.09,
+       -121.89
+      ],
+      [
+       -52.55,
+       -112.05
+      ]
+     ],
+     "fill": "$green",
+     "smooth": false,
+     "stroke_width": 1.8
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -63.75,
+       -113.69
+      ],
+      [
+       -60.75,
+       -126.81
+      ],
+      [
+       -57.75,
+       -113.69
+      ]
+     ],
+     "fill": "$green.light",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -49.7,
+       -112.05
+      ],
+      [
+       -52.16,
+       -121.89
+      ],
+      [
+       -46.42,
+       -124.35
+      ],
+      [
+       -41.5,
+       -131.73
+      ],
+      [
+       -36.58,
+       -124.35
+      ],
+      [
+       -30.84,
+       -121.89
+      ],
+      [
+       -33.3,
+       -112.05
+      ]
+     ],
+     "fill": "$green",
+     "smooth": false,
+     "stroke_width": 1.8
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -44.5,
+       -113.69
+      ],
+      [
+       -41.5,
+       -126.81
+      ],
+      [
+       -38.5,
+       -113.69
+      ]
+     ],
+     "fill": "$green.light",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -30.45,
+       -112.05
+      ],
+      [
+       -32.91,
+       -121.89
+      ],
+      [
+       -27.169999999999998,
+       -124.35
+      ],
+      [
+       -22.25,
+       -131.73
+      ],
+      [
+       -17.330000000000002,
+       -124.35
+      ],
+      [
+       -11.59,
+       -121.89
+      ],
+      [
+       -14.05,
+       -112.05
+      ]
+     ],
+     "fill": "$green",
+     "smooth": false,
+     "stroke_width": 1.8
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -25.25,
+       -113.69
+      ],
+      [
+       -22.25,
+       -126.81
+      ],
+      [
+       -19.25,
+       -113.69
+      ]
+     ],
+     "fill": "$green.light",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -78.575,
+       -102.61999999999999
+      ],
+      [
+       -81.035,
+       -112.46
+      ],
+      [
+       -75.295,
+       -114.91999999999999
+      ],
+      [
+       -70.375,
+       -122.3
+      ],
+      [
+       -65.455,
+       -114.91999999999999
+      ],
+      [
+       -59.715,
+       -112.46
+      ],
+      [
+       -62.175,
+       -102.61999999999999
+      ]
+     ],
+     "fill": "$green",
+     "smooth": false,
+     "stroke_width": 1.8
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -73.375,
+       -104.25999999999999
+      ],
+      [
+       -70.375,
+       -117.38
+      ],
+      [
+       -67.375,
+       -104.25999999999999
+      ]
+     ],
+     "fill": "$green.light",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -59.325,
+       -102.61999999999999
+      ],
+      [
+       -61.785,
+       -112.46
+      ],
+      [
+       -56.045,
+       -114.91999999999999
+      ],
+      [
+       -51.125,
+       -122.3
+      ],
+      [
+       -46.205,
+       -114.91999999999999
+      ],
+      [
+       -40.465,
+       -112.46
+      ],
+      [
+       -42.925,
+       -102.61999999999999
+      ]
+     ],
+     "fill": "$green",
+     "smooth": false,
+     "stroke_width": 1.8
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -54.125,
+       -104.25999999999999
+      ],
+      [
+       -51.125,
+       -117.38
+      ],
+      [
+       -48.125,
+       -104.25999999999999
+      ]
+     ],
+     "fill": "$green.light",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -40.075,
+       -102.61999999999999
+      ],
+      [
+       -42.535,
+       -112.46
+      ],
+      [
+       -36.795,
+       -114.91999999999999
+      ],
+      [
+       -31.875,
+       -122.3
+      ],
+      [
+       -26.955000000000002,
+       -114.91999999999999
+      ],
+      [
+       -21.215,
+       -112.46
+      ],
+      [
+       -23.675,
+       -102.61999999999999
+      ]
+     ],
+     "fill": "$green",
+     "smooth": false,
+     "stroke_width": 1.8
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -34.875,
+       -104.25999999999999
+      ],
+      [
+       -31.875,
+       -117.38
+      ],
+      [
+       -28.875,
+       -104.25999999999999
+      ]
+     ],
+     "fill": "$green.light",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -20.825,
+       -102.61999999999999
+      ],
+      [
+       -23.285,
+       -112.46
+      ],
+      [
+       -17.544999999999998,
+       -114.91999999999999
+      ],
+      [
+       -12.625,
+       -122.3
+      ],
+      [
+       -7.705000000000001,
+       -114.91999999999999
+      ],
+      [
+       -1.9649999999999999,
+       -112.46
+      ],
+      [
+       -4.425000000000001,
+       -102.61999999999999
+      ]
+     ],
+     "fill": "$green",
+     "smooth": false,
+     "stroke_width": 1.8
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -15.625,
+       -104.25999999999999
+      ],
+      [
+       -12.625,
+       -117.38
+      ],
+      [
+       -9.625,
+       -104.25999999999999
+      ]
+     ],
+     "fill": "$green.light",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -83.0,
+     "y": -110,
+     "w": 83.0,
+     "h": 26,
+     "r": 0.52,
+     "fill": "$wood"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -80.0,
+       -93
+      ],
+      [
+       -3.0,
+       -93
+      ],
+      [
+       -3.0,
+       -87
+      ],
+      [
+       -80.0,
+       -87
+      ]
+     ],
+     "fill": "$wood.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -51.5,
+     "y": -106.36,
+     "w": 20,
+     "h": 10.92,
+     "r": 1,
+     "fill": "$label",
+     "stroke": "$line",
+     "stroke_width": 1.4
+    },
+    {
+     "shape": "circle",
+     "cx": 22.25,
+     "cy": -120.25,
+     "r": 8.2,
+     "fill": "$yellow",
+     "stroke_width": 1.8
+    },
+    {
+     "shape": "circle",
+     "cx": 19.79,
+     "cy": -123.12,
+     "r": 2.296,
+     "fill": "$yellow.light",
+     "stroke": "none"
+    },
+    {
+     "shape": "circle",
+     "cx": 41.5,
+     "cy": -120.25,
+     "r": 8.2,
+     "fill": "$yellow",
+     "stroke_width": 1.8
+    },
+    {
+     "shape": "circle",
+     "cx": 39.04,
+     "cy": -123.12,
+     "r": 2.296,
+     "fill": "$yellow.light",
+     "stroke": "none"
+    },
+    {
+     "shape": "circle",
+     "cx": 60.75,
+     "cy": -120.25,
+     "r": 8.2,
+     "fill": "$yellow",
+     "stroke_width": 1.8
+    },
+    {
+     "shape": "circle",
+     "cx": 58.29,
+     "cy": -123.12,
+     "r": 2.296,
+     "fill": "$yellow.light",
+     "stroke": "none"
+    },
+    {
+     "shape": "circle",
+     "cx": 12.625,
+     "cy": -110.82,
+     "r": 8.2,
+     "fill": "$yellow",
+     "stroke_width": 1.8
+    },
+    {
+     "shape": "circle",
+     "cx": 10.165000000000001,
+     "cy": -113.69,
+     "r": 2.296,
+     "fill": "$yellow.light",
+     "stroke": "none"
+    },
+    {
+     "shape": "circle",
+     "cx": 31.875,
+     "cy": -110.82,
+     "r": 8.2,
+     "fill": "$yellow",
+     "stroke_width": 1.8
+    },
+    {
+     "shape": "circle",
+     "cx": 29.415,
+     "cy": -113.69,
+     "r": 2.296,
+     "fill": "$yellow.light",
+     "stroke": "none"
+    },
+    {
+     "shape": "circle",
+     "cx": 51.125,
+     "cy": -110.82,
+     "r": 8.2,
+     "fill": "$yellow",
+     "stroke_width": 1.8
+    },
+    {
+     "shape": "circle",
+     "cx": 48.665,
+     "cy": -113.69,
+     "r": 2.296,
+     "fill": "$yellow.light",
+     "stroke": "none"
+    },
+    {
+     "shape": "circle",
+     "cx": 70.375,
+     "cy": -110.82,
+     "r": 8.2,
+     "fill": "$yellow",
+     "stroke_width": 1.8
+    },
+    {
+     "shape": "circle",
+     "cx": 67.915,
+     "cy": -113.69,
+     "r": 2.296,
+     "fill": "$yellow.light",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": 0.0,
+     "y": -110,
+     "w": 83.0,
+     "h": 26,
+     "r": 0.52,
+     "fill": "$wood"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       3.0,
+       -93
+      ],
+      [
+       80.0,
+       -93
+      ],
+      [
+       80.0,
+       -87
+      ],
+      [
+       3.0,
+       -87
+      ]
+     ],
+     "fill": "$wood.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": 31.5,
+     "y": -106.36,
+     "w": 20,
+     "h": 10.92,
+     "r": 1,
+     "fill": "$label",
+     "stroke": "$line",
+     "stroke_width": 1.4
+    },
+    {
+     "shape": "rect",
+     "x": -87.0,
+     "y": -84,
+     "w": 174,
+     "h": 30,
+     "r": 0.6,
+     "fill": "$wood.shade"
+    },
+    {
+     "shape": "circle",
+     "cx": -67.5,
+     "cy": -66.25,
+     "r": 8.2,
+     "fill": "$red",
+     "stroke_width": 1.8
+    },
+    {
+     "shape": "circle",
+     "cx": -69.96,
+     "cy": -69.12,
+     "r": 2.296,
+     "fill": "$red.light",
+     "stroke": "none"
+    },
+    {
+     "shape": "circle",
+     "cx": -47.0,
+     "cy": -66.25,
+     "r": 8.2,
+     "fill": "$red",
+     "stroke_width": 1.8
+    },
+    {
+     "shape": "circle",
+     "cx": -49.46,
+     "cy": -69.12,
+     "r": 2.296,
+     "fill": "$red.light",
+     "stroke": "none"
+    },
+    {
+     "shape": "circle",
+     "cx": -26.5,
+     "cy": -66.25,
+     "r": 8.2,
+     "fill": "$red",
+     "stroke_width": 1.8
+    },
+    {
+     "shape": "circle",
+     "cx": -28.96,
+     "cy": -69.12,
+     "r": 2.296,
+     "fill": "$red.light",
+     "stroke": "none"
+    },
+    {
+     "shape": "circle",
+     "cx": -77.75,
+     "cy": -56.82,
+     "r": 8.2,
+     "fill": "$red",
+     "stroke_width": 1.8
+    },
+    {
+     "shape": "circle",
+     "cx": -80.21,
+     "cy": -59.69,
+     "r": 2.296,
+     "fill": "$red.light",
+     "stroke": "none"
+    },
+    {
+     "shape": "circle",
+     "cx": -57.25,
+     "cy": -56.82,
+     "r": 8.2,
+     "fill": "$red",
+     "stroke_width": 1.8
+    },
+    {
+     "shape": "circle",
+     "cx": -59.71,
+     "cy": -59.69,
+     "r": 2.296,
+     "fill": "$red.light",
+     "stroke": "none"
+    },
+    {
+     "shape": "circle",
+     "cx": -36.75,
+     "cy": -56.82,
+     "r": 8.2,
+     "fill": "$red",
+     "stroke_width": 1.8
+    },
+    {
+     "shape": "circle",
+     "cx": -39.21,
+     "cy": -59.69,
+     "r": 2.296,
+     "fill": "$red.light",
+     "stroke": "none"
+    },
+    {
+     "shape": "circle",
+     "cx": -16.25,
+     "cy": -56.82,
+     "r": 8.2,
+     "fill": "$red",
+     "stroke_width": 1.8
+    },
+    {
+     "shape": "circle",
+     "cx": -18.71,
+     "cy": -59.69,
+     "r": 2.296,
+     "fill": "$red.light",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -91.0,
+     "y": -56,
+     "w": 88.0,
+     "h": 28,
+     "r": 0.56,
+     "fill": "$wood"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -88.0,
+       -37
+      ],
+      [
+       -6.0,
+       -37
+      ],
+      [
+       -6.0,
+       -31
+      ],
+      [
+       -88.0,
+       -31
+      ]
+     ],
+     "fill": "$wood.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -57.0,
+     "y": -52.08,
+     "w": 20,
+     "h": 11.76,
+     "r": 1,
+     "fill": "$label",
+     "stroke": "$line",
+     "stroke_width": 1.4
+    },
+    {
+     "shape": "circle",
+     "cx": 26.5,
+     "cy": -66.25,
+     "r": 8.2,
+     "fill": "$orange",
+     "stroke_width": 1.8
+    },
+    {
+     "shape": "circle",
+     "cx": 24.04,
+     "cy": -69.12,
+     "r": 2.296,
+     "fill": "$orange.light",
+     "stroke": "none"
+    },
+    {
+     "shape": "circle",
+     "cx": 47.0,
+     "cy": -66.25,
+     "r": 8.2,
+     "fill": "$orange",
+     "stroke_width": 1.8
+    },
+    {
+     "shape": "circle",
+     "cx": 44.54,
+     "cy": -69.12,
+     "r": 2.296,
+     "fill": "$orange.light",
+     "stroke": "none"
+    },
+    {
+     "shape": "circle",
+     "cx": 67.5,
+     "cy": -66.25,
+     "r": 8.2,
+     "fill": "$orange",
+     "stroke_width": 1.8
+    },
+    {
+     "shape": "circle",
+     "cx": 65.04,
+     "cy": -69.12,
+     "r": 2.296,
+     "fill": "$orange.light",
+     "stroke": "none"
+    },
+    {
+     "shape": "circle",
+     "cx": 16.25,
+     "cy": -56.82,
+     "r": 8.2,
+     "fill": "$orange",
+     "stroke_width": 1.8
+    },
+    {
+     "shape": "circle",
+     "cx": 13.790000000000001,
+     "cy": -59.69,
+     "r": 2.296,
+     "fill": "$orange.light",
+     "stroke": "none"
+    },
+    {
+     "shape": "circle",
+     "cx": 36.75,
+     "cy": -56.82,
+     "r": 8.2,
+     "fill": "$orange",
+     "stroke_width": 1.8
+    },
+    {
+     "shape": "circle",
+     "cx": 34.29,
+     "cy": -59.69,
+     "r": 2.296,
+     "fill": "$orange.light",
+     "stroke": "none"
+    },
+    {
+     "shape": "circle",
+     "cx": 57.25,
+     "cy": -56.82,
+     "r": 8.2,
+     "fill": "$orange",
+     "stroke_width": 1.8
+    },
+    {
+     "shape": "circle",
+     "cx": 54.79,
+     "cy": -59.69,
+     "r": 2.296,
+     "fill": "$orange.light",
+     "stroke": "none"
+    },
+    {
+     "shape": "circle",
+     "cx": 77.75,
+     "cy": -56.82,
+     "r": 8.2,
+     "fill": "$orange",
+     "stroke_width": 1.8
+    },
+    {
+     "shape": "circle",
+     "cx": 75.29,
+     "cy": -59.69,
+     "r": 2.296,
+     "fill": "$orange.light",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": 3.0,
+     "y": -56,
+     "w": 88.0,
+     "h": 28,
+     "r": 0.56,
+     "fill": "$wood"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       6.0,
+       -37
+      ],
+      [
+       88.0,
+       -37
+      ],
+      [
+       88.0,
+       -31
+      ],
+      [
+       6.0,
+       -31
+      ]
+     ],
+     "fill": "$wood.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": 37.0,
+     "y": -52.08,
+     "w": 20,
+     "h": 11.76,
+     "r": 1,
+     "fill": "$label",
+     "stroke": "$line",
+     "stroke_width": 1.4
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -83.6,
+       -200
+      ],
+      [
+       83.6,
+       -200
+      ],
+      [
+       95.0,
+       -177
+      ],
+      [
+       91.74285714285715,
+       -171
+      ],
+      [
+       81.42857142857143,
+       -168
+      ],
+      [
+       71.11428571428571,
+       -171
+      ],
+      [
+       67.85714285714286,
+       -177
+      ],
+      [
+       64.60000000000001,
+       -171
+      ],
+      [
+       54.28571428571429,
+       -168
+      ],
+      [
+       43.971428571428575,
+       -171
+      ],
+      [
+       40.714285714285715,
+       -177
+      ],
+      [
+       37.457142857142856,
+       -171
+      ],
+      [
+       27.142857142857146,
+       -168
+      ],
+      [
+       16.82857142857143,
+       -171
+      ],
+      [
+       13.57142857142857,
+       -177
+      ],
+      [
+       10.314285714285713,
+       -171
+      ],
+      [
+       -1.7763568394002505e-15,
+       -168
+      ],
+      [
+       -10.314285714285717,
+       -171
+      ],
+      [
+       -13.57142857142857,
+       -177
+      ],
+      [
+       -16.828571428571426,
+       -171
+      ],
+      [
+       -27.14285714285714,
+       -168
+      ],
+      [
+       -37.457142857142856,
+       -171
+      ],
+      [
+       -40.71428571428572,
+       -177
+      ],
+      [
+       -43.97142857142858,
+       -171
+      ],
+      [
+       -54.28571428571429,
+       -168
+      ],
+      [
+       -64.60000000000001,
+       -171
+      ],
+      [
+       -67.85714285714286,
+       -177
+      ],
+      [
+       -71.11428571428571,
+       -171
+      ],
+      [
+       -81.42857142857143,
+       -168
+      ],
+      [
+       -91.74285714285715,
+       -171
+      ],
+      [
+       -95.0,
+       -177
+      ]
+     ],
+     "fill": "$green",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -59.714285714285715,
+       -198.5
+      ],
+      [
+       -35.82857142857143,
+       -198.5
+      ],
+      [
+       -40.714285714285715,
+       -177
+      ],
+      [
+       -43.971428571428575,
+       -171
+      ],
+      [
+       -54.28571428571429,
+       -168
+      ],
+      [
+       -64.60000000000001,
+       -171
+      ],
+      [
+       -67.85714285714286,
+       -177
+      ]
+     ],
+     "fill": "$label",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -11.942857142857141,
+       -198.5
+      ],
+      [
+       11.942857142857141,
+       -198.5
+      ],
+      [
+       13.57142857142857,
+       -177
+      ],
+      [
+       10.314285714285713,
+       -171
+      ],
+      [
+       0.0,
+       -168
+      ],
+      [
+       -10.314285714285713,
+       -171
+      ],
+      [
+       -13.57142857142857,
+       -177
+      ]
+     ],
+     "fill": "$label",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       35.828571428571436,
+       -198.5
+      ],
+      [
+       59.714285714285715,
+       -198.5
+      ],
+      [
+       67.85714285714286,
+       -177
+      ],
+      [
+       64.60000000000001,
+       -171
+      ],
+      [
+       54.28571428571429,
+       -168
+      ],
+      [
+       43.97142857142858,
+       -171
+      ],
+      [
+       40.71428571428572,
+       -177
+      ]
+     ],
+     "fill": "$label",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  }
+ ],
+ "units": 2,
+ "line": {
+  "colour": "$line",
+  "width": 2
+ },
+ "asset": {
+  "style": "professional",
+  "id": "produce_stand",
+  "name": "produce stand",
+  "group": "objects",
+  "subgroup": "household",
+  "tags": [
+   "produce stand",
+   "fruit stand",
+   "vegetables",
+   "fruit",
+   "crates",
+   "greengrocer",
+   "market stall",
+   "shop",
+   "fixture"
+  ],
+  "kind": "object",
+  "template": "object_rigid",
+  "size_cm": {
+   "h": 165,
+   "w": 150,
+   "d": 80
+  },
+  "drawn": "front",
+  "main": "wood",
+  "tier": 2,
+  "aliases": [
+   "fruit stand",
+   "fruit stall",
+   "vegetable stand"
+  ]
+ },
+ "views": {
+  "front": {}
+ },
+ "description": "Professional produce stand seen front-on: two tiers of wooden crates heaped with greens, lemons, red apples and oranges, white price cards, a green and white striped canopy on two posts. Room fixture: a floor slot."
+}

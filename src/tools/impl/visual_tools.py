@@ -463,7 +463,7 @@ async def do_find_visual(content: Any, owner: Optional[str] = None, session_id: 
         field = action
         return invalid_args(f"find_visual saves nothing; nothing ran. Save from any make tool with {field}: "
                             f'make_graphic {{"{field}": {{"name": "Brand", ...}}}} (no route = save only).')
-    if is_help_call(args) and not action:
+    if is_help_call(args):
         return help_text(FIND, args.get("about"))
     if inline_owner(args) is not None and not action:
         owner_tool = inline_owner(args)

@@ -40,12 +40,23 @@ data class Project(
     @SerialName("board_status") val boardStatus: String = "active",
     val spot: String = "",
     val category: String = "",
+    @SerialName("one_off") val oneOff: Boolean = false,
     val nav: CardNav = CardNav(),
     val chats: List<ProjectChat> = emptyList(),
     val files: List<ProjectFile> = emptyList(),
     val main: MainDoc? = null,
     val state: ProjectState? = null,
+    val progress: ProjectProgress? = null,
+    val waiting: ProjectWaiting? = null,
+    val target: String = "",
+    val picture: ProjectPicture? = null,
+    val priority: String = "none",
+    @SerialName("code_summary") val code: CardCode? = null,
 ) {
+    /** The same project as a Board card. */
+    fun card() = BoardProject(id, name, status, lastActivity, progress, waiting, priority, target, picture, code, stage = stage, boardStatus = boardStatus,
+        category = category, spot = spot, nav = nav, oneOff = oneOff)
+
     val isActive: Boolean get() = status == "active"
 }
 
@@ -93,6 +104,8 @@ data class ProjectState(
     @SerialName("log_path") val logPath: String = "",
     val hash: String? = null,
     val updated: String? = null,
+    /** One-off: goals and Log are on the project, no wiki page. */
+    val local: Boolean = false,
 )
 
 @Serializable
@@ -129,7 +142,13 @@ class ProjectsApi(private val api: OutisApi) {
     /** `GET /api/projects/{pid}` -> P + chats, files, main (src/projects/routes.py:97). */
     suspend fun get(pid: String): Project = api.get("/api/projects/$pid").decode(Project.serializer())
 
+    /** `GET /{pid}/glance`: tasks, next step, weekly bars and newest photos of the Overview top. */
+    suspend fun glance(pid: String): ProjectGlance = api.get("/api/projects/$pid/glance").decode(ProjectGlance.serializer())
+
     /** `PATCH /api/projects/{pid}` `{name?, delete_days?}`; null days = use the setting (src/projects/routes.py). */
+    /** One-off -> normal project (wiki folder made, goals and Log move there). */
+    suspend fun keep(pid: String) { api.patchJson("/api/projects/$pid", buildJsonObject { put("one_off", false) }) }
+
     suspend fun update(pid: String, name: String?, deleteDays: Int?, setDays: Boolean): Project {
         val body = buildJsonObject {
             if (name != null) put("name", name)
@@ -232,10 +251,6 @@ object ProjectLifecycle {
     /** [RelTime] of [iso]; "" when unknown. */
     fun ago(iso: String?, nowMs: Long = System.currentTimeMillis()): String =
         dev.outis.app.core.ui.RelTime.of(iso, java.time.Instant.ofEpochMilli(nowMs))
-
-    /** "Projects/Garden/Garden.md · saved 1 min ago" (projects/index.js `_renderMainDoc`). */
-    fun stateMeta(state: ProjectState?, nowMs: Long = System.currentTimeMillis()): String =
-        listOfNotNull(state?.path?.ifBlank { null }, state?.updated?.let { "saved ${ago(it, nowMs)}" }).joinToString(" · ")
 
     /** "Added 2 entries to the Log" / "Nothing new to add" (projects/index.js `_recapNow`). */
     fun recapMessage(added: Int): String = if (added > 0) "Added $added entr${if (added == 1) "y" else "ies"} to the Log" else "Nothing new to add"

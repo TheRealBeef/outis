@@ -297,6 +297,10 @@ class _AgentRunMixin:
             from src.automations.tool_families import dry_run_disabled_tools
             disabled_tools.update(dry_run_disabled_tools())
 
+        from src.automations.tool_families import automation_mcp_server_ids
+        from src.mcp_host.chat_servers import user_only_tools
+        disabled_tools.update(await asyncio.to_thread(user_only_tools, automation_mcp_server_ids(automation)))
+
         # RAG-select tools; all would hit model limits
         relevant_tools = None
         try:

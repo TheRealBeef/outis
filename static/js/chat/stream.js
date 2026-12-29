@@ -44,7 +44,6 @@ export function handleUIControl(uiData) {
     if (uiEvent === 'toggle' || uiData.ui_event === 'toggle') {
       var toggleMap = {
         web: 'web-toggle', bash: 'bash-toggle',
-        research: 'research-toggle', incognito: 'incognito-toggle',
       };
       var btnMap = {
         web: 'web-toggle-btn', bash: 'bash-toggle-btn',

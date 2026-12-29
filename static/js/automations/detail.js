@@ -5,7 +5,7 @@ import { S, nav, noModel } from './state.js';
 import { hostDotHtml } from '../models/hostStatus.js';
 import { friendlyError, renderLoading, emptyHtml, errorHtml } from '../ui/widgets/panelStates.js';
 import {
-  esc, icon, automationIcon, automationState, STATE_LABELS, triggerSentence, fmtLocalIso, relTime, fmtInZone,
+  cadenceHtml, esc, icon, automationIcon, automationState, STATE_LABELS, triggerSentence, fmtLocalIso, relTime, fmtInZone,
   usesModel, notifiesOnFinish, outputLabel, OUTPUT_HELP, parseEmailTarget, actionLabel,
   heldCallFields, eventDataNote, WEBHOOK_DATA_NOTE, eventLabel, toolLabel, healthText, categoryFor,
 } from './util.js';
@@ -332,6 +332,7 @@ function _scheduleHtml(automation) {
   const tt = automation.trigger_type || 'schedule';
   rows.push(_row('When', esc(triggerSentence(automation, S.zone))
     + (automation.timezone && automation.timezone !== S.zone && tt === 'schedule' ? ` <span class="automation-dim">(${esc(automation.timezone)})</span>` : '')));
+  if (automation.cadence) rows.push(_row('How often', cadenceHtml(automation)));
   if (tt === 'event') {
     const n = Math.max(1, automation.trigger_count || 1);
     if (automation.trigger_event !== 'event_missing') rows.push(_row('Progress', `${esc(automation.trigger_counter || 0)}/${esc(n)} <span class="automation-dim">${esc(eventLabel(automation.trigger_event))} events counted toward the next run</span>`));
@@ -999,6 +1000,8 @@ function _wire(root) {
       else if (act === 'changes-retry') _loadChanges(automation, run);
       return;
     }
+    const cadence = e.target.closest('[data-cadence]')?.dataset.cadence;
+    if (cadence && automation) { if (cadence !== automation.cadence) actions.setCadence(automation.id, cadence); return; }
     const btn = e.target.closest('[data-act]');
     if (!btn) return;
     const act = btn.dataset.act;

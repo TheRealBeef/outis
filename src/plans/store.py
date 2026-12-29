@@ -72,6 +72,9 @@ ITEM_CALLS = ("Add: {\"kind\": \"issue\", \"text\": \"...\", \"step\": 3} (kind 
               "note; step optional). Close: {\"id\": \"n3f2a\", \"resolved\": true, \"text\": \"how\"}. Correct "
               "your own: {\"id\": \"n3f2a\", \"text\": \"corrected text\"}.")
 VERIFY_NEXT_NOTE = "Every step is done; a short check turn verifies the goal next (finish your answer)."
+GOAL_NEXT_NOTE = ("Every step is done. Look at the whole result against the goal, then claim it: update_goal "
+                  "{\"claim_met\": true, \"evidence\": \"...\"}; the goal check is the one check of plan and goal. "
+                  "Something missing: reopen its step (done false) or add one.")
 VERIFYING_NOTE = ("This turn is the plan check: steps are fixed until your verdict. Report with report_plan_check: "
                   "{\"passed\": false, \"note\": \"...\", \"redo_steps\": [3]} reopens step 3 for work in this "
                   "same turn; {\"passed\": true, \"note\": \"...\"} once every point has current evidence.")
@@ -181,6 +184,15 @@ def step_line(step: dict) -> str:
     tools = f"  (tools: {', '.join(step['tools'])})" if step.get("tools") else ""
     mark = f"  {OUTSIDE_STEP_MARK}" if step.get("outside") else ""
     return f"- [{'x' if step.get('done') else ' '}] {step['text']}{tools}{mark}"
+
+
+def pinned_step(n: int, step: dict) -> str:
+    """Step ``n`` in the pinned plan: with its number, whether a helper does it, and its check."""
+    if step.get("outside"):
+        return f"- [{'x' if step.get('done') else ' '}] step {n}: {OUTSIDE_STEP_PLACEHOLDER}"
+    marks = ["helper"] if step.get("delegate") else []
+    marks += [f"check: {step['check']}"] if step.get("check") else []
+    return step_line({**step, "text": f"step {n}: {step['text']}"}) + (f"  ({'; '.join(marks)})" if marks else "")
 
 
 def parse_steps(text: str) -> List[dict]:
@@ -432,7 +444,13 @@ def _card(row) -> dict:
         "verify": loads_or(getattr(row, "verify", None), {}) or None,
         "acceptance": _acceptance(row),
         "persona": _persona_label(loads_or(getattr(row, "persona", None), None)),
+        "brief": _brief(row),
     }
+
+
+def _brief(row) -> Optional[dict]:
+    from src.plans import brief
+    return brief.view(row)
 
 
 def _persona_label(value: Any) -> Optional[dict]:
@@ -461,9 +479,46 @@ def _db():
     return SessionLocal()
 
 
+_WRITE = threading.RLock()
+
+
+class _WriteSession:
+    """A session for read, change, write of one plan: one at a time, so the main agent's tick and a helper's state on
+    another step never overwrite each other. Freed by the commit (before the note sync) or by ``close``."""
+
+    def __init__(self):
+        _WRITE.acquire()
+        self._held = True
+        try:
+            self._db = _db()
+        except BaseException:
+            self.free()
+            raise
+
+    def free(self) -> None:
+        if self._held:
+            self._held = False
+            _WRITE.release()
+
+    def close(self) -> None:
+        try:
+            self._db.close()
+        finally:
+            self.free()
+
+    def __getattr__(self, name):
+        return getattr(self._db, name)
+
+
+def _write_db():
+    return _WriteSession()
+
+
 def _commit(db, row, *, sync: bool = True) -> None:
     """Commit plan write, rewrite note. ``sync`` False: write came from note."""
     db.commit()
+    if sync and isinstance(db, _WriteSession):
+        db.free()
     if row is not None:
         try:
             from src.projects import events as project_events
@@ -702,7 +757,7 @@ def _notice(row, was_unseen: bool) -> None:
 
 def mark_user_seen(owner: Any, plan_id: str) -> Optional[dict]:
     """User viewed plan: clear unseen; returns card."""
-    db = _db()
+    db = _write_db()
     try:
         row = _row(db, owner, plan_id)
         if row is None:
@@ -716,14 +771,14 @@ def mark_user_seen(owner: Any, plan_id: str) -> Optional[dict]:
 
 def create(owner: Any, session_id: Optional[str], *, title: str, goal: str = "", steps: Any = None,
            risks: Any = None, kind: str = "plan", status: str = "proposed",
-           persona: Optional[dict] = None) -> dict:
+           persona: Optional[dict] = None, brief: Optional[dict] = None) -> dict:
     """Save plan (no chat = automation); returns card. Counts as seen. ``persona`` = checked label {id, name} of
-    the persona that carries it out."""
+    the persona that carries it out; ``brief`` = it waits for the user's Start (src/plans/brief.py)."""
     from core.database import ChatPlan
     steps = normalize_steps(steps)
     if not steps:
         raise PlanError("A plan needs at least one step.")
-    db = _db()
+    db = _write_db()
     try:
         session_id = session_id if _chat_exists(db, owner, session_id) else None
         steps = _stamp([], steps, _turn_no(db, session_id))
@@ -732,7 +787,8 @@ def create(owner: Any, session_id: Optional[str], *, title: str, goal: str = "",
                        title=_clean(title, 100) or ("Checklist" if kind == "checklist" else "Plan"),
                        goal=_clean(goal, 600), steps=json.dumps(steps),
                        risks=json.dumps(_text_list(risks)), user_seen=_snapshot(steps, []),
-                       persona=json.dumps(_persona_label(persona)) if _persona_label(persona) else None)
+                       persona=json.dumps(_persona_label(persona)) if _persona_label(persona) else None,
+                       brief=json.dumps(brief) if brief else None)
         db.add(row)
         _commit(db, row)
         return _card(row)
@@ -763,6 +819,20 @@ def for_chat(owner: Any, session_id: Optional[str]) -> List[dict]:
         db.close()
 
 
+def for_chats(owner: Any, session_ids: List[str]) -> Dict[str, List[dict]]:
+    """``for_chat`` of several chats in one query; chats without a plan are left out."""
+    from core.database import ChatPlan
+    db = _db()
+    try:
+        out: Dict[str, List[dict]] = {}
+        for r in (_query(db, owner).filter(ChatPlan.session_id.in_(session_ids))
+                  .order_by(ChatPlan.updated_at.desc(), ChatPlan.created_at.desc()).all()):
+            out.setdefault(r.session_id, []).append(_card(r))
+        return out
+    finally:
+        db.close()
+
+
 def current(owner: Any, session_id: Optional[str]) -> Optional[dict]:
     """Rail plan: active, else newest proposed, else newest done; never dropped."""
     plans = for_chat(owner, session_id)
@@ -774,7 +844,7 @@ def current(owner: Any, session_id: Optional[str]) -> Optional[dict]:
 
 
 def current_for_chats(owner: Any, session_ids: List[str]) -> Dict[str, dict]:
-    """``current`` of several chats in one query (lead steps' nested worker plans)."""
+    """``current`` of several chats in one query."""
     from core.database import ChatPlan
     sids = [s for s in dict.fromkeys(session_ids or []) if s]
     if not sids:
@@ -806,7 +876,7 @@ def active_plan(owner: Any, session_id: Optional[str]) -> Optional[dict]:
 
 def mark_seen(owner: Any, plan_id: str) -> None:
     """Agent read this version (pinned as ACTIVE PLAN)."""
-    db = _db()
+    db = _write_db()
     try:
         row = _row(db, owner, plan_id)
         if row is not None:
@@ -873,7 +943,7 @@ def _save(db, row, *, title=None, goal=None, steps=None, status=None, by: str = 
         row.steps = json.dumps(steps[:PLAN_MAX_STEPS])
         all_done = all(s["done"] for s in steps)
         if status is None and row.status == "approved" and all_done:
-            status = "verifying" if _verifies(row, by) else "done"
+            status = None if _goal_judges(row, by) else "verifying" if _verifies(row, by) else "done"
         elif status is None and row.status in ("done", "verifying") and not all_done:
             status = "approved"
     if status is not None:
@@ -934,7 +1004,7 @@ def _chat_title(db, session_id: str) -> str:
 def edit(owner: Any, plan_id: str, *, title: Any = None, goal: Any = None, steps: Any = None,
          base_version: Any = None) -> Optional[dict]:
     """User inline edit. Raises PlanConflict when stored version newer than ``base_version``."""
-    db = _db()
+    db = _write_db()
     try:
         row = _row(db, owner, plan_id)
         if row is None:
@@ -951,7 +1021,7 @@ def edit(owner: Any, plan_id: str, *, title: Any = None, goal: Any = None, steps
 
 def set_persona(owner: Any, plan_id: str, persona: Optional[dict]) -> Optional[dict]:
     """User picks the plan's persona (checked label, None = keep the chat's); proposed plans only."""
-    db = _db()
+    db = _write_db()
     try:
         row = _row(db, owner, plan_id)
         if row is None:
@@ -978,7 +1048,7 @@ def _settle_held_notice(owner: Any, plan_id: str) -> None:
 
 
 def set_status(owner: Any, plan_id: str, status: str) -> Optional[dict]:
-    db = _db()
+    db = _write_db()
     try:
         row = _row(db, owner, plan_id)
         card = _save(db, row, status=status, by="user") if row is not None else None
@@ -986,6 +1056,9 @@ def set_status(owner: Any, plan_id: str, status: str) -> Optional[dict]:
         db.close()
     if card and status != "proposed":
         _settle_held_notice(owner, plan_id)
+        if status == "dropped":
+            from src.plans import state as plan_state
+            plan_state.agent_plan_settled(card.get("session_id"), owner)
     return card
 
 
@@ -995,7 +1068,7 @@ def drop_for_chat(session_id: Optional[str], *, reason: str = "the chat was dele
     if not session_id:
         return []
     out: List[tuple] = []
-    db = _db()
+    db = _write_db()
     try:
         rows = (db.query(ChatPlan).filter(ChatPlan.session_id == str(session_id),
                                           ChatPlan.status.in_(("proposed", "approved", "verifying"))).all())
@@ -1012,11 +1085,13 @@ def drop_for_chat(session_id: Optional[str], *, reason: str = "the chat was dele
 def approve(owner: Any, plan_id: str, *, by: str = "user", reason: str = "") -> Optional[dict]:
     """Make chat's one active plan; drops other approved. ``by`` user or ``REVIEW_BY``."""
     from core.database import ChatPlan
-    db = _db()
+    db = _write_db()
     try:
         row = _row(db, owner, plan_id)
         if row is None:
             return None
+        from src.plans import brief
+        brief.on_approve(row, by)
         if row.session_id:
             for other in (_query(db, owner).filter(ChatPlan.session_id == row.session_id,
                                                    ChatPlan.status.in_(("approved", "verifying")),
@@ -1030,10 +1105,9 @@ def approve(owner: Any, plan_id: str, *, by: str = "user", reason: str = "") -> 
     if card and card.get("session_id"):
         try:
             from src.plans import state as plan_state
-            if plan_state.get(card["session_id"], owner) == "plan":
-                plan_state.set(card["session_id"], "auto", owner)
+            plan_state.agent_plan_settled(card["session_id"], owner)
         except Exception:
-            logger.debug("plan state not reset", exc_info=True)
+            logger.debug("chat type not reset", exc_info=True)
         try:
             from src.agent import autonomy
             if not autonomy.state(card["session_id"], owner)["plan_auto"]:
@@ -1041,6 +1115,45 @@ def approve(owner: Any, plan_id: str, *, by: str = "user", reason: str = "") -> 
         except Exception:
             logger.debug("plan auto-continue not turned back on", exc_info=True)
     return card
+
+
+def _goal_judges(row, by: str) -> bool:
+    """Agent finished the approved plan of a chat with an active goal: the plan stays open until the goal check, the
+    one verdict there."""
+    if by != "agent" or (row.kind or "plan") != "plan" or not row.session_id:
+        return False
+    from src.agent import goals
+    return goals.active(row.session_id) is not None
+
+
+def end_ticked(owner: Any, session_id: Optional[str]) -> None:
+    """The chat's goal ended without a verdict on it: an approved plan with every step ticked is done."""
+    plan = active_plan(owner, session_id)
+    if plan and plan.get("kind") == "plan" and plan.get("steps") and all(s.get("done") for s in plan["steps"]):
+        _end(owner, plan["id"], by="server", op="done", reason="")
+
+
+def goal_takes_check(owner: Any, session_id: Optional[str]) -> None:
+    """A goal started while the plan waits for its check turn: the goal check covers it."""
+    plan = verifying_plan(owner, session_id)
+    if plan is None:
+        return
+    db = _write_db()
+    try:
+        row = _row(db, owner, plan["id"])
+        if row is not None and row.status == "verifying":
+            row.verify = None
+            _save(db, row, status="approved", by="server", op="", notice=False)
+    finally:
+        db.close()
+
+
+def ticked_note(card: dict) -> str:
+    """What follows when the agent's write left every step ticked ('' = steps are open)."""
+    if not card.get("steps") or any(not s.get("done") for s in card["steps"]):
+        return ""
+    return {"done": "Every step is done; the plan is marked done.", "verifying": VERIFY_NEXT_NOTE,
+            "approved": GOAL_NEXT_NOTE}.get(str(card.get("status")), "")
 
 
 def _verifies(row, by: str) -> bool:
@@ -1056,13 +1169,13 @@ def verifying_plan(owner: Any, session_id: Optional[str]) -> Optional[dict]:
 
 
 def finish_verify(owner: Any, plan_id: str, *, passed: Optional[bool], note: Any = "",
-                  steps: Any = None, by: str = "agent", mark: str = "") -> Optional[dict]:
+                  steps: Any = None, by: str = "agent", mark: str = "", outside: bool = False) -> Optional[dict]:
     """End check: passed = done; failed = reopen ``steps`` (1-based; none = last); None = stopped / no verdict: the
     last step reopens too and the plan stays open (paused). A failed check never ends the plan. ``fails``
     counts failed checks in a row; ``mark`` = the work's progress mark at this verdict; a failed check with
     the same mark as the last failed one (nothing changed since) is ``stalled``: reopened, the loop pauses."""
     from src.constants import PLAN_VERIFY_NOTE_MAX
-    db = _db()
+    db = _write_db()
     try:
         row = _row(db, owner, plan_id)
         if row is None or row.status != "verifying":
@@ -1073,6 +1186,9 @@ def finish_verify(owner: Any, plan_id: str, *, passed: Optional[bool], note: Any
         info = {**(loads_or(row.verify, {}) or {}), "state": state, "note": text, "at": _now(), "by": by}
         last_mark = str(info.pop("mark", "") or "")
         info.pop("stalled", None)
+        info.pop("outside", None)
+        if outside:
+            info["outside"] = True
         if passed is not None:
             info["fails"] = int(info.get("fails") or 0) + 1 if passed is False else 0
         if passed is False:
@@ -1094,14 +1210,28 @@ def finish_verify(owner: Any, plan_id: str, *, passed: Optional[bool], note: Any
         db.close()
 
 
+def end_covered(owner: Any, plan_id: str, reason: str) -> Optional[dict]:
+    """The goal the plan served is confirmed: it ends with the steps it has."""
+    return _end(owner, plan_id, by="checker", op="goal_met", reason=reason)
+
+
+def _end(owner: Any, plan_id: str, *, by: str, op: str, reason: str) -> Optional[dict]:
+    db = _write_db()
+    try:
+        row = _row(db, owner, plan_id)
+        return _save(db, row, status="done", by=by, op=op, reason=reason) if row is not None else None
+    finally:
+        db.close()
+
+
 def hold_for_user(owner: Any, plan_id: str, reason: str) -> Optional[dict]:
     """Reviewer held plan; stays proposed with reason."""
-    db = _db()
+    db = _write_db()
     try:
         row = _row(db, owner, plan_id)
         if row is None or row.status != "proposed":
             return _card(row) if row is not None else None
-        return _save(db, row, by=REVIEW_BY, op="review_held", reason=reason or "needs your OK", notice=False)
+        return _save(db, row, by=REVIEW_BY, op="review_held", reason=reason or "needs your approval", notice=False)
     finally:
         db.close()
 
@@ -1292,7 +1422,7 @@ def resolve_change(owner: Any, plan_id: str, change_id: str, decision: str, reas
     if decision not in ("approve", "reject"):
         raise PlanError("decision must be approve or reject")
     from core.database import utcnow_naive
-    db = _db()
+    db = _write_db()
     try:
         row, change = _pending_row(db, owner, plan_id, change_id)
         if change.get("status") != "pending":
@@ -1339,7 +1469,7 @@ def _change_line(old: List[dict], new: List[dict]) -> str:
 
 def undo_change(owner: Any, plan_id: str) -> dict:
     """Undo approved change; refused after later edit or tick."""
-    db = _db()
+    db = _write_db()
     try:
         row = _row(db, owner, plan_id)
         if row is None:
@@ -1395,7 +1525,7 @@ def write_steps(owner: Any, plan_id: str, checklist: str, *, outside_content: bo
     steps = parse_steps(checklist)
     if not steps:
         raise PlanError("The step list is empty: send the steps as {\"steps\": [\"...\", \"...\"]}.")
-    db = _db()
+    db = _write_db()
     try:
         row = _row(db, owner, plan_id)
         return _agent_write(db, row, steps, outside_content=outside_content) if row is not None else (None, "")
@@ -1410,7 +1540,7 @@ def write_checklist(owner: Any, session_id: Optional[str], checklist: str, *,
     steps = parse_steps(checklist)
     if not steps:
         raise PlanError("The step list is empty: send the steps as {\"steps\": [\"...\", \"...\"]}.")
-    db = _db()
+    db = _write_db()
     try:
         if not _chat_exists(db, owner, session_id):
             return None, ""
@@ -1470,7 +1600,7 @@ def append_note(owner: Any, session_id: Optional[str], *, kind: Any, text: Any, 
     active = note_target(owner, session_id)
     if active is None:
         raise PlanError(NO_NOTE_PLAN)
-    db = _db()
+    db = _write_db()
     try:
         row = _row(db, owner, active["id"])
         notes = _notes(row)
@@ -1508,7 +1638,7 @@ def add_step_result(owner: Any, session_id: Optional[str], *, step: Any, text: A
     active = note_target(owner, session_id)
     if active is None:
         raise PlanError(NO_NOTE_PLAN)
-    db = _db()
+    db = _write_db()
     try:
         row = _row(db, owner, active["id"])
         steps = normalize_steps(loads_or(row.steps, []))
@@ -1552,7 +1682,7 @@ def add_step_result(owner: Any, session_id: Optional[str], *, step: Any, text: A
 
 def resolve_note(owner: Any, plan_id: str, note_id: str, *, done: bool = True, by: str = "agent") -> dict:
     """Resolve or reopen appended item; text unchanged."""
-    db = _db()
+    db = _write_db()
     try:
         row, notes, hit = _note_row(db, owner, plan_id, note_id)
         if hit.get("removed"):
@@ -1592,7 +1722,7 @@ def tick_step(owner: Any, session_id: Optional[str], step: Any, *, done: bool = 
     target = active_plan(owner, session_id)
     if target is None:
         raise PlanError(NO_TICK_PLAN.format(step=step))
-    db = _db()
+    db = _write_db()
     try:
         row = _row(db, owner, target["id"])
         steps = normalize_steps(loads_or(row.steps, []))
@@ -1620,7 +1750,7 @@ def edit_note(owner: Any, session_id: Optional[str], note_id: Any, text: Any, *,
     nid = plan_ref_id(note_id)
     if not nid:
         raise PlanError("A correction needs the `id` of your note, result or item (shown as id=... in the plan).")
-    db = _db()
+    db = _write_db()
     try:
         row = _row(db, owner, target["id"])
         was_unseen = _unseen(row)
@@ -1662,7 +1792,7 @@ def edit_note(owner: Any, session_id: Optional[str], note_id: Any, text: Any, *,
 
 def remove_note(owner: Any, plan_id: str, note_id: str, *, restore: bool = False) -> dict:
     """User soft-remove of item; ``restore`` = Undo."""
-    db = _db()
+    db = _write_db()
     try:
         row, notes, hit = _note_row(db, owner, plan_id, note_id)
         hit["removed"] = not restore
@@ -1724,14 +1854,16 @@ def plan_text(plan: dict) -> str:
              + ("; acceptance points only, no steps" if not plan.get("steps") else "")]
     if plan.get("goal"):
         lines.append(f"Goal: {plan['goal']}")
+    from src.plans import brief
+    lines += brief.prompt_lines(plan)
     for i, s in enumerate(plan.get("steps") or [], 1):
-        lines.append(f"- [{'x' if s.get('done') else ' '}] step {i}: {OUTSIDE_STEP_PLACEHOLDER}"
-                     if s.get("outside") else step_line(s))
+        lines.append(pinned_step(i, s))
         if s.get("result") and s.get("results") and not s.get("result_outside"):
             lines += [f"    result id={e['id']}: {_prompt_result(e['text'])}" for e in s["results"]]
         elif s.get("result"):
             lines.append("    result: in the plan items data block" if s.get("result_outside")
                          else "    result: " + _prompt_result(s["result"]))
+    lines += _reopened_line(plan)
     every = plan.get("notes") or []
     plan_notes = [n for n in every if is_plan_note(n)]
     if plan_notes:
@@ -1752,6 +1884,21 @@ def plan_text(plan: dict) -> str:
     from src.plans import acceptance
     lines += acceptance.prompt_lines(plan)
     return "\n".join(lines)[:PLAN_TEXT_MAX]
+
+
+def _reopened_line(plan: dict) -> List[str]:
+    """Why the plan check opened steps again, while one of them is open."""
+    check = plan.get("verify") or {}
+    if plan.get("status") != "approved" or check.get("state") not in ("failed", "unchecked", "stopped"):
+        return []
+    steps = plan.get("steps") or []
+    nums = [n for n in check.get("steps") or [] if 0 < n <= len(steps) and not steps[n - 1].get("done")]
+    if not nums:
+        return []
+    why = "in the check's answer in this chat" if check.get("outside") else _prompt_result(check.get("note") or "no reason given")
+    how = {"failed": "the plan check did not pass", "unchecked": "the plan check gave no verdict",
+           "stopped": "the plan check was stopped"}[check["state"]]
+    return [f"Step {', '.join(map(str, nums))} open again: {how}: {why}"]
 
 
 PROMPT_RESULT_MORE = " … (full result in the plan note)"
@@ -1783,7 +1930,7 @@ def outside_notes_message(plan: Optional[dict]) -> Optional[dict]:
 
 def set_note_id(owner: Any, plan_id: str, page_id: Optional[str]) -> None:
     """Store note id; no version bump or History row."""
-    db = _db()
+    db = _write_db()
     try:
         row = _row(db, owner, plan_id)
         if row is not None and row.note_id != page_id:
@@ -1821,7 +1968,7 @@ def edit_from_note(owner: Any, plan_id: str, *, title: Any = None, goal: Any = N
     ``risks`` replace the plan's; ``added`` (parsed Added-along-the-way lines) replace its items.
     A step present without ``(tools: ...)`` has its tools cleared.
     """
-    db = _db()
+    db = _write_db()
     try:
         row = _row(db, owner, plan_id)
         if row is None or row.status == "dropped":
@@ -1916,7 +2063,7 @@ def set_step_helper(owner: Any, plan_id: str, step: Any, helper_id: str, state: 
         n = int(step)
     except (TypeError, ValueError):
         return
-    db = _db()
+    db = _write_db()
     try:
         row = _row(db, owner, plan_id)
         if row is None:
@@ -1932,32 +2079,17 @@ def set_step_helper(owner: Any, plan_id: str, step: Any, helper_id: str, state: 
         db.close()
 
 
-def ensure_step_ids(owner: Any, plan_id: str) -> Optional[dict]:
-    """Steps written before step ids get one (no version bump, no note sync); the card."""
-    db = _db()
+def free_step(owner: Any, plan_id: str, step: int, helper_id: str) -> None:
+    """An open step its helper left for another one."""
+    db = _write_db()
     try:
         row = _row(db, owner, plan_id)
-        if row is None:
-            return None
-        steps = normalize_steps(loads_or(row.steps, []))
-        if all(x.get("id") for x in steps):
-            return _card(row)
-        for x in steps:
-            x.setdefault("id", new_step_id())
+        steps = normalize_steps(loads_or(row.steps, [])) if row is not None else []
+        if not 1 <= step <= len(steps) or (steps[step - 1].get("helper") or {}).get("id") != helper_id:
+            return
+        steps[step - 1].pop("helper")
         row.steps = json.dumps(steps)
-        _commit(db, row, sync=False)
-        return _card(row)
-    finally:
-        db.close()
-
-
-def touch(owner: Any, plan_id: str) -> None:
-    """Rewrite the plan's note and ping (a lead worker's state changed); no version bump."""
-    db = _db()
-    try:
-        row = _row(db, owner, plan_id)
-        if row is not None:
-            _commit(db, row)
+        _commit(db, row)
     finally:
         db.close()
 

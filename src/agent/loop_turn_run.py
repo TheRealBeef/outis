@@ -2,6 +2,7 @@
 
 import contextlib
 from itertools import count
+from src.agent import helper_work
 from src.agent.loop_turn_answer import answer_round
 from src.agent.loop_turn_approval import approval_record_result, approval_run_call
 from src.agent.loop_turn_checks import round_artifact_checks, round_artifact_followthrough, round_loop_guards
@@ -35,6 +36,18 @@ def _rounds(st):
         yield n
 
 
+def resume_saved_messages(st):
+    """A helper goes on from its saved messages: the prompt just built is replaced by the one it sent before."""
+    st.messages = list(st.resume_messages)
+    task = next((m for m in st.messages if (m.get("metadata") or {}).get("delegated_task")), None)
+    st._last_user_full = str(task.get("content") or "") if task else ""  # its request is already in there
+    st._initial_route_source_messages = st.messages
+    st._initial_route_request_messages = st._trim_route_request_messages(st.endpoint_url, st.model, st.messages)
+    st._last_route_request_messages = st._initial_route_request_messages
+    st._route_state["compaction_state"] = {}
+    st.run_security.observe_messages(st.messages)
+
+
 async def run_turn(st):
     """One agent turn: setup, model/tool rounds, finish. Yields SSE frames."""
     async with contextlib.aclosing(setup_denials_and_intent(st)) as _phase:
@@ -54,6 +67,9 @@ async def run_turn(st):
         async for _frame in _phase:
             yield _frame
     setup_round_flags(st)
+    st.keeper, st.helper_approval = helper_work.take(), None
+    if st.resume_messages:
+        resume_saved_messages(st)
     if st.exact_approval is not None:
         async with contextlib.aclosing(approval_run_call(st)) as _phase:
             async for _frame in _phase:
@@ -79,6 +95,11 @@ async def run_turn(st):
     st._before_held = ""
 
     for st.round_num in _rounds(st):
+        if st.keeper is not None:
+            if st.round_num > 1:
+                await st.keeper.settle(st)
+            if st.keeper.checkpoint is not None:
+                await st.keeper.checkpoint(st)
         async with contextlib.aclosing(round_start(st)) as _phase:
             async for _frame in _phase:
                 yield _frame

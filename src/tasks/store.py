@@ -36,6 +36,13 @@ def is_calendar_entry(item) -> bool:
     return bool(item.all_day) and "FREQ=YEARLY" in rule
 
 
+def is_late(item, day: date | None, today: date) -> bool:
+    """Open task whose day has passed, planned time spans included; birthdays and other yearly days are not."""
+    if day is None or day >= today:
+        return False
+    return not (item.all_day and is_calendar_entry(item))
+
+
 def day_of(moment: datetime, *, all_day: bool, tz_name: str | None, viewer_tz: tzinfo) -> date:
     """Calendar day of UTC moment: all-day by task tz, timed by viewer tz."""
     tz = _zone(tz_name, viewer_tz) if all_day else viewer_tz
@@ -297,7 +304,7 @@ def query_items(db, owner: str, view: str = "today", *, list_id: str | None = No
                 if not r.all_day and r.due_at is not None and r.due_at > r.start_at:
                     day = max(first, day_of(r.due_at - timedelta(seconds=1), all_day=False,
                                             tz_name=r.timezone, viewer_tz=viewer_tz))
-            late = day < today and not is_calendar_entry(r)
+            late = is_late(r, day, today)
             if view == "overdue":
                 if late:
                     kept.append(r)

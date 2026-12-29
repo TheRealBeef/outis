@@ -9,9 +9,22 @@ const SPIN_STATES = new Set(['preparing', 'running', 'pending']);
 const WORK_FIRST_READ_MS = 1000;
 const WORK_GIVE_UP_MS = 2 * BACKSTOP_MS;
 const ACTION_ICON = { stop: 'square', cancel: 'x', answer: 'message-square', resume: 'play', open: 'external-link', run_anyway: 'play' };
+const _FOLLOWS = new Set(['open', 'answer']);
 const CLAIM_TITLE = "The agent's own report, not counted by Outis";
 
 export function isLive(state) { return LIVE_STATES.includes(state); }
+
+/** The record waits for the user. */
+export const asksYou = (r) => r?.state === 'waiting_you' || (r?.state === 'waiting' && r?.reason === 'you');
+
+/** "2 running · 1 queued · 1 waiting for you · 1 paused" for a list of records. */
+export function countWords(rows) {
+  const n = (f) => rows.filter(f).length;
+  const you = n(asksYou), held = n(r => r.state === 'paused');
+  const queued = n(r => r.state === 'queued');
+  const on = n(r => isLive(r.state)) - you - held - queued;
+  return [on > 0 ? `${on} running` : '', queued ? `${queued} queued` : '', you ? `${you} waiting for you` : '', held ? `${held} paused` : ''].filter(Boolean).join(' · ');
+}
 
 /** Record id from a "<kind>:<id>" key. */
 function _idOf(key) { const s = String(key || ''); const i = s.indexOf(':'); return i < 0 ? s : s.slice(i + 1); }
@@ -64,9 +77,12 @@ function _stepsHtml(steps, compact) {
 }
 
 function _actionHtml(rec, compact) {
-  const a = rec?.action;
+  return [rec?.action, ...(rec?.more_actions || [])].map(a => _oneAction(rec, a, compact)).join('');
+}
+
+function _oneAction(rec, a, compact) {
   if (!a?.kind || !a.label) return '';
-  const href = a.kind === 'open' ? _safeHref(a.href || rec.href) : '';
+  const href = _FOLLOWS.has(a.kind) ? _safeHref(a.href || rec.href) : '';
   const lbl = esc(a.label);
   return `<button type="button" class="memory-toolbar-btn status-action" data-status-act="${esc(a.kind)}"${href ? ` data-href="${esc(href)}"` : ''}`
     + `${compact ? ` aria-label="${lbl}" title="${lbl}"` : ''}>${icon(ACTION_ICON[a.kind] || 'play', { size: 11 })}${compact ? '' : `<span>${lbl}</span>`}</button>`;
@@ -97,7 +113,7 @@ export function badgeHtml(rec, { dot = true, title = '' } = {}) {
     + `${title ? ` title="${esc(title)}"` : ''}>${lead}${label}</span>`;
 }
 
-/** One chip: state dot / spinner, server label, steps, elapsed, progress, the one action. */
+/** One chip: state dot / spinner, server label, steps, elapsed, progress, its actions. */
 export function chipHtml(rec, { action = true, progress = true, detail = false, compact = false } = {}) {
   if (!rec?.state) return '';
   const state = String(rec.state);
@@ -167,9 +183,9 @@ export function update(root, rec, opts = null) {
   return next;
 }
 
-/** Default action: `open` follows href; others POST /api/status/{kind}/{id}/{action}. Returns the new record or null. */
+/** Default action: `open` and `answer` follow href; others POST /api/status/{kind}/{id}/{action}. Returns the new record or null. */
 export async function runAction({ action, kind, id, href } = {}) {
-  if (action === 'open') {
+  if (_FOLLOWS.has(action)) {
     const h = _safeHref(href);
     if (h.startsWith('#')) window.location.hash = h.slice(1);
     else if (h) window.location.assign(h);
@@ -345,4 +361,4 @@ function _work(button, { sessionId = '', key = '', kind = '', slot = null, match
   return { start, stop };
 }
 
-export default { chipHtml, badgeHtml, mount, update, onAction, runAction, progressHtml, elapsedHtml, bindWork, trackWork, workStep, pickWork, isLive, LIVE_STATES };
+export default { chipHtml, badgeHtml, mount, update, onAction, runAction, progressHtml, elapsedHtml, bindWork, trackWork, workStep, pickWork, isLive, asksYou, countWords, LIVE_STATES };

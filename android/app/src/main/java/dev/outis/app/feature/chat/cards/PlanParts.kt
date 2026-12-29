@@ -92,6 +92,7 @@ fun PlanSteps(plan: JsonObject, changes: JsonObject? = null) {
     val approved = plan.s("status") == "approved"
     val openByStep = plan.a("notes").mapNotNull { it.obj() }.filter { !it.b("done") && it.s("kind") != "note" }.groupBy { it.i("step") }
     val stepOps = changes.o("steps")
+    val helpers = dev.outis.app.feature.chat.LocalChatWork.current.helpers
     val c = MaterialTheme.colorScheme
     Column(verticalArrangement = Arrangement.spacedBy(Space.xs)) {
         steps.forEachIndexed { idx, st ->
@@ -116,7 +117,7 @@ fun PlanSteps(plan: JsonObject, changes: JsonObject? = null) {
                         stepOps.s(idx.toString())?.let { add(it to BadgeTone.Accent) }
                         st.s("turn_op")?.let { add((if (it == "added") "added" else "changed") to BadgeTone.Warn) }
                         st.a("tools").mapNotNull { (it as? JsonPrimitive)?.contentOrNull }.forEach { add(it to BadgeTone.Neutral) }
-                        if (st.b("delegate") || st.o("helper") != null) add((st.o("helper").s("state")?.let { "helper · $it" } ?: "helper") to BadgeTone.Neutral)
+                        if (st.b("delegate") || st.o("helper") != null) add(((helpers[st.o("helper").s("id")] ?: st.o("helper").s("state"))?.let { "helper · ${stepHelperWord(it)}" } ?: "helper") to BadgeTone.Neutral)
                         if (st.b("outside")) add("after outside content" to BadgeTone.Warn)
                         openByStep[idx + 1]?.forEach { n -> add(PlanCalls.kindLabel(n.s("kind")) to BadgeTone.Warn) }
                     }
@@ -156,7 +157,7 @@ private val HISTORY_LABEL = mapOf(
     "tick" to "ticked steps", "add" to "added steps", "change" to "changed steps", "edit" to "edited",
     "propose" to "proposed a step change", "change_approved" to "change approved", "change_rejected" to "change rejected",
     "change_stale" to "change out of date", "change_undone" to "change undone",
-    "approved" to "approved", "done" to "done", "dropped" to "dropped", "proposed" to "proposed",
+    "approved" to "approved", "done" to "done", "goal_met" to "done: the goal is met", "dropped" to "dropped", "proposed" to "proposed",
 )
 
 fun planHistoryLine(r: JsonObject): Pair<String, String?> {
@@ -245,3 +246,5 @@ fun PlanAddedItems(plan: JsonObject, editable: Boolean, changes: JsonObject? = n
 }
 
 private val StepBox: androidx.compose.ui.graphics.vector.ImageVector get() = OutisIcons.Circle
+
+private fun stepHelperWord(state: String) = when (state) { "interrupted" -> "paused"; "waiting" -> "waiting for you"; else -> state }

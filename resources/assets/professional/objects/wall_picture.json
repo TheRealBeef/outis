@@ -1,0 +1,169 @@
+{
+ "name": "Wall picture",
+ "kind": "object",
+ "colours": {
+  "wood": "#9a6440",
+  "mat": "#f3efe6",
+  "sky": "#b5d3e2",
+  "hill": "#4f8f4b",
+  "far": "#86b07c",
+  "sun": "#e8b54a",
+  "line": "#3d2f24"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0.0,
+    0.0
+   ],
+   "shapes": [
+    {
+     "shape": "rect",
+     "x": -80.0,
+     "y": -120,
+     "w": 160,
+     "h": 120,
+     "r": 2.4,
+     "fill": "$wood"
+    },
+    {
+     "shape": "rect",
+     "x": -73.0,
+     "y": -113,
+     "w": 146,
+     "h": 106,
+     "r": 2.12,
+     "fill": "$mat"
+    },
+    {
+     "shape": "rect",
+     "x": -61.0,
+     "y": -101,
+     "w": 122,
+     "h": 82,
+     "r": 1.64,
+     "fill": "$sky"
+    },
+    {
+     "shape": "circle",
+     "cx": 29.28,
+     "cy": -76.4,
+     "r": 12.299999999999999,
+     "fill": "$sun",
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -59.5,
+       -51.800000000000004
+      ],
+      [
+       -43.92,
+       -66.56
+      ],
+      [
+       -24.4,
+       -71.48
+      ],
+      [
+       -4.8799999999999955,
+       -64.92
+      ],
+      [
+       24.39999999999999,
+       -41.96
+      ],
+      [
+       24.39999999999999,
+       -20.5
+      ],
+      [
+       -59.5,
+       -20.5
+      ]
+     ],
+     "fill": "$far",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -46.36,
+       -20.5
+      ],
+      [
+       -17.08,
+       -41.96
+      ],
+      [
+       12.200000000000003,
+       -53.440000000000005
+      ],
+      [
+       39.03999999999999,
+       -51.800000000000004
+      ],
+      [
+       59.5,
+       -43.6
+      ],
+      [
+       59.5,
+       -20.5
+      ]
+     ],
+     "fill": "$hill",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  }
+ ],
+ "units": 2,
+ "line": {
+  "colour": "$line",
+  "width": 2
+ },
+ "asset": {
+  "style": "professional",
+  "id": "wall_picture",
+  "name": "wall picture",
+  "group": "objects",
+  "subgroup": "household",
+  "tags": [
+   "wall picture",
+   "picture",
+   "painting",
+   "framed picture",
+   "landscape",
+   "decoration",
+   "fixture"
+  ],
+  "kind": "object",
+  "template": "object_rigid",
+  "size_cm": {
+   "h": 45,
+   "w": 60,
+   "d": 3
+  },
+  "drawn": "front",
+  "main": "wood",
+  "tier": 2,
+  "aliases": [
+   "painting on the wall",
+   "framed landscape"
+  ],
+  "shadow": "none"
+ },
+ "views": {
+  "front": {}
+ },
+ "description": "Professional framed picture seen front-on: a wooden frame and cream mat round a landscape of green hills under a yellow sun. Room fixture: wall and side wall slots."
+}

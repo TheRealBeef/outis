@@ -1,0 +1,344 @@
+{
+ "name": "Double bed",
+ "kind": "object",
+ "colours": {
+  "duvet": "#3d8bff",
+  "wood": "#c98a4b",
+  "linen": "#f6f1e7",
+  "line": "#4a3a2c"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0.0,
+    0.0
+   ],
+   "shapes": [
+    {
+     "shape": "rect",
+     "x": -109.0,
+     "y": -174,
+     "w": 218,
+     "h": 106,
+     "r": 6.36,
+     "fill": "$wood"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       43.599999999999994,
+       -171
+      ],
+      [
+       106.0,
+       -171
+      ],
+      [
+       106.0,
+       -108
+      ],
+      [
+       10.900000000000006,
+       -108
+      ]
+     ],
+     "fill": "$wood.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -107.0,
+       -100
+      ],
+      [
+       107.0,
+       -100
+      ],
+      [
+       105.0,
+       -118
+      ],
+      [
+       -105.0,
+       -118
+      ]
+     ],
+     "fill": "$linen.shade",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -89.6,
+       -131
+      ],
+      [
+       -82.6,
+       -138
+      ],
+      [
+       -15.799999999999997,
+       -138
+      ],
+      [
+       -8.799999999999997,
+       -131
+      ],
+      [
+       -4.799999999999997,
+       -100
+      ],
+      [
+       -93.6,
+       -100
+      ]
+     ],
+     "fill": "$linen",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -38.544,
+       -102
+      ],
+      [
+       -9.799999999999997,
+       -125
+      ],
+      [
+       -6.799999999999997,
+       -102
+      ]
+     ],
+     "fill": "$linen.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       8.799999999999997,
+       -131
+      ],
+      [
+       15.799999999999997,
+       -138
+      ],
+      [
+       82.6,
+       -138
+      ],
+      [
+       89.6,
+       -131
+      ],
+      [
+       93.6,
+       -100
+      ],
+      [
+       4.799999999999997,
+       -100
+      ]
+     ],
+     "fill": "$linen",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       59.855999999999995,
+       -102
+      ],
+      [
+       88.6,
+       -125
+      ],
+      [
+       91.6,
+       -102
+      ]
+     ],
+     "fill": "$linen.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -120.0,
+       -74
+      ],
+      [
+       120.0,
+       -74
+      ],
+      [
+       105.0,
+       -108
+      ],
+      [
+       -105.0,
+       -108
+      ]
+     ],
+     "fill": "$duvet.light",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -109.8,
+       -97.12
+      ],
+      [
+       109.8,
+       -97.12
+      ],
+      [
+       105.0,
+       -108
+      ],
+      [
+       -105.0,
+       -108
+      ]
+     ],
+     "fill": "$linen",
+     "smooth": false
+    },
+    {
+     "shape": "rect",
+     "x": -120.0,
+     "y": -76,
+     "w": 240,
+     "h": 50,
+     "r": 3.0,
+     "fill": "$duvet"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       120.0,
+       -44.55
+      ],
+      [
+       120.0,
+       -26
+      ],
+      [
+       37.68,
+       -26.0
+      ]
+     ],
+     "fill": "$duvet.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -116.0,
+     "y": -30,
+     "w": 14,
+     "h": 30,
+     "r": 0.84,
+     "fill": "$wood"
+    },
+    {
+     "shape": "rect",
+     "x": 102.0,
+     "y": -30,
+     "w": 14,
+     "h": 30,
+     "r": 0.84,
+     "fill": "$wood"
+    },
+    {
+     "shape": "rect",
+     "x": -122.0,
+     "y": -36,
+     "w": 244,
+     "h": 20.88,
+     "r": 1.25,
+     "fill": "$wood"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       122.0,
+       -22.84
+      ],
+      [
+       122.0,
+       -15.12
+      ],
+      [
+       48.35,
+       -15.12
+      ]
+     ],
+     "fill": "$wood.shade",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  }
+ ],
+ "units": 2,
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "simple",
+  "id": "double_bed",
+  "name": "double bed",
+  "group": "objects",
+  "subgroup": "household",
+  "tags": [
+   "double bed",
+   "bed",
+   "bedroom",
+   "duvet",
+   "pillows",
+   "headboard",
+   "furniture",
+   "fixture"
+  ],
+  "kind": "object",
+  "template": "object_rigid",
+  "size_cm": {
+   "h": 115,
+   "w": 160,
+   "d": 200
+  },
+  "drawn": "front",
+  "main": "duvet",
+  "tier": 2,
+  "aliases": [
+   "bed from the foot",
+   "queen bed",
+   "king bed"
+  ]
+ },
+ "views": {
+  "front": {}
+ },
+ "description": "Simple double bed seen from its foot end: a wooden headboard, two cream pillows, a blue duvet with the sheet turned back, a wooden foot rail on two legs. Room furniture: floor_back_* slots, its head against the back wall."
+}

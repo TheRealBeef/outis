@@ -1,0 +1,94 @@
+{
+ "id": "restaurant",
+ "name": "Restaurant",
+ "about": "a small restaurant dining room: the serving hatch to the kitchen over the waiter's station in the back wall, a curtained window to its left, a wine rack to its right, three tables laid for two (two on the left, one on the right) with a walking lane between them, a globe lamp in the middle, the door in the left wall, two pictures on the right wall, a menu stand by the right wall",
+ "size": "restaurant",
+ "walls": {
+  "material": "wallpaper",
+  "colour": "green"
+ },
+ "floor": {
+  "material": "boards",
+  "colour": "brown"
+ },
+ "ceiling": {
+  "colour": "white"
+ },
+ "slots": {
+  "wall_left": {
+   "item": "curtained_window",
+   "mount_cm": 118,
+   "size_cm": 130,
+   "shift_cm": [
+    -20,
+    0
+   ]
+  },
+  "wall_centre": {
+   "item": "serving_hatch"
+  },
+  "side_left": {
+   "item": "door"
+  },
+  "side_right_back": {
+   "item": "wall_picture",
+   "shift_cm": [
+    0,
+    0
+   ]
+  },
+  "side_right": {
+   "item": "framed_picture",
+   "variant": {
+    "picture": "sunset"
+   }
+  },
+  "ceiling": {
+   "item": "globe_lamp",
+   "state": "on",
+   "size_cm": 95,
+   "shift_cm": [
+    0,
+    40
+   ]
+  },
+  "floor_back_left": {
+   "item": "restaurant_table",
+   "shift_cm": [
+    85,
+    60
+   ]
+  },
+  "floor_back_centre": {
+   "item": "waiter_station"
+  },
+  "floor_back_right": {
+   "item": "wine_rack",
+   "shift_cm": [
+    -75,
+    0
+   ]
+  },
+  "floor_middle_left": {
+   "item": "restaurant_table",
+   "shift_cm": [
+    33,
+    120
+   ]
+  },
+  "floor_middle_centre": {
+   "item": "menu_stand",
+   "shift_cm": [
+    298,
+    -190
+   ]
+  },
+  "floor_middle_right": {
+   "item": "restaurant_table",
+   "shift_cm": [
+    -25,
+    60
+   ]
+  }
+ }
+}

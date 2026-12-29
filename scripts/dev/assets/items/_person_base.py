@@ -37,7 +37,9 @@ API (role builders: ``sys.path`` holds items/, then ``import _person_base as PB`
   headwear(ctx): drawings on the "headwear" part (child of head, over the hair); a "headwear" variant "none"
       (bare head) is added for it;
   prop(ctx): drawings on the "prop" part (std prop, child of hand_r, joint in the fist): held tool / object;
-      ``prop_behind`` = under the hand (the fist wraps it).
+      ``prop_behind`` = under the hand (the fist wraps it);
+  legs_under (rounded): the near leg hangs under the top's hem, else its ring is drawn over it (default: only under a
+      jacket, coat, dress or skirt; a shirt asks for it with True).
 - ``Ctx`` (what the callables get, one call per view, and per presentation for details): ``r`` (the Rig,
   current part + drawing already selected: just draw), ``pen`` (style drawing: ``pen.shape(pts, fill,
   tight=False)``, ``pen.limb``; rounded smooth, simple chamfered, professional smooth), ``style``, ``view``
@@ -45,6 +47,12 @@ API (role builders: ``sys.path`` holds items/, then ``import _person_base as PB`
   ellipse; top = cy - ry), ``torso`` (x0, x1, top, waist, hem: the drawn torso box in this view), ``hand``
   (x, y, r: the near hand's centre and size in this view), ``k`` (head scale vs the adult, for sizes),
   ``lw`` (the style's face line width).
+
+- ``creature(style, P, outfit, bare=("torso", "feet"), lean=0) -> Rig``: the bare body for a creature: every joint and
+  limb of the person, no hair / gender / beard drawings, no variants, head / eyes / mouth / jaw left empty for the
+  builder's own drawings; ``bare`` body areas ("torso", "legs", "feet") are drawn in the ``skin`` slot.
+- rounded ``P["arm_x"]``: the near shoulder's x in the side view (default 3). A raised hand clears a big face only
+  with the shoulder forward and a longer arm (``Ey`` / ``Wy`` lower): at the adult's proportions it stays at the mouth.
 
 Variants every result carries (all views, every one a real swap / colour set):
   gender person (neutral: plain) | man (squarer shoulders, straight boxy top, narrower hips, cropped hair) |
@@ -163,6 +171,13 @@ class Outfit:
     prop: Optional[Callable[["Ctx"], Any]] = None
     prop_behind: bool = False
     collar: bool = True
+    legs_under: Optional[bool] = None
+
+    def tucked(self) -> bool:
+        """rounded: the legs hang under the top's hem (None: every long top, dress and skirt)."""
+        if self.legs_under is not None:
+            return self.legs_under
+        return self.top in ("jacket", "coat", "dress") or self.bottom == "skirt"
 
     def sleeve(self, style: str) -> str:
         if self.sleeves:
@@ -1142,7 +1157,9 @@ def build_rounded(P, outfit, hair) -> Rig:
     lu, ll = P["leg"][0] / 2, P["leg"][1] / 2
     fl, fh = P["foot"]
     fxa = 27 * bw
-    for s, dx, z, sh in (("l", -4, -20, ".shade"), ("r", 3, 20, "")):
+    near_x = P.get("arm_x", 3)
+    under = {"leg_upper": 1.0, "leg_lower": 1.1, "foot": 1.2} if outfit.tucked() else {}
+    for s, dx, z, sh in (("l", -4, -20, ".shade"), ("r", near_x, 20, "")):
         fxs = -fxa if s == "r" else fxa
         r.part(f"arm_upper_{s}", [dx, S], parent="spine", std=f"arm_upper_{s}", z=z)
         r.capsule([dx, S], [dx + 1, Ey], au, au - 0.5, f"${au_fill}" + sh)
@@ -1153,25 +1170,28 @@ def build_rounded(P, outfit, hair) -> Rig:
         r.part(f"hand_{s}", [dx + 2, Wy], parent=f"arm_lower_{s}", std=f"hand_{s}", z=z + 2)
         r.circle(dx + 3, Wy + 4 * lk, 7 * lk, "$skin" + sh)
         r.draw("front").circle(fxs * 1.12, Wy + 4 * lk, 7 * lk, "$skin").draw()
-        lx = dx * 0.5
+        lx = -2.0 if s == "l" else 1.5
         lf = (-9 if s == "r" else 9) * bw
-        r.part(f"leg_upper_{s}", [lx, Hy + 4], parent="hips", std=f"leg_upper_{s}", z=z - 5)
+        r.part(f"leg_upper_{s}", [lx, Hy + 4], parent="hips", std=f"leg_upper_{s}",
+               z=under.get("leg_upper", z - 5) if s == "r" else z - 5)
         r.capsule([lx, Hy + 4], [lx, Ky], lu, lu - 0.5, f"${up_fill}" + sh)
         r.draw("front").capsule([lf, Hy + 4], [lf, Ky], lu, lu - 0.5, f"${up_fill}").draw()
-        r.part(f"leg_lower_{s}", [lx, Ky], parent=f"leg_upper_{s}", std=f"leg_lower_{s}", z=z - 4)
+        r.part(f"leg_lower_{s}", [lx, Ky], parent=f"leg_upper_{s}", std=f"leg_lower_{s}",
+               z=under.get("leg_lower", z - 4) if s == "r" else z - 4)
         r.capsule([lx, Ky], [lx, Ay], ll + 0.5, ll, f"${low_fill}" + sh)
         r.draw("front").capsule([lf, Ky], [lf, Ay], ll + 0.5, ll, f"${low_fill}").draw()
-        r.part(f"foot_{s}", [lx, Ay + 1], parent=f"leg_lower_{s}", std=f"foot_{s}", z=z - 3)
+        r.part(f"foot_{s}", [lx, Ay + 1], parent=f"leg_lower_{s}", std=f"foot_{s}",
+               z=under.get("foot", z - 3) if s == "r" else z - 3)
         r.ellipse(lx + fl * 0.5, -fh, fl, fh, "$shoe" + sh)
         r.draw("front").ellipse(lf + (-3 if s == "r" else 3) * bw, -fh, fl * 0.84, fh, "$shoe").draw()
     J = {p["id"]: p["joint"] for p in r.data["parts"]}
-    J["prop"] = [3 + 1.5, Wy + 4 * lk]
+    J["prop"] = [near_x + 1.5, Wy + 4 * lk]
     J["headwear"] = list(H(-2, -136))
 
     def ctx_of(v):
         hcx = {"side": H(4, 0)[0], "front": 0.0, "three_quarter": H(3, 0)[0]}[v]
-        hand = {"side": (6, Wy + 4 * lk), "front": (-fxa * 1.12, Wy + 4 * lk),
-                "three_quarter": (6, Wy + 4 * lk)}[v]
+        hand = {"side": (near_x + 3, Wy + 4 * lk), "front": (-fxa * 1.12, Wy + 4 * lk),
+                "three_quarter": (near_x + 3, Wy + 4 * lk)}[v]
         return Ctx(r, pen, "rounded", v, "person", P, (hcx, hcy, (28 if v == "front" else 27) * k, 27 * k),
                    (-18 * bw, 18 * bw, S - 16 * bw, Hy, Hy + max(hem_drop, 4)), (*hand, 7 * lk), k, FACE_LW["rounded"])
     extras(r, {pid: tuple(j) for pid, j in J.items()}, "rounded", P, outfit, ctx_of)
@@ -1185,8 +1205,8 @@ def build_rounded(P, outfit, hair) -> Rig:
                    f"hand_{s}": {"joint_x": round(fxa * 1.12 * kk, 2)},
                    f"leg_upper_{s}": {"joint_x": round(9 * bw * kk, 2)}, f"leg_lower_{s}": {"joint_x": round(9 * bw * kk, 2)},
                    f"foot_{s}": {"joint_x": round(9 * bw * kk, 2)}})
-    RD.views(r, "front", {"arm_upper_l": 20, "arm_lower_l": 21, "hand_l": 22, "leg_upper_l": 15, "leg_lower_l": 16,
-                          "foot_l": 17, "prop": 23}, fx)
+    far = {f"{k}_l": under[k] - 0.4 if under else z for k, z in (("leg_upper", 15), ("leg_lower", 16), ("foot", 17))}
+    RD.views(r, "front", {"arm_upper_l": 20, "arm_lower_l": 21, "hand_l": 22, **far, "prop": 23}, fx)
     RD.views(r, "three_quarter", {})
     return r
 
@@ -1199,7 +1219,7 @@ def stoop(r: Rig, P: Dict[str, Any], px: float) -> None:
         return
     H, top = P["Hy"], -P["top"]
     upper = {"spine", "neck", "head", "hair", "headwear", "jaw", "eye_r", "mouth", "brow_r", "arm_upper_l",
-             "arm_lower_l", "hand_l", "arm_upper_r", "arm_lower_r", "hand_r", "prop"}
+             "arm_lower_l", "hand_l", "arm_upper_r", "arm_lower_r", "hand_r", "prop", "ear_l", "ear_r"}
 
     def f(y, k):
         return px * k * max(0.0, min(1.0, (H - y) / (H - top)))
@@ -1237,6 +1257,31 @@ def stoop(r: Rig, P: Dict[str, Any], px: float) -> None:
                     pr["joint_x"] = round(j[0] - f(j[1], 1.0) + f(j[1], k), 2)
 
 
+BARE = {"torso": "shirt", "legs": "trousers", "feet": "shoe"}
+
+
+def creature(style: str, P: Dict[str, Any], outfit: Outfit, bare=("torso", "feet"), lean: float = 0.0) -> Rig:
+    """The person's skeleton and body for a creature that draws its own head (module docstring)."""
+    r = build_rounded(P, outfit, "bald") if style == "rounded" else build_crisp(style, P, outfit, "bald")
+    stoop(r, P, lean)
+    own = ("head", "eye_r", "mouth", "jaw")
+    r.data["parts"] = [p for p in r.data["parts"] if p["id"] != "hair"]
+    slots = {f"${BARE[b]}" for b in bare}
+    for p in r.data["parts"]:
+        if p["id"] in own:
+            p["shapes"], p["swaps"] = [], {}
+            continue
+        p["swaps"] = {k: d for k, d in (p.get("swaps") or {}).items() if k.split("@")[0] not in ("man", "woman")}
+        for d in [p] + list(p["swaps"].values()):
+            for sh in d.get("shapes") or []:
+                slot, _, tone = str(sh.get("fill") or "").partition(".")
+                if slot in slots:
+                    sh["fill"] = "$skin" + (f".{tone}" if tone else "")
+    for pose in r.data["views"].values():
+        pose.pop("hair", None)
+    return r
+
+
 YOUNG = ("baby", "child")
 
 
@@ -1269,12 +1314,14 @@ def add_variants(r: Rig, style: str, outfit: Outfit, hair: str, preset: str = "a
 
 
 def build(style: str, meta: Dict[str, Any], preset: str = "adult", outfit: Optional[Outfit] = None,
-          hair: Optional[str] = None, colours: Optional[Dict[str, str]] = None, name: Optional[str] = None) -> Rig:
-    """The person body in one style + the role's outfit + every variant + the face contract (module docstring)."""
+          hair: Optional[str] = None, colours: Optional[Dict[str, str]] = None, name: Optional[str] = None,
+          props: Optional[Dict[str, Any]] = None) -> Rig:
+    """The person body in one style + the role's outfit + every variant + the face contract (module docstring);
+    ``props`` = body measures of the preset to change (e.g. rounded ``arm_x``)."""
     import _faces
     outfit = outfit or Outfit()
     hair = hair or "short"
-    P = scaled(style, preset)
+    P = {**scaled(style, preset), **(props or {})}
     r = build_rounded(P, outfit, hair) if style == "rounded" else build_crisp(style, P, outfit, hair)
     pr = PRESETS[preset]
     if pr.get("hair"):

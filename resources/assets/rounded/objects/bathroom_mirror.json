@@ -1,0 +1,333 @@
+{
+ "name": "Bathroom mirror",
+ "kind": "object",
+ "colours": {
+  "frame": "#4fadc6",
+  "glass": "#d6eef6",
+  "streak": "#ffffff",
+  "metal": "#b8c2cc",
+  "lamp": "#fff3c4",
+  "line": "#2c3a42"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0.0,
+    0.0
+   ],
+   "shapes": [
+    {
+     "shape": "rect",
+     "x": -6,
+     "y": -147,
+     "w": 12,
+     "h": 11,
+     "r": 2,
+     "fill": "$metal"
+    },
+    {
+     "shape": "rect",
+     "x": -52.0,
+     "y": -138,
+     "w": 104,
+     "h": 128,
+     "r": 14.0,
+     "fill": "$frame"
+    },
+    {
+     "shape": "rect",
+     "x": -43.0,
+     "y": -129,
+     "w": 86,
+     "h": 110,
+     "r": 13.76,
+     "fill": "$glass"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -1.23,
+       -115.27
+      ],
+      [
+       3.89,
+       -118.0
+      ],
+      [
+       10.14,
+       -118.0
+      ],
+      [
+       13.18,
+       -114.8
+      ],
+      [
+       10.61,
+       -109.11
+      ],
+      [
+       8.04,
+       -103.41
+      ],
+      [
+       5.47,
+       -97.71
+      ],
+      [
+       2.9,
+       -92.01
+      ],
+      [
+       0.33,
+       -86.32
+      ],
+      [
+       -2.24,
+       -80.62
+      ],
+      [
+       -4.81,
+       -74.92
+      ],
+      [
+       -7.38,
+       -69.23
+      ],
+      [
+       -9.95,
+       -63.53
+      ],
+      [
+       -15.07,
+       -60.8
+      ],
+      [
+       -21.32,
+       -60.8
+      ],
+      [
+       -24.36,
+       -64.0
+      ],
+      [
+       -21.79,
+       -69.69
+      ],
+      [
+       -19.22,
+       -75.39
+      ],
+      [
+       -16.65,
+       -81.09
+      ],
+      [
+       -14.08,
+       -86.79
+      ],
+      [
+       -11.51,
+       -92.48
+      ],
+      [
+       -8.94,
+       -98.18
+      ],
+      [
+       -6.37,
+       -103.88
+      ],
+      [
+       -3.8,
+       -109.57
+      ]
+     ],
+     "fill": "$streak",
+     "smooth": true,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       21.13,
+       -115.27
+      ],
+      [
+       25.51,
+       -118.0
+      ],
+      [
+       26.6,
+       -114.06
+      ],
+      [
+       24.32,
+       -109.0
+      ],
+      [
+       22.04,
+       -103.95
+      ],
+      [
+       19.76,
+       -98.9
+      ],
+      [
+       17.49,
+       -93.85
+      ],
+      [
+       15.21,
+       -88.79
+      ],
+      [
+       12.93,
+       -83.74
+      ],
+      [
+       10.65,
+       -78.69
+      ],
+      [
+       8.37,
+       -73.64
+      ],
+      [
+       6.09,
+       -68.58
+      ],
+      [
+       3.81,
+       -63.53
+      ],
+      [
+       -0.57,
+       -60.8
+      ],
+      [
+       -1.66,
+       -64.74
+      ],
+      [
+       0.62,
+       -69.8
+      ],
+      [
+       2.9,
+       -74.85
+      ],
+      [
+       5.18,
+       -79.9
+      ],
+      [
+       7.45,
+       -84.95
+      ],
+      [
+       9.73,
+       -90.01
+      ],
+      [
+       12.01,
+       -95.06
+      ],
+      [
+       14.29,
+       -100.11
+      ],
+      [
+       16.57,
+       -105.16
+      ],
+      [
+       18.85,
+       -110.22
+      ]
+     ],
+     "fill": "$streak",
+     "smooth": true,
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -58.0,
+     "y": -10,
+     "w": 116,
+     "h": 10,
+     "r": 1.6,
+     "fill": "$frame"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  },
+  {
+   "id": "lamp",
+   "joint": [
+    0.0,
+    -145
+   ],
+   "shapes": [
+    {
+     "shape": "capsule",
+     "a": [
+      -29.46,
+      -151.5
+     ],
+     "b": [
+      29.46,
+      -151.5
+     ],
+     "r": 6.5,
+     "r2": 6.5,
+     "fill": "$lamp"
+    }
+   ],
+   "parent": "body",
+   "z": 1
+  }
+ ],
+ "units": 2,
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "rounded",
+  "id": "bathroom_mirror",
+  "name": "bathroom mirror",
+  "group": "objects",
+  "subgroup": "household",
+  "tags": [
+   "bathroom mirror",
+   "wall mirror",
+   "mirror",
+   "bathroom",
+   "light",
+   "fixture"
+  ],
+  "kind": "object",
+  "template": "object_rigid",
+  "size_cm": {
+   "h": 82,
+   "w": 60,
+   "d": 12
+  },
+  "drawn": "front",
+  "main": "frame",
+  "tier": 2,
+  "aliases": [
+   "wall mirror",
+   "washbasin mirror"
+  ],
+  "shadow": "none"
+ },
+ "views": {
+  "front": {}
+ },
+ "description": "Rounded bathroom mirror seen front-on: pale blue glass with two slanted reflections in a blue-green frame, a light bar above, a slim shelf below. Room fixture: hangs in a wall slot over a washbasin."
+}

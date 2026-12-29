@@ -1,0 +1,338 @@
+{
+ "name": "Teacher's desk",
+ "kind": "object",
+ "colours": {
+  "wood": "#8f623d",
+  "metal": "#c9d0d7",
+  "red": "#c94a3f",
+  "blue": "#3a7cc4",
+  "green": "#4e9a58",
+  "page": "#f4f2ec",
+  "stem": "#5d4a3e",
+  "line": "#33271d"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0.0,
+    0.0
+   ],
+   "shapes": [
+    {
+     "shape": "rect",
+     "x": -93.0,
+     "y": -94,
+     "w": 9,
+     "h": 94,
+     "r": 0.18,
+     "fill": "$wood"
+    },
+    {
+     "shape": "rect",
+     "x": -84.0,
+     "y": -94,
+     "w": 117,
+     "h": 56,
+     "r": 1.12,
+     "fill": "$wood.shade"
+    },
+    {
+     "shape": "rect",
+     "x": 33.0,
+     "y": -94,
+     "w": 60,
+     "h": 94,
+     "r": 1.2,
+     "fill": "$wood"
+    },
+    {
+     "shape": "rect",
+     "x": 38.0,
+     "y": -90.0,
+     "w": 50,
+     "h": 23.333333333333332,
+     "r": 0.47,
+     "fill": "$wood"
+    },
+    {
+     "shape": "rect",
+     "x": 54.0,
+     "y": -80.33333333333333,
+     "w": 18,
+     "h": 4,
+     "r": 2,
+     "fill": "$metal"
+    },
+    {
+     "shape": "rect",
+     "x": 38.0,
+     "y": -62.66666666666667,
+     "w": 50,
+     "h": 23.333333333333332,
+     "r": 0.47,
+     "fill": "$wood"
+    },
+    {
+     "shape": "rect",
+     "x": 54.0,
+     "y": -53.00000000000001,
+     "w": 18,
+     "h": 4,
+     "r": 2,
+     "fill": "$metal"
+    },
+    {
+     "shape": "rect",
+     "x": 38.0,
+     "y": -35.333333333333336,
+     "w": 50,
+     "h": 23.333333333333332,
+     "r": 0.47,
+     "fill": "$wood"
+    },
+    {
+     "shape": "rect",
+     "x": 54.0,
+     "y": -25.66666666666667,
+     "w": 18,
+     "h": 4,
+     "r": 2,
+     "fill": "$metal"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -101.0,
+       -101
+      ],
+      [
+       101.0,
+       -101
+      ],
+      [
+       90.2,
+       -119
+      ],
+      [
+       -90.2,
+       -119
+      ]
+     ],
+     "fill": "$wood",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -88.2,
+       -117.5
+      ],
+      [
+       -30.30000000000001,
+       -117.5
+      ],
+      [
+       -34.34,
+       -112.1
+      ],
+      [
+       -87.2,
+       -112.1
+      ]
+     ],
+     "fill": "$wood.light",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -77.0,
+     "y": -117.3,
+     "w": 56,
+     "h": 10,
+     "r": 0.2,
+     "fill": "$blue"
+    },
+    {
+     "shape": "rect",
+     "x": -30.0,
+     "y": -114.8,
+     "w": 9,
+     "h": 5,
+     "r": 0.1,
+     "fill": "$page"
+    },
+    {
+     "shape": "rect",
+     "x": -74.0,
+     "y": -127.3,
+     "w": 48,
+     "h": 10,
+     "r": 0.2,
+     "fill": "$red"
+    },
+    {
+     "shape": "rect",
+     "x": -35.0,
+     "y": -124.8,
+     "w": 9,
+     "h": 5,
+     "r": 0.1,
+     "fill": "$page"
+    },
+    {
+     "shape": "rect",
+     "x": -71.0,
+     "y": -137.3,
+     "w": 52,
+     "h": 10,
+     "r": 0.2,
+     "fill": "$green"
+    },
+    {
+     "shape": "rect",
+     "x": -28.0,
+     "y": -134.8,
+     "w": 9,
+     "h": 5,
+     "r": 0.1,
+     "fill": "$page"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -12,
+       -105
+      ],
+      [
+       32,
+       -105
+      ],
+      [
+       29,
+       -114
+      ],
+      [
+       -8,
+       -114
+      ]
+     ],
+     "fill": "$page",
+     "smooth": false
+    },
+    {
+     "shape": "ellipse",
+     "cx": 64.64,
+     "cy": -118.3,
+     "rx": 12.0,
+     "ry": 11.28,
+     "rotate": 0,
+     "fill": "$red"
+    },
+    {
+     "shape": "ellipse",
+     "cx": 60.14,
+     "cy": -122.3,
+     "rx": 2.6,
+     "ry": 3.6,
+     "rotate": 0,
+     "fill": "$red.light",
+     "stroke": "none"
+    },
+    {
+     "shape": "line",
+     "points": [
+      [
+       64.64,
+       -127.3
+      ],
+      [
+       66.64,
+       -136.3
+      ]
+     ],
+     "stroke": "$stem",
+     "width": 3.6,
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       66.64,
+       -131.3
+      ],
+      [
+       73.64,
+       -138.3
+      ],
+      [
+       79.64,
+       -135.3
+      ],
+      [
+       73.64,
+       -130.3
+      ]
+     ],
+     "fill": "$green",
+     "smooth": false
+    },
+    {
+     "shape": "rect",
+     "x": -101.0,
+     "y": -101,
+     "w": 202,
+     "h": 7,
+     "r": 0.14,
+     "fill": "$wood"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  }
+ ],
+ "units": 2,
+ "line": {
+  "colour": "$line",
+  "width": 2
+ },
+ "asset": {
+  "style": "professional",
+  "id": "teacher_desk",
+  "name": "teacher's desk",
+  "group": "objects",
+  "subgroup": "household",
+  "tags": [
+   "teacher's desk",
+   "desk",
+   "writing desk",
+   "classroom",
+   "school",
+   "office",
+   "furniture"
+  ],
+  "kind": "object",
+  "template": "object_rigid",
+  "size_cm": {
+   "h": 100,
+   "w": 150,
+   "d": 70
+  },
+  "drawn": "front",
+  "main": "wood",
+  "tier": 2,
+  "aliases": [
+   "teacher desk",
+   "writing desk"
+  ]
+ },
+ "views": {
+  "front": {}
+ },
+ "description": "Professional teacher's desk seen front-on: a wooden desk with a modesty panel and three drawers, on it a stack of books, a sheet of paper and a red apple. Room furniture: floor_* slots."
+}

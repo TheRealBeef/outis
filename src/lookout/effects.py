@@ -21,6 +21,7 @@ from typing import Any, Callable, Dict, Iterable, List, Optional
 
 from core.json_store import OwnerKeyedStore, register_owner_store
 from src import constants as C
+from core import private_chats
 from core.jsonutil import loads_or
 
 logger = logging.getLogger(__name__)
@@ -29,7 +30,6 @@ _POOL = ThreadPoolExecutor(max_workers=1, thread_name_prefix="lookout-effects")
 _TLOCK = threading.RLock()
 _LAST_PRUNE = [0.0]
 LIVE_HOWS = frozenset({"live", "first", "closing"})
-INCOGNITO_NAMES = ("Nobody", "Incognito")
 SETTING = "lookout_effects_compact"
 _EVENT_COUNTER = {"offered": "offered", "said": "offered", "accepted": "used", "sent": "used",
                   "told_agent": "used", "told_agent_live": "used", "sent_to_chat": "used", "ran": "used",
@@ -104,7 +104,7 @@ def record(owner: Any, session_id: str, notes: Iterable[Dict[str, Any]], *, card
         notes = [n for n in notes or () if isinstance(n, dict)]
         if not session_id or not notes:
             return
-        if chat is not None and str(getattr(chat, "name", "") or "").strip() in INCOGNITO_NAMES:
+        if private_chats.has(session_id):
             return
         at = _now()
         rnd = round if isinstance(round, int) and not isinstance(round, bool) and round > 0 else None

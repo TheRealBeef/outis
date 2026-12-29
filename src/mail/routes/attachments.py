@@ -12,7 +12,7 @@ from fastapi import Query, HTTPException, Depends, Request
 from fastapi.responses import FileResponse, Response
 from core.path_confinement import confine
 from ..route_helpers import (
-    require_owner, _q, _mail_error, _imap, _decode_header, _list_attachments_from_msg,
+    require_owner, _q, EmailNotConfiguredError, _mail_error, _imap, _decode_header, _list_attachments_from_msg,
     _is_likely_signature_image_attachment, _extract_attachment_to_disk, _extract_text,
     attachment_extract_dir, _imap_attachment_parts, _imap_attachment_to_disk, _public_attachment_meta,
     _imap_attachments_bytes, _imap_inline_image_to_disk, _write_attachment, zip_compress_type,
@@ -171,6 +171,8 @@ def register(router, ctx):
             )
         except HTTPException:
             raise
+        except EmailNotConfiguredError as e:
+            raise HTTPException(status_code=409, detail=_mail_error(e))
         except Exception as e:
             logger.error(f"Failed to download attachments zip {uid}: {e}")
             raise HTTPException(status_code=500, detail=_mail_error(e, folder))

@@ -87,7 +87,7 @@ def _find_entity(owner, name: str) -> Optional[dict]:
 
 
 def _find_doc(owner, title: str) -> Optional[dict]:
-    from core.database import Document
+    from core.database import Document, like_escape
     if not title:
         return None
     db = _session()
@@ -95,7 +95,7 @@ def _find_doc(owner, title: str) -> Optional[dict]:
         q = db.query(Document).filter(Document.archived.isnot(True))
         if owner is not None:
             q = q.filter(Document.owner == owner)
-        row = q.filter(Document.title.ilike(title)).order_by(Document.updated_at.desc()).first()
+        row = q.filter(Document.title.ilike(like_escape(title), escape="\\")).order_by(Document.updated_at.desc()).first()
         return {"id": row.id, "title": row.title} if row else None
     finally:
         db.close()

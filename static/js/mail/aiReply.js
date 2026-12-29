@@ -277,7 +277,7 @@ export function _showLibRemindSubmenu(em, parentDropdown) {
   for (const p of presets) {
     const item = document.createElement('div');
     item.className = 'dropdown-item-compact';
-    item.innerHTML = `<span>${p.label}</span><span style="margin-left:auto;opacity:0.5;font-size:calc(10px * var(--font-scale));">${p.sub}</span>`;
+    item.innerHTML = `<span>${p.label}</span><span style="margin-left:auto;opacity:max(0.5, var(--dim-min));font-size:calc(10px * var(--font-scale));">${p.sub}</span>`;
     item.addEventListener('click', async (e) => {
       e.stopPropagation();
       parentDropdown.remove();
@@ -326,7 +326,7 @@ function _promptEmailNote(em) {
   card.style.cssText = 'background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:14px;min-width:280px;max-width:min(420px, 92vw);display:flex;flex-direction:column;gap:8px;box-shadow:0 12px 32px rgba(0,0,0,0.4);';
   const subject = em.subject || '(no subject)';
   card.innerHTML = `
-    <div style="font-size:var(--text-xs);opacity:0.6;">Note about ${_esc(subject)}</div>
+    <div style="font-size:var(--text-xs);opacity:max(0.6, var(--dim-min));">Note about ${_esc(subject)}</div>
     <textarea data-note placeholder="Write your note…" rows="4" style="resize:vertical;min-height:80px;font-family:inherit;font-size:var(--text-sm);padding:7px 8px;border-radius:6px;border:1px solid var(--border);background:var(--panel);color:var(--fg);box-sizing:border-box;width:100%;"></textarea>
     <div class="email-note-actions" style="display:flex;gap:6px;justify-content:flex-end;">
       <button class="memory-toolbar-btn" data-act="cancel">${icon('x', { size: 11, attrs: 'style="vertical-align:-1px;margin-right:4px;"' })}Cancel</button>

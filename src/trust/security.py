@@ -66,7 +66,9 @@ NON_ADMIN_BLOCKED_TOOLS = BUILTIN_EMAIL_TOOLS | {
 PLAN_MODE_READONLY_TOOLS = {
     "request_tools",
     "use_tool",
+    "ask_main",
     "propose_plan",
+    "update_goal",
     "ask_user",
     "get_weather",
     "time_calc",
@@ -96,7 +98,6 @@ PLAN_MODE_READONLY_TOOLS = {
     "find_issues",
     "chat_with_model",
     "delegate_task",
-    "lead_workers",
 }
 
 
@@ -145,6 +146,9 @@ PLAN_MODE_READ_ACTION_TOOLS = frozenset({
     "install_packages",
 })
 PLAN_MODE_READ_ONLY_SUFFIX = ":plan_read_only"
+# Rides with the plan markers: the turn answers only (Ask), no plan, no drafts, shell reads only
+ASK_MARKER = "ask" + PLAN_MODE_READ_ONLY_SUFFIX
+MCP_READS_MARKER = "mcp" + PLAN_MODE_READ_ONLY_SUFFIX
 
 
 PLAN_MODE_REVIEWED_TOOLS = frozenset({"bash", "python"})
@@ -188,7 +192,10 @@ def plan_draft_write(tool_name, content, *, owner=None, session_id=None) -> bool
 
 def plan_mode_refuses_action(tool_name, content, disabled_tools, *, owner=None, session_id=None) -> bool:
     """True when plan mode limits ``tool_name`` to reads and call isn't one. With ``session_id``, wiki drafts in
-    the chat's drafts folder pass."""
+    the chat's drafts folder pass. Ask: shell runs plain lookups only."""
+    if tool_name in PLAN_MODE_REVIEWED_TOOLS and is_ask(disabled_tools):
+        from src.trust.approvals.reviewer import read_only_shell
+        return not read_only_shell(tool_name, content)
     if not isinstance(tool_name, str) or tool_name not in (READ_ACTION_GATED_TOOLS | PLAN_MODE_WRITE_MODE_TOOLS):
         return False
     if f"{tool_name}{PLAN_MODE_READ_ONLY_SUFFIX}" not in set(disabled_tools or ()):
@@ -196,7 +203,7 @@ def plan_mode_refuses_action(tool_name, content, disabled_tools, *, owner=None, 
     from src.tools.utils import invalid_args_refusal
     if invalid_args_refusal(content):
         return False
-    if session_id and plan_draft_write(tool_name, content, owner=owner, session_id=session_id):
+    if session_id and not is_ask(disabled_tools) and plan_draft_write(tool_name, content, owner=owner, session_id=session_id):
         return False
     try:
         from src.trust.capabilities import ToolEffect, capabilities_for_action
@@ -210,8 +217,13 @@ def plan_mode_refuses_action(tool_name, content, disabled_tools, *, owner=None, 
     return not (caps.known and caps.effects and not (set(caps.effects) - reads))
 
 
-def plan_mode_disabled_tools() -> Set[str]:
-    """Plan-mode denylist: known tools minus read-only set. Fails closed."""
+def is_ask(denied) -> bool:
+    """The denial set belongs to an Ask turn (or a helper / continuation of one)."""
+    return ASK_MARKER in (denied or ())
+
+
+def plan_mode_disabled_tools(*, ask: bool = False) -> Set[str]:
+    """Plan-mode denylist: known tools minus read-only set. Fails closed. ``ask``: no plan either."""
     try:
         import src.tools.impl  # noqa: F401
         from src.tools.schemas import FUNCTION_TOOL_SCHEMAS
@@ -228,7 +240,33 @@ def plan_mode_disabled_tools() -> Set[str]:
     return (((all_names | _PLAN_MODE_KNOWN_MUTATORS) - PLAN_MODE_READONLY_TOOLS - PLAN_MODE_READ_ACTION_TOOLS
              - PLAN_MODE_REVIEWED_TOOLS)
             | {f"{name}{PLAN_MODE_READ_ONLY_SUFFIX}"
-               for name in PLAN_MODE_READ_ACTION_TOOLS | PLAN_MODE_WRITE_MODE_TOOLS})
+               for name in PLAN_MODE_READ_ACTION_TOOLS | PLAN_MODE_WRITE_MODE_TOOLS}
+            | ({ASK_MARKER, "propose_plan"} if ask else set()))
+
+
+def chat_mode_disabled_tools(*, ask: bool = False) -> Set[str]:
+    """What an Ask / Plan turn of a chat refuses; MCP tools: only a trusted server's reads run."""
+    return plan_mode_disabled_tools(ask=ask) | {MCP_READS_MARKER}
+
+
+def mcp_mode_refusal(tool_name, denied, *, inherited: bool = False) -> str:
+    """Why this MCP tool must not run in Ask / Plan ("" = it may). Read from the server's data at each call."""
+    if not isinstance(tool_name, str) or not tool_name.startswith("mcp__") or MCP_READS_MARKER not in (denied or ()):
+        return ""
+    if tool_name.startswith("mcp__email__") and tool_name[len("mcp__email__"):] in PLAN_MODE_READONLY_TOOLS:
+        return ""
+    from src.mcp_host import policy
+    try:
+        why = policy.reads_only_refusal(tool_name)
+    except Exception:
+        logger.warning("MCP read-only mark of %s not read", tool_name, exc_info=True)
+        why = f"{tool_name} could not be checked"
+    if not why:
+        return ""
+    if is_ask(denied):
+        return ASK_REFUSAL.format(what=why)
+    return (f"{'Started from a Plan mode turn' if inherited else 'Plan mode'}: {why}. Put the change in "
+            f"{'your report' if inherited else 'the plan'} instead.")
 
 
 def plan_mode_markers(denied) -> Set[str]:
@@ -238,18 +276,29 @@ def plan_mode_markers(denied) -> Set[str]:
 
 def inherited_mode(denied) -> str:
     """Name of the restricted mode a denial set carries ("" = none known)."""
-    from src.constants import INHERITED_MODE_PLAN
-    return INHERITED_MODE_PLAN if plan_mode_markers(denied) else ""
+    from src.constants import INHERITED_MODE_ASK, INHERITED_MODE_PLAN
+    return INHERITED_MODE_ASK if is_ask(denied) else INHERITED_MODE_PLAN if plan_mode_markers(denied) else ""
+
+
+ASK_SHELL = "{tool} runs only plain lookups (ls, cat, head, tail, find, rg, grep, wc, stat, git status / log / diff)"
+ASK_REFUSAL = ("This chat is set to Ask: it only looks and answers, so {what}. Nothing was changed. Answer with what "
+               "you can read; if a change is needed, say what it would be and that the user can pick another type "
+               "(Auto, Plan, Goal) beside the persona.")
 
 
 def plan_mode_refusal(tool_name, *, inherited: bool, read_actions: bool = False, drafts: str = "",
-                      check: bool = False) -> str:
+                      check: bool = False, ask: bool = False) -> str:
     """model-facing Plan-mode refusal; ``inherited`` = child / continuation of a Plan-mode turn
     ``drafts`` = the chat's drafts folder (a wiki write outside it); ``check`` = the plan check turn."""
     if check:
         return (f"Plan check: {tool_name} can only be read until your verdict. If something is not done, report "
                 "report_plan_check {\"passed\": false, \"note\": \"...\", \"redo_steps\": [N]}; the tools open for them in this "
                 "same turn.")
+    if ask:
+        if tool_name in PLAN_MODE_REVIEWED_TOOLS:
+            return ASK_REFUSAL.format(what=ASK_SHELL.format(tool=tool_name))
+        return ASK_REFUSAL.format(what=f"{tool_name} can only read (list, search, view)" if read_actions or drafts
+                                  else f"{tool_name} can't be used")
     head = ("Started from a Plan mode turn: " if inherited else "Plan mode: ")
     if drafts:
         return (head + f"drafts only under {drafts}/ (write_wiki write / append / set_props there); "
@@ -269,7 +318,8 @@ def read_only_disabled_tools(read_action_tools=()) -> Set[str]:
     denied |= {f"{name}{PLAN_MODE_READ_ONLY_SUFFIX}" for name in keep}
     denied.add("ask_user")
     denied.add("propose_plan")
-    denied.update({"delegate_task", "lead_workers"})
+    denied.add("update_goal")
+    denied.add("delegate_task")
     denied.update(PLAN_MODE_REVIEWED_TOOLS)
     return denied
 

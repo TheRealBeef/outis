@@ -5,14 +5,11 @@ from __future__ import annotations
 import logging
 from typing import Optional, Tuple
 
+from src.models.context import server_root
+
 logger = logging.getLogger(__name__)
 
 PROBE_TIMEOUT = 2.5
-
-
-def _base(endpoint_url: str) -> str:
-    url = str(endpoint_url or "")
-    return url.split("/v1")[0] if "/v1" in url else url.rsplit("/", 1)[0]
 
 
 def _same(a: str, b: str) -> bool:
@@ -46,7 +43,7 @@ async def model_phase(endpoint_url: str, model: str, *, timeout: float = PROBE_T
         return _ROUTER_PHASES.get(routed, ("unknown", ""))
     headers = await asyncio.to_thread(probe_headers, endpoint_url)
     kw = {"headers": headers} if headers else {}
-    base = _base(endpoint_url)
+    base = server_root(endpoint_url)
     try:
         async with httpx.AsyncClient(timeout=timeout) as client:
             resp = await client.get(f"{base}/api/v0/models", **kw)

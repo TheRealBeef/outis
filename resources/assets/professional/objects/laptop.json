@@ -664,8 +664,19 @@
      "shapes": []
     }
    }
+  },
+  {
+   "id": "keys",
+   "joint": [
+    -3.36,
+    -31.1
+   ],
+   "shapes": [],
+   "parent": "body",
+   "z": 1
   }
  ],
+ "units": 2,
  "line": {
   "colour": "$line",
   "width": 2
@@ -717,6 +728,10 @@
    },
    "rim": {
     "swap": "side"
+   },
+   "keys": {
+    "joint_x": 0.0,
+    "joint_y": -8
    }
   }
  },
@@ -800,6 +815,5 @@
    }
   }
  },
- "description": "Professional silver laptop, three-quarter view from the front; side view; states open (screen on), off, closed (the lid folds on its hinge).",
- "units": 2
+ "description": "Professional silver laptop, three-quarter view from the front; side view; states open (screen on), off, closed (the lid folds on its hinge)."
 }

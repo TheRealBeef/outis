@@ -78,6 +78,8 @@ async def _act(request: Request, owner: str, kind: str, rid: str, action: str) -
         if not sid:
             raise _missing()
         await asyncio.to_thread(_refuse_parked, sid)
+        if action == "resume":
+            return _raise(await asyncio.to_thread(subagents.go_on, rid, owner=owner or None, by="user"))
         if action != "stop":
             raise bad
         return _raise(subagents.stop(rid, owner=owner or None, by="user"))
@@ -99,6 +101,9 @@ async def _act(request: Request, owner: str, kind: str, rid: str, action: str) -
         if not sid:
             raise _missing()
         await asyncio.to_thread(_refuse_parked, sid)
+        if action == "resume":
+            from src.agent import autonomy
+            return _raise(await asyncio.to_thread(autonomy.resume_after_restart, sid, owner))
         if action != "stop":
             raise bad
         goal = await asyncio.to_thread(goals.stop, sid, owner, by="user", reason="you stopped it")
@@ -139,8 +144,6 @@ async def _act(request: Request, owner: str, kind: str, rid: str, action: str) -
         if action != "resume":
             raise bad
         return {"resumed": app_pause.release(app_pause.MANUAL), "pause": app_pause.state()}
-    if kind == "lead_run":
-        return await _lead(owner, rid, action, bad)
     if action == "cancel":
         from src.app import status
         done = status.cancel_job(kind, rid, owner or None)
@@ -190,28 +193,6 @@ async def _automation(owner: str, rid: str, action: str, bad: HTTPException) -> 
     return {"stopped": True}
 
 
-async def _lead(owner: str, rid: str, action: str, bad: HTTPException) -> Any:
-    from core.database import LeadRun, SessionLocal
-    from src.agent import lead
-    from src.agent.autonomy import owner_clause
-
-    def _find():
-        with SessionLocal() as db:
-            row = (db.query(LeadRun.project_id)
-                   .filter(LeadRun.id == rid, owner_clause(LeadRun.owner, owner)).first())
-        return str(row[0]) if row and row[0] else None
-    pid = await asyncio.to_thread(_find)
-    if not pid:
-        raise _missing()
-    fn = {"pause": lambda: lead.user_pause(owner, rid), "resume": lambda: lead.user_resume(owner, rid, None, False),
-          "stop": lambda: lead.user_stop(owner, rid)}.get(action)
-    if fn is None:
-        raise bad
-    try:
-        return await asyncio.to_thread(fn)
-    except lead.LeadError as exc:
-        raise HTTPException(409, str(exc))
-
 
 def setup_status_routes(research_handler: Any = None) -> APIRouter:
     from src.app import status
@@ -220,10 +201,11 @@ def setup_status_routes(research_handler: Any = None) -> APIRouter:
 
     @router.get("")
     async def status_list(request: Request, all: int = 0):
-        """Owner's live records (``all=1``: plus those ended within the last hour)."""
+        """Owner's live records (``all=1``: plus those ended within the last hour) and paused chats."""
         owner = _owner(request)
         records = await asyncio.to_thread(status.for_owner, owner, live_only=not all)
-        return {"records": records, "count": status.count(records),
+        paused = await asyncio.to_thread(status.paused_chats, owner)
+        return {"records": records, "count": status.count(records), "paused_chats": paused,
                 "at": status._iso(time.time())}
 
     @router.get("/chat/{sid}")

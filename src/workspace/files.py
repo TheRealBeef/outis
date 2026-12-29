@@ -330,7 +330,7 @@ def resolve_root(owner: Optional[str], *, session_id: Optional[str] = None,
             return Root(real, "project", sid, projects.project_for_workspace(ws) or "",
                         owner=row["owner"], prefix=_prefix_of(real))
         if status:
-            raise WorkspaceError("This chat's project is archived. Restore the project first.", 409)
+            raise WorkspaceError(projects.closed_text(status), 409)
         if not trust_security.owner_is_admin_or_single_user(owner):
             raise WorkspaceError("Workspace files are admin-only.", 403)
         vetted = _vet(row["cwd"]) or default_root_path()
@@ -1748,7 +1748,7 @@ def _chat_sub_location(owner: Optional[str], session_id: str, sub: str) -> Tuple
                     owner=row["owner"], prefix=_prefix_of(real))
         return root, chat_folder(owner, root, sid, base=sub)
     if status:
-        raise WorkspaceError("This chat's project is archived. Restore the project first.", 409)
+        raise WorkspaceError(projects.closed_text(status), 409)
     root = default_root()
     if root is None:
         raise WorkspaceError("No workspace folder is set up.", 404)

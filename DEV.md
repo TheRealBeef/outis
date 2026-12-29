@@ -28,9 +28,8 @@ CHROMADB_PORT=1 ./venv/bin/python -m pytest -q -n 8 -p no:cacheprovider
 
 - The whole suite takes under 30 seconds and must stay that way.
 - `CHROMADB_PORT=1` keeps tests away from a running ChromaDB.
-- Add a test only for lost data, access rights, a race, or a serious bug that came back. Check everything else by hand.
+- About 20 tests, and it stays that way. Check a change with a throwaway script and delete it once it passes. A new test is kept only for lost data, access rights or a race that no kept test covers, and replaces a weaker one.
 - Tests must pass alone and in any order, without network.
-- After changing agent turns on purpose, run `OUTIS_UPDATE_GOLDEN=1 ./venv/bin/python -m pytest -q tests/agent/test_turn_golden_stream.py` and read the diff.
 
 CI also checks syntax:
 
@@ -61,7 +60,7 @@ GitHub builds the app image on every push to `main` and publishes it as `ghcr.io
    sudo mkdir -p /srv/outis && sudo chown $USER /srv/outis
    git clone https://github.com/TheRealBeef/outis.git /srv/outis/src
    install -m 0755 /srv/outis/src/scripts/homebox/update.sh /srv/outis/update.sh
-   OUTIS_BRANCH=main /srv/outis/update.sh
+   /srv/outis/update.sh
    ```
 2. Create the sandbox keys and folders:
    ```bash
@@ -74,7 +73,7 @@ GitHub builds the app image on every push to `main` and publishes it as `ghcr.io
 3. In Portainer, add a stack, paste `docker/portainer-stack.yml` and fill in the variables listed at its top. Delete the `wake-proxy` service if you have no machine to wake.
 4. Set up the [firewall](README.md#add-the-firewall).
 
-To update, run `OUTIS_BRANCH=main /srv/outis/update.sh`, then **Update the stack** in Portainer. The script backs up the database first. `update.sh <tag>` goes back to an older version.
+To update, run `/srv/outis/update.sh`, then **Update the stack** in Portainer. The script backs up the database first. `update.sh <tag>` goes back to an older version.
 
 ## Android APK
 
@@ -141,6 +140,7 @@ Some files are generated:
 | Environment variables | `python scripts/dev/generate_env_reference.py` |
 | Tools, settings, commands | `python scripts/dev/generate_manual.py --check` ([manual rules](scripts/dev/MANUAL.md)) |
 | Requirements | `python scripts/dev/check_locks.py --update` |
+| Private chats: a new place that writes to disk, a new table with text | `python scripts/dev/check_private_writers.py` |
 
 ## Code rules
 

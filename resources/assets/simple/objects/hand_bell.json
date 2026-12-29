@@ -1,0 +1,631 @@
+{
+ "name": "Hand bell",
+ "kind": "object",
+ "colours": {
+  "bell": "#ffd23f",
+  "lip": "#f0b040",
+  "clapper": "#c98a4b",
+  "wood": "#a8643a",
+  "sound": "#fff3dc",
+  "line": "#8a6418"
+ },
+ "parts": [
+  {
+   "id": "clapper",
+   "joint": [
+    0.0,
+    -58.934
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -5.0,
+       -58.934
+      ],
+      [
+       5.0,
+       -58.934
+      ],
+      [
+       5.0,
+       -12.934
+      ],
+      [
+       -5.0,
+       -12.934
+      ]
+     ],
+     "fill": "$clapper",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       12.934,
+       -7.577
+      ],
+      [
+       5.358,
+       0.0
+      ],
+      [
+       -5.358,
+       0.0
+      ],
+      [
+       -12.934,
+       -7.577
+      ],
+      [
+       -12.934,
+       -18.292
+      ],
+      [
+       -5.358,
+       -25.869
+      ],
+      [
+       5.358,
+       -25.869
+      ],
+      [
+       12.934,
+       -18.292
+      ]
+     ],
+     "fill": "$clapper",
+     "smooth": false
+    }
+   ],
+   "parent": "body",
+   "std": "prop",
+   "z": -1
+  },
+  {
+   "id": "body",
+   "joint": [
+    0.0,
+    -68.934
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       0.0,
+       -136.934
+      ],
+      [
+       22.0,
+       -135.934
+      ],
+      [
+       38.0,
+       -124.934
+      ],
+      [
+       45.0,
+       -106.934
+      ],
+      [
+       50.0,
+       -78.934
+      ],
+      [
+       57.0,
+       -52.934
+      ],
+      [
+       66.0,
+       -38.934
+      ],
+      [
+       76.0,
+       -29.934
+      ],
+      [
+       76.0,
+       -27.934
+      ],
+      [
+       -76.0,
+       -27.934
+      ],
+      [
+       -76.0,
+       -29.934
+      ],
+      [
+       -66.0,
+       -38.934
+      ],
+      [
+       -57.0,
+       -52.934
+      ],
+      [
+       -50.0,
+       -78.934
+      ],
+      [
+       -45.0,
+       -106.934
+      ],
+      [
+       -38.0,
+       -124.934
+      ],
+      [
+       -22.0,
+       -135.934
+      ]
+     ],
+     "fill": "$bell",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       21.94,
+       -135.934
+      ],
+      [
+       22.0,
+       -135.934
+      ],
+      [
+       38.0,
+       -124.934
+      ],
+      [
+       45.0,
+       -106.934
+      ],
+      [
+       50.0,
+       -78.934
+      ],
+      [
+       55.0,
+       -60.364
+      ],
+      [
+       60.91,
+       -46.844
+      ],
+      [
+       66.0,
+       -38.934
+      ],
+      [
+       76.0,
+       -29.934
+      ],
+      [
+       76.0,
+       -27.934
+      ],
+      [
+       69.19,
+       -27.934
+      ]
+     ],
+     "fill": "$bell.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -80.0,
+       -31.934
+      ],
+      [
+       80.0,
+       -31.934
+      ],
+      [
+       80.0,
+       -6.934
+      ],
+      [
+       -80.0,
+       -6.934
+      ]
+     ],
+     "fill": "$lip",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       76.0,
+       -31.934
+      ],
+      [
+       80.0,
+       -31.934
+      ],
+      [
+       80.0,
+       -6.934
+      ],
+      [
+       26.0,
+       -6.934
+      ]
+     ],
+     "fill": "$lip.shade",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  },
+  {
+   "id": "handle",
+   "joint": [
+    0.0,
+    -134.934
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       0.0,
+       -244.934
+      ],
+      [
+       10.0,
+       -244.934
+      ],
+      [
+       17.0,
+       -220.934
+      ],
+      [
+       17.0,
+       -188.934
+      ],
+      [
+       10.0,
+       -162.934
+      ],
+      [
+       9.0,
+       -130.934
+      ],
+      [
+       -9.0,
+       -130.934
+      ],
+      [
+       -10.0,
+       -162.934
+      ],
+      [
+       -17.0,
+       -188.934
+      ],
+      [
+       -17.0,
+       -220.934
+      ],
+      [
+       -10.0,
+       -244.934
+      ]
+     ],
+     "fill": "$wood",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       5.88,
+       -244.934
+      ],
+      [
+       10.0,
+       -244.934
+      ],
+      [
+       17.0,
+       -220.934
+      ],
+      [
+       17.0,
+       -188.934
+      ],
+      [
+       10.0,
+       -162.934
+      ],
+      [
+       9.0,
+       -130.934
+      ],
+      [
+       2.37,
+       -130.934
+      ]
+     ],
+     "fill": "$wood.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -15.0,
+       -146.934
+      ],
+      [
+       15.0,
+       -146.934
+      ],
+      [
+       15.0,
+       -130.934
+      ],
+      [
+       -15.0,
+       -130.934
+      ]
+     ],
+     "fill": "$lip",
+     "smooth": false
+    }
+   ],
+   "parent": "body",
+   "z": 1
+  },
+  {
+   "id": "grip",
+   "joint": [
+    0.0,
+    -198.934
+   ],
+   "shapes": [],
+   "parent": "handle",
+   "z": 2
+  },
+  {
+   "id": "piece_1",
+   "joint": [
+    -102.0,
+    -68.934
+   ],
+   "shapes": [],
+   "parent": "body",
+   "z": 4,
+   "swaps": {
+    "wave": {
+     "shapes": [
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -93.65,
+         -121.354
+        ],
+        [
+         -107.69,
+         -68.934
+        ],
+        [
+         -93.65,
+         -16.514
+        ],
+        [
+         -83.02,
+         -19.354
+        ],
+        [
+         -96.31,
+         -68.934
+        ],
+        [
+         -83.02,
+         -118.514
+        ]
+       ],
+       "fill": "$sound",
+       "smooth": false
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -118.66,
+         -122.954
+        ],
+        [
+         -130.63,
+         -68.934
+        ],
+        [
+         -118.66,
+         -14.914
+        ],
+        [
+         -107.92,
+         -17.294
+        ],
+        [
+         -119.37,
+         -68.934
+        ],
+        [
+         -107.92,
+         -120.574
+        ]
+       ],
+       "fill": "$sound",
+       "smooth": false
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "piece_2",
+   "joint": [
+    102.0,
+    -68.934
+   ],
+   "shapes": [],
+   "parent": "body",
+   "z": 4,
+   "swaps": {
+    "wave": {
+     "shapes": [
+      {
+       "shape": "poly",
+       "points": [
+        [
+         83.02,
+         -118.514
+        ],
+        [
+         96.31,
+         -68.934
+        ],
+        [
+         83.02,
+         -19.354
+        ],
+        [
+         93.65,
+         -16.514
+        ],
+        [
+         107.69,
+         -68.934
+        ],
+        [
+         93.65,
+         -121.354
+        ]
+       ],
+       "fill": "$sound",
+       "smooth": false
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         107.92,
+         -120.574
+        ],
+        [
+         119.37,
+         -68.934
+        ],
+        [
+         107.92,
+         -17.294
+        ],
+        [
+         118.66,
+         -14.914
+        ],
+        [
+         130.63,
+         -68.934
+        ],
+        [
+         118.66,
+         -122.954
+        ]
+       ],
+       "fill": "$sound",
+       "smooth": false
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "units": 2,
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "simple",
+  "size_cm": {
+   "h": 34.0,
+   "w": 22.1,
+   "d": 22.1
+  },
+  "id": "hand_bell",
+  "name": "hand bell",
+  "group": "objects",
+  "subgroup": "sound",
+  "tags": [
+   "hand bell",
+   "school bell",
+   "bell",
+   "ring",
+   "ringing",
+   "town crier",
+   "call",
+   "sound"
+  ],
+  "kind": "object",
+  "template": "object_rigid",
+  "drawn": "side",
+  "main": "bell",
+  "tier": 2,
+  "aliases": [
+   "school bell",
+   "dinner bell",
+   "handheld bell"
+  ],
+  "wear": {
+   "part": "hand_r",
+   "point": "centre",
+   "fit": "held",
+   "self": "grip"
+  }
+ },
+ "views": {
+  "side": {}
+ },
+ "states": {
+  "quiet": {
+   "clapper": {
+    "rotate": 0
+   },
+   "piece_1": {
+    "swap": "plain"
+   },
+   "piece_2": {
+    "swap": "plain"
+   }
+  },
+  "ringing": {
+   "clapper": {
+    "rotate": 16
+   },
+   "piece_1": {
+    "swap": "wave"
+   },
+   "piece_2": {
+    "swap": "wave"
+   }
+  }
+ },
+ "description": "Simple brass hand bell on a turned wooden handle (a school bell, 34 cm), standing on its lip. States quiet (rest) and ringing (ring lines either side, the clapper swung). Parts: handle, grip = the palm on it, clapper. Holdable: attach {\"to\": \"<person>\"} puts it in the hand (asset.wear: its drawing-less grip part on the hand_r centre, fit held (its real size against the holder's); attach keys given override it: part hand_l, fit, behind ...); front view on a front-facing person. Standalone it keeps its own drawing."
+}

@@ -1,0 +1,358 @@
+{
+ "name": "Privacy curtain",
+ "kind": "object",
+ "colours": {
+  "cloth": "#5cc470",
+  "mesh": "#def3ea",
+  "metal": "#a9b3bd",
+  "line": "#35595a"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0.0,
+    0.0
+   ],
+   "shapes": [
+    {
+     "shape": "rect",
+     "x": -77.0,
+     "y": -292,
+     "w": 9,
+     "h": 15,
+     "r": 0,
+     "fill": "$metal"
+    },
+    {
+     "shape": "rect",
+     "x": -48.0,
+     "y": -292,
+     "w": 9,
+     "h": 15,
+     "r": 0,
+     "fill": "$metal"
+    },
+    {
+     "shape": "rect",
+     "x": -19.0,
+     "y": -292,
+     "w": 9,
+     "h": 15,
+     "r": 0,
+     "fill": "$metal"
+    },
+    {
+     "shape": "rect",
+     "x": 10.0,
+     "y": -292,
+     "w": 9,
+     "h": 15,
+     "r": 0,
+     "fill": "$metal"
+    },
+    {
+     "shape": "rect",
+     "x": 39.0,
+     "y": -292,
+     "w": 9,
+     "h": 15,
+     "r": 0,
+     "fill": "$metal"
+    },
+    {
+     "shape": "rect",
+     "x": 68.0,
+     "y": -292,
+     "w": 9,
+     "h": 15,
+     "r": 0,
+     "fill": "$metal"
+    },
+    {
+     "shape": "rect",
+     "x": -95.0,
+     "y": -300,
+     "w": 190,
+     "h": 9,
+     "r": 0.54,
+     "fill": "$metal"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  },
+  {
+   "id": "cloth",
+   "joint": [
+    0.0,
+    -281.0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -87.0,
+       -281
+      ],
+      [
+       87.0,
+       -281
+      ],
+      [
+       87.0,
+       -6
+      ],
+      [
+       72.5,
+       0.0
+      ],
+      [
+       58.0,
+       -6
+      ],
+      [
+       43.5,
+       0.0
+      ],
+      [
+       29.0,
+       -6
+      ],
+      [
+       14.5,
+       0.0
+      ],
+      [
+       0.0,
+       -6
+      ],
+      [
+       -14.5,
+       0.0
+      ],
+      [
+       -29.0,
+       -6
+      ],
+      [
+       -43.5,
+       0.0
+      ],
+      [
+       -58.0,
+       -6
+      ],
+      [
+       -72.5,
+       0.0
+      ],
+      [
+       -87.0,
+       -6
+      ]
+     ],
+     "fill": "$cloth",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -72.5,
+       -237
+      ],
+      [
+       -59.5,
+       -237
+      ],
+      [
+       -59.5,
+       -8
+      ],
+      [
+       -72.5,
+       -2.5
+      ]
+     ],
+     "fill": "$cloth.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -43.5,
+       -237
+      ],
+      [
+       -30.5,
+       -237
+      ],
+      [
+       -30.5,
+       -8
+      ],
+      [
+       -43.5,
+       -2.5
+      ]
+     ],
+     "fill": "$cloth.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -14.5,
+       -237
+      ],
+      [
+       -1.5,
+       -237
+      ],
+      [
+       -1.5,
+       -8
+      ],
+      [
+       -14.5,
+       -2.5
+      ]
+     ],
+     "fill": "$cloth.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       14.5,
+       -237
+      ],
+      [
+       27.5,
+       -237
+      ],
+      [
+       27.5,
+       -8
+      ],
+      [
+       14.5,
+       -2.5
+      ]
+     ],
+     "fill": "$cloth.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       43.5,
+       -237
+      ],
+      [
+       56.5,
+       -237
+      ],
+      [
+       56.5,
+       -8
+      ],
+      [
+       43.5,
+       -2.5
+      ]
+     ],
+     "fill": "$cloth.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       72.5,
+       -237
+      ],
+      [
+       85.5,
+       -237
+      ],
+      [
+       85.5,
+       -8
+      ],
+      [
+       72.5,
+       -2.5
+      ]
+     ],
+     "fill": "$cloth.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -87.0,
+     "y": -281,
+     "w": 174,
+     "h": 44,
+     "r": 2.64,
+     "fill": "$mesh"
+    }
+   ],
+   "parent": "body",
+   "z": 1
+  }
+ ],
+ "units": 2,
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "simple",
+  "id": "privacy_curtain",
+  "name": "privacy curtain",
+  "group": "objects",
+  "subgroup": "medical",
+  "tags": [
+   "privacy curtain",
+   "cubicle curtain",
+   "curtain",
+   "hospital",
+   "ward",
+   "screen",
+   "medical",
+   "fixture"
+  ],
+  "kind": "object",
+  "template": "object_rigid",
+  "size_cm": {
+   "h": 205,
+   "w": 132,
+   "d": 12
+  },
+  "drawn": "front",
+  "main": "cloth",
+  "tier": 2,
+  "aliases": [
+   "cubicle curtain",
+   "ward curtain",
+   "hospital curtain"
+  ]
+ },
+ "views": {
+  "front": {}
+ },
+ "description": "Simple privacy curtain seen front-on: a pleated green ward curtain with a pale mesh strip at its top, hanging from a steel track. Room fixture: hangs on a wall beside a bed."
+}

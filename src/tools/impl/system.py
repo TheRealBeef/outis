@@ -2504,7 +2504,8 @@ async def _automation_list(db, args, owner):
         from sqlalchemy import or_
         q = q.filter(or_(Automation.name.contains(query_filter), Automation.prompt.contains(query_filter),
                          Automation.tags.contains(query_filter)))
-    automations = q.order_by(Automation.created_at.desc()).all()
+    from src.automations.scheduler import listed
+    automations = listed(q.order_by(Automation.created_at.desc()).all())
     category_filter = None
     if args.get("category"):
         from src.automations.category import category_of, clean_category
@@ -3073,6 +3074,8 @@ _APP_API_WRITE_BLOCKLIST = (
     (re.compile(r"^/api/document/[^/]+/comments(?:/|$)"),
      "Use the `manage_documents` tool (comments / comment_reply / comment_resolve) for comments."),
     (re.compile(r"^/api/mcp(?:/|$)"), "Use the `manage_mcp` tool for MCP servers; their headers and per-tool switches are set in the UI only."),
+    (re.compile(r"^/api/session/[^/]+/mcp(?:/|$)"),
+     "The user connects and disconnects MCP servers of a chat; request_tools mcp:<server> connects an available one."),
     (re.compile(r"^/api/prefs(?:/|$)"), "User preferences (and the TickTick token) are changed in the UI only."),
     (re.compile(r"^/api/system-prompt(?:/|$)"), "The operating prompt is edited in the UI only."),
     (re.compile(r"^/api/tools(?:/|$)"),
@@ -3087,8 +3090,8 @@ _APP_API_WRITE_BLOCKLIST = (
     (re.compile(r"^/api/trash(?:/|$)"),
      "The Trash is emptied, restored and purged by the user in the UI only."),
     (re.compile(r"^/api/projects(?:/|$)"),
-     "Use the `manage_project` tool; creating, card, sections, links, Log and moving chats are its actions; a lead "
-     "starts from its card. Archiving, deleting and code settings are the user's, in the UI."),
+     "Use the `manage_project` tool; creating, card, sections, links, Log, moving chats and delete are its actions. "
+     "Archiving and code settings are the user's, in the UI."),
     (re.compile(r"^/api/gallery/generate$"), "Use the `generate_image` tool."),
     (re.compile(r"^/api/visuals(?:/|$)"), "Use the visual tools (`make_graphic`, `draw_custom`, `animate_puppets`, `find_visual`)."),
     (re.compile(r"^/api/(?:block-edit|diagrams)(?:/|$)"),

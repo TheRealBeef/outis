@@ -1,0 +1,893 @@
+{
+ "name": "Fireplace",
+ "kind": "object",
+ "colours": {
+  "brick": "#cf5c44",
+  "mantel": "#f6f1e7",
+  "hearth": "#a4a9b1",
+  "firebox": "#3a2b2b",
+  "log": "#8a5a36",
+  "flame": "#ff7a2e",
+  "core": "#ffd23f",
+  "line": "#6b2f22"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0.0,
+    0.0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -82.0,
+       -128
+      ],
+      [
+       82.0,
+       -128
+      ],
+      [
+       82.0,
+       -10
+      ],
+      [
+       -82.0,
+       -10
+      ]
+     ],
+     "fill": "$brick",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -42.150000000000006,
+       -118.3
+      ],
+      [
+       -36.75000000000001,
+       -118.3
+      ],
+      [
+       -36.75000000000001,
+       -105.2
+      ],
+      [
+       -42.150000000000006,
+       -105.2
+      ]
+     ],
+     "fill": "$brick.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       0.39999999999999414,
+       -118.3
+      ],
+      [
+       5.7999999999999945,
+       -118.3
+      ],
+      [
+       5.7999999999999945,
+       -105.2
+      ],
+      [
+       0.39999999999999414,
+       -105.2
+      ]
+     ],
+     "fill": "$brick.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       42.94999999999999,
+       -118.3
+      ],
+      [
+       48.34999999999999,
+       -118.3
+      ],
+      [
+       48.34999999999999,
+       -105.2
+      ],
+      [
+       42.94999999999999,
+       -105.2
+      ]
+     ],
+     "fill": "$brick.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -80.0,
+       -105.2
+      ],
+      [
+       -54.0,
+       -105.2
+      ],
+      [
+       -54.0,
+       -99.8
+      ],
+      [
+       -80.0,
+       -99.8
+      ]
+     ],
+     "fill": "$brick.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -63.425000000000004,
+       -99.8
+      ],
+      [
+       -58.025000000000006,
+       -99.8
+      ],
+      [
+       -58.025000000000006,
+       -86.7
+      ],
+      [
+       -63.425000000000004,
+       -86.7
+      ]
+     ],
+     "fill": "$brick.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       54.0,
+       -105.2
+      ],
+      [
+       80.0,
+       -105.2
+      ],
+      [
+       80.0,
+       -99.8
+      ],
+      [
+       54.0,
+       -99.8
+      ]
+     ],
+     "fill": "$brick.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       64.22499999999998,
+       -99.8
+      ],
+      [
+       69.62499999999999,
+       -99.8
+      ],
+      [
+       69.62499999999999,
+       -86.7
+      ],
+      [
+       64.22499999999998,
+       -86.7
+      ]
+     ],
+     "fill": "$brick.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -80.0,
+       -86.7
+      ],
+      [
+       -54.0,
+       -86.7
+      ],
+      [
+       -54.0,
+       -81.3
+      ],
+      [
+       -80.0,
+       -81.3
+      ]
+     ],
+     "fill": "$brick.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       54.0,
+       -86.7
+      ],
+      [
+       80.0,
+       -86.7
+      ],
+      [
+       80.0,
+       -81.3
+      ],
+      [
+       54.0,
+       -81.3
+      ]
+     ],
+     "fill": "$brick.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -80.0,
+       -68.2
+      ],
+      [
+       -54.0,
+       -68.2
+      ],
+      [
+       -54.0,
+       -62.800000000000004
+      ],
+      [
+       -80.0,
+       -62.800000000000004
+      ]
+     ],
+     "fill": "$brick.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -63.425000000000004,
+       -62.8
+      ],
+      [
+       -58.025000000000006,
+       -62.8
+      ],
+      [
+       -58.025000000000006,
+       -49.699999999999996
+      ],
+      [
+       -63.425000000000004,
+       -49.699999999999996
+      ]
+     ],
+     "fill": "$brick.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       54.0,
+       -68.2
+      ],
+      [
+       80.0,
+       -68.2
+      ],
+      [
+       80.0,
+       -62.800000000000004
+      ],
+      [
+       54.0,
+       -62.800000000000004
+      ]
+     ],
+     "fill": "$brick.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       64.22499999999998,
+       -62.8
+      ],
+      [
+       69.62499999999999,
+       -62.8
+      ],
+      [
+       69.62499999999999,
+       -49.699999999999996
+      ],
+      [
+       64.22499999999998,
+       -49.699999999999996
+      ]
+     ],
+     "fill": "$brick.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -80.0,
+       -49.7
+      ],
+      [
+       -54.0,
+       -49.7
+      ],
+      [
+       -54.0,
+       -44.300000000000004
+      ],
+      [
+       -80.0,
+       -44.300000000000004
+      ]
+     ],
+     "fill": "$brick.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       54.0,
+       -49.7
+      ],
+      [
+       80.0,
+       -49.7
+      ],
+      [
+       80.0,
+       -44.300000000000004
+      ],
+      [
+       54.0,
+       -44.300000000000004
+      ]
+     ],
+     "fill": "$brick.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -80.0,
+       -31.2
+      ],
+      [
+       -54.0,
+       -31.2
+      ],
+      [
+       -54.0,
+       -25.799999999999997
+      ],
+      [
+       -80.0,
+       -25.799999999999997
+      ]
+     ],
+     "fill": "$brick.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -63.425000000000004,
+       -25.8
+      ],
+      [
+       -58.025000000000006,
+       -25.8
+      ],
+      [
+       -58.025000000000006,
+       -12.700000000000001
+      ],
+      [
+       -63.425000000000004,
+       -12.700000000000001
+      ]
+     ],
+     "fill": "$brick.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       54.0,
+       -31.2
+      ],
+      [
+       80.0,
+       -31.2
+      ],
+      [
+       80.0,
+       -25.799999999999997
+      ],
+      [
+       54.0,
+       -25.799999999999997
+      ]
+     ],
+     "fill": "$brick.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       64.22499999999998,
+       -25.8
+      ],
+      [
+       69.62499999999999,
+       -25.8
+      ],
+      [
+       69.62499999999999,
+       -12.700000000000001
+      ],
+      [
+       64.22499999999998,
+       -12.700000000000001
+      ]
+     ],
+     "fill": "$brick.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "path",
+     "d": "M -51.0 -10 L -51.0 -80.0 L -28.6 -96 L 28.6 -96 L 51.0 -80.0 L 51.0 -10 Z",
+     "fill": "$mantel"
+    },
+    {
+     "shape": "path",
+     "d": "M -45.0 -10 L -45.0 -74.0 L -22.6 -90 L 22.6 -90 L 45.0 -74.0 L 45.0 -10 Z",
+     "fill": "$firebox",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -91.0,
+     "y": -10,
+     "w": 182,
+     "h": 10,
+     "r": 0.6,
+     "fill": "$hearth"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -91.0,
+       -133
+      ],
+      [
+       91.0,
+       -133
+      ],
+      [
+       86.8,
+       -140
+      ],
+      [
+       -86.8,
+       -140
+      ]
+     ],
+     "fill": "$mantel",
+     "smooth": false
+    },
+    {
+     "shape": "rect",
+     "x": -91.0,
+     "y": -133,
+     "w": 182,
+     "h": 12,
+     "r": 0.72,
+     "fill": "$mantel"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -80.0,
+       -120
+      ],
+      [
+       80.0,
+       -120
+      ],
+      [
+       80.0,
+       -115.0
+      ],
+      [
+       -80.0,
+       -115.0
+      ]
+     ],
+     "fill": "$brick.shade",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  },
+  {
+   "id": "fire",
+   "joint": [
+    0.0,
+    -20
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -22.68,
+       -18
+      ],
+      [
+       22.68,
+       -18
+      ],
+      [
+       27.0,
+       -35.952
+      ],
+      [
+       21.6,
+       -57.072
+      ],
+      [
+       11.88,
+       -44.400000000000006
+      ],
+      [
+       1.08,
+       -70.80000000000001
+      ],
+      [
+       -10.8,
+       -45.456
+      ],
+      [
+       -20.52,
+       -60.24000000000001
+      ],
+      [
+       -27.0,
+       -37.007999999999996
+      ]
+     ],
+     "fill": "$flame",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -12.852,
+       -18
+      ],
+      [
+       12.852,
+       -18
+      ],
+      [
+       15.3,
+       -28.880000000000003
+      ],
+      [
+       12.240000000000002,
+       -41.68
+      ],
+      [
+       6.732,
+       -34.0
+      ],
+      [
+       0.612,
+       -50.0
+      ],
+      [
+       -6.120000000000001,
+       -34.64
+      ],
+      [
+       -11.628,
+       -43.6
+      ],
+      [
+       -15.3,
+       -29.52
+      ]
+     ],
+     "fill": "$core",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": 2,
+   "swaps": {
+    "out": {
+     "shapes": []
+    }
+   }
+  },
+  {
+   "id": "logs",
+   "joint": [
+    0.0,
+    -10
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -28.8,
+       -23.3
+      ],
+      [
+       27.0,
+       -27.3
+      ],
+      [
+       27.0,
+       -14.7
+      ],
+      [
+       -28.8,
+       -10.7
+      ]
+     ],
+     "fill": "$log",
+     "smooth": false
+    },
+    {
+     "shape": "ellipse",
+     "cx": 27.0,
+     "cy": -21.0,
+     "rx": 3.5,
+     "ry": 5.04,
+     "rotate": 0,
+     "fill": "$log.light",
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -25.200000000000003,
+       -32.3
+      ],
+      [
+       28.8,
+       -24.3
+      ],
+      [
+       28.8,
+       -11.7
+      ],
+      [
+       -25.200000000000003,
+       -19.7
+      ]
+     ],
+     "fill": "$log",
+     "smooth": false
+    },
+    {
+     "shape": "ellipse",
+     "cx": 28.8,
+     "cy": -18.0,
+     "rx": 3.5,
+     "ry": 5.04,
+     "rotate": 0,
+     "fill": "$log.light",
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": 3
+  },
+  {
+   "id": "glow",
+   "joint": [
+    0.0,
+    -42
+   ],
+   "shapes": [
+    {
+     "shape": "circle",
+     "cx": 0.0,
+     "cy": -42,
+     "r": 40.8,
+     "fill": "#ffb347",
+     "opacity": 0.12,
+     "stroke": "none"
+    },
+    {
+     "shape": "circle",
+     "cx": 0.0,
+     "cy": -42,
+     "r": 33.6,
+     "fill": "#ffb347",
+     "opacity": 0.18,
+     "stroke": "none"
+    },
+    {
+     "shape": "circle",
+     "cx": 0.0,
+     "cy": -42,
+     "r": 27.6,
+     "fill": "#ffb347",
+     "opacity": 0.26,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": 1,
+   "swaps": {
+    "on": {
+     "shapes": [
+      {
+       "shape": "circle",
+       "cx": 0.0,
+       "cy": -42,
+       "r": 40.8,
+       "fill": "#ffb347",
+       "opacity": 0.12,
+       "stroke": "none"
+      },
+      {
+       "shape": "circle",
+       "cx": 0.0,
+       "cy": -42,
+       "r": 33.6,
+       "fill": "#ffb347",
+       "opacity": 0.18,
+       "stroke": "none"
+      },
+      {
+       "shape": "circle",
+       "cx": 0.0,
+       "cy": -42,
+       "r": 27.6,
+       "fill": "#ffb347",
+       "opacity": 0.26,
+       "stroke": "none"
+      }
+     ]
+    },
+    "off": {
+     "shapes": []
+    }
+   }
+  }
+ ],
+ "units": 2,
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "simple",
+  "id": "fireplace",
+  "name": "fireplace",
+  "group": "objects",
+  "subgroup": "household",
+  "tags": [
+   "fireplace",
+   "hearth",
+   "mantelpiece",
+   "chimney",
+   "fire",
+   "living room",
+   "cosy",
+   "fixture"
+  ],
+  "kind": "object",
+  "template": "object_rigid",
+  "size_cm": {
+   "h": 115,
+   "w": 144,
+   "d": 40
+  },
+  "drawn": "front",
+  "main": "brick",
+  "tier": 2,
+  "aliases": [
+   "hearth",
+   "mantelpiece",
+   "open fire"
+  ]
+ },
+ "views": {
+  "front": {}
+ },
+ "states": {
+  "lit": {
+   "fire": 0,
+   "glow": {
+    "swap": "on"
+   }
+  },
+  "out": {
+   "fire": {
+    "swap": "out"
+   },
+   "glow": {
+    "swap": "off"
+   }
+  }
+ },
+ "description": "Simple fireplace seen front-on: a red brick surround, a cream mantelshelf, a dark firebox with two logs and a fire, a grey stone hearth; state lit (as drawn, glows) / out (logs only). Room fixture: a floor_back_* slot against the back wall."
+}

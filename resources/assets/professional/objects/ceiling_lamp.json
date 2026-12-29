@@ -219,12 +219,16 @@
   ],
   "shadow": "none"
  },
- "states": {
-  "on": {},
-  "off": {}
- },
  "views": {
   "front": {}
+ },
+ "states": {
+  "off": {},
+  "on": {
+   "glow": {
+    "swap": "on"
+   }
+  }
  },
  "description": "Professional pendant ceiling lamp seen front-on: a dark cord from the top, a blue dome shade, a cream bulb under it; state on glows. Room fixture: the ceiling slot."
 }

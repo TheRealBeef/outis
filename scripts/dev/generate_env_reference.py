@@ -1011,12 +1011,6 @@ VARIABLE_NOTES: dict[str, tuple[str, str, str]] = {
         "tests/helpers/offline_network.py fails those lookups at once, as on an "
         "offline machine.",
     ),
-    "OUTIS_UPDATE_GOLDEN": (
-        "Testing, capture and development tooling", INTERNAL,
-        "Set to 1 to re-record the golden files of the refactor guard tests "
-        "(agent turn stream, LLM stream parsing, document pane snapshot) instead "
-        "of comparing against them. Run with -n 0 and review the diff.",
-    ),
     "OUTIS_SFT_TRACE_CAPTURE": (
         "Testing, capture and development tooling", INTERNAL,
         "On by default, but only for owners whose name starts with `sft_`. Set 0, "

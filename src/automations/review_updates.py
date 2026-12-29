@@ -248,13 +248,14 @@ def _digest(value: Any) -> str:
 def _automation_objects(owner: str) -> List[ReviewObject]:
     from core.database import Automation, SessionLocal
     from src.agent.draft_cards.cards import _config_digest, automation_snapshot
+    from src.automations.scheduler import listed
     names = _mcp_server_names()
     with SessionLocal() as db:
         q = db.query(Automation)
         q = q.filter(Automation.owner == owner) if owner else q.filter(
             (Automation.owner.is_(None)) | (Automation.owner == ""))
         out = []
-        for automation in q.order_by(Automation.name.asc()).all():
+        for automation in listed(q.order_by(Automation.name.asc()).all()):
             if getattr(automation, "status", None) == "completed" and (automation.schedule or "") == "once":
                 continue  # finished one-off never reruns
             snap = automation_snapshot(automation)

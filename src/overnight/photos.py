@@ -13,11 +13,17 @@ import asyncio
 import base64
 import logging
 import mimetypes
+import os
+import tempfile
 from typing import Any, Dict, Optional
 
 from src import constants as C
 
 logger = logging.getLogger(__name__)
+
+REFUSED_STATUSES = frozenset({400, 413, 415, 422})  # the host did not take this picture
+REFUSED_IN_A_ROW = 3  # refusals before any photo was read = the host or model, not the photos
+JPEG_SIDE = 2048
 
 PROMPT = (
     "Look at this photo. Reply with one JSON object only: "
@@ -64,12 +70,51 @@ async def describe(data: bytes, mime: str, owner: Optional[str]) -> Dict[str, An
     return got
 
 
+class PhotoRefused(Exception):
+    """The host answered, but would not take the photo."""
+
+
+def _as_jpeg(data: bytes) -> bytes:
+    """Plain JPEG of a picture the host could not open; ImageFailed when it is damaged or no picture."""
+    from src.gallery import image_worker
+    with tempfile.TemporaryDirectory() as folder:
+        out = os.path.join(folder, "photo.jpg")
+        image_worker.thumbnail(data, out, size=JPEG_SIDE, quality=90, first_frame=True)
+        with open(out, "rb") as fh:
+            return fh.read()
+
+
+async def _read(data: bytes, mime: str, owner: Optional[str]) -> Dict[str, Any]:
+    """``describe``; a refused photo goes once more as a plain JPEG. ImageFailed / PhotoRefused when that fails."""
+    from fastapi import HTTPException
+    try:
+        return await describe(data, mime, owner)
+    except HTTPException as exc:
+        if exc.status_code not in REFUSED_STATUSES:
+            raise
+    jpeg = await asyncio.to_thread(_as_jpeg, data)
+    try:
+        return await describe(jpeg, "image/jpeg", owner)
+    except HTTPException as exc:
+        if exc.status_code not in REFUSED_STATUSES:
+            raise
+        raise PhotoRefused(str(exc.detail)) from exc
+
+
+def _still(name: Any) -> bool:
+    from src.vault.gallery import is_video_name
+    return not is_video_name(str(name or "")) and not str(name or "").lower().endswith(".svg")
+
+
 def _pending_ids(owner: Optional[str]) -> list:
+    """New photos, newest first; videos and drawings (SVG) are no photos."""
     from core.database import GalleryImage, SessionLocal
     from src.vault.gallery import _rows_query
     with SessionLocal() as db:
         q = _rows_query(db, owner).filter(GalleryImage.is_active.is_(True), GalleryImage.vision_read_at.is_(None))
-        return [r[0] for r in q.order_by(GalleryImage.created_at.desc()).with_entities(GalleryImage.id).all()]
+        rows = q.order_by(GalleryImage.created_at.desc()).with_entities(
+            GalleryImage.id, GalleryImage.vault_path, GalleryImage.filename).all()
+        return [r[0] for r in rows if _still(r[1] or r[2])]
 
 
 def _load(image_id: str):
@@ -106,11 +151,14 @@ def _save(image_id: str, got: Optional[Dict[str, Any]]) -> None:
 
 
 async def run(owner: Optional[str], *, progress=None) -> Dict[str, Any]:
-    """{"status": none | done | skipped, "text", "read", "documents", "failed"}."""
+    """{"status": none | done | skipped, "text", "read", "documents", "failed", "damaged"}. One photo that cannot be
+    read never ends the run."""
+    from src.gallery.image_worker import ImageFailed
     ids = await asyncio.to_thread(_pending_ids, owner)
     if not ids:
         return {"status": "none", "text": "No new photos to read.", "read": 0, "documents": 0, "failed": 0}
-    read = docs = failed = 0
+    read = docs = failed = damaged = 0
+    refused: list = []
     for n, image_id in enumerate(ids):
         loaded = await asyncio.to_thread(_load, image_id)
         if loaded is None:
@@ -118,12 +166,21 @@ async def run(owner: Optional[str], *, progress=None) -> Dict[str, Any]:
         path, name = loaded
         if path is None or not path.is_file():
             await asyncio.to_thread(_save, image_id, None)
-            failed += 1
+            damaged += 1
             continue
         data = await asyncio.to_thread(path.read_bytes)
         mime = mimetypes.guess_type(str(path))[0] or "image/jpeg"
         try:
-            got = await describe(data, mime, owner)
+            got = await _read(data, mime, owner)
+        except ImageFailed as exc:
+            logger.info("Photo %s cannot be opened: %s", image_id, exc)
+            got = None
+            damaged += 1
+        except PhotoRefused as exc:
+            refused.append(image_id)
+            if not read and len(refused) >= REFUSED_IN_A_ROW:
+                raise RuntimeError(f"The vision model takes no photos: {exc}") from exc
+            continue
         except ValueError as exc:
             if read == 0 and n == 0:
                 return {"status": "skipped", "text": f"No vision model to read photos with: {exc}.",
@@ -138,7 +195,13 @@ async def run(owner: Optional[str], *, progress=None) -> Dict[str, Any]:
             docs += 1 if got["document"] else 0
         if progress:
             progress(f"Photo {n + 1} of {len(ids)}: {name}")
+    if read:  # the model works, so these photos are the problem
+        for image_id in refused:
+            await asyncio.to_thread(_save, image_id, None)
+    failed += len(refused)
     text = f"Read {read} photo(s); {docs} look like documents (tag \"{C.OVERNIGHT_DOCUMENT_TAG}\")."
+    if damaged:
+        text += f" {damaged} missing or damaged, left out from now on."
     if failed:
-        text += f" {failed} could not be read (kept as read; Run now after a fix does not retry them)."
-    return {"status": "done", "text": text, "read": read, "documents": docs, "failed": failed}
+        text += f" {failed} could not be read" + ("; the next run tries again." if refused and not read else ".")
+    return {"status": "done", "text": text, "read": read, "documents": docs, "failed": failed, "damaged": damaged}

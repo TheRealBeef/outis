@@ -12,6 +12,7 @@ from datetime import datetime, timezone
 from typing import Any, Callable, Dict, List, Optional
 
 from src import constants as C
+from src.data.lifecycle_reads import parked_project_chats
 
 logger = logging.getLogger(__name__)
 
@@ -146,14 +147,6 @@ def _chat_query(db, owner):
     return q.filter(DbSession.owner == owner) if owner else q
 
 
-def _parked_project_chats(db) -> set:
-    """Chats of archived / trashed projects: they come back with their project."""
-    from core.database import Project, ProjectChat
-    rows = (db.query(ProjectChat.session_id).join(Project, Project.id == ProjectChat.project_id)
-            .filter(Project.status != "active").all())
-    return {r[0] for r in rows}
-
-
 def _chats_list(owner) -> List[Dict[str, Any]]:
     from core.database import Session as DbSession
     db = _db()
@@ -161,7 +154,7 @@ def _chats_list(owner) -> List[Dict[str, Any]]:
         rows = (_chat_query(db, owner)
                 .filter(DbSession.archived == True, DbSession.trashed_at.is_(None))  # noqa: E712
                 .all())
-        skip = _parked_project_chats(db) if rows else set()
+        skip = parked_project_chats(db) if rows else set()
         out = []
         for s in rows:
             if s.id in skip:
@@ -198,7 +191,7 @@ def _chats_restore(owner, sid: str) -> Dict[str, Any]:
     db = _db()
     try:
         row = _chat_row(db, owner, sid)
-        if sid in _parked_project_chats(db):
+        if sid in parked_project_chats(db):
             raise ArchiveError("This chat's project is archived; restore the project.", 409)
         if not row.archived:
             return {}

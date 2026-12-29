@@ -22,7 +22,7 @@ import { registerToastReplay } from '../ui/widgets/toastCenter.js';
 import { allowed as privilegeAllowed } from '../ui/boot/privileges.js';
 import { S, nav, setAutomations } from './state.js';
 import {
-  esc, icon, ICON, automationIcon, automationState, matchesStatusFilter, categoryFor, CATEGORIES, facetCounts, sameTag, searchText,
+  cadenceHtml, esc, icon, ICON, automationIcon, automationState, matchesStatusFilter, categoryFor, CATEGORIES, facetCounts, sameTag, searchText,
   triggerSentence, relTime, runStatusIcon, idleSummary, needsApproval,
   RUN_STATUS_LABELS, STATE_LABELS, healthText,
 } from './util.js';
@@ -444,6 +444,7 @@ function _rowHtmlFor(automation) {
       </div>
       <div class="automation-row-line2">${line2.join(' · ')}</div>
     </div>
+    ${cadenceHtml(automation)}
     <div class="memory-item-actions automation-row-actions">
       ${toggle}
       <button type="button" class="memory-item-btn" data-row-act="menu" title="More actions" aria-label="More actions" aria-haspopup="menu">${icon('kebab', 14)}</button>
@@ -658,6 +659,8 @@ async function _onListClick(e) {
   if (!row) return;
   const automation = S.byId.get(row.dataset.id);
   if (!automation) return;
+  const cadence = e.target.closest('[data-cadence]')?.dataset.cadence;
+  if (cadence) { if (cadence !== automation.cadence) actions.setCadence(automation.id, cadence); return; }
   const act = e.target.closest('[data-row-act]')?.dataset.rowAct;
   if (act === 'menu') { _showAutomationDropdown(e.target.closest('[data-row-act]'), automationMenuItems(automation)); return; }
   if (act === 'pause') { actions.setPaused(automation.id, true); return; }

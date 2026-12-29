@@ -155,7 +155,7 @@ class EventActionWorker(context: Context, params: WorkerParameters) : CoroutineW
             ApprovalRoute.CHAT_STREAM -> {
                 chat ?: return
                 val toggles = attempt { dev.outis.app.core.network.ServerPrefs(c.api).get(dev.outis.app.core.network.ServerPrefs.TOOL_TOGGLES) }.getOrNull()
-                    .let { dev.outis.app.core.network.SyncPrefShapes.toggles(it, dev.outis.app.core.network.SyncPrefShapes.Toggles(false, false, false, false)) }
+                    .let { dev.outis.app.core.network.SyncPrefShapes.toggles(it, dev.outis.app.core.network.SyncPrefShapes.Toggles(false, false, false)) }
                 withTimeoutOrNull(STREAM_WAIT_MS) {
                     c.api.postMultipart("/api/chat_stream", EventRequests.chatStreamApproval(chat, approval, d, reason, web = toggles.webAgent, shell = toggles.shell))
                 }

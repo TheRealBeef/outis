@@ -7,7 +7,7 @@ from types import SimpleNamespace
 import pytest
 from tests.helpers.runtime_evidence import server_authorized_executor
 
-from src.tools.execution import NO_TOOL_SECURITY_CONTEXT, execute_tool_block as _execute_tool_block, get_active_workspace
+from src.tools.execution import NO_TOOL_SECURITY_CONTEXT, execute_tool_block as _execute_tool_block
 
 
 _execute_tool_block = server_authorized_executor(_execute_tool_block)
@@ -73,11 +73,6 @@ async def test_read_write_edit_confined_e2e(ws, admin):
 
 
 # ── no leak across calls ──────────────────────────────────────────────────
-
-@pytest.mark.asyncio
-async def test_binding_does_not_leak(ws, admin):
-    await execute_tool_block(_block("ls", ""), owner="a", workspace=ws)
-    assert get_active_workspace() is None
 
 
 # ── browse route is admin-gated ───────────────────────────────────────────

@@ -25,9 +25,10 @@ def _stage(W: int = 1280, H: int = 720):
 
 def check(raw: Any, styles: Sequence[str] = C.ASSET_STYLES) -> Tuple[Dict[str, Any], List[str]]:
     """(room, problems) of a set (a file's dict, or a set id) in every style: its data, each slot item's pack in
-    each style and its items row, placement (planes, walls, ceiling, neighbours), doors against a
-    INTERIOR_REFERENCE_PERSON_CM person, building links."""
+    each style and its items row, placement (planes, walls, ceiling, neighbours), what the frame shows of each
+    item, doors against a INTERIOR_REFERENCE_PERSON_CM person, building links."""
     from src.gallery.visuals.cutout import Lib, _V
+    stage = _stage()
     sid = raw if isinstance(raw, str) else ""
     data = IN.load_set(raw) if isinstance(raw, str) else raw
     if data is None:
@@ -40,11 +41,12 @@ def check(raw: Any, styles: Sequence[str] = C.ASSET_STYLES) -> Tuple[Dict[str, A
     out: List[str] = []
     for style in styles:
         v = _V()
-        rp = IN.plan_room(v, room, _stage(), Lib(None), {}, style, where=f"{style}")
+        rp = IN.plan_room(v, room, stage, Lib(None), {}, style, where=f"{style}")
         out += [e if e.startswith(style) else f"{style}: {e}" for e in v.errors]
         if rp is not None:
             out += [f"{style}: {n}" for n in IN.through_notes(rp.placed, C.INTERIOR_REFERENCE_PERSON_CM,
                                                                 f"a {C.INTERIOR_REFERENCE_PERSON_CM:g} cm person")]
+            out += [f"{style}: {n}" for n in IN.sight_issues(rp.box, rp.placed, stage.W, stage.H)]
     out += IN.link_errors()
     return room, list(dict.fromkeys(out))
 

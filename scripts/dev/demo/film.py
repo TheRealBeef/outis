@@ -9,7 +9,7 @@ from PIL import Image
 
 W, H = 1640, 940  # wide enough for the plan panel beside the chat
 OUT_W = 1280
-STILL_MS = 900  # longest hold on an unchanged picture
+STILL_MS = 2200  # longest hold on an unchanged picture
 STEP_MS = 80  # shortest frame
 SPEED = 1.2
 
@@ -58,7 +58,10 @@ class Film:
         """Pointer to a locator's middle."""
         target.scroll_into_view_if_needed()
         box = target.bounding_box()
-        x, y = box["x"] + box["width"] / 2, box["y"] + box["height"] / 2
+        self.park(box["x"] + box["width"] / 2, box["y"] + box["height"] / 2)
+
+    def park(self, x: float, y: float):
+        """Pointer to a place of the page."""
         self.page.evaluate("([x, y]) => { document.getElementById('film-ptr').style.transform = `translate(${x}px, ${y}px)`; }", [x, y])
         self.page.wait_for_timeout(380)
         self.page.mouse.move(x, y)
@@ -70,7 +73,7 @@ class Film:
     def type(self, text: str, delay: int = 38):
         self.page.keyboard.type(text, delay=delay)
 
-    def save(self, out: pathlib.Path, *, quality: int = 66, end_ms: int = 1300) -> dict:
+    def save(self, out: pathlib.Path, *, quality: int = 80, end_ms: int = 1300) -> dict:
         shots, times = [], []
         for ts, png in self.frames:
             if times and (ts - times[-1]) * 1000 < STEP_MS:

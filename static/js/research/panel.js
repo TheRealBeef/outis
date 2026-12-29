@@ -295,12 +295,12 @@ function _buildPanelHTML() {
       <div class="lib-tabs research-tabs">
         <button type="button" class="lib-tab active" data-research-tab="research">${_researchIcon} New</button>
         <button type="button" class="lib-tab" data-research-tab="topics" hidden>${_projectsIcon} Topics <span id="research-topics-count" class="memory-count research-active-count"></span></button>
-        <button type="button" class="lib-tab" data-research-tab="runs">${_historyIcon} <span data-runs-label>Runs</span> <span id="research-active-count" class="memory-count research-active-count"></span><span id="research-history-count" class="memory-count" style="font-size:0.8em;opacity:0.6;font-weight:normal;margin-left:4px"></span></button>
+        <button type="button" class="lib-tab" data-research-tab="runs">${_historyIcon} <span data-runs-label>Runs</span> <span id="research-active-count" class="memory-count research-active-count"></span><span id="research-history-count" class="memory-count" style="font-size:0.8em;opacity:max(0.6, var(--dim-min));font-weight:normal;margin-left:4px"></span></button>
       </div>
       <div class="memory-tab-panel research-tab-panel" data-research-panel="research" role="tabpanel">
       <div class="admin-card research-new-job">
         <div style="display:flex;align-items:center;gap:8px;margin-bottom:2px;">
-          <h2 style="margin:0;padding:0;line-height:1;display:inline-flex;align-items:center;gap:6px;">${svgIcon('microscope', { size: 14, attrs: 'style="color:var(--accent);flex-shrink:0;"' })}New research <span id="research-stats" class="memory-count" style="font-size:0.6em;opacity:0.6;font-weight:normal"></span></h2>
+          <h2 style="margin:0;padding:0;line-height:1;display:inline-flex;align-items:center;gap:6px;">${svgIcon('microscope', { size: 14, attrs: 'style="color:var(--accent);flex-shrink:0;"' })}New research <span id="research-stats" class="memory-count" style="font-size:0.6em;opacity:max(0.6, var(--dim-min));font-weight:normal"></span></h2>
         </div>
         <p class="memory-desc doclib-desc research-new-job-desc">
           <span>Searches the web in rounds, reads the sources and writes a report.</span>

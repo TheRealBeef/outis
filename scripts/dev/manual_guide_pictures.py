@@ -1,8 +1,7 @@
 """Pictures in the agent guides and the user manual, made from the guides' own examples.
 
-1. Dump every guide call's result (two runners, two folders; the runners left tests/, take them from git 8578348f):
-     OUTIS_GUIDE_DUMP=<dir>/raw  python -m pytest -q tests/vault/test_agent_animation_guides.py -k every_call
-     OUTIS_GUIDE_DUMP=<dir>/raw2 python -m pytest -q tests/gallery/test_agent_guides.py -k every_call
+1. Dump the file every guide call makes as ``<dir>/<Guide_name>-<NN>-<anything>``, NN = the call's number in its
+   guide: animation guides into <dir>/raw, the others into <dir>/raw2 (no runner is kept in the tree).
 2. python scripts/dev/manual_guide_pictures.py --raw <dir>/raw --raw2 <dir>/raw2
    writes a small WebP per picked example under resources/manual/Attachments/Agent/<page>/, puts
    `![[...]]` + an italic caption line under the example's block (matched by the call's JSON; a re-run replaces
@@ -524,8 +523,8 @@ def manual(browser, pg, dirs):
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("--raw", type=pathlib.Path, required=True, help="dump of tests/vault/test_agent_animation_guides.py")
-    ap.add_argument("--raw2", type=pathlib.Path, required=True, help="dump of tests/gallery/test_agent_guides.py")
+    ap.add_argument("--raw", type=pathlib.Path, required=True, help="dump of the animation guides' calls")
+    ap.add_argument("--raw2", type=pathlib.Path, required=True, help="dump of the other guides' calls")
     ap.add_argument("--no-md", action="store_true", help="pictures only, leave the pages alone")
     ap.add_argument("--no-manual", action="store_true", help="skip the Visuals sheets")
     ap.add_argument("--only", default="", help="comma-separated slugs")

@@ -8,6 +8,7 @@ import httpx
 from fastapi import APIRouter, HTTPException, Request, Form
 from pydantic import BaseModel, Field
 
+from core import private_chats
 from core.database import SessionLocal, Webhook, ModelEndpoint
 from core.deps import owner_filter
 from core.timefmt import iso_utc
@@ -313,6 +314,8 @@ def setup_webhook_routes(
                 session_manager.save_sessions()
             session_id = sid
 
+        if private_chats.has(session_id):
+            private_chats.hide_log_text()
         sess.add_message(ChatMessage("user", message))
 
         messages = [{"role": m.role, "content": m.content} for m in sess.history]

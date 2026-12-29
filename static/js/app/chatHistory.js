@@ -313,13 +313,7 @@ export function wireExportMenu() {
             try { await sessionModule.materializePendingSession(); sid = sessionModule.getCurrentSessionId(); } catch (_) {}
           }
           if (!sid) { metaEl.textContent = newName; return; }
-          const fd = new FormData();
-          fd.append('name', newName);
-          await fetch(`${API_BASE}/api/session/${sid}`, { method: 'PATCH', body: fd });
-          const _m = sessionModule.getSessions().find(s => s.id === sid);
-          if (_m) _m.name = newName;
-          metaEl.textContent = newName;
-          uiModule.showToast('Renamed');
+          metaEl.textContent = await sessionModule.renameChat(sid, newName) ? newName : origText;
           sessionModule.loadSessions();
         } else {
           metaEl.textContent = origText;

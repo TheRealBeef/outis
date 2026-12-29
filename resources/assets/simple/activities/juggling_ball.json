@@ -1,0 +1,308 @@
+{
+ "name": "Juggling ball",
+ "kind": "object",
+ "colours": {
+  "ball": "#e8443a",
+  "panel": "#fff3dc",
+  "line": "#8c2a22"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0.0,
+    -57.96
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       59.89,
+       -42.43
+      ],
+      [
+       43.84,
+       -15.53
+      ],
+      [
+       16.05,
+       0.0
+      ],
+      [
+       -16.05,
+       0.0
+      ],
+      [
+       -43.84,
+       -15.53
+      ],
+      [
+       -59.89,
+       -42.43
+      ],
+      [
+       -59.89,
+       -73.49
+      ],
+      [
+       -43.84,
+       -100.39
+      ],
+      [
+       -16.05,
+       -115.92
+      ],
+      [
+       16.05,
+       -115.92
+      ],
+      [
+       43.84,
+       -100.39
+      ],
+      [
+       59.89,
+       -73.49
+      ]
+     ],
+     "fill": "$ball",
+     "smooth": false
+    }
+   ],
+   "std": "body",
+   "z": 0
+  },
+  {
+   "id": "panels",
+   "joint": [
+    0.0,
+    -57.96
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       23.59,
+       -110.95
+      ],
+      [
+       2.73,
+       -101.64
+      ],
+      [
+       -19.73,
+       -66.75
+      ],
+      [
+       -30.63,
+       -26.71
+      ],
+      [
+       -23.59,
+       -4.97
+      ],
+      [
+       -23.59,
+       -4.97
+      ],
+      [
+       -2.73,
+       -14.28
+      ],
+      [
+       19.73,
+       -49.17
+      ],
+      [
+       30.63,
+       -89.21
+      ]
+     ],
+     "fill": "$panel",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       57.96,
+       -42.95
+      ],
+      [
+       42.43,
+       -16.95
+      ],
+      [
+       23.08,
+       -6.16
+      ],
+      [
+       55.02,
+       -77.89
+      ],
+      [
+       57.96,
+       -72.97
+      ]
+     ],
+     "fill": "$panel",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -55.02,
+       -38.03
+      ],
+      [
+       -57.96,
+       -42.95
+      ],
+      [
+       -57.96,
+       -72.97
+      ],
+      [
+       -42.43,
+       -98.97
+      ],
+      [
+       -23.08,
+       -109.76
+      ]
+     ],
+     "fill": "$panel",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": 1
+  },
+  {
+   "id": "shade",
+   "joint": [
+    0.0,
+    -57.96
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       58.44,
+       -42.82
+      ],
+      [
+       42.78,
+       -16.59
+      ],
+      [
+       15.66,
+       -1.45
+      ],
+      [
+       -15.66,
+       -1.45
+      ],
+      [
+       -20.27,
+       -4.02
+      ],
+      [
+       56.62,
+       -76.16
+      ],
+      [
+       58.44,
+       -73.1
+      ]
+     ],
+     "fill": "#000000",
+     "smooth": false,
+     "stroke": "none",
+     "opacity": 0.16
+    }
+   ],
+   "parent": "body",
+   "z": 2,
+   "steady": true
+  }
+ ],
+ "units": 2,
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "simple",
+  "id": "juggling_ball",
+  "name": "juggling ball",
+  "group": "activities",
+  "subgroup": "game",
+  "tags": [
+   "juggling ball",
+   "juggling",
+   "juggle",
+   "juggler",
+   "ball",
+   "beanbag",
+   "circus",
+   "toy"
+  ],
+  "kind": "object",
+  "template": "object_rigid",
+  "drawn": "side",
+  "main": "ball",
+  "tier": 2,
+  "size_cm": {
+   "h": 7,
+   "w": 7
+  },
+  "aliases": [
+   "juggling balls",
+   "beanbag ball",
+   "bean bag ball"
+  ]
+ },
+ "variants": {
+  "colour": {
+   "red": {
+    "colours": {
+     "ball": "#e8443a",
+     "line": "#8c2a22"
+    }
+   },
+   "blue": {
+    "colours": {
+     "ball": "#3d8bff",
+     "line": "#255399"
+    }
+   },
+   "green": {
+    "colours": {
+     "ball": "#5cc46a",
+     "line": "#2f7a3a"
+    }
+   },
+   "yellow": {
+    "colours": {
+     "ball": "#ffd23f",
+     "line": "#8a6a14"
+    }
+   },
+   "purple": {
+    "colours": {
+     "ball": "#9b6bff",
+     "line": "#553a96"
+    }
+   }
+  }
+ },
+ "description": "Simple juggling beanbag ball, 7 cm, fits a hand: a faceted ball with straight-cut panels; variant colour red, blue, green, yellow, purple (use three). Bounces, rolls and spins; hold it by its middle (attach to hand_r, point centre)."
+}

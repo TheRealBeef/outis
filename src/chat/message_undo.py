@@ -62,6 +62,19 @@ def snapshot(rows: List[Any]) -> List[Dict[str, Any]]:
             for row in rows]
 
 
+def removing(db, session_id: str, rows: List[Any]) -> None:
+    """In the delete's own transaction."""
+    from core import hooks
+    for fn in hooks.callbacks("messages.removing"):
+        fn(db, session_id, rows)
+
+
+def restoring(db, session_id: str, rows: List[Any]) -> None:
+    from core import hooks
+    for fn in hooks.callbacks("messages.restoring"):
+        fn(db, session_id, rows)
+
+
 def _digest(token: str) -> str:
     return hashlib.sha256(str(token or "").encode("utf-8")).hexdigest()
 

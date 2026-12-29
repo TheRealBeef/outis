@@ -19,7 +19,7 @@ class TodayApi(private val api: OutisApi) {
     /** `GET /api/needs-you` -> `{total, sources:[{key,label,target,count,items}], later, seen, as_of}` (src/notify/needs_you.py `collect`). */
     suspend fun needsYou(): NeedsYou = NeedsYouMap.parse(OutisJson.parseToJsonElement(api.needsYouBody()))
 
-    /** The seen service (marks of opened items, Mark all seen). */
+    /** The seen service (marks of opened items, Mark all read). */
     val seen = SeenApi(api)
 
     /** Decide later: `POST /api/needs-you/later {source, id}` -> `{until}` (epoch s); 409 stale when the item went. */
@@ -88,6 +88,7 @@ class TodayApi(private val api: OutisApi) {
 
     /** Needs you > Answered (`GET /api/items/answers`; src/items/answer_queue.py). */
     suspend fun answers(): AnswersList = Answers.parseList(api.get("/api/items/answers").jsonElement() as? JsonObject)
+        .copy(questions = dev.outis.app.feature.questions.QuestionsApi(api).list(status = "answered").sortedByDescending { it.answeredAt ?: it.createdAt })
 
     /** An Answered row's action: undo / adjust {text} / retry {text?} / dismiss / reopen. */
     suspend fun answerAction(id: String, action: String, text: String? = null) {
@@ -113,13 +114,13 @@ class TodayApi(private val api: OutisApi) {
     suspend fun comingUp(days: Int = dev.outis.app.feature.timeline.ComingUp.DAYS): List<dev.outis.app.feature.timeline.TimelineEntry> =
         dev.outis.app.feature.timeline.TimelineApi(api).upcoming(days)
 
-    /** `GET /api/email/unread-state?folder=INBOX` (src/mail/routes.py:3096-3174); null = no mail account. */
+    /** `GET /api/email/unread-state?folder=INBOX` (src/mail/routes/); null = no mail account. */
     suspend fun unreadMail(): Int? = TodayParse.unread(json("/api/email/unread-state", mapOf("folder" to "INBOX")))
 
     /** `GET /api/status` — every live status record of the owner (src/app/routes/status.py). */
     suspend fun running(): Running = TodayParse.running(json("/api/status"))
 
-    /** `GET /api/home/projects?limit=` -> active projects by last activity, each with its live lead record. */
+    /** `GET /api/home/projects?limit=` -> active projects by last activity, each with its live goal. */
     suspend fun projects(limit: Int = 5): HomeProjects = HomeCards.projects(json("/api/home/projects", mapOf("limit" to limit)))
 
     /** `GET /api/home/task-filter?limit=` -> the Saved filter card (the filter picked in the layout's options). */
@@ -165,8 +166,8 @@ class TodayApi(private val api: OutisApi) {
     }
 
     /**
-     * Mail widget: unread state, urgency (`GET /api/email/urgency-state`, src/mail/routes.py:7196) and, for
-     * Titles, the newest cached unread (`GET /api/email/list?filter=unread&cached_only=1`, src/mail/routes.py:2998).
+     * Mail widget: unread state, urgency (`GET /api/email/urgency-state`, src/mail/routes/) and, for
+     * Titles, the newest cached unread (`GET /api/email/list?filter=unread&cached_only=1`, src/mail/routes/).
      */
     suspend fun mail(rows: Int, wantRows: Boolean): MailState {
         val state = json("/api/email/unread-state", mapOf("folder" to "INBOX"))
@@ -185,8 +186,13 @@ class TodayApi(private val api: OutisApi) {
         api.postJson("/api/autonomy/stop_all")
     }
 
-    /** A status record's one action (`POST /api/status/{kind}/{id}/{action}`). */
-    suspend fun statusAction(rec: dev.outis.app.feature.status.StatusRecord) {
-        dev.outis.app.feature.status.StatusApi(api).act(rec)
+    /** One of a status record's actions (`POST /api/status/{kind}/{id}/{action}`). */
+    suspend fun statusAction(rec: dev.outis.app.feature.status.StatusRecord, action: String) {
+        dev.outis.app.feature.status.StatusApi(api).act(rec, action)
+    }
+
+    /** A Needs you row's own button. */
+    suspend fun run(action: NeedsAction) {
+        api.postJson(action.url)
     }
 }

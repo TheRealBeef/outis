@@ -3,7 +3,7 @@
 ``clean`` turns a brief's proposal into ``{moves, merges, new_folders, keep, why}``; ``compute`` applies it to
 the wiki's ordinary pages and folders: per page old -> new path, per folder a status on the Now and Proposed
 side with page counts, the issues (blocking: missing source, collision, fixed folder, a folder onto itself, a
-page moved twice, too many moves; shown only: unplaced pages) and the execution instructions workers follow
+page moved twice, too many moves; shown only: unplaced pages) and the execution instructions helpers follow
 (``instructions``: subfolder, merge by full path, rename via move + new_title). No DB, no model.
 
 Moves: ``from`` = a folder (whole folder moves / renames; ``to`` = its new path, an existing folder = merged
@@ -104,11 +104,11 @@ def _instruction(kind: str, src: str, to: str, n: int = 0) -> Dict[str, Any]:
     return {"kind": kind, "from": src, "to": to, "text": text}
 
 
-def clean(value: Any) -> Optional[Dict[str, Any]]:
+def clean(value: Any, *, empty: bool = False) -> Optional[Dict[str, Any]]:
     """Brief proposal -> ``{moves: [{from, to}], merges: [{pages, into, why?}], compacts: [{pages, into, why?}],
     removes: [{pages, why?}], rewrites: [{page, why?}], new_folders, keep, why, clipped}``; None when it proposes
-    nothing. ``folders`` (older briefs) = new_folders."""
-    from src.constants import (LEAD_BRIEF_ITEM_CHARS, LEAD_TEXT_MAX_CHARS, WIKI_PROPOSAL_COMPACTS_MAX,
+    nothing (``empty``: the empty table). ``folders`` (older briefs) = new_folders."""
+    from src.constants import (BRIEF_ITEM_CHARS, BRIEF_TEXT_MAX_CHARS, WIKI_PROPOSAL_COMPACTS_MAX,
                                WIKI_PROPOSAL_FOLDERS_MAX, WIKI_PROPOSAL_KEEP_MAX, WIKI_PROPOSAL_MERGE_PAGES_MAX,
                                WIKI_PROPOSAL_MERGES_MAX, WIKI_PROPOSAL_MOVES_MAX, WIKI_PROPOSAL_REMOVES_MAX,
                                WIKI_PROPOSAL_REWRITES_MAX)
@@ -116,7 +116,7 @@ def clean(value: Any) -> Optional[Dict[str, Any]]:
         return None
 
     def p(v: Any) -> str:
-        return _path(v, LEAD_BRIEF_ITEM_CHARS)
+        return _path(v, BRIEF_ITEM_CHARS)
 
     def paths(raw: Any, limit: int) -> List[str]:
         out: List[str] = []
@@ -135,7 +135,7 @@ def clean(value: Any) -> Optional[Dict[str, Any]]:
                 seen.add(key)
                 moves.append({"from": p(m.get("from")), "to": p(m.get("to"))})
     def why(m: Dict[str, Any]) -> Dict[str, str]:
-        w = str(m.get("why") or "").strip()[:LEAD_BRIEF_ITEM_CHARS]
+        w = str(m.get("why") or "").strip()[:BRIEF_ITEM_CHARS]
         return {"why": w} if w else {}
 
     def groups(key: str, with_into: bool) -> List[Dict[str, Any]]:
@@ -167,13 +167,13 @@ def clean(value: Any) -> Optional[Dict[str, Any]]:
            "rewrites": rewrites[:WIKI_PROPOSAL_REWRITES_MAX],
            "new_folders": paths(value.get("new_folders") or value.get("folders"), WIKI_PROPOSAL_FOLDERS_MAX),
            "keep": paths(value.get("keep"), WIKI_PROPOSAL_KEEP_MAX),
-           "why": str(value.get("why") or "").strip()[:LEAD_TEXT_MAX_CHARS]}
+           "why": str(value.get("why") or "").strip()[:BRIEF_TEXT_MAX_CHARS]}
     clipped = (max(0, len(moves) - WIKI_PROPOSAL_MOVES_MAX) + max(0, len(merges) - WIKI_PROPOSAL_MERGES_MAX)
                + max(0, len(compacts) - WIKI_PROPOSAL_COMPACTS_MAX) + max(0, len(removes) - WIKI_PROPOSAL_REMOVES_MAX)
                + max(0, len(rewrites) - WIKI_PROPOSAL_REWRITES_MAX))
     if clipped:
         out["clipped"] = clipped
-    if not any(out[k] for k in ("moves", "merges", "compacts", "removes", "rewrites", "new_folders")):
+    if not empty and not any(out[k] for k in ("moves", "merges", "compacts", "removes", "rewrites", "new_folders")):
         return None
     return out
 
@@ -663,7 +663,8 @@ def compute(pages: Iterable[str], folders: Iterable[str], proposal: Optional[Dic
             if r["from"] in left:
                 r["unplaced"] = True
         if left:
-            issue("unplaced", f"{len(left)} page(s) have no destination: they stay at the top level, in "
+            issue("unplaced", ("1 page has no destination: it stays" if len(left) == 1 else
+                               f"{len(left)} pages have no destination: they stay") + " at the top level, in "
                   f"{inbox}/ or in a folder the rest of which moves.", left)
 
     counted = {"pages": len(rows), "moving": sum(1 for r in rows if r["how"] in ("move", "folder")),
@@ -710,7 +711,7 @@ def exclusions(raw: Any, limit: int = 200) -> List[Dict[str, str]]:
 
 
 def exclusion_lines(items: List[Dict[str, str]]) -> List[str]:
-    """Exclusions as lines for the lead."""
+    """Exclusions as lines for the agent."""
     lines = []
     for x in items:
         if x["kind"] == "move":

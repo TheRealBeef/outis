@@ -10,7 +10,7 @@ import re
 import uuid
 from typing import Any, Iterable
 
-from src.constants import NOTIFY_CHANNELS, NOTIFY_SOURCES, NOTIFY_TEXT_MAX_CHARS
+from src.constants import NOTIFY_CHANNELS, NOTIFY_PRIVATE_DATA_KEYS, NOTIFY_SOURCES, NOTIFY_TEXT_MAX_CHARS
 
 logger = logging.getLogger(__name__)
 
@@ -18,6 +18,7 @@ WEBHOOK_PRESET_TEMPLATES = {
     "discord_webhook": '{"embeds": [{"title": "{{title}}", "description": "{{message}}", "color": 5793266}]}',
 }
 _PENDING: set = set()
+CHAT_WORK_SOURCES = ("waiting_for_you", "turn_done", "background_work", "goal")
 CLIP_MARKER = "\n\n[... cut here: {n} more characters; the full text is in Outis]"
 
 
@@ -374,17 +375,41 @@ def prune_logs(days: int | None = None, now=None) -> int:
     return int(n or 0)
 
 
+def _of_parked_chat(link: Any) -> bool:
+    """The entry opens an archived / trashed chat, or a chat of such a project: its work is on hold."""
+    from src.agent import autonomy
+    from src.notify.feed import chat_of
+    sid = chat_of(str(link or ""))
+    return bool(sid) and autonomy.held(autonomy.chat_usable(sid))
+
+
+PRIVATE_BODY = "Its text is not in this notice. Open the chat to see it."
+_PRIVATE_TITLE = {"waiting_for_you": "waits for you", "approvals": "waits for you", "turn_done": "turn finished",
+                  "plan_changes": "waits for you"}
+
+
+def _of_private_chat(chat: Any, link: Any) -> bool:
+    from core import private_chats
+    from src.notify.feed import chat_of
+    return private_chats.private_work(chat, chat_of(str(link or "")))
+
+
 async def notify(source: str, title: str, body: str = "", *, owner: str | None = None,
                  priority: str = "default", tags: str = "", ref: str = "",
                  channels: Iterable[str] | None = None, exclude: Iterable[str] = (),
                  force: bool = False, settings_override: dict | None = None, open: str = "",
                  kind: str = "", feed_id: int | None = None, data: dict | None = None,
-                 loud: bool = False, attachments: list | None = None) -> dict[str, Any]:
+                 loud: bool = False, attachments: list | None = None, chat: str = "") -> dict[str, Any]:
     """Send one notification from ``source`` to picked channels. Never raises; returns {"source", "skipped",
     "sent", "errors", "delivered", "feed_id"}. ``loud`` = never quiet (a deadline waits on the user).
     ``attachments``: picture items (src/messages/attachments.py): email attaches stills, webhook gets link
     lines, browser / app entries carry them in ``data.attachments`` (the app shows the first as the
-    notification's picture)."""
+    notification's picture). ``chat``: the chat it is about, when ``open`` leads elsewhere."""
+    if _of_private_chat(chat, open):
+        title, body, attachments = f"Nobody chat: {_PRIVATE_TITLE.get(source, 'news')}", PRIVATE_BODY, None
+        data = {k: v for k, v in (data or {}).items() if k in NOTIFY_PRIVATE_DATA_KEYS} or None
+    if source in CHAT_WORK_SOURCES and await asyncio.to_thread(_of_parked_chat, open):
+        return {"source": source, "skipped": True, "sent": [], "errors": {}, "delivered": False, "feed_id": feed_id}
     settings = _settings(settings_override)
     title = clip_title(title) or NOTIFY_SOURCES.get(source, "Notification")
     body = str(body or "").strip()
@@ -484,17 +509,19 @@ async def notify(source: str, title: str, body: str = "", *, owner: str | None =
     return out
 
 
-def settle(owner: str | None, ref: str) -> list[int]:
+def settle(owner: str | None, ref: str, *, chat: bool = False) -> list[int]:
     """What entries of ``ref`` (notify's ``ref`` = feed ``item_id``) asked is done (a question answered): they turn
-    read, so no client toasts them late or on replay; phones drop theirs. Returns ids."""
+    read, so no client toasts them late or on replay; phones drop theirs. ``chat``: ``ref`` is a chat put away, its
+    work entries settle. Returns ids."""
     if not ref:
         return []
     from core.database import NotificationFeedItem, SessionLocal, utcnow_naive
     try:
         with SessionLocal() as db:
             rows = (db.query(NotificationFeedItem)
-                    .filter(NotificationFeedItem.owner == (owner or None), NotificationFeedItem.item_id == str(ref)[:200],
-                            NotificationFeedItem.read_at.is_(None)).all())
+                    .filter(NotificationFeedItem.owner == (owner or None), NotificationFeedItem.read_at.is_(None),
+                            *((NotificationFeedItem.chat_id == str(ref), NotificationFeedItem.source.in_(CHAT_WORK_SOURCES))
+                              if chat else (NotificationFeedItem.item_id == str(ref)[:200],))).all())
             for r in rows:
                 r.read_at = utcnow_naive()
             db.commit()

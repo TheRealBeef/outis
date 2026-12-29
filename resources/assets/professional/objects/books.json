@@ -560,6 +560,7 @@
    "z": 2
   }
  ],
+ "units": 2,
  "line": {
   "colour": "$line",
   "width": 2
@@ -596,10 +597,8 @@
   "tier": 1,
   "aliases": [
    "book stack",
-   "stack of books",
-   "library"
+   "stack of books"
   ]
  },
- "description": "Professional stack of three books, side view: clean real-ratio red, blue and green books with cream page edges and spine bands; the top one a little askew.",
- "units": 2
+ "description": "Professional stack of three books, side view: clean real-ratio red, blue and green books with cream page edges and spine bands; the top one a little askew."
 }

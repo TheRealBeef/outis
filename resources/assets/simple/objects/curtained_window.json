@@ -1,0 +1,731 @@
+{
+ "name": "Curtained window",
+ "kind": "object",
+ "colours": {
+  "curtain": "#d5534e",
+  "tie": "#f2c43c",
+  "frame": "#fdfaf2",
+  "glass": "#8fc4ff",
+  "roof": "#7488b0",
+  "metal": "#a87b35",
+  "line": "#5a3f34"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0.0,
+    0.0
+   ],
+   "shapes": [
+    {
+     "shape": "rect",
+     "x": -74.48,
+     "y": -182,
+     "w": 148.96,
+     "h": 156,
+     "r": 8.94,
+     "fill": "$frame"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -66.48,
+       -174
+      ],
+      [
+       -4.0,
+       -174
+      ],
+      [
+       -4.0,
+       -34
+      ],
+      [
+       -66.48,
+       -34
+      ]
+     ],
+     "fill": "$glass",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -64.98,
+       -35.5
+      ],
+      [
+       -64.98,
+       -71.9
+      ],
+      [
+       -39.998400000000004,
+       -71.9
+      ],
+      [
+       -39.998400000000004,
+       -91.5
+      ],
+      [
+       -23.344,
+       -91.5
+      ],
+      [
+       -23.344,
+       -77.5
+      ],
+      [
+       -5.5,
+       -77.5
+      ],
+      [
+       -5.5,
+       -35.5
+      ]
+     ],
+     "fill": "$roof",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -32.116,
+       -171
+      ],
+      [
+       -16.495999999999995,
+       -171
+      ],
+      [
+       -35.24,
+       -118.0
+      ],
+      [
+       -50.86,
+       -118.0
+      ]
+     ],
+     "fill": "#ffffff",
+     "smooth": false,
+     "opacity": 0.45,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       4.0,
+       -174
+      ],
+      [
+       66.48,
+       -174
+      ],
+      [
+       66.48,
+       -34
+      ],
+      [
+       4.0,
+       -34
+      ]
+     ],
+     "fill": "$glass",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       5.5,
+       -35.5
+      ],
+      [
+       5.5,
+       -99.9
+      ],
+      [
+       23.344,
+       -99.9
+      ],
+      [
+       23.344,
+       -80.30000000000001
+      ],
+      [
+       42.3776,
+       -80.30000000000001
+      ],
+      [
+       42.3776,
+       -66.3
+      ],
+      [
+       64.98,
+       -66.3
+      ],
+      [
+       64.98,
+       -35.5
+      ]
+     ],
+     "fill": "$roof",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       38.364000000000004,
+       -171
+      ],
+      [
+       53.98400000000001,
+       -171
+      ],
+      [
+       35.24,
+       -118.0
+      ],
+      [
+       19.62,
+       -118.0
+      ]
+     ],
+     "fill": "#ffffff",
+     "smooth": false,
+     "opacity": 0.45,
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -80.48,
+     "y": -29,
+     "w": 160.96,
+     "h": 10,
+     "r": 0.6,
+     "fill": "$frame"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  },
+  {
+   "id": "curtains",
+   "joint": [
+    0.0,
+    -194
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -90.0,
+       -192
+      ],
+      [
+       -36.0,
+       -192
+      ],
+      [
+       -43.56,
+       -126.0
+      ],
+      [
+       -62.0,
+       -72.0
+      ],
+      [
+       -51.120000000000005,
+       0
+      ],
+      [
+       -90.0,
+       0
+      ]
+     ],
+     "fill": "$curtain",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -88.5,
+       -190
+      ],
+      [
+       -77.0,
+       -190
+      ],
+      [
+       -81.0,
+       -72.0
+      ],
+      [
+       -75.0,
+       -1.5
+      ],
+      [
+       -88.5,
+       -1.5
+      ]
+     ],
+     "fill": "$curtain.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -63.0,
+       -190
+      ],
+      [
+       -53.279999999999994,
+       -190
+      ],
+      [
+       -68.16,
+       -72.0
+      ],
+      [
+       -73.2,
+       -72.0
+      ]
+     ],
+     "fill": "$curtain.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -91.0,
+     "y": -77.0,
+     "w": 31,
+     "h": 10,
+     "r": 0.6,
+     "fill": "$tie"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       90.0,
+       -192
+      ],
+      [
+       36.0,
+       -192
+      ],
+      [
+       43.56,
+       -126.0
+      ],
+      [
+       62.0,
+       -72.0
+      ],
+      [
+       51.120000000000005,
+       0
+      ],
+      [
+       90.0,
+       0
+      ]
+     ],
+     "fill": "$curtain",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       88.5,
+       -190
+      ],
+      [
+       77.0,
+       -190
+      ],
+      [
+       81.0,
+       -72.0
+      ],
+      [
+       75.0,
+       -1.5
+      ],
+      [
+       88.5,
+       -1.5
+      ]
+     ],
+     "fill": "$curtain.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       63.0,
+       -190
+      ],
+      [
+       53.279999999999994,
+       -190
+      ],
+      [
+       68.16,
+       -72.0
+      ],
+      [
+       73.2,
+       -72.0
+      ]
+     ],
+     "fill": "$curtain.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": 60.0,
+     "y": -77.0,
+     "w": 31,
+     "h": 10,
+     "r": 0.6,
+     "fill": "$tie"
+    }
+   ],
+   "parent": "body",
+   "z": 2,
+   "swaps": {
+    "closed": {
+     "shapes": [
+      {
+       "shape": "rect",
+       "x": -90.0,
+       "y": -192,
+       "w": 90.0,
+       "h": 192,
+       "r": 5.4,
+       "fill": "$curtain"
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -81.125,
+         -186
+        ],
+        [
+         -73.125,
+         -186
+        ],
+        [
+         -73.125,
+         -6
+        ],
+        [
+         -81.125,
+         -6
+        ]
+       ],
+       "fill": "$curtain.shade",
+       "smooth": false,
+       "stroke": "none"
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -58.625,
+         -186
+        ],
+        [
+         -50.625,
+         -186
+        ],
+        [
+         -50.625,
+         -6
+        ],
+        [
+         -58.625,
+         -6
+        ]
+       ],
+       "fill": "$curtain.shade",
+       "smooth": false,
+       "stroke": "none"
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -36.125,
+         -186
+        ],
+        [
+         -28.125,
+         -186
+        ],
+        [
+         -28.125,
+         -6
+        ],
+        [
+         -36.125,
+         -6
+        ]
+       ],
+       "fill": "$curtain.shade",
+       "smooth": false,
+       "stroke": "none"
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -13.625,
+         -186
+        ],
+        [
+         -5.625,
+         -186
+        ],
+        [
+         -5.625,
+         -6
+        ],
+        [
+         -13.625,
+         -6
+        ]
+       ],
+       "fill": "$curtain.shade",
+       "smooth": false,
+       "stroke": "none"
+      },
+      {
+       "shape": "rect",
+       "x": 0,
+       "y": -192,
+       "w": 90.0,
+       "h": 192,
+       "r": 5.4,
+       "fill": "$curtain"
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         8.875,
+         -186
+        ],
+        [
+         16.875,
+         -186
+        ],
+        [
+         16.875,
+         -6
+        ],
+        [
+         8.875,
+         -6
+        ]
+       ],
+       "fill": "$curtain.shade",
+       "smooth": false,
+       "stroke": "none"
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         31.375,
+         -186
+        ],
+        [
+         39.375,
+         -186
+        ],
+        [
+         39.375,
+         -6
+        ],
+        [
+         31.375,
+         -6
+        ]
+       ],
+       "fill": "$curtain.shade",
+       "smooth": false,
+       "stroke": "none"
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         53.875,
+         -186
+        ],
+        [
+         61.875,
+         -186
+        ],
+        [
+         61.875,
+         -6
+        ],
+        [
+         53.875,
+         -6
+        ]
+       ],
+       "fill": "$curtain.shade",
+       "smooth": false,
+       "stroke": "none"
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         76.375,
+         -186
+        ],
+        [
+         84.375,
+         -186
+        ],
+        [
+         84.375,
+         -6
+        ],
+        [
+         76.375,
+         -6
+        ]
+       ],
+       "fill": "$curtain.shade",
+       "smooth": false,
+       "stroke": "none"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "rail",
+   "joint": [
+    0.0,
+    -194
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -98.0,
+       -197.0
+      ],
+      [
+       98.0,
+       -197.0
+      ],
+      [
+       98.0,
+       -191.0
+      ],
+      [
+       -98.0,
+       -191.0
+      ]
+     ],
+     "fill": "$metal",
+     "smooth": false
+    },
+    {
+     "shape": "circle",
+     "cx": -97.0,
+     "cy": -194,
+     "r": 6,
+     "fill": "$metal"
+    },
+    {
+     "shape": "circle",
+     "cx": 97.0,
+     "cy": -194,
+     "r": 6,
+     "fill": "$metal"
+    }
+   ],
+   "parent": "body",
+   "z": 3
+  }
+ ],
+ "units": 2,
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "simple",
+  "id": "curtained_window",
+  "name": "curtained window",
+  "group": "objects",
+  "subgroup": "household",
+  "tags": [
+   "curtained window",
+   "window",
+   "curtains",
+   "drapes",
+   "curtain rail",
+   "hotel room",
+   "bedroom",
+   "living room",
+   "fixture"
+  ],
+  "kind": "object",
+  "template": "object_rigid",
+  "size_cm": {
+   "h": 145,
+   "w": 145,
+   "d": 12
+  },
+  "drawn": "front",
+  "main": "curtain",
+  "tier": 2,
+  "aliases": [
+   "curtains",
+   "drapes",
+   "window with curtains"
+  ]
+ },
+ "views": {
+  "front": {}
+ },
+ "states": {
+  "open": {
+   "curtains": 0
+  },
+  "closed": {
+   "curtains": {
+    "swap": "closed"
+   }
+  }
+ },
+ "description": "Simple window seen front-on between two long red curtains on a brass rail: tied back with yellow bands, sky and grey roofs in the panes (state open), or drawn together (closed). Room fixture: a wall item."
+}

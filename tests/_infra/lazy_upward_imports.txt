@@ -3,10 +3,8 @@
 # the target feature above the importer; cut a hop of it, or move the needed piece down / pass it in.
 # Sites: python -m tests._infra.test_import_layers; regroup and drop gone lines: ... --write
 
-## src.agent -> src.chat: src.chat -> src.agent (src/chat/request.py:18)
+## src.agent -> src.chat: src.chat -> src.agent (src/chat/request.py:21)
 src.agent.context.compactor -> src.chat.summaries
-src.agent.lead.user -> src.chat.steer
-src.agent.lead.workers -> src.chat.steer
 src.agent.loop_context -> src.chat.folders
 src.agent.loop_prompt -> src.chat.folders
 src.agent.loop_turn_approval -> src.chat.folders
@@ -14,11 +12,10 @@ src.agent.loop_turn_request -> src.chat.steer
 src.agent.loop_turn_setup -> src.chat.request_payload
 src.agent.routes.autonomy -> src.chat.routes.sessions
 
-## src.data -> src.agent: src.agent -> src.tools (src/agent/loop_tool_calls.py:10); src.tools -> src.research (src/tools/impl/research.py:11); src.research -> src.data (src/research/routes.py:17)
+## src.data -> src.agent: src.agent -> src.tools (src/agent/loop_tool_calls.py:11); src.tools -> src.research (src/tools/impl/research.py:13); src.research -> src.data (src/research/routes.py:17)
 src.data.lifecycle -> src.agent.autonomy
 src.data.lifecycle -> src.agent.chat_queue
 src.data.lifecycle -> src.agent.goals
-src.data.lifecycle -> src.agent.lead
 src.data.lifecycle -> src.agent.runs
 src.data.lifecycle -> src.agent.subagents
 src.data.lifecycle -> src.agent.wakeups
@@ -29,7 +26,7 @@ src.data.reset -> src.agent.runs
 src.data.lifecycle -> src.app.status
 src.data.routes.data -> src.app.status
 
-## src.data -> src.automations: src.automations -> src.tools (src/automations/tool_families.py:10); src.tools -> src.research (src/tools/impl/research.py:11); src.research -> src.data (src/research/routes.py:17)
+## src.data -> src.automations: src.automations -> src.tools (src/automations/tool_families.py:10); src.tools -> src.research (src/tools/impl/research.py:13); src.research -> src.data (src/research/routes.py:17)
 src.data.archive -> src.automations.notebook_jobs
 src.data.housekeeping_runs -> src.automations.action_policy
 src.data.housekeeping_runs -> src.automations.event_bus
@@ -37,7 +34,7 @@ src.data.housekeeping_runs -> src.automations.scheduler
 src.data.trash -> src.automations.automation_trash
 src.data.trash -> src.automations.run_trash
 
-## src.data -> src.chat: src.chat -> src.data (src/chat/routes/chat.py:20)
+## src.data -> src.chat: src.chat -> src.data (src/chat/routes/chat.py:21)
 src.data.owner_data -> src.chat.presets
 src.data.reset -> src.chat.routes.chat
 src.data.trash -> src.chat.request
@@ -51,7 +48,7 @@ src.data.reset -> src.research.pipeline
 src.data.trash -> src.research.images
 src.data.trash -> src.research.trash
 
-## src.data -> src.tools: src.tools -> src.research (src/tools/impl/research.py:11); src.research -> src.data (src/research/routes.py:17)
+## src.data -> src.tools: src.tools -> src.research (src/tools/impl/research.py:13); src.research -> src.data (src/research/routes.py:17)
 src.data.bulk_tidy -> src.tools.impl.todos
 src.data.lifecycle -> src.tools.approvals
 src.data.owner_data -> src.tools.output_spill
@@ -73,7 +70,7 @@ src.documents.routes.uploads -> src.gallery.trust
 src.documents.uploads -> src.gallery.image_worker
 src.documents.wiki -> src.gallery.visuals.table
 
-## src.documents -> src.mail: src.mail -> src.documents (src/mail/routes/__init__.py:42)
+## src.documents -> src.mail: src.mail -> src.documents (src/mail/attachment_text.py:4)
 src.documents.routes.documents -> src.mail.route_helpers
 src.documents.routes.documents -> src.mail.routes
 
@@ -93,10 +90,10 @@ src.memory.context -> src.agent.ai_interaction
 src.memory.extractor -> src.agent.stopped_turn
 src.memory.routes -> src.agent.stopped_turn
 
-## src.memory -> src.chat: src.chat -> src.agent (src/chat/request.py:18); src.agent -> src.memory (src/agent/ai_interaction.py:12)
+## src.memory -> src.chat: src.chat -> src.agent (src/chat/request.py:21); src.agent -> src.memory (src/agent/ai_interaction.py:12)
 src.memory.context -> src.chat.processor
 
-## src.models -> src.agent: src.agent -> src.models (src/agent/loop_artifacts.py:8)
+## src.models -> src.agent: src.agent -> src.models (src/agent/loop_tool_calls.py:10)
 src.models.interactive_gate -> src.agent.runs
 src.models.llm.fallback -> src.agent.context.compactor
 src.models.llm.gate -> src.agent.turn_status
@@ -114,16 +111,16 @@ src.models.interactive_gate -> src.automations.run_gate
 src.models.llm.call -> src.automations.run_gate
 src.models.llm.gate -> src.automations.run_gate
 
-## src.models -> src.chat: src.chat -> src.models (src/chat/request.py:16)
+## src.models -> src.chat: src.chat -> src.models (src/chat/request.py:17)
 src.models.interactive_gate -> src.chat.routes.chat
 
-## src.models -> src.gallery: src.gallery -> src.models (src/gallery/routes/gallery.py:30)
+## src.models -> src.gallery: src.gallery -> src.models (src/gallery/routes/gallery.py:32)
 src.models.vision_images -> src.gallery.image_worker
 
-## src.models -> src.memory: src.memory -> src.models (src/memory/routes.py:25)
+## src.models -> src.memory: src.memory -> src.models (src/memory/routes.py:23)
 src.models.reindex_job -> src.memory.store
 
-## src.models -> src.tools: src.tools -> src.models (src/tools/index.py:12)
+## src.models -> src.tools: src.tools -> src.models (src/tools/index.py:16)
 src.models.reindex_job -> src.tools.index
 src.models.routes.embeddings -> src.tools.index
 src.models.routes.models -> src.tools.categories
@@ -134,31 +131,28 @@ src.models.routes.models -> src.tools.types
 src.notify.desktop_presence -> src.app.routes.auth
 src.notify.routes.share -> src.app.routes.auth
 
-## src.research -> src.agent: src.agent -> src.tools (src/agent/loop_tool_calls.py:10); src.tools -> src.research (src/tools/impl/research.py:11)
+## src.research -> src.agent: src.agent -> src.tools (src/agent/loop_tool_calls.py:11); src.tools -> src.research (src/tools/impl/research.py:13)
 src.research.pipeline -> src.agent.draft_cards.cards
 
 ## src.research -> src.app: src.app -> src.research (src/app/initializer.py:25)
 src.research.queue -> src.app.live_events
 src.research.queue -> src.app.status
 
-## src.research -> src.automations: src.automations -> src.tools (src/automations/tool_families.py:10); src.tools -> src.research (src/tools/impl/research.py:11)
+## src.research -> src.automations: src.automations -> src.tools (src/automations/tool_families.py:10); src.tools -> src.research (src/tools/impl/research.py:13)
 src.research.handler -> src.automations.event_bus
 src.research.routes -> src.automations.event_bus
 src.research.store -> src.automations.notebook_jobs
 src.research.vault -> src.automations.notebook_jobs
 src.research.watch -> src.automations.builtin_actions
 
-## src.research -> src.chat: src.chat -> src.research (src/chat/turn/relay.py:27)
-src.research.handler -> src.chat.request
+## src.research -> src.chat: src.chat -> src.research (src/chat/routes/chat.py:55)
 src.research.routes -> src.chat.routes.sessions
 
-## src.research -> src.tools: src.tools -> src.research (src/tools/impl/research.py:11)
+## src.research -> src.tools: src.tools -> src.research (src/tools/impl/research.py:13)
 src.research.pipeline -> src.tools.utils
 
-## src.sandbox -> src.agent: src.agent -> src.tools (src/agent/loop_tool_calls.py:10); src.tools -> src.sandbox (src/tools/impl/subprocess_tools.py:17)
+## src.sandbox -> src.agent: src.agent -> src.tools (src/agent/loop_tool_calls.py:11); src.tools -> src.sandbox (src/tools/impl/subprocess_tools.py:17)
 src.sandbox.bg_monitor -> src.agent.ai_interaction
-src.sandbox.bg_monitor -> src.agent.loop
-src.sandbox.bg_monitor -> src.agent.runs
 src.sandbox.bg_monitor -> src.agent.wakeups
 
 ## src.sandbox -> src.automations: src.automations -> src.tools (src/automations/tool_families.py:10); src.tools -> src.sandbox (src/tools/impl/subprocess_tools.py:17)
@@ -176,13 +170,9 @@ src.sandbox.bg_jobs -> src.tools.runtime.authority
 src.sandbox.bg_jobs -> src.tools.runtime.process_resources
 src.sandbox.bg_jobs -> src.tools.runtime.resources
 src.sandbox.bg_monitor -> src.tools.impl.bg_job_tools
-src.sandbox.bg_monitor -> src.tools.request
 src.sandbox.bg_monitor -> src.tools.runtime.authority
 src.sandbox.bg_monitor -> src.tools.runtime.effect_adapters
 src.sandbox.bg_monitor -> src.tools.runtime.process_resources
-src.sandbox.bg_monitor -> src.tools.schemas
-src.sandbox.bg_monitor -> src.tools.turn_contract
-src.sandbox.bg_monitor -> src.tools.utils
 src.sandbox.containment -> src.tools.runtime.journal
 src.sandbox.containment_worker -> src.tools.runtime.process_resources
 src.sandbox.containment_worker -> src.tools.runtime.resources
@@ -202,10 +192,10 @@ src.sandbox.script_bridge -> src.tools.runtime.journal
 src.sandbox.script_bridge -> src.tools.turn_contract
 src.sandbox.script_bridge -> src.tools.types
 
-## src.search -> src.chat: src.chat -> src.search (src/chat/processor.py:11)
+## src.search -> src.chat: src.chat -> src.search (src/chat/processor.py:10)
 src.search.search_all -> src.chat.session_search
 
-## src.settings -> src.automations: src.automations -> src.settings (src/automations/routes/automations.py:26)
+## src.settings -> src.automations: src.automations -> src.settings (src/automations/routes/automations.py:27)
 src.settings.routes.wizards -> src.automations.starters
 src.settings.user_time -> src.automations.scheduler
 src.settings.wizards -> src.automations.starters
@@ -219,7 +209,7 @@ src.settings.routes.prefs -> src.ui.web_view_prefs
 ## src.skills -> src.app: src.app -> src.skills (src/app/initializer.py:17)
 src.skills.routes -> src.app.status
 
-## src.tools -> src.agent: src.agent -> src.tools (src/agent/loop_tool_calls.py:10)
+## src.tools -> src.agent: src.agent -> src.tools (src/agent/loop_tool_calls.py:11)
 src.tools.approvals -> src.agent.subagents
 src.tools.budget -> src.agent.context.settings
 src.tools.detail -> src.agent.loop
@@ -231,11 +221,9 @@ src.tools.impl.goal -> src.agent.goals
 src.tools.impl.image -> src.agent.ai_interaction
 src.tools.impl.interaction_tools -> src.agent.loop
 src.tools.impl.interaction_tools -> src.agent.personas.handoff
-src.tools.impl.lead -> src.agent.lead
 src.tools.impl.model_interaction_tools -> src.agent.teacher_escalation
 src.tools.impl.session_tools -> src.agent.stopped_turn
 src.tools.impl.system -> src.agent.draft_cards.cards
-src.tools.impl.wakeup -> src.agent.autonomy
 src.tools.impl.wakeup -> src.agent.subagents
 src.tools.impl.wakeup -> src.agent.wakeups
 src.tools.instructions -> src.agent.loop
@@ -292,7 +280,7 @@ src.trust.security -> src.agent.loop
 src.trust.review -> src.app.status
 src.trust.routes.keyvault -> src.app.status
 
-## src.trust -> src.automations: src.automations -> src.trust (src/automations/webhooks.py:18)
+## src.trust -> src.automations: src.automations -> src.trust (src/automations/webhooks.py:19)
 src.trust.approvals.decision_log -> src.automations.approval_rules
 src.trust.approvals.decision_log -> src.automations.scheduler
 src.trust.approvals.reviewer -> src.automations.approval_rules
@@ -305,12 +293,12 @@ src.trust.capabilities -> src.automations.info
 src.trust.capabilities -> src.automations.scheduler
 src.trust.capabilities -> src.automations.tool_families
 
-## src.trust -> src.chat: src.chat -> src.trust (src/chat/request.py:21)
+## src.trust -> src.chat: src.chat -> src.trust (src/chat/request.py:24)
 src.trust.approvals.reviewer -> src.chat.request_payload
 src.trust.capabilities -> src.chat.folders
 src.trust.review -> src.chat.routes.chat
 
-## src.trust -> src.sandbox: src.sandbox -> src.trust (src/sandbox/bg_monitor.py:13)
+## src.trust -> src.sandbox: src.sandbox -> src.trust (src/sandbox/background_tool_jobs.py:13)
 src.trust.approvals.decision_log -> src.sandbox.outside_run
 src.trust.approvals.exceptions -> src.sandbox.outside_run
 src.trust.approvals.exceptions -> src.sandbox.python_packages
@@ -323,7 +311,7 @@ src.trust.routes.approval_review -> src.sandbox.remote_shell
 ## src.trust -> src.skills: src.skills -> src.trust (src/skills/routes.py:16)
 src.trust.review -> src.skills.store
 
-## src.trust -> src.tools: src.tools -> src.trust (src/tools/turn_contract.py:16)
+## src.trust -> src.tools: src.tools -> src.trust (src/tools/turn_contract.py:19)
 src.trust.approvals.decision_log -> src.tools.impl.delegate
 src.trust.approvals.exceptions -> src.tools.impl.system
 src.trust.approvals.reviewer -> src.tools.describe
@@ -348,18 +336,18 @@ src.trust.security -> src.tools.utils
 src.trust.taint -> src.tools.execution
 src.trust.upload_trust -> src.tools.utils
 
-## src.trust -> src.workspace: src.workspace -> src.trust (src/workspace/routes.py:16)
+## src.trust -> src.workspace: src.workspace -> src.trust (src/workspace/routes.py:15)
 src.trust.review -> src.workspace.files
 src.trust.upload_trust -> src.workspace.files
 
-## src.vault -> src.agent: src.agent -> src.tools (src/agent/loop_tool_calls.py:10); src.tools -> src.research (src/tools/impl/research.py:11); src.research -> src.data (src/research/routes.py:17); src.data -> src.vault (src/data/routes/bulk_tidy.py:9)
+## src.vault -> src.agent: src.agent -> src.tools (src/agent/loop_tool_calls.py:11); src.tools -> src.research (src/tools/impl/research.py:13); src.research -> src.data (src/research/routes.py:17); src.data -> src.vault (src/data/routes/bulk_tidy.py:9)
 src.vault.knowledge -> src.agent.context.settings
 src.vault.knowledge -> src.agent.stopped_turn
 
 ## src.vault -> src.app: src.app -> src.vault (src/app/core_hooks.py:18)
 src.vault.routes.vault -> src.app.status
 
-## src.vault -> src.automations: src.automations -> src.vault (src/automations/routes/automations.py:19)
+## src.vault -> src.automations: src.automations -> src.vault (src/automations/routes/automations.py:20)
 src.vault.knowledge -> src.automations.notebook_jobs
 src.vault.manual.reference -> src.automations.builtin_actions
 src.vault.manual.reference -> src.automations.category
@@ -397,7 +385,7 @@ src.vault.gallery -> src.gallery.trust
 ## src.vault -> src.research: src.research -> src.data (src/research/routes.py:17); src.data -> src.vault (src/data/routes/bulk_tidy.py:9)
 src.vault.store -> src.research.vault
 
-## src.vault -> src.tools: src.tools -> src.research (src/tools/impl/research.py:11); src.research -> src.data (src/research/routes.py:17); src.data -> src.vault (src/data/routes/bulk_tidy.py:9)
+## src.vault -> src.tools: src.tools -> src.research (src/tools/impl/research.py:13); src.research -> src.data (src/research/routes.py:17); src.data -> src.vault (src/data/routes/bulk_tidy.py:9)
 src.vault.history -> src.tools.runtime.authority
 src.vault.knowledge -> src.tools.impl.delegate
 src.vault.manual.reference -> src.tools.categories

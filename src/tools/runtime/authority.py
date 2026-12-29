@@ -5,12 +5,14 @@ from contextlib import aclosing, contextmanager
 from contextvars import ContextVar
 from dataclasses import dataclass, replace
 from functools import wraps
+import hashlib
 from inspect import signature
 import json
 from pathlib import Path
 import re
 from uuid import uuid4
 
+from core import private_chats
 from src.tools.runtime.resources import (
     FilesystemRoot, ExternalResource, NativeBackendResource, OwnedScope, ProcessLaunchScope, ProcessResource,
     BackgroundJobResource, backend_from_dict, intersect_roots, seal_owned_scopes,
@@ -67,6 +69,11 @@ class ExactOperation:
         return cls(tool, normalized, action, transport_tool)
 
 
+def _hashed(text: str) -> str:
+    """An exact input as an incognito chat's snapshot names it: matches, says nothing."""
+    return text if text.startswith("sha256:") else "sha256:" + hashlib.sha256(text.encode("utf-8", "replace")).hexdigest()
+
+
 @dataclass(frozen=True)
 class OperationGrant:
     tool: str
@@ -84,7 +91,7 @@ class OperationGrant:
     def permits(self, operation):
         return (self.tool == operation.tool
                 and (self.actions is None or operation.action in self.actions)
-                and (self.inputs is None or operation.input in self.inputs))
+                and (self.inputs is None or operation.input in self.inputs or _hashed(operation.input) in self.inputs))
 
     def intersect(self, other):
         if self.tool != other.tool:
@@ -264,11 +271,12 @@ class RequestAuthority:
                        job_resources=tuple(r for r in self.job_resources if r.thread_id == rebound))
 
     def to_dict(self):
+        kept = _hashed if private_chats.has(self.session_id) else str
         return {"version": 5, "request_id": self.request_id, "owner": self.owner,
                 "session_id": self.session_id, "workspace": self.workspace,
                 "grants": [{"tool": g.tool,
                             "actions": None if g.actions is None else sorted(g.actions),
-                            "inputs": None if g.inputs is None else sorted(g.inputs)} for g in self.grants],
+                            "inputs": None if g.inputs is None else sorted(map(kept, g.inputs))} for g in self.grants],
                 "denied": sorted(self.denied), "block_all": self.block_all,
                 "disable_mcp": self.disable_mcp, "inherited": self.inherited,
                 "resource_roots": [r.to_dict() for r in self.resource_roots],
@@ -728,6 +736,27 @@ def runnable_tools(authority) -> frozenset:
     if not isinstance(authority, RequestAuthority) or authority.block_all:
         return frozenset()
     return frozenset(g.tool for g in authority.grants if g.tool not in authority.denied)
+
+
+def mode_refused(authority) -> frozenset:
+    """Granted tools refused only because the chat was set to Ask or Plan."""
+    if not isinstance(authority, RequestAuthority):
+        return frozenset()
+    why: dict = {}
+    for name, cause in authority.denial_causes:
+        why.setdefault(name, set()).add(cause)
+    return frozenset(g.tool for g in authority.grants
+                     if g.tool in authority.denied and why.get(g.tool) and why[g.tool] <= {"ask", "plan_mode"})
+
+
+def reattach(sealed):
+    """``sealed`` with its MCP servers and integrations as connected now (app restart, reconnect). Only the same server
+    with the same configuration; nothing is added."""
+    from src.tools.runtime.remote_resources import refresh_automation_backends
+    if not isinstance(sealed, RequestAuthority) or not sealed.backend_resources:
+        return sealed
+    return replace(sealed, backend_resources=refresh_automation_backends(sealed.backend_resources, (),
+                                                                         owner=sealed.owner))
 
 
 def drop_turn_local(sealed, fresh=None):

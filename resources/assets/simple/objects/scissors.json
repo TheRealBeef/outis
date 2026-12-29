@@ -487,6 +487,16 @@
    ],
    "parent": "body",
    "z": 1
+  },
+  {
+   "id": "grip",
+   "joint": [
+    0.0,
+    -29.23
+   ],
+   "shapes": [],
+   "parent": "body",
+   "z": 2
   }
  ],
  "line": {
@@ -522,6 +532,12 @@
   ],
   "size_cm": {
    "h": 17
+  },
+  "wear": {
+   "part": "hand_r",
+   "point": "centre",
+   "fit": "held",
+   "self": "grip"
   }
  },
  "views": {
@@ -547,6 +563,6 @@
    }
   }
  },
- "description": "Simple crisp cut-card scissors with silver blades and red finger loops, standing on the loops, open; states open and closed (the front blade turns about the screw).",
+ "description": "Simple crisp cut-card scissors with silver blades and red finger loops, standing on the loops, open; states open and closed (the front blade turns about the screw). Holdable: attach {\"to\": \"<person>\"} puts it in the hand (asset.wear: its drawing-less grip part on the hand_r centre, fit held (its real size against the holder's); attach keys given override it: part hand_l, fit, behind ...); front view on a front-facing person. Standalone it keeps its own drawing.",
  "units": 2
 }

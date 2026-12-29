@@ -319,7 +319,7 @@ export function _emailCleanupSettingsHtml() {
       </div>
       <div id="email-settings-cleanup-body" class="email-settings-section-body">
         <div class="email-settings-clean-actions">
-          <span class="email-unsub-status email-settings-clean-status" style="font-size:var(--text-sm);color:color-mix(in srgb,var(--fg) 68%,transparent);"></span>
+          <span class="email-unsub-status email-settings-clean-status" style="font-size:var(--text-sm);color:color-mix(in srgb,var(--fg) max(68%, var(--fg-min)),transparent);"></span>
           <button type="button" class="memory-toolbar-btn email-settings-clean-btn">
             ${icon('sparkles', { size: 11, attrs: 'style="vertical-align:-1px;margin-right:2px;color:var(--accent);"' })}
             <span>Clean</span>

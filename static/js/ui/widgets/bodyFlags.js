@@ -3,10 +3,9 @@ const FLAGS = [
   ['bf-plan-change-waiting', '#composer-overlay .plan-change-waiting:not([hidden])'],
   ['bf-incognito-on', '.chat-top-bar .incognito-indicator[data-display]:not([data-display="none"])'],
   ['bf-lookout-shown', '#lookout-host:not([hidden])'],
-  ['bf-lead-detail-open', '.lead-detail:not([hidden])'],
 ];
 const IDS = new Set(['composer-overlay', 'lookout-host']);
-const CLASSES = ['doc-version-panel', 'plan-change-waiting', 'incognito-indicator', 'lead-detail',
+const CLASSES = ['doc-version-panel', 'plan-change-waiting', 'incognito-indicator',
   'chat-top-bar'];
 const ANY = '#composer-overlay, #lookout-host, ' + CLASSES.map(c => '.' + c).join(', ');
 

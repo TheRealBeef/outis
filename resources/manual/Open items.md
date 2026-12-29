@@ -18,10 +18,10 @@ Tasks and questions written in wiki pages (- [ ], > [!todo], - [?], > [!question
 ## Where in the UI
 
 - **Library > Open items** (deep link `#open=library&tab=items`; its count = questions Outis has about your pages, listed first): every open item, grouped by page, the earliest date first. Filters: tasks / questions, open / done / all, any date / overdue / next 7 days / dated, text.
-- **A project's Plan tab**: the same list for the project's page, its wiki folder and pages that link its page.
+- **A project's Work tab**: the same list for the project's page and its wiki folder, plus single lines on other pages that link to the project (`- [ ] Order paint for [[Shed]]`) and the lines under them.
 - **Overdue wiki items**: open items whose date has passed (Home; not in Needs you, which lists only decisions). **Questions for you**: each `@me` question as a question card; your answer settles the line (`Q → answer`).
 - **Tasks**: a task scheduled from a wiki line shows "From the wiki: <page>" with a link back.
-- Phone: Wiki > **Open items** tab (what Outis asks first, counted); a project's Overview has "Open items in the project's pages".
+- Phone: Wiki > **Open items** tab (what Outis asks first, counted); a project's Work tab has "Open items from the wiki".
 
 ## What you can do
 

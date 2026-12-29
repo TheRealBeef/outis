@@ -1,0 +1,445 @@
+{
+ "name": "Gangway door",
+ "kind": "object",
+ "colours": {
+  "leaf": "#cfa648",
+  "frame": "#98a2ad",
+  "glass": "#bcd3e2",
+  "metal": "#cfd5db",
+  "go": "#5aa873",
+  "seat": "#33608f",
+  "wall": "#e6e2d8",
+  "floor": "#717d8b",
+  "line": "#2d353e"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0.0,
+    0.0
+   ],
+   "shapes": [
+    {
+     "shape": "rect",
+     "x": -56.0,
+     "y": -279,
+     "w": 112,
+     "h": 279,
+     "r": 2.24,
+     "fill": "$frame"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -48.0,
+       -259
+      ],
+      [
+       48.0,
+       -259
+      ],
+      [
+       48.0,
+       -5
+      ],
+      [
+       -48.0,
+       -5
+      ]
+     ],
+     "fill": "$frame.shade",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  },
+  {
+   "id": "leaf",
+   "joint": [
+    0.0,
+    0.0
+   ],
+   "shapes": [
+    {
+     "shape": "rect",
+     "x": -48.0,
+     "y": -259,
+     "w": 96,
+     "h": 254,
+     "r": 1.92,
+     "fill": "$leaf"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       41.28,
+       -252.28
+      ],
+      [
+       48.0,
+       -259
+      ],
+      [
+       48.0,
+       -5
+      ],
+      [
+       -48.0,
+       -5
+      ],
+      [
+       -41.28,
+       -11.72
+      ],
+      [
+       41.28,
+       -11.72
+      ]
+     ],
+     "fill": "$leaf.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -35.0,
+     "y": -246,
+     "w": 70,
+     "h": 152.4,
+     "r": 5,
+     "fill": "$glass"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       0.0,
+       -243
+      ],
+      [
+       24.5,
+       -243
+      ],
+      [
+       -7.0,
+       -96.6
+      ],
+      [
+       -31.5,
+       -96.6
+      ]
+     ],
+     "fill": "#ffffff",
+     "smooth": false,
+     "opacity": 0.4,
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -35.0,
+     "y": -39,
+     "w": 70,
+     "h": 22,
+     "r": 0.44,
+     "fill": "$metal"
+    },
+    {
+     "shape": "rect",
+     "x": 37.5,
+     "y": -140.76,
+     "w": 8,
+     "h": 48,
+     "r": 0.16,
+     "fill": "$metal"
+    }
+   ],
+   "parent": "body",
+   "z": 1,
+   "swaps": {
+    "open": {
+     "shapes": [
+      {
+       "shape": "rect",
+       "x": -48.0,
+       "y": -259,
+       "w": 96,
+       "h": 254,
+       "r": 3,
+       "fill": "$wall",
+       "stroke": "none"
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -48.0,
+         -259
+        ],
+        [
+         48.0,
+         -259
+        ],
+        [
+         17.28,
+         -198.04
+        ],
+        [
+         -17.28,
+         -198.04
+        ]
+       ],
+       "fill": "$metal",
+       "smooth": false,
+       "stroke": "none"
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -48.0,
+         -5
+        ],
+        [
+         -17.28,
+         -76.12
+        ],
+        [
+         17.28,
+         -76.12
+        ],
+        [
+         48.0,
+         -5
+        ]
+       ],
+       "fill": "$floor",
+       "smooth": false,
+       "stroke": "none"
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -48.0,
+         -259
+        ],
+        [
+         -17.28,
+         -198.04
+        ],
+        [
+         -17.28,
+         -76.12
+        ],
+        [
+         -48.0,
+         -5
+        ]
+       ],
+       "fill": "$wall.shade",
+       "smooth": false,
+       "stroke": "none"
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         48.0,
+         -259
+        ],
+        [
+         17.28,
+         -198.04
+        ],
+        [
+         17.28,
+         -76.12
+        ],
+        [
+         48.0,
+         -5
+        ]
+       ],
+       "fill": "$wall.shade",
+       "smooth": false,
+       "stroke": "none"
+      },
+      {
+       "shape": "rect",
+       "x": -10.368,
+       "y": -186.04,
+       "w": 20.736,
+       "h": 109.91999999999999,
+       "r": 3,
+       "fill": "$leaf"
+      },
+      {
+       "shape": "rect",
+       "x": -5.8751999999999995,
+       "y": -176.04,
+       "w": 11.7504,
+       "h": 54.864,
+       "r": 3,
+       "fill": "$glass"
+      },
+      {
+       "shape": "rect",
+       "x": 19.543999999999997,
+       "y": -116.75999999999999,
+       "w": 20.736000000000004,
+       "h": 67.05600000000001,
+       "r": 3,
+       "fill": "$seat"
+      },
+      {
+       "shape": "rect",
+       "x": -40.28,
+       "y": -116.75999999999999,
+       "w": 20.736000000000004,
+       "h": 67.05600000000001,
+       "r": 3,
+       "fill": "$seat"
+      },
+      {
+       "shape": "rect",
+       "x": 17.192,
+       "y": -130.095,
+       "w": 29.808,
+       "h": 96.393,
+       "r": 3,
+       "fill": "$seat"
+      },
+      {
+       "shape": "rect",
+       "x": -47.0,
+       "y": -130.095,
+       "w": 29.808,
+       "h": 96.393,
+       "r": 3,
+       "fill": "$seat"
+      },
+      {
+       "shape": "rect",
+       "x": -48.0,
+       "y": -259,
+       "w": 16,
+       "h": 254,
+       "r": 0.32,
+       "fill": "$leaf"
+      },
+      {
+       "shape": "rect",
+       "x": -44.0,
+       "y": -140.76,
+       "w": 8,
+       "h": 48,
+       "r": 0.16,
+       "fill": "$metal"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "button",
+   "joint": [
+    0.0,
+    -269.0
+   ],
+   "shapes": [
+    {
+     "shape": "rect",
+     "x": -24,
+     "y": -275.0,
+     "w": 48,
+     "h": 12,
+     "r": 0.24,
+     "fill": "$line",
+     "stroke": "none"
+    },
+    {
+     "shape": "circle",
+     "cx": -13,
+     "cy": -269.0,
+     "r": 3.8,
+     "fill": "$go",
+     "stroke": "none"
+    },
+    {
+     "shape": "circle",
+     "cx": 0,
+     "cy": -269.0,
+     "r": 3.8,
+     "fill": "$go",
+     "stroke": "none"
+    },
+    {
+     "shape": "circle",
+     "cx": 13,
+     "cy": -269.0,
+     "r": 3.8,
+     "fill": "$go",
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": 2
+  }
+ ],
+ "units": 2,
+ "line": {
+  "colour": "$line",
+  "width": 2
+ },
+ "asset": {
+  "style": "professional",
+  "id": "gangway_door",
+  "name": "gangway door",
+  "group": "objects",
+  "subgroup": "household",
+  "tags": [
+   "gangway door",
+   "train door",
+   "sliding door",
+   "carriage door",
+   "railway",
+   "train",
+   "door",
+   "fixture"
+  ],
+  "kind": "object",
+  "template": "object_rigid",
+  "size_cm": {
+   "h": 206,
+   "w": 83,
+   "d": 10
+  },
+  "drawn": "front",
+  "main": "leaf",
+  "tier": 2,
+  "aliases": [
+   "carriage end door",
+   "connecting door",
+   "train interior door"
+  ]
+ },
+ "views": {
+  "front": {}
+ },
+ "states": {
+  "closed": {
+   "leaf": 0
+  },
+  "open": {
+   "leaf": {
+    "swap": "open"
+   }
+  }
+ },
+ "description": "Professional glazed sliding door at the end of a train carriage: a yellow leaf with a tall window, a steel handle and kick plate in a grey frame with green lamps over it; open, the next carriage's aisle and seats show. Room fixture: a wall item, walk-through."
+}

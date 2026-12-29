@@ -15,7 +15,7 @@ function _when(s) { return s.last_message_at || s.updated_at || s.created_at || 
 /** Chats the picker may offer (ordinary, not archived, not incognito). */
 export function pickable(s) {
   if (!s || !s.id || s.archived) return false;
-  if (_sm()?.isIncognitoSession?.(s.id)) return false;
+  if (_sm()?.isPrivateSession?.(s.id)) return false;
   const name = String(s.name || '').trim().toLowerCase();
   if (HIDDEN_NAMES.has(name)) return false;
   if (String(s.folder || '').toLowerCase() === 'assistant') return false;

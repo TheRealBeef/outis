@@ -8509,7 +8509,7 @@
    ],
    "parent": "hips",
    "std": "leg_upper_r",
-   "z": 15,
+   "z": 1.0,
    "swaps": {
     "front": {
      "shapes": [
@@ -8555,7 +8555,7 @@
    ],
    "parent": "leg_upper_r",
    "std": "leg_lower_r",
-   "z": 16,
+   "z": 1.1,
    "swaps": {
     "front": {
      "shapes": [
@@ -8596,7 +8596,7 @@
    ],
    "parent": "leg_lower_r",
    "std": "foot_r",
-   "z": 17,
+   "z": 1.2,
    "swaps": {
     "front": {
      "shapes": [
@@ -9315,6 +9315,7 @@
    }
   }
  ],
+ "units": 2,
  "line": {
   "colour": "$line",
   "width": 3
@@ -9361,17 +9362,17 @@
    },
    "leg_upper_l": {
     "swap": "front",
-    "z": 15,
+    "z": 0.6,
     "joint_x": 9.0
    },
    "leg_lower_l": {
     "swap": "front",
-    "z": 16,
+    "z": 0.7000000000000001,
     "joint_x": 9.0
    },
    "foot_l": {
     "swap": "front",
-    "z": 17,
+    "z": 0.7999999999999999,
     "joint_x": 9.0
    },
    "arm_upper_r": {
@@ -9594,6 +9595,5 @@
  "merge_outline": [
   "arm_upper_r"
  ],
- "description": "Rounded (picture-book) technologist (adult), side view facing right; three-quarter and front views; variants gender (person / man / woman), hair_style, skin_tone, beard, headwear in every view; hair colour param.",
- "units": 2
+ "description": "Rounded (picture-book) technologist (adult), side view facing right; three-quarter and front views; variants gender (person / man / woman), hair_style, skin_tone, beard, headwear in every view; hair colour param."
 }

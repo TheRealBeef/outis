@@ -18,8 +18,7 @@ from src.tools.impl.plan_tools import (
     LogPlanItemTool, ReportPlanCheckTool, UpdateAcceptanceTool, UpdateStepsTool,
 )
 from src.tools.impl.model_interaction_tools import ChatWithModelTool
-from src.tools.impl.goal import UpdateGoalTool
-from src.tools.impl.lead import LeadWorkersTool
+from src.tools.impl.goal import AskMainTool, UpdateGoalTool
 from src.tools.impl.bg_job_tools import ManageBgJobsTool
 from src.tools.impl.session_tools import (
     CreateSessionTool, ListSessionsTool, SendToSessionTool, ManageSessionTool,
@@ -64,7 +63,7 @@ TOOL_HANDLERS = {
     "set_delivery": SetDeliveryTool().execute,
     "send_user": SendUserTool().execute,
     "update_goal": UpdateGoalTool().execute,
-    "lead_workers": LeadWorkersTool().execute,
+    "ask_main": AskMainTool().execute,
     "chat_with_model": ChatWithModelTool().execute,
     "manage_bg_jobs": ManageBgJobsTool().execute,
     "create_session": CreateSessionTool().execute,

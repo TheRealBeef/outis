@@ -1,0 +1,607 @@
+{
+ "name": "Bus seats",
+ "kind": "object",
+ "colours": {
+  "seat": "#4a6a9c",
+  "trim": "#c9824a",
+  "shell": "#848c99",
+  "rail": "#d9ae3e",
+  "metal": "#6b7380",
+  "line": "#262d3b"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0.0,
+    0.0
+   ],
+   "shapes": [
+    {
+     "shape": "rect",
+     "x": -47.4,
+     "y": -59,
+     "w": 6,
+     "h": 59,
+     "r": 1,
+     "fill": "$metal"
+    },
+    {
+     "shape": "rect",
+     "x": -57.4,
+     "y": -6,
+     "w": 26,
+     "h": 6,
+     "r": 0.12,
+     "fill": "$metal"
+    },
+    {
+     "shape": "rect",
+     "x": 41.4,
+     "y": -59,
+     "w": 6,
+     "h": 59,
+     "r": 1,
+     "fill": "$metal"
+    },
+    {
+     "shape": "rect",
+     "x": 31.4,
+     "y": -6,
+     "w": 26,
+     "h": 6,
+     "r": 0.12,
+     "fill": "$metal"
+    },
+    {
+     "shape": "rect",
+     "x": -68.0,
+     "y": -61,
+     "w": 136,
+     "h": 9,
+     "r": 0.18,
+     "fill": "$metal"
+    }
+   ],
+   "std": "body",
+   "z": 1
+  },
+  {
+   "id": "seats",
+   "joint": [
+    0.0,
+    -74
+   ],
+   "shapes": [
+    {
+     "shape": "rect",
+     "x": -14.8,
+     "y": -142,
+     "w": 29.6,
+     "h": 66,
+     "r": 3,
+     "fill": "$metal"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -61.959999999999994,
+       -162
+      ],
+      [
+       -14.040000000000001,
+       -162
+      ],
+      [
+       -7.040000000000001,
+       -155
+      ],
+      [
+       -2.0,
+       -80.4
+      ],
+      [
+       -74.0,
+       -80.4
+      ],
+      [
+       -68.96,
+       -155
+      ]
+     ],
+     "fill": "$seat",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -62.480000000000004,
+       -148
+      ],
+      [
+       -13.520000000000003,
+       -148
+      ],
+      [
+       -12.079999999999998,
+       -135
+      ],
+      [
+       -63.92,
+       -135
+      ]
+     ],
+     "fill": "$trim",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -16.4,
+       -128
+      ],
+      [
+       -9.200000000000003,
+       -128
+      ],
+      [
+       -5.6000000000000085,
+       -92
+      ],
+      [
+       -14.96,
+       -92
+      ]
+     ],
+     "fill": "$seat.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -67.0,
+       -90
+      ],
+      [
+       -9.0,
+       -90
+      ],
+      [
+       -2.0,
+       -74
+      ],
+      [
+       -74.0,
+       -74
+      ]
+     ],
+     "fill": "$seat.light",
+     "smooth": false
+    },
+    {
+     "shape": "rect",
+     "x": -74.0,
+     "y": -74,
+     "w": 72.0,
+     "h": 15,
+     "r": 0.3,
+     "fill": "$seat"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       14.040000000000001,
+       -162
+      ],
+      [
+       61.959999999999994,
+       -162
+      ],
+      [
+       68.96,
+       -155
+      ],
+      [
+       74.0,
+       -80.4
+      ],
+      [
+       2.0,
+       -80.4
+      ],
+      [
+       7.040000000000001,
+       -155
+      ]
+     ],
+     "fill": "$seat",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       13.52,
+       -148
+      ],
+      [
+       62.48,
+       -148
+      ],
+      [
+       63.92,
+       -135
+      ],
+      [
+       12.080000000000002,
+       -135
+      ]
+     ],
+     "fill": "$trim",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       59.6,
+       -128
+      ],
+      [
+       66.8,
+       -128
+      ],
+      [
+       70.39999999999999,
+       -92
+      ],
+      [
+       61.04,
+       -92
+      ]
+     ],
+     "fill": "$seat.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       9.0,
+       -90
+      ],
+      [
+       67.0,
+       -90
+      ],
+      [
+       74.0,
+       -74
+      ],
+      [
+       2.0,
+       -74
+      ]
+     ],
+     "fill": "$seat.light",
+     "smooth": false
+    },
+    {
+     "shape": "rect",
+     "x": 2.0,
+     "y": -74,
+     "w": 72.0,
+     "h": 15,
+     "r": 0.3,
+     "fill": "$seat"
+    }
+   ],
+   "parent": "body",
+   "z": 2,
+   "swaps": {
+    "back": {
+     "shapes": [
+      {
+       "shape": "rect",
+       "x": -14.8,
+       "y": -142,
+       "w": 29.6,
+       "h": 66,
+       "r": 3,
+       "fill": "$metal"
+      },
+      {
+       "shape": "rect",
+       "x": -66.0,
+       "y": -78,
+       "w": 132,
+       "h": 17,
+       "r": 0.34,
+       "fill": "$metal"
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -61.959999999999994,
+         -162
+        ],
+        [
+         -14.040000000000001,
+         -162
+        ],
+        [
+         -7.040000000000001,
+         -155
+        ],
+        [
+         -2.0,
+         -65.0
+        ],
+        [
+         -74.0,
+         -65.0
+        ],
+        [
+         -68.96,
+         -155
+        ]
+       ],
+       "fill": "$shell",
+       "smooth": false
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -62.480000000000004,
+         -151
+        ],
+        [
+         -13.520000000000003,
+         -151
+        ],
+        [
+         -9.200000000000003,
+         -90
+        ],
+        [
+         -66.8,
+         -90
+        ]
+       ],
+       "fill": "$seat",
+       "smooth": false
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -61.04,
+         -143
+        ],
+        [
+         -14.96,
+         -143
+        ],
+        [
+         -13.520000000000003,
+         -131
+        ],
+        [
+         -62.480000000000004,
+         -131
+        ]
+       ],
+       "fill": "$trim",
+       "smooth": false,
+       "stroke": "none"
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         14.040000000000001,
+         -162
+        ],
+        [
+         61.959999999999994,
+         -162
+        ],
+        [
+         68.96,
+         -155
+        ],
+        [
+         74.0,
+         -65.0
+        ],
+        [
+         2.0,
+         -65.0
+        ],
+        [
+         7.040000000000001,
+         -155
+        ]
+       ],
+       "fill": "$shell",
+       "smooth": false
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         13.52,
+         -151
+        ],
+        [
+         62.48,
+         -151
+        ],
+        [
+         66.8,
+         -90
+        ],
+        [
+         9.2,
+         -90
+        ]
+       ],
+       "fill": "$seat",
+       "smooth": false
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         14.959999999999999,
+         -143
+        ],
+        [
+         61.04,
+         -143
+        ],
+        [
+         62.48,
+         -131
+        ],
+        [
+         13.52,
+         -131
+        ]
+       ],
+       "fill": "$trim",
+       "smooth": false,
+       "stroke": "none"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "rail",
+   "joint": [
+    0.0,
+    -162
+   ],
+   "shapes": [
+    {
+     "shape": "rect",
+     "x": -57.28,
+     "y": -169.0,
+     "w": 4.0,
+     "h": 12,
+     "r": 2.0,
+     "fill": "$rail"
+    },
+    {
+     "shape": "rect",
+     "x": -22.72,
+     "y": -169.0,
+     "w": 4.0,
+     "h": 12,
+     "r": 2.0,
+     "fill": "$rail"
+    },
+    {
+     "shape": "rect",
+     "x": -59.599999999999994,
+     "y": -172.0,
+     "w": 43.199999999999996,
+     "h": 4.0,
+     "r": 2.0,
+     "fill": "$rail"
+    },
+    {
+     "shape": "rect",
+     "x": 18.72,
+     "y": -169.0,
+     "w": 4.0,
+     "h": 12,
+     "r": 2.0,
+     "fill": "$rail"
+    },
+    {
+     "shape": "rect",
+     "x": 53.28,
+     "y": -169.0,
+     "w": 4.0,
+     "h": 12,
+     "r": 2.0,
+     "fill": "$rail"
+    },
+    {
+     "shape": "rect",
+     "x": 16.400000000000002,
+     "y": -172.0,
+     "w": 43.199999999999996,
+     "h": 4.0,
+     "r": 2.0,
+     "fill": "$rail"
+    }
+   ],
+   "parent": "body",
+   "z": 3
+  }
+ ],
+ "units": 2,
+ "line": {
+  "colour": "$line",
+  "width": 2
+ },
+ "asset": {
+  "style": "professional",
+  "id": "bus_seats",
+  "name": "bus seats",
+  "group": "objects",
+  "subgroup": "transport-ground",
+  "tags": [
+   "bus seats",
+   "seat pair",
+   "passenger seats",
+   "bus",
+   "coach",
+   "seat",
+   "fixture"
+  ],
+  "kind": "object",
+  "template": "object_rigid",
+  "size_cm": {
+   "h": 104,
+   "w": 90,
+   "d": 60
+  },
+  "drawn": "front",
+  "main": "seat",
+  "tier": 2,
+  "aliases": [
+   "bus seat",
+   "coach seats",
+   "double seat"
+  ]
+ },
+ "views": {
+  "front": {}
+ },
+ "states": {
+  "front": {
+   "seats": 0
+  },
+  "back": {
+   "seats": {
+    "swap": "back"
+   }
+  }
+ },
+ "description": "Professional pair of blue bus seats with orange headrest bands and yellow grab handles on top, on one steel frame; state front faces us, back shows their backs. Room fixture: a floor slot."
+}

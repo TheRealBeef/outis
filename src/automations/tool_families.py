@@ -526,8 +526,7 @@ def dry_run_disabled_tools() -> set:
     """"Test (no changes)": Plan mode's read-only deny set plus shell, helpers and MCP tools that change things.
     send_user / set_delivery stay: the run shows them, nothing is delivered."""
     from src.trust.security import PLAN_MODE_REVIEWED_TOOLS, plan_mode_disabled_tools
-    out = set(plan_mode_disabled_tools()) | set(PLAN_MODE_REVIEWED_TOOLS) | {"delegate_task", "lead_workers",
-                                                                            "propose_plan"}
+    out = set(plan_mode_disabled_tools()) | set(PLAN_MODE_REVIEWED_TOOLS) | {"delegate_task", "propose_plan", "update_goal"}
     try:
         out |= {t["qualified"] for s in _mcp_servers() for t in s["tools"] if not t["read_only"]}
     except Exception:
@@ -639,8 +638,8 @@ def family_review_reason(tool_name, content=None) -> str | None:
         if reviewer_exempt_call(tool, content):
             return None
     if chat and (tool in review or (f"{tool}:write" in review and not _read_only_call(tool, content))):
-        return (f"this '{tool}' call {TURN_REVIEW_REASON}; "
-                "judge it against what the user's own request asks for")
+        from src.constants import TOOL_REVIEW_ASK
+        return f"this '{tool}' call {TURN_REVIEW_REASON}; {TOOL_REVIEW_ASK}"
     if tool in review:
         return f"{REVIEW_REASON} ('{tool}' was not selected for this automation)"
     if f"{tool}:write" in review and not _read_only_call(tool, content):

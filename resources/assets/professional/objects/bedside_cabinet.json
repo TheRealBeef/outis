@@ -1,0 +1,480 @@
+{
+ "name": "Bedside cabinet",
+ "kind": "object",
+ "colours": {
+  "front": "#6fa3a6",
+  "body": "#eef1f2",
+  "metal": "#bcc4cc",
+  "wheel": "#565e68",
+  "water": "#a9cbe0",
+  "glass": "#dfeaf0",
+  "vase": "#d9ac5c",
+  "bloom": "#cf7088",
+  "leaf": "#4e9a58",
+  "line": "#35424a"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0.0,
+    0.0
+   ],
+   "shapes": [
+    {
+     "shape": "circle",
+     "cx": -32.0,
+     "cy": -6,
+     "r": 6,
+     "fill": "$wheel"
+    },
+    {
+     "shape": "circle",
+     "cx": 32.0,
+     "cy": -6,
+     "r": 6,
+     "fill": "$wheel"
+    },
+    {
+     "shape": "rect",
+     "x": -42.0,
+     "y": -130,
+     "w": 84,
+     "h": 117,
+     "r": 1.68,
+     "fill": "$body"
+    },
+    {
+     "shape": "rect",
+     "x": -38.0,
+     "y": -126,
+     "w": 76,
+     "h": 30,
+     "r": 0.6,
+     "fill": "$front"
+    },
+    {
+     "shape": "rect",
+     "x": -38.0,
+     "y": -92,
+     "w": 76,
+     "h": 75,
+     "r": 1.5,
+     "fill": "$front"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       32.75,
+       -86.75
+      ],
+      [
+       38.0,
+       -92
+      ],
+      [
+       38.0,
+       -17
+      ],
+      [
+       -38.0,
+       -17
+      ],
+      [
+       -32.75,
+       -22.25
+      ],
+      [
+       32.75,
+       -22.25
+      ]
+     ],
+     "fill": "$front.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -13,
+     "y": -113.0,
+     "w": 26,
+     "h": 4,
+     "r": 2,
+     "fill": "$metal"
+    },
+    {
+     "shape": "rect",
+     "x": 25.0,
+     "y": -80,
+     "w": 4,
+     "h": 24,
+     "r": 2,
+     "fill": "$metal"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -44.5,
+       -137
+      ],
+      [
+       44.5,
+       -137
+      ],
+      [
+       37.9,
+       -148
+      ],
+      [
+       -37.9,
+       -148
+      ]
+     ],
+     "fill": "$body",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -35.9,
+       -146.5
+      ],
+      [
+       -13.350000000000001,
+       -146.5
+      ],
+      [
+       -15.129999999999999,
+       -143.2
+      ],
+      [
+       -34.9,
+       -143.2
+      ]
+     ],
+     "fill": "$body.light",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -44.5,
+     "y": -137,
+     "w": 89.0,
+     "h": 7,
+     "r": 0.14,
+     "fill": "$body"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       42.5,
+       -135.0
+      ],
+      [
+       44.5,
+       -137
+      ],
+      [
+       44.5,
+       -130
+      ],
+      [
+       -44.5,
+       -130
+      ],
+      [
+       -42.5,
+       -132.0
+      ],
+      [
+       42.5,
+       -132.0
+      ]
+     ],
+     "fill": "$body.shade",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  },
+  {
+   "id": "jug",
+   "joint": [
+    -20.16,
+    -141.4
+   ],
+   "shapes": [
+    {
+     "shape": "line",
+     "points": [
+      [
+       -31.68,
+       -167.85
+      ],
+      [
+       -39.68,
+       -165.85
+      ],
+      [
+       -39.68,
+       -151.85
+      ],
+      [
+       -30.68,
+       -148.85
+      ]
+     ],
+     "stroke": "$metal",
+     "width": 3.4,
+     "smooth": true
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -32.68,
+       -173.85
+      ],
+      [
+       -9.68,
+       -174.85
+      ],
+      [
+       -13.68,
+       -167.85
+      ],
+      [
+       -11.68,
+       -140.85
+      ],
+      [
+       -33.68,
+       -140.85
+      ]
+     ],
+     "fill": "$glass",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -31.18,
+       -159.85
+      ],
+      [
+       -15.18,
+       -159.85
+      ],
+      [
+       -14.18,
+       -143.35
+      ],
+      [
+       -31.18,
+       -143.35
+      ]
+     ],
+     "fill": "$water",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -7.68,
+       -155.85
+      ],
+      [
+       4.32,
+       -155.85
+      ],
+      [
+       3.3200000000000003,
+       -138.85
+      ],
+      [
+       -6.68,
+       -138.85
+      ]
+     ],
+     "fill": "$water",
+     "smooth": false
+    }
+   ],
+   "parent": "body",
+   "z": 1
+  },
+  {
+   "id": "flowers",
+   "joint": [
+    20.16,
+    -141.4
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       15.68,
+       -156.85
+      ],
+      [
+       4.68,
+       -168.85
+      ],
+      [
+       8.68,
+       -184.85
+      ],
+      [
+       22.68,
+       -194.85
+      ],
+      [
+       35.68,
+       -186.85
+      ],
+      [
+       40.68,
+       -168.85
+      ],
+      [
+       29.68,
+       -156.85
+      ]
+     ],
+     "fill": "$leaf",
+     "smooth": false
+    },
+    {
+     "shape": "circle",
+     "cx": 8.68,
+     "cy": -184.85,
+     "r": 8.5,
+     "fill": "$bloom"
+    },
+    {
+     "shape": "circle",
+     "cx": 8.68,
+     "cy": -184.85,
+     "r": 3.6,
+     "fill": "$vase",
+     "stroke": "none"
+    },
+    {
+     "shape": "circle",
+     "cx": 35.68,
+     "cy": -186.85,
+     "r": 8.5,
+     "fill": "$bloom"
+    },
+    {
+     "shape": "circle",
+     "cx": 35.68,
+     "cy": -186.85,
+     "r": 3.6,
+     "fill": "$vase",
+     "stroke": "none"
+    },
+    {
+     "shape": "circle",
+     "cx": 22.68,
+     "cy": -196.85,
+     "r": 8.5,
+     "fill": "$bloom"
+    },
+    {
+     "shape": "circle",
+     "cx": 22.68,
+     "cy": -196.85,
+     "r": 3.6,
+     "fill": "$vase",
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       14.68,
+       -163.85
+      ],
+      [
+       30.68,
+       -163.85
+      ],
+      [
+       32.68,
+       -149.85
+      ],
+      [
+       29.68,
+       -139.85
+      ],
+      [
+       15.68,
+       -139.85
+      ],
+      [
+       12.68,
+       -149.85
+      ]
+     ],
+     "fill": "$vase",
+     "smooth": false
+    }
+   ],
+   "parent": "body",
+   "z": 2
+  }
+ ],
+ "units": 2,
+ "line": {
+  "colour": "$line",
+  "width": 2
+ },
+ "asset": {
+  "style": "professional",
+  "id": "bedside_cabinet",
+  "name": "bedside cabinet",
+  "group": "objects",
+  "subgroup": "medical",
+  "tags": [
+   "bedside cabinet",
+   "bedside locker",
+   "hospital",
+   "ward",
+   "flowers",
+   "water jug",
+   "cabinet",
+   "fixture"
+  ],
+  "kind": "object",
+  "template": "object_rigid",
+  "size_cm": {
+   "h": 118,
+   "w": 50,
+   "d": 45
+  },
+  "drawn": "front",
+  "main": "front",
+  "tier": 2,
+  "aliases": [
+   "bedside locker",
+   "hospital locker",
+   "ward locker"
+  ]
+ },
+ "views": {
+  "front": {}
+ },
+ "description": "Professional hospital bedside cabinet seen front-on: a white locker on castors with a blue-green drawer and door, on its top a water jug, a glass and a vase of flowers. Room fixture: stands in a floor slot beside a bed."
+}

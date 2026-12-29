@@ -14,6 +14,15 @@ from src.constants import MULTIMODAL_IMAGE_TOKEN_RESERVE, TOKEN_ESTIMATE_CHAR_FA
 logger = logging.getLogger(__name__)
 
 
+def server_root(url: str) -> str:
+    """The model server's own address: ``/v1/...`` or the last path part cut, a bare host kept."""
+    url = str(url or "").strip()
+    if "/v1" in url:
+        return url.split("/v1")[0]
+    head, _, _last = url.rpartition("/")
+    return url if head.endswith("/") or not head else head
+
+
 def _normalize_base_for_compare(url: str) -> str:
     url = (url or "").strip().rstrip("/")
     for suffix in ("/chat/completions", "/models", "/completions", "/v1/messages"):
@@ -442,7 +451,7 @@ def _remember_proven(endpoint_url: str, model: str, value: int) -> int:
 
 def _lm_studio_loaded_context(endpoint_url: str, model: str) -> Optional[int]:
     """LM Studio-style loaded window, else last loaded window."""
-    base = endpoint_url.split("/v1")[0] if "/v1" in endpoint_url else endpoint_url.rsplit("/", 1)[0]
+    base = server_root(endpoint_url)
     try:
         r = httpx.get(f"{base}/api/v0/models", timeout=REQUEST_TIMEOUT, **_auth_kw(_probe_headers(endpoint_url)))
         if not r.is_success:
@@ -469,6 +478,8 @@ def _lm_studio_loaded_context(endpoint_url: str, model: str) -> Optional[int]:
 def _query_context_length(endpoint_url: str, model: str) -> Tuple[int, bool]:
     """Query model API: (context_length, known); ``known`` False only for bare DEFAULT_CONTEXT."""
     known = _lookup_known(model)
+    if not str(endpoint_url or "").strip():
+        return (known, True) if known else (DEFAULT_CONTEXT, False)
     api_ctx = None
     configured_kind = _configured_endpoint_kind(endpoint_url)
     ninfer = configured_kind in ("api", "proxy") and _is_ninfer_host(endpoint_url, model)
@@ -487,7 +498,7 @@ def _query_context_length(endpoint_url: str, model: str) -> Tuple[int, bool]:
     asleep = False
     auth = _probe_headers(endpoint_url)
     if is_local:
-        base = endpoint_url.split("/v1")[0] if "/v1" in endpoint_url else endpoint_url.rsplit("/", 1)[0]
+        base = server_root(endpoint_url)
         try:
             r = httpx.get(f"{base}/slots", timeout=REQUEST_TIMEOUT, **_auth_kw(auth))
             if r.is_success:

@@ -1,0 +1,203 @@
+{
+ "name": "Rock",
+ "kind": "object",
+ "colours": {
+  "rock": "#9aa3ad",
+  "line": "#474f59"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0,
+    0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -78,
+       0
+      ],
+      [
+       -88,
+       -30
+      ],
+      [
+       -68,
+       -82
+      ],
+      [
+       -40,
+       -112
+      ],
+      [
+       16,
+       -112
+      ],
+      [
+       42,
+       -80
+      ],
+      [
+       70,
+       -66
+      ],
+      [
+       88,
+       -24
+      ],
+      [
+       78,
+       0
+      ]
+     ],
+     "fill": "$rock",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       26.0,
+       0.0
+      ],
+      [
+       4.0,
+       -66.0
+      ],
+      [
+       16.0,
+       -112.0
+      ],
+      [
+       42.0,
+       -80.0
+      ],
+      [
+       70.0,
+       -66.0
+      ],
+      [
+       88.0,
+       -24.0
+      ],
+      [
+       78.0,
+       0.0
+      ]
+     ],
+     "fill": "$rock.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -58,
+       -56
+      ],
+      [
+       -42,
+       -64
+      ],
+      [
+       -38,
+       -57
+      ],
+      [
+       -54,
+       -49
+      ]
+     ],
+     "fill": "$rock.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -40,
+       -22
+      ],
+      [
+       -22,
+       -26
+      ],
+      [
+       -20,
+       -19
+      ],
+      [
+       -36,
+       -15
+      ]
+     ],
+     "fill": "$rock.shade",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  },
+  {
+   "id": "seat",
+   "joint": [
+    -14,
+    -112
+   ],
+   "shapes": [],
+   "parent": "body",
+   "z": 1
+  }
+ ],
+ "units": 2,
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "simple",
+  "size_cm": {
+   "h": 50,
+   "w": 75,
+   "d": 55
+  },
+  "id": "rock",
+  "name": "rock",
+  "emoji": "1FAA8",
+  "group": "travel_places",
+  "subgroup": "place-building",
+  "tier": 2,
+  "tags": [
+   "rock",
+   "stone",
+   "boulder",
+   "nature",
+   "grey",
+   "seat"
+  ],
+  "kind": "prop",
+  "template": "object_rigid",
+  "drawn": "side",
+  "main": "rock"
+ },
+ "views": {
+  "side": {}
+ },
+ "variants": {
+  "colour": {
+   "brown": {
+    "colours": {
+     "rock": "#c98a4b",
+     "line": "#775027"
+    }
+   }
+  }
+ },
+ "description": "Simple rock, a knee-high boulder on the ground, side: a faceted cut-card block with one straight-cut shade face and two chips; stays put (no moving parts); part seat = the level top, where someone sits or an animal stands; colour variant brown (sandstone; grey default)."
+}

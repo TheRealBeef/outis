@@ -288,7 +288,7 @@ async def _stream_agent_loop_body(
     fallback_statuses: Optional[Set[int]] = None,
     fallback_on_empty: bool = True,
     plan_mode: bool = False,
-    plan_review: bool = False,
+    plan_review: Optional[bool] = None,
     approved_plan: Optional[str] = None,
     tool_policy: Optional[ToolPolicy] = None,
     workspace: Optional[str] = None,
@@ -317,6 +317,7 @@ async def _stream_agent_loop_body(
     approval_rules: Optional[list] = None,
     steer_turn: Optional[str] = None,
     plan_check_turn: Optional[dict] = None,
+    resume_messages: Optional[List[Dict]] = None,
 ) -> AsyncGenerator[str, None]:
     """Streaming agent loop generator.
     Yields SSE events:
@@ -344,7 +345,7 @@ async def _stream_agent_loop_body(
         suppress_skills=suppress_skills, reasoning_effort=reasoning_effort, _parent_run_id=_parent_run_id,
         request_authority=request_authority, unattended_tools=unattended_tools,
         preapproved_calls=preapproved_calls, review_source=review_source, approval_rules=approval_rules,
-        steer_turn=steer_turn, plan_check_turn=plan_check_turn)
+        steer_turn=steer_turn, plan_check_turn=plan_check_turn, resume_messages=resume_messages)
     async with contextlib.aclosing(run_turn(state)) as frames:
         async for frame in frames:
             for out in stand_in_below(state, frame):
@@ -380,8 +381,10 @@ async def stream_agent_loop(*args, **kwargs):
     if _time_ledger.enabled():
         kind = _time_ledger.run_kind(_time_ledger.caller_module(2))
         run, restore = _time_ledger.open_run(session_id, kind, incognito=incognito)
-    from src.models import kv_admission as _kv_admission
-    hot = _kv_admission.open_turn(session_id, _run_workload(args, kwargs))
+    from src.models import conversation as _conversation, kv_admission as _kv_admission
+    # an agent inside a chat ranks behind every chat turn
+    hot = _kv_admission.open_turn(_conversation.resolve(session_id),
+                                  "background" if _conversation.current() else _run_workload(args, kwargs))
     outcome = "cancelled"
     from src.settings.user_time import owner_zone_scope
     try:

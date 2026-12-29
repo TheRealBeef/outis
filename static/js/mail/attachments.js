@@ -43,12 +43,7 @@ function _wireAttachmentHandlers(reader, folder) {
       try {
         const url = `${API_BASE}/api/email/attachments-download/${encodeURIComponent(uid)}?folder=${encodeURIComponent(sourceFolder)}${_acct()}`;
         const res = await fetch(url, { credentials: 'same-origin' });
-        if (!res.ok) {
-          const msg = await res.text().catch(() => '');
-          console.error('attachments zip download failed', res.status, msg);
-          location.href = url;
-          return;
-        }
+        await throwIfNotOk(res, 'Could not download attachments');
         const blob = await res.blob();
         const blobUrl = URL.createObjectURL(blob);
         const a = document.createElement('a');
@@ -61,7 +56,7 @@ function _wireAttachmentHandlers(reader, folder) {
         try { uiModule.showToast && uiModule.showToast(`Downloading ${count || 'all'} attachments`); } catch (_) {}
       } catch (e) {
         console.error('attachments zip download error', e);
-        try { const { showError } = await import('../ui/widgets/ui.js?v=20261027b9'); showError('Could not download attachments'); } catch (_) {}
+        try { const { showError } = await import('../ui/widgets/ui.js?v=20261027b9'); showError(e?.userFacing ? e.message : 'Could not download attachments'); } catch (_) {}
       } finally {
         delete btn.dataset.downloading;
         btn.classList.remove('is-loading');

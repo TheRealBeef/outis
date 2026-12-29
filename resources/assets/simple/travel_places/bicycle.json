@@ -1687,7 +1687,8 @@
    ],
    "shapes": [],
    "parent": "body",
-   "z": 3
+   "z": 3,
+   "use": "astride"
   },
   {
    "id": "grip",
@@ -1697,9 +1698,11 @@
    ],
    "shapes": [],
    "parent": "body",
-   "z": 3
+   "z": 3,
+   "use": "hold"
   }
  ],
+ "units": 2,
  "line": {
   "colour": "$line",
   "width": 3
@@ -1808,6 +1811,5 @@
    }
   }
  },
- "description": "Simple blue bicycle, side view facing right: straight cut-card tubes with mitred joins, an octagon chainring and three-bar spokes; front view (head-on tyre, fork, wide bar with grips, pedals); colour variants red, green, yellow, black. States ride / parked swing the kickstand down to the ground; drives with spinning wheels and the crank turning. Spots: seat (a rider attaches with part seat), grip (hands on the bar).",
- "units": 2
+ "description": "Simple blue bicycle, side view facing right: straight cut-card tubes with mitred joins, an octagon chainring and three-bar spokes; front view (head-on tyre, fork, wide bar with grips, pedals); colour variants red, green, yellow, black. States ride / parked swing the kickstand down to the ground; drives with spinning wheels and the crank turning. Spots: seat (a rider attaches with part seat), grip (hands on the bar)."
 }

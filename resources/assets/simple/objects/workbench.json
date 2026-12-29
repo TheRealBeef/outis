@@ -1,0 +1,438 @@
+{
+ "name": "Workbench",
+ "kind": "object",
+ "colours": {
+  "wood": "#c98645",
+  "top": "#e5ae6c",
+  "dark": "#70462a",
+  "vise": "#3f78bb",
+  "metal": "#b8c0c8",
+  "box": "#d95a43",
+  "tin": "#edbb38",
+  "line": "#4a3828"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0.0,
+    0.0
+   ],
+   "shapes": [
+    {
+     "shape": "rect",
+     "x": -85.0,
+     "y": -100,
+     "w": 170,
+     "h": 78,
+     "r": 4.68,
+     "fill": "$dark"
+    },
+    {
+     "shape": "rect",
+     "x": -82.0,
+     "y": -96.0,
+     "w": 66.72,
+     "h": 21.333333333333332,
+     "r": 1.28,
+     "fill": "$wood"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -15.28,
+       -82.03
+      ],
+      [
+       -15.28,
+       -74.67
+      ],
+      [
+       -35.22,
+       -74.67
+      ]
+     ],
+     "fill": "$wood.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -61.64,
+     "y": -88.33333333333333,
+     "w": 26,
+     "h": 6,
+     "r": 0.36,
+     "fill": "$metal"
+    },
+    {
+     "shape": "rect",
+     "x": -82.0,
+     "y": -72.66666666666667,
+     "w": 66.72,
+     "h": 21.333333333333332,
+     "r": 1.28,
+     "fill": "$wood"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -15.28,
+       -58.7
+      ],
+      [
+       -15.28,
+       -51.33
+      ],
+      [
+       -35.22,
+       -51.33
+      ]
+     ],
+     "fill": "$wood.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -61.64,
+     "y": -65.0,
+     "w": 26,
+     "h": 6,
+     "r": 0.36,
+     "fill": "$metal"
+    },
+    {
+     "shape": "rect",
+     "x": -82.0,
+     "y": -49.333333333333336,
+     "w": 66.72,
+     "h": 21.333333333333332,
+     "r": 1.28,
+     "fill": "$wood"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -15.28,
+       -35.37
+      ],
+      [
+       -15.28,
+       -28.0
+      ],
+      [
+       -35.22,
+       -28.0
+      ]
+     ],
+     "fill": "$wood.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -61.64,
+     "y": -41.66666666666667,
+     "w": 26,
+     "h": 6,
+     "r": 0.36,
+     "fill": "$metal"
+    },
+    {
+     "shape": "rect",
+     "x": -7.280000000000001,
+     "y": -50.0,
+     "w": 36,
+     "h": 26,
+     "r": 1.56,
+     "fill": "$box"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       28.72,
+       -32.36
+      ],
+      [
+       28.72,
+       -24.0
+      ],
+      [
+       17.68,
+       -24.0
+      ]
+     ],
+     "fill": "$box.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": 3.719999999999999,
+     "y": -43.0,
+     "w": 14,
+     "h": 6,
+     "r": 0.36,
+     "fill": "$metal"
+    },
+    {
+     "shape": "rect",
+     "x": 34.72,
+     "y": -50.0,
+     "w": 23,
+     "h": 26,
+     "r": 1.38,
+     "fill": "$metal"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       35.72,
+       -44.0
+      ],
+      [
+       56.72,
+       -44.0
+      ],
+      [
+       56.72,
+       -30.0
+      ],
+      [
+       35.72,
+       -30.0
+      ]
+     ],
+     "fill": "$tin",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -87.0,
+     "y": -24.0,
+     "w": 174,
+     "h": 11,
+     "r": 0.66,
+     "fill": "$wood"
+    },
+    {
+     "shape": "rect",
+     "x": -96.0,
+     "y": -101,
+     "w": 17,
+     "h": 101,
+     "r": 1.02,
+     "fill": "$wood"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -79.0,
+       -28.83
+      ],
+      [
+       -79.0,
+       0
+      ],
+      [
+       -85.04,
+       0.0
+      ]
+     ],
+     "fill": "$wood.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": 79.0,
+     "y": -101,
+     "w": 17,
+     "h": 101,
+     "r": 1.02,
+     "fill": "$wood"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       96.0,
+       -28.83
+      ],
+      [
+       96.0,
+       0
+      ],
+      [
+       89.96,
+       0.0
+      ]
+     ],
+     "fill": "$wood.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -100.0,
+       -113
+      ],
+      [
+       100.0,
+       -113
+      ],
+      [
+       91.6,
+       -127
+      ],
+      [
+       -91.6,
+       -127
+      ]
+     ],
+     "fill": "$top.light",
+     "smooth": false
+    },
+    {
+     "shape": "rect",
+     "x": -100.0,
+     "y": -113,
+     "w": 200,
+     "h": 15,
+     "r": 0.9,
+     "fill": "$top"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -76.0,
+       -117
+      ],
+      [
+       -8.0,
+       -117
+      ],
+      [
+       -8.0,
+       -124
+      ],
+      [
+       -76.0,
+       -124
+      ]
+     ],
+     "fill": "$wood",
+     "smooth": false
+    },
+    {
+     "shape": "rect",
+     "x": 43.0,
+     "y": -118,
+     "w": 34,
+     "h": 7,
+     "r": 0.42,
+     "fill": "$vise.shade"
+    },
+    {
+     "shape": "rect",
+     "x": 50.0,
+     "y": -125,
+     "w": 20,
+     "h": 9,
+     "r": 0.54,
+     "fill": "$vise"
+    },
+    {
+     "shape": "rect",
+     "x": 74.0,
+     "y": -128,
+     "w": 16,
+     "h": 6,
+     "r": 0.36,
+     "fill": "$metal"
+    },
+    {
+     "shape": "rect",
+     "x": 40.0,
+     "y": -135,
+     "w": 17,
+     "h": 13,
+     "r": 0.78,
+     "fill": "$vise"
+    },
+    {
+     "shape": "rect",
+     "x": 61.0,
+     "y": -135,
+     "w": 14,
+     "h": 13,
+     "r": 0.78,
+     "fill": "$vise"
+    },
+    {
+     "shape": "rect",
+     "x": 88.0,
+     "y": -135,
+     "w": 5,
+     "h": 20,
+     "r": 0.3,
+     "fill": "$metal"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  }
+ ],
+ "units": 2,
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "simple",
+  "id": "workbench",
+  "name": "workbench",
+  "group": "objects",
+  "subgroup": "tool",
+  "tags": [
+   "workbench",
+   "work bench",
+   "bench",
+   "vise",
+   "carpentry",
+   "workshop",
+   "garage",
+   "woodwork",
+   "fixture"
+  ],
+  "kind": "object",
+  "template": "object_rigid",
+  "size_cm": {
+   "h": 108,
+   "w": 160,
+   "d": 70
+  },
+  "drawn": "front",
+  "main": "wood",
+  "tier": 2,
+  "aliases": [
+   "work table",
+   "carpenters bench"
+  ]
+ },
+ "views": {
+  "front": {}
+ },
+ "description": "Simple workbench seen front-on: a thick wooden top on heavy legs, three drawers on the left, a low shelf with a red box and a yellow paint tin, a blue bench vise and a wood offcut on the top. Room fixture: stands in a floor slot."
+}

@@ -2749,7 +2749,7 @@ class TranscribeMediaTool:
                 "term or bounded range instead of reading the entire file back into context."
             )
         if output_path is None:
-            format_note = "Transcript format: [START --> END] TEXT. Plan mode: not saved."
+            format_note = "Transcript format: [START --> END] TEXT. Read-only turn: not saved."
         return {
             "output": (
                 f"{header}\n" + (f"Saved timestamped transcript: {output_raw}\n" if output_raw else "")

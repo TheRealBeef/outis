@@ -3,7 +3,7 @@ import { esc } from '../ui/widgets/escape.js';
 import { mdToHtml } from '../ui/widgets/markdown.js';
 import { renderLoading, renderError } from '../ui/widgets/panelStates.js';
 import { apiJson } from '../ui/boot/http.js';
-import { btn, day, entryMenu, fail, moreBtn, rowHtml, send } from './logBits.js';
+import { btn, day, entryMenu, fail, moreBtn, photoHtml, rowHtml, send } from './logBits.js';
 import { openWikiPath } from './spot.js';
 
 const S = { host: null, ctx: null, data: null, seq: 0 };
@@ -22,7 +22,7 @@ function _partHtml(d, [key, title, none]) {
 function _html(d) {
   const w = S.ctx.writable;
   const gap = (g) => `<li><span>${esc(g.text)}</span>${g.day ? `<span class="project-muted">${esc(day(g.day))}</span>` : ''}${w ? `<span class="log-btns">${g.kind === 'photo' ? btn('photo', 'Add photo', { ic: 'image-plus' }) : btn('answer', 'Answer', { attrs: `data-key="${esc(g.key)}"` })}${btn('skip', 'Skip', { attrs: `data-key="${esc(g.key)}"` })}</span>` : ''}</li>`;
-  const photos = d.photos.map(p => `<img class="project-card-pic" src="${esc(p.url)}" alt="${esc(p.title)}" title="${esc([p.title, day(p.day)].filter(Boolean).join(', '))}" loading="lazy">`).join('');
+  const photos = d.photos.map(p => photoHtml(p, [p.title, day(p.day)].filter(Boolean).join(', '))).join('');
   return `<div class="log-story"><div class="log-story-main">
       <section><h6>Why</h6>${d.why ? `<div class="project-md">${mdToHtml(d.why)}</div>` : '<p class="project-muted">Not written yet.</p>'}</section>${PARTS.map(p => _partHtml(d, p)).join('')}</div>
     <aside class="log-story-side">

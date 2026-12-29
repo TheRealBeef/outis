@@ -107,6 +107,7 @@ import dev.outis.app.core.ui.components.OutisTextField
 import dev.outis.app.core.ui.components.Pill
 import dev.outis.app.core.ui.components.PrimaryButton
 import dev.outis.app.core.ui.divider
+import dev.outis.app.core.ui.label
 import dev.outis.app.core.ui.muted
 import dev.outis.app.core.ui.warn
 import dev.outis.app.feature.chat.cards.CardView
@@ -165,6 +166,7 @@ fun ChatScreen(
     var scrollRequest by remember { mutableStateOf<String?>(null) }
     var closeDrawer by remember { mutableStateOf(0) }
     var drawerRequest by remember { mutableStateOf(0) }
+    var helperOpen by rememberSaveable { mutableStateOf<String?>(null) }
     val openFeature: (String, String?) -> Unit = { k, a -> onOpenFeature?.invoke(k, a) ?: web("/") }
     val openChat: (String?) -> Unit = { id -> onOpenChat?.invoke(id) ?: ChatNav.open(id) }
 
@@ -184,6 +186,7 @@ fun ChatScreen(
     LaunchedEffect(Unit) {
         ChatDrawerRequests.requests.collect { tab ->
             ChatDrawerRequests.consumed()
+            if (tab.startsWith("helper:")) { helperOpen = tab.removePrefix("helper:"); return@collect }
             drawerTab = DrawerTab.entries.firstOrNull { it.name.equals(tab, ignoreCase = true) } ?: DrawerTab.PLAN
             drawerRequest++
         }
@@ -234,7 +237,6 @@ fun ChatScreen(
         )
     }
 
-    var helperOpen by rememberSaveable { mutableStateOf<String?>(null) }
 
     val snackFn: (String, String?, (() -> Unit)?) -> Unit = remember(snackbar) {
         { text, action, onAction ->
@@ -244,7 +246,7 @@ fun ChatScreen(
             }
         }
     }
-    CompositionLocalProvider(LocalChatEnv provides env, LocalUriHandler provides uriHandler, LocalChatRunning provides state.running, LocalChatSnack provides snackFn) {
+    CompositionLocalProvider(LocalChatEnv provides env, LocalUriHandler provides uriHandler, LocalChatRunning provides state.running, LocalChatWork provides state.work, LocalChatSnack provides snackFn) {
         BoxWithConstraints(modifier.fillMaxSize()) {
             val wide = maxWidth >= 840.dp
             var paneOpen by rememberSaveable { mutableStateOf(true) }
@@ -424,27 +426,16 @@ private fun ChatColumn(
     val colScope = rememberCoroutineScope()
     val snackHost = LocalChatSnack.current
     var pendingRunSend by remember(state.sessionId) { mutableStateOf<dev.outis.app.feature.chat.composer.TurnRequest?>(null) }
-    var runGate by remember(state.sessionId) { mutableStateOf<Pair<dev.outis.app.feature.projects.SendGate, String>?>(null) }
-    val refusedText by vm.runPausedSend.collectAsState()
-    val leadApi = remember(vm) { dev.outis.app.feature.projects.LeadApi(vm.api) }
+    val runApi = remember(vm) { dev.outis.app.feature.projects.RunApi(vm.api) }
     val goalComposer = composerViewModel()
     val sidNow by rememberUpdatedState(state.sessionId)
     androidx.compose.runtime.DisposableEffect(goalComposer) {
         goalComposer.holdSend = { req ->
-            val role = dev.outis.app.feature.projects.RunRoles.get(sidNow)
-            val held = dev.outis.app.feature.projects.SendChoice.holds(role?.kind, role?.run?.control, req.message)
-            if (held) {
-                pendingRunSend = req
-                runGate = dev.outis.app.feature.projects.SendChoice.gate(role?.kind, role?.run?.control) to req.message.trim()
-            }
+            val held = dev.outis.app.feature.projects.RunSend.holds(dev.outis.app.feature.projects.RunChats.get(sidNow)?.control, req.message)
+            if (held) pendingRunSend = req
             held
         }
         onDispose { goalComposer.holdSend = null }
-    }
-    var hadGoal by remember(state.sessionId) { mutableStateOf(false) }
-    LaunchedEffect(state.sessionId, state.goal != null) {
-        if (state.goal != null) hadGoal = true
-        else if (hadGoal) { hadGoal = false; goalComposer.goalEnded() }
     }
     // Kept across streamed tokens: a new instance would recompose every message row (and LocalMessageCallbacks
     // readers).
@@ -524,16 +515,7 @@ private fun ChatColumn(
                 onReview = { state.sessionId?.let { onOpenFeature("trust", "chat:$it") } },
             )
         }
-        state.restartPaused?.let { detail ->
-            Banner(
-                detail.ifBlank { "Outis restarted: continue the waiting continuations and loops and interrupted helpers." },
-                title = "Paused after restart",
-                tone = BannerTone.Warn,
-                actionLabel = "Resume",
-                onAction = vm::resumeAfterRestart,
-                modifier = Modifier.padding(horizontal = Space.md, vertical = Space.xs),
-            )
-        }
+        PauseBanner(state.work.pause, Modifier.padding(horizontal = Space.md, vertical = Space.xs), vm::goOn)
         Box(Modifier.weight(1f).fillMaxWidth()) {
             Transcript(state, cb, vm, onHelper, onOpenFeature, scrollRequest, onScrolled)
             if (state.loading) CircularProgressIndicator(Modifier.align(Alignment.Center))
@@ -569,21 +551,19 @@ private fun ChatColumn(
             cardPending = pending != null,
             onOpenFeature = { key -> onOpenFeature(key, null) },
             commands = remember(vm) { chatCommandHost(vm) },
+            goal = state.goal,
+            goalHelpers = state.helpers.count { it.s("status") in dev.outis.app.feature.chat.cards.HELPER_LIVE },
         )
     }
     }
-    val gateNow = runGate ?: refusedText?.let { dev.outis.app.feature.projects.SendGate.Paused to it }
-    gateNow?.let { (g, text) ->
-        val held = runGate != null
-        val close = { runGate = null; pendingRunSend = null; vm.clearRunPausedSend() }
-        dev.outis.app.feature.projects.RunSendChoiceDialog(g, dev.outis.app.feature.projects.RunRoles.get(state.sessionId), state.sessionId, text, leadApi,
-            send = { val r = pendingRunSend; if (r != null) vm.send(r) else vm.send(text) },
+    val endedRun = dev.outis.app.feature.projects.RunChats.get(state.sessionId)
+    pendingRunSend?.let { req ->
+        if (endedRun == null) { pendingRunSend = null; return@let }
+        dev.outis.app.feature.projects.RunSendChoiceDialog(endedRun, req.message.trim(), runApi,
+            send = { vm.send(req) },
             notice = { snackHost(it, null, null) },
-            onDone = {
-                if (dev.outis.app.feature.projects.SendChoice.clearsComposer(held, dev.outis.app.feature.projects.SendOutcome.Sent)) goalComposer.clearHeldSend()
-                close(); vm.reloadHistory()
-            },
-            onDismiss = close)
+            onDone = { goalComposer.clearHeldSend(); pendingRunSend = null; vm.reloadHistory() },
+            onDismiss = { pendingRunSend = null })
     }
     editing?.let { item ->
         EditMessageDialog(
@@ -733,7 +713,7 @@ private fun ChatHeader(
         "persona" -> {
             val cvm = composerViewModel()
             val cs by cvm.state.collectAsState()
-            PersonaSheet(cs, onPick = { cvm.choosePersona(it, vm::setAgentMode); sheet = null; vm.refreshSideFacts() }, onPlan = cvm::setPlanState, onDismiss = { sheet = null })
+            PersonaSheet(cs, onPick = { cvm.choosePersona(it, vm::setAgentMode); sheet = null; vm.refreshSideFacts() }, onDismiss = { sheet = null })
         }
         "context" -> {
             val full by vm.state.collectAsState()
@@ -762,6 +742,9 @@ private fun ChatHeader(
         ) { sheet = null }
     }
 }
+
+/** Bottom strip the "Jump to latest" button takes; it steps aside while a card lies there. */
+private val JUMP_BAND = 72.dp
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
@@ -840,6 +823,16 @@ private fun Transcript(state: ChatState, cb: MessageCallbacks, vm: ChatViewModel
         onScrolled()
     }
 
+    val cardKeys = remember(items) { items.filterIsInstance<ChatItem.CardItem>().mapTo(HashSet<Any>()) { it.key } }
+    val jumpBand = with(androidx.compose.ui.platform.LocalDensity.current) { JUMP_BAND.roundToPx() }
+    val cardUnderJump by remember(cardKeys, jumpBand) {
+        derivedStateOf {
+            val info = listState.layoutInfo
+            val bottom = info.viewportEndOffset
+            info.visibleItemsInfo.any { (it.key in cardKeys || it.key.toString().startsWith("live-")) && it.offset < bottom && it.offset + it.size > bottom - jumpBand }
+        }
+    }
+
     Box(Modifier.fillMaxSize()) {
         LazyColumn(
             state = listState,
@@ -911,7 +904,7 @@ private fun Transcript(state: ChatState, cb: MessageCallbacks, vm: ChatViewModel
                 item(key = "empty") { EmptyState("Send a message to start.", icon = OutisIcons.Chat) }
             }
         }
-        if (showJump) {
+        if (showJump && !cardUnderJump) {
             OutisIconButton(
                 OutisIcons.ArrowDown, "Jump to latest",
                 onClick = {
@@ -962,7 +955,7 @@ private suspend fun LazyListState.scrollToEnd() {
 }
 
 /**
- * Opens the chat drawer at a tab from outside the chat screen ("plan", "lookout", "background"): the shell's
+ * Opens the chat drawer at a tab from outside the chat screen ("plan", "lookout", "background"; "helper:<id>": that helper): the shell's
  * Plan window entry, `#open=plan`, `/open plan`. Call it with the chat shown (or right before opening one);
  * the chat screen on screen consumes it once.
  */
@@ -977,7 +970,7 @@ object ChatDrawerRequests {
 @Composable
 private fun GroupLiveCard(g: GroupLive) {
     val c = MaterialTheme.colorScheme
-    val dot = ModelLabels.hue(g.model)?.let { androidx.compose.ui.graphics.Color.hsl(it, 0.55f, 0.65f) } ?: c.primary
+    val dot = ModelLabels.hue(g.model)?.let { c.label(androidx.compose.ui.graphics.Color.hsl(it, 0.55f, 0.65f)) } ?: c.primary
     OutisCard(contentPadding = PaddingValues(Space.md)) {
         Column(verticalArrangement = Arrangement.spacedBy(Space.sm)) {
             Row(verticalAlignment = Alignment.CenterVertically) {

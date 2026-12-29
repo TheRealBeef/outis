@@ -15,6 +15,7 @@ import time
 from pathlib import Path
 from typing import Any, Optional, Tuple
 
+from core import private_chats, private_files
 from src.constants import (RUN_SCOPE_HEADER, RUN_SCOPE_HOST, RUN_SCOPE_OUTIS,
                            RUN_SCOPE_SANDBOX, TOOL_OUTPUT_CAPTURE_CHARS)
 
@@ -236,7 +237,8 @@ async def _read_capped(stream, cap: int):
 async def _run_local(tool: str, script: str, *, cwd: str, env: dict, timeout: int) -> dict:
     """Run in Outis container: trimmed env (no app secrets), own process group."""
     from src.tools.utils import _truncate
-    tmp = tempfile.mkdtemp(prefix="outis-outside-")
+    tmp = tempfile.mkdtemp(prefix="outis-outside-", dir=(
+        private_files.folder("run", "script") if private_chats.text_hidden() else None))
     path = os.path.join(tmp, "script.py" if tool == "python" else "script.sh")
     try:
         with open(path, "w", encoding="utf-8") as fh:

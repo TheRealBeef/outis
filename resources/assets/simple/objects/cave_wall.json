@@ -1,0 +1,682 @@
+{
+ "name": "Cave wall",
+ "kind": "object",
+ "colours": {
+  "rock": "#9c8b80",
+  "moss": "#7fae52",
+  "line": "#5a4b43"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0.0,
+    0.0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -122,
+       0
+      ],
+      [
+       -130,
+       -90
+      ],
+      [
+       -114,
+       -190
+      ],
+      [
+       -122,
+       -290
+      ],
+      [
+       -96,
+       -352
+      ],
+      [
+       -50,
+       -380
+      ],
+      [
+       6,
+       -364
+      ],
+      [
+       52,
+       -380
+      ],
+      [
+       100,
+       -350
+      ],
+      [
+       124,
+       -280
+      ],
+      [
+       114,
+       -180
+      ],
+      [
+       130,
+       -80
+      ],
+      [
+       122,
+       0
+      ]
+     ],
+     "fill": "$rock.shade",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -104,
+       -214
+      ],
+      [
+       -108,
+       -286
+      ],
+      [
+       -72,
+       -340
+      ],
+      [
+       -24,
+       -330
+      ],
+      [
+       -2,
+       -270
+      ],
+      [
+       -20,
+       -212
+      ]
+     ],
+     "fill": "$rock",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -32.63,
+       -212.3
+      ],
+      [
+       -45.03,
+       -334.38
+      ],
+      [
+       -24.0,
+       -330.0
+      ],
+      [
+       -2.0,
+       -270.0
+      ],
+      [
+       -20.0,
+       -212.0
+      ]
+     ],
+     "fill": "$rock.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       4,
+       -190
+      ],
+      [
+       -4,
+       -262
+      ],
+      [
+       26,
+       -322
+      ],
+      [
+       78,
+       -330
+      ],
+      [
+       108,
+       -276
+      ],
+      [
+       100,
+       -186
+      ]
+     ],
+     "fill": "$rock",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       75.67,
+       -187.01
+      ],
+      [
+       62.07,
+       -327.55
+      ],
+      [
+       78.0,
+       -330.0
+      ],
+      [
+       108.0,
+       -276.0
+      ],
+      [
+       100.0,
+       -186.0
+      ]
+     ],
+     "fill": "$rock.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -118,
+       -70
+      ],
+      [
+       -116,
+       -160
+      ],
+      [
+       -78,
+       -206
+      ],
+      [
+       -32,
+       -186
+      ],
+      [
+       -14,
+       -120
+      ],
+      [
+       -28,
+       -66
+      ]
+     ],
+     "fill": "$rock",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -44.01,
+       -66.71
+      ],
+      [
+       -55.97,
+       -196.42
+      ],
+      [
+       -32.0,
+       -186.0
+      ],
+      [
+       -14.0,
+       -120.0
+      ],
+      [
+       -28.0,
+       -66.0
+      ]
+     ],
+     "fill": "$rock.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -36,
+       -50
+      ],
+      [
+       -40,
+       -130
+      ],
+      [
+       -2,
+       -184
+      ],
+      [
+       48,
+       -178
+      ],
+      [
+       70,
+       -112
+      ],
+      [
+       62,
+       -46
+      ]
+     ],
+     "fill": "$rock",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       38.22,
+       -46.97
+      ],
+      [
+       25.01,
+       -180.76
+      ],
+      [
+       48.0,
+       -178.0
+      ],
+      [
+       70.0,
+       -112.0
+      ],
+      [
+       62.0,
+       -46.0
+      ]
+     ],
+     "fill": "$rock.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       40,
+       -70
+      ],
+      [
+       46,
+       -150
+      ],
+      [
+       84,
+       -172
+      ],
+      [
+       116,
+       -130
+      ],
+      [
+       122,
+       -66
+      ]
+     ],
+     "fill": "$rock",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       98.1,
+       -67.17
+      ],
+      [
+       89.0,
+       -165.44
+      ],
+      [
+       116.0,
+       -130.0
+      ],
+      [
+       122.0,
+       -66.0
+      ]
+     ],
+     "fill": "$rock.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       20,
+       0
+      ],
+      [
+       22,
+       -56
+      ],
+      [
+       56,
+       -100
+      ],
+      [
+       104,
+       -94
+      ],
+      [
+       128,
+       -44
+      ],
+      [
+       126,
+       0
+      ]
+     ],
+     "fill": "$rock",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       96.61,
+       0.0
+      ],
+      [
+       84.25,
+       -96.47
+      ],
+      [
+       104.0,
+       -94.0
+      ],
+      [
+       128.0,
+       -44.0
+      ],
+      [
+       126.0,
+       0.0
+      ]
+     ],
+     "fill": "$rock.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -126,
+       0
+      ],
+      [
+       -128,
+       -50
+      ],
+      [
+       -96,
+       -88
+      ],
+      [
+       -56,
+       -72
+      ],
+      [
+       -40,
+       -30
+      ],
+      [
+       -44,
+       0
+      ]
+     ],
+     "fill": "$rock",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -65.69,
+       0.0
+      ],
+      [
+       -74.93,
+       -79.57
+      ],
+      [
+       -56.0,
+       -72.0
+      ],
+      [
+       -40.0,
+       -30.0
+      ],
+      [
+       -44.0,
+       0.0
+      ]
+     ],
+     "fill": "$rock.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -62,
+       0
+      ],
+      [
+       -58,
+       -36
+      ],
+      [
+       -24,
+       -62
+      ],
+      [
+       18,
+       -52
+      ],
+      [
+       38,
+       -20
+      ],
+      [
+       36,
+       0
+      ]
+     ],
+     "fill": "$rock",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       8.42,
+       0.0
+      ],
+      [
+       -1.49,
+       -56.64
+      ],
+      [
+       18.0,
+       -52.0
+      ],
+      [
+       38.0,
+       -20.0
+      ],
+      [
+       36.0,
+       0.0
+      ]
+     ],
+     "fill": "$rock.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -98.0,
+       -332
+      ],
+      [
+       -89.2,
+       -341
+      ],
+      [
+       -54.0,
+       -339
+      ],
+      [
+       -61.04,
+       -327
+      ],
+      [
+       -76,
+       -329
+      ],
+      [
+       -84.8,
+       -321
+      ]
+     ],
+     "fill": "$moss",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       47.0,
+       -94
+      ],
+      [
+       56.2,
+       -103
+      ],
+      [
+       93.0,
+       -101
+      ],
+      [
+       85.64,
+       -89
+      ],
+      [
+       70,
+       -91
+      ],
+      [
+       60.8,
+       -83
+      ]
+     ],
+     "fill": "$moss",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -112.0,
+       -80
+      ],
+      [
+       -104.8,
+       -89
+      ],
+      [
+       -76.0,
+       -87
+      ],
+      [
+       -81.76,
+       -75
+      ],
+      [
+       -94,
+       -77
+      ],
+      [
+       -101.2,
+       -69
+      ]
+     ],
+     "fill": "$moss",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  }
+ ],
+ "units": 2,
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "simple",
+  "id": "cave_wall",
+  "name": "cave wall",
+  "group": "objects",
+  "subgroup": "household",
+  "tags": [
+   "cave wall",
+   "rock face",
+   "rock wall",
+   "cave",
+   "cliff",
+   "boulders",
+   "mine",
+   "stone",
+   "fixture"
+  ],
+  "kind": "object",
+  "template": "object_rigid",
+  "size_cm": {
+   "h": 380,
+   "w": 260,
+   "d": 40
+  },
+  "drawn": "front",
+  "main": "rock",
+  "tier": 2,
+  "aliases": [
+   "rock wall",
+   "rock face"
+  ]
+ },
+ "views": {
+  "front": {}
+ },
+ "description": "Simple cave wall seen front-on: a grey-brown rock face of stacked bulges and boulders with a little moss on the ledges, floor to ceiling. Room fixture: a wall_* or side_* slot; two beside each other (one with facing left) make a rough cave side."
+}

@@ -1,0 +1,128 @@
+{
+ "name": "Wall mirror",
+ "kind": "object",
+ "colours": {
+  "wood": "#9a6440",
+  "glass": "#c9dde8",
+  "line": "#3d2f24"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0.0,
+    0.0
+   ],
+   "shapes": [
+    {
+     "shape": "rect",
+     "x": -45.0,
+     "y": -234,
+     "w": 90,
+     "h": 234,
+     "r": 1.8,
+     "fill": "$wood"
+    },
+    {
+     "shape": "rect",
+     "x": -37.0,
+     "y": -226,
+     "w": 74,
+     "h": 218,
+     "r": 1.48,
+     "fill": "$glass"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -32.0,
+       -151.88
+      ],
+      [
+       32.0,
+       -211.07999999999998
+      ],
+      [
+       32.0,
+       -182.73999999999998
+      ],
+      [
+       -32.0,
+       -123.53999999999999
+      ]
+     ],
+     "fill": "#ffffff",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -32.0,
+       -108.27999999999999
+      ],
+      [
+       32.0,
+       -167.48
+      ],
+      [
+       32.0,
+       -156.57999999999998
+      ],
+      [
+       -32.0,
+       -97.37999999999998
+      ]
+     ],
+     "fill": "#ffffff",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  }
+ ],
+ "units": 2,
+ "line": {
+  "colour": "$line",
+  "width": 2
+ },
+ "asset": {
+  "style": "professional",
+  "id": "wall_mirror",
+  "name": "wall mirror",
+  "group": "objects",
+  "subgroup": "household",
+  "tags": [
+   "wall mirror",
+   "mirror",
+   "full-length mirror",
+   "looking glass",
+   "bedroom",
+   "hall",
+   "fixture"
+  ],
+  "kind": "object",
+  "template": "object_rigid",
+  "size_cm": {
+   "h": 130,
+   "w": 50,
+   "d": 4
+  },
+  "drawn": "front",
+  "main": "wood",
+  "tier": 2,
+  "aliases": [
+   "full-length mirror",
+   "long mirror"
+  ],
+  "shadow": "none"
+ },
+ "views": {
+  "front": {}
+ },
+ "description": "Professional full-length wall mirror seen front-on: a wooden frame, pale blue glass with two white light streaks. Room fixture: wall and side wall slots."
+}

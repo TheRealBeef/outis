@@ -126,7 +126,7 @@
   background: none;
   border: none;
   color: var(--fg);
-  opacity: 0.75;
+  opacity: max(0.75, var(--dim-min));
   font-size: var(--text-sm);
   font-family: inherit;
   padding: var(--space-3) calc(14px * var(--space-scale));
@@ -325,7 +325,7 @@ textarea.memory-add-input {
   gap: calc(5px * var(--space-scale));
   font-size: var(--text-xs);
   height: 24px;
-  color: color-mix(in srgb, var(--fg) 60%, transparent);
+  color: color-mix(in srgb, var(--fg) max(60%, var(--fg-min)), transparent);
   cursor: pointer;
   padding: 0 var(--space-2);
   user-select: none;
@@ -400,7 +400,7 @@ textarea.memory-add-input {
 .memory-sort-icon-cur svg { width: 13px; height: 13px; }
 .memory-sort-caret {
   flex-shrink: 0;
-  opacity: 0.6;
+  opacity: max(0.6, var(--icon-min));
   transition: transform 0.15s;
 }
 
@@ -467,7 +467,7 @@ textarea.memory-add-input {
   line-height: 1.5;
   font-weight: normal;
   letter-spacing: 0.02em;
-  color: color-mix(in srgb, var(--fg) 65%, transparent);
+  color: color-mix(in srgb, var(--fg) max(65%, var(--fg-min)), transparent);
 }
 .admin-card > div:has(.admin-switch input) .admin-toggle-state::before {
   content: "Disabled";
@@ -539,7 +539,7 @@ textarea.memory-add-input {
   align-items: center;
   gap: calc(5px * var(--space-scale));
   cursor: pointer;
-  color: color-mix(in srgb, var(--fg) 60%, transparent);
+  color: color-mix(in srgb, var(--fg) max(60%, var(--fg-min)), transparent);
   font-size: calc(10px * var(--font-scale));
   padding: var(--space-2) var(--space-3);
   border-radius: var(--radius-sm);
@@ -552,7 +552,7 @@ textarea.memory-add-input {
 }
 
 #memory-selected-count, #skills-selected-count {
-  color: color-mix(in srgb, var(--fg) 50%, transparent);
+  color: color-mix(in srgb, var(--fg) max(50%, var(--fg-min)), transparent);
   font-size: calc(10px * var(--font-scale));
 }
 
@@ -862,7 +862,7 @@ h2 > .memory-count:empty { display: none; }
 .memory-cat-chip {
   background: none;
   border: var(--border-width) solid var(--border);
-  color: color-mix(in srgb, var(--fg) 60%, transparent);
+  color: color-mix(in srgb, var(--fg) max(60%, var(--fg-min)), transparent);
   font-size: calc(10px * var(--font-scale));
   height: 22px;
   padding: 0 var(--space-3);
@@ -1038,7 +1038,7 @@ h2 > .memory-count:empty { display: none; }
 }
 .email-filter-caret {
   flex-shrink: 0;
-  opacity: 0.6;
+  opacity: max(0.6, var(--icon-min));
   transition: transform 0.15s;
 }
 .email-filter-picker .email-filter-btn[aria-expanded="true"] .email-filter-caret {
@@ -1066,7 +1066,7 @@ h2 > .memory-count:empty { display: none; }
   color: var(--color-muted);
   font-size: calc(10px * var(--font-scale));
   font-weight: 600;
-  opacity: 0.65;
+  opacity: max(0.65, var(--dim-min-toned));
   white-space: nowrap;
 }
 @media (max-width: 768px) {
@@ -1082,7 +1082,7 @@ h2 > .memory-count:empty { display: none; }
   font-weight: 600;
   letter-spacing: 0.6px;
   text-transform: uppercase;
-  opacity: 0.55;
+  opacity: max(0.55, var(--dim-min));
   padding: var(--space-3) calc(9px * var(--space-scale)) calc(3px * var(--space-scale));
 }
 .email-filter-item {
@@ -1217,7 +1217,7 @@ h2 > .memory-count:empty { display: none; }
 }
 .memory-item-uses {
   font-family: monospace;
-  color: color-mix(in srgb, var(--fg) 55%, transparent);
+  color: color-mix(in srgb, var(--fg) max(55%, var(--fg-min)), transparent);
 }
 
 .memory-suggestions {
@@ -1240,7 +1240,7 @@ h2 > .memory-count:empty { display: none; }
   justify-content: space-between;
   align-items: center;
   font-size: var(--text-xs);
-  color: color-mix(in srgb, var(--fg) 70%, transparent);
+  color: color-mix(in srgb, var(--fg) max(70%, var(--fg-min)), transparent);
   padding-bottom: var(--space-2);
   border-bottom: var(--border-width) solid var(--border);
   position: sticky;
@@ -1292,17 +1292,17 @@ h2 > .memory-count:empty { display: none; }
 }
 .memory-review-text { color: var(--fg); overflow-wrap: anywhere; }
 .memory-review-removed {
-  color: color-mix(in srgb, var(--fg) 55%, transparent);
+  color: color-mix(in srgb, var(--fg) max(55%, var(--fg-min)), transparent);
   text-decoration: line-through;
 }
-.memory-review-note { color: color-mix(in srgb, var(--fg) 55%, transparent); }
+.memory-review-note { color: color-mix(in srgb, var(--fg) max(55%, var(--fg-min)), transparent); }
 .memory-review-actions { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-1); }
 .memory-review > .memory-review-box { flex: none; }  /* boxes scroll in the area, never squeezed */
 .memory-conflict-sides { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: var(--space-2);
   align-items: start; }
 .memory-conflict-sides .item-info-side { font-size: var(--text-sm); }
 .memory-conflict-sides .item-info-meta { font-size: var(--text-xs); }
-.memory-conflict-vs { align-self: center; font-size: var(--text-xs); color: color-mix(in srgb, var(--fg) 55%, transparent); }
+.memory-conflict-vs { align-self: center; font-size: var(--text-xs); color: color-mix(in srgb, var(--fg) max(55%, var(--fg-min)), transparent); }
 .memory-conflict-ask { font-weight: 600; overflow-wrap: anywhere; }
 .memory-conflict-card .entity-q-form { margin-top: var(--space-1); }
 @media (max-width: 600px) {

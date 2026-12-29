@@ -17,6 +17,7 @@ import time
 from typing import Any
 from urllib.parse import urlsplit
 
+from core import private_chats
 from core.log_safety import redact_text
 from core.lru import FileCache
 from src.settings.read import setting, setting_bool
@@ -243,8 +244,8 @@ def _automation_ids() -> tuple[str | None, str | None]:
 def record_decision(run_security, security_decision, tool, content, *, gate_action: str,
                     owner=None, reason: str = "", info: dict | None = None, trace: dict | None = None,
                     rule: dict | None = None, trigger: str | None = None) -> str | None:
-    """Log one gated call. Returns decision id (also on ``current_decision_id``), None if off."""
-    if not enabled():
+    """Log one gated call. Returns decision id (also on ``current_decision_id``), None if off or incognito."""
+    if not enabled() or private_chats.text_hidden():
         return None
     decision_id = secrets.token_hex(8)
     automation_id, run_id = _automation_ids()

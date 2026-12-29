@@ -1,0 +1,1589 @@
+{
+ "name": "Motorized wheelchair",
+ "kind": "vehicle",
+ "colours": {
+  "body": "#3d8bff",
+  "cloth": "#5d6675",
+  "tyre": "#575d68",
+  "hub": "#dfe5ec",
+  "metal": "#b8c4d2",
+  "knob": "#e8443a",
+  "lamp": "#fff3dc",
+  "line": "#143468"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0,
+    -50
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -47.0,
+       -23.74
+      ],
+      [
+       -52.3,
+       -24.66
+      ],
+      [
+       -56.6,
+       -27.77
+      ],
+      [
+       -58.46,
+       -32.78
+      ],
+      [
+       -58.85,
+       -38.15
+      ],
+      [
+       -57.9,
+       -43.44
+      ],
+      [
+       -55.82,
+       -48.4
+      ],
+      [
+       -52.98,
+       -52.99
+      ],
+      [
+       -49.25,
+       -56.85
+      ],
+      [
+       -44.49,
+       -59.33
+      ],
+      [
+       -39.26,
+       -60.61
+      ],
+      [
+       -33.89,
+       -61.0
+      ],
+      [
+       -28.49,
+       -61.0
+      ],
+      [
+       -23.09,
+       -61.0
+      ],
+      [
+       -17.7,
+       -61.0
+      ],
+      [
+       -12.3,
+       -61.0
+      ],
+      [
+       -6.9,
+       -61.0
+      ],
+      [
+       -1.5,
+       -61.0
+      ],
+      [
+       3.89,
+       -61.0
+      ],
+      [
+       9.29,
+       -60.9
+      ],
+      [
+       14.65,
+       -60.34
+      ],
+      [
+       19.94,
+       -59.29
+      ],
+      [
+       25.15,
+       -57.86
+      ],
+      [
+       30.35,
+       -56.4
+      ],
+      [
+       35.53,
+       -54.91
+      ],
+      [
+       40.61,
+       -53.09
+      ],
+      [
+       45.33,
+       -50.5
+      ],
+      [
+       49.09,
+       -46.68
+      ],
+      [
+       51.37,
+       -41.82
+      ],
+      [
+       51.15,
+       -36.51
+      ],
+      [
+       48.34,
+       -31.96
+      ],
+      [
+       43.81,
+       -29.08
+      ],
+      [
+       38.71,
+       -27.34
+      ],
+      [
+       33.52,
+       -25.86
+      ],
+      [
+       28.33,
+       -24.38
+      ],
+      [
+       23.08,
+       -23.11
+      ],
+      [
+       17.74,
+       -22.38
+      ],
+      [
+       12.35,
+       -22.21
+      ],
+      [
+       6.95,
+       -22.34
+      ],
+      [
+       1.56,
+       -22.48
+      ],
+      [
+       -3.84,
+       -22.62
+      ],
+      [
+       -9.23,
+       -22.76
+      ],
+      [
+       -14.63,
+       -22.9
+      ],
+      [
+       -20.02,
+       -23.04
+      ],
+      [
+       -25.42,
+       -23.18
+      ],
+      [
+       -30.81,
+       -23.32
+      ],
+      [
+       -36.21,
+       -23.46
+      ],
+      [
+       -41.6,
+       -23.6
+      ]
+     ],
+     "fill": "$body",
+     "smooth": true
+    },
+    {
+     "shape": "capsule",
+     "a": [
+      34,
+      -71
+     ],
+     "b": [
+      62,
+      -17
+     ],
+     "r": 5.5,
+     "r2": 5.5,
+     "fill": "$metal"
+    },
+    {
+     "shape": "rect",
+     "x": -16,
+     "y": -75,
+     "w": 34,
+     "h": 20,
+     "r": 6,
+     "fill": "$metal"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -40.0,
+       -48.0
+      ],
+      [
+       -37.67,
+       -51.74
+      ],
+      [
+       -32.91,
+       -52.0
+      ],
+      [
+       -28.13,
+       -52.0
+      ],
+      [
+       -23.35,
+       -52.0
+      ],
+      [
+       -18.57,
+       -52.0
+      ],
+      [
+       -13.78,
+       -52.0
+      ],
+      [
+       -9.0,
+       -52.0
+      ],
+      [
+       -4.22,
+       -52.0
+      ],
+      [
+       0.56,
+       -52.0
+      ],
+      [
+       5.35,
+       -52.0
+      ],
+      [
+       10.13,
+       -51.92
+      ],
+      [
+       14.85,
+       -51.19
+      ],
+      [
+       19.46,
+       -49.93
+      ],
+      [
+       24.07,
+       -48.65
+      ],
+      [
+       27.84,
+       -46.73
+      ],
+      [
+       23.23,
+       -45.49
+      ],
+      [
+       18.56,
+       -44.46
+      ],
+      [
+       13.88,
+       -43.49
+      ],
+      [
+       9.13,
+       -43.02
+      ],
+      [
+       4.35,
+       -43.0
+      ],
+      [
+       -0.44,
+       -43.0
+      ],
+      [
+       -5.22,
+       -43.0
+      ],
+      [
+       -10.0,
+       -43.0
+      ],
+      [
+       -14.78,
+       -43.0
+      ],
+      [
+       -19.57,
+       -43.0
+      ],
+      [
+       -24.35,
+       -43.0
+      ],
+      [
+       -29.13,
+       -43.0
+      ],
+      [
+       -33.91,
+       -43.0
+      ],
+      [
+       -38.56,
+       -43.68
+      ]
+     ],
+     "fill": "$body.shade",
+     "smooth": true,
+     "stroke": "none"
+    },
+    {
+     "shape": "ellipse",
+     "cx": 45,
+     "cy": -42,
+     "rx": 4.5,
+     "ry": 5.5,
+     "rotate": 0,
+     "fill": "$lamp",
+     "stroke": "none"
+    }
+   ],
+   "std": "body",
+   "z": 0,
+   "swaps": {
+    "front": {
+     "shapes": [
+      {
+       "shape": "rect",
+       "x": -30,
+       "y": -76,
+       "w": 60,
+       "h": 24,
+       "r": 7,
+       "fill": "$metal"
+      },
+      {
+       "shape": "rect",
+       "x": -35,
+       "y": -62,
+       "w": 70,
+       "h": 42,
+       "r": 14,
+       "fill": "$body"
+      },
+      {
+       "shape": "rect",
+       "x": -27,
+       "y": -34,
+       "w": 54,
+       "h": 9,
+       "r": 4.5,
+       "fill": "$body.shade",
+       "stroke": "none"
+      },
+      {
+       "shape": "ellipse",
+       "cx": 0,
+       "cy": -47,
+       "rx": 9,
+       "ry": 5,
+       "rotate": 0,
+       "fill": "$lamp",
+       "stroke": "none"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "wheel_1",
+   "joint": [
+    -24,
+    -27
+   ],
+   "shapes": [
+    {
+     "shape": "circle",
+     "cx": -24,
+     "cy": -27,
+     "r": 27,
+     "fill": "$tyre"
+    },
+    {
+     "shape": "circle",
+     "cx": -24,
+     "cy": -27,
+     "r": 15.659999999999998,
+     "fill": "$hub",
+     "stroke": "none"
+    },
+    {
+     "shape": "capsule",
+     "a": [
+      -24,
+      -27
+     ],
+     "b": [
+      -24.0,
+      -37.26
+     ],
+     "r": 2.4,
+     "r2": 2.4,
+     "fill": "$hub.shade",
+     "stroke": "none"
+    },
+    {
+     "shape": "capsule",
+     "a": [
+      -24,
+      -27
+     ],
+     "b": [
+      -14.242160142811725,
+      -30.170514362286962
+     ],
+     "r": 2.4,
+     "r2": 2.4,
+     "fill": "$hub.shade",
+     "stroke": "none"
+    },
+    {
+     "shape": "capsule",
+     "a": [
+      -24,
+      -27
+     ],
+     "b": [
+      -17.969323311479226,
+      -18.69948563771304
+     ],
+     "r": 2.4,
+     "r2": 2.4,
+     "fill": "$hub.shade",
+     "stroke": "none"
+    },
+    {
+     "shape": "capsule",
+     "a": [
+      -24,
+      -27
+     ],
+     "b": [
+      -30.030676688520774,
+      -18.69948563771304
+     ],
+     "r": 2.4,
+     "r2": 2.4,
+     "fill": "$hub.shade",
+     "stroke": "none"
+    },
+    {
+     "shape": "capsule",
+     "a": [
+      -24,
+      -27
+     ],
+     "b": [
+      -33.75783985718827,
+      -30.17051436228696
+     ],
+     "r": 2.4,
+     "r2": 2.4,
+     "fill": "$hub.shade",
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "std": "wheel_1",
+   "z": 3,
+   "swaps": {
+    "front": {
+     "shapes": [
+      {
+       "shape": "rect",
+       "x": -49.0,
+       "y": -54,
+       "w": 16,
+       "h": 54,
+       "r": 8,
+       "fill": "$tyre"
+      },
+      {
+       "shape": "rect",
+       "x": 33.0,
+       "y": -54,
+       "w": 16,
+       "h": 54,
+       "r": 8,
+       "fill": "$tyre"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "wheel_2",
+   "joint": [
+    42,
+    -17
+   ],
+   "shapes": [
+    {
+     "shape": "circle",
+     "cx": 42,
+     "cy": -17,
+     "r": 17,
+     "fill": "$tyre"
+    },
+    {
+     "shape": "circle",
+     "cx": 42,
+     "cy": -17,
+     "r": 8.5,
+     "fill": "$hub",
+     "stroke": "none"
+    },
+    {
+     "shape": "capsule",
+     "a": [
+      37.5,
+      -17
+     ],
+     "b": [
+      46.5,
+      -17
+     ],
+     "r": 2.2,
+     "r2": 2.2,
+     "fill": "$hub.shade",
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "std": "wheel_2",
+   "z": 2,
+   "swaps": {
+    "front": {
+     "shapes": [
+      {
+       "shape": "rect",
+       "x": -31.5,
+       "y": -34,
+       "w": 13,
+       "h": 34,
+       "r": 6.5,
+       "fill": "$tyre"
+      },
+      {
+       "shape": "rect",
+       "x": 18.5,
+       "y": -34,
+       "w": 13,
+       "h": 34,
+       "r": 6.5,
+       "fill": "$tyre"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "back",
+   "joint": [
+    -33,
+    -80
+   ],
+   "shapes": [
+    {
+     "shape": "capsule",
+     "a": [
+      -45.671824890666215,
+      -130.44229231448838
+     ],
+     "b": [
+      -48.82113965148032,
+      -144.08347322148165
+     ],
+     "r": 5,
+     "r2": 5,
+     "fill": "$metal"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -41.84,
+       -73.85
+      ],
+      [
+       -45.94,
+       -73.61
+      ],
+      [
+       -49.66,
+       -75.18
+      ],
+      [
+       -51.96,
+       -78.53
+      ],
+      [
+       -53.08,
+       -82.51
+      ],
+      [
+       -54.01,
+       -86.54
+      ],
+      [
+       -54.94,
+       -90.56
+      ],
+      [
+       -55.87,
+       -94.59
+      ],
+      [
+       -56.8,
+       -98.62
+      ],
+      [
+       -57.73,
+       -102.65
+      ],
+      [
+       -58.66,
+       -106.67
+      ],
+      [
+       -59.59,
+       -110.7
+      ],
+      [
+       -60.43,
+       -114.75
+      ],
+      [
+       -60.43,
+       -118.85
+      ],
+      [
+       -58.28,
+       -122.32
+      ],
+      [
+       -54.62,
+       -124.16
+      ],
+      [
+       -50.62,
+       -125.2
+      ],
+      [
+       -46.52,
+       -125.44
+      ],
+      [
+       -42.8,
+       -123.87
+      ],
+      [
+       -40.51,
+       -120.51
+      ],
+      [
+       -39.38,
+       -116.54
+      ],
+      [
+       -38.45,
+       -112.51
+      ],
+      [
+       -37.52,
+       -108.49
+      ],
+      [
+       -36.59,
+       -104.46
+      ],
+      [
+       -35.66,
+       -100.43
+      ],
+      [
+       -34.74,
+       -96.4
+      ],
+      [
+       -33.81,
+       -92.37
+      ],
+      [
+       -32.88,
+       -88.35
+      ],
+      [
+       -32.04,
+       -84.3
+      ],
+      [
+       -32.04,
+       -80.2
+      ],
+      [
+       -34.18,
+       -76.73
+      ],
+      [
+       -37.84,
+       -74.88
+      ]
+     ],
+     "fill": "$body",
+     "smooth": true
+    },
+    {
+     "shape": "capsule",
+     "a": [
+      -37.2728165204189,
+      -85.17136722567982
+     ],
+     "b": [
+      -46.2708586941735,
+      -124.14616981708923
+     ],
+     "r": 10.0,
+     "r2": 10.0,
+     "fill": "$cloth"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -46.7,
+       -135.34
+      ],
+      [
+       -48.91,
+       -135.04
+      ],
+      [
+       -51.13,
+       -135.22
+      ],
+      [
+       -53.16,
+       -136.1
+      ],
+      [
+       -54.72,
+       -137.67
+      ],
+      [
+       -55.8,
+       -139.62
+      ],
+      [
+       -56.48,
+       -141.74
+      ],
+      [
+       -56.99,
+       -143.91
+      ],
+      [
+       -57.49,
+       -146.08
+      ],
+      [
+       -58.0,
+       -148.26
+      ],
+      [
+       -58.34,
+       -150.46
+      ],
+      [
+       -58.32,
+       -152.68
+      ],
+      [
+       -57.72,
+       -154.8
+      ],
+      [
+       -56.43,
+       -156.59
+      ],
+      [
+       -54.6,
+       -157.84
+      ],
+      [
+       -52.5,
+       -158.59
+      ],
+      [
+       -50.34,
+       -159.13
+      ],
+      [
+       -48.13,
+       -159.42
+      ],
+      [
+       -45.92,
+       -159.24
+      ],
+      [
+       -43.88,
+       -158.36
+      ],
+      [
+       -42.31,
+       -156.79
+      ],
+      [
+       -41.24,
+       -154.84
+      ],
+      [
+       -40.56,
+       -152.72
+      ],
+      [
+       -40.05,
+       -150.55
+      ],
+      [
+       -39.55,
+       -148.38
+      ],
+      [
+       -39.04,
+       -146.21
+      ],
+      [
+       -38.7,
+       -144.0
+      ],
+      [
+       -38.72,
+       -141.79
+      ],
+      [
+       -39.31,
+       -139.66
+      ],
+      [
+       -40.6,
+       -137.87
+      ],
+      [
+       -42.44,
+       -136.62
+      ],
+      [
+       -44.54,
+       -135.88
+      ]
+     ],
+     "fill": "$cloth",
+     "smooth": true
+    }
+   ],
+   "parent": "body",
+   "z": 1,
+   "swaps": {
+    "front": {
+     "shapes": [
+      {
+       "shape": "rect",
+       "x": -7,
+       "y": -146.94853473669883,
+       "w": 14,
+       "h": 24,
+       "r": 5,
+       "fill": "$metal"
+      },
+      {
+       "shape": "rect",
+       "x": -36,
+       "y": -134,
+       "w": 72,
+       "h": 58,
+       "r": 17,
+       "fill": "$body"
+      },
+      {
+       "shape": "rect",
+       "x": -29,
+       "y": -127,
+       "w": 58,
+       "h": 54,
+       "r": 13,
+       "fill": "$cloth",
+       "stroke": "none"
+      },
+      {
+       "shape": "rect",
+       "x": -19,
+       "y": -159.94853473669883,
+       "w": 38,
+       "h": 22,
+       "r": 11,
+       "fill": "$cloth"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "seat",
+   "joint": [
+    2.0,
+    -78.5
+   ],
+   "shapes": [
+    {
+     "shape": "rect",
+     "x": -36,
+     "y": -88,
+     "w": 76,
+     "h": 19,
+     "r": 9.5,
+     "fill": "$cloth"
+    }
+   ],
+   "parent": "body",
+   "z": 4,
+   "swaps": {
+    "front": {
+     "shapes": [
+      {
+       "shape": "rect",
+       "x": -36,
+       "y": -88,
+       "w": 72,
+       "h": 19,
+       "r": 9.5,
+       "fill": "$cloth"
+      },
+      {
+       "shape": "rect",
+       "x": -28,
+       "y": -76,
+       "w": 56,
+       "h": 3.5,
+       "r": 1.7,
+       "fill": "$cloth.shade",
+       "stroke": "none"
+      }
+     ]
+    }
+   },
+   "use": "sit"
+  },
+  {
+   "id": "armrest",
+   "joint": [
+    10,
+    -69
+   ],
+   "shapes": [
+    {
+     "shape": "capsule",
+     "a": [
+      12,
+      -113
+     ],
+     "b": [
+      10,
+      -74
+     ],
+     "r": 5.5,
+     "r2": 5.5,
+     "fill": "$metal"
+    },
+    {
+     "shape": "capsule",
+     "a": [
+      -28,
+      -114
+     ],
+     "b": [
+      18,
+      -114
+     ],
+     "r": 6,
+     "r2": 6,
+     "fill": "$cloth"
+    },
+    {
+     "shape": "rect",
+     "x": 16,
+     "y": -123,
+     "w": 25,
+     "h": 16,
+     "r": 7,
+     "fill": "$metal"
+    }
+   ],
+   "parent": "body",
+   "z": 6,
+   "swaps": {
+    "front": {
+     "shapes": [
+      {
+       "shape": "rect",
+       "x": -47.0,
+       "y": -115,
+       "w": 10,
+       "h": 41,
+       "r": 5,
+       "fill": "$metal"
+      },
+      {
+       "shape": "rect",
+       "x": -51.0,
+       "y": -120,
+       "w": 18,
+       "h": 13,
+       "r": 6.5,
+       "fill": "$cloth"
+      },
+      {
+       "shape": "rect",
+       "x": 37.0,
+       "y": -115,
+       "w": 10,
+       "h": 41,
+       "r": 5,
+       "fill": "$metal"
+      },
+      {
+       "shape": "rect",
+       "x": 33.0,
+       "y": -120,
+       "w": 18,
+       "h": 13,
+       "r": 6.5,
+       "fill": "$cloth"
+      },
+      {
+       "shape": "rect",
+       "x": -53.0,
+       "y": -124,
+       "w": 22,
+       "h": 17,
+       "r": 7,
+       "fill": "$metal"
+      }
+     ]
+    }
+   },
+   "use": "over"
+  },
+  {
+   "id": "stick",
+   "joint": [
+    28,
+    -122
+   ],
+   "shapes": [
+    {
+     "shape": "capsule",
+     "a": [
+      28,
+      -118
+     ],
+     "b": [
+      28,
+      -134
+     ],
+     "r": 3.4,
+     "r2": 3.4,
+     "fill": "$tyre"
+    },
+    {
+     "shape": "circle",
+     "cx": 28,
+     "cy": -137,
+     "r": 7,
+     "fill": "$knob"
+    }
+   ],
+   "parent": "armrest",
+   "z": 5,
+   "swaps": {
+    "front": {
+     "shapes": [
+      {
+       "shape": "capsule",
+       "a": [
+        -42.0,
+        -118
+       ],
+       "b": [
+        -42.0,
+        -134
+       ],
+       "r": 3.4,
+       "r2": 3.4,
+       "fill": "$tyre"
+      },
+      {
+       "shape": "circle",
+       "cx": -42.0,
+       "cy": -137,
+       "r": 7,
+       "fill": "$knob"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "footplate",
+   "joint": [
+    62,
+    -16
+   ],
+   "shapes": [
+    {
+     "shape": "capsule",
+     "a": [
+      62,
+      -16
+     ],
+     "b": [
+      84,
+      -16
+     ],
+     "r": 5.5,
+     "r2": 5.5,
+     "fill": "$metal"
+    }
+   ],
+   "parent": "body",
+   "z": 1,
+   "swaps": {
+    "front": {
+     "shapes": [
+      {
+       "shape": "rect",
+       "x": -17,
+       "y": -22,
+       "w": 34,
+       "h": 12,
+       "r": 5,
+       "fill": "$metal"
+      }
+     ]
+    },
+    "up@front": {
+     "shapes": [
+      {
+       "shape": "rect",
+       "x": -17,
+       "y": -38,
+       "w": 34,
+       "h": 28,
+       "r": 8,
+       "fill": "$metal"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "glow",
+   "joint": [
+    46,
+    -42
+   ],
+   "shapes": [],
+   "parent": "body",
+   "z": 5,
+   "swaps": {
+    "on": {
+     "shapes": [
+      {
+       "shape": "circle",
+       "cx": 46,
+       "cy": -42,
+       "r": 13.6,
+       "fill": "#ffd84a",
+       "opacity": 0.12,
+       "stroke": "none"
+      },
+      {
+       "shape": "circle",
+       "cx": 46,
+       "cy": -42,
+       "r": 11.2,
+       "fill": "#ffd84a",
+       "opacity": 0.18,
+       "stroke": "none"
+      },
+      {
+       "shape": "circle",
+       "cx": 46,
+       "cy": -42,
+       "r": 9.2,
+       "fill": "#ffd84a",
+       "opacity": 0.26,
+       "stroke": "none"
+      }
+     ]
+    },
+    "on@front": {
+     "shapes": [
+      {
+       "shape": "circle",
+       "cx": 0,
+       "cy": -47,
+       "r": 13.6,
+       "fill": "#ffd84a",
+       "opacity": 0.12,
+       "stroke": "none"
+      },
+      {
+       "shape": "circle",
+       "cx": 0,
+       "cy": -47,
+       "r": 11.2,
+       "fill": "#ffd84a",
+       "opacity": 0.18,
+       "stroke": "none"
+      },
+      {
+       "shape": "circle",
+       "cx": 0,
+       "cy": -47,
+       "r": 9.2,
+       "fill": "#ffd84a",
+       "opacity": 0.26,
+       "stroke": "none"
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "units": 2,
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "rounded",
+  "id": "motorized_wheelchair",
+  "name": "motorized wheelchair",
+  "emoji": "1F9BC",
+  "group": "travel_places",
+  "subgroup": "transport-ground",
+  "tags": [
+   "motorized wheelchair",
+   "power wheelchair",
+   "electric wheelchair",
+   "wheelchair",
+   "powerchair",
+   "accessibility",
+   "disability",
+   "mobility",
+   "joystick",
+   "vehicle"
+  ],
+  "kind": "vehicle",
+  "template": "vehicle_wheeled",
+  "size_cm": {
+   "h": 118,
+   "w": 112,
+   "d": 66
+  },
+  "drawn": "side",
+  "main": "body",
+  "tier": 2,
+  "aliases": [
+   "power wheelchair",
+   "electric wheelchair",
+   "powerchair",
+   "motorised wheelchair"
+  ]
+ },
+ "views": {
+  "side": {},
+  "front": {
+   "body": {
+    "swap": "front",
+    "z": 0
+   },
+   "wheel_1": {
+    "swap": "front",
+    "z": -1
+   },
+   "wheel_2": {
+    "swap": "front",
+    "z": 5
+   },
+   "back": {
+    "swap": "front",
+    "z": -2,
+    "joint_x": 0
+   },
+   "seat": {
+    "swap": "front",
+    "z": 4
+   },
+   "armrest": {
+    "swap": "front",
+    "z": 3
+   },
+   "stick": {
+    "swap": "front",
+    "z": 4,
+    "joint_x": -42.0
+   },
+   "footplate": {
+    "swap": "front",
+    "z": 6
+   },
+   "glow": {
+    "joint_x": 0,
+    "joint_y": -47
+   }
+  }
+ },
+ "states": {
+  "off": {
+   "back": {
+    "rotate": 0,
+    "scale_y": 1
+   },
+   "stick": {
+    "rotate": 0,
+    "scale_y": 1
+   },
+   "footplate": {
+    "rotate": 0,
+    "scale_y": 1
+   }
+  },
+  "off@front": {
+   "back": {
+    "swap": "front",
+    "rotate": 0,
+    "scale_y": 1
+   },
+   "stick": {
+    "swap": "front",
+    "rotate": 0,
+    "scale_y": 1
+   },
+   "footplate": {
+    "swap": "front",
+    "rotate": 0,
+    "scale_y": 1
+   }
+  },
+  "on": {
+   "back": {
+    "rotate": 0,
+    "scale_y": 1
+   },
+   "stick": {
+    "rotate": 0,
+    "scale_y": 1
+   },
+   "footplate": {
+    "rotate": 0,
+    "scale_y": 1
+   },
+   "glow": {
+    "swap": "on"
+   }
+  },
+  "on@front": {
+   "back": {
+    "swap": "front",
+    "rotate": 0,
+    "scale_y": 1
+   },
+   "stick": {
+    "swap": "front",
+    "rotate": 0,
+    "scale_y": 1
+   },
+   "footplate": {
+    "swap": "front",
+    "rotate": 0,
+    "scale_y": 1
+   },
+   "glow": {
+    "swap": "on@front"
+   }
+  },
+  "forward": {
+   "back": {
+    "rotate": 0,
+    "scale_y": 1
+   },
+   "stick": {
+    "rotate": 22.0,
+    "scale_y": 1
+   },
+   "footplate": {
+    "rotate": 0,
+    "scale_y": 1
+   },
+   "glow": {
+    "swap": "on"
+   }
+  },
+  "forward@front": {
+   "back": {
+    "swap": "front",
+    "rotate": 0,
+    "scale_y": 1
+   },
+   "stick": {
+    "swap": "front",
+    "rotate": 0,
+    "scale_y": 0.8
+   },
+   "footplate": {
+    "swap": "front",
+    "rotate": 0,
+    "scale_y": 1
+   },
+   "glow": {
+    "swap": "on@front"
+   }
+  },
+  "reclined": {
+   "back": {
+    "rotate": -28.0,
+    "scale_y": 1
+   },
+   "stick": {
+    "rotate": 0,
+    "scale_y": 1
+   },
+   "footplate": {
+    "rotate": 0,
+    "scale_y": 1
+   }
+  },
+  "reclined@front": {
+   "back": {
+    "swap": "front",
+    "rotate": 0,
+    "scale_y": 0.8
+   },
+   "stick": {
+    "swap": "front",
+    "rotate": 0,
+    "scale_y": 1
+   },
+   "footplate": {
+    "swap": "front",
+    "rotate": 0,
+    "scale_y": 1
+   }
+  },
+  "footplate_up": {
+   "back": {
+    "rotate": 0,
+    "scale_y": 1
+   },
+   "stick": {
+    "rotate": 0,
+    "scale_y": 1
+   },
+   "footplate": {
+    "rotate": -78.0,
+    "scale_y": 1
+   }
+  },
+  "footplate_up@front": {
+   "back": {
+    "swap": "front",
+    "rotate": 0,
+    "scale_y": 1
+   },
+   "stick": {
+    "swap": "front",
+    "rotate": 0,
+    "scale_y": 1
+   },
+   "footplate": {
+    "swap": "up@front",
+    "rotate": 0,
+    "scale_y": 1
+   }
+  }
+ },
+ "variants": {
+  "colour": {
+   "red": {
+    "colours": {
+     "body": "#e8443a",
+     "line": "#5a1410"
+    }
+   },
+   "green": {
+    "colours": {
+     "body": "#5cc46a",
+     "line": "#1f4a24"
+    }
+   },
+   "purple": {
+    "colours": {
+     "body": "#9b6bff",
+     "line": "#331a68"
+    }
+   },
+   "yellow": {
+    "colours": {
+     "body": "#ffd23f",
+     "line": "#5a4510"
+    }
+   }
+  }
+ },
+ "description": "Rounded blue motorized wheelchair (power chair with a joystick, side view facing right): a squeezy toy with a bean shroud, pill cushions, fat wheels and a big ball joystick; front view (headrest, backrest, seat, joystick on the viewer's left); colour variants red, green, purple, yellow. Drives with turning wheels. States off / on (lamp lit) / forward (lamp lit, joystick pushed) / reclined (backrest tilted back) / footplate_up (footplate folded up to get in or out). A rider sits on part seat; stick is the joystick a hand reaches for."
+}

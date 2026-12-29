@@ -11,7 +11,7 @@ about 1.3-1.5 m up, so anything lower shows its top, anything above (wall cupboa
 """
 from __future__ import annotations
 
-from outis_anim import shade_split, soft
+from outis_anim import bounds, shade_split, soft
 
 LINE_W = {"rounded": 3, "simple": 3, "professional": 2}
 RADIUS = {"rounded": 0.16, "simple": 0.06, "professional": 0.02}
@@ -59,10 +59,18 @@ def slab(r, style, x, y, w, h, fill, shade=True, gloss=False, stroke=None):
                 [x + g, y + h * 0.55]], f"{fill}.light", stroke="none")
 
 
+def _grow(r):
+    """1 up to 160 px drawn so far (draw the carcass first), then with the size: thin details keep the style's least
+    feature share."""
+    x0, y0, x1, y1 = bounds(r.shapes()) if r.shapes() else (0, 0, 0, 0)
+    return max(1.0, max(x1 - x0, y1 - y0) / 160.0)
+
+
 def handle(r, style, cx, cy, length, vertical=True, fill="$metal"):
     """A pull handle centred on (cx, cy): rounded a fat capsule, simple a squared bar, professional a slim bar
-    with a light line."""
-    t = {"rounded": 6.0, "simple": 5.0, "professional": 3.4}[style]
+    with a light line. Its thickness grows with a big item."""
+    g = _grow(r)
+    t = {"rounded": 6.0, "simple": 5.0, "professional": 3.4}[style] * g
     a, b = ((cx, cy - length / 2), (cx, cy + length / 2)) if vertical else ((cx - length / 2, cy), (cx + length / 2, cy))
     if style == "rounded":
         r.capsule(list(a), list(b), t / 2, fill=fill)
@@ -73,9 +81,9 @@ def handle(r, style, cx, cy, length, vertical=True, fill="$metal"):
         w, h = (t, length) if vertical else (length, t)
         r.rrect(cx - w / 2, cy - h / 2, w, h, t / 2, fill)
         if vertical:
-            r.rect(cx - 1.0, cy - h / 2 + 2, 2.0, h * 0.5, f"{fill}.light", stroke="none")
+            r.rect(cx - g, cy - h / 2 + 2, 2.0 * g, h * 0.5, f"{fill}.light", stroke="none")
         else:
-            r.rect(cx - w / 2 + 2, cy - 1.0, w * 0.5, 2.0, f"{fill}.light", stroke="none")
+            r.rect(cx - w / 2 + 2, cy - g, w * 0.5, 2.0 * g, f"{fill}.light", stroke="none")
 
 
 def door(r, style, x, y, w, h, fill, hinge="left", knob="$metal"):

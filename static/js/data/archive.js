@@ -160,10 +160,10 @@ function _rowHtml(it) {
     <div class="memory-item trash-row archive-row" data-key="${esc(key)}" data-kind="${esc(it.kind)}" data-id="${esc(it.id)}" tabindex="0">
       <div style="display:flex;align-items:center;gap:8px;width:100%;">
         ${picking ? `<input type="checkbox" class="memory-select-cb" aria-label="Select ${esc(it.title)}"${_picked.has(key) ? ' checked' : ''}>` : ''}
-        <span class="trash-row-icon" aria-hidden="true" style="opacity:0.6;display:inline-flex;">${KIND_ICONS[it.kind] || KIND_ICONS.notes}</span>
+        <span class="trash-row-icon" aria-hidden="true" style="opacity:max(0.6, var(--dim-min));display:inline-flex;">${KIND_ICONS[it.kind] || KIND_ICONS.notes}</span>
         <div style="flex:1;min-width:0;cursor:pointer;" data-arc-act="open" title="Open">
           <div class="memory-item-title" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(it.title)}</div>
-          <div class="memory-item-meta" style="font-size:calc(10px * var(--font-scale));opacity:0.5;margin-top:2px;">${meta}</div>
+          <div class="memory-item-meta" style="font-size:calc(10px * var(--font-scale));opacity:max(0.5, var(--dim-min));margin-top:2px;">${meta}</div>
         </div>
         <span style="display:inline-flex;align-items:center;gap:6px;flex-shrink:0;">
         <button type="button" class="memory-toolbar-btn archive-open" data-arc-act="open" title="Open" aria-label="Open ${esc(it.title)}" style="display:inline-flex;align-items:center;">${OPEN_ICON}</button>
@@ -192,7 +192,7 @@ function _renderList() {
     return;
   }
   const more = _total > _items.length
-    ? `<div class="memory-item-meta archive-more" style="opacity:0.6;padding:6px 2px;">Showing the newest ${_items.length} of ${_total}; search to find older ones.</div>` : '';
+    ? `<div class="memory-item-meta archive-more" style="opacity:max(0.6, var(--dim-min));padding:6px 2px;">Showing the newest ${_items.length} of ${_total}; search to find older ones.</div>` : '';
   list.innerHTML = _items.map(_rowHtml).join('') + more;
 }
 

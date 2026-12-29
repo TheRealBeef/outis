@@ -7,6 +7,7 @@ import sessionModule from '../chat/sessions.js';
 import settingsModule from '../settings/index.js?v=20261027b9';
 import { initKeyboardShortcuts } from '../ui/boot/keyboardShortcuts.js?v=20261027b9';
 import { _countLineBreaks, _isForegroundChatBusy, _isLineBreakInputEvent, _isMobileChatInput, _shouldQueueFromMobileEnter, _shouldQueueFromMobileLineBreak, _submitChatFormDirect, _submitMobileQueuedInput, _syncMobileEnterKeyHint } from './composerQueue.js';
+import { chatState } from '../chat/chatState.js';
 import { API_BASE, el } from './env.js';
 
 export function wireComposerInput({ _deactivateIncognito }) {
@@ -25,8 +26,9 @@ export function wireComposerInput({ _deactivateIncognito }) {
     });
     textarea.addEventListener('input', (e) => {
       const currentValue = textarea.value || '';
-      const insertedLineBreak = _isLineBreakInputEvent(e)
-        || _countLineBreaks(currentValue) > _countLineBreaks(previousTextareaValue);
+      // text put in the box by the app is no Enter
+      const insertedLineBreak = e.isTrusted && (_isLineBreakInputEvent(e)
+        || _countLineBreaks(currentValue) > _countLineBreaks(previousTextareaValue));
       if (insertedLineBreak && _shouldQueueFromMobileLineBreak(textarea)) {
         textarea.value = currentValue.replace(/\n+$/g, '');
         previousTextareaValue = textarea.value || '';
@@ -52,6 +54,8 @@ export function wireComposerInput({ _deactivateIncognito }) {
         }
         e.preventDefault();
         e.stopPropagation();
+        // a second quick Enter neither sends again nor stops the answer
+        if (chatState._boxTaken || (!textarea.value.trim() && (e.repeat || performance.now() - chatState._sentAt < 1000))) return;
         const form = el('chat-form');
         if (form) {
           if (_isForegroundChatBusy() && textarea.value && textarea.value.trim()) {

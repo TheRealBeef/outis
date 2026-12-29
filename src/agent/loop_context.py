@@ -531,9 +531,23 @@ def _append_agent_directive(messages: List[Dict], directive: str) -> List[Dict]:
     return messages
 
 
-def _add_turn_note(messages: List[Dict], note: str) -> List[Dict]:
-    """per-turn guidance into late "[Outis rules for this turn]" message, never system prompt."""
+def continued_turn(messages: List[Dict]) -> bool:
+    """This turn runs on the server's frame (goal, wakeup, helper report), not on a message of the user."""
+    return any(isinstance(m, dict) and "wakeup" in (m.get("metadata") or {}) and not _earlier_turn_part(m)
+               for m in messages)
+
+
+def _add_turn_note(messages: List[Dict], note: str, once=()) -> List[Dict]:
+    """per-turn guidance into late "[Outis rules for this turn]" message, never system prompt. ``once``: its fixed
+    pieces (``said_once.Piece``), short while the context still holds them whole."""
     note = (note or "").strip()
+    if note and once:
+        from src.agent.context.said_once import ONCE_KEY, shorten
+        short = shorten({"content": note}, messages, once)
+        note = short["content"]
+        said = short.get(ONCE_KEY)
+    else:
+        said = None
     if not note:
         return messages
     for message in messages:
@@ -543,6 +557,8 @@ def _add_turn_note(messages: List[Dict], note: str) -> List[Dict]:
                 and message["content"].startswith(_TURN_RULES_PREFIX)):
             message["content"] = message["content"] + "\n\n" + note
             message["_protected"] = True
+            if said:
+                message[ONCE_KEY] = [*(message.get(ONCE_KEY) or ()), *said]
             return messages
     idx = next((i for i, m in enumerate(messages)
                 if isinstance(m, dict) and m.get("role") == "user"
@@ -560,6 +576,7 @@ def _add_turn_note(messages: List[Dict], note: str) -> List[Dict]:
         "content": _TURN_RULES_PREFIX + "\n" + note,
         "_agent_injected": "context",
         "_protected": True,  # never trimmed; plan must survive
+        **({ONCE_KEY: said} if said else {}),
     })
     return messages
 

@@ -1,3 +1,4 @@
+import asyncio
 import json
 import logging
 from src.settings.read import setting
@@ -16,7 +17,6 @@ def _lenient(content, fallback, text_key=None) -> dict:
 class AskUserTool:
     async def execute(self, content, ctx):
         """One question card (src/questions/ask.py); blocking ends the turn."""
-        import asyncio
         from src.questions import ask
         parsed = _lenient(content, {}, text_key="question")
         return await asyncio.to_thread(ask.ask_user, parsed if isinstance(parsed, dict) else {}, ctx or {})
@@ -60,34 +60,50 @@ class ProposePlanTool:
                 except ValueError as exc:
                     return "propose_plan: invalid", {
                         "error": f"{exc} Omit `persona` to keep yours.", "exit_code": 1}
+        from src.plans import brief as plan_brief
+        owner, session_id = (ctx or {}).get("owner"), (ctx or {}).get("session_id")
+        state = ""
         try:
-            card = plans_store.create(
-                (ctx or {}).get("owner"), (ctx or {}).get("session_id"),
-                title=parsed.get("title") or "", goal=parsed.get("goal") or "",
-                steps=parsed.get("steps"), risks=parsed.get("risks"), persona=persona,
-            )
+            if await asyncio.to_thread(plan_brief.wanted, parsed, session_id):
+                card, state = await asyncio.to_thread(plan_brief.propose, owner, session_id, parsed, persona=persona)
+                from src.projects import guided
+                await asyncio.to_thread(guided.close_scoping, session_id)
+            else:
+                card = plans_store.create(
+                    owner, session_id, title=parsed.get("title") or "", goal=parsed.get("goal") or "",
+                    steps=parsed.get("steps"), risks=parsed.get("risks"), persona=persona,
+                )
+        except plan_brief.BriefError as exc:
+            return "propose_plan: not saved", {"error": str(exc), "exit_code": 1,
+                                               **({"ask_first": True} if exc.ask_first else {})}
         except plans_store.PlanError as exc:
             return "propose_plan: invalid", {
                 "error": f"{exc} propose_plan needs `title` and `steps` ([{{text, tools?}}]); optional "
                          "`goal`, `risks`.",
                 "exit_code": 1,
             }
+        points = []
         for key, origin in (("acceptance", "request"), ("proposed_acceptance", "proposed")):
             accept = _text_items(parsed.get(key))
             if not accept or not card.get("id"):
                 continue
             from src.plans import acceptance
             try:
-                card, _ids = acceptance.add((ctx or {}).get("owner"), (ctx or {}).get("session_id"), accept,
+                card, new = acceptance.add((ctx or {}).get("owner"), (ctx or {}).get("session_id"), accept,
                                             origin=origin, plan_id=card["id"])
+                points += new
             except acceptance.AcceptanceError as exc:
                 logger.info("propose_plan: acceptance points not saved: %s", exc)
         steps = card["steps"]
+        if state:
+            logger.info("Tool executed: propose_plan (%s, waits for Start)", state)
+            return f"propose_plan: {card['title'][:80]}", plan_brief.tool_result(card, state)
         result = {
             "plan_card": card,
             "output": (f"Plan proposed: {card['title']} ({len(steps)} steps), kept with this chat. Waiting "
                        "for the user to approve, edit or drop it; nothing in it has been done."
-                       + (f" Carried out by {card['persona']['name']} once approved." if card.get("persona") else "")),
+                       + (f" Carried out by {card['persona']['name']} once approved." if card.get("persona") else "")
+                       + (f" Acceptance point ids, in the order you sent them: {', '.join(points)}." if points else "")),
             "exit_code": 0,
         }
         logger.info("Tool executed: propose_plan (%d steps)", len(steps))
@@ -132,9 +148,9 @@ class AskLookoutTool:
         from src.lookout import core as lookout
         if lookout.in_lookout():
             return "ask_lookout: refused", {"error": "Lookout can't ask itself.", "exit_code": 1}
-        asker_tools, worker = _asker_view(ctx.get("session_id"))
+        asker_tools = _asker_view(ctx.get("session_id"))
         if _truthy(parsed.get("escalate")):
-            return await _ask_teacher(question, focus, ctx, asker_tools=asker_tools, worker=worker)
+            return await _ask_teacher(question, focus, ctx, asker_tools=asker_tools)
         session_id = ctx.get("session_id")
         if not session_id:
             return "ask_lookout: no chat", {"error": "Lookout needs a chat to look at.", "exit_code": 1}
@@ -155,7 +171,7 @@ class AskLookoutTool:
         out = await lookout.ask(
             sess, owner or sess_owner, question, focus=focus, asker="agent",
             memory_manager=lookout._MANAGERS.get("memory"), skills_manager=lookout._MANAGERS.get("skills"),
-            preset_manager=lookout._MANAGERS.get("preset"), asker_tools=asker_tools, worker=worker)
+            preset_manager=lookout._MANAGERS.get("preset"), asker_tools=asker_tools)
         desc = f"ask_lookout: {question[:80]}"
         if not out.get("ok"):
             logger.info("Tool executed: ask_lookout (no answer: %s)", out.get("error"))
@@ -171,7 +187,7 @@ class AskLookoutTool:
 
 
 def _asker_view(session_id):
-    """(the turn's offered tools, chat is a live lead-run worker) for Lookout / Teacher."""
+    """The turn's offered tools, for Lookout / Teacher."""
     tools = []
     try:
         from src.tools.turn_contract import active_turn_contract
@@ -180,11 +196,7 @@ def _asker_view(session_id):
             tools = sorted(contract.offered - {"ask_lookout"})
     except Exception:
         logger.debug("ask_lookout: no turn contract", exc_info=True)
-    worker = False
-    if session_id:
-        from core import hooks
-        worker = any(hooks.run("lead.live_worker", str(session_id)))
-    return tools, worker
+    return tools
 
 
 def _lookout_input_outside(out, session_id) -> bool:
@@ -203,14 +215,14 @@ def _truthy(value) -> bool:
     return value is True or str(value or "").strip().lower() in {"true", "1", "yes"}
 
 
-async def _ask_teacher(question, focus, ctx, *, asker_tools=None, worker=False):
+async def _ask_teacher(question, focus, ctx, *, asker_tools=None):
     """Teacher guidance plus proposed skill for manage_skills."""
     desc = f"ask_lookout (teacher): {question[:80]}"
     if not question:
         return desc, invalid_args("Ask the Teacher a question.")
     from src.tools.impl.model_interaction_tools import escalate_to_teacher
     out = await escalate_to_teacher(question, focus, owner=(ctx or {}).get("owner"),
-                                    asker_tools=asker_tools, worker=worker)
+                                    asker_tools=asker_tools)
     if out.get("error"):
         logger.info("Tool executed: ask_lookout escalate (no answer: %s)", out["error"])
         return desc, {"error": out["error"], "exit_code": 1, "untrusted_content": True}

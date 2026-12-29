@@ -2,6 +2,7 @@ import uiModule from '../../ui/widgets/ui.js?v=20261027b9';
 import { BRAND_NAME } from '../../ui/theme/branding.js';
 import { bindMenuDismiss } from '../../ui/window/escMenuStack.js';
 import { clearRecapCard } from '../summaries.js';
+import { refillComposer } from '../drafts.js';
 import { branchFrom, saveAnswerToNotebook, clearBranchLink } from '../branch.js';
 import { clearOutsideContentLine } from '../../trust/outsideContent.js';
 import { setPromptManifest, addPromptManifestButton } from '../../agent/promptManifestView.js';
@@ -37,11 +38,10 @@ export function showWelcomeScreen() {
   if (alreadyVisible) {
     return;
   }
-  // Welcome state: clear stale composer draft (session switches don't call this); fire `input` so autosize + send
-  // button update.
+  // fire `input` so autosize + send button update
   const _msg = document.getElementById('message');
   if (_msg) {
-    _msg.value = '';
+    refillComposer();
     _msg.style.height = '';
     _msg.dispatchEvent(new Event('input', { bubbles: true }));
   }
@@ -53,8 +53,7 @@ export function showWelcomeScreen() {
   }
   if (window._updateSendBtnIcon) setTimeout(window._updateSendBtnIcon, 50);
   const ib = document.getElementById('incognito-btn');
-  const _researchChk = document.getElementById('research-toggle');
-  if (ib && !(_researchChk && _researchChk.checked)) ib.style.display = '';
+  if (ib) ib.style.display = '';
   if (window.innerWidth > 768) {
     const msg = document.getElementById('message');
     if (msg) msg.focus();
@@ -580,7 +579,7 @@ export function displayMetrics(messageElement, metrics) {
         <div class="ctx-bar-wrap">
           <div class="ctx-bar-fill" style="width:${Math.min(ctxPct, 100)}%;background:${ctxColor};"></div>
         </div>
-        <div style="display:flex;justify-content:space-between;font-size:0.75rem;margin-top:4px;opacity:0.6;">
+        <div style="display:flex;justify-content:space-between;font-size:0.75rem;margin-top:4px;opacity:max(0.6, var(--dim-min));">
           <span>${fmtNum(usedTokens)} used</span>
           <span>${fmtNum(totalCtx)} total</span>
         </div>

@@ -3,7 +3,6 @@ package dev.outis.app.e2e
 import android.content.ClipboardManager
 import android.content.Context
 import androidx.compose.ui.semantics.SemanticsProperties
-import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
@@ -208,19 +207,17 @@ class ChatTest : E2eTest() {
 
         val persona = (hasText("Generalist") or hasText("Persona")) and hasClickAction()
         rule.click(persona)
-        rule.waitText("Plan first", timeoutMs = SHORT)
+        rule.waitText("Researcher", timeoutMs = SHORT)
         shot("persona-sheet")
         device.pressBack()
 
-        val plan = hasText("Plan") and hasClickAction()
-        fun planState() = rule.node(plan).fetchSemanticsNode().config.getOrNull(SemanticsProperties.ToggleableState)
-            ?: rule.node(plan).fetchSemanticsNode().config.getOrNull(SemanticsProperties.Selected)
-        val before = planState()
-        rule.click(plan)
-        val after = planState()
-        shot("plan-toggled")
-        if (before != null && after != null) assertTrue("Plan should toggle", before != after)
-        rule.click(plan)
+        rule.click(hasContentDescription("What this chat does", substring = true) and hasClickAction())
+        rule.waitText("What should this chat do?", timeoutMs = SHORT)
+        rule.click(hasText("Plan") and hasClickAction(), SHORT)
+        rule.waitText("Ask me first", timeoutMs = SHORT)
+        shot("chat-type-sheet")
+        rule.click(hasText("Auto") and hasClickAction(), SHORT)
+        rule.waitGone(hasText("What should this chat do?"), SHORT)
 
         rule.click(hasContentDescription("More tools") and hasClickAction(), SHORT)
         rule.waitText("Paste image", timeoutMs = SHORT)

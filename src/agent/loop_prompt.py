@@ -4,7 +4,7 @@ import logging
 from src.documents import email_draft
 from typing import Any, Dict, List, Optional, Set
 from src.settings.store import get_setting
-from src.constants import SURFACE_NATIVE, TURN_CONTEXT_LABEL
+from src.constants import ACCEPTANCE_DRAFT_RULE, SURFACE_NATIVE, TURN_CONTEXT_LABEL
 from src.constants import PLAN_TOOLS
 from src.models.ninfer_wire import TURN_CONTEXT_KEY
 from src.trust.prompt_security import untrusted_context_message
@@ -30,8 +30,9 @@ from src.agent.loop_evidence_requests import _native_local_media_inputs
 from src.agent.loop_context import (
     _backend_runtime_context_message, _chat_folder_context_message, _client_runtime_context_message,
     _minimal_recent_notes_tool_context_message, _project_context_messages, _workspace_agents_context_message,
-    unchanged_late_rows,
+    continued_turn, unchanged_late_rows,
 )
+from src.agent.context.said_once import Piece, shorten
 from src.agent.loop_prompt_text import (
     TOOL_SECTIONS, _ADMIN_TOOLS, _AGENT_PREAMBLE, _AGENT_RULES, _API_AGENT_RULES,
     _BACKEND_LOCAL_COMPUTER_TOOLS, _DOMAIN_TOOL_MAP, _domain_rules_for_tools,
@@ -62,16 +63,21 @@ _API_AGENT_RULES_WITH_MANUAL = ""
 
 _AGENT_PREAMBLE_WITH_MANUAL = """\
 ## Tool syntax
-Call a tool with a fenced code block tagged with its name; it runs and you see the output. Only the tools below \
-and any under "## Tools for this turn" exist this turn."""
+Call a tool with a fenced code block tagged with its name; it runs and you see the output. You have the tools below, \
+any under "## Tools for this turn" and those of the TOOL CATALOG."""
 
 _TURN_TOOLS_HEADING = "## Tools for this turn"
+# Short forms while the context still holds the whole text (src/agent/context/said_once.py)
+_TURN_TOOLS_AGAIN = "Tools added in this chat: unchanged, as listed before."
+_OFFER_HEAD = "TOOL CATALOG: Offered now:"
+_OFFER_AGAIN = "TOOL CATALOG: offered and granted as listed before."
+_SKILLS_AGAIN = "[Skills and how-tos for this turn: unchanged, as listed before]"
+_DATE_AGAIN = "\nTomorrow's date and the date rules: as before."
 _TURN_LOOP_PRIMITIVES = frozenset({"ask_user"}) | PLAN_TOOLS
 
 _MANUAL_GAP_RULES = {
     "documents": "- `update_document` only for a genuine full rewrite; otherwise `edit_document`.",
-    "files": ("- File tools are for disk files, document tools for editor documents. Prefer `grep`, `glob` "
-              "and `ls` to shell equivalents."),
+    "files": "- File tools are for disk files, document tools for editor documents.",
     "settings": ("- `app_api` only for safe UI/API actions with no named tool; never for shell, package "
                  "installs, engine rebuilds or auth/admin paths."),
     "contacts": ("- `resolve_entity` falls back to sent email history for people with no saved entry; "
@@ -97,12 +103,22 @@ def _tool_section_parts(included: set):
     from src.tools import detail as _tool_detail
     _full_sections = _tool_detail.full_descriptions_on()
     full_blocks, one_liners = [], []
+    said: dict = {}  # long text two tools share: whole at the first, named at the next
     for name, _default_section in TOOL_SECTIONS.items():
         if name not in included:
             continue
         section = _section_text(name, _default_section)
         if section == _default_section and not _full_sections and name not in _tool_detail.ALWAYS_FULL:
             section = _tool_detail.compact_section(section)
+        elif section == _default_section:
+            tail = _tool_detail.missing_args(name, section)
+            for text in filter(None, (tail, ACCEPTANCE_DRAFT_RULE if ACCEPTANCE_DRAFT_RULE in section else "")):
+                first = said.setdefault(text, name)
+                if first != name and text == tail:
+                    tail = f"Also, same as `{first}`: " + ", ".join(_tool_detail.missing_names(name, section)) + "."
+                elif first != name:
+                    section = section.replace(text, f"drafting rule: see `{first}`")
+            section += (" " if section.startswith("- ") else "\n") + tail if tail else ""
         if section.startswith("```") or section.startswith("-"):
             if section.startswith("- "):
                 one_liners.append(section)
@@ -136,8 +152,8 @@ def _textual_core_tools(tool_names) -> set:
     return set(tool_names) & (core | set(_TURN_LOOP_PRIMITIVES))
 
 
-def _turn_tools_block(tool_names, disabled_tools) -> str:
-    """This turn's routed non-core tools as late-message section ("" when none)."""
+def _turn_tools_block(tool_names, disabled_tools, *, owner=None, compact: bool = False) -> str:
+    """This turn's routed non-core tools as late-message section ("" when none), with the manual's sections about them."""
     disabled = set(disabled_tools or ())
     if not setting("image_gen_enabled"):
         disabled.add("generate_image")
@@ -152,6 +168,10 @@ def _turn_tools_block(tool_names, disabled_tools) -> str:
     body = full_blocks + (["\n".join(one_liners)] if one_liners else [])
     if gap:
         body.append("\n".join(gap))
+    from src.agent.prompt.system_prompt import late_sections
+    manual = late_sections(included, owner=owner, compact=compact)
+    if manual:
+        body.append(manual)
     if not body:
         return ""
     return _TURN_TOOLS_HEADING + "\n" + "\n\n".join(body)
@@ -336,7 +356,8 @@ def _build_system_prompt(
     except Exception:
         _ov_sig = ""
     _op_text = "" if suppress_local_context else _render_operating_prompt(
-        owner, native_tools=bool(compact), compact=compact_manual)
+        owner, native_tools=bool(compact), compact=compact_manual,
+        late=None if compact or relevant_tools is None else False)
     _op_sig = "" if suppress_local_context else _operating_prompt_signature(_op_text)
     _turn_tools_text = ""
     _disabled_key = frozenset(disabled_tools or [])
@@ -345,7 +366,7 @@ def _build_system_prompt(
         _key_names = _routed
         if _op_text and not compact:
             _key_names = _textual_core_tools(_routed)
-            _turn_tools_text = _turn_tools_block(_routed, disabled_tools)
+            _turn_tools_text = _turn_tools_block(_routed, disabled_tools, owner=owner, compact=compact_manual)
         _key_disabled = set(disabled_tools or ())
         if not setting("image_gen_enabled"):
             _key_disabled.add("generate_image")
@@ -851,9 +872,10 @@ def _build_system_prompt(
         "content": agent_prompt + ("\n\n" + _mcp_instructions if _mcp_instructions else ""),
         "_agent_injected": "prompt",
     }
-    insert_idx = 0
+    from src.agent.context.compactor import is_compaction_summary
+    insert_idx = 0  # before a compaction summary: every fixed part stays ahead of what a compaction changes
     for i, msg in enumerate(messages):
-        if msg.get("role") == "system":
+        if msg.get("role") == "system" and not is_compaction_summary(msg):
             insert_idx = i + 1
         else:
             break
@@ -928,8 +950,24 @@ def _build_system_prompt(
     ):
         if injected:
             injected["_agent_injected"] = "context"
+    from src.mcp_host.chat_servers import NOTE_AGAIN, NOTE_HEAD
     _rules_message = ({"role": "user", "content": _TURN_RULES_PREFIX + "\n" + "\n\n".join(_turn_rules),
                        "_agent_injected": "context"} if _turn_rules else None)
+    if _rules_message:
+        _rules_message = shorten(_rules_message, merged, [
+            Piece(_t, _OFFER_AGAIN, _OFFER_HEAD) for _t in _turn_rules if _t.startswith(_OFFER_HEAD)] + [
+            Piece(_t, NOTE_AGAIN, NOTE_HEAD) for _t in _turn_rules if _t.startswith(NOTE_HEAD)] + (
+            [Piece(_turn_tools_text, _TURN_TOOLS_AGAIN, _TURN_TOOLS_HEADING + "\n")] if _turn_tools_text else []))
+    if _skills_message:
+        _whole = _skills_message["content"]
+        _skills_message = shorten(_skills_message, merged, [
+            Piece(_whole, _SKILLS_AGAIN, f"Source: {_skills_message['metadata']['source']}\n")])
+    if continued_turn(merged):
+        if _datetime_message:
+            _rest = _datetime_message["content"].partition("\nTomorrow is ")
+            _datetime_message = shorten(_datetime_message, merged, [Piece("".join(_rest[1:]), _DATE_AGAIN)])
+        merged = [shorten(m, merged[:i]) if "wakeup" in (m.get("metadata") or {}) and not _replayed_part(m) else m
+                  for i, m in enumerate(merged)]
     _grants_message = _grant_announcement_message(merged)
     if _doc_message:
         merged.insert(last_user_idx, _doc_message)
@@ -1010,11 +1048,11 @@ def _grant_announcement_message(messages) -> Optional[dict]:
 
 
 def _render_operating_prompt(owner: Optional[str] = None, native_tools: bool = True,
-                             compact: bool = False) -> str:
+                             compact: bool = False, late: Optional[bool] = None) -> str:
     """Rendered operating prompt, "" when off or on error."""
     try:
         from src.agent.prompt.system_prompt import render_operating_prompt
-        return render_operating_prompt("chat", compact=compact, owner=owner, native_tools=native_tools)
+        return render_operating_prompt("chat", compact=compact, owner=owner, native_tools=native_tools, late=late)
     except Exception:
         logger.warning("operating prompt skipped", exc_info=True)
         return ""

@@ -1,0 +1,276 @@
+{
+ "name": "Strip light",
+ "kind": "object",
+ "colours": {
+  "tray": "#cfd5db",
+  "tube": "#eceef0",
+  "cord": "#6a7078",
+  "line": "#3a424b"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0.0,
+    0.0
+   ],
+   "shapes": [
+    {
+     "shape": "rect",
+     "x": -58.9,
+     "y": -58.0,
+     "w": 2.6,
+     "h": 40.0,
+     "r": 0,
+     "fill": "$cord"
+    },
+    {
+     "shape": "rect",
+     "x": 56.300000000000004,
+     "y": -58.0,
+     "w": 2.6,
+     "h": 40.0,
+     "r": 0,
+     "fill": "$cord"
+    },
+    {
+     "shape": "rect",
+     "x": -90.0,
+     "y": -22,
+     "w": 180.0,
+     "h": 14,
+     "r": 0.28,
+     "fill": "$tray"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  },
+  {
+   "id": "tube",
+   "joint": [
+    0.0,
+    -6.0
+   ],
+   "shapes": [
+    {
+     "shape": "rect",
+     "x": -80.0,
+     "y": -11,
+     "w": 160.0,
+     "h": 11,
+     "r": 3,
+     "fill": "$tube"
+    }
+   ],
+   "parent": "body",
+   "z": -1,
+   "swaps": {
+    "lit": {
+     "shapes": [
+      {
+       "shape": "rect",
+       "x": -80.0,
+       "y": -11,
+       "w": 160.0,
+       "h": 11,
+       "r": 3,
+       "fill": "#fff2a8"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "glow",
+   "joint": [
+    0.0,
+    -4
+   ],
+   "shapes": [],
+   "parent": "body",
+   "z": -5,
+   "swaps": {
+    "on": {
+     "shapes": [
+      {
+       "shape": "circle",
+       "cx": 0.0,
+       "cy": -4,
+       "r": 40.8,
+       "fill": "#fff0b0",
+       "opacity": 0.12,
+       "stroke": "none"
+      },
+      {
+       "shape": "circle",
+       "cx": 0.0,
+       "cy": -4,
+       "r": 33.6,
+       "fill": "#fff0b0",
+       "opacity": 0.18,
+       "stroke": "none"
+      },
+      {
+       "shape": "circle",
+       "cx": 0.0,
+       "cy": -4,
+       "r": 27.6,
+       "fill": "#fff0b0",
+       "opacity": 0.26,
+       "stroke": "none"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "glow_2",
+   "joint": [
+    -54.0,
+    -4
+   ],
+   "shapes": [],
+   "parent": "body",
+   "z": -5,
+   "swaps": {
+    "on": {
+     "shapes": [
+      {
+       "shape": "circle",
+       "cx": -54.0,
+       "cy": -4,
+       "r": 40.8,
+       "fill": "#fff0b0",
+       "opacity": 0.12,
+       "stroke": "none"
+      },
+      {
+       "shape": "circle",
+       "cx": -54.0,
+       "cy": -4,
+       "r": 33.6,
+       "fill": "#fff0b0",
+       "opacity": 0.18,
+       "stroke": "none"
+      },
+      {
+       "shape": "circle",
+       "cx": -54.0,
+       "cy": -4,
+       "r": 27.6,
+       "fill": "#fff0b0",
+       "opacity": 0.26,
+       "stroke": "none"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "glow_3",
+   "joint": [
+    54.0,
+    -4
+   ],
+   "shapes": [],
+   "parent": "body",
+   "z": -5,
+   "swaps": {
+    "on": {
+     "shapes": [
+      {
+       "shape": "circle",
+       "cx": 54.0,
+       "cy": -4,
+       "r": 40.8,
+       "fill": "#fff0b0",
+       "opacity": 0.12,
+       "stroke": "none"
+      },
+      {
+       "shape": "circle",
+       "cx": 54.0,
+       "cy": -4,
+       "r": 33.6,
+       "fill": "#fff0b0",
+       "opacity": 0.18,
+       "stroke": "none"
+      },
+      {
+       "shape": "circle",
+       "cx": 54.0,
+       "cy": -4,
+       "r": 27.6,
+       "fill": "#fff0b0",
+       "opacity": 0.26,
+       "stroke": "none"
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "units": 2,
+ "line": {
+  "colour": "$line",
+  "width": 2
+ },
+ "asset": {
+  "style": "professional",
+  "group": "objects",
+  "subgroup": "household",
+  "kind": "object",
+  "template": "object_rigid",
+  "drawn": "front",
+  "tier": 2,
+  "id": "strip_light",
+  "name": "strip light",
+  "size_cm": {
+   "h": 40,
+   "w": 125,
+   "d": 15
+  },
+  "main": "tray",
+  "shadow": "none",
+  "tags": [
+   "strip light",
+   "tube light",
+   "fluorescent light",
+   "ceiling light",
+   "lamp",
+   "office",
+   "fixture"
+  ],
+  "aliases": [
+   "tube light",
+   "fluorescent lamp",
+   "office light"
+  ]
+ },
+ "description": "Professional ceiling strip light seen front-on: a long white tray on two cords with a tube under it; state on lights the tube and glows. Room fixture: the ceiling slot.",
+ "views": {
+  "front": {}
+ },
+ "states": {
+  "off": {
+   "tube": {
+    "swap": "plain"
+   }
+  },
+  "on": {
+   "tube": {
+    "swap": "lit"
+   },
+   "glow": {
+    "swap": "on"
+   },
+   "glow_2": {
+    "swap": "on"
+   },
+   "glow_3": {
+    "swap": "on"
+   }
+  }
+ }
+}

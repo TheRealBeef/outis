@@ -1,0 +1,577 @@
+{
+ "name": "Bus door",
+ "kind": "object",
+ "colours": {
+  "leaf": "#ffcf4a",
+  "frame": "#6b7a96",
+  "glass": "#a9dfff",
+  "kerb": "#d9d3c6",
+  "wall": "#f5a56b",
+  "tree": "#6cc06a",
+  "rail": "#e8edf5",
+  "go": "#4cc46a",
+  "line": "#3d3320"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0.0,
+    0.0
+   ],
+   "shapes": [
+    {
+     "shape": "rect",
+     "x": -55.0,
+     "y": -201,
+     "w": 110,
+     "h": 201,
+     "r": 14.0,
+     "fill": "$frame"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -48.0,
+       -183
+      ],
+      [
+       48.0,
+       -183
+      ],
+      [
+       48.0,
+       -4
+      ],
+      [
+       -48.0,
+       -4
+      ]
+     ],
+     "fill": "$glass",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -48.0,
+       -107.82000000000001
+      ],
+      [
+       48.0,
+       -107.82000000000001
+      ],
+      [
+       48.0,
+       -43.38000000000001
+      ],
+      [
+       -48.0,
+       -43.38000000000001
+      ]
+     ],
+     "fill": "$wall",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -48.0,
+       -43.379999999999995
+      ],
+      [
+       48.0,
+       -43.379999999999995
+      ],
+      [
+       48.0,
+       -3.999999999999993
+      ],
+      [
+       -48.0,
+       -3.999999999999993
+      ]
+     ],
+     "fill": "$kerb",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "ellipse",
+     "cx": 1.9200000000000017,
+     "cy": -111.39999999999999,
+     "rx": 28.799999999999997,
+     "ry": 19.69,
+     "rotate": 0,
+     "fill": "$tree",
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -0.6799999999999984,
+       -97.08
+      ],
+      [
+       4.520000000000001,
+       -97.08
+      ],
+      [
+       4.520000000000001,
+       -39.8
+      ],
+      [
+       -0.6799999999999984,
+       -39.8
+      ]
+     ],
+     "fill": "$frame",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -48.0,
+     "y": -183,
+     "w": 96,
+     "h": 179,
+     "r": 2,
+     "fill": "none"
+    },
+    {
+     "shape": "circle",
+     "cx": 0,
+     "cy": -192.0,
+     "r": 4.86,
+     "fill": "$go"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  },
+  {
+   "id": "leaves",
+   "joint": [
+    0.0,
+    -183
+   ],
+   "shapes": [
+    {
+     "shape": "rect",
+     "x": -48.0,
+     "y": -183,
+     "w": 48.0,
+     "h": 179,
+     "r": 7.68,
+     "fill": "$leaf"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -40.0,
+       -174
+      ],
+      [
+       -8.0,
+       -174
+      ],
+      [
+       -8.0,
+       -20
+      ],
+      [
+       -40.0,
+       -20
+      ]
+     ],
+     "fill": "$glass",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -40.0,
+       -109.32000000000001
+      ],
+      [
+       -8.0,
+       -109.32000000000001
+      ],
+      [
+       -8.0,
+       -53.88000000000001
+      ],
+      [
+       -40.0,
+       -53.88000000000001
+      ]
+     ],
+     "fill": "$wall",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -40.0,
+       -53.879999999999995
+      ],
+      [
+       -8.0,
+       -53.879999999999995
+      ],
+      [
+       -8.0,
+       -19.999999999999993
+      ],
+      [
+       -40.0,
+       -19.999999999999993
+      ]
+     ],
+     "fill": "$kerb",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "ellipse",
+     "cx": -20.8,
+     "cy": -112.4,
+     "rx": 9.6,
+     "ry": 16.94,
+     "rotate": 0,
+     "fill": "$tree",
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -23.400000000000002,
+       -100.08
+      ],
+      [
+       -18.200000000000003,
+       -100.08
+      ],
+      [
+       -18.200000000000003,
+       -50.8
+      ],
+      [
+       -23.400000000000002,
+       -50.8
+      ]
+     ],
+     "fill": "$frame",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -40.0,
+     "y": -174,
+     "w": 32.0,
+     "h": 154,
+     "r": 4,
+     "fill": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -10.85,
+     "y": -118.46000000000001,
+     "w": 6.5,
+     "h": 52,
+     "r": 3.25,
+     "fill": "$rail"
+    },
+    {
+     "shape": "rect",
+     "x": 0.0,
+     "y": -183,
+     "w": 48.0,
+     "h": 179,
+     "r": 7.68,
+     "fill": "$leaf"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       8.0,
+       -174
+      ],
+      [
+       40.0,
+       -174
+      ],
+      [
+       40.0,
+       -20
+      ],
+      [
+       8.0,
+       -20
+      ]
+     ],
+     "fill": "$glass",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       8.0,
+       -109.32000000000001
+      ],
+      [
+       40.0,
+       -109.32000000000001
+      ],
+      [
+       40.0,
+       -53.88000000000001
+      ],
+      [
+       8.0,
+       -53.88000000000001
+      ]
+     ],
+     "fill": "$wall",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       8.0,
+       -53.879999999999995
+      ],
+      [
+       40.0,
+       -53.879999999999995
+      ],
+      [
+       40.0,
+       -19.999999999999993
+      ],
+      [
+       8.0,
+       -19.999999999999993
+      ]
+     ],
+     "fill": "$kerb",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "ellipse",
+     "cx": 19.2,
+     "cy": -112.4,
+     "rx": 9.6,
+     "ry": 16.94,
+     "rotate": 0,
+     "fill": "$tree",
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       16.599999999999998,
+       -100.08
+      ],
+      [
+       21.799999999999997,
+       -100.08
+      ],
+      [
+       21.799999999999997,
+       -50.8
+      ],
+      [
+       16.599999999999998,
+       -50.8
+      ]
+     ],
+     "fill": "$frame",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": 8.0,
+     "y": -174,
+     "w": 32.0,
+     "h": 154,
+     "r": 4,
+     "fill": "none"
+    },
+    {
+     "shape": "rect",
+     "x": 4.35,
+     "y": -118.46000000000001,
+     "w": 6.5,
+     "h": 52,
+     "r": 3.25,
+     "fill": "$rail"
+    }
+   ],
+   "parent": "body",
+   "z": 2,
+   "swaps": {
+    "open": {
+     "shapes": [
+      {
+       "shape": "rect",
+       "x": -48.0,
+       "y": -183,
+       "w": 15,
+       "h": 179,
+       "r": 2.4,
+       "fill": "$leaf"
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -43.5,
+         -175
+        ],
+        [
+         -37.5,
+         -175
+        ],
+        [
+         -37.5,
+         -20
+        ],
+        [
+         -43.5,
+         -20
+        ]
+       ],
+       "fill": "$glass",
+       "smooth": false,
+       "stroke": "none"
+      },
+      {
+       "shape": "rect",
+       "x": -36.25,
+       "y": -118.46000000000001,
+       "w": 6.5,
+       "h": 52,
+       "r": 3.25,
+       "fill": "$rail"
+      },
+      {
+       "shape": "rect",
+       "x": 33.0,
+       "y": -183,
+       "w": 15,
+       "h": 179,
+       "r": 2.4,
+       "fill": "$leaf"
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         37.5,
+         -175
+        ],
+        [
+         43.5,
+         -175
+        ],
+        [
+         43.5,
+         -20
+        ],
+        [
+         37.5,
+         -20
+        ]
+       ],
+       "fill": "$glass",
+       "smooth": false,
+       "stroke": "none"
+      },
+      {
+       "shape": "rect",
+       "x": 29.75,
+       "y": -118.46000000000001,
+       "w": 6.5,
+       "h": 52,
+       "r": 3.25,
+       "fill": "$rail"
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "units": 2,
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "rounded",
+  "id": "bus_door",
+  "name": "bus door",
+  "group": "objects",
+  "subgroup": "transport-ground",
+  "tags": [
+   "bus door",
+   "folding door",
+   "bus",
+   "coach",
+   "exit",
+   "entrance",
+   "fixture"
+  ],
+  "kind": "object",
+  "template": "object_rigid",
+  "size_cm": {
+   "h": 205,
+   "w": 112,
+   "d": 12
+  },
+  "drawn": "front",
+  "main": "leaf",
+  "tier": 2,
+  "aliases": [
+   "folding door",
+   "bus exit",
+   "bus entrance"
+  ],
+  "shadow": "none"
+ },
+ "views": {
+  "front": {}
+ },
+ "states": {
+  "closed": {
+   "leaves": 0
+  },
+  "open": {
+   "leaves": {
+    "swap": "open"
+   }
+  }
+ },
+ "description": "Rounded bus folding door seen from inside: two tall yellow glazed leaves with grab bars in a grey frame, a green button over it; state open folds the leaves to the sides. Room fixture: a wall or side wall slot, people walk through."
+}

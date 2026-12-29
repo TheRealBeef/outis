@@ -109,7 +109,7 @@ val vaultFeature = FeatureEntry(
 
 internal const val REVEAL_TTL_MS = 30_000L
 
-/** Clipboard clear after a copy: 30 s, the web's value (resources/manual/Vault.md, trust/keyVault.js copy). */
+/** Clipboard clear after a copy: 30 s, the web's value (resources/manual/Keys.md, trust/keyVault.js copy). */
 internal const val CLIP_CLEAR_MS = 30_000L
 private const val CLIP_LABEL = "Outis Keys"
 

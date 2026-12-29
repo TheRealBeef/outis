@@ -2,7 +2,7 @@ package dev.outis.app.feature.workspace
 
 /**
  * Workspace-relative paths, normalised the way the server checks them
- * (src/workspace/path_policy.py:35 `clean_rel_path`): `/`-separated, `\` becomes `/`,
+ * (core/path_policy.py `clean_rel_path`): `/`-separated, `\` becomes `/`,
  * leading / trailing `/` dropped, empty parts collapsed. Refused (null): absolute drive
  * prefixes, `.` / `..`, dot-parts (hidden), control characters, parts with leading or trailing
  * spaces. `""` is the root.

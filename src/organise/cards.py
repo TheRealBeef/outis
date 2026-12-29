@@ -130,7 +130,7 @@ def _chat_list(owner) -> List[Source]:
         q = db.query(Session).filter(Session.archived == False)  # noqa: E712
         if owner:
             q = q.filter(Session.owner == owner)
-        rows = [s for s in q.all() if (s.name or "").strip() != "Incognito"]
+        rows = [s for s in q.all() if not s.incognito]
         from core.database import Automation
         automation_chats = {r[0] for r in db.query(Automation.session_id)
                       .filter(Automation.session_id.isnot(None)).all()}
@@ -1081,6 +1081,60 @@ def _count_steps(got: Any, keys) -> None:
             run_steps.count(k.replace("_", " "), v)
 
 
+async def _upkeep(owner, rec: Dict[str, Any], clock, progress) -> List[str]:
+    """Steps that look at new or changed items only, so they run every night: long memories shortened, entity
+    Timelines, attachments moved next to their note. What each did, one line."""
+    from core import run_steps
+    lines: List[str] = []
+
+    async def trim() -> str:
+        from src.organise.memory_review import may_manage_memory
+        if not may_manage_memory(owner):
+            return ""
+        from src.memory import trim as memory_trim
+        from src.memory.store import MemoryManager
+        from src.models import reindex_job
+        got = await memory_trim.run(MemoryManager(C.DATA_DIR), owner or None, rec, vector=reindex_job._memory_vector,
+                                    progress=progress, budget=clock)
+        return memory_trim.summary(got)
+
+    async def timelines() -> str:
+        from src.organise import timeline_pages
+        got = await timeline_pages.run(owner or None, rec, scope="entities", budget=clock, progress=progress)
+        for e in got.get("errors") or []:
+            run_steps.error(str(e))
+        return timeline_pages.summary(got)
+
+    async def rehome() -> str:
+        from src.data import bulk_tidy, housekeeping_runs as hr
+        from src.vault import store as vs
+        if not vs.enabled():
+            return ""
+        got = (await asyncio.to_thread(bulk_tidy.wiki_rehome, owner or None, {})).get("bulk_report") or {}
+        changed = [str(c) for c in got.get("changed") or []]
+        if not changed or not got.get("run_id"):
+            return ""
+        vs.files_changed(owner or None)
+        rec.setdefault("undo", []).append({"op": "bulk", "run": got["run_id"]})
+        step = len(rec["undo"]) - 1
+        rec.setdefault("items", []).extend({**hr.item("re-homed", c, kind="wiki"), "step": step} for c in changed)
+        return f"{len(changed)} attachment(s) moved next to their note"
+    for label, step in (("Shorten long memories", trim), ("Entity timelines", timelines),
+                        ("Re-home attachments", rehome)):
+        if clock.past():
+            break
+        run_steps.phase(label)
+        try:
+            line = await step()
+        except Exception as exc:
+            logger.warning("organise cards: %s failed: %s", label, exc)
+            run_steps.error(f"{label}: {exc}")
+            continue
+        if line:
+            lines.append(line)
+    return lines
+
+
 async def run_nightly(owner, *, run_id: Optional[str] = None, params: Optional[Dict[str, Any]] = None,
                       progress_cb: Optional[Callable[[str], None]] = None) -> Dict[str, Any]:
     """"Organise: Cards" automation. Prompt JSON optional: {"area", "budget"}."""
@@ -1127,15 +1181,15 @@ async def run_nightly(owner, *, run_id: Optional[str] = None, params: Optional[D
         _count_steps(out, ("tagged", "tag_left"))
     if (params.get("area") or "wiki") == "wiki":
         from src.organise import inbox_filing
-        run_steps.phase("Inbox filing")
+        run_steps.phase("Inbox clean-out")
         try:
             filed = await inbox_filing.run(owner, rec, budget=clock)
         except Exception as exc:
             logger.warning("organise cards: Inbox filing failed: %s", exc)
             run_steps.error(f"Inbox filing: {exc}")
             filed = {}
-        _count_steps(filed, ("filed", "new_folders", "moc_lines"))
-        for key in ("filed", "new_folders", "moc_lines", "calls", "tokens"):
+        _count_steps(filed, ("filed", "dropped", "facts", "new_folders", "moc_lines"))
+        for key in ("filed", "dropped", "facts", "new_folders", "moc_lines", "calls", "tokens"):
             out["inbox_" + key] = filed.get(key, 0)
         line = inbox_filing.summary(filed)
         if line:
@@ -1155,6 +1209,11 @@ async def run_nightly(owner, *, run_id: Optional[str] = None, params: Optional[D
         if listed["lines"]:
             out["summary"] = out["summary"].rstrip(".") + f", {listed['lines']} page(s) listed in {listed['mocs']} MOC(s)."
     if (params.get("area") or "wiki") == "wiki":
+        out["upkeep"] = await _upkeep(owner, rec, clock, progress)
+        if out["upkeep"]:
+            base = str(out.get("summary") or "").rstrip(".")
+            out["summary"] = "; ".join(p for p in (base, *(u.rstrip(".") for u in out["upkeep"])) if p) + "."
+    if (params.get("area") or "wiki") == "wiki":
         from src.lookout import effects as lookout_effects
         run_steps.phase("Lookout records")
         try:
@@ -1171,7 +1230,7 @@ async def run_nightly(owner, *, run_id: Optional[str] = None, params: Optional[D
     run_steps.end_phase()
     rec["stats"] = {k: out.get(k, 0) for k in ("built", "failed", "kept", "left", "tokens", "summaries",
                                                "moc_lines", "tagged", "tag_calls", "tag_tokens", "tag_left",
-                                               "inbox_filed", "inbox_new_folders", "inbox_moc_lines",
+                                               "inbox_filed", "inbox_dropped", "inbox_facts", "inbox_new_folders", "inbox_moc_lines",
                                                "inbox_tokens", "lookout_compacted")}
     rec["stats"]["calls"] = (out.get("built", 0) + out.get("failed", 0) + out.get("tag_calls", 0)
                              + out.get("inbox_calls", 0))

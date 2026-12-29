@@ -1,0 +1,1440 @@
+{
+ "name": "Flying saucer",
+ "kind": "object",
+ "colours": {
+  "hull": "#b8c4d2",
+  "glass": "#5cc46a",
+  "band": "#9b6bff",
+  "lamp": "#a8843c",
+  "lamp_lit": "#fff6b8",
+  "metal": "#7a859a",
+  "beam": "#6fd66a",
+  "line": "#465262"
+ },
+ "parts": [
+  {
+   "id": "dome",
+   "joint": [
+    0.0,
+    -56.0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -39.0,
+       -46.0
+      ],
+      [
+       -40.67,
+       -46.33
+      ],
+      [
+       -41.67,
+       -47.33
+      ],
+      [
+       -42.0,
+       -49.0
+      ],
+      [
+       -42.0,
+       -69.1
+      ],
+      [
+       -41.81,
+       -71.04
+      ],
+      [
+       -41.24,
+       -72.86
+      ],
+      [
+       -40.29,
+       -74.56
+      ],
+      [
+       -27.75,
+       -92.64
+      ],
+      [
+       -26.49,
+       -94.13
+      ],
+      [
+       -24.99,
+       -95.31
+      ],
+      [
+       -23.25,
+       -96.19
+      ],
+      [
+       -11.19,
+       -100.91
+      ],
+      [
+       -9.31,
+       -101.51
+      ],
+      [
+       -7.38,
+       -101.88
+      ],
+      [
+       -5.4,
+       -102.0
+      ],
+      [
+       5.4,
+       -102.0
+      ],
+      [
+       7.38,
+       -101.88
+      ],
+      [
+       9.31,
+       -101.51
+      ],
+      [
+       11.19,
+       -100.91
+      ],
+      [
+       23.25,
+       -96.19
+      ],
+      [
+       24.99,
+       -95.31
+      ],
+      [
+       26.49,
+       -94.13
+      ],
+      [
+       27.75,
+       -92.64
+      ],
+      [
+       40.29,
+       -74.56
+      ],
+      [
+       41.24,
+       -72.86
+      ],
+      [
+       41.81,
+       -71.04
+      ],
+      [
+       42.0,
+       -69.1
+      ],
+      [
+       42.0,
+       -49.0
+      ],
+      [
+       41.67,
+       -47.33
+      ],
+      [
+       40.67,
+       -46.33
+      ],
+      [
+       39.0,
+       -46.0
+      ]
+     ],
+     "fill": "$glass",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       3.98,
+       -46.0
+      ],
+      [
+       26.62,
+       -94.27
+      ],
+      [
+       42.0,
+       -72.1
+      ],
+      [
+       42.0,
+       -46.0
+      ]
+     ],
+     "fill": "$glass.shade",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": -1
+  },
+  {
+   "id": "body",
+   "joint": [
+    0.0,
+    -36.0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -116.0,
+       -41.0
+      ],
+      [
+       -115.68,
+       -42.76
+      ],
+      [
+       -114.72,
+       -44.03
+      ],
+      [
+       -113.11,
+       -44.81
+      ],
+      [
+       -55.09,
+       -61.19
+      ],
+      [
+       -53.15,
+       -61.64
+      ],
+      [
+       -51.19,
+       -61.91
+      ],
+      [
+       -49.2,
+       -62.0
+      ],
+      [
+       49.2,
+       -62.0
+      ],
+      [
+       51.19,
+       -61.91
+      ],
+      [
+       53.15,
+       -61.64
+      ],
+      [
+       55.09,
+       -61.19
+      ],
+      [
+       113.11,
+       -44.81
+      ],
+      [
+       114.72,
+       -44.03
+      ],
+      [
+       115.68,
+       -42.76
+      ],
+      [
+       116.0,
+       -41.0
+      ],
+      [
+       116.0,
+       -31.0
+      ],
+      [
+       115.68,
+       -29.22
+      ],
+      [
+       114.74,
+       -27.9
+      ],
+      [
+       113.16,
+       -27.02
+      ],
+      [
+       60.84,
+       -8.98
+      ],
+      [
+       58.93,
+       -8.43
+      ],
+      [
+       56.98,
+       -8.11
+      ],
+      [
+       55.0,
+       -8.0
+      ],
+      [
+       -55.0,
+       -8.0
+      ],
+      [
+       -56.98,
+       -8.11
+      ],
+      [
+       -58.93,
+       -8.43
+      ],
+      [
+       -60.84,
+       -8.98
+      ],
+      [
+       -113.16,
+       -27.02
+      ],
+      [
+       -114.74,
+       -27.9
+      ],
+      [
+       -115.68,
+       -29.22
+      ],
+      [
+       -116.0,
+       -31.0
+      ]
+     ],
+     "fill": "$hull",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       116.0,
+       -38.0
+      ],
+      [
+       116.0,
+       -28.0
+      ],
+      [
+       58.0,
+       -8.0
+      ],
+      [
+       -3.62,
+       -8.0
+      ]
+     ],
+     "fill": "$hull.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -116.0,
+       -41.0
+      ],
+      [
+       -115.68,
+       -42.76
+      ],
+      [
+       -114.74,
+       -44.0
+      ],
+      [
+       114.74,
+       -44.0
+      ],
+      [
+       115.68,
+       -42.76
+      ],
+      [
+       116.0,
+       -41.0
+      ],
+      [
+       116.0,
+       -31.0
+      ],
+      [
+       115.68,
+       -29.22
+      ],
+      [
+       114.81,
+       -28.0
+      ],
+      [
+       -114.81,
+       -28.0
+      ],
+      [
+       -115.68,
+       -29.22
+      ],
+      [
+       -116.0,
+       -31.0
+      ]
+     ],
+     "fill": "$band",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  },
+  {
+   "id": "lamps",
+   "joint": [
+    0.0,
+    -36.0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -78.5,
+       -38.73
+      ],
+      [
+       -74.73,
+       -42.5
+      ],
+      [
+       -69.27,
+       -42.5
+      ],
+      [
+       -65.5,
+       -38.73
+      ],
+      [
+       -65.5,
+       -33.27
+      ],
+      [
+       -69.27,
+       -29.5
+      ],
+      [
+       -74.73,
+       -29.5
+      ],
+      [
+       -78.5,
+       -33.27
+      ]
+     ],
+     "fill": "$lamp",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -30.5,
+       -38.73
+      ],
+      [
+       -26.73,
+       -42.5
+      ],
+      [
+       -21.27,
+       -42.5
+      ],
+      [
+       -17.5,
+       -38.73
+      ],
+      [
+       -17.5,
+       -33.27
+      ],
+      [
+       -21.27,
+       -29.5
+      ],
+      [
+       -26.73,
+       -29.5
+      ],
+      [
+       -30.5,
+       -33.27
+      ]
+     ],
+     "fill": "$lamp",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       17.5,
+       -38.73
+      ],
+      [
+       21.27,
+       -42.5
+      ],
+      [
+       26.73,
+       -42.5
+      ],
+      [
+       30.5,
+       -38.73
+      ],
+      [
+       30.5,
+       -33.27
+      ],
+      [
+       26.73,
+       -29.5
+      ],
+      [
+       21.27,
+       -29.5
+      ],
+      [
+       17.5,
+       -33.27
+      ]
+     ],
+     "fill": "$lamp",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       65.5,
+       -38.73
+      ],
+      [
+       69.27,
+       -42.5
+      ],
+      [
+       74.73,
+       -42.5
+      ],
+      [
+       78.5,
+       -38.73
+      ],
+      [
+       78.5,
+       -33.27
+      ],
+      [
+       74.73,
+       -29.5
+      ],
+      [
+       69.27,
+       -29.5
+      ],
+      [
+       65.5,
+       -33.27
+      ]
+     ],
+     "fill": "$lamp",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": 2,
+   "swaps": {
+    "lit": {
+     "shapes": [
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -78.5,
+         -38.73
+        ],
+        [
+         -74.73,
+         -42.5
+        ],
+        [
+         -69.27,
+         -42.5
+        ],
+        [
+         -65.5,
+         -38.73
+        ],
+        [
+         -65.5,
+         -33.27
+        ],
+        [
+         -69.27,
+         -29.5
+        ],
+        [
+         -74.73,
+         -29.5
+        ],
+        [
+         -78.5,
+         -33.27
+        ]
+       ],
+       "fill": "$lamp_lit",
+       "smooth": false,
+       "stroke": "none"
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -30.5,
+         -38.73
+        ],
+        [
+         -26.73,
+         -42.5
+        ],
+        [
+         -21.27,
+         -42.5
+        ],
+        [
+         -17.5,
+         -38.73
+        ],
+        [
+         -17.5,
+         -33.27
+        ],
+        [
+         -21.27,
+         -29.5
+        ],
+        [
+         -26.73,
+         -29.5
+        ],
+        [
+         -30.5,
+         -33.27
+        ]
+       ],
+       "fill": "$lamp_lit",
+       "smooth": false,
+       "stroke": "none"
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         17.5,
+         -38.73
+        ],
+        [
+         21.27,
+         -42.5
+        ],
+        [
+         26.73,
+         -42.5
+        ],
+        [
+         30.5,
+         -38.73
+        ],
+        [
+         30.5,
+         -33.27
+        ],
+        [
+         26.73,
+         -29.5
+        ],
+        [
+         21.27,
+         -29.5
+        ],
+        [
+         17.5,
+         -33.27
+        ]
+       ],
+       "fill": "$lamp_lit",
+       "smooth": false,
+       "stroke": "none"
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         65.5,
+         -38.73
+        ],
+        [
+         69.27,
+         -42.5
+        ],
+        [
+         74.73,
+         -42.5
+        ],
+        [
+         78.5,
+         -38.73
+        ],
+        [
+         78.5,
+         -33.27
+        ],
+        [
+         74.73,
+         -29.5
+        ],
+        [
+         69.27,
+         -29.5
+        ],
+        [
+         65.5,
+         -33.27
+        ]
+       ],
+       "fill": "$lamp_lit",
+       "smooth": false,
+       "stroke": "none"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "emitter",
+   "joint": [
+    0.0,
+    -14.0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -33.46,
+       -20.07
+      ],
+      [
+       -33.54,
+       -21.14
+      ],
+      [
+       -33.05,
+       -21.79
+      ],
+      [
+       -32.0,
+       -22.0
+      ],
+      [
+       32.0,
+       -22.0
+      ],
+      [
+       33.05,
+       -21.79
+      ],
+      [
+       33.54,
+       -21.14
+      ],
+      [
+       33.46,
+       -20.07
+      ],
+      [
+       28.42,
+       -1.93
+      ],
+      [
+       27.9,
+       -0.86
+      ],
+      [
+       27.05,
+       -0.21
+      ],
+      [
+       25.88,
+       0.0
+      ],
+      [
+       -25.88,
+       0.0
+      ],
+      [
+       -27.05,
+       -0.21
+      ],
+      [
+       -27.9,
+       -0.86
+      ],
+      [
+       -28.42,
+       -1.93
+      ]
+     ],
+     "fill": "$metal",
+     "smooth": false
+    }
+   ],
+   "parent": "body",
+   "z": -2
+  },
+  {
+   "id": "legs",
+   "joint": [
+    0.0,
+    -36.0
+   ],
+   "shapes": [],
+   "parent": "body",
+   "z": -3,
+   "swaps": {
+    "out": {
+     "shapes": [
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -54.5,
+         -30.0
+        ],
+        [
+         -41.5,
+         -30.0
+        ],
+        [
+         -65.0,
+         16.0
+        ],
+        [
+         -75.0,
+         16.0
+        ]
+       ],
+       "fill": "$metal",
+       "smooth": false
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -79.5,
+         22.0
+        ],
+        [
+         -80.28,
+         21.84
+        ],
+        [
+         -80.6,
+         21.37
+        ],
+        [
+         -80.48,
+         20.59
+        ],
+        [
+         -78.22,
+         14.41
+        ],
+        [
+         -77.76,
+         13.63
+        ],
+        [
+         -77.09,
+         13.16
+        ],
+        [
+         -76.2,
+         13.0
+        ],
+        [
+         -63.8,
+         13.0
+        ],
+        [
+         -62.91,
+         13.16
+        ],
+        [
+         -62.24,
+         13.63
+        ],
+        [
+         -61.78,
+         14.41
+        ],
+        [
+         -59.52,
+         20.59
+        ],
+        [
+         -59.4,
+         21.37
+        ],
+        [
+         -59.72,
+         21.84
+        ],
+        [
+         -60.5,
+         22.0
+        ]
+       ],
+       "fill": "$metal",
+       "smooth": false
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         41.5,
+         -30.0
+        ],
+        [
+         54.5,
+         -30.0
+        ],
+        [
+         75.0,
+         16.0
+        ],
+        [
+         65.0,
+         16.0
+        ]
+       ],
+       "fill": "$metal",
+       "smooth": false
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         60.5,
+         22.0
+        ],
+        [
+         59.72,
+         21.84
+        ],
+        [
+         59.4,
+         21.37
+        ],
+        [
+         59.52,
+         20.59
+        ],
+        [
+         61.78,
+         14.41
+        ],
+        [
+         62.24,
+         13.63
+        ],
+        [
+         62.91,
+         13.16
+        ],
+        [
+         63.8,
+         13.0
+        ],
+        [
+         76.2,
+         13.0
+        ],
+        [
+         77.09,
+         13.16
+        ],
+        [
+         77.76,
+         13.63
+        ],
+        [
+         78.22,
+         14.41
+        ],
+        [
+         80.48,
+         20.59
+        ],
+        [
+         80.6,
+         21.37
+        ],
+        [
+         80.28,
+         21.84
+        ],
+        [
+         79.5,
+         22.0
+        ]
+       ],
+       "fill": "$metal",
+       "smooth": false
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "beam",
+   "joint": [
+    0.0,
+    -36.0
+   ],
+   "shapes": [],
+   "parent": "body",
+   "z": -4,
+   "swaps": {
+    "on": {
+     "shapes": [
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -27.2,
+         -36.0
+        ],
+        [
+         27.2,
+         -36.0
+        ],
+        [
+         80.0,
+         114.0
+        ],
+        [
+         -80.0,
+         114.0
+        ]
+       ],
+       "fill": "$beam",
+       "smooth": false,
+       "stroke": "none",
+       "opacity": 0.34
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -16.32,
+         -36.0
+        ],
+        [
+         16.32,
+         -36.0
+        ],
+        [
+         48.0,
+         114.0
+        ],
+        [
+         -48.0,
+         114.0
+        ]
+       ],
+       "fill": "$beam",
+       "smooth": false,
+       "stroke": "none",
+       "opacity": 0.4
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "seat",
+   "joint": [
+    0.0,
+    -54.0
+   ],
+   "shapes": [],
+   "parent": "body",
+   "z": 3
+  },
+  {
+   "id": "glow",
+   "joint": [
+    -72,
+    -36
+   ],
+   "shapes": [],
+   "parent": "body",
+   "z": 1,
+   "swaps": {
+    "on": {
+     "shapes": [
+      {
+       "shape": "circle",
+       "cx": -72,
+       "cy": -36,
+       "r": 18.78,
+       "fill": "#ffe27a",
+       "opacity": 0.12,
+       "stroke": "none"
+      },
+      {
+       "shape": "circle",
+       "cx": -72,
+       "cy": -36,
+       "r": 15.47,
+       "fill": "#ffe27a",
+       "opacity": 0.18,
+       "stroke": "none"
+      },
+      {
+       "shape": "circle",
+       "cx": -72,
+       "cy": -36,
+       "r": 12.71,
+       "fill": "#ffe27a",
+       "opacity": 0.26,
+       "stroke": "none"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "glow_2",
+   "joint": [
+    -24,
+    -36
+   ],
+   "shapes": [],
+   "parent": "body",
+   "z": 1,
+   "swaps": {
+    "on": {
+     "shapes": [
+      {
+       "shape": "circle",
+       "cx": -24,
+       "cy": -36,
+       "r": 18.78,
+       "fill": "#ffe27a",
+       "opacity": 0.12,
+       "stroke": "none"
+      },
+      {
+       "shape": "circle",
+       "cx": -24,
+       "cy": -36,
+       "r": 15.47,
+       "fill": "#ffe27a",
+       "opacity": 0.18,
+       "stroke": "none"
+      },
+      {
+       "shape": "circle",
+       "cx": -24,
+       "cy": -36,
+       "r": 12.71,
+       "fill": "#ffe27a",
+       "opacity": 0.26,
+       "stroke": "none"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "glow_3",
+   "joint": [
+    24,
+    -36
+   ],
+   "shapes": [],
+   "parent": "body",
+   "z": 1,
+   "swaps": {
+    "on": {
+     "shapes": [
+      {
+       "shape": "circle",
+       "cx": 24,
+       "cy": -36,
+       "r": 18.78,
+       "fill": "#ffe27a",
+       "opacity": 0.12,
+       "stroke": "none"
+      },
+      {
+       "shape": "circle",
+       "cx": 24,
+       "cy": -36,
+       "r": 15.47,
+       "fill": "#ffe27a",
+       "opacity": 0.18,
+       "stroke": "none"
+      },
+      {
+       "shape": "circle",
+       "cx": 24,
+       "cy": -36,
+       "r": 12.71,
+       "fill": "#ffe27a",
+       "opacity": 0.26,
+       "stroke": "none"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "glow_4",
+   "joint": [
+    72,
+    -36
+   ],
+   "shapes": [],
+   "parent": "body",
+   "z": 1,
+   "swaps": {
+    "on": {
+     "shapes": [
+      {
+       "shape": "circle",
+       "cx": 72,
+       "cy": -36,
+       "r": 18.78,
+       "fill": "#ffe27a",
+       "opacity": 0.12,
+       "stroke": "none"
+      },
+      {
+       "shape": "circle",
+       "cx": 72,
+       "cy": -36,
+       "r": 15.47,
+       "fill": "#ffe27a",
+       "opacity": 0.18,
+       "stroke": "none"
+      },
+      {
+       "shape": "circle",
+       "cx": 72,
+       "cy": -36,
+       "r": 12.71,
+       "fill": "#ffe27a",
+       "opacity": 0.26,
+       "stroke": "none"
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "units": 2,
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "simple",
+  "id": "flying_saucer",
+  "name": "flying saucer",
+  "emoji": "1F6F8",
+  "group": "travel_places",
+  "subgroup": "transport-air",
+  "tags": [
+   "flying saucer",
+   "ufo",
+   "spaceship",
+   "alien",
+   "space",
+   "airborne",
+   "flying",
+   "beacon"
+  ],
+  "kind": "vehicle",
+  "template": "object_rigid",
+  "drawn": "side",
+  "main": "hull",
+  "tier": 2,
+  "aliases": [
+   "UFO",
+   "alien spaceship",
+   "alien ship",
+   "spacecraft"
+  ],
+  "size_cm": {
+   "h": 400,
+   "w": 910
+  }
+ },
+ "views": {
+  "side": {}
+ },
+ "states": {
+  "flying": {
+   "body": {
+    "y": 0.0
+   },
+   "lamps": {
+    "swap": "plain"
+   },
+   "legs": {
+    "swap": "out",
+    "scale_y": 0.05
+   },
+   "beam": {
+    "swap": "on",
+    "scale_y": 0.05
+   }
+  },
+  "lights": {
+   "body": {
+    "y": 0.0
+   },
+   "lamps": {
+    "swap": "lit"
+   },
+   "legs": {
+    "swap": "out",
+    "scale_y": 0.05
+   },
+   "beam": {
+    "swap": "on",
+    "scale_y": 0.05
+   },
+   "glow": {
+    "swap": "on"
+   },
+   "glow_2": {
+    "swap": "on"
+   },
+   "glow_3": {
+    "swap": "on"
+   },
+   "glow_4": {
+    "swap": "on"
+   }
+  },
+  "beam": {
+   "body": {
+    "y": 0.0
+   },
+   "lamps": {
+    "swap": "lit"
+   },
+   "legs": {
+    "swap": "out",
+    "scale_y": 0.05
+   },
+   "beam": {
+    "swap": "on",
+    "scale_y": 1
+   },
+   "glow": {
+    "swap": "on"
+   },
+   "glow_2": {
+    "swap": "on"
+   },
+   "glow_3": {
+    "swap": "on"
+   },
+   "glow_4": {
+    "swap": "on"
+   }
+  },
+  "landed": {
+   "body": {
+    "y": -0.431373
+   },
+   "lamps": {
+    "swap": "plain"
+   },
+   "legs": {
+    "swap": "out",
+    "scale_y": 1
+   },
+   "beam": {
+    "swap": "on",
+    "scale_y": 0.05
+   }
+  }
+ },
+ "variants": {
+  "colour": {
+   "purple": {
+    "colours": {
+     "hull": "#9b6bff",
+     "band": "#5b3a9e",
+     "line": "#5b3a9e"
+    }
+   },
+   "blue": {
+    "colours": {
+     "hull": "#3d8bff",
+     "band": "#e8443a",
+     "line": "#25549a"
+    }
+   },
+   "red": {
+    "colours": {
+     "hull": "#e8443a",
+     "band": "#3d5fb0",
+     "line": "#8e2a22"
+    }
+   }
+  }
+ },
+ "description": "Simple flying saucer (UFO), side view, the same from all round: a cut-card hull with a faceted dome, eight-sided lamps and one straight-chord shade; silver hull, green glass dome, purple rim band with lamps, dull gold until lit; colour variants purple, blue, red. States: flying (as at rest: legs and beam tucked in), lights (lamps lit; do beacon flashes them in turn), beam (lamps lit, a green light cone from the ring underneath, reaching about the saucer's own height below its ground point: place it that high above whatever it lifts), landed (legs out, feet on the ground point). Part seat = the spot in the dome for a pilot. Hovers (float), no ground shadow."
+}

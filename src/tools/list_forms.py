@@ -42,6 +42,7 @@ FORMS: Mapping[str, Mapping[str, Form]] = {
         "file_to_wiki": Form("paths", "path"),
         "create": Form("projects", "name", objects=True),
         "update_card": Form("projects", "id", objects=True),
+        "delete": Form("projects", "id", objects=True),
     },
     "manage_documents": {
         "read": Form("document_ids", "document_id", read=True),
@@ -235,7 +236,7 @@ _AREA = {**{t: "wiki" for t in WIKI_TOOLS},
 def area_of(tool: str, action: str) -> str:
     if action in ("clear_issues", "restore_issues"):
         return "review"
-    if tool == "manage_project" and action in ("create", "update_card", "update_section", "move_chats", "change_log", "sort_idea", "keep"):
+    if tool == "manage_project" and action in ("create", "update_card", "update_section", "move_chats", "change_log", "sort_idea", "keep", "delete"):
         return "projects"
     return "facts" if action in ("add_fact", "remove_fact", "edit_fact", "move_fact") else _AREA.get(tool, tool)
 

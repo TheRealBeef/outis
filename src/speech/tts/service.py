@@ -7,6 +7,7 @@ import httpx
 from pathlib import Path
 from typing import Optional, Dict, Any
 
+from core import private_chats
 from src.constants import (
     KOKORO_DROPPED_LANGS, KOKORO_VOICES, SPEECH_PROVIDER_NONE, TTS_CACHE_DIR, TTS_DEFAULT_VOICES,
     TTS_REQUEST_TIMEOUT_SECONDS, TTS_TEXT_MAX_CHARS,
@@ -129,6 +130,8 @@ class TTSService:
         return None
 
     def _put_cache(self, key: str, data: bytes, words: Optional[list] = None):
+        if private_chats.private_work():
+            return
         ext = ".mp3" if (len(data) >= 3 and (data[:3] == b'ID3' or (data[0] == 0xff and (data[1] & 0xe0) == 0xe0))) else ".wav"
         try:
             (self.cache_dir / f"{key}{ext}").write_bytes(data)

@@ -31,24 +31,24 @@ export async function _showCalSettings() {
     body: `
       <div class="cal-settings-body" style="display:flex;flex-direction:column;gap:16px;">
         <div>
-          <div style="font-size:var(--text-xs);opacity:0.5;margin-bottom:6px;">Subscribed calendars</div>
-          <div style="font-size:calc(10px * var(--font-scale));opacity:0.6;margin-bottom:6px;">Read-only layers (CalDAV, imported .ics). Your own items are tasks.</div>
-          ${cals.length ? '' : '<div class="cal-settings-empty" style="font-size:var(--text-xs);opacity:0.7;">None yet: import an .ics file below or connect CalDAV.</div>'}
+          <div style="font-size:var(--text-xs);opacity:max(0.5, var(--dim-min));margin-bottom:6px;">Subscribed calendars</div>
+          <div style="font-size:calc(10px * var(--font-scale));opacity:max(0.6, var(--dim-min));margin-bottom:6px;">Read-only layers (CalDAV, imported .ics). Your own items are tasks.</div>
+          ${cals.length ? '' : '<div class="cal-settings-empty" style="font-size:var(--text-xs);opacity:max(0.7, var(--dim-min));">None yet: import an .ics file below or connect CalDAV.</div>'}
           <div id="cal-settings-list" style="display:flex;flex-direction:column;gap:4px;">
             ${cals.map(c => `
               <div class="cal-settings-row" data-id="${_e(c.href)}" style="display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:6px;background:color-mix(in srgb, var(--fg) 4%, transparent);">
                 <input type="text" value="${_e(c.name)}" class="cal-s-name" style="flex:1;min-width:0;background:none;border:1px solid ${_calendarSettingsColor(c.color)};border-radius:4px;padding:3px 6px;color:var(--fg);font-size:var(--text-sm);" />
                 <input type="color" value="${_calendarSettingsColor(c.color)}" class="cal-s-color" title="Calendar colour" aria-label="Calendar colour for ${_e(c.name)}" style="width:24px;height:24px;border:none;background:none;cursor:pointer;padding:0;border-radius:50%;overflow:hidden;flex-shrink:0;" />
-                <button class="cal-s-del" title="Remove this calendar" aria-label="Remove ${_e(c.name)}" style="background:none;border:none;color:var(--accent);opacity:0.75;cursor:pointer;padding:2px;display:flex;">${svgIcon('trash-2', { size: 13 })}</button>
+                <button class="cal-s-del" title="Remove this calendar" aria-label="Remove ${_e(c.name)}" style="background:none;border:none;color:var(--accent);opacity:max(0.75, var(--dim-min));cursor:pointer;padding:2px;display:flex;">${svgIcon('trash-2', { size: 13 })}</button>
               </div>
             `).join('')}
           </div>
         </div>
         <div style="border-top:1px solid var(--border);padding-top:12px;">
-          <div style="font-size:var(--text-xs);opacity:0.5;margin-bottom:6px;">Import calendar</div>
-          <div style="font-size:calc(10px * var(--font-scale));opacity:0.6;margin-bottom:6px;">An .ics file becomes a read-only calendar here. Google Calendar, Apple Calendar and Outlook all export .ics files.</div>
+          <div style="font-size:var(--text-xs);opacity:max(0.5, var(--dim-min));margin-bottom:6px;">Import calendar</div>
+          <div style="font-size:calc(10px * var(--font-scale));opacity:max(0.6, var(--dim-min));margin-bottom:6px;">An .ics file becomes a read-only calendar here. Google Calendar, Apple Calendar and Outlook all export .ics files.</div>
           <div class="cal-settings-actions" style="gap:8px;align-items:center;">
-            <span id="cal-import-status" style="font-size:var(--text-xs);opacity:0.6;"></span>
+            <span id="cal-import-status" style="font-size:var(--text-xs);opacity:max(0.6, var(--dim-min));"></span>
             <label class="memory-toolbar-btn" style="cursor:pointer;">
               ${svgIcon('upload', { size: 11, attrs: 'style="margin-right:3px;"' })}
               <span>Import .ics</span>
@@ -57,7 +57,7 @@ export async function _showCalSettings() {
           </div>
         </div>
         <div style="border-top:1px solid var(--border);padding-top:12px;">
-          <div style="font-size:var(--text-xs);opacity:0.5;margin-bottom:6px;">Export calendar</div>
+          <div style="font-size:var(--text-xs);opacity:max(0.5, var(--dim-min));margin-bottom:6px;">Export calendar</div>
           <div style="font-size:calc(10px * var(--font-scale));color:var(--color-muted);margin-bottom:6px;">Download a calendar as .ics for backup or to import into another app.</div>
           <div class="cal-settings-actions" style="gap:6px;align-items:center;flex-wrap:wrap;">
             ${cals.map(c => `
@@ -69,14 +69,14 @@ export async function _showCalSettings() {
           </div>
         </div>
         <div style="border-top:1px solid var(--border);padding-top:12px;">
-          <div style="font-size:var(--text-xs);opacity:0.5;margin-bottom:6px;">Week starts on</div>
+          <div style="font-size:var(--text-xs);opacity:max(0.5, var(--dim-min));margin-bottom:6px;">Week starts on</div>
           <div class="cal-week-start-toggle" role="group" aria-label="Week starts on">
             <button id="cal-wstart-mon" class="cal-week-start-btn ${!calState._weekStartSun ? 'active' : ''}" type="button" aria-pressed="${!calState._weekStartSun}">Monday</button>
             <button id="cal-wstart-sun" class="cal-week-start-btn ${calState._weekStartSun ? 'active' : ''}" type="button" aria-pressed="${calState._weekStartSun}">Sunday</button>
           </div>
         </div>
         <div style="border-top:1px solid var(--border);padding-top:12px;">
-          <div style="font-size:var(--text-xs);opacity:0.5;margin-bottom:6px;">Sync</div>
+          <div style="font-size:var(--text-xs);opacity:max(0.5, var(--dim-min));margin-bottom:6px;">Sync</div>
           <div style="font-size:calc(10px * var(--font-scale));color:var(--color-muted);margin-bottom:6px;">Pulls events from your CalDAV server. To connect or change CalDAV credentials, open <a href="#" id="cal-settings-open-caldav" style="color:var(--accent);text-decoration:none;font-weight:600;">Settings → Integrations</a>.</div>
           <div class="cal-settings-actions" style="gap:8px;align-items:center;flex-wrap:wrap;">
             <span id="cal-settings-sync-status" class="cal-settings-sync-status"></span>

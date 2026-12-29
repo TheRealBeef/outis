@@ -4,6 +4,7 @@ import { icon, CONCEPT } from '../ui/widgets/icons.js';
 import { esc as _esc } from '../ui/widgets/escape.js';
 import { clampLeft, PLACE_MARGIN, clamp } from '../ui/widgets/placement.js';
 import { apiJson } from '../ui/boot/http.js';
+import chatType, { nobodyTools } from './chatType.js';
 
 const API = '';
 const NEEDS_TOOLS = '[[needs-tools]]';
@@ -64,47 +65,19 @@ async function _load(sessionId) {
   } catch (_) { return null; }
 }
 
-function _planState() {
-  try { return window.__outisGetPlanState?.() || 'auto'; } catch (_) { return 'auto'; }
-}
-
-function _setPlanState(state) {
-  try { window.__outisSetPlanState?.(state); } catch (_) {}
-}
-
-function _applyMode(p, { applyPlan = false } = {}) {
+function _applyMode(p, prev = null) {
+  if (_nobody()) return;
   try { window.__outisSetChatMode?.(p.mode === 'chat' ? 'chat' : 'agent'); } catch (_) {}
-  if (p.plan_locked) {
-    _setPlanState('plan');
-  } else if (applyPlan) {
-    if (p.plan_default) _setPlanState('plan');
-    else if (_planState() === 'plan') _setPlanState('auto');
-  }
-  _syncPlanBtn();
-}
-
-const PLAN_NEXT_WORDS = { auto: 'plan first', plan: 'automatic planning', autoplan: 'goal', goal: 'agent decides' };
-
-function _syncPlanBtn() {
-  const btn = document.getElementById('persona-plan-btn');
-  if (!btn) return;
-  const state = _planState();
-  const locked = !!current().plan_locked;
-  btn.dataset.planState = state;
-  btn.classList.toggle('active', state === 'plan');
-  const label = (window.__outisPlanStateLabel || {})[state] || 'Plan';
-  if (btn.textContent !== label) btn.textContent = label;
-  btn.disabled = locked;
-  const text = (window.__outisPlanStateText || {})[state] || 'Plan';
-  btn.title = locked ? 'The Planner always plans first'
-    : `${text}. Click or Shift+Tab: ${PLAN_NEXT_WORDS[state] || 'plan first'}.`;
-  btn.setAttribute('aria-label', locked ? 'Plan first (locked by the persona)' : `${text}. Activate for ${PLAN_NEXT_WORDS[state] || 'plan first'}.`);
+  if (chatType.running() || chatType.blocked('plan')) return;
+  const now = chatType.get();
+  if (p.plan_locked) { if (now !== 'plan') chatType.set('plan'); }
+  else if (prev && p.plan_default) { if (now === 'auto') chatType.set('plan'); }
+  else if (prev && (prev.plan_locked || prev.plan_default) && now === 'plan') chatType.set('auto');
 }
 
 let _planHintTimer = null;
 function _planHint(p) {
-  const btn = document.getElementById('persona-plan-btn');
-  const wrap = btn && btn.parentElement;
+  const wrap = document.querySelector('.persona-controls');
   if (!wrap) return;
   wrap.querySelector('.persona-plan-hint')?.remove();
   const hint = document.createElement('span');
@@ -120,15 +93,18 @@ function _renderChip() {
   const chip = document.getElementById('persona-chip');
   if (!chip) return;
   const p = current();
-  chip.innerHTML = iconSvg(p.icon) + `<span class="persona-chip-name">${_esc(p.name)}</span>`
+  chip.innerHTML = iconSvg(p.icon) + `<span class="persona-chip-name">${_esc(p.name)}</span>${_nobody() ? `<span class="persona-chip-tools">· ${nobodyTools()}</span>` : ''}`
     + icon('chevron-down', { size: 10, cls: 'persona-chip-caret' });
   chip.dataset.persona = _key(p);
   chip.dataset.mode = p.mode;
   chip.title = `${p.name}: ${p.description || ''} (${_modeWords(p)}). Click to change persona.`;
-  _syncPlanBtn();
+  chatType.sync();
 }
 
+const _nobody = () => !!document.getElementById('incognito-toggle')?.checked;
+
 function _modeWords(p) {
+  if (_nobody()) return `${nobodyTools()} in Nobody mode`;
   const base = p.mode === 'chat' ? 'talk only' : 'uses tools';
   return base + (p.plan_locked ? ' · always plans first' : (p.plan_default ? ' · plans first' : ''));
 }
@@ -209,11 +185,12 @@ export async function select(pid, { fromServer = null } = {}) {
   const p = find(pid);
   if (!p) return;
   const prev = _current;
-  const planWasOn = _planState() === 'plan';
+  const planWasOn = chatType.get() === 'plan';
+  const from = current();
   _current = _key(p);
-  _applyMode(p, { applyPlan: true });
+  _applyMode(p, from);
   _renderChip();
-  if (!planWasOn && prev !== _current && _planState() === 'plan') _planHint(p);
+  if (!planWasOn && prev !== _current && chatType.get() === 'plan') _planHint(p);
   const sid = _sid();
   if (!sid || prev === _current) return;
   let res = fromServer;
@@ -290,7 +267,7 @@ export function buildHandoffCard(h) {
       const data = await apiJson(`${API}/api/personas/handoff/${encodeURIComponent(sid)}/${encodeURIComponent(mid)}/undo`, { method: 'POST' });
       card.remove();
       const back = find(data.persona && data.persona.id);
-      if (back) { _current = _key(back); _applyMode(back, { applyPlan: true }); _renderChip(); }
+      if (back) { const from = current(); _current = _key(back); _applyMode(back, from); _renderChip(); }
     } catch (_) {}
   });
   return card;
@@ -306,8 +283,9 @@ export function onPersonaEvent(ev) {
   if (ev.type === 'persona_suggestion') {
     _appendSwitchChip(`Switch to ${p.name}?`, _key(p), ev.reason || '');
   } else if (ev.type === 'persona_switch') {
+    const from = current();
     _current = _key(p);
-    _applyMode(p, { applyPlan: true });
+    _applyMode(p, from);
     _renderChip();
     const card = buildHandoffCard({ from: ev.from, to: ev.persona, status: ev.marker_id ? 'pending' : 'none',
       marker_id: ev.marker_id, source: ev.source || 'auto' });
@@ -427,9 +405,9 @@ export async function openEditor(id = '') {
 /** Chat changed: load its persona (Generalist if none). */
 export async function onSessionSwitch(sessionId) {
   _loadedFor = sessionId || '';
-  try { window.__outisPlanStateForChat?.(sessionId || '', { fetch: true }); } catch (_) {}
-  _syncPlanBtn();
+  const typed = chatType.open(sessionId || '');
   const data = await _load(sessionId);
+  await typed;
   if (_loadedFor !== (sessionId || '')) return;
   const p = find((data && data.current) || DEFAULT_ID) || find(DEFAULT_ID);
   if (p) { _current = _key(p); _applyMode(p); _renderChip(); }
@@ -441,17 +419,10 @@ export async function init() {
   document.body.classList.add('persona-chooser-on');
   const wrap = document.createElement('div');
   wrap.className = 'persona-controls';
-  wrap.innerHTML = '<button type="button" id="persona-chip" class="persona-chip" aria-haspopup="listbox"></button>'
-    + '<button type="button" id="persona-plan-btn" class="persona-plan-btn" data-plan-state="auto">Plan</button>';
+  wrap.innerHTML = '<button type="button" id="persona-chip" class="persona-chip" aria-haspopup="listbox"></button>';
   right.insertBefore(wrap, right.firstChild);
   wrap.querySelector('#persona-chip').addEventListener('click', _openPicker);
-  wrap.querySelector('#persona-plan-btn').addEventListener('click', () => {
-    if (current().plan_locked) return;
-    const was = _planState();
-    try { window.__outisCyclePlanState?.(); } catch (_) {}
-    if (was !== 'auto' && _planState() === 'auto') _applyMode(current());
-    _syncPlanBtn();
-  });
+  chatType.mountButton(wrap);
   document.addEventListener('click', (e) => {
     const link = e.target?.closest?.('[data-open-persona-editor]');
     if (!link) return;
@@ -459,12 +430,11 @@ export async function init() {
     document.getElementById('custom-preset-modal')?.classList.add('hidden');
     openEditor(link.dataset.openPersonaEditor || '');
   });
-  new MutationObserver(_syncPlanBtn).observe(document.body, { attributes: true, attributeFilter: ['class', 'data-plan-state'] });
   await onSessionSwitch(_sid());
   _observe();
 }
 
-const personaChooser = { init, select, current, find, presetIdForSend, switchSettled, onSessionSwitch,
+const personaChooser = { syncChip: _renderChip, init, select, current, find, presetIdForSend, switchSettled, onSessionSwitch,
   onPersonaEvent, onTurnPersona, buildHandoffCard, iconSvg, refresh, openEditor, planPersonas, autoSwitch };
 if (typeof window !== 'undefined') window.personaChooser = personaChooser;
 export default personaChooser;

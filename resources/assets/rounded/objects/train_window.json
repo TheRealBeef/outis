@@ -1,0 +1,283 @@
+{
+ "name": "Train window",
+ "kind": "object",
+ "colours": {
+  "frame": "#dfe6ee",
+  "seal": "#4a5564",
+  "sky": "#8fd0ff",
+  "far": "#7fb59a",
+  "field": "#8fd46a",
+  "crop": "#ffd86a",
+  "night": "#26345e",
+  "blind": "#e8b64c",
+  "line": "#33404f"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0.0,
+    0.0
+   ],
+   "shapes": [
+    {
+     "shape": "rect",
+     "x": -102.0,
+     "y": -125,
+     "w": 204,
+     "h": 125,
+     "r": 24,
+     "fill": "$frame"
+    },
+    {
+     "shape": "rect",
+     "x": -91.0,
+     "y": -114,
+     "w": 182,
+     "h": 103,
+     "r": 16.799999999999997,
+     "fill": "$seal",
+     "stroke": "none"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  },
+  {
+   "id": "view",
+   "joint": [
+    0.0,
+    -62.5
+   ],
+   "shapes": [
+    {
+     "shape": "rect",
+     "x": -86.0,
+     "y": -109,
+     "w": 172,
+     "h": 93,
+     "r": 12.0,
+     "fill": "$sky",
+     "stroke": "none"
+    },
+    {
+     "shape": "path",
+     "d": "M -86.0 -58.8 C -64.5 -58.8 -64.5 -71.8 -43.0 -71.8 C -21.5 -71.8 -21.5 -55.1 0.0 -55.1 C 21.5 -55.1 21.5 -68.1 43.0 -68.1 C 64.5 -68.1 64.5 -53.2 86.0 -53.2 L 86.0 -28.0 Q 86.0 -16.0 74.0 -16.0 L -74.0 -16.0 Q -86.0 -16.0 -86.0 -28.0 Z",
+     "fill": "$far",
+     "stroke": "none"
+    },
+    {
+     "shape": "path",
+     "d": "M -86.0 -43.9 C -64.5 -43.9 -64.5 -38.3 -43.0 -38.3 C -21.5 -38.3 -21.5 -46.7 0.0 -46.7 C 21.5 -46.7 21.5 -40.2 43.0 -40.2 C 64.5 -40.2 64.5 -45.8 86.0 -45.8 L 86.0 -28.0 Q 86.0 -16.0 74.0 -16.0 L -74.0 -16.0 Q -86.0 -16.0 -86.0 -28.0 Z",
+     "fill": "$field",
+     "stroke": "none"
+    },
+    {
+     "shape": "path",
+     "d": "M -86.0 -23.4 C -64.5 -23.4 -64.5 -30.9 -43.0 -30.9 C -21.5 -30.9 -21.5 -28.1 0.0 -28.1 C 21.5 -28.1 21.5 -24.4 43.0 -24.4 C 64.5 -24.4 64.5 -22.5 86.0 -22.5 L 86.0 -28.0 Q 86.0 -16.0 74.0 -16.0 L -74.0 -16.0 Q -86.0 -16.0 -86.0 -28.0 Z",
+     "fill": "$crop",
+     "stroke": "none"
+    },
+    {
+     "shape": "ellipse",
+     "cx": -56.76,
+     "cy": -42.412,
+     "rx": 8.0352,
+     "ry": 10.602,
+     "rotate": 0,
+     "fill": "$field.shade",
+     "stroke": "none"
+    },
+    {
+     "shape": "ellipse",
+     "cx": -43.0,
+     "cy": -40.459,
+     "rx": 6.026400000000001,
+     "ry": 7.9515,
+     "rotate": 0,
+     "fill": "$field.shade",
+     "stroke": "none"
+    },
+    {
+     "shape": "ellipse",
+     "cx": 55.03999999999999,
+     "cy": -43.193200000000004,
+     "rx": 8.83872,
+     "ry": 11.6622,
+     "rotate": 0,
+     "fill": "$field.shade",
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": 1,
+   "swaps": {
+    "night": {
+     "shapes": [
+      {
+       "shape": "rect",
+       "x": -86.0,
+       "y": -109,
+       "w": 172,
+       "h": 93,
+       "r": 12.0,
+       "fill": "$night",
+       "stroke": "none"
+      },
+      {
+       "shape": "path",
+       "d": "M -86.0 -58.8 C -64.5 -58.8 -64.5 -71.8 -43.0 -71.8 C -21.5 -71.8 -21.5 -55.1 0.0 -55.1 C 21.5 -55.1 21.5 -68.1 43.0 -68.1 C 64.5 -68.1 64.5 -53.2 86.0 -53.2 L 86.0 -28.0 Q 86.0 -16.0 74.0 -16.0 L -74.0 -16.0 Q -86.0 -16.0 -86.0 -28.0 Z",
+       "fill": "$night.shade",
+       "stroke": "none"
+      },
+      {
+       "shape": "circle",
+       "cx": -68.8,
+       "cy": -34.6,
+       "r": 2.8,
+       "fill": "$crop",
+       "stroke": "none"
+      },
+      {
+       "shape": "circle",
+       "cx": -58.480000000000004,
+       "cy": -31.810000000000002,
+       "r": 2.8,
+       "fill": "$crop",
+       "stroke": "none"
+      },
+      {
+       "shape": "circle",
+       "cx": -13.760000000000005,
+       "cy": -36.46,
+       "r": 2.8,
+       "fill": "$crop",
+       "stroke": "none"
+      },
+      {
+       "shape": "circle",
+       "cx": -5.160000000000011,
+       "cy": -32.739999999999995,
+       "r": 2.8,
+       "fill": "$crop",
+       "stroke": "none"
+      },
+      {
+       "shape": "circle",
+       "cx": 5.160000000000011,
+       "cy": -35.53,
+       "r": 2.8,
+       "fill": "$crop",
+       "stroke": "none"
+      },
+      {
+       "shape": "circle",
+       "cx": 51.599999999999994,
+       "cy": -30.880000000000003,
+       "r": 2.8,
+       "fill": "$crop",
+       "stroke": "none"
+      },
+      {
+       "shape": "circle",
+       "cx": 61.91999999999999,
+       "cy": -34.6,
+       "r": 2.8,
+       "fill": "$crop",
+       "stroke": "none"
+      },
+      {
+       "shape": "circle",
+       "cx": 44.72,
+       "cy": -81.1,
+       "r": 7.905,
+       "fill": "$crop",
+       "stroke": "none"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "fittings",
+   "joint": [
+    0.0,
+    -109
+   ],
+   "shapes": [
+    {
+     "shape": "rect",
+     "x": -87.0,
+     "y": -111,
+     "w": 174,
+     "h": 15,
+     "r": 2.4,
+     "fill": "$blind"
+    },
+    {
+     "shape": "rect",
+     "x": -13,
+     "y": -98,
+     "w": 26,
+     "h": 7,
+     "r": 1.12,
+     "fill": "$frame"
+    }
+   ],
+   "parent": "body",
+   "z": 2
+  }
+ ],
+ "units": 2,
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "rounded",
+  "id": "train_window",
+  "name": "train window",
+  "group": "objects",
+  "subgroup": "household",
+  "tags": [
+   "train window",
+   "carriage window",
+   "railway",
+   "train",
+   "window",
+   "landscape",
+   "view",
+   "travel",
+   "fixture"
+  ],
+  "kind": "object",
+  "template": "object_rigid",
+  "size_cm": {
+   "h": 92,
+   "w": 150,
+   "d": 8
+  },
+  "drawn": "front",
+  "main": "frame",
+  "tier": 2,
+  "aliases": [
+   "carriage window",
+   "coach window",
+   "railway window"
+  ]
+ },
+ "views": {
+  "front": {}
+ },
+ "states": {
+  "day": {
+   "view": 0
+  },
+  "night": {
+   "view": {
+    "swap": "night"
+   }
+  }
+ },
+ "description": "Rounded wide train window seen from inside: a light rounded frame with a dark seal, a rolled-up yellow blind, hills, fields and trees outside (state day) or a dark land with far lights and a moon (night). Room fixture: a wall item."
+}

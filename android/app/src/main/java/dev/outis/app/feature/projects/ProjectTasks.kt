@@ -12,7 +12,9 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import dev.outis.app.core.ui.muted
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -51,6 +53,7 @@ import dev.outis.app.feature.tasks.TodoColumn
 import dev.outis.app.feature.tasks.TodoItem
 import dev.outis.app.feature.tasks.TodoList
 import dev.outis.app.feature.tasks.userMessage
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import java.time.LocalDate
 import java.time.ZoneId
@@ -61,9 +64,11 @@ private const val PREFS = "project_tasks"
 /** A project's Tasks tab (web static/js/tasks/projectTasks.js): the tasks linked to it (open, then a folded
  * Done), tick to complete, tap to open in Tasks, "Add a task to this project" links the new one. Board: lanes by
  * status (default), section (tasks share one list with sections), list, priority or date; long-press drag
- * between lanes sets the field (Undo), inside one the order. Reloads on `tasks` pings. */
+ * between lanes sets the field (Undo), inside one the order. Reloads on `tasks` pings. [footer] goes on after the list;
+ * [showLast] > 0 scrolls to the first of its last that many items, once. */
 @Composable
-internal fun ProjectTasksTab(ctx: FeatureContext, pid: String, readOnly: Boolean, snack: SnackbarHostState) {
+internal fun ProjectTasksTab(ctx: FeatureContext, pid: String, readOnly: Boolean, snack: SnackbarHostState, showLast: Int = 0, onShown: () -> Unit = {},
+                             footer: androidx.compose.foundation.lazy.LazyListScope.() -> Unit = {}) {
     val api = remember { TasksApi(ctx.container.api) }
     val scope = rememberCoroutineScope()
     val prefs = remember { ctx.container.appContext.getSharedPreferences(PREFS, android.content.Context.MODE_PRIVATE) }
@@ -91,6 +96,15 @@ internal fun ProjectTasksTab(ctx: FeatureContext, pid: String, readOnly: Boolean
             .onFailure { error = it.userMessage("Couldn't load the tasks") }
     }
     OnLive(LiveRefresh.TASKS) { reload++ }
+    val listState = androidx.compose.foundation.lazy.rememberLazyListState()
+    LaunchedEffect(showLast, items != null) {
+        if (showLast <= 0 || items == null) return@LaunchedEffect
+        board = false
+        androidx.compose.runtime.withFrameNanos { }
+        val total = androidx.compose.runtime.snapshotFlow { listState.layoutInfo.totalItemsCount }.first { it >= showLast }
+        listState.scrollToItem(total - showLast)
+        onShown()
+    }
 
     val all = items
     val shared = all?.let { TaskBoard.sharedList(it) }
@@ -146,6 +160,8 @@ internal fun ProjectTasksTab(ctx: FeatureContext, pid: String, readOnly: Boolean
     Column(Modifier.fillMaxSize()) {
         Row(Modifier.fillMaxWidth().padding(horizontal = Space.gutter, vertical = Space.xs), verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(Space.sm)) {
+            Text("My tasks", style = MaterialTheme.typography.titleSmall)
+            Text(all?.count { it.isOpen }?.takeIf { it > 0 }?.let { "$it left" }.orEmpty(), Modifier.weight(1f), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.muted)
             OutisIconButton(if (board) TasksIcons.ListIcon else TasksIcons.Board, if (board) "Show as list" else "Show as board", onClick = {
                 board = !board
                 prefs.edit().putBoolean("board:$pid", board).apply()
@@ -175,10 +191,7 @@ internal fun ProjectTasksTab(ctx: FeatureContext, pid: String, readOnly: Boolean
             )
         }
         when {
-            all == null && error != null -> ErrorState(error!!, onRetry = { reload++ })
-            all == null -> LoadingState(label = "Loading the tasks")
-            all.isEmpty() -> EmptyState("No tasks linked yet.", body = "Link one from its Project field in Tasks, or add one here.", icon = TasksIcons.Board)
-            board -> {
+            board && !all.isNullOrEmpty() -> {
                 val open = all.filter { it.isOpen }
                 val closed = all.filterNot { it.isOpen }
                 val lanes = remember(all, mode, columns, lists) { TaskBoard.lanes(mode, open, columns, lists, closed, today) }
@@ -196,10 +209,17 @@ internal fun ProjectTasksTab(ctx: FeatureContext, pid: String, readOnly: Boolean
                 }
             }
             else -> {
-                val open = all.filter { it.isOpen }
-                val done = all.filterNot { it.isOpen }
-                LazyColumn(Modifier.weight(1f).fillMaxWidth(), contentPadding = PaddingValues(bottom = Space.xl)) {
-                    if (open.isEmpty()) item("empty") { EmptyState("No open tasks.") }
+                val open = all.orEmpty().filter { it.isOpen }
+                val done = all.orEmpty().filterNot { it.isOpen }
+                LazyColumn(Modifier.weight(1f).fillMaxWidth(), state = listState, contentPadding = PaddingValues(bottom = Space.xl)) {
+                    if (open.isEmpty()) item("empty") {
+                        when {
+                            all == null && error != null -> ErrorState(error!!, onRetry = { reload++ })
+                            all == null -> LoadingState(label = "Loading the tasks")
+                            all.isEmpty() -> EmptyState("No tasks linked yet.", body = "Link one from its Project field in Tasks, or add one here.", icon = TasksIcons.Board)
+                            else -> EmptyState("No open tasks.")
+                        }
+                    }
                     cardItems(open, key = { "o:" + it.id }) { item ->
                         TaskRow(item, 0, today, showList = true, onClick = { ctx.openFeature("tasks", item.id) }, onLongClick = null,
                             onToggle = { if (!readOnly) complete(item) })
@@ -211,6 +231,7 @@ internal fun ProjectTasksTab(ctx: FeatureContext, pid: String, readOnly: Boolean
                                 onToggle = { if (!readOnly) complete(item) })
                         }
                     }
+                    footer()
                 }
             }
         }

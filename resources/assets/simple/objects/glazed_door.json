@@ -1,0 +1,168 @@
+{
+ "name": "Glazed door",
+ "kind": "object",
+ "colours": {
+  "frame": "#3d8bff",
+  "case": "#eef1f4",
+  "glass": "#bfe0ff",
+  "metal": "#8d98a5",
+  "line": "#2556a0"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0.0,
+    0.0
+   ],
+   "shapes": [
+    {
+     "shape": "rect",
+     "x": -49.0,
+     "y": -208.0,
+     "w": 98.0,
+     "h": 208.0,
+     "r": 5.88,
+     "fill": "$case"
+    },
+    {
+     "shape": "rect",
+     "x": -41.0,
+     "y": -200.0,
+     "w": 82.0,
+     "h": 200.0,
+     "r": 4.92,
+     "fill": "$frame"
+    },
+    {
+     "shape": "rect",
+     "x": -30.0,
+     "y": -188.0,
+     "w": 60.0,
+     "h": 128.96,
+     "r": 3.6,
+     "fill": "$glass",
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -22.0,
+       -123.52
+      ],
+      [
+       7.200000000000003,
+       -180.0
+      ],
+      [
+       19.199999999999996,
+       -180.0
+      ],
+      [
+       -22.0,
+       -102.8864
+      ]
+     ],
+     "fill": "$glass.light",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -30.0,
+     "y": -24,
+     "w": 60.0,
+     "h": 15,
+     "r": 0.9,
+     "fill": "$metal",
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       40.0,
+       -41.6
+      ],
+      [
+       40.0,
+       -1
+      ],
+      [
+       -7.0,
+       -1
+      ]
+     ],
+     "fill": "$frame.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -36.0,
+       -95.68
+      ],
+      [
+       36.0,
+       -95.68
+      ],
+      [
+       36.0,
+       -86.68
+      ],
+      [
+       -36.0,
+       -86.68
+      ]
+     ],
+     "fill": "$metal",
+     "smooth": false
+    }
+   ],
+   "std": "body",
+   "z": 0
+  }
+ ],
+ "units": 2,
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "simple",
+  "group": "objects",
+  "subgroup": "household",
+  "kind": "object",
+  "template": "object_rigid",
+  "drawn": "front",
+  "tier": 2,
+  "id": "glazed_door",
+  "name": "glazed door",
+  "size_cm": {
+   "h": 220,
+   "w": 104,
+   "d": 8
+  },
+  "main": "frame",
+  "shadow": "none",
+  "tags": [
+   "glass door",
+   "glazed door",
+   "shop door",
+   "door",
+   "entrance",
+   "fixture"
+  ],
+  "aliases": [
+   "glass door",
+   "shop door"
+  ]
+ },
+ "description": "Simple glazed door seen front-on: a blue leaf with one big pane, a steel push bar and a kick plate in a white case. Room fixture: a wall or side slot at floor level.",
+ "views": {
+  "front": {}
+ }
+}

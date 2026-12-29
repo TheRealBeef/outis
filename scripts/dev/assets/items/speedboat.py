@@ -32,7 +32,7 @@ from outis_anim import Rig, chord_split, even, fillet, ribbon, thick  # noqa: E4
 META = dict(id="speedboat", name="speedboat", emoji="1F6A4", group="travel_places", subgroup="transport-water",
             tags=["speedboat", "boat", "motorboat", "powerboat", "water", "transport", "outboard"], kind="vehicle",
             template="object_rigid", drawn="side", main="hull", tier=1,
-            aliases=["speed boat", "motorboat", "motor boat", "powerboat", "runabout"])
+            aliases=["speed boat", "powerboat", "runabout"])
 
 SKELETON = {"body": (None, 2, "body"), "motor": ("body", 0, None), "leaf": ("body", 1, "leaf"),
             "prop": ("body", -1, "prop"), "seat": ("body", 1, None), "windshield": ("body", 3, None),

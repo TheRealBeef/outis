@@ -11,6 +11,11 @@ import time
 _ACTIVE_REQUESTS = 0
 _LAST_ACTIVITY = 0.0
 _REQUEST_SEQ = 0
+# Requests that change something; an open page refetching on live events only reads
+_ACTIVE_WRITES = 0
+_WRITE_SEQ = 0
+_LAST_WRITE = 0.0
+_READ_METHODS = frozenset({"GET", "HEAD"})
 _LAST_BROWSER_ACTIVITY = 0.0
 _COND: asyncio.Condition | None = None
 _COND_LOOP: asyncio.AbstractEventLoop | None = None
@@ -120,6 +125,7 @@ _PASSIVE_EXACT_PATHS = {
     "/api/automations/notifications",
     "/api/notifications/feed",
     "/api/events/stream",
+    "/api/events/presence",
     "/api/projects/events",
     "/api/live/events",
     "/api/status",
@@ -237,8 +243,9 @@ def _has_active_chat_stream() -> bool:
 
 
 def request_activity() -> tuple:
-    """(tracked requests in flight, requests ever started, monotonic of the last one); overnight queue."""
-    return _ACTIVE_REQUESTS, _REQUEST_SEQ, _LAST_ACTIVITY
+    """(writes in flight, writes ever started, monotonic of the last one); overnight queue. Reads are left out: a
+    page left open refetches whenever a job saves something."""
+    return _ACTIVE_WRITES, _WRITE_SEQ, _LAST_WRITE
 
 
 def foreground_activity_reasons(now: float | None = None) -> list:
@@ -302,16 +309,21 @@ def max_wait_seconds() -> float:
 
 @asynccontextmanager
 async def track_interactive_request(path: str = "", method: str = ""):
-    global _ACTIVE_REQUESTS, _LAST_ACTIVITY, _REQUEST_SEQ
+    global _ACTIVE_REQUESTS, _LAST_ACTIVITY, _REQUEST_SEQ, _ACTIVE_WRITES, _WRITE_SEQ, _LAST_WRITE
     if not _enabled():
         yield
         return
 
+    write = (method or "").upper() not in _READ_METHODS
     cond = _condition()
     async with cond:
         _ACTIVE_REQUESTS += 1
         _REQUEST_SEQ += 1
         _LAST_ACTIVITY = time.monotonic()
+        if write:
+            _ACTIVE_WRITES += 1
+            _WRITE_SEQ += 1
+            _LAST_WRITE = _LAST_ACTIVITY
         cond.notify_all()
     try:
         yield
@@ -319,6 +331,9 @@ async def track_interactive_request(path: str = "", method: str = ""):
         async with cond:
             _ACTIVE_REQUESTS = max(0, _ACTIVE_REQUESTS - 1)
             _LAST_ACTIVITY = time.monotonic()
+            if write:
+                _ACTIVE_WRITES = max(0, _ACTIVE_WRITES - 1)
+                _LAST_WRITE = _LAST_ACTIVITY
             cond.notify_all()
 
 

@@ -1,0 +1,869 @@
+{
+ "name": "Post office",
+ "kind": "object",
+ "colours": {
+  "walls": "#ffd23f",
+  "roof": "#3d8bff",
+  "paper": "#ffffff",
+  "post": "#e8443a",
+  "frame": "#fff3dc",
+  "glass": "#a9d4ff",
+  "wood": "#b8733c",
+  "inside": "#4a3a30",
+  "line": "#8a6510"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0,
+    0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -102,
+       0
+      ],
+      [
+       -102,
+       -76
+      ],
+      [
+       -46,
+       -76
+      ],
+      [
+       -46,
+       -112
+      ],
+      [
+       0,
+       -150
+      ],
+      [
+       46,
+       -112
+      ],
+      [
+       46,
+       -76
+      ],
+      [
+       92,
+       -76
+      ],
+      [
+       92,
+       0
+      ]
+     ],
+     "fill": "$walls",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       46.0,
+       -45.16
+      ],
+      [
+       46,
+       0
+      ],
+      [
+       0.1,
+       0.0
+      ]
+     ],
+     "fill": "$walls.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       46.0,
+       -45.16
+      ],
+      [
+       77.35,
+       -76.0
+      ],
+      [
+       92,
+       -76
+      ],
+      [
+       92,
+       0
+      ],
+      [
+       46,
+       0
+      ]
+     ],
+     "fill": "$walls.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -107,
+     "y": -82,
+     "w": 61,
+     "h": 12,
+     "r": 1.5,
+     "fill": "$roof"
+    },
+    {
+     "shape": "rect",
+     "x": 46,
+     "y": -82,
+     "w": 51,
+     "h": 12,
+     "r": 1.5,
+     "fill": "$roof"
+    },
+    {
+     "shape": "path",
+     "d": "M -54.0 -103.9 Q -54 -105.391 -52.8 -106.3 L -1.2 -149.0 Q 0 -150 1.2 -149.0 L 52.8 -106.3 Q 54 -105.391 54.0 -103.9 L 54.0 -93.9 Q 54 -92.3913 52.8 -93.3 L 1.2 -134.1 Q 0 -135.05 -1.2 -134.1 L -52.8 -93.3 Q -54 -92.3913 -54.0 -93.9 Z",
+     "fill": "$roof"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       0,
+       -150
+      ],
+      [
+       54,
+       -105.3913043478261
+      ],
+      [
+       54,
+       -92.3913043478261
+      ],
+      [
+       0,
+       -135.05
+      ]
+     ],
+     "fill": "$roof.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -32,
+     "y": -118,
+     "w": 64,
+     "h": 42,
+     "r": 2,
+     "fill": "$paper",
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -32.47,
+       -113.97
+      ],
+      [
+       0.0,
+       -90.49
+      ],
+      [
+       32.47,
+       -113.97
+      ],
+      [
+       29.53,
+       -118.03
+      ],
+      [
+       0.0,
+       -96.67
+      ],
+      [
+       -29.53,
+       -118.03
+      ]
+     ],
+     "fill": "$roof",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       6.467156727579007,
+       -92.32121597344437
+      ],
+      [
+       2.678784026555629,
+       -88.53284327242099
+      ],
+      [
+       -2.678784026555628,
+       -88.53284327242099
+      ],
+      [
+       -6.467156727579007,
+       -92.32121597344437
+      ],
+      [
+       -6.467156727579008,
+       -97.67878402655563
+      ],
+      [
+       -2.678784026555632,
+       -101.46715672757901
+      ],
+      [
+       2.67878402655563,
+       -101.46715672757901
+      ],
+      [
+       6.467156727579006,
+       -97.67878402655563
+      ]
+     ],
+     "fill": "$post",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -90,
+       -54
+      ],
+      [
+       -60,
+       -54
+      ],
+      [
+       -60,
+       -24
+      ],
+      [
+       -90,
+       -24
+      ]
+     ],
+     "fill": "$frame",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -86.5,
+       -50
+      ],
+      [
+       -77.0,
+       -50
+      ],
+      [
+       -77.0,
+       -28
+      ],
+      [
+       -86.5,
+       -28
+      ]
+     ],
+     "fill": "$glass",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -73.0,
+       -50
+      ],
+      [
+       -63.5,
+       -50
+      ],
+      [
+       -63.5,
+       -28
+      ],
+      [
+       -73.0,
+       -28
+      ]
+     ],
+     "fill": "$glass",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       53,
+       -54
+      ],
+      [
+       83,
+       -54
+      ],
+      [
+       83,
+       -24
+      ],
+      [
+       53,
+       -24
+      ]
+     ],
+     "fill": "$frame",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       56.5,
+       -50
+      ],
+      [
+       66.0,
+       -50
+      ],
+      [
+       66.0,
+       -28
+      ],
+      [
+       56.5,
+       -28
+      ]
+     ],
+     "fill": "$glass.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       70.0,
+       -50
+      ],
+      [
+       79.5,
+       -50
+      ],
+      [
+       79.5,
+       -28
+      ],
+      [
+       70.0,
+       -28
+      ]
+     ],
+     "fill": "$glass.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -17,
+       -44
+      ],
+      [
+       17,
+       -44
+      ],
+      [
+       17,
+       0
+      ],
+      [
+       -17,
+       0
+      ]
+     ],
+     "fill": "$inside",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  },
+  {
+   "id": "door_l",
+   "joint": [
+    -17,
+    -22.0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -17,
+       -44
+      ],
+      [
+       -1,
+       -44
+      ],
+      [
+       -1,
+       0
+      ],
+      [
+       -17,
+       0
+      ]
+     ],
+     "fill": "$wood",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -13,
+       -30
+      ],
+      [
+       -5,
+       -30
+      ],
+      [
+       -5,
+       -18
+      ],
+      [
+       -13,
+       -18
+      ]
+     ],
+     "fill": "$glass",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": 1
+  },
+  {
+   "id": "door_r",
+   "joint": [
+    17,
+    -22.0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       1,
+       -44
+      ],
+      [
+       17,
+       -44
+      ],
+      [
+       17,
+       0
+      ],
+      [
+       1,
+       0
+      ]
+     ],
+     "fill": "$wood.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       5,
+       -30
+      ],
+      [
+       13,
+       -30
+      ],
+      [
+       13,
+       -18
+      ],
+      [
+       5,
+       -18
+      ]
+     ],
+     "fill": "$glass",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": 1
+  },
+  {
+   "id": "awning",
+   "joint": [
+    0,
+    -56
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -26.0,
+       -55
+      ],
+      [
+       -15.6,
+       -55
+      ],
+      [
+       -18.599999999999998,
+       -39
+      ],
+      [
+       -31.0,
+       -39
+      ]
+     ],
+     "fill": "$roof",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -15.6,
+       -55
+      ],
+      [
+       -5.199999999999999,
+       -55
+      ],
+      [
+       -6.199999999999998,
+       -39
+      ],
+      [
+       -18.599999999999998,
+       -39
+      ]
+     ],
+     "fill": "$paper",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -5.199999999999999,
+       -55
+      ],
+      [
+       5.199999999999999,
+       -55
+      ],
+      [
+       6.199999999999998,
+       -39
+      ],
+      [
+       -6.199999999999998,
+       -39
+      ]
+     ],
+     "fill": "$roof",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       5.199999999999999,
+       -55
+      ],
+      [
+       15.600000000000001,
+       -55
+      ],
+      [
+       18.6,
+       -39
+      ],
+      [
+       6.199999999999998,
+       -39
+      ]
+     ],
+     "fill": "$paper",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       15.600000000000001,
+       -55
+      ],
+      [
+       26.0,
+       -55
+      ],
+      [
+       31.0,
+       -39
+      ],
+      [
+       18.6,
+       -39
+      ]
+     ],
+     "fill": "$roof",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": 2
+  },
+  {
+   "id": "postbox",
+   "joint": [
+    106,
+    0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       93,
+       -39
+      ],
+      [
+       119,
+       -39
+      ],
+      [
+       119,
+       0
+      ],
+      [
+       93,
+       0
+      ]
+     ],
+     "fill": "$post",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       90,
+       -34
+      ],
+      [
+       90,
+       -41
+      ],
+      [
+       96,
+       -45
+      ],
+      [
+       116,
+       -45
+      ],
+      [
+       122,
+       -41
+      ],
+      [
+       122,
+       -34
+      ]
+     ],
+     "fill": "$post",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       104.7,
+       0
+      ],
+      [
+       119,
+       -22.5
+      ],
+      [
+       119,
+       0
+      ]
+     ],
+     "fill": "$post.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       98,
+       -30.5
+      ],
+      [
+       114,
+       -30.5
+      ],
+      [
+       114,
+       -24.5
+      ],
+      [
+       98,
+       -24.5
+      ]
+     ],
+     "fill": "$inside",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       100,
+       -20
+      ],
+      [
+       112,
+       -20
+      ],
+      [
+       112,
+       -11
+      ],
+      [
+       100,
+       -11
+      ]
+     ],
+     "fill": "$paper",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": 3
+  }
+ ],
+ "units": 2,
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "simple",
+  "id": "post_office",
+  "name": "post office",
+  "emoji": "1F3E4",
+  "group": "travel_places",
+  "subgroup": "place-building",
+  "tags": [
+   "post office",
+   "post",
+   "mail",
+   "letter",
+   "parcel",
+   "building",
+   "city",
+   "place"
+  ],
+  "kind": "place",
+  "template": "object_rigid",
+  "drawn": "side",
+  "main": "walls",
+  "tier": 2,
+  "aliases": [
+   "european post office",
+   "mail office",
+   "postal office"
+  ],
+  "size_cm": {
+   "h": 850,
+   "w": 1300.0
+  }
+ },
+ "views": {
+  "side": {}
+ },
+ "states": {
+  "closed": {
+   "door_l": {
+    "scale_x": 1
+   },
+   "door_r": {
+    "scale_x": 1
+   }
+  },
+  "open": {
+   "door_l": {
+    "scale_x": 0.18
+   },
+   "door_r": {
+    "scale_x": 0.18
+   }
+  }
+ },
+ "variants": {
+  "lights": {
+   "on": {
+    "colours": {
+     "glass": "#fff3a6",
+     "walls": "#d6962a",
+     "paper": "#e6dfd2",
+     "roof": "#2f6bc6"
+    }
+   }
+  }
+ },
+ "description": "Simple post office, front facade (crisp cut-card blocks, square windows and one straight shade cut): golden yellow walls, blue roof edges, a big white envelope with a red seal on the gable, a striped awning over brown double doors (states closed / open), a red pillar post box at the right corner; large scenery (backdrop or street piece); variant lights on (dusk, warm windows)."
+}

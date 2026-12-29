@@ -1,0 +1,560 @@
+{
+ "name": "Amphora",
+ "kind": "object",
+ "colours": {
+  "clay": "#ee8440",
+  "glaze": "#7a4534",
+  "wine": "#b5304a",
+  "line": "#924513"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0.0,
+    -80.0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       8.0,
+       -135.5
+      ],
+      [
+       38.5,
+       -135.5
+      ],
+      [
+       38.5,
+       -122.82
+      ],
+      [
+       29.79,
+       -99.58
+      ],
+      [
+       38.21,
+       -96.42
+      ],
+      [
+       47.5,
+       -121.18
+      ],
+      [
+       47.5,
+       -144.5
+      ],
+      [
+       8.0,
+       -144.5
+      ]
+     ],
+     "fill": "$clay",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -8.0,
+       -135.5
+      ],
+      [
+       -38.5,
+       -135.5
+      ],
+      [
+       -38.5,
+       -122.82
+      ],
+      [
+       -29.79,
+       -99.58
+      ],
+      [
+       -38.21,
+       -96.42
+      ],
+      [
+       -47.5,
+       -121.18
+      ],
+      [
+       -47.5,
+       -144.5
+      ],
+      [
+       -8.0,
+       -144.5
+      ]
+     ],
+     "fill": "$clay",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -15,
+       -14
+      ],
+      [
+       15,
+       -14
+      ],
+      [
+       24,
+       0
+      ],
+      [
+       -24,
+       0
+      ]
+     ],
+     "fill": "$glaze",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -13,
+       -156
+      ],
+      [
+       13,
+       -156
+      ],
+      [
+       15,
+       -110
+      ],
+      [
+       -15,
+       -110
+      ]
+     ],
+     "fill": "$clay",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       17.0,
+       -116
+      ],
+      [
+       40.0,
+       -104
+      ],
+      [
+       50.0,
+       -82
+      ],
+      [
+       46.0,
+       -62
+      ],
+      [
+       13.0,
+       -12
+      ],
+      [
+       -13.0,
+       -12
+      ],
+      [
+       -46.0,
+       -62
+      ],
+      [
+       -50.0,
+       -82
+      ],
+      [
+       -40.0,
+       -104
+      ],
+      [
+       -17.0,
+       -116
+      ]
+     ],
+     "fill": "$clay",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       47.07,
+       -88.45
+      ],
+      [
+       50.0,
+       -82
+      ],
+      [
+       46.0,
+       -62
+      ],
+      [
+       13.0,
+       -12
+      ],
+      [
+       1.2,
+       -12.0
+      ]
+     ],
+     "fill": "$clay.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       46.2,
+       -87.0
+      ],
+      [
+       28.8,
+       -58.0
+      ],
+      [
+       -41.86,
+       -58.0
+      ],
+      [
+       -44.5,
+       -62.0
+      ],
+      [
+       -48.5,
+       -82.0
+      ],
+      [
+       -46.23,
+       -87.0
+      ]
+     ],
+     "fill": "$glaze",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       46.2,
+       -87.0
+      ],
+      [
+       46.23,
+       -87.0
+      ],
+      [
+       48.5,
+       -82.0
+      ],
+      [
+       44.5,
+       -62.0
+      ],
+      [
+       41.86,
+       -58.0
+      ],
+      [
+       28.8,
+       -58.0
+      ]
+     ],
+     "fill": "$glaze.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -36.0,
+       -65
+      ],
+      [
+       -28.5,
+       -80
+      ],
+      [
+       -21.0,
+       -65
+      ]
+     ],
+     "fill": "$clay",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -17.0,
+       -65
+      ],
+      [
+       -9.5,
+       -80
+      ],
+      [
+       -2.0,
+       -65
+      ]
+     ],
+     "fill": "$clay",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       2.0,
+       -65
+      ],
+      [
+       9.5,
+       -80
+      ],
+      [
+       17.0,
+       -65
+      ]
+     ],
+     "fill": "$clay",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       21.0,
+       -65
+      ],
+      [
+       28.5,
+       -80
+      ],
+      [
+       36.0,
+       -65
+      ]
+     ],
+     "fill": "$clay.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -22,
+       -168
+      ],
+      [
+       22,
+       -168
+      ],
+      [
+       18,
+       -154
+      ],
+      [
+       -18,
+       -154
+      ]
+     ],
+     "fill": "$glaze",
+     "smooth": false
+    }
+   ],
+   "std": "body",
+   "z": 0
+  },
+  {
+   "id": "rim",
+   "joint": [
+    0.0,
+    -168.0
+   ],
+   "shapes": [],
+   "parent": "body",
+   "z": 1
+  },
+  {
+   "id": "spill",
+   "joint": [
+    89.2328384830853,
+    0
+   ],
+   "shapes": [],
+   "parent": "body",
+   "z": -2,
+   "swaps": {
+    "pool": {
+     "shapes": [
+      {
+       "shape": "poly",
+       "points": [
+        [
+         79.2328384830853,
+         -54.18961492222044
+        ],
+        [
+         92.2328384830853,
+         -54.18961492222044
+        ],
+        [
+         99.2328384830853,
+         -43.18961492222044
+        ],
+        [
+         107.2328384830853,
+         -10
+        ],
+        [
+         143.2328384830853,
+         -10
+        ],
+        [
+         155.2328384830853,
+         -3
+        ],
+        [
+         155.2328384830853,
+         0
+        ],
+        [
+         77.2328384830853,
+         0
+        ],
+        [
+         77.2328384830853,
+         -5
+        ],
+        [
+         88.2328384830853,
+         -10
+        ]
+       ],
+       "fill": "$wine",
+       "smooth": false
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "units": 2,
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "simple",
+  "id": "amphora",
+  "name": "amphora",
+  "emoji": "1F3FA",
+  "group": "food_drink",
+  "subgroup": "dishware",
+  "tags": [
+   "amphora",
+   "vase",
+   "jar",
+   "urn",
+   "pottery",
+   "ancient",
+   "Greek",
+   "Roman",
+   "wine",
+   "oil"
+  ],
+  "kind": "object",
+  "template": "object_rigid",
+  "drawn": "side",
+  "main": "clay",
+  "tier": 2,
+  "aliases": [
+   "Greek vase",
+   "clay jar",
+   "ancient jug"
+  ],
+  "size_cm": {
+   "h": 50,
+   "w": 30
+  }
+ },
+ "views": {
+  "side": {}
+ },
+ "states": {
+  "upright": {
+   "body": {
+    "rotate": 0,
+    "y": 0.0
+   },
+   "spill": {
+    "rotate": -78.69,
+    "x": -0.286158,
+    "y": -1.880488,
+    "swap": "plain",
+    "scale_x": 0.05,
+    "scale_y": 0.05
+   }
+  },
+  "tipped": {
+   "body": {
+    "rotate": 78.69,
+    "y": 0.373333
+   },
+   "spill": {
+    "rotate": -78.69,
+    "x": -0.286158,
+    "y": -1.880488,
+    "swap": "plain",
+    "scale_x": 0.05,
+    "scale_y": 0.05
+   }
+  },
+  "spilled": {
+   "body": {
+    "rotate": 78.69,
+    "y": 0.373333
+   },
+   "spill": {
+    "rotate": -78.69,
+    "x": -0.286158,
+    "y": -1.880488,
+    "swap": "pool",
+    "scale_x": 1,
+    "scale_y": 1,
+    "delay": 0.85
+   }
+  }
+ },
+ "variants": {
+  "colour": {
+   "black": {
+    "colours": {
+     "clay": "#645b57",
+     "glaze": "#ee8440"
+    }
+   }
+  }
+ },
+ "description": "Simple terracotta amphora with two handles, a narrow neck and dark painted bands, side view: straight cut-card sides, squared handles and a band of triangles. States upright, tipped (lying on its side, mouth to the right) and spilled (lying, red wine running out into a pool); colour variant black (black jar, orange paint). Part rim = the spot at the opening (flowers, a cork)."
+}

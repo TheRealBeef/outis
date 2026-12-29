@@ -1,10 +1,10 @@
 """Overnight queue worker. One job at a time, only while Outis is idle (and inside the overnight window when
 one is set); the user coming back stops the job at its next safe checkpoint and it resumes later.
 
-Idle = no tracked request (the same tracker the foreground gate uses; passive polls do not count), no live chat
-stream or agent run, no running automation, for ``overnight_idle_minutes``. A visible tab's presence heartbeat
-alone does not count: a tab left open overnight is not the user. While a job runs, any new tracked request or
-live model work counts as the user coming back. Model calls inside a job run as background work in an idle-slot
+Idle = no request that changes something (tracker of the foreground gate; passive paths do not count), no live chat
+stream or agent run, no running automation, for ``overnight_idle_minutes``. A visible tab's heartbeat and its reads
+do not count: a tab left open overnight is not the user, and it refetches whenever a job saves something. While a
+job runs, a new such request or live model work counts as the user coming back. Model calls inside a job run as background work in an idle-slot
 block (``llm.gate.idle_slot_only``), so a chat on a one-slot host also cancels the call itself; the job then
 waits again. ``overnight_allow_model_swap`` (default on) lets a job load the model it needs while idle (wait mode
 ``never`` for ``swap_defer``); off = the call waits until something else loads it.

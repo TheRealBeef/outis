@@ -23,10 +23,10 @@ def _review_chat(session_id: Any, owner: Any) -> tuple:
     Timelines (REVIEW_TIMELINE_LISTS) and manage_project for projects. = not a review chat."""
     try:
         from src.constants import REVIEW_TIMELINE_LISTS
-        from src.projects import review_lists, review_slice
+        from src.projects import guided, review_lists, review_slice
         sl = review_slice.slice_for_chat(owner, str(session_id))
         if sl is None:
-            return ()
+            return ("manage_review",) if guided.of_chat(str(session_id)) else ()
         lst = review_lists.list_of(sl)
         return ("manage_review", *(("manage_timeline",) if lst in REVIEW_TIMELINE_LISTS else ()),
                 *(("manage_project", "change_task") if lst == "projects" else ()))

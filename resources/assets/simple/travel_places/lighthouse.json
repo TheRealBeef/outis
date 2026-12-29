@@ -1,0 +1,1063 @@
+{
+ "name": "Lighthouse",
+ "kind": "object",
+ "colours": {
+  "paint": "#e8443a",
+  "white": "#ffffff",
+  "rock": "#9aa3ad",
+  "glass": "#7db4e6",
+  "lamp": "#ffd23f",
+  "iron": "#566684",
+  "frame": "#ff9a2e",
+  "wood": "#3d6fd0",
+  "beam": "#ffd84a",
+  "line": "#8f2720"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0,
+    0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -78,
+       0
+      ],
+      [
+       -74,
+       -14
+      ],
+      [
+       -60,
+       -22
+      ],
+      [
+       -34,
+       -20
+      ],
+      [
+       -20,
+       -28
+      ],
+      [
+       24,
+       -28
+      ],
+      [
+       42,
+       -20
+      ],
+      [
+       54,
+       -18
+      ],
+      [
+       64,
+       0
+      ]
+     ],
+     "fill": "$rock",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       20,
+       0
+      ],
+      [
+       42,
+       -20
+      ],
+      [
+       54,
+       -18
+      ],
+      [
+       64,
+       0
+      ]
+     ],
+     "fill": "$rock.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -52,
+       0
+      ],
+      [
+       -34,
+       -20
+      ],
+      [
+       -20,
+       -28
+      ],
+      [
+       -30,
+       0
+      ]
+     ],
+     "fill": "$rock.shade",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  },
+  {
+   "id": "cottage",
+   "joint": [
+    -44,
+    -14
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -66,
+       -46
+      ],
+      [
+       -14,
+       -46
+      ],
+      [
+       -14,
+       -14
+      ],
+      [
+       -66,
+       -14
+      ]
+     ],
+     "fill": "$white",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -74,
+       -44
+      ],
+      [
+       -62,
+       -66
+      ],
+      [
+       -12,
+       -66
+      ],
+      [
+       -12,
+       -44
+      ]
+     ],
+     "fill": "$paint",
+     "smooth": false
+    }
+   ],
+   "parent": "body",
+   "z": -1
+  },
+  {
+   "id": "cottage_window",
+   "joint": [
+    -49,
+    -33
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -56,
+       -39
+      ],
+      [
+       -42,
+       -39
+      ],
+      [
+       -42,
+       -26
+      ],
+      [
+       -56,
+       -26
+      ]
+     ],
+     "fill": "$glass",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "cottage",
+   "z": 0,
+   "swaps": {
+    "lit": {
+     "shapes": [
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -56,
+         -39
+        ],
+        [
+         -42,
+         -39
+        ],
+        [
+         -42,
+         -26
+        ],
+        [
+         -56,
+         -26
+        ]
+       ],
+       "fill": "$lamp",
+       "smooth": false,
+       "stroke": "none"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "tower",
+   "joint": [
+    0,
+    -14
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -16.0,
+       -134.0
+      ],
+      [
+       16.0,
+       -134.0
+      ],
+      [
+       28.0,
+       -14.0
+      ],
+      [
+       -28.0,
+       -14.0
+      ]
+     ],
+     "fill": "$paint",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -22.0,
+       -74.0
+      ],
+      [
+       22.0,
+       -74.0
+      ],
+      [
+       24.4,
+       -50.0
+      ],
+      [
+       -24.4,
+       -50.0
+      ]
+     ],
+     "fill": "$white",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -17.4,
+       -120.0
+      ],
+      [
+       17.4,
+       -120.0
+      ],
+      [
+       19.6,
+       -98.0
+      ],
+      [
+       -19.6,
+       -98.0
+      ]
+     ],
+     "fill": "$white",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       5.758399999999999,
+       -50
+      ],
+      [
+       24.4,
+       -50
+      ],
+      [
+       28.0,
+       -14
+      ],
+      [
+       2.24,
+       -14
+      ]
+     ],
+     "fill": "$paint.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       7.48,
+       -74
+      ],
+      [
+       22.0,
+       -74
+      ],
+      [
+       24.4,
+       -50
+      ],
+      [
+       5.758399999999999,
+       -50
+      ]
+     ],
+     "fill": "$white.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       8.7024,
+       -98
+      ],
+      [
+       19.6,
+       -98
+      ],
+      [
+       22.0,
+       -74
+      ],
+      [
+       7.48,
+       -74
+      ]
+     ],
+     "fill": "$paint.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       9.3844,
+       -120
+      ],
+      [
+       17.4,
+       -120
+      ],
+      [
+       19.6,
+       -98
+      ],
+      [
+       8.7024,
+       -98
+      ]
+     ],
+     "fill": "$white.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       9.6,
+       -134
+      ],
+      [
+       16.0,
+       -134
+      ],
+      [
+       17.4,
+       -120
+      ],
+      [
+       9.3844,
+       -120
+      ]
+     ],
+     "fill": "$paint.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -10,
+       -15
+      ],
+      [
+       -10,
+       -36
+      ],
+      [
+       -5,
+       -43
+      ],
+      [
+       5,
+       -43
+      ],
+      [
+       10,
+       -36
+      ],
+      [
+       10,
+       -15
+      ]
+     ],
+     "fill": "$wood",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": 1
+  },
+  {
+   "id": "windows",
+   "joint": [
+    0,
+    -86
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -6,
+       -77
+      ],
+      [
+       -6,
+       -91
+      ],
+      [
+       -3,
+       -95
+      ],
+      [
+       3,
+       -95
+      ],
+      [
+       6,
+       -91
+      ],
+      [
+       6,
+       -77
+      ]
+     ],
+     "fill": "$glass",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "tower",
+   "z": 2,
+   "swaps": {
+    "lit": {
+     "shapes": [
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -6,
+         -77
+        ],
+        [
+         -6,
+         -91
+        ],
+        [
+         -3,
+         -95
+        ],
+        [
+         3,
+         -95
+        ],
+        [
+         6,
+         -91
+        ],
+        [
+         6,
+         -77
+        ]
+       ],
+       "fill": "$lamp",
+       "smooth": false,
+       "stroke": "none"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "lantern",
+   "joint": [
+    0,
+    -156.0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -12,
+       -170
+      ],
+      [
+       12,
+       -170
+      ],
+      [
+       12,
+       -142
+      ],
+      [
+       -12,
+       -142
+      ]
+     ],
+     "fill": "$glass",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -2.6,
+       -170
+      ],
+      [
+       2.6,
+       -170
+      ],
+      [
+       2.6,
+       -142
+      ],
+      [
+       -2.6,
+       -142
+      ]
+     ],
+     "fill": "$iron",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "tower",
+   "z": 2,
+   "swaps": {
+    "lit": {
+     "shapes": [
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -12,
+         -170
+        ],
+        [
+         12,
+         -170
+        ],
+        [
+         12,
+         -142
+        ],
+        [
+         -12,
+         -142
+        ]
+       ],
+       "fill": "$lamp",
+       "smooth": false
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -2.6,
+         -170
+        ],
+        [
+         2.6,
+         -170
+        ],
+        [
+         2.6,
+         -142
+        ],
+        [
+         -2.6,
+         -142
+        ]
+       ],
+       "fill": "$frame",
+       "smooth": false,
+       "stroke": "none"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gallery",
+   "joint": [
+    0,
+    -132
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -25,
+       -145
+      ],
+      [
+       25,
+       -145
+      ],
+      [
+       25,
+       -139
+      ],
+      [
+       18,
+       -132
+      ],
+      [
+       -18,
+       -132
+      ],
+      [
+       -25,
+       -139
+      ]
+     ],
+     "fill": "$iron",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       8.75,
+       -132
+      ],
+      [
+       15.0,
+       -145
+      ],
+      [
+       25,
+       -145
+      ],
+      [
+       25,
+       -139
+      ],
+      [
+       18,
+       -132
+      ]
+     ],
+     "fill": "$iron.shade",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "tower",
+   "z": 3
+  },
+  {
+   "id": "dome",
+   "joint": [
+    0,
+    -170
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -3,
+       -186
+      ],
+      [
+       -3,
+       -202
+      ],
+      [
+       3,
+       -202
+      ],
+      [
+       3,
+       -186
+      ]
+     ],
+     "fill": "$iron",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -19,
+       -167
+      ],
+      [
+       -19,
+       -172
+      ],
+      [
+       -6,
+       -192
+      ],
+      [
+       6,
+       -192
+      ],
+      [
+       19,
+       -172
+      ],
+      [
+       19,
+       -167
+      ]
+     ],
+     "fill": "$paint",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       5,
+       -167
+      ],
+      [
+       8,
+       -189
+      ],
+      [
+       19,
+       -172
+      ],
+      [
+       19,
+       -167
+      ]
+     ],
+     "fill": "$paint.shade",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "tower",
+   "z": 4
+  },
+  {
+   "id": "rotor",
+   "joint": [
+    0,
+    -156.0
+   ],
+   "shapes": [],
+   "parent": "tower",
+   "z": -4,
+   "swaps": {
+    "on": {
+     "shapes": [
+      {
+       "shape": "poly",
+       "points": [
+        [
+         0,
+         -162.0
+        ],
+        [
+         -96,
+         -176.0
+        ],
+        [
+         -96,
+         -136.0
+        ],
+        [
+         0,
+         -150.0
+        ]
+       ],
+       "fill": "$beam",
+       "smooth": false,
+       "stroke": "none",
+       "opacity": 0.42
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         0,
+         -159.3
+        ],
+        [
+         -96,
+         -167.0
+        ],
+        [
+         -96,
+         -145.0
+        ],
+        [
+         0,
+         -152.7
+        ]
+       ],
+       "fill": "$beam",
+       "smooth": false,
+       "stroke": "none",
+       "opacity": 0.5
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         0,
+         -162.0
+        ],
+        [
+         96,
+         -176.0
+        ],
+        [
+         96,
+         -136.0
+        ],
+        [
+         0,
+         -150.0
+        ]
+       ],
+       "fill": "$beam",
+       "smooth": false,
+       "stroke": "none",
+       "opacity": 0.42
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         0,
+         -159.3
+        ],
+        [
+         96,
+         -167.0
+        ],
+        [
+         96,
+         -145.0
+        ],
+        [
+         0,
+         -152.7
+        ]
+       ],
+       "fill": "$beam",
+       "smooth": false,
+       "stroke": "none",
+       "opacity": 0.5
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "glow",
+   "joint": [
+    0,
+    -156.0
+   ],
+   "shapes": [],
+   "parent": "tower",
+   "z": -5,
+   "swaps": {
+    "on": {
+     "shapes": [
+      {
+       "shape": "circle",
+       "cx": 0,
+       "cy": -156.0,
+       "r": 25.5,
+       "fill": "#ffe27a",
+       "opacity": 0.12,
+       "stroke": "none"
+      },
+      {
+       "shape": "circle",
+       "cx": 0,
+       "cy": -156.0,
+       "r": 21.0,
+       "fill": "#ffe27a",
+       "opacity": 0.18,
+       "stroke": "none"
+      },
+      {
+       "shape": "circle",
+       "cx": 0,
+       "cy": -156.0,
+       "r": 17.25,
+       "fill": "#ffe27a",
+       "opacity": 0.26,
+       "stroke": "none"
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "units": 2,
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "simple",
+  "id": "lighthouse",
+  "name": "lighthouse",
+  "emoji": "1F6D9",
+  "group": "travel_places",
+  "subgroup": "place-building",
+  "tags": [
+   "lighthouse",
+   "light",
+   "tower",
+   "coast",
+   "sea",
+   "harbour",
+   "beam",
+   "building",
+   "place",
+   "rotor"
+  ],
+  "kind": "place",
+  "template": "object_rigid",
+  "drawn": "side",
+  "main": "paint",
+  "tier": 2,
+  "aliases": [
+   "light tower",
+   "harbour light"
+  ],
+  "size_cm": {
+   "h": 2600,
+   "w": 1830.0
+  }
+ },
+ "states": {
+  "off": {
+   "lantern": "plain",
+   "windows": "plain",
+   "cottage_window": "plain",
+   "rotor": {
+    "swap": "plain",
+    "scale_x": 1
+   }
+  },
+  "on": {
+   "lantern": "lit",
+   "windows": "lit",
+   "cottage_window": "lit",
+   "rotor": {
+    "swap": "on",
+    "scale_x": 1
+   },
+   "glow": {
+    "swap": "on"
+   }
+  },
+  "turned": {
+   "lantern": "lit",
+   "windows": "lit",
+   "cottage_window": "lit",
+   "rotor": {
+    "swap": "on",
+    "scale_x": 0.12
+   },
+   "glow": {
+    "swap": "on"
+   }
+  }
+ },
+ "views": {
+  "side": {}
+ },
+ "description": "Simple lighthouse, side view (a crisp cut-card tower with a faceted cap and one straight shade cut): red tower with white bands, a blue door, a dark iron gallery round the glass lantern room, a red cap, a keeper's cottage with a red roof, grey rock; large scenery. States: off (dark, as at rest), on (lamp and windows lit, two beams left and right), turned (the same with the beams seen end-on). Sweeping beams: \"state\": \"on\" on the character + do rotor at speed about 0.12; or states on -> turned -> on for one sweep."
+}

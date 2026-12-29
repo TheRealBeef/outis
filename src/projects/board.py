@@ -3,7 +3,7 @@
 TLDR / size live in ``code.summary`` (``src/projects/code.py`` ``set_summary``).
 
 - ``decorate(owner, rows)``: adds ``"board"`` to project list rows (``GET /api/projects?board=1``):
-  ``{"tasks": {"open", "done"}, "issues": {"open", "done"} | None, "remaining", "lead": {"status", "look",
+  ``{"tasks": {"open", "done"}, "issues": {"open", "done"} | None, "remaining", "goal": {"status", "look",
   "paused"} | None, "next": {"kind": step|task, "text"} | None, "stale", "summary_stale"}``. Tasks = linked to the
   project (task meta) or in its synced issue list, counted once; top-level only.
 - ``refresh_summary(owner, pid, force=)``: one compact model call writes TLDR + size + reason (``by="agent"``).
@@ -26,6 +26,7 @@ from typing import Any, Dict, List, Optional, Tuple
 
 from core.timefmt import parse_iso
 from src import constants as C
+from src.projects import goal_chats, one_off
 
 logger = logging.getLogger(__name__)
 
@@ -157,7 +158,7 @@ def _forge_lines(owner: Optional[str], pid: str, repo: str) -> List[str]:
 
 def brief(owner: Optional[str], pid: str) -> Tuple[str, bool]:
     """(notes, outside) about one project: what the card writer and the weekly review read. Facts, the project
-    page, newest Log lines, lead plan, open tasks, code, sections, CI / milestones, the card now. ``outside``:
+    page, newest Log lines, plan, open tasks, code, sections, CI / milestones, the card now. ``outside``:
     some of it may quote outside text (an untrusted page / Log, synced issue titles). Callers send it whole as
     one guarded data block (``brief_block``)."""
     from src.projects import code as project_code, marks, spot, store as projects
@@ -176,14 +177,15 @@ def brief(owner: Optional[str], pid: str) -> Tuple[str, bool]:
     if page.strip():
         lines += ["Project page:", page.strip()[:C.PROJECT_BRIEF_PAGE_CHARS]]
     log_rel = spot.log_file(owner, folder) if folder else ""
-    entries = spot.in_order(spot.log_entries(owner, folder, rel=log_rel)) if folder else []
+    entries = spot.in_order(spot.log_entries(owner, folder, rel=log_rel) if folder else spot.entries(owner, pid))
     if entries:
-        _log, ok = _read_page(owner, log_rel)
+        ok = _read_page(owner, log_rel)[1] if folder else one_off.worst_level(one_off._load(pid)) is None
         outside |= not ok
         lines += ["Log (newest last):", *entries[-C.PROJECT_BRIEF_LOG_LINES:]]
-    plan = projects._plan_line(owner, pid)
+    from src.projects import goal_chats
+    plan = goal_chats.plan_line(owner, pid)
     if plan:
-        lines.append(f"Lead plan: {plan}")
+        lines.append(f"Plan: {plan}")
     sync = code.get("issues_sync") or {}
     rows = _task_rows(owner, {pid: str(sync.get("task_list_id") or "") if sync.get("enabled") else ""}).get(pid, [])
     open_items = sorted((r for r in rows if r["status"] == 0), key=lambda r: r["created"] or datetime.min,
@@ -245,7 +247,7 @@ def stale_ids(owner: Optional[str]) -> List[str]:
     """Active projects whose card the agent should rewrite: none yet, or older than the last activity;
     owner-written ones skipped. Most recently active first, capped."""
     from src.projects import store as projects
-    rows = projects.list_projects(owner, "active")
+    rows = [r for r in projects.list_projects(owner, "active") if not r["one_off"]]
     out = []
     for r in rows:
         s = (r.get("code_summary") or {}).get("summary") or {}
@@ -334,10 +336,23 @@ def card_view(owner: Optional[str], pid: str) -> Dict[str, Any]:
     row = projects.get(owner, pid, detail=False)
     decorate(owner, [row])
     tasks = open_tasks(owner, [row]).get(pid, [])
-    log = spot.in_order(spot.log_entries(owner, row["spot"])) if row.get("spot") else []
+    log = spot.in_order(spot.entries(owner, pid))
     return {"project": row, "every": list(C.VAULT_REVIEW_EVERY), "log": [log_book.parse(x) for x in log[-C.REVIEW_PROJECT_LOG_LINES:][::-1]],
             "tasks": [{"id": t["id"], "title": t["title"], "due": to_user(parse_iso(iso_utc(t["due"]))).date().isoformat() if t["due"] else ""}
                       for t in tasks[:C.REVIEW_PROJECT_TASKS]]}
+
+
+def glance(owner: Optional[str], pid: str) -> Dict[str, Any]:
+    """What the Overview shows beside the picture: tasks, next step, weekly bars, the newest album photos (its card picture left out)."""
+    from src.projects import log_book, store as projects
+    row = projects.get(owner, pid, detail=False)
+    decorate(owner, [row])
+    album = log_book.albums_of([pid]).get(pid) or ""
+    own = (row.get("picture") or {}).get("id")
+    shots = [p for p in log_book.photos(album) if p["id"] != own] if album else []
+    b, n = row["board"], row["nav"]
+    return {"tasks": b["tasks"], "next": b["next"], "stale": b["stale"], "activity": n["activity"], "progress": n["progress"],
+            "album": album, "photos": shots[:C.PROJECT_GLANCE_PHOTOS], "photos_total": len(shots)}
 
 
 def _task_rows(owner: Optional[str], lists: Dict[str, str]) -> Dict[str, List[Dict[str, Any]]]:
@@ -365,41 +380,8 @@ def _task_rows(owner: Optional[str], lists: Dict[str, str]) -> Dict[str, List[Di
     return {pid: list(v.values()) for pid, v in out.items()}
 
 
-def _leads(owner: Optional[str], pids: List[str]) -> Dict[str, Dict[str, Any]]:
-    """pid -> newest run (active first): status, look, paused, session id."""
-    from core.database import LeadRun, LeadWorker, SessionLocal
-    if not pids:
-        return {}
-    with SessionLocal() as db:
-        q = db.query(LeadRun).filter(LeadRun.project_id.in_(pids))
-        if owner:
-            q = q.filter(LeadRun.owner == owner)
-        best: Dict[str, Any] = {}
-        for r in q.all():
-            cur = best.get(r.project_id)
-            key = (r.status == "active", r.started_at or datetime.min)
-            if cur is None or key > (cur.status == "active", cur.started_at or datetime.min):
-                best[r.project_id] = r
-        active = [r.id for r in best.values() if r.status == "active"]
-        blocked = set()
-        if active:
-            blocked = {lid for (lid,) in db.query(LeadWorker.lead_id).filter(
-                LeadWorker.lead_id.in_(active), LeadWorker.status == "blocked").all()}
-        out = {}
-        for pid, r in best.items():
-            paused = r.status == "active" and r.paused_at is not None
-            if r.status != "active":
-                look = "done" if r.status == "done" else "stopped"
-            elif r.id in blocked:
-                look = "needs_you"
-            else:
-                look = "paused" if paused else "running"
-            out[pid] = {"status": r.status, "look": look, "paused": paused, "session_id": r.session_id}
-        return out
-
-
 def _current_step(owner: Optional[str], session_id: str) -> Dict[str, Any]:
-    """A lead plan's ``{text, done, total}`` ({} without steps); text "" when every step is done."""
+    """A plan's ``{text, done, total}`` ({} without steps); text "" when every step is done."""
     try:
         from src.plans import store as plans_store
         plan = plans_store.current(owner or None, session_id) or {}
@@ -410,7 +392,7 @@ def _current_step(owner: Optional[str], session_id: str) -> Dict[str, Any]:
         text = " ".join(str(steps[cur].get("text") or "").split())[:200] if cur is not None else ""
         return {"text": text, "done": sum(1 for s in steps if s.get("done")), "total": len(steps)} if steps else {}
     except Exception:
-        logger.debug("lead step not read", exc_info=True)
+        logger.debug("plan step not read", exc_info=True)
         return {}
 
 
@@ -424,10 +406,10 @@ def decorate(owner: Optional[str], rows: List[Dict[str, Any]], now: Optional[dat
         logger.debug("board tasks not read", exc_info=True)
         tasks = {}
     try:
-        leads = _leads(owner, pids)
+        chat_goals = goal_chats.cards(owner, pids)
     except Exception:
-        logger.debug("board leads not read", exc_info=True)
-        leads = {}
+        logger.debug("board goals not read", exc_info=True)
+        chat_goals = {}
     stale_at = now - timedelta(days=C.PROJECT_BOARD_STALE_DAYS)
     for r in rows:
         items = tasks.get(r["id"], [])
@@ -435,10 +417,10 @@ def decorate(owner: Optional[str], rows: List[Dict[str, Any]], now: Optional[dat
         done = sum(1 for x in items if x["status"] == 2)
         cs = r.get("code_summary") or {}
         iss = cs.get("issues") or {}
-        lead = leads.get(r["id"])
+        goal = chat_goals.get(r["id"])
         nxt, step = None, {}
-        if lead and lead["status"] == "active":
-            step = _current_step(owner, lead["session_id"])
+        if goal and goal["status"] == goal_chats.ACTIVE:
+            step = _current_step(owner, goal["session_id"])
             if step.get("text"):
                 nxt = {"kind": "step", "text": step["text"]}
         if nxt is None and open_items:
@@ -452,14 +434,18 @@ def decorate(owner: Optional[str], rows: List[Dict[str, Any]], now: Optional[dat
             "issues": {"open": sum(1 for x in open_items if x["issue"]),
                        "done": sum(1 for x in items if x["issue"] and x["status"] == 2)} if iss.get("enabled") else None,
             "remaining": len(open_items),
-            "lead": {k: lead[k] for k in ("status", "look", "paused")} if lead else None,
+            "goal": {k: goal[k] for k in ("status", "look", "paused")} if goal else None,
             "next": nxt,
             "plan": step or None,
             "stale": bool(act and act < stale_at),
             "summary_stale": _summary_stale(cs.get("summary") or {}, r.get("last_activity")),
         }
-    from src.projects import nav
+    from src.projects import marks, nav
     nav.decorate(owner, rows, tasks=tasks, now=now)
+    try:
+        marks.sized(rows)
+    except Exception:
+        logger.debug("board picture sizes not read", exc_info=True)
     try:
         from src.integrations import forge_watch
         forge_watch.decorate(owner, rows)

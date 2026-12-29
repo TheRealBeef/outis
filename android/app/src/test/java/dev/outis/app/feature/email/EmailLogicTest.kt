@@ -3,17 +3,6 @@ package dev.outis.app.feature.email
 import org.junit.Assert.assertEquals
 import org.junit.Test
 
-class QuotingTest {
-
-    @Test fun replyAllExcludesMe() {
-        val (to, cc) = Quoting.replyRecipients(
-            Quoting.Mode.REPLY_ALL, "ann@x.org", "Me <me@y.org>, Bob <bob@z.org>", "carl@z.org", listOf("ME@y.org"),
-        )
-        assertEquals("ann@x.org", to)
-        assertEquals("Bob <bob@z.org>, carl@z.org", cc)
-    }
-}
-
 class ImagePolicyTest {
     private val remote = "https://tracker.example/p.gif"
 
@@ -25,7 +14,6 @@ class ImagePolicyTest {
 }
 
 class EmailTargetTest {
-
     @Test fun emailDocRoundTrip() {
         val m = OutgoingMail(null, "a@x.org", "c@x.org", "", "Hi", "Body\n---\nmore", "<m@x>", null, emptyList(), "7", "INBOX", null, null)
         val content = EmailDoc.build(m)

@@ -108,7 +108,10 @@
    ],
    "colours": "walls in any house colour (yellow, cream, white, brick red, blue), roof red or brown tiles, wooden brown door, light blue window glass in white frames, brick chimney with grey smoke",
    "interiors": [
-    "kitchen"
+    "kitchen",
+    "bathroom",
+    "bedroom",
+    "living_room"
    ]
   },
   "laptop": {
@@ -253,7 +256,10 @@
     "light_blue",
     "grey"
    ],
-   "colours": "walls in blue, steel blue or concrete grey, a grid of pale blue glass windows (warm yellow when lit), silver roof trim and plant room, dark entrance doors"
+   "colours": "walls in blue, steel blue or concrete grey, a grid of pale blue glass windows (warm yellow when lit), silver roof trim and plant room, dark entrance doors",
+   "interiors": [
+    "office"
+   ]
   },
   "cloud": {
    "hues": [
@@ -1263,7 +1269,11 @@
    "drawn": "front",
    "views": [
     "front"
-   ]
+   ],
+   "room": {
+    "place": "wall",
+    "mount_cm": 140
+   }
   },
   "ship": {
    "hues": [
@@ -1390,7 +1400,8 @@
     "yellow"
    ],
    "colours": "a brown / orange-brown spiral shell (golden yellow in some kinds) with a darker spiral groove, a soft tan / beige body and long foot with a pale sole edge, two eye stalks with dark eye tips and two short feelers below",
-   "template": "snake"
+   "template": "snake",
+   "plan": "creeping"
   },
   "baby_chick": {
    "hues": [
@@ -2905,7 +2916,10 @@
     "light_blue",
     "grey"
    ],
-   "colours": "white or cream walls, a red cross sign on a white panel, pale blue glass windows (warm yellow when lit), grey roof trim and entrance canopy, dark glass entrance doors"
+   "colours": "white or cream walls, a red cross sign on a white panel, pale blue glass windows (warm yellow when lit), grey roof trim and entrance canopy, dark glass entrance doors",
+   "interiors": [
+    "hospital_room"
+   ]
   },
   "thermometer": {
    "hues": [
@@ -2978,7 +2992,8 @@
    ],
    "colours": "walls in a house colour (yellow or cream), red tiled roof with a brick chimney, wooden brown door, light blue window glass in white frames; garden: green lawn, a leafy green tree with a brown trunk, a clipped green hedge with pink flowers",
    "interiors": [
-    "kitchen"
+    "kitchen",
+    "bedroom"
    ]
   },
   "school": {
@@ -2990,7 +3005,11 @@
     "yellow",
     "brown"
    ],
-   "colours": "red brick walls, white trim, gable and window frames, grey slate roof, light blue window glass (warm yellow when lit), white clock face with dark hands, golden bell in a white belfry, brown wooden doors"
+   "colours": "red brick walls, white trim, gable and window frames, grey slate roof, light blue window glass (warm yellow when lit), white clock face with dark hands, golden bell in a white belfry, brown wooden doors",
+   "interiors": [
+    "classroom",
+    "library"
+   ]
   },
   "cityscape": {
    "hues": [
@@ -3011,7 +3030,10 @@
     "grey",
     "light_blue"
    ],
-   "colours": "brick red or concrete grey walls, a grey sawtooth roof, pale blue glass in the roof teeth and the wall windows, a tall brick chimney stack with silver bands and grey smoke, a grey roller loading door"
+   "colours": "brick red or concrete grey walls, a grey sawtooth roof, pale blue glass in the roof teeth and the wall windows, a tall brick chimney stack with silver bands and grey smoke, a grey roller loading door",
+   "interiors": [
+    "workshop"
+   ]
   },
   "castle": {
    "hues": [
@@ -3021,7 +3043,10 @@
     "red",
     "brown"
    ],
-   "colours": "pale grey stone walls, towers and keep (warm grey or sand stone), blue (or red) cone roofs on the towers, red pennant flag on a dark pole, dark brown wooden gate with an iron portcullis grid, dark arrow-slit windows"
+   "colours": "pale grey stone walls, towers and keep (warm grey or sand stone), blue (or red) cone roofs on the towers, red pennant flag on a dark pole, dark brown wooden gate with an iron portcullis grid, dark arrow-slit windows",
+   "interiors": [
+    "castle_hall"
+   ]
   },
   "tornado": {
    "hues": [
@@ -3051,7 +3076,10 @@
     "blue"
    ],
    "colours": "grey or blue-grey rock (a lighter blue-grey far peak behind), a white snow cap on the summit, green foothills / a dark green tree line at the foot",
-   "layer": "backdrop"
+   "layer": "backdrop",
+   "interiors": [
+    "cave"
+   ]
   },
   "bank": {
    "hues": [
@@ -3198,7 +3226,10 @@
     "yellow"
    ],
    "colours": "body sides in one clear family (blue, red or green) with a white or cream band under the windows, grey roof and underframe, dark grey bogies and wheels with silver hubs, pale blue windows and windscreen, doors in a contrasting light tone, warm yellow headlights that glow when lit (state on)",
-   "motion": "drive"
+   "motion": "drive",
+   "interiors": [
+    "train_carriage"
+   ]
   },
   "ambulance": {
    "hues": [
@@ -3224,7 +3255,10 @@
     "green",
     "white"
    ],
-   "colours": "yellow body (or red / blue / green / white), light blue glass, dark grey tyres, bumpers and doorway, silver hubs, white headlamps, red tail lamps"
+   "colours": "yellow body (or red / blue / green / white), light blue glass, dark grey tyres, bumpers and doorway, silver hubs, white headlamps, red tail lamps",
+   "interiors": [
+    "bus_interior"
+   ]
   },
   "airplane": {
    "hues": [
@@ -3237,7 +3271,10 @@
    ],
    "colours": "airliner: white fuselage (main) with a livery colour (blue by default; red, green, orange variants) on the tail fin, the cheatline stripe and the engine pods, light grey / silver wings and tailplanes, a row of dark blue-grey windows and cockpit glass, charcoal tyres on silver landing gear",
    "shadow": "none",
-   "motion": "drift"
+   "motion": "drift",
+   "interiors": [
+    "plane_cabin"
+   ]
   },
   "tractor": {
    "hues": [
@@ -3934,7 +3971,8 @@
     "yellow"
    ],
    "colours": "caterpillar: bright green segmented body (soft round segments) with a row of yellow side spots, a paler yellow-green underside and short stubby legs in the body colour, a round green head with dark eyes and two short antennae with dark tips",
-   "template": "snake"
+   "template": "snake",
+   "plan": "creeping"
   },
   "beetle": {
    "hues": [
@@ -3971,6 +4009,3903 @@
    ],
    "colours": "glossy red domed wing cases (elytra; orange or yellow in some kinds) with round black spots, a black head and shield (pronotum) with white patches at its sides and on the face, six short black jointed legs and two short black clubbed antennae, dark eyes; thin pale see-through flight wings under the cases when they open; colour variants orange, yellow",
    "plan": "crawling"
+  },
+  "person_with_skullcap": {
+   "hues": [
+    "green",
+    "black",
+    "red",
+    "yellow",
+    "grey",
+    "blue"
+   ],
+   "colours": "main = the jacket (shirt slot): a jade green hip-length jacket with a stand-up collar and pale gold knot buttons down the front; a round close-fitting skullcap in black / dark blue (drawn a dark slate so the outline reads) with a darker band and a red knob on top; grey trousers; black shoes; skin and hair recolour by the skin_tone / hair_colour params",
+   "plan": "upright"
+  },
+  "person_with_crown": {
+   "hues": [
+    "purple",
+    "yellow",
+    "white",
+    "red",
+    "brown"
+   ],
+   "colours": "main = the royal robe (shirt slot): a rich purple, knee length, long sleeves, with a white fur collar over the shoulders, a white fur edge down the front opening and a gold clasp; a golden-yellow crown with a red gem in the middle of the band; muted purple-grey trousers; brown shoes; skin and hair recolour by the skin_tone / hair_colour params",
+   "plan": "upright"
+  },
+  "robot": {
+   "hues": [
+    "blue",
+    "grey",
+    "white",
+    "orange"
+   ],
+   "colours": "friendly walking robot: blue metal shell (head box, chest, forearms, boots), light grey-white face plate with dark eyes and mouth, grey tube joints, claw hands and neck, white chest panel, an orange antenna light, ear discs and chest button"
+  },
+  "pile_of_poo": {
+   "hues": [
+    "brown",
+    "green"
+   ],
+   "colours": "one warm brown coil in three stacked tiers with a curled tip, a darker brown shade under each tier, dark eyes and mouth, pale green stink wisps in the smelly state",
+   "drawn": "front",
+   "views": [
+    "front"
+   ],
+   "motion": "shake",
+   "shadow": "ellipse"
+  },
+  "pregnant_person": {
+   "hues": [
+    "pink",
+    "green",
+    "blue",
+    "purple",
+    "yellow"
+   ],
+   "colours": "main = the maternity top (shirt slot) over a big round belly: rose pink (also green, blue, purple, yellow), short sleeves; blue or grey-blue trousers; brown shoes; skin and hair recolour by the skin_tone / hair params"
+  },
+  "person_wearing_turban": {
+   "hues": [
+    "blue",
+    "orange",
+    "neutral",
+    "brown"
+   ],
+   "colours": "main = the knee-length kurta tunic (shirt slot): blue, with a cream buttoned placket and a band collar; a wrapped orange turban (turban slot) with pleats crossing at the front and a small blue under-wrap triangle at the forehead; cream trousers; brown shoes; skin and hair recolour by the skin_tone / hair_colour params",
+   "plan": "upright"
+  },
+  "breast_feeding": {
+   "hues": [
+    "green",
+    "white",
+    "blue",
+    "pink"
+   ],
+   "colours": "main = the mother's top (green, long sleeves or short); a pale blue baby blanket with a hood; blue trousers; dark or brown shoes; hair any natural colour (mother and baby the same); skin and hair recolour by the skin_tone / hair_colour params",
+   "plan": "upright"
+  },
+  "alien": {
+   "hues": [
+    "green",
+    "purple",
+    "yellow",
+    "black",
+    "grey",
+    "blue"
+   ],
+   "colours": "main = green skin (head, arms, shins, feet); large near-black slanted eyes; a purple sleeveless suit with a yellow round badge; yellow antenna tips; the colour variants recolour the skin grey or blue",
+   "shadow": "ellipse"
+  },
+  "alien_monster": {
+   "hues": [
+    "purple",
+    "pink",
+    "green",
+    "blue"
+   ],
+   "colours": "friendly arcade monster: a purple body, claw arms and legs with paler lilac spots, cream eye patches with dark eyes, pink antenna tips; whole-body variants green and blue",
+   "drawn": "front",
+   "views": [
+    "front"
+   ],
+   "motion": "sway"
+  },
+  "person_with_veil": {
+   "hues": [
+    "white",
+    "pink",
+    "light_blue",
+    "grey"
+   ],
+   "colours": "main = the white wedding gown (shirt slot) with a pink waist sash; a long pale blue-white veil; pink blossoms on the hair band and in the held posy, green leaves; pink shoes; the man variant wears a slate grey suit with a pink bow tie; skin and hair recolour by the skin_tone / hair params",
+   "plan": "upright"
+  },
+  "person_in_tuxedo": {
+   "hues": [
+    "black",
+    "white",
+    "grey"
+   ],
+   "colours": "main = the dinner jacket (shirt slot): black (drawn a dark slate so the outline still reads), darker satin lapels; matching trousers, black shoes; white dress shirt and pocket square; black bow tie; skin and hair recolour by the skin_tone / hair_colour params",
+   "plan": "upright"
+  },
+  "ninja": {
+   "hues": [
+    "blue",
+    "black",
+    "grey",
+    "red"
+   ],
+   "colours": "main = the suit and hood: indigo / dark blue cloth (black or charcoal also fits); pale blue-grey wraps on forearms and shins and on the lapels; a red headband and sash; dark slate shoes and scabbard; steel blade and guard, red grip; skin recolours by the skin_tone param",
+   "plan": "upright"
+  },
+  "goblin": {
+   "hues": [
+    "green",
+    "brown",
+    "red",
+    "grey"
+   ],
+   "colours": "main = the green skin (face, ears, arms, legs, bare feet); ragged brown tunic, dark brown belt with a gold buckle; one cream fang; dark eyes; colour variants red and grey recolour the skin",
+   "plan": "upright"
+  },
+  "ghost": {
+   "hues": [
+    "white",
+    "light_blue",
+    "black"
+   ],
+   "colours": "a white (or very pale icy-blue) sheet body and arms with a pale blue shade under the hem and on the far side; dark eyes and a dark mouth"
+  },
+  "ogre": {
+   "hues": [
+    "red",
+    "black",
+    "grey",
+    "orange",
+    "brown",
+    "yellow"
+   ],
+   "colours": "main = red skin; a shaggy charcoal mane; cream horns, fangs and claws; a golden / tan striped hide wrap with a brown belt; a brown wooden club with cream studs",
+   "plan": "upright"
+  },
+  "person_feeding_baby": {
+   "hues": [
+    "green",
+    "blue",
+    "purple",
+    "orange",
+    "yellow"
+   ],
+   "colours": "main = the shirt (green by default); trousers blue or grey; brown shoes; the baby in a golden-yellow blanket on one arm; white or cream milk bottle with a dark collar and a skin-tone teat; skin (parent and baby) and hair recolour by the skin_tone / hair params",
+   "plan": "upright"
+  },
+  "baby_angel": {
+   "hues": [
+    "white",
+    "light_blue",
+    "yellow"
+   ],
+   "colours": "main = the white gown (shirt slot) with a gold sash; pale sky-tinted white feather wings, the far one in shade; a gold halo; bare feet in the skin colour; blond curls by default; skin and hair recolour by the skin_tone / hair_colour params",
+   "plan": "upright"
+  },
+  "mx_claus": {
+   "hues": [
+    "red",
+    "white",
+    "black",
+    "yellow",
+    "grey"
+   ],
+   "colours": "main = the red suit (shirt slot: jacket, floppy hat, trousers) with white fur on the hat band, pompom, front edge, hem, sleeve cuffs and boot tops; black belt and boots (drawn a dark slate so the outline still reads) with a golden buckle; hair and beard white by default; skin and hair recolour by the skin_tone / hair_colour params",
+   "plan": "upright"
+  },
+  "superhero": {
+   "hues": [
+    "blue",
+    "red",
+    "yellow"
+   ],
+   "colours": "main = the blue suit (shirt slot: top and tights); red cape with its collar and red eye mask; golden-yellow star, belt, long gloves and boots; skin and hair recolour by the skin_tone / hair_colour params",
+   "plan": "upright"
+  },
+  "supervillain": {
+   "hues": [
+    "purple",
+    "green",
+    "yellow",
+    "black"
+   ],
+   "colours": "main = the suit: a rich purple (body, upper arms, legs); green cape with a tall pointed collar and a jagged hem, green eye mask with pale eye holes; near-black (aubergine) gauntlets, knee boots and hair; golden-yellow belt, clasp and claw mark on the chest; skin and hair recolour by the skin_tone / hair_colour params",
+   "plan": "upright"
+  },
+  "mage": {
+   "hues": [
+    "blue",
+    "purple",
+    "yellow",
+    "brown"
+   ],
+   "colours": "main = the long robe and the tall pointed hat (shirt slot): deep blue (purple also fits); gold trim: hat band and star, belt, sleeve cuffs and robe hem; a brown wooden staff with a pale cyan crystal in the near hand; brown boots; skin and hair recolour by the skin_tone / hair params",
+   "plan": "upright"
+  },
+  "fairy": {
+   "hues": [
+    "green",
+    "light_blue",
+    "yellow",
+    "pink"
+   ],
+   "colours": "main = the leaf-green dress with a petal hem and the slippers (shirt slot); gold belt and star wand; pale sky-blue butterfly wings with lighter cells, the far one in shade; a crown of pink flowers; red-brown hair by default; skin and hair recolour by the skin_tone / hair_colour params",
+   "plan": "upright"
+  },
+  "elf": {
+   "hues": [
+    "green",
+    "brown",
+    "yellow"
+   ],
+   "colours": "main = the green tunic (shirt slot) with a leaf-cut hem and a darker green leaf collar; brown belt and tall boots, tan leggings; gold circlet, clasp and buckle, dark green stone; long blond hair and long pointed ears by default; skin and hair recolour by the skin_tone / hair_colour params",
+   "plan": "upright"
+  },
+  "zombie": {
+   "hues": [
+    "green",
+    "white",
+    "red",
+    "blue",
+    "grey"
+   ],
+   "colours": "main = sickly green skin (face, bare forearms, one bare shin and foot); a torn off-white shirt with a loose red tie; ragged blue-grey trousers, one brown shoe; dark messy hair; purplish shadows round dark eyes; cream teeth; colour variants grey and blue recolour the skin",
+   "plan": "upright"
+  },
+  "vampire": {
+   "hues": [
+    "black",
+    "red",
+    "white",
+    "yellow"
+   ],
+   "colours": "main = the cape: near-black charcoal outside with a deep red lining, tall pointed collar and scalloped bat-wing hem; red waistcoat, white shirt front and sleeves, charcoal trousers and shoes, a golden medallion; pale skin, black hair with a widow's peak, white fangs; skin and hair recolour by the skin_tone / hair_colour params",
+   "plan": "upright"
+  },
+  "merperson": {
+   "hues": [
+    "green",
+    "blue",
+    "purple",
+    "orange",
+    "yellow",
+    "pink"
+   ],
+   "colours": "main = the sea-green fish tail (one tail for both legs) with a lighter aqua fluke; purple bandeau top (the man presentation is bare-chested); golden starfish in the hair; warm auburn hair by default; skin and hair recolour by the skin_tone / hair_colour params",
+   "plan": "hopping"
+  },
+  "genie": {
+   "hues": [
+    "blue",
+    "light_blue",
+    "purple",
+    "yellow"
+   ],
+   "colours": "main = the blue skin (skin slot: head, neck, arms, hands); the body runs out below the belt into a paler blue smoke tail; purple waistcoat with gold edges; gold belt, cuffs, earring, hair ring and lamp; dark plum topknot and goatee; skin_tone / hair_colour params recolour skin and hair"
+  },
+  "troll": {
+   "hues": [
+    "blue",
+    "light_blue",
+    "grey",
+    "green",
+    "brown"
+   ],
+   "colours": "main = stone-blue skin (face, ears, arms, legs, tail, bare feet); mossy green hair and tail tuft; a ragged brown hide with a dark brown belt; cream tusks and claws; a light brown branch club with a green leaf; colour variants green and stone grey",
+   "plan": "upright"
+  },
+  "sunglasses": {
+   "hues": [
+    "black",
+    "grey"
+   ],
+   "colours": "sunglasses: a black (slate charcoal) thick frame: rims, bridge and wide temple arms; near-black smoke-grey tinted lenses, darker than the frame; colour variants recolour the frame, the lenses stay dark",
+   "drawn": "front",
+   "views": [
+    "front",
+    "side"
+   ]
+  },
+  "goggles": {
+   "hues": [
+    "blue",
+    "light_blue",
+    "white",
+    "black"
+   ],
+   "colours": "safety / snow goggles: one wide blue frame with a nose notch, one pale light-blue lens with a white glint, a dark slate elastic strap at both sides; colour variants recolour the frame",
+   "drawn": "front",
+   "views": [
+    "front",
+    "side"
+   ]
+  },
+  "lab_coat": {
+   "hues": [
+    "white",
+    "grey",
+    "blue"
+   ],
+   "colours": "a knee-length white cotton lab coat (main = the white cloth), pale blue-grey pockets and inside, grey buttons, a blue and a red pen in the breast pocket",
+   "drawn": "front",
+   "views": [
+    "front"
+   ]
+  },
+  "hairy_creature": {
+   "hues": [
+    "brown"
+   ],
+   "colours": "main = warm brown shaggy fur all over (head crest, beard, forearm and shin cuffs); bare tan face, hands and big bare feet; dark brown nose and eyes; colour variants white (a yeti), black and red recolour the fur",
+   "plan": "upright"
+  },
+  "safety_vest": {
+   "hues": [
+    "orange",
+    "yellow",
+    "silver"
+   ],
+   "colours": "a hi-vis orange sleeveless vest (main = the orange cloth), lime-yellow tape with silver reflective stripes: two bands round the waist and one over each shoulder, a zip down the front, darker orange inside",
+   "drawn": "front",
+   "views": [
+    "front"
+   ]
+  },
+  "scarf": {
+   "hues": [
+    "red",
+    "blue",
+    "green",
+    "white"
+   ],
+   "colours": "a red knitted wool scarf (blue and green variants) wound once round the neck with a loose knot, two hanging ends of different length, cream stripes across the ends and the wrap, a fringe on both ends; the inside of the wrap and the end behind a shade darker",
+   "drawn": "front",
+   "views": [
+    "front"
+   ],
+   "motion": "sway"
+  },
+  "jeans": {
+   "hues": [
+    "blue",
+    "light_blue",
+    "grey",
+    "black"
+   ],
+   "colours": "blue denim trousers (blue by default; light blue and dark grey variants), a slightly darker waistband, golden stitching and a brass button, pale denim turned-up cuffs, the inside back of the waist in the shade tone",
+   "drawn": "front",
+   "views": [
+    "front"
+   ]
+  },
+  "gloves": {
+   "hues": [
+    "red",
+    "blue",
+    "green",
+    "grey",
+    "white"
+   ],
+   "colours": "a pair of knitted winter gloves in one colour (main = the knit: red for the generic pair; blue, green or grey variants), cream-white ribbed cuffs with slightly darker ribs",
+   "drawn": "front",
+   "views": [
+    "front",
+    "side"
+   ]
+  },
+  "socks": {
+   "hues": [
+    "purple",
+    "blue",
+    "red",
+    "green",
+    "grey"
+   ],
+   "colours": "a pair of knitted crew socks: purple knit (main = the sock cloth), a yellow ribbed cuff, heel and toe, two cream stripes round the leg under the cuff; the far sock in the shade tones; colour variants recolour the cloth (blue, red, green, grey)",
+   "views": [
+    "side",
+    "front"
+   ]
+  },
+  "sari": {
+   "hues": [
+    "pink",
+    "red",
+    "green",
+    "blue",
+    "purple",
+    "orange",
+    "yellow"
+   ],
+   "colours": "one strong cloth colour (pink, red, green or blue) with a gold border, the blouse in a second colour",
+   "motion": "sway"
+  },
+  "briefs": {
+   "hues": [
+    "blue",
+    "red",
+    "white"
+   ],
+   "colours": "blue (or red / white) cotton, pale elastic waistband and leg binding",
+   "drawn": "front",
+   "views": [
+    "front"
+   ]
+  },
+  "one_piece_swimsuit": {
+   "hues": [
+    "red",
+    "blue",
+    "green",
+    "purple"
+   ],
+   "colours": "a one-piece swimsuit in one plain stretch cloth (main = the suit: red by default; blue, green, purple variants), two cream / white stripes across the waist, the inside of the lower back at the neckline in the shade tone",
+   "drawn": "front",
+   "views": [
+    "front"
+   ]
+  },
+  "kimono": {
+   "hues": [
+    "red",
+    "blue",
+    "pink",
+    "purple",
+    "green",
+    "black"
+   ],
+   "colours": "one main silk colour (red by default; blue, pink and others common) with a cream collar and sleeve lining, a wide gold obi sash with a purple cord, small cream blossoms, a darker inside",
+   "drawn": "front",
+   "views": [
+    "front"
+   ],
+   "motion": "sway"
+  },
+  "shorts": {
+   "hues": [
+    "green",
+    "blue",
+    "red",
+    "grey"
+   ],
+   "colours": "sports shorts in one plain cloth (main = the cloth: green by default; blue, red, grey variants), a darker elastic waistband of the same family, cream / white side stripes, hem binding and drawstring, the inside back of the waist in the waistband's shade tone",
+   "drawn": "front",
+   "views": [
+    "front"
+   ]
+  },
+  "womans_clothes": {
+   "hues": [
+    "pink",
+    "blue",
+    "green",
+    "purple",
+    "white"
+   ],
+   "colours": "a blouse: one main fabric colour (pink by default; blue, green, purple common) with light cream / white collar, buttons, sleeve cuffs and waist band",
+   "drawn": "front",
+   "motion": "sway",
+   "views": [
+    "front"
+   ]
+  },
+  "purse": {
+   "hues": [
+    "red",
+    "pink",
+    "purple",
+    "brown",
+    "black"
+   ],
+   "colours": "clasp coin purse: a soft pouch in the main colour (red for the generic one; pink, purple, brown or black variants), a gold metal frame and two gold clasp balls, dark lining of the same hue and silver coins inside",
+   "motion": "sway"
+  },
+  "bikini": {
+   "hues": [
+    "pink",
+    "blue",
+    "red",
+    "green"
+   ],
+   "colours": "a two-piece swimsuit in one stretch cloth (main = the cloth: pink by default; blue, red, green variants) with small cream / white dots, a cream band under the top and round the waist, the inside of the back in the shade tone",
+   "drawn": "front",
+   "views": [
+    "front"
+   ]
+  },
+  "folding_hand_fan": {
+   "hues": [
+    "red",
+    "blue",
+    "pink",
+    "green",
+    "purple",
+    "black",
+    "white"
+   ],
+   "colours": "a pleated paper or silk leaf in one clear colour (red by default) with a cream band near the rim, wooden (golden tan) sticks and guards, a small cream rivet at the hub",
+   "drawn": "front",
+   "views": [
+    "front"
+   ],
+   "motion": "sway"
+  },
+  "clutch_bag": {
+   "hues": [
+    "purple",
+    "pink",
+    "red",
+    "black"
+   ],
+   "colours": "soft clutch pouch in purple (or pink, red, black), a gold metal frame along the top with a kiss-lock of two gold balls, a wrist loop in a deeper tone of the bag, dark lining inside",
+   "motion": "sway"
+  },
+  "rock": {
+   "hues": [
+    "grey",
+    "brown"
+   ],
+   "colours": "mid grey stone, lit on the upper left faces and darker on the lower right ones, with a crack or two (colour variant brown: sandstone)",
+   "motion": "none"
+  },
+  "convenience_store": {
+   "hues": [
+    "green",
+    "white",
+    "orange",
+    "light_blue",
+    "yellow",
+    "grey"
+   ],
+   "colours": "green fascia, sign and base panels, white or cream walls and sign panel, an orange stripe and orange 24 on the sign, pale lit shop interior behind glass with shelves of colourful goods (warm yellow when lit), light blue glass doors in white or silver frames, grey step",
+   "interiors": [
+    "shop"
+   ]
+  },
+  "hut": {
+   "hues": [
+    "yellow",
+    "orange",
+    "brown"
+   ],
+   "colours": "golden straw thatch roof, clay brown mud wall, darker wooden door, rope round the top tuft"
+  },
+  "brick": {
+   "hues": [
+    "red",
+    "orange"
+   ],
+   "colours": "terracotta red clay, a lighter orange-red top face, dark red-brown core holes; variants yellow (London stock) and grey (concrete)"
+  },
+  "love_hotel": {
+   "hues": [
+    "pink",
+    "red",
+    "white",
+    "light_blue",
+    "purple"
+   ],
+   "colours": "pink walls, white or cream trim, roof edge and entrance canopy, a big red heart sign on the roof (brighter with a pale pink centre when lit), light blue window glass (warm yellow when lit), purple entrance doors, a warm lit doorway behind them"
+  },
+  "wood": {
+   "hues": [
+    "brown",
+    "orange",
+    "yellow"
+   ],
+   "colours": "warm brown bark (main) with darker furrows, pale cream-tan cut wood on the sawn end and the split faces with darker tan growth rings and grain",
+   "motion": "none"
+  },
+  "derelict_house": {
+   "hues": [
+    "grey",
+    "brown",
+    "red",
+    "green",
+    "light_blue",
+    "black"
+   ],
+   "colours": "weathered grey walls with fallen plaster showing red brick, sagging rust-brown roof with a dark hole and bare tan rafters, broken brick chimney, tan boards nailed over a dark window, shards of light blue glass, a crooked brown door and shutter, green weeds along the base",
+   "motion": "none"
+  },
+  "classical_building": {
+   "hues": [
+    "yellow",
+    "orange",
+    "brown",
+    "blue",
+    "white"
+   ],
+   "colours": "warm sandstone (pale gold / cream) steps, columns, beam and pediment, terracotta orange roof tiles and roof ornaments, a deep slate blue hall behind the columns (warm amber when lit), tall brown wooden or bronze double doors",
+   "interiors": [
+    "library"
+   ]
+  },
+  "wedding": {
+   "hues": [
+    "white",
+    "pink",
+    "red",
+    "yellow",
+    "brown",
+    "light_blue"
+   ],
+   "colours": "white bell tower walls and steps, pale pink nave walls behind, pink roofs and spire, a big red heart on the spire, golden bell in a dark arch, brown wooden double doors with warm light inside, light blue window glass (warm yellow when lit)"
+  },
+  "japanese_castle": {
+   "hues": [
+    "green",
+    "white",
+    "grey",
+    "brown",
+    "yellow"
+   ],
+   "colours": "green copper-tiled roofs with upturned eaves, white (cream) plaster walls, grey stone base, brown wooden gate, golden fish on the ridge and gold studs, dark windows (warm yellow when lit)"
+  },
+  "post_office": {
+   "hues": [
+    "yellow",
+    "blue",
+    "white",
+    "red",
+    "light_blue",
+    "brown",
+    "grey"
+   ],
+   "colours": "golden yellow walls, blue roof edges, awning and sign panel, a big white envelope with a red seal on the sign, a red pillar post box beside the entrance, light blue window glass in cream frames (warm yellow when lit), brown wooden double doors, grey stone step"
+  },
+  "japanese_post_office": {
+   "hues": [
+    "white",
+    "red",
+    "light_blue",
+    "grey",
+    "brown"
+   ],
+   "colours": "warm white plastered walls (main), a big red postal mark (a T with a second bar above it) on the sign tower, red roof trim and entrance canopy, pale blue glass windows and sliding doors (windows warm yellow when lit), grey door frames, a tan brown counter inside, a red pillar post box beside the entrance"
+  },
+  "houses": {
+   "hues": [
+    "yellow",
+    "red",
+    "blue",
+    "brown",
+    "white",
+    "green",
+    "light_blue",
+    "orange",
+    "grey"
+   ],
+   "colours": "neighbouring homes, each with its own wall colour (yellow, blue, cream), red or brown tiled roofs, wooden brown or red doors, light blue window glass in white or brown frames (warm yellow or orange when lit), a brick chimney with grey smoke, green bushes",
+   "interiors": [
+    "kitchen",
+    "bedroom"
+   ]
+  },
+  "hotel": {
+   "hues": [
+    "orange",
+    "blue",
+    "white",
+    "yellow",
+    "light_blue",
+    "brown",
+    "red",
+    "green"
+   ],
+   "colours": "walls in warm orange, apricot or sandstone, cream trim and steps, a blue roof and awning (cream stripes), gold stars, a blue sign with a white bed, light blue window glass (warm yellow when lit), brown wooden doors, red carpet and flower pots, green clipped bushes",
+   "interiors": [
+    "cafe",
+    "hotel_lobby",
+    "hotel_room",
+    "restaurant"
+   ]
+  },
+  "department_store": {
+   "hues": [
+    "orange",
+    "green",
+    "white",
+    "red",
+    "light_blue",
+    "yellow",
+    "grey",
+    "pink",
+    "purple"
+   ],
+   "colours": "warm sandstone or terracotta (orange) walls, white or cream trim and cornices, green and white striped awnings over big light blue display windows (warm yellow when lit), a red shopping bag emblem on a white sign, red flags on the roof, goods in the windows (a red dress, a purple handbag, a pink gift box), glass sliding doors, warm yellow light inside",
+   "interiors": [
+    "cafe"
+   ]
+  },
+  "building_construction": {
+   "hues": [
+    "grey",
+    "yellow",
+    "orange",
+    "red",
+    "brown",
+    "light_blue"
+   ],
+   "colours": "pale grey concrete frame (columns and floor slabs), dark grey open floors, orange or brown brick infill walls, pale blue window glass, a yellow tower crane with a concrete counterweight, a red steel beam on a grey hook"
+  },
+  "church": {
+   "hues": [
+    "white",
+    "blue",
+    "yellow",
+    "red",
+    "grey",
+    "light_blue"
+   ],
+   "colours": "white (cream) plaster or pale stone walls, blue slate roof and spire, a golden cross and bell, a red double door, arched stained-glass windows in light blue and yellow, grey stone base"
+  },
+  "tokyo_tower": {
+   "hues": [
+    "orange",
+    "white",
+    "grey"
+   ],
+   "colours": "international orange steel lattice with white bands, dark orange cross braces, white observation decks (a big one halfway up, a small one higher) with dark window strips (warm yellow when lit), orange and white antenna mast, grey concrete feet"
+  },
+  "mosque": {
+   "hues": [
+    "white",
+    "green",
+    "yellow",
+    "brown",
+    "blue"
+   ],
+   "colours": "white (warm cream) minarets, drum and tall entrance front, pale sand hall walls, green domes and minaret caps, golden crescents and finials, a green band round the pointed entrance arch, brown wooden double doors, dark blue window glass and hall (warm yellow when lit)"
+  },
+  "statue_of_liberty": {
+   "hues": [
+    "green",
+    "light_blue",
+    "neutral",
+    "yellow",
+    "orange"
+   ],
+   "colours": "verdigris green copper robe, crown, arm and torch (blue-green), a paler green tablet, a sand / warm stone pedestal, a gold torch flame with a pale core"
+  },
+  "bellhop_bell": {
+   "hues": [
+    "yellow",
+    "brown",
+    "white"
+   ],
+   "colours": "hotel reception bell: polished brass / golden yellow dome with a darker gold rim and push button on top, a brown wooden foot; state ringing: cream ring lines either side",
+   "motion": "shake"
+  },
+  "kaaba": {
+   "hues": [
+    "black",
+    "yellow",
+    "white",
+    "grey"
+   ],
+   "colours": "black cloth covering (kiswa, main; charcoal on the lit face), a gold embroidered band round the upper third and gold panels, a golden door set above the ground, white marble base, a silver oval frame round the dark stone at the corner, pale grey stone walls where the cloth is raised, a white cloth strip under the raised cloth"
+  },
+  "hindu_temple": {
+   "hues": [
+    "orange",
+    "white",
+    "yellow",
+    "red",
+    "brown"
+   ],
+   "colours": "warm orange sandstone (or terracotta) curved spires, plinth and pillars, white (cream) marble hall walls and stairs, golden ribbed discs and pot finials, a red pennant on the tallest spire, brown wooden doors, dark brown niches (warm yellow when lit)",
+   "interiors": [
+    "temple_hall"
+   ]
+  },
+  "synagogue": {
+   "hues": [
+    "yellow",
+    "orange",
+    "blue",
+    "white",
+    "brown",
+    "light_blue"
+   ],
+   "colours": "warm golden limestone or sandstone walls, cream stone frame, cornices and steps, blue domes on the two towers, a gold Star of David on the gable and another in a deep blue round window, light blue arched windows (warm yellow when lit), brown wooden double doors"
+  },
+  "shinto_shrine": {
+   "hues": [
+    "red",
+    "orange",
+    "grey",
+    "black",
+    "white",
+    "yellow"
+   ],
+   "colours": "vermilion red torii gate (main) with a dark slate cap beam and dark post feet, grey stone steps and two grey stone lanterns, golden straw rope with white paper streamers, a gold-framed name plaque (lantern windows warm yellow when lit)",
+   "motion": "none"
+  },
+  "luggage": {
+   "hues": [
+    "blue",
+    "light_blue",
+    "red",
+    "yellow"
+   ],
+   "colours": "hard-shell suitcase in one main colour (blue; colour variants red, yellow) with a deeper tone of it in the shell ribs, dark grey wheels and corner trim, grey telescopic handle with a dark grip, a yellow or orange luggage tag, light lining and folded coloured clothes inside when open"
+  },
+  "washbasin": {
+   "name": "washbasin",
+   "kind": "object",
+   "group": "objects",
+   "drawn": "front",
+   "views": [
+    "front"
+   ],
+   "hues": [
+    "blue",
+    "white",
+    "silver"
+   ],
+   "colours": "unit doors blue-green (main), white ceramic basin top, steel tap, orange soap pump, yellow cup",
+   "room": {
+    "place": "floor",
+    "clear_cm": 60
+   }
+  },
+  "bathroom_mirror": {
+   "name": "bathroom mirror",
+   "kind": "object",
+   "group": "objects",
+   "drawn": "front",
+   "views": [
+    "front"
+   ],
+   "hues": [
+    "blue",
+    "light_blue",
+    "white"
+   ],
+   "colours": "frame and shelf blue-green (main), glass pale blue with white reflections, cream light bar",
+   "room": {
+    "place": "wall",
+    "mount_cm": 120
+   }
+  },
+  "towel_rail": {
+   "name": "towel rail",
+   "kind": "object",
+   "group": "objects",
+   "drawn": "front",
+   "views": [
+    "front"
+   ],
+   "hues": [
+    "red",
+    "silver",
+    "white"
+   ],
+   "colours": "coral towel (main) with a cream band, steel grey rail",
+   "room": {
+    "place": "wall",
+    "mount_cm": 75
+   }
+  },
+  "wall_shower": {
+   "name": "wall shower",
+   "kind": "object",
+   "group": "objects",
+   "drawn": "front",
+   "views": [
+    "front"
+   ],
+   "hues": [
+    "silver",
+    "grey"
+   ],
+   "colours": "steel rail, hand shower and mixer (main), darker grey hose",
+   "room": {
+    "place": "wall",
+    "mount_cm": 110
+   }
+  },
+  "blackboard": {
+   "name": "blackboard",
+   "kind": "object",
+   "group": "objects",
+   "drawn": "front",
+   "views": [
+    "front"
+   ],
+   "hues": [
+    "green",
+    "brown",
+    "white"
+   ],
+   "colours": "dark green board (main), wood brown frame and chalk tray, white and pink chalk, yellow sponge",
+   "room": {
+    "place": "wall",
+    "mount_cm": 85
+   }
+  },
+  "school_desk": {
+   "name": "school desk",
+   "kind": "object",
+   "group": "objects",
+   "drawn": "front",
+   "views": [
+    "front"
+   ],
+   "hues": [
+    "brown",
+    "blue",
+    "grey"
+   ],
+   "colours": "light wood desk top (main), steel grey legs, blue chairs, white open book, red pencil pot",
+   "room": {
+    "place": "floor"
+   }
+  },
+  "teacher_desk": {
+   "name": "teacher's desk",
+   "kind": "object",
+   "group": "objects",
+   "drawn": "front",
+   "views": [
+    "front"
+   ],
+   "hues": [
+    "brown"
+   ],
+   "colours": "dark wood brown desk and drawers (main), metal handles, a blue, a red and a green book, white paper, a red apple",
+   "room": {
+    "place": "floor"
+   }
+  },
+  "bookcase": {
+   "name": "bookcase",
+   "kind": "object",
+   "group": "objects",
+   "drawn": "front",
+   "views": [
+    "front"
+   ],
+   "hues": [
+    "brown",
+    "red",
+    "blue",
+    "green",
+    "yellow"
+   ],
+   "colours": "wood brown case (main), red, blue, green and yellow books, a light blue globe with green land on a brass stand",
+   "room": {
+    "place": "floor"
+   }
+  },
+  "notice_board": {
+   "name": "notice board",
+   "kind": "object",
+   "group": "objects",
+   "drawn": "front",
+   "views": [
+    "front"
+   ],
+   "hues": [
+    "brown",
+    "white",
+    "yellow"
+   ],
+   "colours": "cork tan board (main), wood brown frame, white drawings, a yellow note, red and blue pins",
+   "room": {
+    "place": "wall",
+    "mount_cm": 110
+   }
+  },
+  "double_bed": {
+   "name": "double bed",
+   "kind": "object",
+   "group": "objects",
+   "drawn": "front",
+   "views": [
+    "front"
+   ],
+   "hues": [
+    "blue",
+    "brown",
+    "white"
+   ],
+   "colours": "duvet blue (main), wooden headboard and foot rail brown, pillows and turned-back sheet cream white",
+   "room": {
+    "place": "floor"
+   }
+  },
+  "nightstand": {
+   "name": "nightstand",
+   "kind": "object",
+   "group": "objects",
+   "drawn": "front",
+   "views": [
+    "front"
+   ],
+   "hues": [
+    "brown",
+    "yellow",
+    "red",
+    "green"
+   ],
+   "colours": "wood brown (main), steel handles, lamp shade warm cream yellow on a steel stem, a red and a green book",
+   "room": {
+    "place": "floor"
+   }
+  },
+  "wardrobe": {
+   "name": "wardrobe",
+   "kind": "object",
+   "group": "objects",
+   "drawn": "front",
+   "views": [
+    "front"
+   ],
+   "hues": [
+    "brown",
+    "orange"
+   ],
+   "colours": "wood brown doors, drawer and cornice (main), steel handles, dark brown plinth",
+   "room": {
+    "place": "floor",
+    "clear_cm": 60
+   }
+  },
+  "wall_mirror": {
+   "name": "wall mirror",
+   "kind": "object",
+   "group": "objects",
+   "drawn": "front",
+   "views": [
+    "front"
+   ],
+   "hues": [
+    "brown",
+    "light_blue",
+    "white"
+   ],
+   "colours": "wood brown frame (main), pale blue glass with white streaks",
+   "room": {
+    "place": "wall",
+    "mount_cm": 40
+   }
+  },
+  "wall_picture": {
+   "name": "wall picture",
+   "kind": "object",
+   "group": "objects",
+   "drawn": "front",
+   "views": [
+    "front"
+   ],
+   "hues": [
+    "brown",
+    "light_blue",
+    "green",
+    "yellow",
+    "white"
+   ],
+   "colours": "wood brown frame (main), cream mat, light blue sky, green hills, yellow sun",
+   "room": {
+    "place": "wall",
+    "mount_cm": 140
+   }
+  },
+  "bookshelf": {
+   "name": "bookshelf",
+   "kind": "object",
+   "group": "objects",
+   "drawn": "front",
+   "views": [
+    "front"
+   ],
+   "hues": [
+    "brown",
+    "white"
+   ],
+   "colours": "wooden case brown (main), dark back, upright books in red, blue, green, yellow and cream, a blue vase, a cream storage box",
+   "room": {
+    "place": "floor"
+   }
+  },
+  "fireplace": {
+   "name": "fireplace",
+   "kind": "object",
+   "group": "objects",
+   "drawn": "front",
+   "views": [
+    "front"
+   ],
+   "hues": [
+    "red",
+    "brown",
+    "orange"
+   ],
+   "colours": "red brick surround (main), cream mantelshelf and arch, grey stone hearth, dark firebox, brown logs, orange and yellow flames when lit",
+   "room": {
+    "place": "floor",
+    "clear_cm": 80
+   }
+  },
+  "tv_unit": {
+   "name": "TV unit",
+   "kind": "object",
+   "group": "objects",
+   "drawn": "front",
+   "views": [
+    "front"
+   ],
+   "hues": [
+    "brown"
+   ],
+   "colours": "wooden low cabinet brown (main), cream drawer fronts, dark grey television, a bright picture when on (light blue sky, green hills, yellow sun), dark glass when off",
+   "room": {
+    "place": "floor"
+   }
+  },
+  "framed_picture": {
+   "name": "framed picture",
+   "kind": "object",
+   "group": "objects",
+   "drawn": "front",
+   "views": [
+    "front"
+   ],
+   "hues": [
+    "brown"
+   ],
+   "colours": "wooden frame brown (main), cream mount, a landscape: light blue sky, yellow sun, green hills (variant picture sunset: orange sky, purple hills; mountains: blue)",
+   "room": {
+    "place": "wall",
+    "mount_cm": 145
+   }
+  },
+  "coffee_table": {
+   "name": "coffee table",
+   "kind": "object",
+   "group": "objects",
+   "drawn": "front",
+   "views": [
+    "front"
+   ],
+   "hues": [
+    "brown"
+   ],
+   "colours": "wood brown top, lower shelf and legs (main), a blue and a red book, a cream mug of coffee",
+   "room": {
+    "place": "floor"
+   }
+  },
+  "office_desk": {
+   "name": "office desk",
+   "kind": "object",
+   "group": "objects",
+   "drawn": "front",
+   "views": [
+    "front"
+   ],
+   "room": {
+    "place": "floor"
+   }
+  },
+  "office_chair": {
+   "name": "office chair",
+   "kind": "object",
+   "group": "objects",
+   "drawn": "front",
+   "views": [
+    "front"
+   ],
+   "room": {
+    "place": "floor"
+   }
+  },
+  "whiteboard": {
+   "name": "whiteboard",
+   "kind": "object",
+   "group": "objects",
+   "drawn": "front",
+   "views": [
+    "front"
+   ],
+   "room": {
+    "place": "wall",
+    "mount_cm": 90
+   }
+  },
+  "binder_shelf": {
+   "name": "binder shelf",
+   "kind": "object",
+   "group": "objects",
+   "drawn": "front",
+   "views": [
+    "front"
+   ],
+   "room": {
+    "place": "floor"
+   }
+  },
+  "photocopier": {
+   "name": "photocopier",
+   "kind": "object",
+   "group": "objects",
+   "drawn": "front",
+   "views": [
+    "front"
+   ],
+   "room": {
+    "place": "floor",
+    "clear_cm": 80
+   }
+  },
+  "wall_clock": {
+   "name": "wall clock",
+   "kind": "object",
+   "group": "objects",
+   "drawn": "front",
+   "views": [
+    "front"
+   ],
+   "room": {
+    "place": "wall",
+    "mount_cm": 200
+   }
+  },
+  "shop_shelves": {
+   "name": "shop shelves",
+   "kind": "object",
+   "group": "objects",
+   "drawn": "front",
+   "views": [
+    "front"
+   ],
+   "hues": [
+    "white",
+    "green"
+   ],
+   "colours": "cream shelving unit (main), green header, dark plinth; goods in red, blue, green, yellow and orange with cream labels",
+   "room": {
+    "place": "floor",
+    "clear_cm": 60
+   }
+  },
+  "drinks_fridge": {
+   "name": "drinks fridge",
+   "kind": "object",
+   "group": "objects",
+   "drawn": "front",
+   "views": [
+    "front"
+   ],
+   "hues": [
+    "blue"
+   ],
+   "colours": "blue cooler body (main), cream header, steel door frames and handles, pale blue inside, bottles and cans in orange, green, red and yellow",
+   "room": {
+    "place": "floor",
+    "clear_cm": 80
+   }
+  },
+  "checkout_counter": {
+   "name": "checkout counter",
+   "kind": "object",
+   "group": "objects",
+   "drawn": "front",
+   "views": [
+    "front"
+   ],
+   "hues": [
+    "brown"
+   ],
+   "colours": "wooden panelled counter (main) with a green stripe and a cream top, grey cash register with a green display, a glass jar of sweets with a red lid",
+   "room": {
+    "place": "floor",
+    "clear_cm": 80
+   }
+  },
+  "produce_stand": {
+   "name": "produce stand",
+   "kind": "object",
+   "group": "objects",
+   "drawn": "front",
+   "views": [
+    "front"
+   ],
+   "hues": [
+    "brown",
+    "green"
+   ],
+   "colours": "wooden crates and posts (main), green and white striped canopy, green cabbages, yellow lemons, red apples, oranges",
+   "room": {
+    "place": "floor",
+    "clear_cm": 60
+   }
+  },
+  "pegboard_display": {
+   "name": "pegboard display",
+   "kind": "object",
+   "group": "objects",
+   "drawn": "front",
+   "views": [
+    "front"
+   ],
+   "hues": [
+    "brown"
+   ],
+   "colours": "tan pegboard (main) in a brown wooden frame, steel hooks, hanging bags in red, blue, yellow, green and orange with cream labels, red and green tins",
+   "room": {
+    "place": "wall",
+    "mount_cm": 65
+   }
+  },
+  "shop_sign": {
+   "name": "shop sign",
+   "kind": "object",
+   "group": "objects",
+   "drawn": "front",
+   "views": [
+    "front"
+   ],
+   "hues": [
+    "green"
+   ],
+   "colours": "green board (main) with a cream panel, a golden brown loaf, a red apple, a blue and an orange bottle",
+   "room": {
+    "place": "wall",
+    "mount_cm": 215
+   }
+  },
+  "cafe_counter": {
+   "name": "cafe counter",
+   "kind": "object",
+   "group": "objects",
+   "drawn": "front",
+   "views": [
+    "front"
+   ],
+   "hues": [
+    "brown",
+    "red",
+    "white"
+   ],
+   "colours": "slatted wood brown bar (main), cream worktop, red and steel espresso machine, white cups, dark grey till with a light blue screen",
+   "room": {
+    "place": "floor",
+    "clear_cm": 80
+   }
+  },
+  "cake_display": {
+   "name": "cake display",
+   "kind": "object",
+   "group": "objects",
+   "drawn": "front",
+   "views": [
+    "front"
+   ],
+   "hues": [
+    "brown",
+    "light_blue",
+    "pink"
+   ],
+   "colours": "wood brown base (main), cream frame, pale blue glass, pink-iced chocolate cake, golden croissants, red pie",
+   "room": {
+    "place": "floor",
+    "clear_cm": 80
+   }
+  },
+  "cafe_table": {
+   "name": "cafe table",
+   "kind": "object",
+   "group": "objects",
+   "drawn": "front",
+   "views": [
+    "front"
+   ],
+   "hues": [
+    "green",
+    "brown",
+    "grey"
+   ],
+   "colours": "green chair seats and backs (main), wood brown table top, dark grey iron legs, white cups, blue vase with a pink flower",
+   "room": {
+    "place": "floor"
+   }
+  },
+  "menu_board": {
+   "name": "menu board",
+   "kind": "object",
+   "group": "objects",
+   "drawn": "front",
+   "views": [
+    "front"
+   ],
+   "hues": [
+    "black",
+    "brown",
+    "white"
+   ],
+   "colours": "dark slate board (main), wood brown frame, white chalk cup and lines, pink and yellow chalk headings",
+   "room": {
+    "place": "wall",
+    "mount_cm": 175
+   }
+  },
+  "cup_shelf": {
+   "name": "cup shelf",
+   "kind": "object",
+   "group": "objects",
+   "drawn": "front",
+   "views": [
+    "front"
+   ],
+   "hues": [
+    "brown",
+    "white",
+    "red"
+   ],
+   "colours": "wood brown planks and back (main), white, red and blue-green mugs, tan coffee bags, yellow tins",
+   "room": {
+    "place": "wall",
+    "mount_cm": 140
+   }
+  },
+  "restaurant_table": {
+   "name": "restaurant table",
+   "kind": "object",
+   "group": "objects",
+   "drawn": "front",
+   "views": [
+    "front"
+   ],
+   "hues": [
+    "red",
+    "white",
+    "brown"
+   ],
+   "colours": "tablecloth red (main) under a white overlay, wood brown chairs with red seats, white plates, clear glasses with red wine, a cream candle with an orange flame",
+   "room": {
+    "place": "floor"
+   }
+  },
+  "serving_hatch": {
+   "name": "serving hatch",
+   "kind": "object",
+   "group": "objects",
+   "drawn": "front",
+   "views": [
+    "front"
+   ],
+   "hues": [
+    "brown",
+    "yellow",
+    "silver",
+    "red"
+   ],
+   "colours": "wood brown frame (main), warm yellow lit kitchen inside, steel ledge, rail and cloche, red heat lamps, white order tickets and plates, green and orange food",
+   "room": {
+    "place": "wall",
+    "mount_cm": 108
+   }
+  },
+  "workbench": {
+   "name": "workbench",
+   "kind": "object",
+   "group": "objects",
+   "hues": [
+    "brown",
+    "blue",
+    "red"
+   ],
+   "colours": "wood brown top, drawers and legs (main), blue steel vise, red box and yellow tins on the shelf",
+   "drawn": "front",
+   "views": [
+    "front"
+   ],
+   "room": {
+    "place": "floor",
+    "clear_cm": 80
+   }
+  },
+  "waiter_station": {
+   "name": "waiter's station",
+   "kind": "object",
+   "group": "objects",
+   "drawn": "front",
+   "views": [
+    "front"
+   ],
+   "hues": [
+    "brown",
+    "white",
+    "red"
+   ],
+   "colours": "dark wood brown sideboard (main) with a lighter top, brass handles, white plates and jug, red napkins",
+   "room": {
+    "place": "floor",
+    "clear_cm": 60
+   }
+  },
+  "tool_board": {
+   "name": "tool board",
+   "kind": "object",
+   "group": "objects",
+   "hues": [
+    "green",
+    "brown",
+    "grey"
+   ],
+   "colours": "green pegboard (main) in a wood brown frame, steel grey tools with brown, orange and red grips",
+   "drawn": "front",
+   "views": [
+    "front"
+   ],
+   "room": {
+    "place": "wall",
+    "mount_cm": 125
+   }
+  },
+  "wine_rack": {
+   "name": "wine rack",
+   "kind": "object",
+   "group": "objects",
+   "drawn": "front",
+   "views": [
+    "front"
+   ],
+   "hues": [
+    "brown",
+    "red",
+    "green"
+   ],
+   "colours": "wood brown case (main), dark brown back, red and green wine bottles with cream labels and gold caps",
+   "room": {
+    "place": "floor"
+   }
+  },
+  "storage_rack": {
+   "name": "storage rack",
+   "kind": "object",
+   "group": "objects",
+   "hues": [
+    "blue",
+    "brown",
+    "red"
+   ],
+   "colours": "blue steel uprights and shelves (main), cardboard brown boxes, wooden crates, red, yellow and green tins",
+   "drawn": "front",
+   "views": [
+    "front"
+   ],
+   "room": {
+    "place": "floor"
+   }
+  },
+  "menu_stand": {
+   "name": "menu stand",
+   "kind": "object",
+   "group": "objects",
+   "drawn": "front",
+   "views": [
+    "front"
+   ],
+   "hues": [
+    "brown",
+    "white",
+    "yellow",
+    "red"
+   ],
+   "colours": "wood brown frame (main), cream menu page with red fork and knife and brown text lines, brass post and foot",
+   "room": {
+    "place": "floor"
+   }
+  },
+  "pillar_drill": {
+   "name": "pillar drill",
+   "kind": "object",
+   "group": "objects",
+   "hues": [
+    "green",
+    "grey"
+   ],
+   "colours": "green machine head and base (main), steel grey column, table and bit, red knobs, a green and a red button",
+   "drawn": "front",
+   "views": [
+    "front"
+   ],
+   "room": {
+    "place": "floor",
+    "clear_cm": 80
+   }
+  },
+  "table_saw": {
+   "name": "table saw",
+   "kind": "object",
+   "group": "objects",
+   "hues": [
+    "orange",
+    "grey",
+    "yellow"
+   ],
+   "colours": "orange cabinet (main), steel grey table and blade, red fence, a green and a red button",
+   "drawn": "front",
+   "views": [
+    "front"
+   ],
+   "room": {
+    "place": "floor",
+    "clear_cm": 80
+   }
+  },
+  "sawhorse": {
+   "name": "sawhorse",
+   "kind": "object",
+   "group": "objects",
+   "hues": [
+    "brown",
+    "blue"
+   ],
+   "colours": "wood brown trestle (main), a pale plank, a blue clamp",
+   "drawn": "front",
+   "views": [
+    "front"
+   ],
+   "room": {
+    "place": "floor"
+   }
+  },
+  "garage_door": {
+   "name": "garage door",
+   "kind": "object",
+   "group": "objects",
+   "hues": [
+    "white",
+    "brown",
+    "yellow"
+   ],
+   "colours": "cream or painted door panels (main), brown frame, light blue glass, grey handle",
+   "drawn": "front",
+   "views": [
+    "front"
+   ],
+   "room": {
+    "place": "wall",
+    "mount_cm": 0,
+    "through": true
+   }
+  },
+  "library_shelves": {
+   "name": "library shelves",
+   "kind": "object",
+   "group": "objects",
+   "drawn": "front",
+   "views": [
+    "front"
+   ],
+   "hues": [
+    "brown",
+    "red",
+    "blue",
+    "green",
+    "yellow",
+    "white"
+   ],
+   "colours": "wooden case brown (main), dark back, books in red, blue, green, yellow and cream, a green and a blue sign panel",
+   "room": {
+    "place": "wall",
+    "mount_cm": 0
+   }
+  },
+  "reading_table": {
+   "name": "reading table",
+   "kind": "object",
+   "group": "objects",
+   "drawn": "front",
+   "views": [
+    "front"
+   ],
+   "hues": [
+    "brown",
+    "green",
+    "red"
+   ],
+   "colours": "wood brown top and legs (main), red chair backs, green lamp shades on brass stems with a warm underside, cream open book, a blue and a red book",
+   "room": {
+    "place": "floor"
+   }
+  },
+  "issue_desk": {
+   "name": "issue desk",
+   "kind": "object",
+   "group": "objects",
+   "drawn": "front",
+   "views": [
+    "front"
+   ],
+   "hues": [
+    "brown",
+    "green",
+    "grey"
+   ],
+   "colours": "wood brown counter (main) with a darker top, green panel with a cream open-book emblem, grey screen back, brass bell, red, yellow and blue books",
+   "room": {
+    "place": "floor",
+    "clear_cm": 80
+   }
+  },
+  "book_cart": {
+   "name": "book cart",
+   "kind": "object",
+   "group": "objects",
+   "drawn": "front",
+   "views": [
+    "front"
+   ],
+   "hues": [
+    "orange",
+    "brown",
+    "red",
+    "blue",
+    "green"
+   ],
+   "colours": "orange wooden frame (main), dark back, coloured books, dark wheels with steel hubs",
+   "room": {
+    "place": "floor"
+   }
+  },
+  "hospital_bed": {
+   "name": "hospital bed",
+   "kind": "object",
+   "group": "objects",
+   "drawn": "front",
+   "views": [
+    "front"
+   ],
+   "hues": [
+    "blue",
+    "green",
+    "white"
+   ],
+   "colours": "blanket blue-green (main), white pillow, sheet, head and foot boards, steel grey rail and frame, dark castors",
+   "room": {
+    "place": "floor"
+   }
+  },
+  "drip_stand": {
+   "name": "drip stand",
+   "kind": "object",
+   "group": "objects",
+   "drawn": "front",
+   "views": [
+    "front"
+   ],
+   "hues": [
+    "light_blue",
+    "silver"
+   ],
+   "colours": "clear bag with light blue fluid (main), steel pole, blue-green pump, dark castors",
+   "room": {
+    "place": "floor"
+   }
+  },
+  "patient_monitor": {
+   "name": "patient monitor",
+   "kind": "object",
+   "group": "objects",
+   "drawn": "front",
+   "views": [
+    "front"
+   ],
+   "hues": [
+    "grey",
+    "black",
+    "green"
+   ],
+   "colours": "light grey casing (main), dark screen, green heart trace, yellow and blue waves, red heart",
+   "room": {
+    "place": "wall",
+    "mount_cm": 125
+   }
+  },
+  "bedside_cabinet": {
+   "name": "bedside cabinet",
+   "kind": "object",
+   "group": "objects",
+   "drawn": "front",
+   "views": [
+    "front"
+   ],
+   "hues": [
+    "green",
+    "blue",
+    "white"
+   ],
+   "colours": "blue-green drawer and door (main), white locker, steel handles, pink flowers in a yellow vase, clear jug with light blue water",
+   "room": {
+    "place": "floor"
+   }
+  },
+  "privacy_curtain": {
+   "name": "privacy curtain",
+   "kind": "object",
+   "group": "objects",
+   "drawn": "front",
+   "views": [
+    "front"
+   ],
+   "hues": [
+    "green"
+   ],
+   "colours": "soft green cloth (main), pale mesh strip, steel track",
+   "room": {
+    "place": "wall",
+    "mount_cm": 20
+   }
+  },
+  "curtained_window": {
+   "name": "curtained window",
+   "kind": "object",
+   "group": "objects",
+   "drawn": "front",
+   "views": [
+    "front"
+   ],
+   "hues": [
+    "red",
+    "light_blue",
+    "white"
+   ],
+   "colours": "long curtains red (main), yellow tie-backs, brass rail, cream white frame, pale sky blue panes with grey-blue roofs",
+   "room": {
+    "place": "wall",
+    "mount_cm": 85
+   }
+  },
+  "wall_tv": {
+   "name": "wall television",
+   "kind": "object",
+   "group": "objects",
+   "drawn": "front",
+   "views": [
+    "front"
+   ],
+   "hues": [
+    "grey",
+    "blue",
+    "light_blue",
+    "yellow"
+   ],
+   "colours": "dark grey frame (main), a sea picture when on (light blue sky, blue sea, yellow beach, white sail), dark glass when off",
+   "room": {
+    "place": "wall",
+    "mount_cm": 110
+   }
+  },
+  "writing_desk": {
+   "name": "writing desk",
+   "kind": "object",
+   "group": "objects",
+   "drawn": "front",
+   "views": [
+    "front"
+   ],
+   "hues": [
+    "brown",
+    "red",
+    "blue"
+   ],
+   "colours": "dark wood brown desk and drawers (main), brass handles, cream telephone, blue folder, red tray with a steel kettle and a white cup",
+   "room": {
+    "place": "floor"
+   }
+  },
+  "luggage_rack": {
+   "name": "luggage rack",
+   "kind": "object",
+   "group": "objects",
+   "drawn": "front",
+   "views": [
+    "front"
+   ],
+   "hues": [
+    "light_blue",
+    "brown"
+   ],
+   "colours": "suitcase blue-green (main) with brown belts and handle, brass buckles, cream label; wooden rack brown with dark straps",
+   "room": {
+    "place": "floor"
+   }
+  },
+  "temple_shrine": {
+   "name": "temple shrine",
+   "kind": "object",
+   "group": "objects",
+   "drawn": "front",
+   "views": [
+    "front"
+   ],
+   "hues": [
+    "orange",
+    "yellow",
+    "red",
+    "white"
+   ],
+   "colours": "orange sandstone pillars and spire (main), cream steps and lotus, golden statue, bands and finial, dark red niche, orange marigolds",
+   "room": {
+    "place": "floor",
+    "clear_cm": 100
+   }
+  },
+  "temple_bell": {
+   "name": "temple bell",
+   "kind": "object",
+   "group": "objects",
+   "drawn": "front",
+   "views": [
+    "front"
+   ],
+   "hues": [
+    "yellow",
+    "brown"
+   ],
+   "colours": "golden brass bell (main), darker brass chain, band and clapper",
+   "room": {
+    "place": "ceiling"
+   }
+  },
+  "oil_lamp_stand": {
+   "name": "oil lamp stand",
+   "kind": "object",
+   "group": "objects",
+   "drawn": "front",
+   "views": [
+    "front"
+   ],
+   "hues": [
+    "yellow",
+    "orange"
+   ],
+   "colours": "golden brass (main), brown oil, orange flames with a pale yellow core",
+   "room": {
+    "place": "floor"
+   }
+  },
+  "stone_pillar": {
+   "name": "stone pillar",
+   "kind": "object",
+   "group": "objects",
+   "drawn": "front",
+   "views": [
+    "front"
+   ],
+   "hues": [
+    "orange",
+    "yellow",
+    "white"
+   ],
+   "colours": "warm sandstone (main), golden bands, cream lotus petals",
+   "room": {
+    "place": "floor"
+   }
+  },
+  "offering_table": {
+   "name": "offering table",
+   "kind": "object",
+   "group": "objects",
+   "drawn": "front",
+   "views": [
+    "front"
+   ],
+   "hues": [
+    "red",
+    "yellow",
+    "orange"
+   ],
+   "colours": "red cloth (main), golden hem, plate and bowls, oranges, a brown coconut, orange marigolds with green leaves, brown incense sticks",
+   "room": {
+    "place": "floor"
+   }
+  },
+  "floor_cushion": {
+   "name": "floor cushion",
+   "kind": "object",
+   "group": "objects",
+   "drawn": "front",
+   "views": [
+    "front"
+   ],
+   "hues": [
+    "purple",
+    "yellow"
+   ],
+   "colours": "purple cloth (main), golden button and piping",
+   "room": {
+    "place": "floor"
+   }
+  },
+  "lattice_window": {
+   "name": "lattice window",
+   "kind": "object",
+   "group": "objects",
+   "drawn": "front",
+   "views": [
+    "front"
+   ],
+   "hues": [
+    "orange",
+    "white",
+    "light_blue"
+   ],
+   "colours": "orange sandstone frame and sill (main), cream pierced stone screen, light blue sky in its openings",
+   "room": {
+    "place": "wall",
+    "mount_cm": 110
+   }
+  },
+  "wall_hanging": {
+   "name": "wall hanging",
+   "kind": "object",
+   "group": "objects",
+   "drawn": "front",
+   "views": [
+    "front"
+   ],
+   "hues": [
+    "red",
+    "yellow",
+    "pink"
+   ],
+   "colours": "deep red cloth (main), golden borders, disc and tassels, pink lotus, brown wooden rod",
+   "room": {
+    "place": "wall",
+    "mount_cm": 100
+   }
+  },
+  "reception_desk": {
+   "name": "reception desk",
+   "kind": "object",
+   "group": "objects",
+   "drawn": "front",
+   "views": [
+    "front"
+   ],
+   "room": {
+    "place": "floor"
+   }
+  },
+  "key_rack": {
+   "name": "hotel key rack",
+   "kind": "object",
+   "group": "objects",
+   "drawn": "front",
+   "views": [
+    "front"
+   ],
+   "room": {
+    "place": "wall",
+    "mount_cm": 135
+   }
+  },
+  "lift_doors": {
+   "name": "lift doors",
+   "kind": "object",
+   "group": "objects",
+   "drawn": "front",
+   "views": [
+    "front"
+   ],
+   "room": {
+    "place": "wall",
+    "mount_cm": 0,
+    "through": true
+   }
+  },
+  "luggage_trolley": {
+   "name": "luggage trolley",
+   "kind": "object",
+   "group": "objects",
+   "drawn": "front",
+   "views": [
+    "front"
+   ],
+   "room": {
+    "place": "floor"
+   }
+  },
+  "chandelier": {
+   "name": "chandelier",
+   "kind": "object",
+   "group": "objects",
+   "drawn": "front",
+   "views": [
+    "front"
+   ],
+   "room": {
+    "place": "ceiling"
+   }
+  },
+  "departure_board": {
+   "name": "departure board",
+   "kind": "object",
+   "group": "objects",
+   "drawn": "front",
+   "views": [
+    "front"
+   ],
+   "hues": [
+    "blue",
+    "yellow",
+    "white"
+   ],
+   "colours": "blue panel (main), darker blue rows, white train sign and destinations, yellow times and platform squares",
+   "room": {
+    "place": "wall",
+    "mount_cm": 300
+   }
+  },
+  "ticket_window": {
+   "name": "ticket window",
+   "kind": "object",
+   "group": "objects",
+   "drawn": "front",
+   "views": [
+    "front"
+   ],
+   "hues": [
+    "green",
+    "brown",
+    "yellow",
+    "red"
+   ],
+   "colours": "green wooden front (main), wood brown counter and window frames, warm yellow lit glass and blinds, cream sign with a red ticket",
+   "room": {
+    "place": "floor",
+    "clear_cm": 100
+   }
+  },
+  "platform_gate": {
+   "name": "platform gate",
+   "kind": "object",
+   "group": "objects",
+   "drawn": "front",
+   "views": [
+    "front"
+   ],
+   "hues": [
+    "red",
+    "white",
+    "blue",
+    "grey"
+   ],
+   "colours": "brick red wall round the arch (main), cream stone rim, blue number sign, blue train with a white band, yellow platform edge, dark grey iron gates",
+   "room": {
+    "place": "wall",
+    "mount_cm": 0,
+    "through": true
+   }
+  },
+  "waiting_bench": {
+   "name": "waiting bench",
+   "kind": "object",
+   "group": "objects",
+   "drawn": "front",
+   "views": [
+    "front"
+   ],
+   "hues": [
+    "brown",
+    "grey"
+   ],
+   "colours": "wood brown slats and seat (main), dark grey iron legs and armrests",
+   "room": {
+    "place": "floor"
+   }
+  },
+  "train_seat": {
+   "name": "train seat",
+   "kind": "object",
+   "group": "objects",
+   "drawn": "front",
+   "views": [
+    "front"
+   ],
+   "hues": [
+    "blue",
+    "white",
+    "grey"
+   ],
+   "colours": "blue fabric (main), white headrest covers, yellow piping, grey armrests and pedestal",
+   "room": {
+    "place": "floor"
+   }
+  },
+  "ticket_machine": {
+   "name": "ticket machine",
+   "kind": "object",
+   "group": "objects",
+   "drawn": "front",
+   "views": [
+    "front"
+   ],
+   "hues": [
+    "red",
+    "yellow",
+    "light_blue"
+   ],
+   "colours": "red cabinet (main), yellow header with a red ticket, light blue screen, steel grey keypad and slot, dark grey tray",
+   "room": {
+    "place": "floor",
+    "clear_cm": 80
+   }
+  },
+  "arched_window": {
+   "name": "arched window",
+   "kind": "object",
+   "group": "objects",
+   "drawn": "front",
+   "views": [
+    "front"
+   ],
+   "hues": [
+    "white",
+    "light_blue"
+   ],
+   "colours": "cream white frame and bars (main), light blue panes, sandy stone sill",
+   "room": {
+    "place": "wall",
+    "mount_cm": 120
+   }
+  },
+  "train_window": {
+   "name": "train window",
+   "kind": "object",
+   "group": "objects",
+   "drawn": "front",
+   "views": [
+    "front"
+   ],
+   "hues": [
+    "grey",
+    "light_blue",
+    "green",
+    "yellow"
+   ],
+   "colours": "light grey frame (main) with a dark seal, yellow roller blind, blue sky, green hills and fields; dark blue land and yellow lights at night",
+   "room": {
+    "place": "wall",
+    "mount_cm": 80
+   }
+  },
+  "gangway_door": {
+   "name": "gangway door",
+   "kind": "object",
+   "group": "objects",
+   "drawn": "front",
+   "views": [
+    "front"
+   ],
+   "hues": [
+    "yellow",
+    "grey",
+    "light_blue"
+   ],
+   "colours": "yellow leaf (main), grey metal frame, pale blue glass, steel handle and kick plate, green lamps",
+   "room": {
+    "place": "wall",
+    "mount_cm": 0,
+    "through": true
+   }
+  },
+  "entrance_doors": {
+   "name": "entrance doors",
+   "kind": "object",
+   "group": "objects",
+   "drawn": "front",
+   "views": [
+    "front"
+   ],
+   "hues": [
+    "brown",
+    "light_blue",
+    "yellow"
+   ],
+   "colours": "wood brown doors and frame (main), light blue glass, golden brass handles and kick plates",
+   "room": {
+    "place": "wall",
+    "mount_cm": 0,
+    "through": true
+   }
+  },
+  "train_line_map": {
+   "name": "train line map",
+   "kind": "object",
+   "group": "objects",
+   "drawn": "front",
+   "views": [
+    "front"
+   ],
+   "hues": [
+    "white",
+    "red",
+    "blue",
+    "green"
+   ],
+   "colours": "off-white sheet (main), grey frame, red, blue and green lines, pale blue river",
+   "room": {
+    "place": "wall",
+    "mount_cm": 140
+   }
+  },
+  "luggage_shelf": {
+   "name": "luggage shelf",
+   "kind": "object",
+   "group": "objects",
+   "drawn": "front",
+   "views": [
+    "front"
+   ],
+   "hues": [
+    "grey",
+    "red",
+    "green",
+    "purple",
+    "yellow",
+    "brown"
+   ],
+   "colours": "grey metal frame (main), red, teal and yellow cases, purple backpack, brown duffel bag, dark grey grips",
+   "room": {
+    "place": "floor"
+   }
+  },
+  "carriage_display": {
+   "name": "carriage display",
+   "kind": "object",
+   "group": "objects",
+   "drawn": "front",
+   "views": [
+    "front"
+   ],
+   "hues": [
+    "grey",
+    "black",
+    "yellow",
+    "green"
+   ],
+   "colours": "dark grey case (main), near-black screen, amber sign and stops, green next stop, steel hangers",
+   "room": {
+    "place": "ceiling",
+    "mount_cm": 0
+   }
+  },
+  "bus_windscreen": {
+   "name": "bus windscreen",
+   "kind": "object",
+   "group": "objects",
+   "drawn": "front",
+   "views": [
+    "front"
+   ],
+   "hues": [
+    "grey",
+    "light_blue"
+   ],
+   "colours": "dark grey-blue rubber frame (main), light blue sky, grey road, orange and yellow houses, green trees, dark wipers",
+   "room": {
+    "place": "wall",
+    "mount_cm": 88
+   }
+  },
+  "drivers_cab": {
+   "name": "driver's cab",
+   "kind": "object",
+   "group": "objects",
+   "drawn": "front",
+   "views": [
+    "front"
+   ],
+   "hues": [
+    "blue",
+    "light_blue",
+    "yellow"
+   ],
+   "colours": "blue panel and door (main), pale blue glass, dark seat and steering wheel, yellow rail",
+   "room": {
+    "place": "floor"
+   }
+  },
+  "bus_seats": {
+   "name": "bus seats",
+   "kind": "object",
+   "group": "objects",
+   "drawn": "front",
+   "views": [
+    "front"
+   ],
+   "hues": [
+    "blue",
+    "orange",
+    "yellow"
+   ],
+   "colours": "blue seats (main) with orange headrest bands, yellow grab handles, steel grey frame and shells",
+   "room": {
+    "place": "floor"
+   }
+  },
+  "bus_door": {
+   "name": "bus door",
+   "kind": "object",
+   "group": "objects",
+   "drawn": "front",
+   "views": [
+    "front"
+   ],
+   "hues": [
+    "yellow",
+    "grey"
+   ],
+   "colours": "yellow folding leaves (main), light blue glass, grey frame, pale grab bars, a green button",
+   "room": {
+    "place": "wall",
+    "mount_cm": 0,
+    "through": true
+   }
+  },
+  "bus_window": {
+   "name": "bus window",
+   "kind": "object",
+   "group": "objects",
+   "drawn": "front",
+   "views": [
+    "front"
+   ],
+   "hues": [
+    "grey",
+    "light_blue"
+   ],
+   "colours": "grey-blue frame (main), light blue sky, orange and yellow houses, green trees, a red stop button on a yellow plate",
+   "room": {
+    "place": "wall",
+    "mount_cm": 97
+   }
+  },
+  "grab_pole": {
+   "name": "grab pole",
+   "kind": "object",
+   "group": "objects",
+   "drawn": "front",
+   "views": [
+    "front"
+   ],
+   "hues": [
+    "yellow",
+    "red"
+   ],
+   "colours": "yellow pole and flanges (main), dark button box, red stop button",
+   "room": {
+    "place": "floor"
+   }
+  },
+  "hanging_straps": {
+   "name": "hanging straps",
+   "kind": "object",
+   "group": "objects",
+   "drawn": "front",
+   "views": [
+    "front"
+   ],
+   "hues": [
+    "yellow",
+    "blue",
+    "white"
+   ],
+   "colours": "yellow rail (main), dark blue straps, white grips",
+   "room": {
+    "place": "ceiling"
+   }
+  },
+  "ticket_validator": {
+   "name": "ticket validator",
+   "kind": "object",
+   "group": "objects",
+   "drawn": "front",
+   "views": [
+    "front"
+   ],
+   "hues": [
+    "orange",
+    "yellow",
+    "blue"
+   ],
+   "colours": "orange case (main), dark blue screen with a green tick, white tap pad, yellow post",
+   "room": {
+    "place": "floor",
+    "clear_cm": 50
+   }
+  },
+  "next_stop_sign": {
+   "name": "next stop sign",
+   "kind": "object",
+   "group": "objects",
+   "drawn": "front",
+   "views": [
+    "front"
+   ],
+   "hues": [
+    "grey",
+    "blue",
+    "orange"
+   ],
+   "colours": "grey-blue case (main), dark blue screen, amber route line and stops, the next stop red",
+   "room": {
+    "place": "wall",
+    "mount_cm": 197
+   }
+  },
+  "airline_seats": {
+   "name": "airline seats",
+   "kind": "object",
+   "group": "objects",
+   "drawn": "front",
+   "views": [
+    "front"
+   ],
+   "hues": [
+    "green",
+    "light_blue",
+    "blue",
+    "grey"
+   ],
+   "colours": "teal seats (main), white head covers, grey armrests, light grey trays, steel legs",
+   "room": {
+    "place": "floor"
+   }
+  },
+  "cabin_windows": {
+   "name": "cabin windows",
+   "kind": "object",
+   "group": "objects",
+   "drawn": "front",
+   "views": [
+    "front"
+   ],
+   "hues": [
+    "white",
+    "grey",
+    "light_blue"
+   ],
+   "colours": "off-white lockers (main), pale grey-blue wall panel, white window frames, sky blue panes with white cloud, yellow reading lamps",
+   "room": {
+    "place": "wall",
+    "mount_cm": 107
+   }
+  },
+  "cabin_curtain": {
+   "name": "cabin curtain",
+   "kind": "object",
+   "group": "objects",
+   "drawn": "front",
+   "views": [
+    "front"
+   ],
+   "hues": [
+    "blue"
+   ],
+   "colours": "deep blue curtain (main), yellow tie, off-white frame, steel galley lockers on dark grey",
+   "room": {
+    "place": "wall",
+    "mount_cm": 0,
+    "through": true
+   }
+  },
+  "flight_screen": {
+   "name": "flight map screen",
+   "kind": "object",
+   "group": "objects",
+   "drawn": "front",
+   "views": [
+    "front"
+   ],
+   "hues": [
+    "grey",
+    "blue",
+    "black"
+   ],
+   "colours": "dark grey frame (main), blue sea, green coasts, yellow dashed route, white plane",
+   "room": {
+    "place": "wall",
+    "mount_cm": 118
+   }
+  },
+  "exit_sign": {
+   "name": "exit sign",
+   "kind": "object",
+   "group": "objects",
+   "drawn": "front",
+   "views": [
+    "front"
+   ],
+   "hues": [
+    "green"
+   ],
+   "colours": "green box (main), white letters, grey rods",
+   "room": {
+    "place": "ceiling"
+   }
+  },
+  "service_trolley": {
+   "name": "service trolley",
+   "kind": "object",
+   "group": "objects",
+   "drawn": "front",
+   "views": [
+    "front"
+   ],
+   "hues": [
+    "blue",
+    "grey"
+   ],
+   "colours": "blue panels (main) in a steel box, grey wheels, steel pot, orange juice carton, red cans, white cups",
+   "room": {
+    "place": "floor"
+   }
+  },
+  "cave_wall": {
+   "name": "cave wall",
+   "kind": "object",
+   "group": "objects",
+   "drawn": "front",
+   "views": [
+    "front"
+   ],
+   "room": {
+    "place": "wall",
+    "mount_cm": 0
+   }
+  },
+  "cave_mouth": {
+   "name": "cave mouth",
+   "kind": "object",
+   "group": "objects",
+   "drawn": "front",
+   "views": [
+    "front"
+   ],
+   "room": {
+    "place": "wall",
+    "mount_cm": 0,
+    "through": true
+   }
+  },
+  "cave_painting": {
+   "name": "cave painting",
+   "kind": "object",
+   "group": "objects",
+   "drawn": "front",
+   "views": [
+    "front"
+   ],
+   "room": {
+    "place": "wall",
+    "mount_cm": 95
+   }
+  },
+  "stalactites": {
+   "name": "stalactites",
+   "kind": "object",
+   "group": "objects",
+   "drawn": "front",
+   "views": [
+    "front"
+   ],
+   "room": {
+    "place": "ceiling",
+    "mount_cm": 0
+   }
+  },
+  "stalagmites": {
+   "name": "stalagmites",
+   "kind": "object",
+   "group": "objects",
+   "drawn": "front",
+   "views": [
+    "front"
+   ],
+   "room": {
+    "place": "floor"
+   }
+  },
+  "campfire": {
+   "name": "campfire",
+   "kind": "object",
+   "group": "objects",
+   "drawn": "front",
+   "views": [
+    "front"
+   ],
+   "room": {
+    "place": "floor"
+   }
+  },
+  "crystal_cluster": {
+   "name": "crystal cluster",
+   "kind": "object",
+   "group": "objects",
+   "drawn": "front",
+   "views": [
+    "front"
+   ],
+   "room": {
+    "place": "floor"
+   }
+  },
+  "stone_hearth": {
+   "name": "great stone hearth",
+   "kind": "object",
+   "group": "objects",
+   "drawn": "front",
+   "views": [
+    "front"
+   ],
+   "hues": [
+    "grey",
+    "brown"
+   ],
+   "colours": "warm grey stone (main), paler trim, dark firebox, orange flames, a red and gold shield on the hood",
+   "room": {
+    "place": "floor",
+    "clear_cm": 80
+   }
+  },
+  "throne": {
+   "name": "throne",
+   "kind": "object",
+   "group": "objects",
+   "drawn": "front",
+   "views": [
+    "front"
+   ],
+   "hues": [
+    "red",
+    "yellow"
+   ],
+   "colours": "red velvet (main), gold frame, blue gem, grey stone dais, purple carpet",
+   "room": {
+    "place": "floor"
+   }
+  },
+  "heraldic_banner": {
+   "name": "heraldic banner",
+   "kind": "object",
+   "group": "objects",
+   "drawn": "front",
+   "views": [
+    "front"
+   ],
+   "hues": [
+    "red",
+    "blue",
+    "yellow"
+   ],
+   "colours": "red cloth (main) and blue half, gold border, crown and chevron, brown pole",
+   "room": {
+    "place": "wall",
+    "mount_cm": 230
+   }
+  },
+  "feast_table": {
+   "name": "feast table",
+   "kind": "object",
+   "group": "objects",
+   "drawn": "front",
+   "views": [
+    "front"
+   ],
+   "hues": [
+    "brown",
+    "red",
+    "yellow"
+   ],
+   "colours": "brown wood (main), red runner, gold dishes and candelabrum, brown roast, purple and green fruit",
+   "room": {
+    "place": "floor"
+   }
+  },
+  "suit_of_armour": {
+   "name": "suit of armour",
+   "kind": "object",
+   "group": "objects",
+   "drawn": "front",
+   "views": [
+    "front"
+   ],
+   "hues": [
+    "grey",
+    "light_blue",
+    "blue",
+    "red"
+   ],
+   "colours": "steel grey-blue plates (main), gold trim, red plume, brown wooden stand",
+   "room": {
+    "place": "floor"
+   }
+  },
+  "leaded_window": {
+   "name": "leaded castle window",
+   "kind": "object",
+   "group": "objects",
+   "drawn": "front",
+   "views": [
+    "front"
+   ],
+   "hues": [
+    "grey",
+    "brown",
+    "light_blue"
+   ],
+   "colours": "warm grey stone frame (main), pale blue glass, red, blue and gold stained parts, dark leading",
+   "room": {
+    "place": "wall",
+    "mount_cm": 170
+   }
+  },
+  "castle_door": {
+   "name": "castle door",
+   "kind": "object",
+   "group": "objects",
+   "drawn": "front",
+   "views": [
+    "front"
+   ],
+   "hues": [
+    "brown",
+    "orange"
+   ],
+   "colours": "brown oak (main), pale stone arch, dark iron hinges and rings",
+   "room": {
+    "place": "wall",
+    "mount_cm": 0,
+    "through": true
+   }
+  },
+  "iron_chandelier": {
+   "name": "iron chandelier",
+   "kind": "object",
+   "group": "objects",
+   "drawn": "front",
+   "views": [
+    "front"
+   ],
+   "hues": [
+    "grey",
+    "blue"
+   ],
+   "colours": "dark grey iron (main), cream candles, orange flames",
+   "room": {
+    "place": "ceiling",
+    "mount_cm": 0
+   }
+  },
+  "shield_and_swords": {
+   "name": "shield and crossed swords",
+   "kind": "object",
+   "group": "objects",
+   "drawn": "front",
+   "views": [
+    "front"
+   ],
+   "hues": [
+    "blue",
+    "yellow"
+   ],
+   "colours": "blue (main) and cream quarters, gold rim and crosses, steel blades",
+   "room": {
+    "place": "wall",
+    "mount_cm": 330
+   }
+  },
+  "cask_stack": {
+   "name": "stack of casks",
+   "kind": "object",
+   "group": "objects",
+   "drawn": "front",
+   "views": [
+    "front"
+   ],
+   "hues": [
+    "brown",
+    "orange"
+   ],
+   "colours": "brown oak (main), dark iron hoops, brass taps",
+   "room": {
+    "place": "floor"
+   }
+  },
+  "station": {
+   "interiors": [
+    "station_hall"
+   ],
+   "hues": [
+    "red",
+    "white",
+    "blue",
+    "grey",
+    "light_blue",
+    "yellow",
+    "brown"
+   ],
+   "colours": "red brick walls with cream trim, slate grey-blue roofs, light blue glass in the windows and the fan over the train shed (warm yellow when lit), a blue train with yellow headlamps, grey platforms, track and iron bars, a white clock face with dark hands, brown wooden doors"
+  },
+  "indoor_tree": {
+   "name": "indoor tree",
+   "kind": "object",
+   "group": "objects",
+   "subgroup": "household",
+   "drawn": "front",
+   "views": [
+    "front"
+   ],
+   "hues": [
+    "green"
+   ],
+   "colours": "green crown, brown trunk, grey pot",
+   "room": {
+    "place": "floor"
+   }
+  },
+  "snake_plant": {
+   "name": "snake plant",
+   "kind": "object",
+   "group": "objects",
+   "subgroup": "household",
+   "drawn": "front",
+   "views": [
+    "front"
+   ],
+   "hues": [
+    "green"
+   ],
+   "colours": "green sword leaves, white pot",
+   "room": {
+    "place": "floor"
+   }
+  },
+  "glazed_door": {
+   "name": "glazed door",
+   "kind": "object",
+   "group": "objects",
+   "subgroup": "household",
+   "drawn": "front",
+   "views": [
+    "front"
+   ],
+   "hues": [
+    "blue"
+   ],
+   "colours": "blue leaf, pale blue glass, white case, steel bar",
+   "room": {
+    "place": "wall",
+    "mount_cm": 0,
+    "through": true
+   }
+  },
+  "office_window": {
+   "name": "office window",
+   "kind": "object",
+   "group": "objects",
+   "subgroup": "household",
+   "drawn": "front",
+   "views": [
+    "front"
+   ],
+   "hues": [
+    "grey",
+    "silver",
+    "neutral",
+    "blue"
+   ],
+   "colours": "grey frame, pale blue glass, cream blind",
+   "room": {
+    "place": "wall",
+    "mount_cm": 100
+   }
+  },
+  "strip_light": {
+   "name": "strip light",
+   "kind": "object",
+   "group": "objects",
+   "subgroup": "household",
+   "drawn": "front",
+   "views": [
+    "front"
+   ],
+   "hues": [
+    "white",
+    "grey",
+    "silver",
+    "neutral",
+    "blue"
+   ],
+   "colours": "pale grey tray, white tube",
+   "room": {
+    "place": "ceiling"
+   }
+  },
+  "globe_lamp": {
+   "name": "globe lamp",
+   "kind": "object",
+   "group": "objects",
+   "subgroup": "household",
+   "drawn": "front",
+   "views": [
+    "front"
+   ],
+   "hues": [
+    "neutral",
+    "white",
+    "yellow",
+    "orange"
+   ],
+   "colours": "cream globe, brass cap, brown cord",
+   "room": {
+    "place": "ceiling"
+   }
+  },
+  "trolleybus": {
+   "hues": [
+    "green",
+    "white",
+    "red",
+    "blue",
+    "yellow"
+   ],
+   "colours": "green body (or red / blue / yellow) with a cream upper band, light blue glass, two grey trolley poles on the roof, dark grey tyres, bumpers and doorway, silver hubs, white headlamps, red tail lamps",
+   "interiors": [
+    "bus_interior"
+   ]
+  },
+  "jar": {
+   "hues": [
+    "white",
+    "light_blue",
+    "red"
+   ],
+   "colours": "a clear glass jar that reads near-white with a faint light-blue tint (main), its inside a touch lighter, a thick base; a bright red screw lid (colour variants blue, green, gold); empty by default, contents variants red jam, amber honey, golden-brown cookies with dark chips; ink a deep blue-grey (the thing is neutral)"
+  },
+  "amphora": {
+   "hues": [
+    "orange",
+    "brown",
+    "black"
+   ],
+   "colours": "terracotta orange clay body, neck and two handles (main); dark brown glaze lip, foot and painted band with clay-coloured pattern; deep red wine when spilled; colour variant black (warm charcoal jar, terracotta paint)"
+  },
+  "chopsticks": {
+   "hues": [
+    "red",
+    "brown",
+    "yellow",
+    "black"
+   ],
+   "colours": "a pair of tapered sticks in glossy red lacquer (main), a gold band below the thick end, a dark brown-black cap on the thick end; a plain light-wood variant with a brown band"
+  },
+  "carpentry_saw": {
+   "hues": [
+    "grey",
+    "silver",
+    "brown",
+    "orange"
+   ],
+   "colours": "hand saw: a grey / silver steel blade tapering to the toe with teeth along its lower edge, a closed orange-brown wooden handle at the heel, small brass screws",
+   "motion": "sway"
+  },
+  "railway_car": {
+   "hues": [
+    "green",
+    "red",
+    "blue",
+    "brown",
+    "white",
+    "grey",
+    "light_blue",
+    "yellow"
+   ],
+   "colours": "body sides in one clear family (green, red, blue or brown) with a cream band round the windows, grey arched roof, dark grey bogies, couplers and wheels with lighter hubs, pale blue windows that turn warm yellow when lit (state on)",
+   "motion": "drive",
+   "interiors": [
+    "train_carriage"
+   ]
+  },
+  "metro": {
+   "hues": [
+    "silver",
+    "white",
+    "red",
+    "blue",
+    "grey",
+    "yellow"
+   ],
+   "colours": "silver / light grey car body, a dark window band with light blue panes, a red cab end and red double doors, a blue band along the skirt, dark grey bogies and wheels, a yellow lit destination strip and grab poles, pale headlamps that glow when lit (state on)",
+   "motion": "drive",
+   "interiors": [
+    "train_carriage"
+   ]
+  },
+  "bullet_train": {
+   "hues": [
+    "white",
+    "blue",
+    "light_blue",
+    "green",
+    "red",
+    "grey"
+   ],
+   "colours": "white body (main) with one livery colour (blue by default; green, red variants) in a band round the window row that sweeps down to the nose and in the skirt, pale blue side windows, dark blue-grey cab glass, silver sliding door, grey bogies, dark grey wheels with silver hubs, warm yellow headlights that glow when lit (state on), red tail lamp",
+   "motion": "drive",
+   "interiors": [
+    "train_carriage"
+   ]
+  },
+  "minibus": {
+   "hues": [
+    "blue",
+    "red",
+    "green",
+    "yellow",
+    "white"
+   ],
+   "colours": "blue body (or red / green / yellow / white) with a cream roof, light blue glass, dark grey tyres, silver hubs and bumpers, warm yellow headlamps, red tail lamps, dark doorway with an orange seat",
+   "interiors": [
+    "bus_interior"
+   ]
+  },
+  "light_rail": {
+   "hues": [
+    "green",
+    "white",
+    "light_blue",
+    "grey",
+    "black",
+    "yellow"
+   ],
+   "colours": "green body sides and cab ends, cream-white roof band and sliding doors, one dark charcoal glass ribbon with pale blue panes and windscreens, grey bellows between the two sections, grey pantograph, dark grey wheels with silver hubs, warm yellow headlights that glow when lit (state on), red tail lamps",
+   "motion": "drive",
+   "interiors": [
+    "train_carriage"
+   ]
+  },
+  "tram_car": {
+   "hues": [
+    "red",
+    "green",
+    "blue",
+    "yellow",
+    "white",
+    "grey",
+    "brown",
+    "light_blue"
+   ],
+   "colours": "heritage car: red body below the windows (or green / blue / yellow), cream window band, light blue windows that glow warm yellow when lit (state on), grey roof with a raised lantern, brown wooden platform doors, silver grey underframe and trolley pole, dark grey wheels, warm white headlamp"
+  },
+  "articulated_lorry": {
+   "hues": [
+    "green",
+    "red",
+    "blue",
+    "white"
+   ],
+   "colours": "tractor cab in one clear family (green by default; colour variants red, blue), long trailer box white or cream with a cab-colour band along its foot, dark grey chassis, coupling and tyres, silver hubs, bumper and fuel tank, pale blue windows, yellow headlamps that glow when lit (state on), red tail lamp",
+   "motion": "drive"
+  },
+  "sport_utility_vehicle": {
+   "hues": [
+    "blue",
+    "red",
+    "green",
+    "white",
+    "grey"
+   ],
+   "colours": "painted body in one clear family (blue by default; red, green, white variants), mid grey lower cladding and wheel-arch lips, dark grey tyres and grille, silver hubs and roof rails, pale blue windows, cream headlamps that shine yellow when lit (state on), red tail lamps",
+   "motion": "drive"
+  },
+  "high_speed_train": {
+   "hues": [
+    "white",
+    "red",
+    "grey",
+    "silver",
+    "blue",
+    "light_blue"
+   ],
+   "colours": "white body (the main colour) with a red stripe along the side that widens over the nose, silver-grey roof and door, dark slate window ribbon with pale blue windows and windscreen, grey bogies and bellows, dark grey wheels with silver hubs, warm yellow headlights that glow when lit (state on)",
+   "motion": "drive",
+   "interiors": [
+    "train_carriage"
+   ]
+  },
+  "monorail": {
+   "hues": [
+    "red",
+    "white",
+    "grey",
+    "light_blue",
+    "yellow"
+   ],
+   "colours": "red train body with a white or cream stripe, light blue windows and windscreens, yellow doors, a dark grey gangway between the two cars, grey tyres with pale hubs, yellow headlights that glow when lit (state on); the track is a pale grey concrete beam on concrete columns",
+   "motion": "none",
+   "interiors": [
+    "train_carriage"
+   ]
+  },
+  "mountain_railway": {
+   "hues": [
+    "red",
+    "grey",
+    "white",
+    "green"
+   ],
+   "colours": "red rack railcar with a cream roof and band, light blue windows, a yellow headlamp and cogwheel, dark grey wheels, silver underframe and rails; a green ridge with dark green fir trees, a grey rock peak with a white snow cap",
+   "interiors": [
+    "train_carriage"
+   ]
+  },
+  "racing_car": {
+   "hues": [
+    "red",
+    "blue",
+    "green",
+    "white",
+    "yellow"
+   ],
+   "colours": "open-wheel body in one clear family (red by default; blue, green, white variants), white wings and number roundel, dark grey tyres with yellow hubs or sidewall rings, a yellow helmet with a dark visor, pale blue windscreen",
+   "motion": "drive"
+  },
+  "flute": {
+   "hues": [
+    "silver",
+    "grey",
+    "yellow",
+    "white"
+   ],
+   "colours": "concert flute: a long thin silver tube (main) with darker silver joint rings, silver-white round keys along its lower two thirds, a warm gold lip plate with a dark blow hole near the mouth end",
+   "motion": "ripple"
+  },
+  "manual_wheelchair": {
+   "hues": [
+    "blue",
+    "red",
+    "green",
+    "purple",
+    "grey",
+    "silver"
+   ],
+   "colours": "fabric seat, back and side panel (blue, red, green, purple or grey), silver steel tubes, spokes and hand rim, dark grey rubber tyres, arm pads, push handles and footplates"
+  },
+  "motorized_wheelchair": {
+   "hues": [
+    "blue",
+    "red",
+    "green",
+    "purple",
+    "yellow"
+   ],
+   "colours": "battery shroud and backrest shell in one clear colour (blue, or red / green / purple / yellow), dark slate grey seat, backrest, headrest and arm pads, dark grey tyres, light silver hubs, frame, control box and footplate, red joystick knob, warm white lamp that glows when on"
+  },
+  "skateboard": {
+   "hues": [
+    "red",
+    "blue",
+    "green",
+    "purple",
+    "orange",
+    "yellow"
+   ],
+   "colours": "deck with kicked-up nose and tail in one clear colour (red, or blue / green / purple / orange), dark grey grip tape along the top, silver metal trucks, warm yellow wheels with a pale hub"
+  },
+  "auto_rickshaw": {
+   "hues": [
+    "green",
+    "yellow",
+    "blue",
+    "red"
+   ],
+   "colours": "green body with a yellow canvas hood (or yellow body with a grey hood / blue with a cream hood / red with a yellow hood), brown seats, cream side stripe, dark grey tyres and handlebar, silver hubs, warm yellow headlamp, red tail lamp, light blue windscreen",
+   "motion": "drive"
+  },
+  "kick_scooter": {
+   "hues": [
+    "red",
+    "blue",
+    "green",
+    "pink",
+    "black",
+    "silver"
+   ],
+   "colours": "painted deck, neck, fork, rear fender and lower stem in one clear colour (red, blue, green, pink or black), dark grey rubber tyres, dark grey grip tape and hand grips, silver upper stem, handlebar, wheel hubs and kickstand"
+  },
+  "roller_skate": {
+   "hues": [
+    "red",
+    "white",
+    "blue",
+    "pink",
+    "yellow",
+    "silver"
+   ],
+   "colours": "a quad roller skate: leather high-top boot (main) in one clear family (red, or white / blue / pink), cream sole, heel, laces and cuff lining, yellow side stripe and four yellow wheels with silver hubs, silver plate and axles, blue rubber toe stop"
+  },
+  "bus_stop": {
+   "hues": [
+    "blue",
+    "light_blue",
+    "grey",
+    "orange",
+    "brown",
+    "white",
+    "yellow"
+   ],
+   "colours": "blue roof and blue stop sign with a white bus on it, light blue glass back wall (warm yellow when lit), grey metal posts and pole, an orange or wooden brown bench, a cream poster / timetable",
+   "drawn": "front",
+   "views": [
+    "front"
+   ]
+  },
+  "oil_drum": {
+   "hues": [
+    "blue",
+    "red",
+    "green",
+    "black",
+    "white"
+   ],
+   "colours": "blue painted steel drum with a lighter blue lid (main; red or green as colour variants), cream label with a black oil drop, dark bung cap in the lid, near-black oil when spilled",
+   "motion": "none"
+  },
+  "wheel": {
+   "hues": [
+    "grey",
+    "black",
+    "silver",
+    "white"
+   ],
+   "colours": "dark slate-grey rubber tyre, silver five-spoke metal rim with near-black gaps between the spokes; rim colour variants gold, red, white",
+   "motion": "roll"
+  },
+  "police_car_light": {
+   "hues": [
+    "red",
+    "grey",
+    "yellow",
+    "white",
+    "blue",
+    "orange"
+   ],
+   "colours": "clear red plastic dome (blue or amber as a colour variant), a slate grey housing with a silver collar ring, a pale warm yellow lamp in front of a light reflector inside the dome; lit: red light rays and halo round the dome, off: the dome a duller darker red and the lamp pale grey",
+   "motion": "beacon"
+  },
+  "construction": {
+   "hues": [
+    "orange",
+    "white",
+    "grey",
+    "yellow"
+   ],
+   "colours": "road-works barrier: two orange boards with white diagonal stripes, grey metal trestles (dark rubber feet on detailed drawings), two amber warning lamps that turn bright yellow when lit (state on)",
+   "drawn": "front",
+   "views": [
+    "front",
+    "side"
+   ],
+   "motion": "beacon"
+  },
+  "lighthouse": {
+   "hues": [
+    "red",
+    "white",
+    "blue",
+    "grey",
+    "yellow"
+   ],
+   "colours": "red tower with white bands, a red cap, dark blue-grey iron gallery and glazing bars, light blue lantern and window glass (warm yellow when lit), a blue door, white cottage with a red roof, grey rock, pale yellow beams",
+   "subgroup": "place-building"
+  },
+  "anchor": {
+   "hues": [
+    "blue",
+    "grey",
+    "silver",
+    "black",
+    "red",
+    "yellow"
+   ],
+   "colours": "painted iron anchor in one colour (blue by default; steel grey, red or gold finishes), a tan / golden rope in the roped and hanging states",
+   "shadow": "ellipse",
+   "motion": "float"
+  },
+  "ring_buoy": {
+   "hues": [
+    "red",
+    "orange",
+    "yellow",
+    "blue",
+    "white"
+   ],
+   "colours": "red foam ring (main; orange, yellow or blue as colour variants) with four cream-white bands, a golden tan grab line tied at the bands (blue on the yellow one); afloat a blue wave line",
+   "motion": "float"
+  },
+  "passenger_ship": {
+   "hues": [
+    "white",
+    "blue",
+    "red"
+   ],
+   "colours": "modern cruise ship: tall white decks stacked on a white hull, a blue band along the hull and a blue funnel, a narrow red boot-top at the waterline, rows of blue balcony glass (warm yellow when lit), orange lifeboats, a grey radar mast with a small yellow pennant, a light blue wave line under the hull; hull variants navy and teal",
+   "motion": "sail"
+  },
+  "ferry": {
+   "hues": [
+    "green",
+    "blue",
+    "red",
+    "white",
+    "yellow"
+   ],
+   "colours": "car ferry: low hull and car-deck side in one clear family (green by default; blue, red variants) with a cream stripe, white / cream passenger deck and wheelhouse with blue windows (warm yellow when lit), a yellow funnel with a dark top and a yellow bow ramp, a dark car deck with a few bright cars, a grey mast with a small red pennant, a light blue wave line under the hull",
+   "motion": "sail"
+  },
+  "motor_boat": {
+   "hues": [
+    "blue",
+    "red",
+    "green",
+    "white"
+   ],
+   "colours": "cabin motor boat (cabin cruiser): painted hull in one clear family (blue by default; red, green, white variants) with a white or cream rub rail, white cabin and upper steering deck, light-blue tinted windows (warm yellow when lit), pale round portholes, a grey radar arch, an orange stern flag, white foam and a light blue wave line at the waterline",
+   "motion": "sail"
+  },
+  "seat": {
+   "hues": [
+    "blue",
+    "red",
+    "green",
+    "purple"
+   ],
+   "colours": "fabric back and cushion in one clear colour (blue, or red / green / purple), cream head cover, mid grey plastic arm rest and tray, silver steel legs and buckle, dark grey lap belt",
+   "views": [
+    "side",
+    "front"
+   ],
+   "motion": "none"
+  },
+  "suspension_railway": {
+   "hues": [
+    "blue",
+    "light_blue",
+    "white",
+    "grey",
+    "silver",
+    "yellow",
+    "red"
+   ],
+   "colours": "blue car body with a cream band or stripe, light blue windows that turn warm yellow when lit (state on), a yellow sliding door, a yellow headlight and red tail lamp; pale steel-grey overhead rail and supports, dark grey hangers and wheels with pale hubs",
+   "motion": "none",
+   "interiors": [
+    "train_carriage"
+   ]
+  },
+  "small_airplane": {
+   "hues": [
+    "yellow",
+    "red",
+    "blue",
+    "white",
+    "grey"
+   ],
+   "colours": "light propeller plane: painted body in one clear family (yellow by default; blue, red, white variants) with wings, tail and propeller hub in a second colour (red by default), a pale stripe along the side, pale blue cabin windows, grey propeller blades and wheel legs, charcoal tyres",
+   "motion": "rotor",
+   "shadow": "none"
+  },
+  "parachute": {
+   "hues": [
+    "red",
+    "orange",
+    "blue",
+    "green",
+    "white"
+   ],
+   "colours": "nylon canopy in one clear colour (red by default; orange, blue, green variants) with cream-white gores between, mid-grey suspension lines, a blue harness with a yellow or silver buckle",
+   "motion": "float",
+   "shadow": "none"
+  },
+  "elevator": {
+   "hues": [
+    "blue",
+    "silver",
+    "grey"
+   ],
+   "colours": "painted blue car front and header (main), silver sliding doors, dark panel with pale or amber arrows, grey steel beam, pulley and ropes on the roof, warm cabin inside",
+   "drawn": "front",
+   "views": [
+    "front"
+   ]
+  },
+  "mountain_cableway": {
+   "hues": [
+    "red",
+    "blue",
+    "yellow",
+    "grey",
+    "white",
+    "green"
+   ],
+   "colours": "red cabin (blue and yellow variants) with a cream roof and light blue windows, dark grey hanger, carriage and cable, silver mast and tower; a green ridge with dark green fir trees, a grey rock peak with a white snow cap",
+   "motion": "sway"
+  },
+  "flying_saucer": {
+   "hues": [
+    "silver",
+    "green",
+    "purple",
+    "yellow",
+    "blue",
+    "red"
+   ],
+   "colours": "silver metal hull (purple, blue, red variants) with a purple band round the rim, a clear green glass dome, warm yellow round lamps along the band, a dark slate emitter ring under the hull, slate landing legs; beam on: a see-through pale green light cone",
+   "motion": "float",
+   "shadow": "none"
+  },
+  "satellite": {
+   "hues": [
+    "blue",
+    "yellow",
+    "white",
+    "silver"
+   ],
+   "colours": "blue solar panels (main) with lighter blue cells, a gold foil body with a silver cap, a white dish with a grey feed, pale blue signal arcs in state on",
+   "shadow": "none",
+   "motion": "drift"
+  },
+  "plunger": {
+   "hues": [
+    "red",
+    "brown"
+   ],
+   "colours": "plunger: a red rubber cup with a lip and a collar (main), a light-brown wooden stick",
+   "motion": "none"
+  },
+  "aerial_tramway": {
+   "hues": [
+    "red",
+    "blue",
+    "yellow",
+    "green",
+    "white",
+    "grey"
+   ],
+   "colours": "cabin in one clear family (red by default; blue, yellow, green variants) with a cream band, light blue windows that turn warm yellow when lit (state on), a silver-grey roof, hanger arm and roller carriage, dark grey rollers with pale hubs, a grey rope",
+   "motion": "sway",
+   "shadow": "none"
+  },
+  "mouse_trap": {
+   "hues": [
+    "brown",
+    "silver",
+    "yellow",
+    "red"
+   ],
+   "colours": "snap trap: a light-brown wooden board, silver steel wires (U-shaped snap bar, hold-down rod) and coil spring, a small red or brass bait plate, a wedge of yellow cheese as bait"
+  },
+  "razor": {
+   "hues": [
+    "blue",
+    "light_blue",
+    "grey",
+    "silver",
+    "white",
+    "green"
+   ],
+   "colours": "cartridge razor: a blue plastic handle (main) with a light blue rubber grip, a wide slate-grey cartridge head carrying silver steel blades and a mint lubricating strip; shaving foam (state) white",
+   "motion": "shake"
+  },
+  "lotion_bottle": {
+   "hues": [
+    "pink",
+    "white",
+    "light_blue",
+    "green",
+    "yellow"
+   ],
+   "colours": "lotion pump bottle: a pink plastic bottle (main; colour variants light blue, green, yellow) with a screw collar in a deeper tone of the same hue, a white pump head, stem and nozzle, a cream-white label with a small green leaf sprig; cream-white lotion at the nozzle (state pressed)",
+   "motion": "shake"
+  },
+  "safety_pin": {
+   "hues": [
+    "silver",
+    "grey",
+    "blue",
+    "pink",
+    "yellow"
+   ],
+   "colours": "bent steel wire in silver grey with a coil at one end and a pressed steel clasp, a little darker, at the other; colour variants give the clasp a blue, pink or yellow cap (nappy pin)",
+   "motion": "shake"
+  },
+  "mop": {
+   "name": "mop",
+   "kind": "object",
+   "group": "objects",
+   "subgroup": "household",
+   "hues": [
+    "white",
+    "blue",
+    "brown",
+    "yellow",
+    "light_blue"
+   ],
+   "colours": "white cotton yarn strands (main), a blue clamp, a golden to brown wooden stick; wet: pale blue-tinged yarn in a light blue puddle",
+   "motion": "sway"
+  },
+  "paintbrush": {
+   "hues": [
+    "red",
+    "grey",
+    "brown",
+    "blue"
+   ],
+   "colours": "red lacquered handle (main), silver ferrule, brown bristles; paint on the bristles in state loaded (blue by default)",
+   "motion": "shake"
+  },
+  "baton": {
+   "name": "conductor's baton",
+   "kind": "object",
+   "group": "objects",
+   "subgroup": "music",
+   "hues": [
+    "white",
+    "brown"
+   ],
+   "colours": "thin white stick (main), tan cork bulb",
+   "motion": "shake"
+  },
+  "juggling_ball": {
+   "name": "juggling ball",
+   "kind": "object",
+   "group": "activities",
+   "subgroup": "game",
+   "hues": [
+    "red",
+    "white",
+    "blue",
+    "green",
+    "yellow",
+    "purple"
+   ],
+   "colours": "beanbag ball in one bright colour (red by default; blue, green, yellow, purple variants) with cream cloth panels",
+   "motion": "bounce"
+  },
+  "easel": {
+   "name": "easel",
+   "kind": "object",
+   "group": "objects",
+   "subgroup": "writing",
+   "drawn": "front",
+   "views": [
+    "front",
+    "three_quarter",
+    "side"
+   ],
+   "hues": [
+    "brown",
+    "orange",
+    "white",
+    "light_blue",
+    "green",
+    "yellow"
+   ],
+   "colours": "warm brown wooden frame (main), white canvas; the picture: light blue sky, yellow sun, green hills",
+   "motion": "none"
+  },
+  "watering_can": {
+   "name": "watering can",
+   "kind": "object",
+   "group": "objects",
+   "subgroup": "household",
+   "views": [
+    "side"
+   ],
+   "hues": [
+    "green",
+    "yellow",
+    "blue"
+   ],
+   "colours": "green enamelled can (main), yellow brass rose, blue water drops"
+  },
+  "piano": {
+   "name": "piano",
+   "kind": "object",
+   "group": "objects",
+   "subgroup": "musical-instrument",
+   "drawn": "front",
+   "views": [
+    "front",
+    "side"
+   ],
+   "hues": [
+    "brown",
+    "orange",
+    "white",
+    "black",
+    "yellow",
+    "blue"
+   ],
+   "colours": "warm brown polished wood (main), white and black keys, white sheet music, brass yellow pedals; blue notes while playing",
+   "motion": "ripple"
+  },
+  "piano_stool": {
+   "name": "piano stool",
+   "kind": "object",
+   "group": "objects",
+   "subgroup": "household",
+   "hues": [
+    "red",
+    "brown",
+    "grey"
+   ],
+   "colours": "red cushion (main), brown wooden column and feet, steel screw",
+   "motion": "none"
+  },
+  "cooking_pot": {
+   "name": "cooking pot",
+   "kind": "object",
+   "group": "food_drink",
+   "subgroup": "dishware",
+   "views": [
+    "side"
+   ],
+   "hues": [
+    "blue",
+    "grey",
+    "orange",
+    "red",
+    "green"
+   ],
+   "colours": "blue enamel pot (main) with a dark hollow, steel ladle; orange soup with red carrot and green herb bits, pale blue-grey steam"
+  },
+  "empty_nest": {
+   "hues": [
+    "brown",
+    "blue"
+   ],
+   "views": [
+    "side"
+   ],
+   "colours": "brown woven straw bowl (main), lighter golden-tan twigs, dark brown hollow, light blue eggs in state eggs",
+   "motion": "none"
+  },
+  "layer_cake": {
+   "name": "layer cake",
+   "kind": "food",
+   "group": "food_drink",
+   "subgroup": "food-sweet",
+   "views": [
+    "side"
+   ],
+   "hues": [
+    "brown",
+    "white",
+    "yellow",
+    "red",
+    "light_blue"
+   ],
+   "colours": "chocolate brown icing (main), cream top and drips, golden sponge layers with cream between, red cherries, pale blue plate"
+  },
+  "cafe_building": {
+   "name": "cafe",
+   "kind": "place",
+   "group": "travel_places",
+   "subgroup": "place-building",
+   "template": "object_rigid",
+   "drawn": "side",
+   "views": [
+    "side"
+   ],
+   "hues": [
+    "green",
+    "light_blue"
+   ],
+   "colours": "teal walls, cream trim, red and cream striped awning and parasol, a round brown board with a cream steaming cup, light blue window glass (warm yellow when lit) with cups on a brown counter, brown door, a cream table",
+   "interiors": [
+    "cafe"
+   ]
+  },
+  "restaurant_building": {
+   "name": "restaurant",
+   "kind": "place",
+   "group": "travel_places",
+   "subgroup": "place-building",
+   "template": "object_rigid",
+   "drawn": "side",
+   "views": [
+    "side"
+   ],
+   "hues": [
+    "red"
+   ],
+   "colours": "wine red walls and chimney, brown tiled roof, cream trim, a white plate sign with a red fork and knife, warm yellow window glass with orange curtains, brown double doors, a dark menu board in a brown stand, a green clipped bush",
+   "interiors": [
+    "restaurant"
+   ]
+  },
+  "library_building": {
+   "name": "library",
+   "kind": "place",
+   "group": "travel_places",
+   "subgroup": "place-building",
+   "template": "object_rigid",
+   "drawn": "side",
+   "views": [
+    "side"
+   ],
+   "hues": [
+    "brown",
+    "orange"
+   ],
+   "colours": "brown brick wings, cream columns, beam, steps and window frames, a blue roof edge, a big open cream book in a blue cover standing on the porch, tall arched light blue windows (warm yellow when lit) with red, gold and blue book spines, dark brown wooden doors",
+   "interiors": [
+    "library"
+   ]
+  },
+  "workshop_building": {
+   "name": "workshop",
+   "kind": "place",
+   "group": "travel_places",
+   "subgroup": "place-building",
+   "template": "object_rigid",
+   "drawn": "side",
+   "views": [
+    "side"
+   ],
+   "hues": [
+    "blue"
+   ],
+   "colours": "steel blue walls, grey roof and flue, a yellow cog with a cream spanner, cream trim, an orange roller door, dark grey inside with a brown workbench and cream tools (lit warm at night), light blue window glass (warm yellow when lit), a red oil drum",
+   "interiors": [
+    "workshop"
+   ]
+  },
+  "juggling_balls": {
+   "name": "juggling balls",
+   "kind": "object",
+   "group": "activities",
+   "subgroup": "game",
+   "hues": [
+    "red",
+    "blue",
+    "yellow",
+    "white"
+   ],
+   "colours": "three beanbag balls, red, blue and yellow, each with light cloth panels",
+   "motion": "none"
+  },
+  "hand_bell": {
+   "name": "hand bell",
+   "kind": "object",
+   "group": "objects",
+   "subgroup": "sound",
+   "hues": [
+    "yellow",
+    "brown",
+    "white"
+   ],
+   "colours": "golden bell (main) with a darker gold lip band and collar, a brown turned wooden handle, a bronze clapper; state ringing: cream ring lines either side",
+   "motion": "shake"
   }
  }
 }

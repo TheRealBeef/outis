@@ -341,6 +341,7 @@ def build(style: str) -> Rig:
     r = Rig("Bicycle", "vehicle", line={"colour": "$line", "width": LINE_W[style]}, colours=COLOURS[style])
     r.asset(style=style, **META)
     DRAW[style](r, J, P)
+    r.mark("seat", use="astride").mark("grip", use="hold")
     r.view("front", {"body": {"swap": "front"}, "wheel_1": {"swap": "front"}, "wheel_2": {"swap": "front"},
                      "crank": {"swap": "front"}, "stand": {"swap": "front"}})
     r.state("ride", {"stand": {"rotate": 0}})

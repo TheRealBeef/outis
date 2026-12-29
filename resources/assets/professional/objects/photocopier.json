@@ -1,0 +1,422 @@
+{
+ "name": "Photocopier",
+ "kind": "object",
+ "colours": {
+  "case": "#dfe3e6",
+  "dark": "#58616b",
+  "metal": "#a3acb5",
+  "plinth": "#565d66",
+  "paper": "#f7f8f8",
+  "screen": "#79b2d8",
+  "go": "#4a9a5e",
+  "ink": "#8b949d",
+  "line": "#343a41"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0.0,
+    0.0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -43.0,
+       -7
+      ],
+      [
+       43.0,
+       -7
+      ],
+      [
+       43.0,
+       0
+      ],
+      [
+       -43.0,
+       0
+      ]
+     ],
+     "fill": "$plinth",
+     "smooth": false
+    },
+    {
+     "shape": "rect",
+     "x": -47.0,
+     "y": -128,
+     "w": 94,
+     "h": 121,
+     "r": 1.88,
+     "fill": "$case.shade"
+    },
+    {
+     "shape": "rect",
+     "x": -44.5,
+     "y": -30.5,
+     "w": 89.0,
+     "h": 21.0,
+     "r": 0.42,
+     "fill": "$case"
+    },
+    {
+     "shape": "rect",
+     "x": -15.0,
+     "y": -21.7,
+     "w": 30,
+     "h": 3.4,
+     "r": 1.7,
+     "fill": "$dark"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -13.0,
+       -21.0
+      ],
+      [
+       2.0,
+       -21.0
+      ],
+      [
+       2.0,
+       -19.0
+      ],
+      [
+       -13.0,
+       -19.0
+      ]
+     ],
+     "fill": "$dark.light",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -44.5,
+     "y": -54.0,
+     "w": 89.0,
+     "h": 21.0,
+     "r": 0.42,
+     "fill": "$case"
+    },
+    {
+     "shape": "rect",
+     "x": -15.0,
+     "y": -45.2,
+     "w": 30,
+     "h": 3.4,
+     "r": 1.7,
+     "fill": "$dark"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -13.0,
+       -44.5
+      ],
+      [
+       2.0,
+       -44.5
+      ],
+      [
+       2.0,
+       -42.5
+      ],
+      [
+       -13.0,
+       -42.5
+      ]
+     ],
+     "fill": "$dark.light",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -44.5,
+     "y": -77.5,
+     "w": 89.0,
+     "h": 21.0,
+     "r": 0.42,
+     "fill": "$case"
+    },
+    {
+     "shape": "rect",
+     "x": -15.0,
+     "y": -68.7,
+     "w": 30,
+     "h": 3.4,
+     "r": 1.7,
+     "fill": "$dark"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -13.0,
+       -68.0
+      ],
+      [
+       2.0,
+       -68.0
+      ],
+      [
+       2.0,
+       -66.0
+      ],
+      [
+       -13.0,
+       -66.0
+      ]
+     ],
+     "fill": "$dark.light",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -44.5,
+     "y": -102.0,
+     "w": 89.0,
+     "h": 22.0,
+     "r": 0.44,
+     "fill": "$dark"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -24,
+       -92.0
+      ],
+      [
+       22,
+       -92.0
+      ],
+      [
+       27,
+       -78.0
+      ],
+      [
+       -29,
+       -78.0
+      ]
+     ],
+     "fill": "$paper",
+     "smooth": false,
+     "stroke_width": 1.4
+    },
+    {
+     "shape": "line",
+     "points": [
+      [
+       -18,
+       -88.0
+      ],
+      [
+       12,
+       -88.0
+      ]
+     ],
+     "stroke": "$ink",
+     "width": 2.0,
+     "smooth": true
+    },
+    {
+     "shape": "line",
+     "points": [
+      [
+       -20,
+       -83.5
+      ],
+      [
+       6,
+       -83.5
+      ]
+     ],
+     "stroke": "$ink",
+     "width": 2.0,
+     "smooth": true
+    },
+    {
+     "shape": "rect",
+     "x": -47.0,
+     "y": -128,
+     "w": 94,
+     "h": 23.5,
+     "r": 0.47,
+     "fill": "$case"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -47.0,
+       -128
+      ],
+      [
+       47.0,
+       -128
+      ],
+      [
+       41.0,
+       -138
+      ],
+      [
+       -41.0,
+       -138
+      ]
+     ],
+     "fill": "$case",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -39.0,
+       -136.5
+      ],
+      [
+       -14.100000000000001,
+       -136.5
+      ],
+      [
+       -15.979999999999997,
+       -133.5
+      ],
+      [
+       -38.0,
+       -133.5
+      ]
+     ],
+     "fill": "$case.light",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -42.0,
+     "y": -143,
+     "w": 76,
+     "h": 13,
+     "r": 0.26,
+     "fill": "$dark"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -39.0,
+       -141.5
+      ],
+      [
+       15.0,
+       -141.5
+      ],
+      [
+       15.0,
+       -139.5
+      ],
+      [
+       -39.0,
+       -139.5
+      ]
+     ],
+     "fill": "$dark.light",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": 17.0,
+     "y": -129,
+     "w": 46,
+     "h": 17,
+     "r": 0.34,
+     "fill": "$dark"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       22.0,
+       -125
+      ],
+      [
+       42.0,
+       -125
+      ],
+      [
+       42.0,
+       -116
+      ],
+      [
+       22.0,
+       -116
+      ]
+     ],
+     "fill": "$screen",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "circle",
+     "cx": 52.0,
+     "cy": -120.5,
+     "r": 3.4,
+     "fill": "$go",
+     "stroke": "none"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  }
+ ],
+ "units": 2,
+ "line": {
+  "colour": "$line",
+  "width": 2
+ },
+ "asset": {
+  "style": "professional",
+  "id": "photocopier",
+  "name": "photocopier",
+  "group": "objects",
+  "subgroup": "office",
+  "tags": [
+   "photocopier",
+   "copier",
+   "copy machine",
+   "printer",
+   "office",
+   "paper",
+   "scanner",
+   "fixture"
+  ],
+  "kind": "object",
+  "template": "object_rigid",
+  "size_cm": {
+   "h": 112,
+   "w": 78,
+   "d": 60
+  },
+  "drawn": "front",
+  "main": "case",
+  "tier": 2,
+  "aliases": [
+   "copier",
+   "copy machine",
+   "office printer"
+  ]
+ },
+ "views": {
+  "front": {}
+ },
+ "description": "Professional office photocopier seen front-on: a pale cabinet with paper drawers, a dark output slot with a printed sheet, a control panel and a lid on top. Room fixture: stands on the floor against the back wall."
+}

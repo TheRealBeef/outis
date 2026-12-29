@@ -81,7 +81,7 @@ fun ChatsPane(container: AppContainer) {
         val cur = IncognitoChats.current
         if (cur != null && cur != next) {
             listVm.purgeIncognito(cur)
-            IncognitoChats.remove(cur)
+            IncognitoChats.left(cur)
         }
     }
     fun open(id: String?) {
@@ -100,7 +100,7 @@ fun ChatsPane(container: AppContainer) {
                     snackbar.showSnackbar("No default model is set on the server. Pick one in the web app first.")
                     return@launch
                 }
-                val created = container.api.createSession(IncognitoChats.NAME, def)
+                val created = container.api.createSession(IncognitoChats.NAME, def, private = true)
                 leaveIncognito(created.id)
                 IncognitoChats.add(created.id)
                 openId = created.id
@@ -131,13 +131,13 @@ fun ChatsPane(container: AppContainer) {
                     if (dev.outis.app.feature.projects.ProjectEvents.touchesList(e.what)) {
                         kotlinx.coroutines.delay(dev.outis.app.feature.projects.ProjectEvents.DEBOUNCE_MS)
                         listVm.loadProjects()
-                        if (e.what == "chats" || e.what == "worker") listVm.refresh(quiet = true)
+                        if (e.what == "chats") listVm.refresh(quiet = true)
                     }
                 }
             }
             launch {
                 with(dev.outis.app.core.platform.events.LiveRefresh) {
-                    dev.outis.app.core.platform.events.LiveEvents.areas.filter { chatsSeen(it) }.coalesced().collect { listVm.refresh(quiet = true) }
+                    dev.outis.app.core.platform.events.LiveEvents.areas.filter { chatListChanged(it) }.coalesced().collect { listVm.refresh(quiet = true) }
                 }
             }
             var wasUp = dev.outis.app.core.platform.events.LiveEvents.streamUp
@@ -179,9 +179,10 @@ fun ChatsPane(container: AppContainer) {
         val r = sendReq ?: return@LaunchedEffect
         if (r.first == chat.sessionId) { ChatNav.sendOnOpen.value = null; chatVm.send(r.second) }
     }
-    val incognito = IncognitoChats.contains(chat.sessionId)
+    val privateChats by IncognitoChats.all.collectAsState()
+    val incognito = chat.sessionId in privateChats
     val title = when {
-        incognito -> "Nobody"
+        incognito && IncognitoChats.current == chat.sessionId -> "Nobody"
         else -> chat.title ?: listState.rows.firstOrNull { it.id == chat.sessionId }?.name ?: "New chat"
     }
     // Captures only remembered holders, so one instance; a new one would re-run every list row.
@@ -208,7 +209,11 @@ fun ChatsPane(container: AppContainer) {
                         title = title,
                         accentTitle = false,
                         icon = if (incognito) dev.outis.app.feature.chat.list.ChatListIcons.Nobody else null,
-                        subtitle = if (incognito) "Nobody mode: not saved, deleted when you leave" else null,
+                        subtitle = when {
+                            !incognito -> null
+                            IncognitoChats.current == chat.sessionId -> "Nobody mode: not saved, deleted when you leave"
+                            else -> "Nobody mode: messages are not saved"
+                        },
                         leading = if (showMenu) {
                             { OutisIconButton(OutisIcons.Menu, contentDescription = "Chats", onClick = { scope.launch { drawer.open() } }) }
                         } else null,
@@ -217,7 +222,8 @@ fun ChatsPane(container: AppContainer) {
                             OutisIconButton(OutisIcons.Plus, contentDescription = "New chat", onClick = actions.onNew)
                         },
                     )
-                    if (!incognito) dev.outis.app.feature.projects.ProjectStrip(container, chat.sessionId, refreshKey = chat.running)
+                    if (!incognito) dev.outis.app.feature.projects.ProjectStrip(container, chat.sessionId, refreshKey = chat.running,
+                        toast = { m -> scope.launch { snackbar.showSnackbar(m) } })
                   }
                 },
             ) { pad ->

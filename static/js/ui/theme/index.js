@@ -15,7 +15,7 @@ import { MAX_PRESETS, presetSlug, nameProblem, uniqueName, renamePreset, insertP
          themeFromEntry, exportBundle, planImport, newPresetId, withIds } from './presets.js';
 
 import { THEMES, DEFAULT_THEME, themeLabel, isKnownThemeName, hexToHSL, hslToHex,
-         deriveSyntaxColors, computeAdvancedDefaults, onAccentColor, isLightPalette, warnColor,
+         deriveSyntaxColors, computeAdvancedDefaults, onAccentColor, isLightPalette, warnColor, statusColors, STATUS_BASE,
          paletteContrastFailures } from './catalog.js';
 import { icon, iconSvg, ROUTE_ICONS } from '../widgets/icons.js';
 import { apiJson } from '../boot/http.js';
@@ -375,6 +375,8 @@ export function applyColors(colors) {
   if (colors.red) s.setProperty('--red', colors.red);
   s.setProperty('--on-accent', onAccentColor(colors));
   s.setProperty('--warn', warnColor(colors));
+  const status = statusColors(colors);
+  for (const k of Object.keys(STATUS_BASE)) { if (status) s.setProperty(k, status[k]); else s.removeProperty(k); }
   const scheme = isLightPalette(colors) ? 'light' : 'dark';
   s.colorScheme = scheme;
   document.documentElement.dataset.scheme = scheme;
@@ -532,6 +534,7 @@ export function applyStyle(style) {
   if (st.fontSize) root.style.fontSize = st.fontSize + 'px';
   else root.style.removeProperty('font-size');
   root.classList.toggle('motion-reduced', t.classes.includes('motion-reduced'));
+  _fxStillSoon();
   _look.style = st;
 }
 
@@ -828,7 +831,7 @@ function _fxStyle() {
   if (now - _fxVarsAt > FX_VARS_TTL_MS) { _fxVars.clear(); _fxCs = null; _fxVarsAt = now; }
   return _fxStyleObj;
 }
-function _fxInvalidate() { _fxVarsAt = -Infinity; }
+function _fxInvalidate() { _fxVarsAt = -Infinity; _fxStillSoon(); }
 
 function _getEffectSize() {
   const v = parseFloat(_fxStyle().getPropertyValue('--bg-effect-size'));
@@ -840,8 +843,47 @@ function _getEffectSpeed() {
   return isNaN(v) ? 1 : v;
 }
 
+// Reduced motion: effects run unseen for a few frames, then stay a still picture.
+const FX_STILL_FRAMES = 14;
+const FX_STILL_FRAMES_EMPTY_START = { synapse: 90, rain: 90 };
+const _fxReducedMq = window.matchMedia?.('(prefers-reduced-motion: reduce)');
+let _fxGen = 0;
+let _fxPattern = 'none';
+let _fxStill = null;
+let _fxStillQueued = false;
+let _fxWarming = false;
+
+function _fxReduced() {
+  return !!_fxReducedMq?.matches || document.documentElement.classList.contains('motion-reduced');
+}
+
+function _fxDrawStill() {
+  _fxStillQueued = false;
+  const draw = _fxStill;
+  if (!draw) return;
+  if (!_fxReduced()) { _fxStill = null; _fxFrame(draw); return; }
+  _fxWarming = true;
+  try {
+    let now = performance.now();
+    for (let n = FX_STILL_FRAMES_EMPTY_START[_fxPattern] || FX_STILL_FRAMES; n > 0; n--) draw(now += FX_HEAVY_FRAME_MS);
+  } finally { _fxWarming = false; }
+}
+
+/** Redraws the still picture (look, size or motion setting changed); no-op while effects move. */
+function _fxStillSoon() {
+  if (!_fxStill || _fxStillQueued) return;
+  _fxStillQueued = true;
+  requestAnimationFrame(_fxDrawStill);
+}
+window.addEventListener('resize', _fxStillSoon);
+_fxReducedMq?.addEventListener?.('change', _fxStillSoon);
+
 /** Next frame of a background effect, at 60 a second on any display. */
 function _fxFrame(draw) {
+  if (_fxWarming) return;
+  draw._gen ??= _fxGen;
+  if (draw._gen !== _fxGen) return;
+  if (_fxReduced()) { _fxStill = draw; _fxStillSoon(); return; }
   const step = (now) => {
     const due = draw._due || 0;
     if (now < due - 1) { requestAnimationFrame(step); return; }
@@ -858,6 +900,11 @@ export function applyBgPattern(pattern) {
   document.body.classList.remove(..._BG_CLASSES);
   document.querySelectorAll('#synapse-canvas, #rain-canvas, #constellations-canvas, #perlin-flow-canvas, #petals-canvas, #sparkles-canvas, #embers-canvas, #starfield-depth-canvas, #ascii-fireflies-background').forEach(c => c.remove());
   if (p !== 'none') document.body.classList.add('bg-pattern-' + p);
+  _fxGen++;
+  _fxPattern = p;
+  const still = _fxStill;
+  _fxStill = null;
+  still?.(performance.now());
   if (_CANVAS_PATTERNS[p]) _CANVAS_PATTERNS[p]();
   const hide = _STATIC_PATTERNS.has(p);
   const ig = document.getElementById('theme-bg-intensity-group');
@@ -871,6 +918,7 @@ export function applyBgPattern(pattern) {
 window.addEventListener('memory-visual-state', (event) => {
   const enabled = event && event.detail && event.detail.enabled !== false;
   document.body.classList.toggle('memory-disabled', !enabled);
+  _fxStillSoon();
   if (!enabled) return;
   const synapseActive = document.body.classList.contains('bg-pattern-synapse');
   if (synapseActive && !document.getElementById('synapse-canvas')) applyBgPattern('synapse');

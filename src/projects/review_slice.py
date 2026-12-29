@@ -1,10 +1,10 @@
-"""Wiki review slice = a project lead run.
+"""Wiki review slice = a guided run (``guided``).
 
 "Review this..." on a folder, tag, MOC, entity page, project, search, picked pages or the due pages of an
-area makes a "Review: <slice>" project (kind ``wiki_review``, the slice saved on the row) and hands off to a
-lead with the fixed goal template. One project per slice; several slices may run at once. The same slice
+area makes a "Review: <slice>" project (kind ``wiki_review``, the slice saved on the row) and starts a
+chat with the fixed goal template. One project per slice; several slices may run at once. The same slice
 again opens its project while the run works, continues an ended one, or starts a new run after a done one.
-The lead scopes (slice pack, read-only research workers), writes the slice brief and waits for Start.
+The agent scopes (slice pack, read-only helpers), writes the plan with the slice brief and waits for Start.
 List reviews (``review_lists``: memories, entities, rules, skills) use the same path with their own kind.
 A list the user walks alone (projects) starts at its first item: no run, no model; ``review_ahead`` makes the run
 once there is something to ask.
@@ -51,15 +51,15 @@ def find(owner: Any, sl: Dict[str, Any]) -> Optional[Dict[str, Any]]:
 
 
 def active_paths(owner: Any) -> set:
-    """Pages of every slice a lead is reviewing now: other askers (item questions) leave them to the walk."""
-    from core.database import LeadRun, Project
-    from src.projects import store as projects
+    """Pages of every slice under review now: other askers (item questions) leave them to the walk."""
+    from core.database import Project
+    from src.projects import guided, store as projects
     from src.vault import review as vault_review
     db = projects._db()
     try:
         rows = (projects._query(db, projects._owner(owner))
-                .join(LeadRun, LeadRun.project_id == Project.id)
-                .filter(Project.kind == C.PROJECT_KIND_WIKI_REVIEW, LeadRun.status == "active").all())
+                .filter(Project.kind == C.PROJECT_KIND_WIKI_REVIEW, Project.status == projects.ACTIVE).all())
+        rows = [r for r in rows if (guided._facts(db, r) or {}).get("status") == guided.ACTIVE]
         slices = []
         for row in rows:
             try:
@@ -90,7 +90,7 @@ def goal(sl: Dict[str, Any]) -> str:
 def _create(owner: Any, sl: Dict[str, Any]) -> str:
     from src.projects import review_lists, store as projects
     name = (C.WIKI_REVIEW_PROJECT_PREFIX + str(sl.get("name") or ""))[:120]
-    goals = goal(sl) + "\n\nDone when: " + review_lists.done_when(sl)
+    goals = "{}\n\nDone when: {}".format(*review_lists.shown(sl))
     return projects.create(owner or None, name, goals=goals, kind=review_lists.project_kind(review_lists.list_of(sl)),
                            slice=sl)["id"]
 
@@ -101,7 +101,7 @@ def _drop(owner: Any, pid: str) -> None:
         projects.trash_project(owner or None, pid)
         projects.trash_purge(owner or None, pid)
     except Exception:
-        logger.warning("Review project %s not removed after a failed hand-off", pid, exc_info=True)
+        logger.warning("Review project %s not removed after a failed start", pid, exc_info=True)
 
 
 def slice_for_project(owner: Any, pid: Optional[str]) -> Optional[Dict[str, Any]]:
@@ -125,7 +125,7 @@ def slice_for_project(owner: Any, pid: Optional[str]) -> Optional[Dict[str, Any]
 
 
 def slice_for_chat(owner: Any, session_id: Optional[str]) -> Optional[Dict[str, Any]]:
-    """Slice of the review project this chat belongs to (lead or worker), or None."""
+    """Slice of the review project this chat belongs to, or None."""
     from src.projects import store as projects
     if not session_id:
         return None
@@ -136,11 +136,10 @@ def slice_for_chat(owner: Any, session_id: Optional[str]) -> Optional[Dict[str, 
 
 
 async def _walk_alone(owner: Any, pid: str, sl: Dict[str, Any], run: Optional[Dict[str, Any]]) -> str:
-    from src.agent import lead
-    from src.projects import review_ahead, review_walk
+    from src.projects import guided, review_ahead, review_walk
     was = await asyncio.to_thread(review_walk.load, owner, pid)
-    if run is not None and run["status"] == "active" and (run.get("control") or {}).get("state") == "paused":
-        await asyncio.to_thread(lead.resume, owner, run["id"])
+    if run is not None and run["status"] == guided.ACTIVE and guided.paused(run):
+        await asyncio.to_thread(guided.resume, owner, pid)
     await asyncio.to_thread(review_walk.new_pass, owner, pid)
     await asyncio.to_thread(review_walk.start, owner, pid, sl)
     review_ahead.kick(owner, pid, retry=True)
@@ -149,8 +148,7 @@ async def _walk_alone(owner: Any, pid: str, sl: Dict[str, Any], run: Optional[Di
 
 async def start(owner: Any, raw: Any) -> Dict[str, Any]:
     """Make or reopen the slice's review project. -> ``{project_id, action, slice}``."""
-    from src.agent import lead
-    from src.projects import store as projects
+    from src.projects import guided, store as projects
     from src.projects import review_lists, review_walk
     from src.vault import review as vault_review
     sl = review_lists.clean_slice(raw)
@@ -166,20 +164,16 @@ async def start(owner: Any, raw: Any) -> Dict[str, Any]:
         pid = found["id"]
         if found["status"] == projects.ARCHIVED:
             await asyncio.to_thread(projects.restore, owner or None, pid)
-    run = await asyncio.to_thread(lead.latest_for_project, owner, pid)
+    run = await asyncio.to_thread(guided.latest, owner, pid)
     if review_lists.self_walk(review_lists.list_of(sl)):
         return {"project_id": pid, "action": await _walk_alone(owner, pid, sl, run), "slice": sl, "pages": len(pages),
                 "tab": "review"}
     try:
-        if run is not None and run["status"] == "active" and (run.get("control") or {}).get("state") == "paused":
-            await asyncio.to_thread(lead.resume, owner, run["id"])
-            action = "resumed"
-        elif run is not None and run["status"] == "active":
-            action = "opened"
-        else:
+        action = await asyncio.to_thread(guided.go_on, owner, pid, run)
+        if not action:
             if run is not None:
                 await asyncio.to_thread(review_walk.new_pass, owner, pid)
-            await lead.hand_off(owner, pid, goal=goal(sl), done_when=review_lists.done_when(sl))
+            await guided.begin(owner, pid, goal=goal(sl), done_when=review_lists.done_when(sl))
             action = "started"
     except BaseException:
         if made:

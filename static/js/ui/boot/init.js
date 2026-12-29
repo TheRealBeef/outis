@@ -22,7 +22,7 @@ function syncComposerModelPicker(msgInput) {
 
 function clearFreshComposerRestore() {
   const msgInput = document.getElementById('message');
-  if (!msgInput) return;
+  if (!msgInput || msgInput.dataset.drafts) return;  // chat/drafts.js fills it
   markComposerUserEdited();
   const hash = window.location.hash || '';
   const isEntityHash = /^#(?:document|note|image|email|event|automation|skill|research)-/.test(hash)
@@ -68,7 +68,7 @@ window.__outisUserChecked = (async () => {
         });
       };
       hideOn('#overflow-doc-btn', privs.can_use_documents);
-      hideOn('#research-toggle-btn', privs.can_use_research);
+      import('../../agent/chatType.js').then(m => m.setResearchAllowed(privs.can_use_research)).catch(() => {});
       setPrivileges(privs);
       // No agent privilege = chat mode (server refuses agent turns).
       if (privs.can_use_agent === false) {

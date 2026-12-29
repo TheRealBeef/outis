@@ -86,8 +86,8 @@ async function _apply() {
       if (!dropped && !(await _missingOnScreen(sid))) return;
       if (sm.getCurrentSessionId?.() !== sid || _owns(sid)) return;
     }
-    await sm.reloadOpenChat?.(sid);
-    _sig = _signature(sid);
+    const done = await sm.reloadOpenChat?.(sid);
+    _sig = done === false && sm.getCurrentSessionId?.() === sid ? before : _signature(sid);
   } finally {
     _running = false;
     if (_again) { _again = false; _schedule(); }

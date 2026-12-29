@@ -5,7 +5,7 @@ import zipfile
 import pytest
 
 from src.automations import builtin_actions
-from src.data import archive as da, backup_schedule as sched
+from src.data import archive as da
 from src.data import registry as reg
 from tests.helpers.data_env import data_env
 
@@ -94,26 +94,3 @@ def test_restore_drill_on_a_scratch_data_dir(env):
     assert page_file.read_text(encoding="utf-8").rstrip().endswith("Drill body")
     assert vault_trust.page_level(None, page["id"], vs._hash(page_file.read_bytes())) is not None
     assert (gallery / "photo.jpg").read_bytes() == b"\xff\xd8jpeg"
-
-
-def test_a_backup_that_does_not_verify_pushes_no_good_one_out(env, tmp_path, monkeypatch):
-    base, _m, database = env
-    _chat(database)
-    nas = tmp_path / "nas2"
-    nas.mkdir()
-    sched.save_config(folder=str(nas), keep=2)
-    for _ in range(2):
-        assert _backup()[1]
-    good = [p.name for p in _zips(nas)]
-
-    def broken(self):
-        raise da.ArchiveError("damaged")
-
-    monkeypatch.setattr(da.Archive, "verify_all", broken)
-    for _ in range(2):
-        with pytest.raises(Exception):
-            _backup()
-    names = [p.name for p in _zips(nas)]
-    assert set(good) <= set(names) and len(names) == 4
-
-

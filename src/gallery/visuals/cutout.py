@@ -19,6 +19,7 @@ One spec, four depths (the level is read from what a call uses; route memory kee
 """
 from __future__ import annotations
 
+import bisect
 import copy
 import hashlib
 import math
@@ -62,7 +63,8 @@ _BEAT_KEYS = {"who", "do", "to", "from", "start", "wait", "length", "speed", "ti
               "temporary",
               "caption",
               "hand", "then", "what",
-              "with", "repeats", "pace", "grip", "release", "meet"}
+              "with", "repeats", "pace", "grip", "release", "meet", "tip", "tilt", "plays"}
+_AIM_KEYS = ("with", "repeats", "pace", "grip", "release", "meet", "tip", "tilt", "plays")
 _FX_KEYS = ("jump", "land", "bounce", "settle")
 _BEAT_ALIASES = {"duration": "length", "delay": "wait", "action": "do", "motion": "do", "character": "who",
                  "target": "to", "destination": "to", "at": "from", "clip": "do"}
@@ -397,6 +399,14 @@ class Lib:
 
 # ── timeline ──────────────────────────────────────────────────────────────
 
+def _feet_together(clip: Dict[str, Any]) -> bool:
+    """A gait of leaps: both feet land and leave as one (most of one's contact is the other's)."""
+    c = clip.get("contacts") or {}
+    a, b = c.get("foot_l") or (), c.get("foot_r") or ()
+    both = sum(max(0.0, min(p[1], q[1]) - max(p[0], q[0])) for p in a for q in b)
+    return both > 0.5 * max(1e-6, sum(p[1] - p[0] for p in a), sum(q[1] - q[0] for q in b))
+
+
 class Seg:
     """One beat on a character's timeline."""
 
@@ -459,8 +469,7 @@ class Seg:
             return n + M.advance(self.clip, q - n, self.env)
 
         def Q(share: float) -> float:
-            done = self._depth_done(share) if getattr(self, "depth", None) else share * L
-            return self.phase0 + done / stride
+            return self.phase0 + self._done(share) / stride
         d0 = D(self.phase0)
         total = D(Q(1.0)) - d0
         if total <= _C.CUTOUT_ADVANCE_MIN_SHARE * (Q(1.0) - self.phase0):
@@ -482,12 +491,73 @@ class Seg:
                 return 1.0 if q >= rep - 1e-9 else q - math.floor(q)
             return self.u(t) if t <= self.t1 else 1.0
         if self.moves and self.travel_px > 0:
-            done = self.dist_u(min(t, self.t1)) * self.path_len()
-            if getattr(self, "depth", None):
-                done = self._depth_done(self.dist_u(min(t, self.t1)))
-            extra = max(0.0, t - self.t1) * self.env.get("speed", 1.0) / self.clip["length"]
+            done = self._done(self.dist_u(min(t, self.t1)))
+            # blending out: the legs walk on; a hop has landed (no next leap)
+            extra = 0.0 if _feet_together(self.clip) else \
+                max(0.0, t - self.t1) * self.env.get("speed", 1.0) / self.clip["length"]
             return self.phase0 + done / self.stride() + extra
+        if (self.t1 - self.t0) * self.rate < 1.0 - 1e-6 and _feet_together(self.clip):
+            return self.phase0  # no time for one whole leap: stays down
         return self.phase0 + (t - self.t0) * self.rate
+
+    def _done(self, s: float) -> float:
+        """Way done by share ``s`` as the strides count it: ground covered (_ground_table), else px."""
+        rows = self._ground_table()
+        if rows is None:
+            return self._depth_done(s) if getattr(self, "depth", None) else s * self.path_len()
+        i = max(1, min(len(rows) - 1, bisect.bisect_left(rows, (s,))))
+        (s0, d0), (s1, d1) = rows[i - 1], rows[i]
+        return d0 + (d1 - d0) * max(0.0, min(1.0, (s - s0) / max(1e-9, s1 - s0)))
+
+    def in_depth(self) -> bool:
+        """A gait on the ground whose way goes up or down the picture."""
+        if not (self.moves and self.clip and self.clip["kind"] == "cycle" and self.clip.get("contacts")
+                and self.travel_px > 0) or any(a <= 0.0 and b >= 1.0 for a, b in self.clip.get("air") or ()):
+            return False
+        ys = [p[1] for p in self.path] if self.path else [self.y0, self.y1]
+        return max(ys) - min(ys) > 0.5
+
+    def ground_len(self) -> float:
+        """Px of ground the way covers: up the picture the floor is seen at a slant (CUTOUT_FLOOR_SLANT)."""
+        if not self.in_depth():
+            return self.path_len()
+        pts = self.path or [(self.x0, self.y0), (self.x1, self.y1)]
+        return sum(math.hypot(b[0] - a[0], (b[1] - a[1]) / _C.CUTOUT_FLOOR_SLANT) for a, b in zip(pts, pts[1:]))
+
+    def _ground_table(self) -> Optional[List[Tuple[float, float]]]:
+        """[(share of the way, ground covered in px of the start size)] of a way in depth, else None."""
+        key = (self.x0, self.y0, self.x1, self.y1, id(self.path), getattr(self, "depth", None) is not None)
+        got = getattr(self, "_ground_rows", None)
+        if got is None or got[0] != key:
+            rows, L = None, self.path_len()
+            if self.in_depth() and L > 0:
+                rows, way, done = [(0.0, 0.0)], 0.0, 0.0
+                pts, n = self.path or [(self.x0, self.y0), (self.x1, self.y1)], _C.CUTOUT_DEPTH_STEPS
+                for a, b in zip(pts, pts[1:]):
+                    far = math.dist(a, b)
+                    if far < 1e-6:
+                        continue
+                    ground = math.hypot(b[0] - a[0], (b[1] - a[1]) / _C.CUTOUT_FLOOR_SLANT)
+                    for i in range(n):
+                        done += ground / n / self.drawn_size(a[1] + (b[1] - a[1]) * (i + 0.5) / n)
+                        rows.append(((way + far * (i + 1) / n) / L, done))
+                    way += far
+            got = self._ground_rows = (key, rows)
+        return got[1]
+
+    def floor_dir(self, t: float) -> Optional[Tuple[float, float]]:
+        """Where a px of the side-on step goes on a way in depth: (px across, px down the picture per px ahead in
+        the drawing); None on a level way."""
+        if not self.in_depth():
+            return None
+        w = _C.CUTOUT_FLOOR_TURN_SECONDS
+        (xa, ya), (xb, yb) = (self.pos_at_share(self.dist_u(max(self.t0, min(self.t1, t + d)))) for d in (-w, w))
+        dx, dy = xb - xa, yb - ya
+        ground = math.hypot(dx, dy / _C.CUTOUT_FLOOR_SLANT)
+        if ground < 1e-6:
+            return 1.0, 0.0
+        ahead = self.facing if abs(dx) < 0.05 * ground else math.copysign(1, dx)
+        return abs(dx) / ground, ahead * dy / ground
 
     def _depth_done(self, s: float) -> float:
         """The way done by share ``s`` in strides of the character's start size: each bit of ground divided by the
@@ -588,13 +658,92 @@ class Char:
             x, y = x + (px - sx) * k, y + (py - sy) * k
         return x, y
 
+    def carrier_at(self, t: float) -> Optional[Tuple[Dict[str, Any], "Char"]]:
+        """(attach event, carrier) it is on at t, up to the moment it is gripped off it; None: on its own place, or
+        gripped / thrown in the call."""
+        cast = getattr(self, "cast", None) or {}
+        for e in self.attach_events:
+            if e["t0"] <= t + 1e-9 and t <= e["t1"] + 1e-6 and e["to"] in cast \
+                    and not any(e.get(k) for k in ("keep", "flight", "slide")):
+                return e, cast[e["to"]]
+        return None
+
+    def rest_at(self, t: float, depth: int = 0) -> Tuple[float, float]:
+        """pos_at, or for a thing carried at t its place on the carrier at rest (on a table: raised)."""
+        on = self.carrier_at(t) if self.attach_events and depth <= _C.ATTACH_MAX_DEPTH else None
+        if on is None:
+            return self.pos_at(t)
+        e, by = on
+        x, y = _attach_rest_point(by, e, t, depth + 1)
+        ox, oy = _self_off(self, e, t, 0.0, 1.0)
+        return x - ox, y - oy
+
+    def stands_on(self, t: float) -> "Char":
+        """Whose ground it is over at t: itself, or the last carrier under it."""
+        who = self
+        for _ in range(_C.ATTACH_MAX_DEPTH):
+            on = who.carrier_at(t) if who.attach_events else None
+            if on is None:
+                break
+            who = on[1]
+        return who
+
     def facing_at(self, t: float) -> int:
+        if self.attach_events:
+            held = self._held_facing(t)
+            if held is not None:
+                return held
         f = self.facing
         live = [s for s in self.segs if not s.additive and not s.idle
                 and getattr(s, "face_from", s.t0) <= t + 1e-9]
         if live:
             f = max(enumerate(live), key=lambda p: (getattr(p[1], "face_from", p[1].t0), p[0]))[1].facing
         return f
+
+    def _holds(self, t1: float) -> List[Tuple[Dict[str, Any], "Char"]]:
+        """[(attach event begun by t1, holder)] of a thing that turns with its holder (AT.turns_with)."""
+        from src.gallery.visuals import attach as AT
+        cast = getattr(self, "cast", None) or {}
+        return [(e, cast[e["to"]]) for e in self.attach_events if e["t0"] <= t1 + 1e-9 and e["to"] in cast
+                and AT.turns_with(AT.find_part(cast[e["to"]].rig, e.get("part") or ""), e)]
+
+    def _held_facing(self, t: float) -> Optional[int]:
+        """The way a thing in a hand / mouth faces at t: its holder's way when it starts out held; gripped, handed
+        over or caught: as it stood, mirrored whenever the holder turns round; let go: as it was. A facing the call
+        gave it while held stays. None: never held by t."""
+        holds = self._holds(t)
+        if not holds or getattr(self, "_facing_busy", False):  # a loop of holders is refused later
+            return None
+        own = sorted((getattr(s, "face_from", s.t0), s.facing) for s in self.segs
+                     if not s.additive and not s.idle and getattr(s, "faces", True))
+        own = [(a, f) for a, f in own if a <= t + 1e-9]
+        f, given, done = self.facing, getattr(self, "facing_given", False), -1.0
+        self._facing_busy = True
+        try:
+            for e, by in holds:
+                before = [x for a, x in own if done < a <= e["t0"] + 1e-9]
+                if before:
+                    f, given = before[-1], True
+                done = t if t < e["t1"] else e["t1"] - 1e-6
+                inside = [x for a, x in own if e["t0"] + 1e-9 < a <= done]
+                if inside:
+                    f, given = inside[-1], True
+                elif e.get("keep") or e.get("handed"):
+                    f *= by.facing_at(e["t0"] - 1e-6) * by.facing_at(done)
+                elif not given:
+                    f = by.facing_at(done)
+        finally:
+            self._facing_busy = False
+        after = [x for a, x in own if a > done]
+        return after[-1] if after else f
+
+    def turn_spans(self) -> List[Tuple[float, float, "Char"]]:
+        """[(from, to, whose)] of the squash turns it is drawn in: its own, and its holder's while held."""
+        out = [(*s.turn, self) for s in self.segs if getattr(s, "turn", None)]
+        for e, by in self._holds(math.inf) if self.attach_events else ():
+            out += [(a, b, by) for a, b in (s.turn for s in by.segs if getattr(s, "turn", None))
+                    if e["t0"] - 1e-6 <= a and b <= e["t1"] + 1e-6]
+        return out
 
 
 class _V:
@@ -652,6 +801,15 @@ class Stage:
         self.perspective = _C.CUTOUT_PERSPECTIVE_DEFAULT
 
 
+def _goal_y(me: Optional[Char], target: Char, t: float, own: float, up: bool = False) -> float:
+    """The ground line a beat to ``target`` ends on: the target's (someone further back is met there), but a thing
+    raised above the walker's own line is reached for from there (``up``: it goes up to it, a flight)."""
+    root = target.stands_on(t)
+    y = root.pos_at(t)[1]
+    flat = getattr(getattr(root, "depth_stage", None), "perspective", 0.0) <= 0.0
+    return own if y < own and flat and not up and me is not None and not alive_kind(root) else y
+
+
 def _place_x(v: _V, where: str, raw: Any, stage: Stage, chars: Dict[str, Char], me: Optional[Char],
              t: float) -> Optional[Tuple[float, float, Optional[Char]]]:
     """(x, y, target character or None) of a place word / number / "NN%" / [x, y] or [x, y, z] / character id."""
@@ -700,8 +858,7 @@ def _place_x(v: _V, where: str, raw: Any, stage: Stage, chars: Dict[str, Char], 
         pad = (me.body * 0.8 if me else 150 * stage.unit)
         return (-pad if k == "offscreen_left" else stage.W + pad), ground, None
     if k in chars and (me is None or chars[k] is not me):
-        x, y = chars[k].pos_at(t)
-        return x, y, chars[k]
+        return chars[k].rest_at(t)[0], _goal_y(me, chars[k], t, ground), chars[k]
     opts = list(_PLACE_WORDS) + [c for c in chars if not me or chars[c] is not me]
     v.err(where, f"a place: one of {', '.join(opts)} (or x: px, \"NN%\" of the width; [x, y] / [x, y, z] at L2)"
           + _close(k, opts))
@@ -768,6 +925,23 @@ def _pair_wear(raw: List[Any], lib: Lib, cast_style: Any) -> List[Any]:
     return out
 
 
+def _worn_view(cl: Dict[str, Any], rig: Dict[str, Any], raw: List[Any], lib: Lib, cast_style: Any) -> str:
+    """The view a worn thing takes from its wearer (none given for it, and it has a drawing for that one)."""
+    att = cl.get("attach")
+    first = att[0] if isinstance(att, list) and att else att
+    to = _snake((first.get("to") if isinstance(first, dict) else first) or "")
+    if not to or cl.get("view") not in (None, "") or not (rig.get("asset") or {}).get("wear"):
+        return ""
+    for c in raw:
+        w = {"rig": c, "id": c} if isinstance(c, str) else {_snake(k): x for k, x in c.items()} if isinstance(c, dict) else {}
+        if _snake(w.get("id") or (w.get("rig") if isinstance(w.get("rig"), str) else "") or "") == to:
+            view = _snake(w.get("view"))
+            own = lib.rig(w.get("rig") or w.get("id"), w.get("style") or cast_style)[0] or {}
+            view = view or own.get("_view") or ""
+            return view if view in (rig.get("views") or {}) and view != (rig.get("asset") or {}).get("drawn") else ""
+    return ""
+
+
 def _cast(v: _V, low: Dict[str, Any], lib: Lib, stage: Stage, auto: bool = False) -> Dict[str, Char]:
     chars: Dict[str, Char] = {}
     raw = low.get("characters")
@@ -812,6 +986,9 @@ def _cast(v: _V, low: Dict[str, Any], lib: Lib, stage: Stage, auto: bool = False
         if rig is None:
             v.refused.add(_snake(cl.get("id") or (rig_raw if isinstance(rig_raw, str) else "")))
             continue
+        seen = _worn_view(cl, rig, raw, lib, cast_style)
+        if seen:
+            cl["view"] = seen
         if any(cl.get(k) not in (None, "", {}) for k in ("variant", "view", "state")):
             from src.gallery.visuals import assets as AS
             rig, a_errs, a_notes = AS.prepare(rig, cl, where)
@@ -820,6 +997,8 @@ def _cast(v: _V, low: Dict[str, Any], lib: Lib, stage: Stage, auto: bool = False
             v.notes.extend(n for n in a_notes if n not in v.notes)
         from src.gallery.visuals import rig_render as RR
         rig = RR.colour_edges(rig)
+        from src.gallery.visuals import face_rig as FR
+        rig = FR.with_tongue(rig)
         cid = _snake(cl.get("id") or (rig_raw if isinstance(rig_raw, str) else rig.get("name")) or f"c{i}")
         if cid in chars:
             cid = f"{cid}_{i}"
@@ -966,11 +1145,17 @@ def _cast(v: _V, low: Dict[str, Any], lib: Lib, stage: Stage, auto: bool = False
             for e in evs:
                 _attach_part_check(v, e, chars)
             ch.attach_events = evs
+            if evs and not ch.facing_given and evs[0]["to"] in chars and alive_kind(ch):
+                on = AT.find_part(chars[evs[0]["to"]].rig, evs[0]["part"])
+                if on is not None and on.get("use") in ("sit", "astride", "stand"):
+                    ch.facing = _seat_facing(chars[evs[0]["to"]], on, 0.0)
             if evs and evs[0].get("z") is not None and ch.z is None:
                 ch.z = evs[0]["z"]
             if evs and evs[0].get("behind") and not getattr(ch, "place", None):
                 ch.place = {"below": evs[0]["to"]}
                 ch.behind_wearer = True
+    for ch in chars.values():
+        ch.cast = chars
     _perspective(chars, stage)
     _attach_fit(v, chars)
     return chars
@@ -1524,13 +1709,39 @@ def _give_stand_gap(ch: Char, nxt: Optional[Dict[str, Any]], chars: Dict[str, Ch
     """The next beat a give of what ``ch`` holds (not hand to hand): its gap (aim.held_gap), so the walk stands
     that much further back; else 0."""
     from src.gallery.visuals import aim as _AIM
-    if not nxt or _snake(nxt.get("do")) != "give" or _snake(nxt.get("what")) not in chars:
+    if not nxt or nxt.get("tip") or _snake(nxt.get("do")) != "give" or _snake(nxt.get("what")) not in chars:
         return 0.0
     to = nxt.get("to")
     if isinstance(to, dict) and "hand" in str(to.get("part") or "") and _AIM.arms(ch.rig):
         return 0.0
     return _AIM.held_gap(ch, chars[_snake(nxt.get("what"))], t, _snake(nxt.get("with") or ""),
                          _snake(nxt.get("hand") or "near"))
+
+
+def _free_hands(raw: List[Any], chars: Dict[str, Char]) -> None:
+    """A body whose drawing holds something (a staff, a club) and whose near hand gets work here (a reach, a held
+    thing, a clip that puts it somewhere) holds that in the far hand from the start."""
+    from src.gallery.visuals import aim as _AIM
+    from src.gallery.visuals import attach as AT
+    full = {cid for cid, ch in chars.items() if _is_body(ch) and AT.in_hand(ch.rig, "near")}
+    works = set()
+    for b in raw if full else ():
+        if isinstance(b, dict) and isinstance(b.get("do"), str) and _snake(b["do"]) in _C.CUTOUT_AIM_CLIPS \
+                and _snake(b.get("hand") or "near") != "far" and _snake(b.get("with") or "hand") == "hand":
+            works.add(_snake(b.get("who")))
+        elif isinstance(b, dict):
+            clip = b["do"] if isinstance(b.get("do"), dict) else M.builtin(b.get("do")) if isinstance(b.get("do"), str) \
+                else None
+            sets = [(clip or {}).get("channels")] + list(((clip or {}).get("by_kind") or {}).values())
+            if any(isinstance(s, dict) and isinstance(s.get("hand_r"), dict)
+                   and {"to", "ahead", "up"} & set(s["hand_r"]) for s in sets):
+                works.add(_snake(b.get("who")))
+    for cid in full:
+        ch = chars[cid]
+        near = {x for c in _AIM.arms(ch.rig, "near") for x in c}
+        if cid in works or any(e.get("to") == cid and e.get("part") in near for c in chars.values()
+                               for e in c.attach_events):
+            ch.rig = AT.near_hand_free(ch.rig) or ch.rig
 
 
 def _beats(v: _V, low: Dict[str, Any], lib: Lib, chars: Dict[str, Char], stage: Stage) -> None:
@@ -1541,12 +1752,14 @@ def _beats(v: _V, low: Dict[str, Any], lib: Lib, chars: Dict[str, Char], stage: 
     from src.gallery.visuals import verbs as _VB
     raw = _VB.expand(v, raw, chars)
     low["beats"] = raw
+    _free_hands(raw, chars)
     prev: Optional[Seg] = None
     step: List[Seg] = []
     for i in _solve_order(raw):
         b = raw[i]
         where = f"beats[{i}]"
-        if isinstance(b, dict) and "_verb_where" in b:
+        in_verb = isinstance(b, dict) and "_verb_where" in b
+        if in_verb:
             where = b["_verb_where"]
             b = {k: x for k, x in b.items() if k != "_verb_where"}
         if not isinstance(b, dict):
@@ -1574,6 +1787,14 @@ def _beats(v: _V, low: Dict[str, Any], lib: Lib, chars: Dict[str, Char], stage: 
         if do in (None, ""):
             v.err(where + ".do", "a motion: " + ", ".join(lib.motion_names()) + ", pose")
             continue
+        seat = _seat_of(ch, bl, chars) if in_verb else None
+        if seat is not None and seat[1].get("use") == "stand" and isinstance(do, dict):
+            do = _upright_clip(do)
+            for k in ("to", "attach"):
+                if isinstance(bl.get(k), dict):
+                    bl[k] = {**bl[k], "point": "top", **({"self": "ground"} if k == "attach" else {})}
+        elif seat is not None and seat[1].get("use") == "sit" and isinstance(bl.get("attach"), dict):
+            bl["attach"] = {**bl["attach"], "point": "top"}
         is_state = False
         if isinstance(do, str) and _snake(do) == "pose" or (do is None and (bl.get("pose") or bl.get("keys"))):
             clip = _pose_clip(v, where, bl.get("pose"), bl.get("keys"), ch)
@@ -1590,11 +1811,18 @@ def _beats(v: _V, low: Dict[str, Any], lib: Lib, chars: Dict[str, Char], stage: 
         if clip is None:
             continue
         if not M.suits(clip, ch.rig):
-            v.notes.append(f"{clip['name']} is made for {'/'.join(clip['for'])} rigs; {ch.id} "
+            out = M.left_out(clip, ch.rig)
+            verb = _VB.find(clip["name"]) if out else None
+            v.notes.append(f"{clip['name']} is not made for {out} bodies; {ch.id} ({_noun(ch)}) is one: it plays, but "
+                           "may look wrong" + (_VB.instead(verb, ch.rig) if verb else " (pick another motion)")
+                           if out else
+                           f"{clip['name']} is made for {'/'.join(clip['for'])} rigs; {ch.id} "
                            f"({_noun(ch)}) is drawn as a {ch.rig['kind']} rig.")
         _suits_note(v, where, ch, clip.get("name"))
         mp = bl.get("map") if isinstance(bl.get("map"), dict) else None
         _map_check(v, where + ".map", bl.get("map"), ch.rig)
+        if in_verb and getattr(where, "hide", None):
+            clip = _look_out(ch, clip, chars, where.hide, _snake(bl.get("facing") or "") == "turn")
         bound = _bind(ch, clip, {_snake(k): _snake(x) for k, x in (mp or {}).items()})
         for n in bound.notes:
             if n not in v.notes:
@@ -1603,10 +1831,11 @@ def _beats(v: _V, low: Dict[str, Any], lib: Lib, chars: Dict[str, Char], stage: 
         seg = Seg(clip=clip, bound=bound)
         seg.where, seg.fixed = where, bl.get("length") is not None
         seg.paced = bl.get("speed") not in (None, "")  # An asked speed is never hurried
-        seg.from_rest = is_state
+        seg.from_rest = seg.state = is_state
         # The call's own pose / keys / clip: measured by pose_read, never corrected
         seg.own = bool(isinstance(do, dict) or not isinstance(do, str) or _snake(do) == "pose"
                        or lib.key(do) in lib.motions)
+        seg.verb = in_verb
         seg.amp_given = (isinstance(bl.get("params"), dict) and "amp" in bl["params"]) or "amp" in ch.params
         if not seg.own and not is_state:
             _head_gesture_gain(ch, seg)
@@ -1691,6 +1920,13 @@ def _beats(v: _V, low: Dict[str, Any], lib: Lib, chars: Dict[str, Char], stage: 
         seg.x0, seg.y0 = seg.x1, seg.y1 = x0, y0
         unit_px = ch.rig["unit"] * ch.k
         cyc = clip["kind"] == "cycle"
+        led = None  # the paced reach this layer plays over: its cycles and its end follow it
+        if seg.additive and cyc and sk == "with_previous":
+            led = next((s for s in reversed(step) if not s.additive), None)
+            if getattr(led, "aim_beat", None) is None or led.aim_beat.cycle.get("path", "none") == "none":
+                led = None
+            elif led.aim_beat.pace_k != 1.0:
+                seg.env["speed"] = seg.env.get("speed", 1.0) / led.aim_beat.pace_k
         speed = seg.env.get("speed", 1.0)
         stride = seg.env.get("stride", 1.0)
         seg.travel_px = clip.get("travel", 0.0) * unit_px * max(0.2, stride)
@@ -1717,6 +1953,9 @@ def _beats(v: _V, low: Dict[str, Any], lib: Lib, chars: Dict[str, Char], stage: 
                   + (f", or a character id to face ({', '.join(others[:6])})" if others else "")
                   + _close(facing_raw, tuple(FACINGS) + tuple(others)))
             facing_raw = "auto"
+        if seat is not None and bl.get("attach") and (facing_raw == seat[0].id
+                                                      or facing_raw == "turn" and seat[1].get("faces")):
+            facing_raw, face_to = ("right" if _seat_facing(*seat, start) > 0 else "left"), None
         cur_face = ch.facing_at(start)
         target = None
         fled = None
@@ -1729,8 +1968,8 @@ def _beats(v: _V, low: Dict[str, Any], lib: Lib, chars: Dict[str, Char], stage: 
             if seg.aim_beat is not None and seg.aim_beat.repeats and length is None:
                 seg.aim_beat.in_s = clip["length"] / speed * _C.CUTOUT_AIM_IN
                 length = seg.aim_beat.in_s + seg.aim_beat.repeats * float(seg.aim_beat.cycle.get("period", 1.0))
-        elif [k for k in ("with", "repeats", "pace", "grip", "release", "meet") if bl.get(k) not in (None, "")]:
-            k = next(k for k in ("with", "repeats", "pace", "grip", "release", "meet") if bl.get(k) not in (None, ""))
+        elif [k for k in _AIM_KEYS if bl.get(k) not in (None, "")]:
+            k = next(k for k in _AIM_KEYS if bl.get(k) not in (None, ""))
             v.err(f"{where}.{k}", f"{k} goes with do {' | '.join(_C.CUTOUT_AIM_CLIPS)} (an action at a target), "
                                   f"not {clip.get('name') or 'this motion'}")
         elif bl.get("path") not in (None, "", []):
@@ -1763,9 +2002,17 @@ def _beats(v: _V, low: Dict[str, Any], lib: Lib, chars: Dict[str, Char], stage: 
                 v.err("", e)
             if evs:
                 _attach_part_check(v, evs[0], chars)
+            if evs and AT.find_part(chars[evs[0]["to"]].rig, evs[0]["part"]) is not None:
                 seg.aim = evs[0]
                 seg.x1, seg.y1 = _attach_rest_point(chars[evs[0]["to"]], evs[0], start)
                 seg.moves = True
+                if cyc and clip.get("travel", 0) > 0 and not bl.get("attach") and not _leaves_ground(ch, seg) \
+                        and (AT.find_part(chars[evs[0]["to"]].rig, evs[0]["part"]) or {}).get("use") != "stand":
+                    high, seg.y1 = seg.y1, _goal_y(ch, chars[evs[0]["to"]], start, y0)
+                    seg.aim = None
+                    if seg.y1 - high > _C.CUTOUT_WALK_HIGH_SHARE * ch.height_px():
+                        v.notes.append(f"{where}: {evs[0]['to']}'s {evs[0]['part'] or 'top'} is {seg.y1 - high:.0f}px up; "
+                                       f"{ch.id} walks to under it and stays on the ground (jump or climb goes up to it)")
         elif bl.get("to") not in (None, ""):
             to_l = bl["to"]
             if isinstance(to_l, (list, tuple)) and len(to_l) == 3:
@@ -1790,6 +2037,12 @@ def _beats(v: _V, low: Dict[str, Any], lib: Lib, chars: Dict[str, Char], stage: 
         elif seg.travel_px > 0 and not seg.additive:
             n = times if times else (length * speed / clip["length"] if length and cyc else (2.0 if cyc else 1.0))
             seg.x1 = x0 + cur_face * seg.travel_px * n
+            if in_verb and times:
+                goes = _hide_x(ch, raw[i + 1:], chars, lib, cur_face, start)
+                seg.x1 = goes if goes is not None and (goes - x0) * cur_face > 0 else seg.x1
+                most = _mouth_x(ch, raw[i + 1:], chars, cur_face, start) if goes is None else None
+                if most is not None and (seg.x1 - most) * cur_face > 0:
+                    seg.x1 = most if (most - x0) * cur_face > 0 else x0
             seg.moves = True
             if 0.0 <= x0 <= stage.W and not 0.0 <= seg.x1 <= stage.W:  # Say it, never silent
                 v.notes.append(f"{where}: {clip['name']} travels (no to): {ch.id} goes {abs(seg.x1 - x0):.0f} px "
@@ -1814,6 +2067,7 @@ def _beats(v: _V, low: Dict[str, Any], lib: Lib, chars: Dict[str, Char], stage: 
             if not cyc:
                 return clip["length"] / speed * (getattr(seg, "repeat", None) or 1.0)
             if seg.moves and seg.travel_px > 0:
+                dist *= seg.ground_len() / max(1e-6, seg.path_len()) if seg.in_depth() else 1.0
                 return max(0.1, dist / (seg.travel_px * speed / clip["length"]))
             if times:
                 return times * clip["length"] / speed
@@ -1826,8 +2080,10 @@ def _beats(v: _V, low: Dict[str, Any], lib: Lib, chars: Dict[str, Char], stage: 
                 fled = _flee(v, where + ".flee", bl["flee"], lib, ch, target, start, x0, dur_for, gap_px, stage)
             t1 = fled or start + dur_for(abs(seg.x1 - x0))
             flinch = lib.clip("flinch")[0]
+            aloft = _leaves_ground(ch, seg)
             for _ in range(1 if fled else 24):
-                tx, ty = target.pos_at(t1)
+                tx = target.rest_at(t1)[0]
+                ty = _goal_y(ch, target, t1, y0, up=aloft)
                 d = 1 if tx >= x0 else -1
                 # Stop with the chaser's front at the target's near outline + gap (never overlapping; "touch"
                 # = nose to tail).
@@ -1841,26 +2097,42 @@ def _beats(v: _V, low: Dict[str, Any], lib: Lib, chars: Dict[str, Char], stage: 
                 pad = _C.CUTOUT_TOUCH_PAD * ch.body if gap <= 0 else 0.0
                 seg.x1 = tx - d * (own + reach_t + gap_px + pad)
                 seg.y1 = ty
+                if gap <= 0 and not cyc:
+                    from src.gallery.visuals import aim as _AIM
+                    met = _AIM.lunge_x(ch, seg, target, t1, d)
+                    if met is not None:
+                        seg.x1 = met - d * gap_px
                 if gap_reach:
                     from src.gallery.visuals import aim as _AIM
                     nxt = next((b for b in raw[i + 1:] if isinstance(b, dict) and _snake(b.get("who")) == ch.id),
                                None)
                     touch = _AIM.row_touch_x(ch, target, t1, d, ty, seg.x1)
+                    under = target.stands_on(t1)
+                    lo, hi = _C.CUTOUT_AIM_FRONT_SHARE
+                    if _snake(bl.get("above")) in (target.id, under.id) and not alive_kind(under) \
+                            and (nxt or {}).get("grip") in (None, "", False) \
+                            and lo <= under.height_px() / max(1.0, ch.height_px()) <= hi:
+                        touch = tx  # something to work on (a desk): it may step in before it
                     seg.x1 = _AIM.stand_x(ch, target, (nxt or {}).get("to"), t1, d, ty, touch,
                                           _snake((nxt or {}).get("hand") or "near"),
                                           _snake((nxt or {}).get("with") or ""),
                                           _snake((nxt or {}).get("meet") or ""), _snake((nxt or {}).get("do") or ""),
                                           _AIM._bool_word((nxt or {}).get("grip")),
-                                          _give_stand_gap(ch, nxt, chars, t1))
-                    seg.reach_touch = abs(seg.x1 - touch) < 1e-6
+                                          _give_stand_gap(ch, nxt, chars, t1),
+                                          _AIM.tip_stand(ch, target, nxt, chars, t1))
+                    seg.reach_touch = (seg.x1 - touch) * d >= -1e-6
                 if (seg.x1 - x0) * d < 0:
                     seg.x1 = x0
-                t1 = start + dur_for(abs(seg.x1 - x0))
+                was, t1 = t1, start + dur_for(abs(seg.x1 - x0))
+                if t1 == was:
+                    break
         if target is not None and not cyc and not fled and length is None and seg.travel_px > 0 \
                 and abs(seg.x1 - x0) > 1.35 * seg.travel_px:
             start, x0 = _run_up(v, where, lib, ch, seg, start, x0, clip)
         dist = seg.path_len()
         seg.t1 = start + dur_for(dist)
+        if led is not None and length is None and led.t1 > start + 0.05:
+            seg.t1 = led.t1 if led.aim_beat.repeats is None else min(seg.t1, led.t1)
         if target is not None and fled and seg.t1 < fled:
             seg.t1 = fled
         seg.asked_t1 = seg.t1
@@ -1892,15 +2164,19 @@ def _beats(v: _V, low: Dict[str, Any], lib: Lib, chars: Dict[str, Char], stage: 
             face = direction if facing_raw == "auto" else cur_face
         else:
             face = cur_face
+            if target is not None and facing_raw == "auto" and not seg.additive:  # there already: turns to it
+                dx = target.rest_at(seg.t1)[0] - x0
+                face = cur_face if abs(dx) < 1.0 else (1 if dx > 0 else -1)
         if facing_raw in ("left", "right"):
             face = -1 if facing_raw == "left" else 1
         elif facing_raw == "turn":
             face = -cur_face
         elif face_to is not None:
-            dx = face_to.pos_at(seg.t1)[0] - (seg.path[-1][0] if seg.path else seg.x1)
+            dx = face_to.rest_at(seg.t1)[0] - (seg.path[-1][0] if seg.path else seg.x1)
             face = cur_face if abs(dx) < 1.0 else (1 if dx > 0 else -1)
         seg.facing = face
         _look_turn(bl, ch, seg, chars)
+        seg.faces = facing_raw != "auto" or seg.moves or seg.facing != cur_face
         _turn(ch, seg)
         natural = seg.t1 - seg.t0
         if said not in (None, "", False) and bl.get("length") is None:
@@ -1941,8 +2217,14 @@ def _beats(v: _V, low: Dict[str, Any], lib: Lib, chars: Dict[str, Char], stage: 
         seg.aimed = target is not None
         _beat_touches(v, where, bl, ch, seg, chars, H=stage.H)
         _beat_attach(v, where, bl, ch, seg, chars)
+        if is_state and not seg.additive and not seg.moves and not _is_body(ch) and any(
+                not s.additive and not s.idle and not getattr(s, "state", False)
+                and s.t0 <= seg.t0 + 1e-6 and s.t1 >= seg.t1 - 1e-6 for s in ch.segs):
+            seg.additive = True  # a lamp switched on while it drives
         if not seg.additive:
             _cut_by(ch, seg, where)
+        elif is_state:
+            pass
         elif _snake(bl.get("layer")) != "add":
             if _layer_base(lib, ch, seg, where) and seg.moves:
                 v.notes.append(f"{where}: {clip['name']} plays in place; {ch.id} glides to the target under it "
@@ -1960,6 +2242,7 @@ def _beats(v: _V, low: Dict[str, Any], lib: Lib, chars: Dict[str, Char], stage: 
             tk = Seg(clip=talk, bound=_bind(ch, talk), env=M.param_env(talk, dict(ch.params)), t0=seg.talk_from,
                      t1=seg.t1, x0=seg.x1, x1=seg.x1, y0=seg.y1, y1=seg.y1, facing=seg.facing, blend=talk["blend"])
             span = max(_C.CUTOUT_TALK_CYCLE_MIN_SECONDS, min(talk["length"], seg.t1 - seg.talk_from))
+            tk.faces = seg.faces
             tk.rate, tk.where, tk.phase0 = 1.0 / span, where, _C.CUTOUT_TALK_PHASES[0]
             seg.t1 = seg.talk_from
             ch.segs.append(tk)
@@ -1977,10 +2260,57 @@ def _beats(v: _V, low: Dict[str, Any], lib: Lib, chars: Dict[str, Char], stage: 
                 th.rate, th.phase0, th.where = (n / dur if n else (b - a) / dur), a, where
                 ch.segs.append(th)
         if target is not None and gap_w is not None and gap_w <= 0 and seg.moves and not cyc:
+            seg.lands = _land_time(seg)
             _react(lib, target, seg, v=v, where=where, raw=bl.get("react"), stage=stage)
 
 
-def _aim_beats(v: _V, chars: Dict[str, Char]) -> None:
+def _held_plays(v: _V, seg: Seg, aim, ch: Char, chars: Dict[str, Char], lib: Lib) -> None:
+    """``plays`` on a reach / give: the thing held plays that state of its own (or a clip) from the hand's arrival to
+    the beat's end, then goes back to the state it had."""
+    from src.gallery.visuals import aim as _AIM
+    from src.gallery.visuals import assets as AS
+    where, t0 = seg.aim_where + ".plays", seg.t0 + _AIM.in_seconds(seg)
+    got = _AIM._held_by(aim, ch, chars, seg.t0)
+    if got is None:
+        v.notes.append(f"{where}: {ch.id} holds nothing there to play it")
+        return
+    thing, name = got[0], _snake(aim.plays) if isinstance(aim.plays, str) else ""
+    states = thing.rig.get("states") or {}
+
+    def add(clip, a: float, b: float, state: bool) -> None:
+        x, y = thing.pos_at(a)
+        bound = _bind(thing, clip)
+        s = Seg(clip=bound.clip, bound=bound, t0=a, t1=max(a + 0.05, b), x0=x, x1=x, y0=y, y1=y, additive=True,
+                env=M.param_env(clip, dict(thing.params)), facing=thing.facing_at(a),
+                rate=1.0 / max(0.05, b - a if clip["kind"] == "once" else clip["length"]),
+                blend=clip["blend"] if clip.get("blend") is not None else _C.CUTOUT_BLEND_SECONDS)
+        s.state = s.from_rest = state
+        s.where, s.verb = seg.aim_where, getattr(seg, "verb", False)
+        s.plays = not state
+        thing.segs.append(s)
+    if name in states:
+        was = max((s for s in thing.segs if getattr(s, "state", False) and s.t0 <= t0), key=lambda s: s.t0, default=None)
+        back = was.clip.get("name") if was is not None else thing.rig.get("_state") or next(iter(states))
+        add(AS.state_clip(thing.rig, name), t0, seg.t1, True)
+        if back in states and back != name:
+            add(AS.state_clip(thing.rig, back), seg.t1, seg.t1 + _C.CUTOUT_STATE_BEAT_SECONDS, True)
+        return
+    clip, errs = lib.clip(aim.plays, thing.rig)
+    if clip is not None:
+        add(clip, t0, seg.t1, False)
+        return
+    if isinstance(aim.plays, dict):  # a clip written in the call: its own errors
+        for e in errs[:4]:
+            v.err(where, e)
+        return
+    msg = f"{thing.id} has no state or clip {str(aim.plays)[:40]!r} (its states: {', '.join(states) or 'none'})"
+    if getattr(seg, "verb", False):
+        v.notes.append(f"{where}: {msg}; it is only held")
+    else:
+        v.err(where, msg)
+
+
+def _aim_beats(v: _V, chars: Dict[str, Char], lib: Lib) -> None:
     """Every reach / point / give beat: out of reach at its start -> error (no step-in); give: the prop (``what``,
     attached to the giver) moves to the target's part at the beat's end."""
     from src.gallery.visuals import aim as _AIM
@@ -1990,8 +2320,10 @@ def _aim_beats(v: _V, chars: Dict[str, Char]) -> None:
             aim = getattr(seg, "aim_beat", None)
             if aim is None:
                 continue
-            if not _AIM.arms(ch.rig, aim.hand) and aim.hand != "near":
-                v.err(seg.aim_where + ".hand", f"{ch.id} has no {aim.hand} arm (it reaches with its muzzle / beak)")
+            if not _AIM.arms(ch.rig, aim.hand, aim.use) and aim.hand != "near":
+                paw = f"; with \"paw\" lifts its {'front legs' if aim.hand == 'both' else 'front leg'}" \
+                    if not aim.use and _AIM.arms(ch.rig, aim.hand, "paw") else ""
+                v.err(seg.aim_where + ".hand", f"{ch.id} has no {aim.hand} arm (it reaches with its muzzle / beak{paw})")
             if _AIM.reach_px(ch, aim.hand, aim.use) <= 0:
                 v.err(seg.aim_where + ".do", f"{aim.kind}: {ch.id} has no arm, paw, leg or head to {aim.kind} with "
                       f"(drawn whole: kind {ch.rig.get('kind') or 'object'}): move all of it instead (walk to the target "
@@ -2002,6 +2334,11 @@ def _aim_beats(v: _V, chars: Dict[str, Char]) -> None:
             note = _AIM.handoff_note(aim, ch, chars, seg.t0) or seg.too_near
             if note:
                 v.notes.append(f"{seg.aim_where}: {note}")
+            snout = _AIM.snout_note(aim, ch)
+            if snout:
+                v.notes.append(f"{seg.aim_where}: {snout}")
+            if aim.plays:
+                _held_plays(v, seg, aim, ch, chars, lib)
             if aim.grip:
                 _grip(v, seg, aim, ch, chars)
             if aim.release:
@@ -2015,7 +2352,8 @@ def _aim_beats(v: _V, chars: Dict[str, Char]) -> None:
                                                f"({seg.t1:.2f}s): attach it to {ch.id}'s hand first")
                 continue
             held[0]["t1"] = seg.t1
-            got = {**{k: x for k, x in aim.ev.items() if not k.startswith("_")}, "t0": seg.t1, "t1": float("inf")}
+            got = {**{k: x for k, x in aim.ev.items() if not k.startswith("_")}, "t0": seg.t1,
+                   "t1": float("inf"), "handed": True}
             tp = AT.find_part(chars[got["to"]].rig, got.get("part") or "")
             if not got.get("point_given") and tp is not None and str(tp.get("std") or tp["id"]).startswith(
                     ("head", "jaw", "mouth", "beak")):
@@ -2041,6 +2379,7 @@ def _layer_base(lib: "Lib", ch: Char, seg: Seg, where: str) -> bool:
                x0=seg.x0, x1=seg.x0, y0=seg.y0, y1=seg.y0, facing=seg.facing, blend=_C.CUTOUT_REST_BLEND_SECONDS)
     if seg.moves:
         base.x1, base.y1, base.path, base.curve, base.moves = seg.x1, seg.y1, seg.path, seg.curve, True
+    base.faces = getattr(seg, "faces", True)
     base.rate = base.env.get("speed", 1.0) / rest["length"]
     base.where, base.label = where, seg.clip.get("name")
     base.asked_t1 = getattr(seg, "asked_t1", seg.t1)
@@ -2289,6 +2628,15 @@ def _run_up(v: _V, where: str, lib: "Lib", ch: Char, seg: Seg, start: float, x0:
     return r.t1, take
 
 
+def _land_time(seg: Seg) -> float:
+    """When a one-shot has gone its way (its hit)."""
+    for k in range(1, 41):
+        t = seg.t0 + (seg.t1 - seg.t0) * k / 40
+        if seg.dist_u(t) >= 0.97:
+            return t
+    return seg.t1
+
+
 def _react(lib: "Lib", target: Char, seg: Seg, v: Optional[_V] = None, where: str = "", raw: Any = None,
            stage: Optional["Stage"] = None) -> None:
     """The one a touch-gap one-shot (pounce) lands on flinches as it lands, unless its own beats already say what
@@ -2300,12 +2648,7 @@ def _react(lib: "Lib", target: Char, seg: Seg, v: Optional[_V] = None, where: st
         return
     if mode == "none":
         return
-    land = seg.t1
-    for k in range(1, 41):
-        t = seg.t0 + (seg.t1 - seg.t0) * k / 40
-        if seg.dist_u(t) >= 0.97:
-            land = t
-            break
+    land = _land_time(seg)
     if any(not s.additive and not s.idle and s.t0 >= land - 1e-3 for s in target.segs):
         return
     toward = 1 if seg.x1 >= seg.x0 else -1
@@ -2479,6 +2822,95 @@ def _reach_pose(c: Char, seg: Optional[Seg], toward: int, facing: int, phase: Op
     if not xs:
         return _reach(c, toward, facing)
     return max(0.0, toward * facing * min(xs), toward * facing * max(xs)) * c.k
+
+
+def _hide_x(ch: Char, after: List[Any], chars: Dict[str, Char], lib: Lib, d: int, t: float) -> Optional[float]:
+    """Where a verb's walk in behind a thing ends when its next step hides there (``hide``): the body, as that step
+    holds it out of sight, just inside the edge it came in by; in the middle where it is wider than the thing."""
+    nxt = next((b for b in after if isinstance(b, dict) and _snake(b.get("who")) == ch.id), None) or {}
+    hide = getattr(nxt.get("_verb_where"), "hide", None)
+    thing = chars.get((hide or {}).get("behind") or "")
+    clip = lib.clip(nxt.get("do"), ch.rig)[0] if thing is not None and hide.get("hidden") else None
+    if clip is None:
+        return None
+    face = -d if _snake(nxt.get("facing") or "") == "turn" else d
+    seg = Seg(clip=clip, bound=_bind(ch, clip), env=M.param_env(clip, {}))
+    ends = {1: 0.0, -1: 0.0}  # px the body goes toward + / - x while hidden
+    for ph in {p for span in hide["hidden"] for p in span}:
+        root = M.sample(seg.bound, ph, 0.0, seg.env, None)[1]
+        off = face * float(root.get("x", 0.0)) * ch.k * float(ch.rig.get("unit") or 1.0)
+        for way in ends:
+            ends[way] = max(ends[way], _reach_pose(ch, seg, way, face, ph) + way * off)
+    sides = _sides_beside(ch, thing, t)
+    if sides is None:
+        return None
+    lo, hi = sides
+    pad = _C.CUTOUT_HIDE_PAD * ch.body
+    if ends[1] + ends[-1] + 2 * pad > hi - lo:
+        return (lo + hi + ends[-1] - ends[1]) / 2
+    return lo + ends[-1] + pad if d > 0 else hi - ends[1] - pad
+
+
+def _sides_beside(ch: Char, thing: Char, t: float, widest: bool = False) -> Optional[Tuple[float, float]]:
+    """(left, right) stage x of a thing at the body's own height (a worktop hangs over, corners are round): where it
+    is narrowest there (``widest``: widest)."""
+    from src.gallery.visuals import aim as _AIM
+    at, ground = thing.rest_at(t)
+    rows = _AIM._rows(thing, at, ground, thing.facing_at(t))
+    low, high = (ground - s * ch.height_px() for s in _C.CUTOUT_HIDE_ROWS)
+    beside = [e for r, e in rows.items() if high <= r * _C.CUTOUT_AIM_ROW_PX <= low] or list(rows.values())
+    a, b = (min, max) if widest else (max, min)
+    return (a(e[0] for e in beside), b(e[1] for e in beside)) if beside else None
+
+
+def _look_out(ch: Char, clip: Dict[str, Any], chars: Dict[str, Char], hide: Dict[str, Any], turns: bool) -> Dict[str, Any]:
+    """The clip of a step that hides and looks out (``hide.shown``) with its way out (the root's x) long enough for
+    the whole face of this body to come past the thing's edge; as it is where it does already."""
+    from src.gallery.visuals import pose_read as PR
+    from src.gallery.visuals import rig_render as RR
+    thing = chars.get(hide.get("behind") or "")
+    way = ((clip.get("channels") or {}).get("root") or {}).get("x")
+    keys = getattr(way, "keys", None)
+    if thing is None or not hide.get("shown") or not keys or any(hasattr(q[1], "eval") for q in keys) or not PR.groups(ch.rig)["face"]:
+        return clip
+    far = max(float(q[1]) for q in keys)
+    t = ch.end()
+    f = ch.facing_at(t) * (-1 if turns else 1)
+    sides = _sides_beside(ch, thing, t, widest=True)
+    if far <= 0 or sides is None:
+        return clip
+    seg = Seg(clip=clip, bound=_bind(ch, clip), env=M.param_env(clip, {}))
+    unit, pad = float(ch.rig.get("unit") or 1.0) * ch.k, _C.CUTOUT_LOOK_OUT_PAD * ch.body
+    line = 0.0
+    opts = RR.options(thing.rig)
+    if opts["outline"] == "silhouette":  # drawn round the outside
+        line = RR.outline_of(thing.rig, opts, None, RR.asset_size(thing.rig))[1] * thing.k
+    short = 0.0
+    for a, b in hide["shown"]:
+        for ph in (a + (b - a) * n / 6 for n in range(7)):
+            pose, root = M.sample(seg.bound, ph, 0.0, seg.env, None)
+            T = R.pose_transforms(ch.rig, {**pose, "__root__": {k: x for k, x in root.items() if k != "x"}})
+            back = min(q[0] for box in PR._face_boxes(ch.rig, T) for q in box) * ch.k + float(root.get("x", 0.0)) * unit
+            short = max(short, f * (sides[1 if f > 0 else 0] - ch.pos_at(t)[0]) + line + pad - back)
+    if short <= 0:
+        return clip
+    k = 1 + min(short, ch.body) / unit / far
+    out = M.Channel([(u, x * k if x > 0 else x, e) for u, x, e in keys], step=way.step, cyclic=way.cyclic)
+    return {**clip, "channels": {**clip["channels"], "root": {**clip["channels"]["root"], "x": out}}}
+
+
+def _mouth_x(ch: Char, after: List[Any], chars: Dict[str, Char], d: int, t: float) -> Optional[float]:
+    """The furthest a verb's step in goes before its next step reaches for a point with the mouth: the front of the
+    face at that point, not past it (a long stride would end inside the other)."""
+    from src.gallery.visuals import attach as AT
+    nxt = next((b for b in after if isinstance(b, dict) and _snake(b.get("who")) == ch.id), None) or {}
+    if _snake(nxt.get("do") or "") != "reach" or _snake(nxt.get("with") or "") != "mouth" \
+            or not isinstance(nxt.get("to"), dict) or _snake(nxt["to"].get("id")) not in chars:
+        return None
+    evs, _errs = AT.parse(nxt["to"], "", chars, ch.id, timed=False)
+    if not evs or evs[0]["to"] == ch.id or not alive_kind(chars[evs[0]["to"]]):
+        return None
+    return _attach_rest_point(chars[evs[0]["to"]], evs[0], t)[0] - d * _reach_pose(ch, None, d, d)
 
 
 def _starts_inside(chars: Dict[str, Char], stage: Stage) -> None:
@@ -3362,7 +3794,8 @@ def _temporary(raw: Any) -> Any:
     return raw
 
 def _plant(ch: Char, frames: List[Dict[str, Any]], times: List[float],
-           needs: Optional[Dict[int, float]] = None, holds: Optional[Dict[int, Dict[str, Any]]] = None) -> None:
+           needs: Optional[Dict[int, float]] = None, holds: Optional[Dict[int, Dict[str, Any]]] = None,
+           only: Optional[List[Any]] = None) -> None:
     """Feet / paws stay put while a travelling motion has them on the ground (clip contacts): the two bones above
     each contact joint are re-solved (ik.two_bone) so the joint holds where it touched down. ``needs`` (F5) gets,
     per frame, the stage px the hips must come down for every held end to reach its spot (_stretch_dip); ``holds``
@@ -3372,15 +3805,19 @@ def _plant(ch: Char, frames: List[Dict[str, Any]], times: List[float],
     by_id = {p["id"]: p for p in rig["parts"]}
     idx = R.joint_index(rig)
     blend = _C.CUTOUT_PLANT_FADE_SECONDS
+    lims = R.joint_limits(rig)
     grounds = {e[0] for e in ground_ends(rig)}
     T0 = R.pose_transforms(rig, {})
     for seg in [s for s in ch.segs if not s.additive and not s.idle and s.clip.get("contacts")
-                and getattr(s, "plant", True) and (s.clip["kind"] == "once" or s.moves)]:
+                and getattr(s, "plant", True) and (s.clip["kind"] == "once" or s.moves)
+                and (only is None or s in only)]:
         for joint, spans in seg.clip["contacts"].items():
             for end in R.resolve_joint(idx, joint, ch.mapping or None):
                 if (seg.clip.get("builtin") and (rig["kind"] == "biped" or end not in grounds)
                         and re.match(r"^hand_", by_id[end]["std"] or "")):
                     continue  # A library clip's front-paw contacts never pin
+                if not any(R._all_points(by_id[end]["drawing"])):
+                    continue  # no foot drawn there (a ghost, the other leg of a fish tail)
                 lower = by_id[end]["parent"]
                 upper = by_id[lower]["parent"] if lower else None
                 if not upper:
@@ -3404,12 +3841,21 @@ def _plant(ch: Char, frames: List[Dict[str, Any]], times: List[float],
                         continue
                     T = fr["T"]
                     jx, jy = _stage_pt(ch, fr, *R.apply(T[lower], *pe["joint"]))
+                    way = seg.floor_dir(t)
                     if not inside:
                         hold = None
+                        if way is not None:
+                            step = _floor_step(ch, fr, upper, jx, way)
+                            fr.setdefault("floor", {})[end] = step[1]
+                            _reach_to(ch, fr, end, lower, upper, (step[0], jy + step[1]), (T0[end][1], way[0]))
                         continue
                     dep = getattr(seg, "depth", None)
-                    if hold is None and lower_y is not None:
+                    if (hold is None or way is not None) and lower_y is not None:
                         jy = fr["xy"][1] + lower_y * ch.k
+                    level = jy
+                    if way is not None:
+                        jx, dy = _floor_step(ch, fr, upper, jx, way)
+                        jy += dy
                     if hold is None:
                         if dep:
                             fx, fy = ch.pos_at(t)
@@ -3427,6 +3873,9 @@ def _plant(ch: Char, frames: List[Dict[str, Any]], times: List[float],
                         fx, fy = ch.pos_at(t)
                         r = _depth_r(dep, fy)
                         goal = (fx + (goal[0] - fx) / r, fy + (goal[1] - fy) / r)
+                    if way is not None:
+                        goal = (jx + (goal[0] - jx) * w, jy + (goal[1] - jy) * w)
+                        fr.setdefault("floor", {})[end] = goal[1] - level
                     if holds is not None:
                         holds.setdefault(fi, {})[end] = goal
                     far = math.dist((ux, uy), goal)
@@ -3434,6 +3883,9 @@ def _plant(ch: Char, frames: List[Dict[str, Any]], times: List[float],
                             and abs(goal[0] - ux) < (l1 + l2) * 0.999):
                         down = goal[1] - math.sqrt(((l1 + l2) * 0.999) ** 2 - (goal[0] - ux) ** 2) - uy
                         needs[fi] = max(needs.get(fi, 0.0), down)
+                    if way is not None:
+                        _reach_to(ch, fr, end, lower, upper, goal, (T0[end][1], way[0]))
+                        continue
                     if far > (l1 + l2) * 0.999:
                         if far > (l1 + l2) * 1.6:
                             continue
@@ -3446,16 +3898,24 @@ def _plant(ch: Char, frames: List[Dict[str, Any]], times: List[float],
                     w1 = a1 if f > 0 else 180.0 - a1
                     w2 = (a1 + a2) if f > 0 else 180.0 - (a1 + a2)
                     a_par = par[1] if pu["parent"] else 0.0
-                    r1 = _wrap180(w1 - rest1 - a_par - pu["rest"])
+                    r1 = R.near_limits(rig, upper, w1 - rest1 - a_par - pu["rest"])
                     a_u = a_par + pu["rest"] + r1
-                    r2 = _wrap180(w2 - rest2 - a_u - pl["rest"])
+                    r2 = R.near_limits(rig, lower, w2 - rest2 - a_u - pl["rest"])
                     pose = fr["pose"]
                     o1 = pose.get(upper, {}).get("rotate", 0.0)
                     o2 = pose.get(lower, {}).get("rotate", 0.0)
-                    pose.setdefault(upper, {})["rotate"] = o1 + _wrap180(r1 - o1) * w
-                    pose.setdefault(lower, {})["rotate"] = o2 + _wrap180(r2 - o2) * w
+                    pose.setdefault(upper, {})["rotate"] = o1 + (r1 - o1 if upper in lims else _wrap180(r1 - o1)) * w
+                    pose.setdefault(lower, {})["rotate"] = o2 + (r2 - o2 if lower in lims else _wrap180(r2 - o2)) * w
                     R.limit_pose(rig, pose)
                     fr["T"] = R.pose_transforms(rig, {**pose, "__root__": fr["root"]})
+
+
+def _floor_step(ch: Char, fr: Dict[str, Any], upper: str, x: float, way: Tuple[float, float]) -> Tuple[float, float]:
+    """(stage x, px down the picture) of a foot drawn at stage ``x`` side-on, its step taken along the way
+    (Seg.floor_dir) from under its hip."""
+    joint = next(p["joint"] for p in ch.rig["parts"] if p["id"] == upper)
+    hip = _stage_pt(ch, fr, *R.apply(fr["T"][upper], *joint))[0]
+    return hip + (x - hip) * way[0], (x - hip) * way[1]
 
 
 def fold_cos(rig: Dict[str, Any], lower: str) -> float:
@@ -3623,7 +4083,7 @@ def _root_ease(ch: Char, frames: List[Dict[str, Any]], times: List[float],
         for ge in ends:
             end, lower, upper = ge[0], ge[1], ge[2]
             sink = _sink_px(ch, fr, end, ge)
-            if end not in held and sink < -tol:
+            if end not in held and (sink < -tol or fr.get("air")):
                 continue
             jx, jy = _stage_pt(ch, fr, *R.apply(T[lower], *by_id[end]["joint"]))
             if end in held:
@@ -3687,8 +4147,10 @@ def _stretch_dip(ch: Char, frames: List[Dict[str, Any]], times: List[float], nee
     return True
 
 
-def _reach_to(ch: Char, fr: Dict[str, Any], end: str, lower: str, upper: str, target: Tuple[float, float]) -> None:
-    """two-bone IK of one leg so its end joint lands on a stage point (natural bend)."""
+def _reach_to(ch: Char, fr: Dict[str, Any], end: str, lower: str, upper: str, target: Tuple[float, float],
+              roll: Optional[Tuple[float, float]] = None) -> None:
+    """two-bone IK of one leg so its end joint lands on a stage point (natural bend). ``roll`` (level angle, share):
+    the end keeps that share of its turn from level."""
     from src.gallery.visuals import ik
     rig = ch.rig
     by_id = {p["id"]: p for p in rig["parts"]}
@@ -3716,9 +4178,11 @@ def _reach_to(ch: Char, fr: Dict[str, Any], end: str, lower: str, upper: str, ta
     rest2 = math.degrees(math.atan2(pe["joint"][1] - pl["joint"][1], pe["joint"][0] - pl["joint"][0]))
     a_par = par[1] if pu["parent"] else 0.0
     end_world = T[end][1]
-    r1 = _wrap180(w1 - rest1 - a_par - pu["rest"])
+    if roll is not None:
+        end_world = roll[0] + _wrap180(end_world - roll[0]) * roll[1]
+    r1 = R.near_limits(rig, upper, w1 - rest1 - a_par - pu["rest"])
     pose.setdefault(upper, {})["rotate"] = r1
-    pose.setdefault(lower, {})["rotate"] = _wrap180(w2 - rest2 - (a_par + pu["rest"] + r1) - pl["rest"])
+    pose.setdefault(lower, {})["rotate"] = R.near_limits(rig, lower, w2 - rest2 - (a_par + pu["rest"] + r1) - pl["rest"])
     R.limit_pose(rig, pose)
     fr["T"] = R.pose_transforms(rig, {**pose, "__root__": fr["root"]})
     pose.setdefault(end, {})["rotate"] = _wrap180(end_world - fr["T"][lower][1] - pe["rest"])
@@ -3738,7 +4202,10 @@ def ground_ends(rig: Dict[str, Any]) -> List[Tuple[str, str, str, float, List[Tu
         T0 = R.pose_transforms(rig, {})
         _x0, y0, _x1, y1 = R.bounds(rig)
         near = 0.08 * max(1.0, y1 - y0)
+        soft = R.ground_parts(rig)[1]
         for p in rig["parts"]:
+            if p["id"] in soft:
+                continue  # drapes (_drape), never tips what it hangs from
             lower = p["parent"]
             upper = by_id[lower]["parent"] if lower else None
             if not upper or any(q["parent"] == p["id"] for q in rig["parts"]):
@@ -3757,12 +4224,13 @@ def ground_ends(rig: Dict[str, Any]) -> List[Tuple[str, str, str, float, List[Tu
 
 def _sink_px(ch: Char, fr: Dict[str, Any], end: str, ge: Tuple[Any, ...]) -> float:
     """Stage px a ground end's lowest point sits under the character's ground line."""
-    low = max(_stage_pt(ch, fr, *R.apply(fr["T"][end], *q))[1] for q in ge[4])
-    return low - (fr["xy"][1] + ge[3] * ch.k)
+    pts = R.as_drawn(ch.rig, fr["pose"], {end: ge[4]})[end]
+    low = max(_stage_pt(ch, fr, *R.apply(fr["T"][end], *q))[1] for q in pts)
+    return low - (fr["xy"][1] + ge[3] * ch.k + (fr.get("floor") or {}).get(end, 0.0))
 
 
 def _ground(ch: Char, frames: List[Dict[str, Any]]) -> None:
-    """No foot or paw below the ground. After the clip, blends, keyed poses and planting, an end part whose lowest
+    """No foot or paw below the ground (where there is one: ``no_ground``). After the clip, blends, keyed poses and planting, an end part whose lowest
     point sinks under the character's ground line (its stage y) is lifted back onto it: the two bones above
     are re-solved (ik.two_bone, knee bent the way it already bends) and the end is laid flat at its rest
     angle."""
@@ -3776,22 +4244,29 @@ def _ground(ch: Char, frames: List[Dict[str, Any]]) -> None:
     spans = leg_spans(rig)
     tol = max(0.75, 0.6 * ch.k)
     for fr in frames:
-        gy = fr["xy"][1]
-        for end, lower, upper, rest_low, pts in ends:
+        gy, air = fr["xy"][1], fr.get("air", 0.0)
+        if air >= 1.0:
+            continue
+        for end, lower, upper, rest_low, outline in ends:
             pu, pl, pe = by_id[upper], by_id[lower], by_id[end]
-            pose = fr["pose"]
+            pose, hangs = fr["pose"], 0.0
+            floor = gy + (fr.get("floor") or {}).get(end, 0.0)
+            pts = R.as_drawn(rig, pose, {end: outline})[end]
 
             def sink() -> float:
                 T = fr["T"]
                 low = max(_stage_pt(ch, fr, *R.apply(T[end], *q))[1] for q in pts)
-                return low - (gy + rest_low * ch.k + tol)
+                return low - (floor + rest_low * ch.k + tol) - hangs
 
             def flat() -> None:
-                pose.setdefault(end, {})["rotate"] = _wrap180(rest_world[end][1] - fr["T"][lower][1] - pe["rest"])
+                was = pose.setdefault(end, {}).get("rotate", 0.0) if air else 0.0
+                level = _wrap180(rest_world[end][1] - fr["T"][lower][1] - pe["rest"])
+                pose.setdefault(end, {})["rotate"] = was + _wrap180(level - was) * (1.0 - air) if air else level
                 fr["T"] = R.pose_transforms(rig, {**pose, "__root__": fr["root"]})
 
             if sink() <= 0:
                 continue
+            hangs = air * sink()
             flat()
             over = sink()
             if over <= 0:
@@ -3814,11 +4289,533 @@ def _ground(ch: Char, frames: List[Dict[str, Any]]) -> None:
             rest1 = math.degrees(math.atan2(pl["joint"][1] - pu["joint"][1], pl["joint"][0] - pu["joint"][0]))
             rest2 = math.degrees(math.atan2(pe["joint"][1] - pl["joint"][1], pe["joint"][0] - pl["joint"][0]))
             a_par = par[1] if pu["parent"] else 0.0
-            r1 = _wrap180(w1 - rest1 - a_par - pu["rest"])
+            r1 = R.near_limits(rig, upper, w1 - rest1 - a_par - pu["rest"])
             pose.setdefault(upper, {})["rotate"] = r1
-            pose.setdefault(lower, {})["rotate"] = _wrap180(w2 - rest2 - (a_par + pu["rest"] + r1) - pl["rest"])
+            pose.setdefault(lower, {})["rotate"] = R.near_limits(rig, lower,
+                                                                 w2 - rest2 - (a_par + pu["rest"] + r1) - pl["rest"])
             fr["T"] = R.pose_transforms(rig, {**pose, "__root__": fr["root"]})
             flat()
+
+
+def aloft_share(rig: Dict[str, Any], clip: Dict[str, Any], phase: float, root: Dict[str, float]) -> float:
+    """0-1: how far a clip has the whole body off the ground on purpose at ``phase``: its own ``air``, else its root
+    keyed above rest (more room while the body is turned over, where the keyed height fits one figure only)."""
+    air = clip.get("air")
+    if air is not None:
+        p = phase if clip["kind"] == "once" else phase % 1.0
+        return 1.0 if any(a - 1e-9 <= p <= b + 1e-9 for a, b in air) else 0.0
+    _x0, y0, _x1, y1 = R.rest_bounds(rig)
+    up = -root.get("y", 0.0) * rig["unit"] / max(1.0, y1 - y0)
+    turned = min(1.0, abs(_wrap180(root.get("rotate", 0.0))) / _C.CUTOUT_SETTLE_TURNED_DEG)
+    most = _C.CUTOUT_SETTLE_ALOFT + (_C.CUTOUT_SETTLE_ALOFT_TURNED - _C.CUTOUT_SETTLE_ALOFT) * _smooth(turned)
+    return max(0.0, min(1.0, 2.5 * up / most - 1.5))
+
+
+def _leaves_ground(ch: Char, seg: "Seg") -> bool:
+    """Its clip takes the body off the ground (a flight, a leap), or the body never stands on it (a fish, a sky thing)."""
+    if not R.on_ground(ch.rig):
+        return True
+    return any(aloft_share(ch.rig, seg.clip, i / 8, M.sample(seg.bound, i / 8, 0.0, seg.env, None)[1]) > 0.5
+               for i in range(9))
+
+
+def no_ground(ch: Char, t: float) -> bool:
+    """The clip at ``t`` is in the air from end to end (``air`` true: it climbs, hangs, swims): nothing under the body
+    to stand on. A leap (``air`` spans) still has the ground under it."""
+    seg = _seg_at(ch, t)
+    return seg is not None and any(a <= 0.0 and b >= 1.0 for a, b in seg.clip.get("air") or ())
+
+
+def on_support(ch: Char, t: float) -> bool:
+    """Carried standing on its ground point (a perch, a nest, a bed): what carries it is its ground."""
+    from src.gallery.visuals import attach as AT
+    seg = next((s for s in ch.segs if not s.additive and s.t0 <= t + 1e-9 < s.t1), None)
+    e = (getattr(seg, "attach_in", None) or getattr(seg, "detach_from", None)) if seg is not None else None
+    e = e or AT.active(ch.attach_events, t)
+    return e is not None and not any(e.get(k) for k in ("flight", "keep", "hang", "slide", "fit")) \
+        and AT.self_part(ch.rig, e) is None
+
+
+def ground_share(ch: Char, fr: Dict[str, Any], t: float) -> float:
+    """0-1: how far the body is meant to rest on the ground at ``t``. 0 = carried, in a gait (its planted feet and
+    flight phases are the clip's), a pose or clip of the call's own, a named state, or in the air on purpose (aloft_share)."""
+    seg = _seg_at(ch, t)
+    if not R.on_ground(ch.rig) or seg is None:
+        return 0.0
+    share = max(0.0, 1.0 - (fr.get("att") or (0, 0, 0, 1, 0))[4])
+    if share < 1 and on_support(ch, t):
+        share = 1.0
+    elif getattr(seg, "attach_in", None):
+        return 0.0
+    clip = seg.clip
+    gait = clip["kind"] == "cycle" and (seg.moves or (clip.get("contacts") and clip.get("travel")))
+    if gait or (getattr(seg, "own", False) and not getattr(seg, "verb", False)) or getattr(seg, "from_rest", False):
+        return 0.0
+    return share * (1.0 - aloft_share(ch.rig, clip, seg.phase(t), fr.get("keyed") or fr["root"]))
+
+
+def _in_gait(ch: Char, fr: Dict[str, Any], t: float) -> bool:
+    """Walking, running, creeping over the ground in a library clip."""
+    seg = _seg_at(ch, t)
+    return seg is not None and seg.clip["kind"] == "cycle" and seg.moves and bool(seg.clip.get("contacts")) \
+        and not fr.get("air") and (fr.get("att") or (0, 0, 0, 1, 0))[4] <= 0 \
+        and (getattr(seg, "verb", False) or not getattr(seg, "own", False))
+
+
+def rest_line(rig: Dict[str, Any]) -> float:
+    """Rig y the body's lowest bearing point keeps to: the ground (0), or as high as a body that is drawn off it
+    (a ghost, a flying state, feet a hair above the line)."""
+    got = rig.get("_rest_line")
+    if got is None or got[0] is not rig.get("parts"):
+        bear = R.ground_parts(rig)[0]
+        low = min(0.0, R.lowest(R.pose_transforms(rig, {}), bear)[0]) if bear else 0.0
+        _x0, y0, _x1, y1 = R.rest_bounds(rig)
+        gap = -low / max(1.0, y1 - y0)
+        off = M.plan_of(rig) == "hovering" or gap > 0.08 or gap <= _C.MOTION_MATRIX_FLOAT_MAX
+        got = rig["_rest_line"] = (rig.get("parts"), low if off else 0.0)
+    return got[1]
+
+
+def _lies_turned(rig: Dict[str, Any], frames: List[Dict[str, Any]], times: List[float], idx: List[int],
+                 share: List[float]) -> List[List[int]]:
+    """Runs of frames in which a level body (an animal's; an upright one lies at a quarter turn) lies turned over on
+    the ground, at least CUTOUT_SETTLE_LIES_SECONDS each."""
+    out: List[List[int]] = []
+    run: List[int] = []
+    if rig.get("kind") == "biped":
+        return out
+    least = _C.CUTOUT_SETTLE_LIES_DEG
+    for i in list(idx) + [-1]:
+        turn = frames[i].get("keyed", frames[i]["root"]).get("rotate", 0.0) if i >= 0 else 0.0
+        if i >= 0 and share[i] >= 0.999 and least < abs(turn) < 360.0 - least:
+            run.append(i)
+            continue
+        if run and times[run[-1]] - times[run[0]] >= _C.CUTOUT_SETTLE_LIES_SECONDS:
+            out.append(run)
+        run = []
+    return out
+
+
+def _keys_stop(frames: List[Dict[str, Any]], times: List[float], idx: List[int], seg: "Seg") -> float:
+    """Clip phase from which the body's own keys (root height and turn) stand still."""
+    last = frames[idx[-1]].get("keyed") or {}
+    unit = {"rotate": _C.CUTOUT_SETTLE_STILL_DEG, "y": _C.CUTOUT_SETTLE_STILL_Y}
+    for i in reversed(idx):
+        now = frames[i].get("keyed") or {}
+        if any(abs(now.get(k, 0.0) - last.get(k, 0.0)) > tol for k, tol in unit.items()):
+            return max(0.1, min(1.0, seg.phase(times[i])))
+    return max(0.1, min(1.0, (seg.blend or 0.0) / max(1e-3, seg.t1 - seg.t0)))
+
+
+def _tilts(ch: Char, frames: List[Dict[str, Any]], times: List[float], share: List[float]
+           ) -> Tuple[List[float], List[float]]:
+    """Degrees per frame the body leans so a held lying / sitting pose rests on parts either side of its middle (a
+    big head and a flat back: the trunk comes down to the ground). Only a pose that would tip over, eased in
+    until its keys stand still and out over the next beat's blend. A body that lies turned over for a while in
+    a clip comes down on its trunk, with its turn. -> (degrees, how far it lies turned over 0-1) per frame."""
+    rig, outlines = ch.rig, R.ground_parts(ch.rig)[0]
+    out, lays = [0.0] * len(frames), [0.0] * len(frames)
+    if -rest_line(rig) > _C.MOTION_MATRIX_FLOAT_MAX * R.ground_size(rig) or not R.can_tip(rig):
+        return out, lays
+    size = R.ground_size(rig)
+    held = _C.CUTOUT_SETTLE_BALANCE * size + R.rest_past(rig)
+
+    unit, free, band = rig["unit"] or 1.0, _C.CUTOUT_SETTLE_FREE * size, _C.MOTION_MATRIX_CONTACT_BAND * size
+
+    def turned(fr: Dict[str, Any], by: float) -> None:
+        fr["root"] = {**fr["root"], "rotate": fr["root"].get("rotate", 0.0) + by}
+        fr["T"] = R.pose_transforms(rig, {**fr["pose"], "__root__": fr["root"]})
+
+    def fall(fr: Dict[str, Any], bear: Dict[str, Any], heads: bool) -> float:
+        """Degrees ``fr`` turns until ``bear`` holds it up."""
+        lean, first, best = 0.0, 0.0, None
+        feet = R.on_feet(rig, fr["T"], bear, band)
+        most = _C.CUTOUT_SETTLE_TILT_MAX_DEG if feet or abs(_wrap180(fr["root"].get("rotate", 0.0))) <= M.LAYS_DEG \
+            else _C.CUTOUT_SETTLE_ROLL_MAX_DEG
+        if heads:
+            _head_up(ch, fr, bear, rest_line(rig), free, 1.0)
+        for _ in range(8):
+            past, turn = R.balance(fr["T"], bear, band)
+            first = past if best is None else first
+            if best is None or past < best[0]:
+                best = (past, lean)
+            if past <= max(held, R.feet_hold(turn) * size if feet and lean == 0 else 0.0) or abs(turn) < 0.1:
+                break
+            if abs(lean + turn) > most:
+                break
+            lean += turn
+            turned(fr, turn)
+            if heads:
+                _head_up(ch, fr, bear, rest_line(rig), free, 1.0)
+            _lower(fr, -R.lowest(fr["T"], bear)[0], unit)
+            _ground(ch, [fr])
+        got = best[1] if best[0] <= 0.5 * first else 0.0
+        turned(fr, got - lean)
+        return got
+
+    def lean_of(k: int, lies: bool = False) -> float:
+        fr = {**frames[k], "pose": {pid: dict(x) for pid, x in frames[k]["pose"].items()}}
+        bear = R.as_drawn(rig, fr["pose"], outlines)
+        if not lies:
+            return fall(fr, bear, True)
+        flat = {pid: o for pid, o in bear.items() if pid not in _headed(rig)}
+        lean = fall(fr, flat, False)
+        _lower(fr, rest_line(rig) - R.lowest(fr["T"], flat)[0], unit)
+        _bend_less(ch, fr, bear, rest_line(rig), free, 1.0, ("neck", "head", "jaw"), turned=True)
+        return lean + fall(fr, bear, False)
+    main = [s for s in ch.segs if not s.additive]
+    prev = 0.0
+    for n, seg in enumerate(main):
+        end = main[n + 1].t0 if n + 1 < len(main) else times[-1] + 1.0
+        idx = [i for i, t in enumerate(times) if seg.t0 - 1e-9 <= t < end - 1e-9]
+        if not idx:
+            continue
+        once, lean = seg.clip["kind"] == "once", 0.0
+        still = [i for i in idx if not once or times[i] >= seg.t1 - 1e-6] or idx[-1:]
+        k = still[0] if once else still[len(still) // 2]
+        if (seg.clip.get("hold") if once else not (seg.idle or seg.clip.get("contacts"))) and share[k] >= 0.999 and getattr(seg, "aim_beat", None) is None \
+                and not (n + 1 < len(main) and getattr(main[n + 1], "aim_beat", None) is not None):  # about to lean on it
+            lean = lean_of(k)
+        runs = []
+        for run in _lies_turned(rig, frames, times, idx, share) if once else []:
+            if run[-1] >= k and seg.clip.get("hold"):
+                continue  # it stays so: the held pose's lean
+            some = run[::max(1, len(run) // _C.CUTOUT_SETTLE_ROLL_SAMPLES)]
+            runs.append((run[0], run[-1], sorted(lean_of(n, True) for n in some)[len(some) // 2]))
+        stop = _keys_stop(frames, times, idx, seg) if once and lean else 1.0
+        start = _C.CUTOUT_SETTLE_TILT_FROM * stop
+        if runs:
+            start = min(max(start, seg.phase(times[runs[-1][1]])), stop - 0.05)
+        for i in idx:
+            t = times[i]
+            into = 1.0 if not once else (seg.phase(t) - start) / (stop - start)
+            left = 1.0 - _smooth((t - seg.t0) / max(1e-3, seg.blend or 1e-3))
+            out[i] = lean * _smooth(into) + prev * left if once or prev else lean
+            for a, b, roll in runs:
+                turn = frames[i]["root"].get("rotate", 0.0)
+                near = 0.0 if a <= i <= b else abs(turn - frames[a if i < a else b]["root"].get("rotate", 0.0))
+                w = _smooth(1.0 - near / _C.CUTOUT_SETTLE_ROLL_MAX_DEG)
+                out[i] += roll * w
+                lays[i] = max(lays[i], w)
+        prev = out[idx[-1]]
+    return out, lays
+
+
+def _free_limbs(ch: Char, t: float) -> set:
+    """Limbs a cycle on the spot does not plant while it plants others (a digging paw): they lift the body less."""
+    seg = _seg_at(ch, t)
+    if seg is None or seg.clip["kind"] != "cycle" or not seg.clip.get("contacts"):
+        return set()
+    index = R.joint_index(ch.rig)
+    planted = {e for j in seg.clip["contacts"] for e in R.resolve_joint(index, j, ch.mapping or None)}
+    ends = ground_ends(ch.rig)
+    if not any(e[0] in planted for e in ends):
+        return set()
+    return {pid for e in ends if e[0] not in planted for pid in e[:3] if pid}
+
+
+def _headed(rig: Dict[str, Any]) -> set:
+    return {p["id"] for p in rig["parts"] if R._part_word(p) in ("neck", "head", "jaw")}
+
+
+def _head_up(ch: Char, fr: Dict[str, Any], bear: Dict[str, Any], line: float, free: float, w: float) -> None:
+    """A head (or an insect's hind body) that dips under the ground while the body stands on its feet or lies on its
+    belly bends down less, instead of lifting the body."""
+    for words in (("neck", "head", "jaw"), ("tail",)):
+        _bend_less(ch, fr, bear, line, free, w, words)
+
+
+def _bend_less(ch: Char, fr: Dict[str, Any], bear: Dict[str, Any], line: float, free: float, w: float,
+               words: Tuple[str, ...], turned: bool = False,
+               gait: bool = False) -> None:
+    """``turned``: the body lies turned over; its head comes off the ground either way round. ``gait``: its feet
+    may all be off the ground."""
+    rig = ch.rig
+    ends = [p["id"] for p in rig["parts"] if R._part_word(p) in words]
+    top = {pid: o for pid, o in bear.items() if pid in ends}
+    rest = {pid: o for pid, o in bear.items() if pid not in top}
+    if "head" in words and getattr(_seg_at(ch, fr["t"]), "aim_beat", None) is None:
+        top = {**top, **R.face_parts(rig)}
+    if not top or not rest or R.lowest(fr["T"], top)[0] <= line + free:
+        return
+    if not turned and (
+            (not gait and R.lowest(fr["T"], rest)[0] < line - 2 * free)
+            or abs(_wrap180(fr["root"].get("rotate", 0.0))) > M.LAYS_DEG):
+        return
+    was = {pid: fr["pose"][pid]["rotate"] for pid in ends if (fr["pose"].get(pid) or {}).get("rotate")}
+    deep = R.lowest(fr["T"], top)[0]
+
+    def lowers(pid: str) -> bool:
+        T = R.pose_transforms(rig, {**fr["pose"], pid: {**fr["pose"][pid], "rotate": 0.0}, "__root__": fr["root"]})
+        return R.lowest(T, top)[0] < deep
+    was = {pid: a for pid, a in was.items() if lowers(pid)}  # a turn that holds it up stays
+    base = {pid: dict(fr["pose"].get(pid) or {}) for pid in ends}
+    raised = [p["id"] for p in rig["parts"] if R._part_word(p) in ("neck", "head") and p["id"] in ends]
+    way = 1.0
+    if turned and raised:
+        neck = raised[0]
+        T = R.pose_transforms(rig, {**fr["pose"], neck: {**base[neck], "rotate": base[neck].get("rotate", 0.0) - 5.0},
+                                    "__root__": fr["root"]})
+        way = 1.0 if R.lowest(T, top)[0] < deep else -1.0
+
+    def at(keep: float) -> float:
+        """The lowering turns at this share; under 0: none of them, and the head raised."""
+        up = _C.CUTOUT_SETTLE_HEAD_UP_DEG * max(0.0, -keep) / max(1, len(raised))
+        for pid in set(was) | set(raised if up or keep < 0 else ()):
+            a = base[pid].get("rotate", 0.0) + was.get(pid, 0.0) * (max(0.0, keep) - 1.0)
+            fr["pose"].setdefault(pid, {})["rotate"] = a - (way * up if pid in raised else 0.0)
+        if up:
+            R.limit_pose(rig, fr["pose"])
+        fr["T"] = R.pose_transforms(rig, {**fr["pose"], "__root__": fr["root"]})
+        return R.lowest(fr["T"], top)[0] - line - free
+    lo, hi = 0.0, 1.0
+    if raised and at(0.0) > 0 and getattr(_seg_at(ch, fr["t"]), "aim_beat", None) is None:
+        lo, hi = -1.0, 0.0
+    if lo == 0.0 or at(lo) <= 0:
+        for _ in range(7):
+            mid = (lo + hi) / 2
+            lo, hi = (mid, hi) if at(mid) <= 0 else (lo, mid)
+    for pid in raised:
+        fr["pose"].setdefault(pid, {})["rotate"] = base[pid].get("rotate", 0.0)
+    at(1.0 + (lo - 1.0) * w)
+
+
+def _lower(fr: Dict[str, Any], by: float, unit: float) -> None:
+    """The whole body ``by`` rig px down."""
+    fr["root"] = {**fr["root"], "y": fr["root"].get("y", 0.0) + by / unit}
+    fr["T"] = {pid: (s, a, tx, ty + by) for pid, (s, a, tx, ty) in fr["T"].items()}
+
+
+def _settle(ch: Char, frames: List[Dict[str, Any]], times: List[float], tilts: bool = True) -> None:
+    """The body rests on the ground with the parts that carry it (rigs.ground_parts): a clip keys the root's height
+    for one figure, so on another a lying or sitting body hung over the ground or sank into it. Where the
+    clip keeps to the ground (ground_share) the root goes down or up until the lowest bearing part touches;
+    feet re-planted. Within CUTOUT_SETTLE_FREE of the ground nothing moves."""
+    rig = ch.rig
+    if not R.on_ground(rig):
+        return
+    outlines = R.ground_parts(rig)[0]
+    if not outlines:
+        return
+    share = [ground_share(ch, fr, t) for fr, t in zip(frames, times)]
+    if tilts:
+        for fr, t, on in zip(frames, times, share):
+            if not on and _in_gait(ch, fr, t):
+                _bend_less(ch, fr, R.as_drawn(rig, fr["pose"], outlines), rest_line(rig),
+                           _C.CUTOUT_SETTLE_FREE * R.rest_height(rig), 1.0, ("neck", "head", "jaw"), gait=True)
+    if not any(share):
+        return
+    ease = _C.CUTOUT_SETTLE_EASE_SECONDS
+
+    def near(i: int) -> List[int]:
+        return [j for j in range(max(0, i - 12), min(len(times), i + 13)) if abs(times[j] - times[i]) <= ease + 1e-9]
+    _x0, y0, _x1, y1 = R.rest_bounds(rig)
+    free = _C.CUTOUT_SETTLE_FREE * max(1.0, y1 - y0)
+    line, unit = rest_line(rig), rig["unit"] or 1.0
+    moved: set = set()
+    tilt, lays = _tilts(ch, frames, times, share) if tilts else ([0.0] * len(frames), [0.0] * len(frames))
+    trunk = {pid: o for pid, o in outlines.items() if pid not in _headed(rig)}
+    for i, fr in enumerate(frames):
+        around = near(i)
+        w = min(share[i], sum(share[j] for j in around) / len(around)) if share[i] < 1 else \
+            sum(share[j] for j in around) / len(around)
+        if w <= 0:
+            continue
+        bear = R.as_drawn(rig, fr["pose"], outlines)
+        if abs(tilt[i]) > 0.05:
+            fr["root"] = {**fr["root"], "rotate": fr["root"].get("rotate", 0.0) + tilt[i] * w}
+            fr["T"] = R.pose_transforms(rig, {**fr["pose"], "__root__": fr["root"]})
+        if lays[i] > 0 and trunk:
+            _lower(fr, (line - R.lowest(fr["T"], R.as_drawn(rig, fr["pose"], trunk))[0]) * w * lays[i], unit)
+            _bend_less(ch, fr, bear, line, free, w * lays[i], ("neck", "head", "jaw"), turned=True)
+        else:
+            _head_up(ch, fr, bear, line, free, w)
+        if abs(tilt[i]) > 0.05:
+            _lower(fr, (line - R.lowest(fr["T"], bear)[0]) * w, unit)
+            _ground(ch, [fr])
+            moved.add(i)
+        loose = _free_limbs(ch, times[i])
+        swing = {pid: o for pid, o in bear.items() if pid in loose}
+        stand = {pid: o for pid, o in bear.items() if pid not in loose}
+        for _ in range(3):
+            low = R.lowest(fr["T"], stand if swing and stand else bear)[0]
+            if swing and stand:
+                low = max(low, R.lowest(fr["T"], swing)[0] - _C.CUTOUT_SETTLE_SWING_DIP * max(1.0, y1 - y0))
+            off = line - low
+            move = math.copysign(min(abs(off), max(0.0, 2 * (abs(off) - free))), off) * w
+            if abs(move) < 0.05:
+                break
+            _lower(fr, move, unit)
+            if move > 0:
+                _ground(ch, [fr])
+            moved.add(i)
+    if not tilts or not moved:
+        return
+    held = [s for s in ch.segs if not s.additive and s.clip.get("contacts")
+            and (s.clip["kind"] == "once" or not (s.moves or s.clip.get("travel")))
+            and any(s.t0 <= times[i] <= s.t1 for i in moved)]
+    if held:  # the body came to another height over its planted feet
+        _plant(ch, frames, times, only=held)
+        _ground(ch, frames)
+        _settle(ch, frames, times, tilts=False)
+
+
+def _stretches(low: List[int], times: List[float], room: float) -> List[List[int]]:
+    """Runs of frames round ``low`` (each widened by ``room`` seconds, joined where they meet)."""
+    out: List[List[int]] = []
+    for i in low:
+        a = b = i
+        while a > 0 and times[i] - times[a - 1] <= room:
+            a -= 1
+        while b < len(times) - 1 and times[b + 1] - times[i] <= room:
+            b += 1
+        if out and a <= out[-1][1] + 1:
+            out[-1][1] = b
+        else:
+            out.append([a, b])
+    return [list(range(a, b + 1)) for a, b in out]
+
+
+def _swing(frames: List[Dict[str, Any]], times: List[float], span: List[int], outline: List[Tuple[float, float]],
+           joint: Tuple[float, float], pid: str, base: float, tol: float, behind: List[bool], level: List[bool]
+           ) -> List[float]:
+    """Degrees a soft part turns in each frame of ``span`` so it lies on the ground: the path with the least of
+    part under the ground, turn and swing (no whip from one side to the other for a hair's depth). ``level``: the
+    trunk is upright, so a thick root just lies there."""
+    import numpy as np
+    turns = np.arange(-_C.CUTOUT_DRAPE_MAX_DEG, _C.CUTOUT_DRAPE_MAX_DEG + 1, 5.0)
+    pts = np.asarray(outline, dtype=float) - np.asarray(joint, dtype=float)
+    size = 100.0 * tol
+    move = np.abs(turns[:, None] - turns[None])
+    cost, came = np.where(turns == 0, 0.0, 1e6 if span[0] else 0.0), []
+    for n, i in enumerate(span):
+        s, a, _tx, _ty = frames[i]["T"][pid]
+        props = frames[i]["pose"].get(pid) or {}
+        r = np.radians(a + turns)
+        top = R.apply(frames[i]["T"][pid], *joint)[1]
+        low = top + (pts[:, 0:1] * float(props.get("scale_x", 1.0)) * s * np.sin(r)
+                     + pts[:, 1:2] * float(props.get("scale_y", 1.0)) * s * np.cos(r)).max(axis=0)
+        under = np.maximum(0.0, low - max(base, top + tol)) / size
+        dt = max(1e-3, times[i] - times[i - 1]) if i else 1 / 15
+        flat = np.abs(turns) <= _C.CUTOUT_DRAPE_FLAT_DEG
+        thick = float(under[flat].min())  # a thick root lies a little under: never turned on end for it
+        lies = level[n] and 3 * tol / size < thick <= _C.CUTOUT_DRAPE_THICK
+        shallow = np.minimum(under, max(3 * tol / size, 1.1 * thick if lies else 0.0))
+        seen = max(dt, _C.CUTOUT_DRAPE_SEEN_SECONDS)  # one frame of it shows, however short
+        here = (_C.CUTOUT_DRAPE_SHALLOW_COST * shallow + np.abs(turns) / 180) * min(dt, 0.1) \
+            + _C.CUTOUT_DRAPE_UNDER_COST * (under - shallow) * min(seen, 0.1)
+        if lies:
+            here = here + np.where(flat, 0.0, min(dt, 0.1))
+        if behind[n]:
+            here = here + np.where(turns < 0, 1e3, 0.0)
+        step = cost[None] + _C.CUTOUT_DRAPE_SWING_COST * (move / 180
+                                                         + np.maximum(0.0, move / seen / _C.CUTOUT_SWITCH_MAX_DEG_PER_S - 1))
+        came.append(step.argmin(axis=1))
+        cost = step.min(axis=1) + here
+    k = int(np.argmin(cost)) if span[-1] == len(times) - 1 else int(np.argmin(cost + np.where(turns == 0, 0.0, 1e6)))
+    out = []
+    for back in reversed(came):
+        out.append(float(turns[k]))
+        k = int(back[k])
+    return out[::-1]
+
+
+def _drape(ch: Char, frames: List[Dict[str, Any]], times: List[float]) -> None:
+    """Tails, wings, hems and capes never go through the ground or hold the body up: each one that would swings
+    about its joint (a skirt with the thighs, then gathered) until it lies on the ground; the next part down the chain follows from there."""
+    rig = ch.rig
+    if not R.on_ground(rig):
+        return
+    soft = R.ground_parts(rig)[1]
+    if not soft:
+        return
+    by_id = {p["id"]: p for p in rig["parts"]}
+    order = [p["id"] for p in rig["parts"] if p["id"] in soft]
+    T0 = R.pose_transforms(rig, {})
+    _x0, y0, _x1, y1 = R.rest_bounds(rig)
+    tol = 0.01 * max(1.0, y1 - y0)
+    base = {pid: max(0.0, R.lowest(T0, {pid: soft[pid]})[0]) + tol for pid in order}
+    thighs = [p["id"] for p in rig["parts"] if (p["std"] or "").startswith("leg_upper")]
+
+    def lean(pid: str, fr: Dict[str, Any]) -> float:
+        """How far the thighs turned from a skirt."""
+        T = fr["T"]
+        return _wrap180(sum(_wrap180(T[q][1] - T0[q][1]) for q in thighs) / len(thighs) - (T[pid][1] - T0[pid][1]))
+
+    for pid in order:
+        p, word = by_id[pid], R._part_word(by_id[pid])
+        gathers = word in ("skirt", "gown", "hem") and bool(thighs)
+        room = 0.03 * (y1 - y0) if p["std"] == "prop" else 0.0
+
+        def under(fr: Dict[str, Any], turn: float, qx: float = 1.0, qy: float = 1.0) -> float:
+            s, a, _tx, _ty = fr["T"][pid]
+            jx, jy = p["joint"]
+            top = R.apply(fr["T"][pid], jx, jy)[1]
+            props = fr["pose"].get(pid) or {}
+            r = math.radians(a + turn)
+            sn = s * math.sin(r) * qx * float(props.get("scale_x", 1.0))
+            cs = s * math.cos(r) * qy * float(props.get("scale_y", 1.0))
+            return top + max((x - jx) * sn + (y - jy) * cs for x, y in soft[pid]) - max(base[pid], top + tol)
+
+        def clear(fr: Dict[str, Any], side: int, most: float) -> float:
+            """Least turn that way that clears the ground, or comes as near to it as any (a thick part)."""
+            step = 5.0
+            seen = [under(fr, side * k * step) for k in range(int(most / step) + 1)]
+            least = max(0.0, min(seen) + 3 * tol)
+            hit = next(k for k, u in enumerate(seen) if u <= least)
+            lo, hi = max(0, hit - 1) * step, hit * step
+            for _ in range(5):
+                mid = (lo + hi) / 2
+                lo, hi = (lo, mid) if under(fr, side * mid) <= least else (mid, hi)
+            return hi
+        low = [i for i, fr in enumerate(frames) if fr.get("air", 0.0) < 0.5 and under(fr, 0.0) > room]
+        if not low:
+            continue
+        goals = [0.0] * len(frames)
+        if gathers:
+            for i in low:
+                way = lean(pid, frames[i])
+                side = 1 if way > 0 else -1
+                goals[i] = side * clear(frames[i], side, min(100.0, abs(way)))
+        else:
+            back = 0.0
+            if p["parent"] not in soft:
+                back = (_C.CUTOUT_DRAPE_BACK_DEG if word in ("cape", "cloak", "veil", "train") else
+                        _C.CUTOUT_DRAPE_TAIL_BACK_DEG if word in ("tail", "tails") else 0.0)
+            for span in _stretches(low, times, _C.CUTOUT_DRAPE_JOIN_SECONDS):
+                lean_by = [abs(_wrap180(frames[i]["T"][p["parent"]][1])) for i in span]
+                behind = [d < back for d in lean_by]
+                level = [d < _C.CUTOUT_DRAPE_BACK_DEG for d in lean_by]
+                for i, goal in zip(span, _swing(frames, times, span, soft[pid], p["joint"], pid, max(base[pid], 0.0),
+                                                tol, behind, level)):
+                    keep = math.copysign(max(0.0, abs(goal) - 10.0), goal)
+                    if goal and under(frames[i], keep) > max(0.0, under(frames[i], goal)):
+                        for _ in range(5):  # between the steps of the grid: just touching
+                            mid = (keep + goal) / 2
+                            if under(frames[i], mid) <= max(0.0, under(frames[i], goal)):
+                                goal = mid
+                            else:
+                                keep = mid
+                    goals[i] = goal
+        for i, fr in enumerate(frames):
+            near = [j for j in range(max(0, i - 12), min(len(times), i + 13))
+                    if abs(times[j] - times[i]) <= _C.CUTOUT_DRAPE_EASE_SECONDS + 1e-9]
+            goal, qx, qy = sum(goals[j] for j in near) / len(near), 1.0, 1.0
+            if not gathers and under(fr, goal) > max(3 * tol, under(fr, goals[i])):
+                goal = goals[i]  # eased into the ground
+            if gathers and under(fr, goal) > 0:
+                level = abs(math.sin(math.radians(fr["T"][pid][1] + goal))) > 0.7
+                while min(qx, qy) > _C.CUTOUT_DRAPE_MIN_SQUASH and under(fr, goal, qx, qy) > 0:
+                    qx, qy = (qx - 0.05, qy) if level else (qx, qy - 0.05)
+            if abs(goal) < 0.01 and qx == qy == 1.0:
+                continue
+            dst = fr["pose"].setdefault(pid, {})
+            dst["rotate"] = dst.get("rotate", 0.0) + goal
+            if qx < 1.0:
+                dst["scale_x"] = float(dst.get("scale_x", 1.0)) * qx
+            if qy < 1.0:
+                dst["scale_y"] = float(dst.get("scale_y", 1.0)) * qy
+            fr["T"] = R.pose_transforms(rig, {**fr["pose"], "__root__": fr["root"]})
 
 
 def _ik_bend(rig: Dict[str, Any], lower: str, face: int, u, k, j) -> int:
@@ -3840,6 +4837,8 @@ def _wrap180(d: float) -> float:
 
 def _eval(seg: Seg, ch: Char, t: float) -> Tuple[Dict[str, Dict[str, Any]], Dict[str, float]]:
     lags = None
+    if getattr(seg, "state", False):
+        return M.sample(seg.bound, seg.phase(t), max(0.0, t - seg.t0), seg.env, None)
     if any(p["lag"] for p in ch.rig["parts"]):
         per_phase = seg.rate if seg.clip["kind"] == "cycle" and not seg.moves else 1.0 / max(0.05, seg.clip["length"])
         lags = {p["id"]: p["lag"] * per_phase for p in ch.rig["parts"] if p["lag"]}
@@ -3852,9 +4851,12 @@ def _eval(seg: Seg, ch: Char, t: float) -> Tuple[Dict[str, Dict[str, Any]], Dict
         sw = p.get("swing")
         if sw is not None and sw != 1 and "rotate" in pose.get(p["id"], {}):
             pose[p["id"]] = {**pose[p["id"]], "rotate": pose[p["id"]]["rotate"] * sw}
+    _calm(ch, seg, pose, root)
     placed = _limb_targets(ch.rig, pose, root)
     if placed:
         seg.placed = placed
+    if not seg.additive:
+        R.limit_pose(ch.rig, pose)  # before a blend: two poses in range never meet round the back
     return pose, root
 
 
@@ -3874,6 +4876,37 @@ def _raised_arms(rig: Dict[str, Any]) -> List[str]:
     return got
 
 
+def face_point(rig: Dict[str, Any], name: str) -> Optional[Tuple[str, Tuple[float, float]]]:
+    """(head part, point in its drawing coordinates) of ``brow`` (over the front eye) or ``ear`` (its drawn ear, else
+    on the side of the head level with the eyes), the same spot on every drawn style; None: no such point here."""
+    if name not in _C.CUTOUT_FACE_POINTS:
+        return None
+    got = rig.setdefault("_face_points", {})
+    if name not in got:
+        std = {p["std"]: p for p in rig["parts"] if p.get("std")}
+        head, eye = std.get("head"), std.get("eye_r") or std.get("eye_l")
+        part = std.get("ear_r") if name == "ear" else None
+        T0 = R.pose_transforms(rig, {})
+
+        def box(p):
+            pts = [R.apply(T0[p["id"]], *q) for pp, _c in R._all_points(p["drawing"]) for q in pp] if p else []
+            return (min(q[0] for q in pts), min(q[1] for q in pts), max(q[0] for q in pts), max(q[1] for q in pts)) \
+                if pts else None
+        hb, eb, own = box(head), box(eye), box(part)
+        at = None
+        if own:
+            at = (own[0] + own[2]) / 2, (own[1] + own[3]) / 2
+        elif hb and eb and name == "ear":
+            at = hb[0] + _C.CUTOUT_FACE_EAR_BACK * (hb[2] - hb[0]), (eb[1] + eb[3]) / 2 + (eb[3] - eb[1])
+        elif hb and eb:
+            at = eb[2], eb[1] - _C.CUTOUT_FACE_BROW_UP * (hb[3] - hb[1])
+        got[name] = None
+        if at and head:
+            sc, a, tx, ty = T0[head["id"]]
+            got[name] = head["id"], R._rot(-a, (at[0] - tx) / sc, (at[1] - ty) / sc)
+    return got[name]
+
+
 def _limb_targets(rig: Dict[str, Any], pose: Dict[str, Dict[str, Any]], root: Dict[str, float]) -> List[str]:
     """A clip's ``to`` / ``ahead`` / ``up`` on a hand / foot = where it goes: ``to`` one of the body's own parts
     (its drawn centre; an eye, the mouth, the chest), else its shoulder / hip, plus ``ahead`` / ``up``
@@ -3887,6 +4920,7 @@ def _limb_targets(rig: Dict[str, Any], pose: Dict[str, Dict[str, Any]], root: Di
     if not want:
         return placed
     by_id = {p["id"]: p for p in rig["parts"]}
+    lims = R.joint_limits(rig)
     _x0, y0, _x1, y1 = R.bounds(rig)
     h = max(1.0, y1 - y0)
     for pid, props in want.items():
@@ -3907,26 +4941,55 @@ def _limb_targets(rig: Dict[str, Any], pose: Dict[str, Dict[str, Any]], root: Di
         if l1 < 1e-6 or l2 < 1e-6:
             continue
         bx, by = ux, uy
-        ref = R.resolve_joint(R.joint_index(rig), to, None) if to else []
+        spot = face_point(rig, to) if to else None
+        ref = R.resolve_joint(R.joint_index(rig), to, None) if to and spot is None else []
+        hand = (0.0, 0.0)
+        if spot is not None:  # the hand itself arrives: its tip at the brow, its palm at the ear; offsets x the arm
+            from src.gallery.visuals import aim as _AIM
+            from src.gallery.visuals import attach as AT
+            bx, by = R.apply(T[spot[0]], *spot[1])
+            away = pe["joint"][0] - pl["joint"][0], pe["joint"][1] - pl["joint"][1]
+            end = AT.grip_point(rig, pe) if to == "ear" else _AIM._tip(rig, pe, away)
+            hand = end[0] - pe["joint"][0], end[1] - pe["joint"][1]
+            h_ = l1 + l2
+        else:
+            h_ = h
         if ref and ref[0] in T:
             pts = [R.apply(T[ref[0]], *q) for pp, _c in R._all_points(by_id[ref[0]]["drawing"]) for q in pp]
             if pts:
                 bx = (min(q[0] for q in pts) + max(q[0] for q in pts)) / 2
                 by = (min(q[1] for q in pts) + max(q[1] for q in pts)) / 2
-        goal = (bx + ahead * h, by - up * h)
-        far = math.dist((ux, uy), goal)
-        if far > (l1 + l2) * 0.999:
-            f = (l1 + l2) * 0.999 / far
-            goal = (ux + (goal[0] - ux) * f, uy + (goal[1] - uy) * f)
-        a1, a2 = ik.two_bone((ux, uy), goal, l1, l2, _ik_bend(rig, lower, 1, (ux, uy), (kx, ky), (jx, jy)))
-        rest1 = math.degrees(math.atan2(pl["joint"][1] - pu["joint"][1], pl["joint"][0] - pu["joint"][0]))
+            else:
+                bx, by = R.apply(T[ref[0]], *by_id[ref[0]]["joint"])
+        aim_at = (bx + ahead * h_, by - up * h_)
         rest2 = math.degrees(math.atan2(pe["joint"][1] - pl["joint"][1], pe["joint"][0] - pl["joint"][0]))
+        bend = _ik_bend(rig, lower, 1, (ux, uy), (kx, ky), (jx, jy))
+        off, lift = hand, (0.0, 0.0)
+        for _ in range(4 if spot is not None else 1):
+            goal = (aim_at[0] - off[0], aim_at[1] - off[1])
+            far = math.dist((ux, uy), goal)
+            lift = (0.0, 0.0)
+            if far > (l1 + l2) * 0.999:
+                f = (l1 + l2) * 0.999 / far
+                near = (ux + (goal[0] - ux) * f, uy + (goal[1] - uy) * f)
+                if spot is not None:  # a short arm: the shoulder comes up the rest of the way
+                    short = math.dist(near, goal)
+                    g = min(1.0, _C.CUTOUT_FACE_SHRUG_MAX * h / max(1e-6, short))
+                    lift = (goal[0] - near[0]) * g, (goal[1] - near[1]) * g
+                goal = near
+            a1, a2 = ik.two_bone((ux, uy), goal, l1, l2, bend)
+            off = R._rot(a1 + a2 - rest2 + pe["rest"] + float(props.get("rotate") or 0.0), *hand)
+        rest1 = math.degrees(math.atan2(pl["joint"][1] - pu["joint"][1], pl["joint"][0] - pu["joint"][0]))
         a_par = par[1] if pu["parent"] else 0.0
-        r1 = _wrap180(a1 - rest1 - a_par - pu["rest"])
-        r2 = _wrap180(a1 + a2 - rest2 - (a_par + pu["rest"] + r1) - pl["rest"])
+        r1 = R.near_limits(rig, upper, a1 - rest1 - a_par - pu["rest"])
+        r2 = R.near_limits(rig, lower, a1 + a2 - rest2 - (a_par + pu["rest"] + r1) - pl["rest"])
         for pid_, r_ in ((upper, r1), (lower, r2)):
             was = pose.setdefault(pid_, {}).get("rotate", 0.0)
-            pose[pid_]["rotate"] = was + w * _wrap180(r_ - was)
+            pose[pid_]["rotate"] = was + w * (r_ - was if pid_ in lims else _wrap180(r_ - was))
+        if any(lift):
+            dx, dy = R._rot(-a_par, *lift)
+            up_ = pose.setdefault(upper, {})
+            up_["x"], up_["y"] = up_.get("x", 0.0) + w * dx / rig["unit"], up_.get("y", 0.0) + w * dy / rig["unit"]
         if w > 0:
             placed += [upper, lower]
         if not props:
@@ -3935,8 +4998,9 @@ def _limb_targets(rig: Dict[str, Any], pose: Dict[str, Dict[str, Any]], root: Di
 
 
 def _mix(a: Dict[str, Dict[str, Any]], b: Dict[str, Dict[str, Any]], w: float,
-         forward: Any = ()) -> Dict[str, Dict[str, Any]]:
-    """Blend two poses; ``forward`` = part ids that turn only clockwise; other joints take the shortest arc."""
+         forward: Any = (), limited: Any = ()) -> Dict[str, Dict[str, Any]]:
+    """Blend two poses; ``forward`` = part ids that turn only clockwise, ``limited`` = those with joint limits (straight
+    through their range); other joints take the shortest arc."""
     if w >= 1:
         return b
     if w <= 0:
@@ -3961,7 +5025,7 @@ def _mix(a: Dict[str, Dict[str, Any]], b: Dict[str, Dict[str, Any]], w: float,
                 continue
             dflt = 1.0 if prop in M.SCALE_PROPS else 0.0
             va, vb = pa.get(prop, dflt), pb.get(prop, dflt)
-            d = _wrap180(vb - va) if prop == "rotate" else vb - va
+            d = _wrap180(vb - va) if prop == "rotate" and pid not in limited else vb - va
             if prop == "rotate" and pid in forward:
                 d = (vb - va) % 360.0
             props[prop] = va + d * w
@@ -3982,25 +5046,141 @@ def _mix_root(a: Dict[str, float], b: Dict[str, float], w: float) -> Dict[str, f
     return out
 
 
+def _calm(ch: Char, seg: Seg, pose: Dict[str, Dict[str, Any]], root: Dict[str, float]) -> None:
+    """A clip never turns a part that stays still (nor what that part hangs on); a wide thing rocks less, so its
+    ends stay by the ground."""
+    calm = ch.__dict__.get("calm_parts")
+    if calm is None:
+        calm = ch.calm_parts = R.still_parts(ch.rig)[1]
+    for pid in calm:
+        if pid in pose:
+            pose[pid] = {k: x for k, x in pose[pid].items() if k not in ("rotate", "y")}
+    if root.get("rotate") and seg.clip.get("builtin") and seg.clip.get("name") in _C.CUTOUT_STANDING_CLIPS:
+        x0, y0, x1, y1 = R.rest_bounds(ch.rig)
+        lift = (x1 - x0) / 2 * math.sin(math.radians(5.0))
+        root["rotate"] *= min(1.0, _C.CUTOUT_ROCK_LIFT * (y1 - y0) / max(1e-6, lift))
+
+
+def _is_body(ch: Char) -> bool:
+    return ch.rig.get("kind") not in ("object", "vehicle", "plant")
+
+
+def _steps(ch: Char, seg: Seg) -> Dict[str, Dict[str, float]]:
+    """{part: {late, early, arc, fade}} of a named state's beat: how its own parts come in, and how the parts of the
+    state it leaves go (what came late leaves first)."""
+    got = getattr(seg, "steps", None)
+    if got is None:
+        was = max((s for s in ch.segs if getattr(s, "state", False) and s.t0 < seg.t0), key=lambda s: s.t0, default=None)
+        name = was.clip.get("name") if was is not None else ch.rig.get("_state") or next(iter(ch.rig.get("states") or {}), "")
+        got = {pid: {("early" if k == "delay" else k): x for k, x in how.items()}
+               for pid, how in ((seg.clip.get("steps_back") or {}).get(name) or {}).items()}
+        for pid, how in (seg.clip.get("steps") or {}).items():
+            got[pid] = {("late" if k == "delay" else k): x for k, x in how.items()}
+        seg.steps = got
+    return got
+
+
+def _mix_state(a: Dict[str, Dict[str, Any]], b: Dict[str, Dict[str, Any]], w: float, seg: Seg, ch: Char
+               ) -> Dict[str, Dict[str, Any]]:
+    """``_mix`` into a named state, each part at its own time: late or early, over an arc, fading in or out."""
+    out = _mix(a, b, w, _forward_parts(ch.rig), R.joint_limits(ch.rig))
+    if not 0 < w < 1:
+        return out
+    out = dict(out)
+    by_id = {p["id"]: p for p in ch.rig["parts"]}
+    for pid, how in _steps(ch, seg).items():
+        pa, pb = a.get(pid, {}), b.get(pid, {})
+        if "swap" in pb and "swap" not in pa:
+            pa = {**pa, "swap": ""}
+        late, early = how.get("late", 0.0), how.get("early", 0.0)
+        u = max(0.0, (w - late) / (1.0 - late)) if late else min(1.0, w / (1.0 - early))
+        got = dict(_mix({pid: pa}, {pid: pb}, u, _forward_parts(ch.rig), R.joint_limits(ch.rig)).get(pid, {}))
+        if how.get("arc") and any(abs(pa.get(k, 0.0) - pb.get(k, 0.0)) > 1e-6 for k in ("x", "y")):
+            got["y"] = got.get("y", 0.0) - how["arc"] * 4.0 * u * (1.0 - u)
+        if how.get("fade") and pid in by_id and (pa.get("swap") or "") != (pb.get("swap") or ""):
+            shown = [bool(_swap_drawing(by_id[pid], q.get("swap")).get("shapes")) for q in (pa, pb)]
+            if shown[0] != shown[1]:
+                got["swap"] = (pb if shown[1] else pa).get("swap") or "plain"
+                got["_fade"] = u if shown[1] else 1.0 - u
+        out[pid] = got
+    return out
+
+
+def _swap_drawing(p: Dict[str, Any], swap: Any) -> Dict[str, Any]:
+    return (p["swaps"].get(swap) if swap else None) or p["drawing"]
+
+
+def _held_state(ch: Char, seg: Optional[Seg], t: float) -> Dict[str, Dict[str, Any]]:
+    """The pose of the named states in force under ``seg`` at ``t``: the last one its timeline passed before
+    ``seg``, then the ones played over it since."""
+    states = ch.__dict__.get("state_segs")
+    if states is None or states[0] != len(ch.segs):
+        states = ch.state_segs = (len(ch.segs), sorted((s for s in ch.segs if getattr(s, "state", False)),
+                                                       key=lambda s: s.t0))
+    pose: Dict[str, Dict[str, Any]] = {}
+    for s in states[1]:
+        if s.t0 > t + 1e-9 or s is seg or (not s.additive and seg is not None and s.t0 > seg.t0):
+            continue
+        if seg is not None and getattr(seg, "state", False) and s.t0 <= seg.t0:
+            continue
+        w = _smooth((t - s.t0) / s.blend) if s.blend > 0 else 1.0
+        pose = _mix_state(pose, _eval(s, ch, t)[0], w, s, ch)
+    return pose
+
+
+def _over_state(ch: Char, held: Dict[str, Dict[str, Any]], pose: Dict[str, Dict[str, Any]]
+                ) -> Dict[str, Dict[str, Any]]:
+    """A clip's pose on top of the state in force. A thing's clip moves it from where the state holds it; a body's
+    own motion takes over the parts it moves, and a posture ends once a clip moves its legs."""
+    if not held:
+        return pose
+    body = _is_body(ch)
+    if body:
+        std = {p["id"]: p.get("std") or "" for p in ch.rig["parts"]}
+        if any(std.get(pid, "").startswith("leg_") and "rotate" in props for pid, props in pose.items()):
+            held = {pid: {k: x for k, x in props.items() if k in M.STEP_PROPS}
+                    if std.get(pid, "").startswith(_C.CUTOUT_POSTURE_STDS) else props for pid, props in held.items()}
+    out = {pid: dict(props) for pid, props in held.items() if props}
+    for pid, props in pose.items():
+        dst = out.setdefault(pid, {})
+        for prop, x in props.items():
+            if body or prop in M.STEP_PROPS or prop not in dst:
+                dst[prop] = x
+            elif prop in M.SCALE_PROPS or prop == "_fade":
+                dst[prop] *= x
+            else:
+                dst[prop] += x
+    return out
+
+
+def _main_pose(ch: Char, seg: Seg, t: float) -> Tuple[Dict[str, Dict[str, Any]], Dict[str, float]]:
+    pose, root = _eval(seg, ch, t)
+    held = _held_state(ch, seg, t)
+    if getattr(seg, "state", False):
+        return (_over_state(ch, pose, held) if held and _is_body(ch) else {**pose, **held}), root
+    return _over_state(ch, held, pose), root
+
+
 def _pose_at(ch: Char, t: float):
     """(pose, root, facing, (x, y)) at time t."""
     main = [s for s in ch.segs if not s.additive and s.t0 <= t + 1e-9]
     if not main:
         main = [s for s in ch.segs if not s.additive][:1]
     cur = main[-1]
-    pose, root = _eval(cur, ch, t)
+    pose, root = _main_pose(ch, cur, t)
     w = _smooth((t - cur.t0) / cur.blend) if cur.blend > 0 else 1.0
     target = pose
     if w < 1 and len(main) > 1:
-        pp, pr = _eval(main[-2], ch, t)
-        pose, root = _mix(pp, pose, w, _forward_parts(ch.rig)), _mix_root(pr, root, w)
+        pp, pr = _main_pose(ch, main[-2], t)
+        pose, root = _mix_state(pp, pose, w, cur, ch), _mix_root(pr, root, w)
     elif w < 1 and getattr(cur, "from_rest", False) and t >= cur.t0:
-        pose = {pid: {k: x for k, x in props.items() if k not in M.STEP_PROPS or w >= 0.5}
-                for pid, props in _mix({}, pose, w, _forward_parts(ch.rig)).items()}
+        own = _steps(ch, cur)
+        pose = {pid: {k: x for k, x in props.items() if k not in M.STEP_PROPS or w >= 0.5 or pid in own}
+                for pid, props in _mix_state({}, pose, w, cur, ch).items()}
         root = _mix_root({}, root, w)
     held = set(getattr(cur, "placed", ()) or ())
     for s in ch.segs:
-        if not s.additive or not (s.t0 <= t <= s.t1 + 1e-9):
+        if not s.additive or getattr(s, "state", False) or not (s.t0 <= t <= s.t1 + 1e-9):
             continue
         ap, ar = _eval(s, ch, t)
         for pid, props in ap.items():
@@ -4141,6 +5321,7 @@ def _emit(ch: Char, frames: List[Dict[str, Any]], times: List[float], images: Di
     rig = ch.rig
     out: List[Dict[str, Any]] = []
     order = {p["id"]: i for i, p in enumerate(rig["parts"])}
+    place = R.still_parts(rig)[0]
     variants: Dict[Tuple[str, int, str, float], List[int]] = {}
     view = rig.get("_view") or ""
     for fi, fr in enumerate(frames):
@@ -4167,10 +5348,18 @@ def _emit(ch: Char, frames: List[Dict[str, Any]], times: List[float], images: Di
         x0, y0b, x1, y1b = R.bounds(rig)
         sx, sy, ss, so = [], [], [], []
         tall = max(40.0, (y1b - y0b) * ch.k)
-        for t, fr in zip(times, frames):
+        bear = R.ground_parts(rig)[0] if R.on_ground(rig) else {}
+        floor = min(0.0, R.lowest(R.pose_transforms(rig, {}), bear)[0]) if bear else 0.0
+        prints = _footprints(ch, frames, times)
+        for fi, (t, fr) in enumerate(zip(times, frames)):
             gx, gy = fr["xy"]
             lift = max(0.0, -fr["root"].get("y", 0.0) * rig["unit"] * ch.k)
+            if bear:  # a pose or state that holds the body up without moving its root
+                lift = max(lift, (floor - R.lowest(fr["T"], R.as_drawn(rig, fr["pose"], bear))[0]) * ch.k - 0.1 * tall)
             sc = max(0.35, 1.0 - 0.55 * lift / tall)
+            if prints:
+                gx += fr["face"] * ch.k * prints[fi][0]
+                sc *= prints[fi][1]
             sx.append([t, round(gx, 2)])
             sy.append([t, round(gy, 2)])
             ss.append([t, round(sc, 3)])
@@ -4190,10 +5379,15 @@ def _emit(ch: Char, frames: List[Dict[str, Any]], times: List[float], images: Di
     merged = RR.silhouette_groups(rig)
     under: Dict[str, List[Dict[str, Any]]] = {}
     owner: List[Optional[str]] = [None] * len(out)
+    lined: List[Tuple[Dict[str, Any], str, set, List[Dict[str, Any]], float]] = []
+    edged = RR.edge_frames(rig, frames, merged)
     for key in sorted(variants, key=lambda k: (k[3], order[k[0]], k[1])):
         pid, face, swap, z = key
         p = rig["parts"][order[pid]]
         drawing = p["swaps"][swap] if swap else p["drawing"]
+        if not swap and pid in merged and merged.get(pid) == merged.get(p.get("parent")) and any(
+                abs(float((fr["pose"].get(pid) or {}).get("rotate") or 0.0)) > _C.RIG_ROOT_BEND for fr in frames):
+            drawing = RR.round_root(rig, p, drawing)
         kids = R.drawing_elements(rig, drawing, mirror=face < 0, colours=ch.colours, image_key=image_key,
                                   scale=ch.k)
         if _DARK_GROUND.get() and (pid == "glow" or pid.startswith("glow_")):
@@ -4206,6 +5400,7 @@ def _emit(ch: Char, frames: List[Dict[str, Any]], times: List[float], images: Di
         shown = set(variants[key])
         jd = (p["joint"][0] * face, p["joint"][1])
         a_prev = None
+        stays = pid in place and not ch.attach_events
         for fi, (t, fr) in enumerate(zip(times, frames)):
             props = fr["pose"].get(pid) or {}
             qx.append([t, round(float(props.get("scale_x", 1.0)), 4)])
@@ -4214,6 +5409,8 @@ def _emit(ch: Char, frames: List[Dict[str, Any]], times: List[float], images: Di
             if a_prev is not None:
                 a = a_prev + _wrap180(a - a_prev)
             a_prev = a
+            if stays:
+                tx, ty = tx + frames[0]["xy"][0] - fr["xy"][0], ty + frames[0]["xy"][1] - fr["xy"][1]
             jx, jy = R._rot(a, jd[0] * s, jd[1] * s)
             xs.append([t, round(tx + jx, 2)])
             ys.append([t, round(ty + jy, 2)])
@@ -4257,6 +5454,8 @@ def _emit(ch: Char, frames: List[Dict[str, Any]], times: List[float], images: Di
             VEC.note_source(el["id"], f"rig {rig.get('name') or ch.label} is drawn from a picture (part images)")
         out.append(el)
         owner.append(merged.get(pid))
+        if edged and pid in merged:
+            lined.append((el, pid, shown, copy.deepcopy(line_kids), face))
         if line_kids:
             inner = el["children"][0]["children"]
             if len(inner) == 1 and inner[0].get("type") == "group" and "scale_x" in inner[0]:
@@ -4268,6 +5467,11 @@ def _emit(ch: Char, frames: List[Dict[str, Any]], times: List[float], images: Di
         for e in out:
             if str(e.get("id") or "").startswith(f"{ch.id}-"):
                 e["effects"] = paper
+    if edged:
+        for el, extra in RR.overlap_edges(rig, lined, edged, times):
+            at = next(i for i, e in enumerate(out) if e is el)
+            out[at:at] = extra
+            owner[at:at] = [None] * len(extra)
     for at, g in sorted(((owner.index(g), g) for g in under if g in owner), reverse=True):
         out[at:at] = under[g]
     return RR.body_wrap(out, rig, ch.k, f"{ch.id}-body", ch.colours)
@@ -4313,12 +5517,12 @@ def _attach_q(carrier: Char, e: Dict[str, Any]) -> Tuple[str, Tuple[float, float
     return e["_q"]
 
 
-def _attach_rest_point(carrier: Char, e: Dict[str, Any], t: float) -> Tuple[float, float]:
+def _attach_rest_point(carrier: Char, e: Dict[str, Any], t: float, depth: int = 0) -> Tuple[float, float]:
     """Where the part's point is at rest when the carrier stands where its beats put it at t (beat planning; the
     live point replaces it frame by frame)."""
     pid, q = _attach_q(carrier, e)
     T0 = R.pose_transforms(carrier.rig, {})
-    x, y = carrier.pos_at(t)
+    x, y = carrier.rest_at(t, depth)
     f = carrier.facing_at(t)
     px, py = R.apply(T0[pid], *q)
     dx, dy = e["at"]
@@ -4382,6 +5586,27 @@ def _grip(v: _V, seg: "Seg", aim: Any, ch: Char, chars: Dict[str, Char]) -> None
     prop.attach_events.sort(key=lambda e: e["t0"])
 
 
+def _bite(e: Dict[str, Any], prop: Char, chars: Dict[str, Char]) -> None:
+    """A thing thrown to a mouth / beak (no point given) is caught in it: the grip point lies in the thing, its
+    middle for a small or flat one (a stick across the jaw), a bite's depth under its top for a long one, in from
+    its near edge for one big all round (it sticks out ahead of the face, not over it)."""
+    from src.gallery.visuals import attach as AT
+    holder = chars[e["to"]]
+    part = AT.find_part(holder.rig, e.get("part") or "")
+    if part is None or e.get("point_given") or e.get("self") or AT.grips(part) \
+            or not str(part.get("std") or part["id"]).startswith(("head", "jaw", "mouth", "nose", "beak")):
+        return
+    from src.gallery.visuals import aim as _AIM
+    e["point"], e["hang"] = "grip", True
+    e.pop("_q", None)
+    bite = _C.ATTACH_BITE_SHARE * _AIM.head_px(holder) / max(1e-6, prop.k)
+    x0, y0, x1, y1 = R.bounds(prop.rig)
+    if (y1 - y0) / 2 > bite and (x1 - x0) / 2 > bite:
+        e["at"] = (e["at"][0] + ((x1 - x0) / 2 - bite) * prop.k, e["at"][1])
+        bite = (y1 - y0) / 2
+    e["bite"] = bite
+
+
 def _release(v: _V, seg: "Seg", aim: Any, ch: Char, chars: Dict[str, Char]) -> None:
     """Release at the beat's end: what this character holds lets go: place (keeps its world place), drop (falls to
     its ground line), or a throw (a gravity arc to a point, or into a part: caught there). ``what`` names
@@ -4413,6 +5638,7 @@ def _release(v: _V, seg: "Seg", aim: Any, ch: Char, chars: Dict[str, Char]) -> N
         p1, h, catch = (p0[0], prop.pos_at(seg.t1)[1]), 0.0, None
     elif rel.get("ev") is not None:
         catch = rel["ev"]
+        _bite(catch, prop, chars)
         p1 = _attach_rest_point(chars[catch["to"]], catch, seg.t1)
         h = rel["height"]
     elif rel.get("ahead") is not None:
@@ -4436,7 +5662,7 @@ def _release(v: _V, seg: "Seg", aim: Any, ch: Char, chars: Dict[str, Char]) -> N
     prop.attach_events.append(fl)
     if catch is not None:
         cev = {k: x for k, x in catch.items() if not k.startswith("_")}
-        cev.update({"t0": t1, "t1": AT.INF, "where": seg.aim_where})
+        cev.update({"t0": t1, "t1": AT.INF, "where": seg.aim_where, "handed": True})
         fl["flight"]["catch"] = cev
         prop.attach_events.append(cev)
     prop.attach_events.sort(key=lambda x: x["t0"])
@@ -4470,6 +5696,37 @@ def _keep_at(ch: Char, e: Dict[str, Any], chars: Dict[str, Char], carriers) -> N
     e["_keep"] = True
 
 
+def _hold_fast(ch: Char, frames: List[Dict[str, Any]], times: List[float], chars: Dict[str, Char],
+               carriers: Dict[str, List[Dict[str, Any]]]) -> None:
+    """A gripped thing stays in the grip at the point the hand / mouth took: its own sway bends it round that point
+    (a rose's stem swung out of the palm), and what the reach left between the two closes (a miss past the
+    limit stays, the checks name it)."""
+    for e in ch.attach_events:
+        if not e.get("keep") or e.get("slide") or e.get("flight") or e["to"] not in carriers:
+            continue
+        holder = chars[e["to"]]
+        seg = next((s for s in holder.segs if getattr(s, "aim_beat", None) is not None and s.aim_beat.grip
+                    and s.aim_beat.ev is not None and s.aim_beat.ev["to"] == ch.id and abs(s.t1 - e["t0"]) < 1e-6), None)
+        if seg is None:
+            continue
+        pid, q = _attach_q(ch, seg.aim_beat.ev)
+        rest = R.apply(R.pose_transforms(ch.rig, {})[pid], *q)
+        limit = _C.CUTOUT_AIM_MISS_PX * max(1.0, holder.k) * _C.VERB_GRIP_SLACK
+        for i, t in enumerate(times):
+            fr = frames[i]
+            if not e["t0"] <= t < e["t1"] or fr.get("att") is None:
+                continue
+            gx, gy, _a, _s = _attach_point({**e, "at": (0.0, 0.0)}, i, chars, carriers)
+            lx, ly = _stage_pt(ch, fr, *R.apply(fr["T"][pid], *q))
+            st = fr["att"]
+            rx, ry = _stage_pt(ch, fr, *(R.apply(R.about(0.0, 0.0, 1.0, fr["face"] * st[2]), *rest) if st[2] else rest))
+            if math.dist((gx, gy), (rx, ry)) <= limit:
+                w = _smooth((t - e["t0"]) / _C.CUTOUT_SWITCH_BLEND_SECONDS)
+                rx, ry = rx + (gx - rx) * w, ry + (gy - ry) * w
+            x, y = fr["xy"]
+            fr["xy"] = (x + rx - lx, y + ry - ly)
+
+
 def _flight_ends(ch: Char, e: Dict[str, Any], chars: Dict[str, Char], carriers) -> Tuple[Tuple[float, float],
                                                                                           Tuple[float, float]]:
     """(start, end) anchor points of a throw / drop: where the hand let go, where it lands (the catcher's part at
@@ -4480,9 +5737,8 @@ def _flight_ends(ch: Char, e: Dict[str, Any], chars: Dict[str, Char], carriers) 
         j = _frame_at(carriers[src["to"]], e["t0"])
         if src.get("keep") and "_keep" not in src:
             _keep_at(ch, src, chars, carriers)
-        px, py, a, sc = _attach_point(src, j, chars, carriers)
-        ox, oy = _self_off(ch, src, e["t0"], a, sc)
-        fl["_p0"] = (px - ox, py - oy)
+        px, py, fl["_a0"], _sc = _held_place(ch, src, j, e["t0"], chars, carriers)
+        fl["_p0"] = (px, py)
     if "_p1" not in fl:
         c = fl.get("catch")
         if c is not None and c["to"] in carriers:
@@ -4504,8 +5760,164 @@ def _flight_state(ch: Char, e: Dict[str, Any], t: float, chars: Dict[str, Char],
     (x0, y0), (x1, y1) = _flight_ends(ch, e, chars, carriers)
     u = max(0.0, min(1.0, (t - e["t0"]) / max(1e-6, e["t1"] - e["t0"])))
     k = PH._parabola_k(y0, y1, e["flight"]["h"])
-    a = 360.0 * e["flight"].get("spin", 0.0) * u
+    a = 360.0 * e["flight"].get("spin", 0.0) * u + _wrap180(e["flight"].get("_a0", 0.0)) * (1.0 - u)
     return x0 + (x1 - x0) * u, y0 + (y1 - y0) * u - k * u * (1 - u), a, 1.0, 1.0
+
+
+def _seat_of(ch: Char, bl: Dict[str, Any], chars: Dict[str, Char]) -> Optional[Tuple[Char, Dict[str, Any]]]:
+    """(carrier, its part) a beat puts ``ch`` on, or where it already is."""
+    from src.gallery.visuals import attach as AT
+    att = bl.get("attach")
+    to = att if isinstance(att, dict) else bl.get("to") if att and isinstance(bl.get("to"), dict) else None
+    if to is not None:
+        low = {_snake(k): x for k, x in to.items()}
+        cid, part = _snake(low.get("to") or low.get("id")), low.get("part") or ""
+    else:
+        e = ch.attach_events[-1] if ch.attach_events else None
+        if e is None or e.get("t1") != AT.INF:
+            return None
+        cid, part = e["to"], e["part"]
+    p = AT.find_part(chars[cid].rig, part) if cid in chars and cid != ch.id else None
+    return None if p is None else (chars[cid], p)
+
+
+def _seat_lift(ch: Char, leg: Optional[Dict[str, Any]], seat: Optional[Dict[str, Any]]) -> float:
+    """How far (stage px) the hip is above a cushion (use "sit"): half the thigh's thickness, so it lies on it."""
+    if leg is None or seat is None or seat.get("use") != "sit" or not str(leg.get("std") or "").startswith("leg_"):
+        return 0.0
+    xs = [q[0] for pts, _c in R._all_points(leg["drawing"]) for q in pts]
+    return (max(xs) - min(xs)) / 2 * ch.k * _C.CUTOUT_SEAT_SINK if xs else 0.0
+
+
+def _seat_facing(carrier: Char, part: Dict[str, Any], t: float) -> int:
+    return carrier.facing_at(t) * (-1 if part.get("faces") == "back" else 1)
+
+
+def _upright_clip(clip: Dict[str, Any]) -> Dict[str, Any]:
+    """A clip that ends sitting, made to end standing: its turns run to the rest pose instead."""
+    def level(keys: Any) -> Any:
+        if isinstance(keys, (int, float)):
+            return 0
+        if not (isinstance(keys, list) and keys and all(isinstance(k, (list, tuple)) and len(k) >= 2 for k in keys)):
+            return keys
+        (u0, a), (u1, b) = keys[0][:2], keys[-1][:2]
+        return [[k[0], round(k[1] - a - (b - a) * (k[0] - u0) / max(1e-6, u1 - u0), 2), *k[2:]] for k in keys]
+    out = dict(clip)
+    out["channels"] = {pid: {q: level(x) if q == "rotate" and pid != "root" else x for q, x in props.items()}
+                       for pid, props in (clip.get("channels") or {}).items()}
+    return out
+
+
+def _hold_bars(ch: Char, frames: List[Dict[str, Any]], times: List[float], chars: Dict[str, Char],
+               carriers: Dict[str, List[Dict[str, Any]]]) -> None:
+    """A rider astride or on a deck keeps its hands on the carrier's handlebar (parts with use "hold"), one that sits
+    has its feet on its floor (use "feet"), unless a beat of the call's gives them something else to do."""
+    from src.gallery.visuals import aim as _AIM
+    from src.gallery.visuals import attach as AT
+    if not alive_kind(ch) or ch.rig.get("kind") != "biped":
+        return
+    for e in ch.attach_events:
+        car = chars.get(e["to"])
+        part = AT.find_part(car.rig, e["part"]) if car is not None and e["to"] in carriers else None
+        if part is None or part.get("use") not in ("stand", "astride", "sit"):
+            continue
+        bars = [p for p in car.rig["parts"] if p.get("use") == "hold"] if part["use"] != "sit" else []
+        floor = next((p for p in car.rig["parts"] if p.get("use") == "feet"), None) if part["use"] != "stand" else None
+        legs = [(up_, lo_, end_, low_) for end_, lo_, up_, low_, _pts in ground_ends(ch.rig)] if floor else []
+        if not bars and not legs:
+            continue
+        arms = _AIM.arms(ch.rig, "both") if bars else []
+        w = 0.0
+        for i, t in enumerate(times):
+            seg = _seg_at(ch, t)
+            busy = seg is not None and not (seg.idle or getattr(seg, "verb", False)) or any(
+                s.additive and s.t0 <= t < s.t1 for s in ch.segs)
+            on = e["t0"] - 1e-9 <= t < e["t1"] and not busy
+            step = (times[i] - times[i - 1]) / _C.CUTOUT_HANDLE_SECONDS if i else 1.0
+            w = max(0.0, min(1.0, w + (step if on else -step)))
+            if i == 0 and on:
+                w = 1.0
+            if w <= 0 or frames[i].get("att") is None:
+                continue
+            for upper, lower, end, low in legs:
+                cfr = carriers[car.id][i]
+                _fx, fy = _stage_pt(car, cfr, *R.apply(cfr["T"][floor["id"]], *AT.part_point(car.rig, floor, "top")))
+                joint = next(q for q in ch.rig["parts"] if q["id"] == end)["joint"]
+                jx, jy = _stage_pt(ch, frames[i], *R.apply(frames[i]["T"][lower], *joint))
+                ty = fy - (low - joint[1]) * ch.k
+                _reach_to(ch, frames[i], end, lower, upper, (jx, jy + (ty - jy) * _smooth(w)), (0.0, 1.0 - _smooth(w)))
+            for k, arm in enumerate(arms):
+                upper, lower, end = arm[:3]
+                p = bars[min(k, len(bars) - 1)]
+                cfr = carriers[car.id][i]
+                gx, gy = _stage_pt(car, cfr, *R.apply(cfr["T"][p["id"]], *AT.part_point(car.rig, p, "centre")))
+                hx, hy = _stage_pt(ch, frames[i], *R.apply(frames[i]["T"][end], *AT.grip_point(ch.rig, next(
+                    q for q in ch.rig["parts"] if q["id"] == end))))
+                jx, jy = _stage_pt(ch, frames[i], *R.apply(frames[i]["T"][lower], *next(
+                    q for q in ch.rig["parts"] if q["id"] == end)["joint"]))
+                s = _smooth(w)
+                _reach_to(ch, frames[i], end, lower, upper, (jx + (gx - hx) * s, jy + (gy - hy) * s))
+
+
+def _track_note(v: _V, ch: Char, frames: List[Dict[str, Any]]) -> None:
+    """A vehicle drawn with its own track (still parts) that runs off the end of it is named."""
+    place = R.still_parts(ch.rig)[0]
+    if not place or ch.attach_events or not frames:
+        return
+    T = R.pose_transforms(ch.rig, {})
+    xs = [R.apply(T[p["id"]], *q)[0] for p in ch.rig["parts"] if p["id"] in place
+          for pts, _c in R._all_points(p["drawing"]) for q in pts]
+    run = max(abs(fr["xy"][0] - frames[0]["xy"][0]) for fr in frames)
+    room = (max(xs) - min(xs)) / 2 * ch.k if xs else 0.0
+    if run > room:
+        bare = [s for s in ch.rig.get("states") or {} if s in ("car", "cabin_only", "ground")]
+        v.notes.append(f"{ch.id} goes {run:.0f} px and its own drawn track is only {2 * room:.0f} px long: it leaves its end"
+                       + (f" (state {bare[0]} shows it without the track)" if bare else ""))
+
+
+def _over_riders(v: _V, chars: Dict[str, Char], char_els: Dict[str, List[Dict[str, Any]]], duration: float) -> None:
+    """Parts of a carrier made to be in front of whoever rides it (use "over": an arm rest, a door edge) are drawn
+    again after the rider, for as long as it is on."""
+    from src.gallery.visuals import attach as AT
+
+    def only(els: List[Dict[str, Any]], heads: Tuple[str, ...]) -> List[Dict[str, Any]]:
+        out = []
+        for el in els:
+            eid = str(el.get("id") or "")
+            if any(eid == h or eid.startswith(h + "-") for h in heads):
+                out.append(copy.deepcopy(el))
+            elif el.get("type") == "group" and el.get("children"):
+                kids = only(el["children"], heads)
+                if kids:
+                    out.append({**el, "children": kids})
+        return out
+
+    def renamed(els: List[Dict[str, Any]], tail: str) -> List[Dict[str, Any]]:
+        return [{**el, **({"id": f"{el['id']}{tail}"} if el.get("id") else {}),
+                 **({"children": renamed(el["children"], tail)} if el.get("children") else {})} for el in els]
+    for ch in chars.values():
+        for n, e in enumerate(ch.attach_events if alive_kind(ch) else ()):
+            car = chars.get(e["to"])
+            over = [p["id"] for p in car.rig["parts"] if p.get("use") == "over"] if car is not None else []
+            part = AT.find_part(car.rig, e["part"]) if over else None
+            if part is None or part.get("use") not in ("sit", "astride", "stand"):
+                continue
+            got = renamed(only(char_els[car.id], tuple(f"{car.id}-{pid}" for pid in over)), f"-over-{ch.id}-{n}")
+            if not got:
+                continue
+            into = next((s for s in ch.segs if getattr(s, "attach_in", None) is e), None)
+            off = next((s for s in ch.segs if getattr(s, "detach_from", None) is e), None)
+            t0 = e["t0"] if into is None else (into.t0 + into.t1) / 2
+            t1 = e["t1"] if off is None else (off.t0 + off.t1) / 2
+            keys = [[0.0, 1.0 if t0 <= 1e-6 else 0.0, "step"]]
+            if t0 > 1e-6:
+                keys.append([round(t0, 4), 1.0, "step"])
+            if t1 < duration:
+                keys.append([round(t1, 4), 0.0, "step"])
+            wrap: Dict[str, Any] = {"type": "group", "opacity": keys[0][1], "children": got}
+            if len(keys) > 1:
+                wrap["animate"] = {"opacity": keys}
+            char_els[ch.id] = char_els[ch.id] + [wrap]
 
 
 def _beat_attach(v: _V, where: str, bl: Dict[str, Any], ch: Char, seg: "Seg", chars: Dict[str, Char]) -> None:
@@ -4543,6 +5955,9 @@ def _beat_attach(v: _V, where: str, bl: Dict[str, Any], ch: Char, seg: "Seg", ch
             return
         _attach_part_check(v, evs[0], chars)
         ev = {**evs[0], "t0": seg.t1, "t1": AT.INF}
+        if seg.verb and ev.get("self") and "at" not in {_snake(k) for k in att}:
+            ev["at"] = (ev["at"][0], ev["at"][1] - _seat_lift(ch, AT.self_part(ch.rig, ev), AT.find_part(
+                chars[ev["to"]].rig, ev["part"])))
         if getattr(seg, "aim", None) is not None and seg.aim["to"] == ev["to"]:
             seg.attach_in = ev
     later = [e for e in ch.attach_events if e["t0"] >= ev["t0"]]
@@ -4566,6 +5981,9 @@ def _self_off(ch: Char, e: Dict[str, Any], t: float, a: float, sc: float) -> Tup
                 y0 = min(q[1] for q in pts)
                 top = [q[0] for q in pts if q[1] <= y0 + 1e-6]
                 e["_self"] = (sum(top) / len(top), y0)
+                if e.get("bite"):
+                    xs, y1 = [q[0] for q in pts], max(q[1] for q in pts)
+                    e["_self"] = ((min(xs) + max(xs)) / 2, y0 + min((y1 - y0) / 2, e["bite"]))
             else:
                 x0, y0, x1, _y1 = R.bounds(ch.rig)
                 e["_self"] = ((x0 + x1) / 2, y0)
@@ -4608,6 +6026,22 @@ def _attach_order(chars: Dict[str, Char]) -> Tuple[List[Char], str]:
     return order, ""
 
 
+def _held_place(ch: Char, e: Dict[str, Any], i: int, t: float, chars: Dict[str, Char],
+                carriers: Dict[str, List[Dict[str, Any]]]) -> Tuple[float, float, float, float]:
+    """(anchor x, y, stage turn, scale) of a thing on its carrier in frame i, turned about the grip point where the
+    holder tilts it (aim: ``turns``)."""
+    from src.gallery.visuals import attach as AT
+    px, py, a, sc = _attach_point(e, i, chars, carriers)
+    ox, oy = _self_off(ch, e, t, a, sc)
+    x, y = px - ox, py - oy
+    b = (carriers[e["to"]][i].get("turns") or {}).get(ch.id)
+    if b:
+        gx, gy, _a, _s = _attach_point({**e, "at": (0.0, 0.0)}, i, chars, carriers)
+        dx, dy = AT.turn(b, x - gx, y - gy)
+        x, y, a = gx + dx, gy + dy, a + b
+    return x, y, a, sc
+
+
 def _attach_state(ch: Char, i: int, t: float, x: float, y: float, chars: Dict[str, Char],
                   carriers: Dict[str, List[Dict[str, Any]]]) -> Optional[Tuple[float, float, float, float, float]]:
     """(x, y, stage turn, scale, attached weight 0-1) of a character in frame i, or None when nothing applies."""
@@ -4640,11 +6074,10 @@ def _attach_state(ch: Char, i: int, t: float, x: float, y: float, chars: Dict[st
     if e is not None and e["to"] in carriers:
         if e.get("keep") and "_keep" not in e:
             _keep_at(ch, e, chars, carriers)
-        px, py, a, sc = _attach_point(e, i, chars, carriers)
-        ox, oy = _self_off(ch, e, t, a, sc)
+        px, py, a, sc = _held_place(ch, e, i, t, chars, carriers)
         if e.get("slide"):
-            return px - ox, y, 0.0, 1.0, 1.0
-        return px - ox, py - oy, a, sc, 1.0
+            return px, y, 0.0, 1.0, 1.0
+        return px, py, a, sc, 1.0
     e = AT.last_ended(ch.attach_events, t)
     if e is not None and e.get("flight") and e["to"] in carriers:
         _p0, (x1, y1) = _flight_ends(ch, e, chars, carriers)
@@ -4655,9 +6088,7 @@ def _attach_state(ch: Char, i: int, t: float, x: float, y: float, chars: Dict[st
         return None
     if "_held" not in e:
         j = min(range(len(carriers[e["to"]])), key=lambda n: abs(carriers[e["to"]][n]["t"] - e["t1"]))
-        px, py, a, sc = _attach_point(e, j, chars, carriers)
-        sx, sy = _self_off(ch, e, e["t1"], a, sc)
-        px, py = px - sx, py - sy
+        px, py, a, sc = _held_place(ch, e, j, e["t1"], chars, carriers)
         ox, oy = ch.pos_at(e["t1"])
         if e.get("slide"):
             py, a = oy, 0.0
@@ -4683,8 +6114,105 @@ def all_frames_of(chars: Dict[str, Char], times: List[float], dt: float
     from src.gallery.visuals import aim as _AIM
     for ch in order:
         out[ch.id] = _frames(ch, times, dt, chars, out)
+        _hold_fast(ch, out[ch.id], times, chars, out)
+        _hold_bars(ch, out[ch.id], times, chars, out)
         _AIM.solve(ch, out[ch.id], times, chars, out)
+    for ch in order:
+        _AIM.measure_touch(ch, chars, out, times)
     return out, ""
+
+
+def _posed_outline(ch: Char, pose: Dict[str, Dict[str, Any]], T: Dict[str, Any], skip: Any = ()
+                   ) -> List[Tuple[float, float]]:
+    """Points of the solid parts as drawn in ``pose`` (its swaps and squashes; no lights, water, falling drops)."""
+    kept = ch.__dict__.setdefault("hulls", {})
+    out: List[Tuple[float, float]] = []
+    for p in ch.rig["parts"]:
+        pid = p["id"]
+        if pid in skip or p.get("emit") or p.get("still") == "level":
+            continue
+        props = pose.get(pid) or {}
+        key = (pid, props.get("swap") or "")
+        if key not in kept:
+            q = {**p, "drawing": _swap_drawing(p, key[1])}
+            pts = [] if R._halo(q) or pid.startswith("glow") else R._filled(q)
+            kept[key] = R._hull(pts) if len(pts) > 2 else pts
+        pts = kept[key]
+        if pts:
+            pts = R.as_drawn(ch.rig, {pid: props}, {pid: pts})[pid]
+            out += [R.apply(T[pid], *q) for q in pts]
+    return out
+
+
+def _stand_on(ch: Char, frames: List[Dict[str, Any]], times: List[float]) -> None:
+    """A thing that tips into a state or rocks about its base keeps its lowest point on the ground (or on the
+    straight way between where the two states have it)."""
+    if _is_body(ch):
+        return
+    todo: Dict[int, Tuple[float, Any]] = {}
+    for s in ch.segs:
+        if getattr(s, "state", False) and s.blend > 0:
+            idx = [i for i, t in enumerate(times) if s.t0 - 1e-9 <= t <= s.t0 + s.blend + 1e-9]
+            if len(idx) < 3:
+                continue
+            a, b = frames[idx[0]]["pose"], frames[idx[-1]]["pose"]
+            if any(abs(a.get(k, {}).get("rotate", 0.0) - b.get(k, {}).get("rotate", 0.0)) > 1.0
+                   for k in set(a) | set(b)):
+                late = {pid for pid, how in _steps(ch, s).items() if "arc" not in how}
+                low = [max((q[1] for q in _posed_outline(ch, frames[i]["pose"], frames[i]["T"], late)), default=0.0)
+                       for i in (idx[0], idx[-1])]
+                for i in idx[1:-1]:
+                    todo[i] = (low[0] + (low[1] - low[0]) * _smooth((times[i] - s.t0) / s.blend), late)
+        elif not s.additive and s.clip.get("builtin") and s.clip.get("name") in _C.CUTOUT_STANDING_CLIPS:
+            for i, t in enumerate(times):
+                if s.t0 <= t <= s.t1 and frames[i]["root"].get("rotate") and i not in todo:
+                    pose = frames[i]["pose"]
+                    still = R.pose_transforms(ch.rig, pose)
+                    todo[i] = (max((q[1] for q in _posed_outline(ch, pose, still)), default=0.0), ())
+    for i, (want, skip) in todo.items():
+        fr = frames[i]
+        pts = _posed_outline(ch, fr["pose"], fr["T"], skip)
+        off = max((q[1] for q in pts), default=want) - want
+        if abs(off) > 0.05:
+            fr["root"] = {**fr["root"], "y": fr["root"].get("y", 0.0) - off / ch.rig["unit"]}
+            fr["T"] = R.pose_transforms(ch.rig, {**fr["pose"], "__root__": fr["root"]})
+
+
+def _footprints(ch: Char, frames: List[Dict[str, Any]], times: List[float]) -> Optional[List[Tuple[float, float]]]:
+    """[(how far its middle is from the rest one, shadow half-width as a share of the rest one)] per frame (rig px), None for
+    a body or a thing without states."""
+    states = [s for s in ch.segs if getattr(s, "state", False)]
+    if _is_body(ch) or not ch.rig.get("states"):
+        return None
+    kept: Dict[Any, Tuple[float, float]] = {}
+
+    def of(fr: Dict[str, Any]) -> Tuple[float, float]:
+        key = tuple(sorted((pid, k, x if isinstance(x, str) else round(float(x), 2)) for pid, props in
+                           fr["pose"].items() if pid not in flat for k, x in props.items() if x is not None
+                           and k != "_fade" and k != "z"))
+        if key not in kept:
+            pts = _posed_outline(ch, fr["pose"], R.pose_transforms(ch.rig, fr["pose"]), flat)
+            if not pts:
+                kept[key] = (0.0, 1.0)
+            else:
+                x0, y0, x1, y1 = (f(q[k] for q in pts) for k, f in ((0, min), (1, min), (0, max), (1, max)))
+                h, w = y1 - y0, x1 - x0
+                foot = [q[0] for q in pts if q[1] >= y1 - _C.ASSET_SHADOW_FOOT_BAND * h]
+                wide = max(foot) - min(foot)
+                half = max(w * 0.36, wide * _C.ASSET_SHADOW_FOOT_SHARE,
+                           min(h * _C.ASSET_SHADOW_MIN_HEIGHT_SHARE, w * _C.ASSET_SHADOW_MAX_WIDTH_SHARE))
+                kept[key] = ((x0 + x1) / 2, half)
+        return kept[key]
+    flat = {pid for s in states for pid, how in _steps(ch, s).items() if "arc" not in how}
+    out = []
+    for fr, t in zip(frames, times):
+        turning = any(s.t0 <= t <= s.t0 + s.blend + 0.2 for s in states)
+        out.append(of(fr) if turning or not out else out[-1])
+    first = R.rest_bounds(ch.rig)
+    base = max(1e-6, max((first[2] - first[0]) * 0.36, _shadow_floor(ch.rig, *first)))
+    mid0 = of({"pose": {}})[0]
+    slack = _C.ASSET_SHADOW_OFF_MIDDLE * (first[2] - first[0])
+    return [(m - mid0 if abs(m - mid0) > slack else 0.0, h / base) for m, h in out]
 
 
 def _attach_turn(fr: Dict[str, Any]) -> None:
@@ -4772,6 +6300,7 @@ def _frames(ch: Char, times: List[float], dt: float, chars: Optional[Dict[str, C
             carriers: Optional[Dict[str, List[Dict[str, Any]]]] = None) -> List[Dict[str, Any]]:
     rig = ch.rig
     _match_strides(ch, dt)
+    _whole_leaps(ch)
     frames = []
     attached = carriers is not None and chars is not None and (
         bool(ch.attach_events) or any(getattr(s, "aim", None) is not None for s in ch.segs))
@@ -4779,6 +6308,7 @@ def _frames(ch: Char, times: List[float], dt: float, chars: Optional[Dict[str, C
     cap = _C.CUTOUT_SWITCH_MAX_DEG_PER_S * dt
     prev = None
     track = getattr(ch, "face_track", None)
+    lims = R.joint_limits(rig)
     for fi, t in enumerate(times):
         pose, root, face, (x, y) = _pose_at(ch, t)
         st = _attach_state(ch, fi, t, x, y, chars, carriers) if attached else None
@@ -4787,18 +6317,26 @@ def _frames(ch: Char, times: List[float], dt: float, chars: Optional[Dict[str, C
         if track is not None:
             from src.gallery.visuals import face_rig as FR
             FR.apply(pose, track.state(t, _look_at(ch, t, face, (x, y))))
+        _drop_jaw(rig, pose)
         if prev is not None and prev[1] == face and any(0 <= t - s0 < _C.CUTOUT_SWITCH_BLEND_SECONDS + dt
                                                         for s0 in switches):
             for pid, props in pose.items():
                 if "rotate" in props:
                     was = prev[0].get(pid, {}).get("rotate", props["rotate"])
-                    d = _wrap180(props["rotate"] - was)
+                    d = props["rotate"] - was if pid in lims else _wrap180(props["rotate"] - was)
                     if abs(d) > cap:
                         props["rotate"] = was + math.copysign(cap, d)
         R.limit_pose(rig, pose)
         prev = (pose, face)
         T = R.pose_transforms(rig, {**pose, "__root__": root})
-        frames.append({"pose": pose, "root": root, "face": face, "xy": (x, y), "T": T, "t": t, "att": st})
+        frames.append({"pose": pose, "root": root, "face": face, "xy": (x, y), "T": T, "t": t, "att": st,
+                       "keyed": dict(root)})
+    _ease_tongue(rig, frames, times)
+    if any(s.clip.get("air") for s in ch.segs if not s.additive):
+        hangs = [float(no_ground(ch, t)) for t in times]
+        for fr, t in zip(frames, times):
+            near = [h for h, u in zip(hangs, times) if abs(u - t) <= _C.CUTOUT_SETTLE_EASE_SECONDS + 1e-9]
+            fr["air"] = sum(near) / len(near)
     _springs(ch, frames, dt)
     holds: Dict[int, Dict[str, Any]] = {}
     try:
@@ -4818,10 +6356,23 @@ def _frames(ch: Char, times: List[float], dt: float, chars: Optional[Dict[str, C
         _ground(ch, frames)
     _fold_cap(ch, frames, times)
     _ground(ch, frames)
+    _settle(ch, frames, times)
+    _drape(ch, frames, times)
+    _stand_on(ch, frames, times)
     for fr in frames:
         R.limit_pose(rig, fr["pose"])
         _attach_turn(fr)
     return frames
+
+
+def _ease_tongue(rig: Dict[str, Any], frames: List[Dict[str, Any]], times: List[float]) -> None:
+    from src.gallery.visuals import face_rig as FR
+    FR.ease_tongue(rig, frames, times)
+
+
+def _drop_jaw(rig: Dict[str, Any], pose: Dict[str, Dict[str, Any]]) -> None:
+    from src.gallery.visuals import face_rig as FR
+    FR.drop_jaw(rig, pose)
 
 
 def _match_strides(ch: Char, dt: float = 0.0) -> None:
@@ -4842,7 +6393,7 @@ def _match_strides(ch: Char, dt: float = 0.0) -> None:
             seg.stride_px = got * ch.k
         if dt <= 0 or seg.t1 <= seg.t0:
             continue
-        pace = seg.path_len() / (seg.t1 - seg.t0)
+        pace = seg.ground_len() / (seg.t1 - seg.t0)
         per = seg.stride()
         cad = pace / max(1e-6, per)
         cap = 1.0 / (dt * _C.CUTOUT_CYCLE_MIN_SAMPLES)
@@ -4861,6 +6412,19 @@ def _match_strides(ch: Char, dt: float = 0.0) -> None:
             cad = pace / max(1e-6, seg.stride())
         if cad > cap + 1e-6:
             seg.undersampled = (cad, 1.0 / (cad * dt))
+
+
+def _whole_leaps(ch: Char) -> None:
+    """A gait of leaps (moves in the air: its own ``advance``) lands where the beat ends: its leaps are stretched or
+    shortened to a whole number of them."""
+    for seg in ch.segs:
+        if (seg.additive or seg.idle or not seg.moves or seg.travel_px <= 0 or seg.clip["kind"] != "cycle"
+                or seg.clip.get("advance") is None or not _feet_together(seg.clip)):
+            continue
+        way = seg._done(1.0)
+        end = round(seg.phase0 + way / seg.stride())
+        if way > 0 and end - seg.phase0 > 0.25:
+            seg.stride_px = way / (end - seg.phase0)
 
 
 def _stage_pt(ch: Char, fr: Dict[str, Any], px: float, py: float) -> Tuple[float, float]:
@@ -6029,7 +7593,8 @@ def build(v_recipe, fr) -> Tuple[List[Dict[str, Any]], float]:
     _face_approachers(v, low, chars)
     _face_ensemble(v, low, lib, chars)
     _beats(v, low, lib, chars, stage)
-    _aim_beats(v, chars)
+    layered = layered or any(getattr(c, "restack", None) or getattr(c, "z_keys", None) for c in chars.values())
+    _aim_beats(v, chars, lib)
     _starts_inside(chars, stage)
     _walk_on(v, chars, stage)
     _pair_follow(v_recipe, low, chars)
@@ -6188,12 +7753,21 @@ def build(v_recipe, fr) -> Tuple[List[Dict[str, Any]], float]:
         v_recipe.err("attach", f"attach goes round in a loop ({loop}); something has to stand on its own")
         return [], 1.0
     from src.gallery.visuals import pose_read as _PR
+    carried = {e.get("to") for c in chars.values() for e in c.attach_events}
     for ch in chars.values():
         try:
             ch.pose_fixes = _PR.fix(ch, all_frames[ch.id], times)
+            if ch.pose_fixes and not ch.attach_events and ch.id not in carried:  # a turned arm lay on the ground
+                _settle(ch, all_frames[ch.id], times, tilts=False)
         except Exception:  # noqa: BLE001
             import logging
             logging.getLogger(__name__).warning("pose_read fix failed for %s", ch.id, exc_info=True)
+    try:
+        _PR.fix_held(chars, all_frames, times)
+        layered = layered or any(getattr(c, "restack", None) for c in chars.values())
+    except Exception:  # noqa: BLE001
+        import logging
+        logging.getLogger(__name__).warning("pose_read fix_held failed", exc_info=True)
     for ch in chars.values():
         for seg in ch.segs:
             kept = getattr(seg, "root_kept", 1.0)
@@ -6211,7 +7785,9 @@ def build(v_recipe, fr) -> Tuple[List[Dict[str, Any]], float]:
     v_recipe.tie_pairs = sorted({tuple(sorted((c.id, str(e.get("to"))))) for c in chars.values()
                                  for e in c.attach_events if e.get("to") in chars}
                                 | {tuple(sorted((c.id, str(other)))) for c in chars.values()
-                                   for k, other in (getattr(c, "place", None) or {}).items()
+                                   for pl in (getattr(c, "place", None) or {},
+                                              *(p for _t, p, _w in getattr(c, "restack", None) or ()))
+                                   for k, other in pl.items()
                                    if k in ("above", "below") and isinstance(other, str)})
     # Who stands lower on screen is drawn in front (depth.plan; the call's own z wins)
     v.depth_order, v.depth_keys = DEPTH.plan(_draw_order(chars, low.get("beats")), duration, stage.unit)
@@ -6220,12 +7796,12 @@ def build(v_recipe, fr) -> Tuple[List[Dict[str, Any]], float]:
     v.duration = duration
     for ch in v.depth_order:
         els = _emit(ch, all_frames[ch.id], times, images, image_key)
-        turns = [s.turn for s in ch.segs if getattr(s, "turn", None)]
+        turns = ch.turn_spans()
         if ch.fx or turns:
             shadow = [e for e in els[:1] if e.get("id") is None and ch.shadow]
             body = els[len(shadow):]
-            for a, b in turns:
-                body = [{**_turn_group(ch, a, b, times), "children": body}]
+            for a, b, whose in turns:
+                body = [{**_turn_group(whose, a, b, times), "children": body}]
             els = shadow + ([{"type": "group", "id": ch.id, "children": body, **ch.fx}] if ch.fx else body)
         if getattr(ch, "enter", None) or getattr(ch, "emphasis", None):
             els = _whole_moves(ch, els, v)
@@ -6236,7 +7812,12 @@ def build(v_recipe, fr) -> Tuple[List[Dict[str, Any]], float]:
                 deep["id"] = ch.id
             els = [deep]
         char_els[ch.id] = els
+    _over_riders(v, chars, char_els, duration)
+    for ch in chars.values():
+        _track_note(v, ch, all_frames[ch.id])
     refs = _stack_refs(low) if layered else set()
+    refs |= {_snake(x) for c in chars.values() for _t, pl, _w in getattr(c, "restack", None) or ()
+             for q, x in pl.items() if q in ("above", "below") and isinstance(x, str)}  # an action's own steps
     kept = (set(_scenery_places(_V(), low.get("scenery"))) | refs) if layered else set()
     movers = [c for c in v.depth_order if not layered or (_ground_member(c) and c.id not in refs)]
     held = {e.get("to") for c in v.depth_order if c not in movers for e in c.attach_events or ()}
@@ -7416,11 +8997,19 @@ def describe_motions() -> str:
         "additive (layer on top), for [rig kinds], blend (s), params {name: {default, min, max}}, channels {joint: "
         "{prop: keys | expression}}, by_kind {rig kind: {joint: ...}}, by_plan {body plan: {use (another clip's "
         "name), length, travel, contacts, params {name: default}, channels}} (hoofed, paw, hopping, long_neck, "
-        "heavy, upright, perching, waddling: the asset's plan picks it; walk on a cow = the hoofed walk), follow [{chain [joints], delay (phase), gain}], contacts "
-        "{joint: [[u0, u1]]} (feet on the ground)}.",
+        "heavy, upright, hovering (no feet), leaning (trunk level over two legs), perching, waddling: the asset's plan "
+        "picks it; walk on a cow = the hoofed walk), follow [{chain [joints], delay (phase), gain}], contacts "
+        "{joint: [[u0, u1]]} (feet on the ground), air true | false | [[u0, u1]] (off the ground on purpose: a jump, a "
+        "float; true = nothing under it: it climbs, hangs or swims, feet and tail may go below its line; left out: while root "
+        "y is keyed above rest)}. Otherwise the body is set down on the ground on every "
+        "figure (lying, sitting, rolling: the lowest limb, trunk or head touches; tails, wings, hems and capes trail), "
+        "so root y needs no tuning per figure.",
         "joint: a standard joint, a part id, or root (whole body: x, y in rig units, y down; rotate). prop: rotate "
         "(deg, + clockwise), x, y (rig units; \"NNpx\" = rig px), scale, scale_x / scale_y (squash & stretch of that part's own drawing "
-        "about its joint; children keep theirs), swap (drawing name, \"\" = default), z. keys [[u, value, "
+        "about its joint; children keep theirs), swap (drawing name, \"\" = default), z, aim (wing, tail, ear: where it "
+        "points instead of how far it turns, the same on every drawing: keys [[u, degrees | \"rest\"]], a clock seen from "
+        "the side: 0 up, 90 ahead, 180 down, 270 behind; it still turns with the body part it hangs on; the shorter way "
+        "round from key to key, \"rest\" = as drawn; wins over rotate). keys [[u, value, "
         "ease]] with u = phase 0-1 (cycles wrap: make the last key match the first); expression strings of p "
         "(phase), t (s), dur, and params, e.g. \"-22*stride*sin(tau*p)\" (whole turns of p loop seamlessly).",
         "Common params (every motion): " + ", ".join(f"{k} (default {d:g}, {lo:g}-{hi:g})"

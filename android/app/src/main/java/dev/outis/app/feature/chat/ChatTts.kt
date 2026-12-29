@@ -68,6 +68,7 @@ class ChatTts(private val appContext: Context) {
     private var ttsInit: CompletableDeferred<Boolean>? = null
     private var player: MediaPlayer? = null
     private var current: CompletableDeferred<Boolean>? = null
+    private var session = ""
     private val _speaking = MutableStateFlow<String?>(null)
     val speaking: StateFlow<String?> = _speaking
     private val _paused = MutableStateFlow(false)
@@ -125,8 +126,10 @@ class ChatTts(private val appContext: Context) {
         t
     }
 
-    suspend fun speak(api: OutisApi, key: String, text: String, av: Availability) {
+    /** [session]: the chat it reads; the server keeps no audio of a private one, nor when none is named. */
+    suspend fun speak(api: OutisApi, key: String, text: String, av: Availability, session: String?) {
         stop()
+        this.session = session.orEmpty()
         if (!av.available) throw IllegalStateException(av.choice?.reason?.takeIf { it.isNotEmpty() } ?: "Read aloud is off in Settings > Voice.")
         val parts = speechPieces(speechPlain(text)).ifEmpty { throw IllegalStateException("Nothing to read in this answer.") }
         this.key = key
@@ -158,7 +161,7 @@ class ChatTts(private val appContext: Context) {
                 val piece = sentences[index]
                 if (!av.device && !serverOff) {
                     val bytes = try {
-                        api.send(io.ktor.http.HttpMethod.Post, "/api/tts/synthesize", buildJsonObject { put("text", piece); put("format", "audio") }, timeoutMs = 120_000).readRawBytes()
+                        api.send(io.ktor.http.HttpMethod.Post, "/api/tts/synthesize", buildJsonObject { put("text", piece); put("format", "audio"); put("session", session) }, timeoutMs = 120_000).readRawBytes()
                     } catch (e: ApiException) {
                         if (e.status == 409 || e.status == 503) { serverOff = true; continue }
                         throw IllegalStateException(ttsErrorText(e.status, speechErrorCode(e.body), e.message))

@@ -166,21 +166,17 @@ def on_wiki_change(owner: str, area: str, ids, _whats) -> None:
 
 
 def plan_progress(session_id: Optional[str], lines) -> int:
-    """The active lead chat's plan (step done, change approved) as entries in its project's Log; other chats'
-    plans: none. Never raises."""
+    """The plan of a chat with an active goal (step done, change approved) as entries in its project's Log; other
+    chats' plans: none. Never raises."""
     hit = project_of_chat(session_id) if lines else None
     if not hit:
         return 0
     try:
-        from core import database
-        with database.SessionLocal() as db:
-            run = (db.query(database.LeadRun).filter(database.LeadRun.session_id == str(session_id),
-                                                     database.LeadRun.project_id == hit[1],
-                                                     database.LeadRun.status == "active").first())
-        if run is None:
+        from src.agent import goals
+        if goals.active(str(session_id)) is None:
             return 0
         from src.projects import store
-        return store.note_progress(run.owner, hit[1], list(lines), session_id=str(session_id))
+        return store.note_progress(hit[0], hit[1], list(lines), session_id=str(session_id))
     except Exception:
         logger.debug("plan progress skipped", exc_info=True)
         return 0

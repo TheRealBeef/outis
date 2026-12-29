@@ -1,10 +1,10 @@
 """Review walk and ripple batches (knowledge.md "Wiki review", Walk).
 
-Kept on the review project's row (``projects.review_walk`` JSON): per-page checks the lead stored while
+Kept on the review project's row (``projects.review_walk`` JSON): per-page checks the agent stored while
 scoping, the walk (ordered pages, current index, per-page status) and the ripple batches a correction made.
-Pages are kept by id too, so a page a worker moved stays the same walk entry. List reviews (memories,
+Pages are kept by id too, so a page a helper moved stays the same walk entry. List reviews (memories,
 entities, rules, skills, projects; ``review_lists``) walk item refs in the same entries (``path`` = the ref,
-``label``). A list the user walks alone (``review_lists.self_walk``): Next marks the item reviewed, the lead never
+``label``). A list the user walks alone (``review_lists.self_walk``): Next marks the item reviewed, the agent never
 moves the walk, and only the current item has a card (``review_ahead`` writes the questions).
 """
 from __future__ import annotations
@@ -14,12 +14,18 @@ import logging
 import threading
 import time
 import uuid
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List, Optional, Tuple
 
 from src import constants as C
 
 logger = logging.getLogger(__name__)
 _LOCK = threading.RLock()  # one read-change-write of a walk at a time
+
+
+REST = "rest"  # skip: every item not reviewed yet
+TO_WALK = ("pending", "checking")
+LATER = "later"  # left with an open question: to come back to
+OPEN = (*TO_WALK, LATER)
 
 
 class WalkError(ValueError):
@@ -28,7 +34,7 @@ class WalkError(ValueError):
 
 def _empty() -> Dict[str, Any]:
     return {"pages": [], "index": -1, "active": False, "paused": False, "done": False, "ripples": [],
-            "updated": 0, "list": "wiki", "ask": False}
+            "updated": 0, "list": "wiki", "ask": False, "closed": ""}
 
 
 def _row(db, owner: Any, pid: str):
@@ -58,7 +64,28 @@ def parse_row(row) -> Dict[str, Any]:
     from src.projects import review_lists
     walk = _parse(getattr(row, "review_walk", None))
     walk["list"] = review_lists.list_of_kind(getattr(row, "kind", "")) or "wiki"
+    return _sorted_out(walk)
+
+
+def _sorted_out(walk: Dict[str, Any]) -> Dict[str, Any]:
+    """A page gone through is checked only once none of its questions is open; until then it is one to come back to."""
+    from src.projects import review_lists
+    if not review_lists.self_walk(walk["list"]):
+        for p in walk["pages"]:
+            if p.get("status") in ("checked", LATER):
+                p["status"] = LATER if any(c.get("state") == "open" for c in p.get("checks") or ()) else "checked"
     return walk
+
+
+def left_open(walk: Dict[str, Any]) -> List[Dict[str, Any]]:
+    """What a walk at its end still waits for: the pages left with an open question."""
+    return [p for p in walk["pages"] if p["status"] == LATER] if walk["done"] else []
+
+
+def asking(walk: Dict[str, Any]) -> set:
+    """Pages whose questions wait for the user now: the one they are at, at the end the ones left open."""
+    cur = current(walk)
+    return {cur["path"]} if cur is not None else {p["path"] for p in left_open(walk)}
 
 
 def load(owner: Any, pid: str) -> Dict[str, Any]:
@@ -79,6 +106,7 @@ def _update(owner: Any, pid: str, fn) -> Dict[str, Any]:
             row = _row(db, owner, pid)
             walk = _fresh_paths(owner, parse_row(row))
             result = fn(walk)
+            _sorted_out(walk)
             walk["updated"] = int(time.time())
             row.review_walk = json.dumps(walk)
             db.commit()
@@ -101,7 +129,20 @@ def _ids_paths(owner: Any) -> Dict[str, str]:
 
 
 def _fresh_paths(owner: Any, walk: Dict[str, Any]) -> Dict[str, Any]:
-    """Pages a worker moved: path follows the page id."""
+    """Pages a helper moved: path follows the page id. Lines edited since: the entry follows the line. A page removed or
+    merged away has nothing left to ask."""
+    lines = {p["path"]: p.get("label") or "" for p in walk["pages"] if p["path"].startswith("line:")}
+    if lines:
+        from src.projects import review_lists
+        try:
+            now = review_lists.edited_lines(owner, lines)
+        except Exception:
+            logger.debug("edited lines not matched", exc_info=True)
+            now = {}
+        for p in walk["pages"]:
+            it = now.get(p["path"])
+            if it is not None:
+                p.update(was=[*(p.get("was") or []), p["path"]][-5:], path=it["ref"], label=it["label"])
     if not any(p.get("id") for p in walk["pages"]):
         return walk
     try:
@@ -111,6 +152,8 @@ def _fresh_paths(owner: Any, walk: Dict[str, Any]) -> Dict[str, Any]:
     for p in walk["pages"]:
         if p.get("id") and paths.get(p["id"]) and paths[p["id"]] != p["path"]:
             p["path"] = paths[p["id"]]
+        elif paths and p.get("id") and p["id"] not in paths and p["status"] == LATER:
+            p["status"] = "skipped"
     return walk
 
 
@@ -129,7 +172,7 @@ def _name(e: Dict[str, Any]) -> str:
 
 def _entry(walk: Dict[str, Any], path: str) -> Optional[Dict[str, Any]]:
     want = str(path or "").strip().strip("/")
-    hit = next((p for p in walk["pages"] if p["path"] == want), None)
+    hit = next((p for p in walk["pages"] if p["path"] == want or want in (p.get("was") or ())), None)
     if hit is not None or (want and ":" in want.split("/", 1)[0]):
         return hit
     if want and not want.endswith(".md"):
@@ -230,7 +273,11 @@ def set_checks(owner: Any, pid: str, items: Any) -> Dict[str, Any]:
             for c in new:
                 if (c["kind"], c["claim"].casefold(), c["question"].casefold()) not in seen:
                     e["checks"].append(c)
-            e["checks"] = _order(e["checks"] + _marker_checks(owner, path, e["checks"]))[:C.WIKI_REVIEW_CHECKS_MAX]
+            marked = _marker_checks(owner, path, e["checks"])
+            if not (new or done or marked):
+                raise WalkError(f"Nothing to store for {path}: checks needs pages=[{{path, checks: [{{kind, question, "
+                                "claim?}], done?: [check ids]}].")
+            e["checks"] = _order(e["checks"] + marked)[:C.WIKI_REVIEW_CHECKS_MAX]
             out.append(e)
         return {"pages": out, "walk": walk}
     res = _update(owner, pid, fn)
@@ -251,14 +298,14 @@ def new_pass(owner: Any, pid: str) -> None:
     """A walk that reached its end starts over (the slice again, later); one under way stays."""
     def fn(walk):
         if walk["done"]:
-            walk.update(pages=[], index=-1, active=False, done=False)
+            walk.update(pages=[], index=-1, active=False, done=False, closed="")
         walk["ask"] = True
         return walk
     _update(owner, pid, fn)
 
 
 def take_ask(owner: Any, pid: str) -> bool:
-    """One lead run per pass of a walk made without one: True for the first caller (a run the user stopped stays
+    """One run per pass of a walk made without one: True for the first caller (a run the user stopped stays
     stopped until the review is started again)."""
     def fn(walk):
         was, walk["ask"] = walk["ask"], False
@@ -314,11 +361,11 @@ def start(owner: Any, pid: str, sl: Dict[str, Any]) -> Dict[str, Any]:
             p["checks"] = _order(p["checks"] + _marker_checks(owner, p["path"], p["checks"]))[:C.WIKI_REVIEW_CHECKS_MAX]
         pos = {p: i for i, p in enumerate(paths)}
         if walk["index"] < 0:
-            walk["pages"].sort(key=lambda p: (not any(c["state"] == "open" for c in p["checks"]),
+            walk["pages"].sort(key=lambda p: (not any(c["state"] == "open" or c.get("early") for c in p["checks"]),
                                               -counts.get(p["path"], 0), pos.get(p["path"], len(pos))))
         walk.update(active=True, paused=False, done=False)
         cur = walk["index"]
-        if not (0 <= cur < len(walk["pages"])) or walk["pages"][cur]["status"] in ("checked", "skipped"):
+        if not (0 <= cur < len(walk["pages"])) or walk["pages"][cur]["status"] not in TO_WALK:
             nxt = next((i for i, p in enumerate(walk["pages"]) if p["status"] in ("pending", "checking")), -1)
             if nxt < 0:
                 walk.update(active=False, done=True)
@@ -339,9 +386,35 @@ def _reviewed(owner: Any, walk: Dict[str, Any]) -> None:
         logger.debug("%s not marked reviewed", cur["path"], exc_info=True)
 
 
+def _named_entries(walk: Dict[str, Any], names: Any) -> List[Dict[str, Any]]:
+    """The walk's entries for ``names`` (refs, or "rest" = every one not reviewed yet); an unknown one is refused."""
+    names = [str(x or "").strip() for x in (names if isinstance(names, (list, tuple)) else [names])]
+    if [x.lower() for x in names] == [REST]:
+        return [p for p in walk["pages"] if p["status"] in OPEN]
+    unknown = [x for x in names if _entry(walk, x) is None]
+    if unknown:
+        raise WalkError(f"Not in this walk: {', '.join(map(repr, unknown[:10]))}. Nothing was skipped.")
+    out: List[Dict[str, Any]] = []
+    for x in names:
+        e = _entry(walk, x)
+        if e not in out:
+            out.append(e)
+    return out
+
+
+def _close_cards(owner: Any, pid: str, entries: List[Dict[str, Any]]) -> None:
+    """The skipped items' questions leave their cards; the checks stay stored (asked again when gone back to)."""
+    from src.questions import store as questions
+    ids = {c["id"] for e in entries for c in e["checks"]}
+    for card in questions.cards(owner, project_id=pid, status=("open",)) if ids else ():
+        gone = [q["id"] for q in card["questions"] if card.get("source") == "walk" and q["id"] in ids]
+        if gone:
+            questions.close_questions(card["id"], gone, "skipped in the walk")
+
+
 def move(owner: Any, pid: str, to: str, path: Any = None, *, at: Any = None) -> Dict[str, Any]:
-    """next (current checked) | skip (current skipped) | back | goto (path). The run's Pause holds the walk.
-    ``at`` = the item the user sees: a second click on one already left moves nothing."""
+    """next (current checked) | skip (the current one, or ``path``: refs or "rest") | back | goto (path). The run's
+    Pause holds the walk. ``at`` = the item the user sees: a second click on one already left moves nothing."""
     from src.projects import review_lists
     to = str(to or "").strip().lower()
     if to not in ("next", "skip", "back", "goto"):
@@ -352,6 +425,7 @@ def move(owner: Any, pid: str, to: str, path: Any = None, *, at: Any = None) -> 
     if to == "next":
         _reviewed(owner, now)
     alone = review_lists.self_walk(now["list"])
+    skipped: List[Dict[str, Any]] = []
 
     def fn(walk):
         if not walk["pages"]:
@@ -359,9 +433,16 @@ def move(owner: Any, pid: str, to: str, path: Any = None, *, at: Any = None) -> 
         walk["paused"] = False
         cur = walk["index"]
         pages = walk["pages"]
-        if to in ("next", "skip") and 0 <= cur < len(pages):
-            pages[cur]["status"] = "checked" if to == "next" else "skipped"
-            if alone and to == "next":
+        if to == "skip":
+            skipped.extend(_named_entries(walk, path) if path else pages[cur:cur + 1] if cur >= 0 else [])
+            skipped[:] = [e for e in skipped if e["status"] in OPEN]
+            for e in skipped:
+                e["status"] = "skipped"
+            if pages[cur] not in skipped if cur >= 0 else any(p["status"] in TO_WALK for p in pages):
+                return walk  # the walk stays where it is
+        if to == "next" and 0 <= cur < len(pages):
+            pages[cur]["status"] = "checked"
+            if alone:
                 for c in pages[cur]["checks"]:
                     if c["state"] == "open":
                         c.update(state="done", answer="", dismissed=True)
@@ -373,8 +454,8 @@ def move(owner: Any, pid: str, to: str, path: Any = None, *, at: Any = None) -> 
                 raise WalkError(f"{path!r} is not in this walk.")
             target = pages.index(e)
         else:
-            later = [i for i in range(cur + 1, len(pages)) if pages[i]["status"] in ("pending", "checking")]
-            earlier = [i for i in range(0, max(cur, 0)) if pages[i]["status"] in ("pending", "checking")]
+            later = [i for i in range(cur + 1, len(pages)) if pages[i]["status"] in TO_WALK]
+            earlier = [i for i in range(0, max(cur, 0)) if pages[i]["status"] in TO_WALK]
             target = (later or earlier or [-1])[0]
         if target < 0:
             walk.update(active=False, done=True, index=-1)
@@ -382,11 +463,14 @@ def move(owner: Any, pid: str, to: str, path: Any = None, *, at: Any = None) -> 
         walk.update(active=True, done=False)
         if to in ("back", "goto") and cur != target and cur >= 0 and pages[cur]["status"] == "checking":
             pages[cur]["status"] = "pending"
-        if to in ("back", "goto") and pages[target]["status"] in ("checked", "skipped"):
+        if to in ("back", "goto") and pages[target]["status"] not in TO_WALK:
             pages[target]["status"] = "checking"
         _set_current(walk, target)
         return walk
-    return _with_page_card(owner, pid, _update(owner, pid, fn))
+    walk = _update(owner, pid, fn)
+    if skipped:
+        _close_cards(owner, pid, skipped)
+    return _with_page_card(owner, pid, walk)
 
 
 def _with_page_card(owner: Any, pid: str, walk: Dict[str, Any]) -> Dict[str, Any]:
@@ -396,9 +480,9 @@ def _with_page_card(owner: Any, pid: str, walk: Dict[str, Any]) -> Dict[str, Any
         only_card(owner, pid)
         return walk
     cur = current(walk)
-    if cur is not None and walk.get("active"):
+    for e in [cur] if cur is not None and walk.get("active") else left_open(walk):
         try:
-            sync_questions(owner, pid, cur)
+            sync_questions(owner, pid, e)
         except Exception:
             logger.debug("walk card not synced", exc_info=True)
     return walk
@@ -417,22 +501,38 @@ def only_card(owner: Any, pid: str) -> None:
             sync_questions(owner, pid, cur)
 
 
-def page_checked(owner: Any, pid: str, path: str, *, by_lead: bool = True) -> Optional[Dict[str, Any]]:
-    """The lead's ``mark`` of the current page: checked, walk moves on. None when the page isn't current, or a
-    worker marked it (the walk is the user's: workers never move it)."""
-    if not by_lead:
+def page_checked(owner: Any, pid: str, path: str, *, by_agent: bool = True) -> Optional[Dict[str, Any]]:
+    """The agent's ``mark`` of the current page: checked, walk moves on. None when the page isn't current, or a
+    helper marked it (the walk is the user's: helpers never move it)."""
+    if not by_agent:
         return None
     from src.projects import review_lists
     walk = load(owner, pid)
     if review_lists.self_walk(walk["list"]):
         return None
     cur = current(walk)
-    if walk["active"] and cur is not None and cur["path"] != path:
+    if not walk["active"] or cur is None or cur["path"] != path:
         _mark_other(owner, pid, path)
         return None
-    if not walk["active"] or cur is None:
-        return None
     return move(owner, pid, "next")
+
+
+def gone_item(owner: Any, pid: str, ref: str) -> Tuple[str, str]:
+    """(the ref a walked list item has now, "" or what to say when it was removed since)."""
+    from src.projects import review_lists
+    walk = load(owner, pid)
+    e = _entry(walk, ref)
+    if e is None or review_lists.is_page_ref(e["path"]) or review_lists.item(owner, e["path"]) is not None:
+        return (e["path"] if e is not None else ref), ""
+    new = review_lists.new_lines(owner, e["path"], {p["path"] for p in walk["pages"]}) \
+        if e["path"].startswith("line:") else []
+    return e["path"], (f"{_name(e)} is not there any more: nothing to mark, counted as done." + (
+        " Reworded: mark its line now: " + "; ".join(f'{it["ref"]} "{it["label"]}"' for it in new[:5]) if new else ""))
+
+
+def note_close(owner: Any, pid: str, how: str) -> None:
+    """How the last ``manage_review close`` went ("done" | "failed: why"), for the goal check."""
+    _update(owner, pid, lambda walk: walk.update(closed=how))
 
 
 def _mark_other(owner: Any, pid: str, path: str) -> None:
@@ -492,12 +592,9 @@ def sync_questions(owner: Any, pid: str, entry: Dict[str, Any]) -> Optional[Dict
     new = [c for c in entry.get("checks") or [] if c.get("state") == "open" and c["id"] not in asked]
     if not new:
         return None
-    try:
-        from src.agent import lead
-        run = lead.latest_for_project(owner, pid)
-    except Exception:
-        run = None
-    if not run or run.get("status") != "active":
+    from src.projects import guided
+    run = guided.active(owner, pid)
+    if run is None:
         return None
     from src.projects import review_lists
     stem = path.rsplit("/", 1)[-1].removesuffix(".md")
@@ -540,12 +637,9 @@ def ask_batch(owner: Any, pid: str, paths: Any) -> Dict[str, Any]:
     if len(pairs) > C.REVIEW_QUESTIONS_MAX:
         raise WalkError(f"{len(pairs)} open checks on those items; one card holds at most "
                         f"{C.REVIEW_QUESTIONS_MAX} questions: ask fewer items (or the rest on another card).")
-    try:
-        from src.agent import lead
-        run = lead.latest_for_project(owner, pid)
-    except Exception:
-        run = None
-    if not run or run.get("status") != "active":
+    from src.projects import guided
+    run = guided.active(owner, pid)
+    if run is None:
         raise WalkError("The review run is not active.")
     ids = {c["id"] for _e, c in pairs}
     for card in questions.cards(owner, project_id=pid, status=("open",)):
@@ -582,7 +676,7 @@ def checks_answered(owner: Any, pid: str, path: str, rows: List[Dict[str, Any]],
                     ids: Optional[List[str]] = None) -> None:
     """A walk card answered (or dismissed): each answered question closes its own check, on whichever item
     it is (``ids`` = the card's question ids; none: the checks of ``path``); a skipped question leaves its
-    check open and its item pending. The lead confirms / corrects from the answers."""
+    check open and its item pending. The agent confirms / corrects from the answers."""
     from src.questions import form as qform
     by_id = {str(r.get("id")): r for r in rows or [] if isinstance(r, dict)}
     asked = {str(x) for x in ids} if ids else None
@@ -599,8 +693,17 @@ def checks_answered(owner: Any, pid: str, path: str, rows: List[Dict[str, Any]],
                 elif r is not None and not qform._empty(r.get("value")):
                     c.update(state="done",
                              answer=_short(qform.answer_text(r, r.get("value")), C.WIKI_REVIEW_CHECK_CHARS))
+                    if not walk["active"] and not walk["done"]:
+                        c["early"] = True
         return walk
     _update(owner, pid, fn)
+
+
+def early_answers(entry: Dict[str, Any]) -> str:
+    """What the user answered on this item before the walk started: worked in when the walk gets there."""
+    got = [f'{c["id"]} "{_short(c["question"], 140)}": {c["answer"]}' for c in entry.get("checks") or ()
+           if c.get("early") and c.get("answer")]
+    return "answered before the start, work them in here: " + "; ".join(got) if got else ""
 
 
 def current(walk: Dict[str, Any]) -> Optional[Dict[str, Any]]:
@@ -608,8 +711,8 @@ def current(walk: Dict[str, Any]) -> Optional[Dict[str, Any]]:
     return walk["pages"][i] if 0 <= i < len(walk["pages"]) else None
 
 
-def needs_lead(walk: Dict[str, Any], go: str) -> bool:
-    """A walk move the lead must hear about now: start / resume / pause, the walk ending, or a page with open
+def needs_agent(walk: Dict[str, Any], go: str) -> bool:
+    """A walk move the agent must hear about now: start / resume / pause, the walk ending, or a page with open
     checks or claims to ask about. Other moves wait for its next turn (its walk note). A list the user walks
     alone: only the end."""
     from src.projects import review_lists
@@ -618,7 +721,7 @@ def needs_lead(walk: Dict[str, Any], go: str) -> bool:
     if go == "start" or walk.get("done") or not walk.get("active"):
         return True
     cur = current(walk)
-    return bool(cur and any(c.get("state") == "open" for c in cur.get("checks") or ()))
+    return bool(cur and (any(c.get("state") == "open" for c in cur.get("checks") or ()) or early_answers(cur)))
 
 
 def summary(walk: Dict[str, Any]) -> Dict[str, Any]:
@@ -657,34 +760,36 @@ def view_of(walk: Dict[str, Any], owner: Any = None) -> Dict[str, Any]:
 
 
 def note_text(walk: Dict[str, Any]) -> str:
-    """Walk line for the lead's [Lead] note; '' when no walk."""
+    """Walk line for the run's [Background] note; '' when no walk."""
     if not walk["pages"]:
         return ""
     s = summary(walk)
     head = f"Walk {s['checked']} checked, {s['skipped']} skipped of {s['total']}"
     if walk["done"]:
-        return head + ": walk done"
+        rest = left_open(walk)
+        return head + ": walk done" + ((
+            f", {len(rest)} left with an open question: " + "; ".join(_name(p) for p in rest[:10])
+            + ". The user answers its card or leaves it as it is, either wakes you; when they want to finish without: "
+              'manage_review walk go=skip paths=["rest"]') if rest else "")
     cur = current(walk)
     if not walk["active"] or cur is None:
-        return head + ": not started (manage_review walk go=start after Start)"
+        return "Walk not started (manage_review walk go=start after Start)"
     opened = [c for c in cur["checks"] if c["state"] == "open"]
-    checks = "; ".join(f'{c["id"]} {c["kind"]}: {_short(c["question"], 140)}' for c in opened[:6]) or "none stored"
+    checks = "; ".join(f'{c["id"]} {c["kind"]}: {_short(c["question"], 140).rstrip(". ")}' for c in opened[:6]) or "none stored"
     ripples = sum(1 for r in walk["ripples"] if r.get("status") == "open")
     from src.projects import review_lists
     if review_lists.self_walk(walk.get("list")):
         return head + f"; the user is at {_name(cur)} ({walk['index'] + 1}/{s['total']}), open questions there: {checks}"
+    early = early_answers(cur)
     return (head + f"; now {_name(cur)} ({walk['index'] + 1}/{s['total']}), open checks: {checks}"
+            + (f"; {early}" if early else "")
             + (f"; {ripples} ripple batch(es) wait for the user" if ripples else "")
-            + (". Walk with the user: this page's open checks are its questions (one card beside the page; no "
-               "ask_user for them; manage_review checks adds more; walk go=ask paths=[...] puts quick ones of "
-               f"several pages on one card, max {C.REVIEW_QUESTIONS_MAX}); their answers wake you: confirm / "
-               "correct from each (manage_review confirm / correct, write_wiki edit / append), then manage_review "
-               "mark (moves on); end the turn while they answer" if (walk.get("list") or "wiki") == "wiki" else
-               ". Walk with the user: this item's open checks are its questions (one card beside it; no ask_user "
-               "for them; manage_review checks path=<ref> adds more; walk go=ask paths=[refs] puts quick ones of "
-               f"several items on one card, max {C.REVIEW_QUESTIONS_MAX}); their answers wake you: fix with the "
-               f"normal tools, then manage_review mark path={cur['path']} (moves on; other answered items: mark "
-               "each); end the turn while they answer"))
+            + (". The user answers on its card, which wakes you: fix from each answer, then manage_review mark"
+               f"{'' if (walk.get('list') or 'wiki') == 'wiki' else ' path=' + cur['path']} (moves on). End the turn while "
+               "they answer" if opened else
+               ". Then manage_review mark (moves on)" if early else
+               ". Nothing to ask here: the user reads it and presses Next; a doubt of yours: manage_review checks puts it on "
+               "the card. Answers in and fixed: manage_review mark (moves on)"))
 
 
 # ── ripple batches ────────────────────────────────────────────────────────

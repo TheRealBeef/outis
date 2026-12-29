@@ -7,6 +7,7 @@ import uiModule from '../ui/widgets/ui.js?v=20261027b9';
 import sessionModule from '../chat/sessions.js';
 import { chatState } from '../chat/chatState.js';
 import { sendKeepingDraft } from '../chat/turn/support.js';
+import { giveBackPaused } from '../chat/turn/unsent.js';
 
 const CARD_CLASS = 'image-guard-card';
 
@@ -57,6 +58,7 @@ async function _choose(card, data, choice, { always = false } = {}) {
 
 async function _dismiss(card, data) {
   card.remove();
+  if (data.where === 'attachments') giveBackPaused(data.session_id);
   try {
     await apiJson(`/api/image-guard/${encodeURIComponent(data.session_id)}/dismiss`, { method: 'POST' });
   } catch (_) { /* record ends with the next send */ }

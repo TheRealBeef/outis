@@ -12,6 +12,7 @@ from typing import Any, Dict, List, Optional
 from core.database import ChatMessage as DbChatMessage
 from core.database import ChatMessageArchive as DbArchive
 from core.database import Session as DbSession
+from core.database import contains
 import core.database as _database
 from src.constants import TOOL_OUTPUT_SPILL_MAX_AGE_DAYS
 from core.timefmt import iso_utc, to_user
@@ -92,8 +93,7 @@ def _like_rows(db, table, terms: List[str], owner, session_id: Optional[str], li
     from sqlalchemy import and_, or_
     clauses = []
     for term in terms:
-        pat = f"%{term}%"
-        clauses.append(or_(table.content.ilike(pat), table.meta_data.ilike(pat)))
+        clauses.append(or_(contains(table.content, term), contains(table.meta_data, term)))
     q = (db.query(table, DbSession.name, DbSession.archived)
          .join(DbSession, table.session_id == DbSession.id)
          .filter(table.role.in_(_ROLES), (or_ if any_term else and_)(*clauses)))

@@ -62,7 +62,38 @@ import kotlinx.coroutines.launch
 import kotlinx.serialization.json.JsonObject
 
 /** Helper statuses (src/agent/subagents.py:62-63). */
-val HELPER_LIVE = setOf("queued", "running", "waiting")
+val HELPER_LIVE = setOf("queued", "running", "waiting", "paused")
+
+private fun JsonObject.pauseWhy(): String = o("pause").s("reason").orEmpty().trim()
+
+/** The helper waits for the user: an approval, or paused twice without progress. */
+fun helperNeedsYou(h: JsonObject): Boolean = h.s("status") == "waiting" || (h.s("status") == "paused" && h.o("pause").b("ask_user"))
+
+/** Saved work to go on with (chat/autonomy.js `_canContinue`). */
+fun helperCanContinue(h: JsonObject): Boolean =
+    // one held with the goal goes on with it
+    h.b("resumable") && (if (h.s("status") == "paused") h.o("pause").s("kind") != "goal" else h.s("status") in RETRYABLE)
+
+/** A restart cut it off and it goes on with the chat (chat/autonomy.js `_onHold`). */
+private fun onHold(h: JsonObject): Boolean = h.s("status") == "interrupted" && h.b("resumable") && !h.b("delivered")
+
+/** chat/autonomy.js `pauseLine`. */
+fun helperPauseLine(h: JsonObject): String {
+    val why = h.pauseWhy().let { if (it.isEmpty()) "" else ": $it" }
+    return when (h.o("pause").s("kind")) {
+        "ask" -> "asks the main agent$why"
+        "host" -> "paused \u00b7 waits for the model host, goes on by itself"
+        "review_wait" -> "waits for the progress review"
+        "goal" -> "paused with the goal"
+        else -> "paused \u00b7 " + (if (helperNeedsYou(h)) "waiting for you" else "the main agent decides") + why
+    }
+}
+
+private fun planSteps(h: JsonObject): String? {
+    val n = h.a("plan_steps").mapNotNull { (it as? kotlinx.serialization.json.JsonPrimitive)?.content }
+        .ifEmpty { listOfNotNull(h.i("plan_step")?.toString()) }
+    return if (n.isEmpty()) null else "plan step" + (if (n.size == 1) " " else "s ") + n.joinToString(", ")
+}
 
 /** chat/autonomy.js:270 helperLabel. */
 fun helperLabel(h: JsonObject): String {
@@ -80,20 +111,35 @@ fun helperAge(sec: Int?): String {
     }
 }
 
-/** chat/autonomy.js:277 cardProgress. */
+/** chat/autonomy.js `cardProgress`: the state first, then the plan step and the persona. */
 fun helperProgress(h: JsonObject): String {
-    val steps = "${h.i("rounds") ?: 0}/${h.i("max_rounds") ?: 0} steps"
+    val n = h.i("rounds") ?: 0
+    val ran = "$n step${if (n == 1) "" else "s"}"
+    val steps = h.i("max_rounds")?.takeIf { it > 0 }?.let { "$n/$it steps" } ?: ran
     val base = when (h.s("status")) {
         "running" -> listOf(if (h.b("writing")) "writing" else "working", steps, helperAge(h.i("elapsed_s"))).joinToString(" \u00b7 ")
-        "queued" -> h.i("queue_ahead")?.takeIf { it > 0 }?.let { "queued \u00b7 $it ahead" } ?: "queued"
-        "waiting" -> "needs your approval"
-        "done" -> "done \u00b7 ${h.i("rounds") ?: 0} steps \u00b7 ${helperAge(h.i("elapsed_s"))}"
-        "stopped" -> "stopped \u00b7 ${h.i("rounds") ?: 0} steps \u00b7 partial result"
+        "queued" -> if (h.b("no_room")) "queued \u00b7 waiting for room" else h.i("queue_ahead")?.takeIf { it > 0 }?.let { "queued \u00b7 $it ahead" } ?: "queued"
+        "waiting" -> "waiting for your approval"
+        "paused" -> helperPauseLine(h)
+        "done" -> "done \u00b7 $ran \u00b7 ${helperAge(h.i("elapsed_s"))}"
+        "stopped" -> "stopped \u00b7 $ran \u00b7 partial result"
         "failed" -> "failed" + (h.s("error")?.let { ": $it" } ?: "")
-        "interrupted" -> "interrupted by a restart \u00b7 ${h.i("rounds") ?: 0} steps"
+        "interrupted" -> (if (onHold(h)) "paused after a restart" else "cut off by a restart") + " \u00b7 $ran"
         else -> h.s("status").orEmpty()
     }
-    return (h.i("plan_step")?.let { "plan step $it \u00b7 " } ?: "") + base
+    return listOfNotNull(base, planSteps(h), h.s("persona")?.takeIf { it.isNotBlank() }, h.s("mode_label")?.takeIf { it.isNotBlank() }).joinToString(" \u00b7 ")
+}
+
+private val URGENCY = listOf("waiting", "paused", "failed", "running", "queued", "interrupted", "stopped", "done")
+
+/** The head of a block of helpers (chat/autonomy.js `blockSummary`): "6 helpers · 1 waiting for you · 2 running". */
+fun helpersSummary(hs: List<JsonObject>): String {
+    fun n(st: String) = hs.count { it.s("status") == st }
+    val needs = hs.count(::helperNeedsYou)
+    val cut = hs.count(::onHold)
+    return listOf(needs to "waiting for you", n("failed") to "failed", n("running") to "running", n("queued") to "queued",
+        n("paused") + n("waiting") - needs + cut to "paused", n("stopped") + n("interrupted") - cut to "stopped", n("done") to "done")
+        .filter { it.first > 0 }.joinToString("") { " \u00b7 ${it.first} ${it.second}" }.let { "${hs.size} helpers$it" }
 }
 
 /** The helpers a saved answer's delegate_task calls started (chat/autonomy.js:470 `_spawnRow`): their numbers. */
@@ -110,7 +156,7 @@ private val RETRYABLE = setOf("failed", "interrupted", "stopped")
 /**
  * Helper cards (chat/autonomy.js:368 `_buildCard` / `_patchCard`): one line each (state icon, name, progress;
  * Retry, Open, x Stop); the chevron opens the live tail or the report; a finished helper shows two lines of its
- * report. 3 or more share a collapsible block ("6 helpers · 2 working · 1 need you"). Every state is the server's.
+ * report. 3 or more share a collapsible block ([helpersSummary]). Every state is the server's.
  */
 @Composable
 fun HelperCards(helpers: List<JsonObject>, onOpen: (String) -> Unit) {
@@ -125,27 +171,24 @@ fun HelperCards(helpers: List<JsonObject>, onOpen: (String) -> Unit) {
     }
     dev.outis.app.core.ui.components.OutisCard(contentPadding = androidx.compose.foundation.layout.PaddingValues(0.dp)) {
         if (helpers.size >= 3) {
-            val live = helpers.count { it.s("status") in HELPER_LIVE }
-            val waiting = helpers.count { it.s("status") == "waiting" }
             dev.outis.app.core.ui.components.ListRow(
-                "${helpers.size} helpers" + (if (live > 0) " \u00b7 $live working" else "") + (if (waiting > 0) " \u00b7 $waiting need you" else ""),
+                helpersSummary(helpers),
                 icon = if (open) OutisIcons.ChevronDown else OutisIcons.ChevronRight,
                 divider = open,
                 onClick = { open = !open },
             )
             if (!open) return@OutisCard
         }
-        val order = listOf("waiting", "failed", "running", "queued", "interrupted", "stopped", "done")
-        val sorted = if (helpers.size >= 3) helpers.sortedBy { order.indexOf(it.s("status")).let { i -> if (i < 0) 99 else i } } else helpers
+        val sorted = if (helpers.size >= 3) helpers.sortedBy { URGENCY.indexOf(it.s("status")).let { i -> if (i < 0) 99 else i } } else helpers
         sorted.forEachIndexed { i, h ->
-            HelperCardLine(h, inBlock = helpers.size >= 3, onOpen = { h.s("id")?.let(onOpen) }, onStop = { h.s("id")?.let { id -> act { helperStop(id) } } }, onRetry = { h.s("id")?.let { id -> act { helperRetry(id) } } })
+            HelperCardLine(h, inBlock = helpers.size >= 3, onOpen = { h.s("id")?.let(onOpen) }, onStop = { h.s("id")?.let { id -> act { helperStop(id) } } }, onRetry = { h.s("id")?.let { id -> act { helperRetry(id) } } }, onContinue = { h.s("id")?.let { id -> act { helperContinue(id) } } })
             if (i < sorted.lastIndex) dev.outis.app.core.ui.components.OutisDivider()
         }
     }
 }
 
 @Composable
-private fun HelperCardLine(h: JsonObject, inBlock: Boolean, onOpen: () -> Unit, onStop: () -> Unit, onRetry: () -> Unit) {
+private fun HelperCardLine(h: JsonObject, inBlock: Boolean, onOpen: () -> Unit, onStop: () -> Unit, onRetry: () -> Unit, onContinue: () -> Unit) {
     var expanded by rememberSaveable(h.s("id")) { mutableStateOf(false) }
     val status = h.s("status")
     val c = MaterialTheme.colorScheme
@@ -156,7 +199,7 @@ private fun HelperCardLine(h: JsonObject, inBlock: Boolean, onOpen: () -> Unit, 
             androidx.compose.foundation.layout.Box(Modifier.size(dev.outis.app.core.ui.Dimens.icon), contentAlignment = Alignment.Center) {
                 when (status) {
                     "running", "queued" -> InlineSpinner()
-                    "waiting" -> Icon(OutisIcons.Pause, null, Modifier.size(dev.outis.app.core.ui.Dimens.iconSmall), tint = c.primary)
+                    "waiting", "paused" -> Icon(OutisIcons.Pause, null, Modifier.size(dev.outis.app.core.ui.Dimens.iconSmall), tint = c.primary)
                     "done" -> Icon(OutisIcons.Check, null, Modifier.size(dev.outis.app.core.ui.Dimens.iconSmall), tint = c.onSurfaceVariant)
                     else -> Icon(OutisIcons.Cross, null, Modifier.size(dev.outis.app.core.ui.Dimens.iconSmall), tint = c.error)
                 }
@@ -166,7 +209,8 @@ private fun HelperCardLine(h: JsonObject, inBlock: Boolean, onOpen: () -> Unit, 
                 Text(who, style = MaterialTheme.typography.bodyMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 Text(helperProgress(h), style = MaterialTheme.typography.labelSmall, color = c.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
-            if (status in RETRYABLE) dev.outis.app.core.ui.components.OutisIconButton(OutisIcons.Refresh, "Retry $who", onClick = onRetry, size = dev.outis.app.core.ui.Dimens.controlSmall)
+            if (helperCanContinue(h)) dev.outis.app.core.ui.components.OutisIconButton(OutisIcons.Play, "Continue $who", onClick = onContinue, size = dev.outis.app.core.ui.Dimens.controlSmall)
+            if (status in RETRYABLE) dev.outis.app.core.ui.components.OutisIconButton(OutisIcons.Refresh, "Start $who again", onClick = onRetry, size = dev.outis.app.core.ui.Dimens.controlSmall)
             dev.outis.app.core.ui.components.OutisIconButton(OutisIcons.OpenExternal, "Open $who", onClick = onOpen, size = dev.outis.app.core.ui.Dimens.controlSmall)
             if (live) dev.outis.app.core.ui.components.OutisIconButton(OutisIcons.Cross, "Stop $who", onClick = onStop, size = dev.outis.app.core.ui.Dimens.controlSmall)
             Icon(if (expanded) OutisIcons.ChevronDown else OutisIcons.ChevronRight, null, Modifier.size(dev.outis.app.core.ui.Dimens.iconSmall), tint = c.onSurfaceVariant)
@@ -199,7 +243,8 @@ private fun HelperCardLine(h: JsonObject, inBlock: Boolean, onOpen: () -> Unit, 
 fun LoopChips(wakeups: List<JsonObject>, onCancel: (JsonObject) -> Unit) {
     wakeups.filter { it.s("status") in setOf("pending", "paused", null) }.forEach { w ->
         val n = w.i("loop_n") ?: 0
-        val label = if (n > 0) "Continues · ${w.i("loop_left") ?: 0} of $n left" else (w.s("loop_text") ?: w.s("when_text") ?: "Continues later")
+        val lead = if (w.s("status") == "paused") "Paused: continues" else "Continues"
+        val label = if (n > 0) "$lead · ${w.i("loop_left") ?: 0} of $n left" else (w.s("loop_text") ?: w.s("when_text") ?: "Continues later")
         dev.outis.app.core.ui.components.Pill(
             label + (w.s("when_text")?.takeIf { n > 0 }?.let { " · $it" } ?: ""),
             icon = OutisIcons.Refresh,
@@ -219,8 +264,25 @@ fun HelperSubChat(helperId: String, api: OutisApi, chatTitle: String? = null, on
     val scope = rememberCoroutineScope()
     var data by remember { mutableStateOf<JsonObject?>(null) }
     var error by remember { mutableStateOf<String?>(null) }
-    var steer by rememberSaveable { mutableStateOf("") }
+    var steer by rememberSaveable(helperId) { mutableStateOf("") }
+    val context = androidx.compose.ui.platform.LocalContext.current
+    val drafts = remember(context) { dev.outis.app.feature.chat.composer.ComposerStore(context) }
+    val draftKey = data?.s("session_id")?.takeIf { !dev.outis.app.feature.chat.list.IncognitoChats.contains(it) }
+        ?.let { dev.outis.app.feature.chat.composer.ComposerStore.helperKey(it, helperId) }
+    var draftRead by remember(helperId) { mutableStateOf(false) }
+    LaunchedEffect(draftKey) {
+        val key = draftKey ?: return@LaunchedEffect
+        if (steer.isBlank()) steer = drafts.draft(key)
+        draftRead = true
+    }
+    LaunchedEffect(steer, draftRead) {
+        if (!draftRead || draftKey == null) return@LaunchedEffect
+        // not cut off when the screen closes
+        kotlinx.coroutines.withContext(kotlinx.coroutines.NonCancellable) { drafts.setDraft(draftKey, steer) }
+    }
     var tick by remember { mutableIntStateOf(0) }
+    var older by remember(helperId) { mutableStateOf<List<JsonObject>>(emptyList()) }
+    var noMore by remember(helperId) { mutableStateOf(false) }
     val lifecycle = androidx.lifecycle.compose.LocalLifecycleOwner.current.lifecycle
     LaunchedEffect(helperId, tick) {
         val poll = dev.outis.app.core.platform.events.JobPoll(1500)
@@ -254,21 +316,43 @@ fun HelperSubChat(helperId: String, api: OutisApi, chatTitle: String? = null, on
                         Text(
                             data?.let { helperProgress(it) } ?: "",
                             style = MaterialTheme.typography.labelSmall,
-                            color = when (st) { "running", "queued" -> MaterialTheme.colorScheme.primary; "waiting" -> MaterialTheme.colorScheme.primary; "done" -> MaterialTheme.colorScheme.onSurfaceVariant; null -> MaterialTheme.colorScheme.onSurfaceVariant; else -> MaterialTheme.colorScheme.error },
+                            color = when (st) { "running", "queued" -> MaterialTheme.colorScheme.primary; "waiting", "paused" -> MaterialTheme.colorScheme.primary; "done" -> MaterialTheme.colorScheme.onSurfaceVariant; null -> MaterialTheme.colorScheme.onSurfaceVariant; else -> MaterialTheme.colorScheme.error },
                         )
                     }
                     val status = data?.s("status")
                     if (status in HELPER_LIVE) dev.outis.app.core.ui.components.GhostButton("Stop", onClick = { act { d.helperStop(helperId) } }, small = true)
-                    if (status in setOf("failed", "interrupted", "stopped")) dev.outis.app.core.ui.components.GhostButton("Retry", onClick = { act { d.helperRetry(helperId) } }, small = true)
+                    if (data?.let(::helperCanContinue) == true) dev.outis.app.core.ui.components.GhostButton("Continue", onClick = { act { d.helperContinue(helperId) } }, small = true)
+                    if (status in RETRYABLE) dev.outis.app.core.ui.components.GhostButton("Start again", onClick = { act { d.helperRetry(helperId) } }, small = true)
                 }
                 error?.let { Text(it, Modifier.padding(horizontal = 16.dp), color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall) }
                 val list = rememberLazyListState()
-                val steps = data?.a("steps").orEmpty().mapNotNull { it.obj() }
-                LaunchedEffect(steps.size) { if (steps.isNotEmpty()) list.animateScrollToItem(steps.size) }
+                val newest = data?.a("steps").orEmpty().mapNotNull { it.obj() }
+                val from = newest.firstOrNull()?.i("n") ?: 0
+                val steps = older.filter { (it.i("n") ?: 0) < from } + newest
+                val first = steps.firstOrNull()?.i("n") ?: 1
+                LaunchedEffect(newest.lastOrNull()?.i("n")) { if (steps.isNotEmpty()) list.animateScrollToItem(steps.size) }
                 LazyColumn(Modifier.weight(1f).fillMaxWidth(), state = list, contentPadding = androidx.compose.foundation.layout.PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     item {
                         data?.s("task")?.let { Text(it, style = MaterialTheme.typography.bodyMedium) }
+                        data?.let { h ->
+                            listOfNotNull(
+                                h.s("check")?.takeIf { it.isNotBlank() }?.let { "done when: $it" },
+                                h.s("persona")?.takeIf { it.isNotBlank() }?.let { "persona: $it" },
+                            ).joinToString(" \u00b7 ").takeIf { it.isNotEmpty() }?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant) }
+                        }
                         if (data == null && error == null) CircularProgressIndicator()
+                        if (first > 1 && !noMore) dev.outis.app.core.ui.components.GhostButton("Show earlier steps", onClick = {
+                            scope.launch {
+                                dev.outis.app.core.ui.attempt { d.helperSteps(helperId, first) }
+                                    .onSuccess { r ->
+                                        val got = r.a("steps").mapNotNull { it.obj() }
+                                        noMore = got.isEmpty()
+                                        // steps that leave the newest page stay shown too
+                                        older = got + steps
+                                    }
+                                    .onFailure { error = dev.outis.app.core.ui.errorLine(it) }
+                            }
+                        }, small = true)
                     }
                     items(steps) { st -> HelperStep(st) }
                     item {
@@ -281,8 +365,12 @@ fun HelperSubChat(helperId: String, api: OutisApi, chatTitle: String? = null, on
                     data?.o("approval")?.takeIf { data?.s("status") == "waiting" }?.let { ap ->
                         item {
                             dev.outis.app.core.ui.components.OutisCard(selected = true) {
-                                Text(ap.s("question") ?: "Allow this request to continue?", style = MaterialTheme.typography.titleSmall)
-                                (ap.s("summary") ?: ap.s("description"))?.let { Text(it, style = MaterialTheme.typography.bodySmall) }
+                                Text("${data?.let(::helperLabel) ?: "The helper"} asks to do this", style = MaterialTheme.typography.titleSmall)
+                                ap.s("summary")?.let { Text(it, style = MaterialTheme.typography.bodyMedium) }
+                                ap.s("run_scope_words")?.takeIf { it.isNotBlank() }?.let { Text("Runs $it", style = MaterialTheme.typography.bodySmall) }
+                                ap.a("effect_words").mapNotNull { (it as? kotlinx.serialization.json.JsonPrimitive)?.content }.takeIf { it.isNotEmpty() }
+                                    ?.let { Text("This can ${it.joinToString(", ")}.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant) }
+                                ap.o("action").s("content")?.takeIf { it.isNotBlank() }?.let { HeldCallBody(ap.o("action").s("tool").orEmpty(), it, helperId) }
                                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.padding(top = 8.dp)) {
                                     dev.outis.app.core.ui.components.PrimaryButton(dev.outis.app.core.network.AppSpecs.current.approvalLabel("approve_task", "Allow this time"), onClick = { act { d.helperApproval(helperId, true) } }, small = true)
                                     dev.outis.app.core.ui.components.GhostButton("Deny", onClick = { act { d.helperApproval(helperId, false) } }, small = true)
@@ -291,11 +379,12 @@ fun HelperSubChat(helperId: String, api: OutisApi, chatTitle: String? = null, on
                         }
                     }
                 }
-                if (data?.s("status") in HELPER_LIVE) {
+                val goes = data?.let(::helperCanContinue) == true
+                if (goes || data?.s("status") in HELPER_LIVE) {
                     Row(Modifier.fillMaxWidth().padding(8.dp), verticalAlignment = Alignment.CenterVertically) {
-                        dev.outis.app.core.ui.components.OutisTextField(steer, { steer = it }, Modifier.weight(1f), placeholder = "Steer this helper")
+                        dev.outis.app.core.ui.components.OutisTextField(steer, { steer = it }, Modifier.weight(1f), placeholder = if (goes) "Message it; it then goes on" else "Steer this helper")
                         Spacer(Modifier.width(8.dp))
-                        dev.outis.app.core.ui.components.PrimaryButton("Send", enabled = steer.isNotBlank(), onClick = { val t = steer.trim(); steer = ""; act { d.helperSteer(helperId, t) } }, small = true)
+                        dev.outis.app.core.ui.components.PrimaryButton("Send", enabled = steer.isNotBlank(), onClick = { val t = steer.trim(); steer = ""; act { if (goes) d.helperContinue(helperId, t) else d.helperSteer(helperId, t) } }, small = true)
                     }
                 }
             }
@@ -320,7 +409,8 @@ private fun HelperStep(st: JsonObject) {
                 maxLines = 3, overflow = TextOverflow.Ellipsis,
             )
         }
-        "steer" -> Text("You: " + st.s("text").orEmpty(), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.primary)
+        "compacted", "review", "ask" -> Text(st.s("text").orEmpty(), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        "steer" -> Text(st.s("text").orEmpty().let { if (Regex("^(You|Lookout|Main agent|Outis): ").containsMatchIn(it)) it else "You: $it" }, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.primary)
         else -> Text(st.s("text").orEmpty(), style = MaterialTheme.typography.bodyMedium)
     }
 }

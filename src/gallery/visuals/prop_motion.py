@@ -109,6 +109,14 @@ def _rule_hit(rule: Dict[str, Any], meta: Dict[str, Any], rig: Dict[str, Any]) -
         from src.gallery.visuals import assets as AS
         if AS.plan_of(rig) not in rule["plans"]:
             return False
+    if rule.get("legs") is not None:
+        from src.gallery.visuals import rigs as R
+        if rig.get("kind") != "biped" or R.drawn_legs(rig) != rule["legs"]:
+            return False
+    if rule.get("floats"):
+        from src.gallery.visuals import rigs as R
+        if R.stands(rig):
+            return False
     if rule.get("layers"):
         from src.gallery.visuals import assets as AS
         if AS.layer_of(rig) not in rule["layers"]:
@@ -426,6 +434,43 @@ def clip_state(rig: Dict[str, Any], name: str) -> str:
     return ""
 
 
+def _moves_like(rig: Dict[str, Any], meta: Dict[str, Any], name: str) -> bool:
+    """What the thing is allows the clip: a place never moves, a big thing is not rattled, only a craft or what is
+    known to fly or float hovers, only wheels on the ground (or on a rail that stays still) drive, and scenery drawn
+    with a vehicle keeps to its place."""
+    from src.gallery.visuals import rigs as R
+    if name not in C.ASSET_PROP_CLIPS + ("drive",):
+        return True
+    on_rail = bool(R.still_parts(rig)[0])
+    if name == "drive":
+        wheels = [p for p in rig.get("parts") or [] if str(p.get("std") or p["id"]).startswith("wheel_")]
+        low = max((y for p in wheels for pts, _c in R._all_points(p["drawing"]) for _x, y in pts), default=None)
+        x0, y0, x1, y1 = R.bounds(rig)
+        return bool(wheels) and (on_rail or low >= y1 - C.ASSET_WHEEL_GROUND * (y1 - y0))
+    if on_rail:
+        return False
+    size = meta.get("size_cm") if isinstance(meta.get("size_cm"), dict) else {"h": meta.get("size_cm")}
+    if name in C.ASSET_LIGHT_CLIPS and meta.get("kind") in ("object", "fitting", "furniture") \
+            and _snake(meta.get("subgroup") or "") not in C.ASSET_LIGHT_SUBGROUPS and not meta.get("wear") \
+            and max(size.get("h") or 0, size.get("w") or 0) > C.ASSET_LIGHT_MAX_CM[0] \
+            and min(size.get("h") or 0, size.get("w") or 0) > C.ASSET_LIGHT_MAX_CM[1]:
+        return False
+    if name == "shake":
+        return meta.get("kind") != "place" and (size.get("h") or 0) <= C.ASSET_SHAKE_MAX_CM[0] \
+            and (size.get("w") or 0) <= C.ASSET_SHAKE_MAX_CM[1]
+    if name in ("drift", "float"):
+        return meta.get("kind") != "place" and not (_snake(meta.get("subgroup") or "").startswith("transport")
+                                                    and meta.get("kind") in ("object", "prop"))
+    return True
+
+
+def refused_clips(rig: Dict[str, Any]) -> Tuple[str, ...]:
+    """The clips the item itself rules out: asset / items-row ``no_motion``."""
+    meta = (rig or {}).get("asset") or {}
+    got = meta.get("no_motion") or _row(meta).get("no_motion") or ()
+    return tuple(_snake(x) for x in ([got] if isinstance(got, str) else got))
+
+
 def clip_suits(rig: Dict[str, Any], name: str) -> bool:
     """A root prop clip (``ASSET_PROP_CLIP_RULES``: drift, float, spin, pulse ...) suits this item by its group /
     subgroup (a bed does not spin or float; food bobs and pulses); any clip an ``ASSET_CLIP_SKIP_RULES``
@@ -433,9 +478,13 @@ def clip_suits(rig: Dict[str, Any], name: str) -> bool:
     meta = (rig or {}).get("asset") or {}
     if not meta:
         return True
+    if name in refused_clips(rig):
+        return False
     own = meta.get("motion") or _row(meta).get("motion")
     if own and _snake(own) == name:
         return True
+    if not _moves_like(rig, meta, name):
+        return False
     if any(name in rule["skip"] and _rule_hit(rule, meta, rig) for rule in C.ASSET_CLIP_SKIP_RULES):
         return False
     own_emit = {(emit_spec(p["emit"])[0] or {}).get("preset") for p in emitters(rig)} - {None}

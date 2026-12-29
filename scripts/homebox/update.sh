@@ -2,7 +2,7 @@
 # Rebuild the Outis images from the git checkout in $OUTIS_ROOT/src (default /srv/outis/src). Deploy them by clicking
 # "Update the stack" on the outis stack in Portainer afterwards.
 #
-#   update.sh            build origin/$OUTIS_BRANCH (default local) as outis-local:<sha>,
+#   update.sh            build origin/$OUTIS_BRANCH (default main) as outis-local:<sha>,
 #                        outis-webexplorer:<sha>, outis-sandbox:<sha> and
 #                        outis-egress:<sha> (all also :current)
 #   update.sh <tag>      roll back: point :current at existing image tags
@@ -23,7 +23,7 @@
 set -euo pipefail
 
 ROOT=${OUTIS_ROOT:-/srv/outis}
-BRANCH=${OUTIS_BRANCH:-local}
+BRANCH=${OUTIS_BRANCH:-main}
 SRC=$ROOT/src
 DATA=$ROOT/data
 INSTALLED="$ROOT/update.sh"

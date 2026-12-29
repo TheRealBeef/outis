@@ -71,6 +71,8 @@ data class McpServer(
     val id: String, val name: String, val transport: String, val target: String, val enabled: Boolean, val status: String,
     val error: String?, val toolCount: Int, val enabledToolCount: Int, val needsOauth: Boolean,
     val headerNames: List<String> = emptyList(),
+    /** How chats connect it: "needed" | "always" | "user". */
+    val chatUse: String = "needed",
 ) {
     /** settings/index.js status text. */
     val statusText: String
@@ -94,7 +96,7 @@ object IntegrationsParse {
         o.t("id").orEmpty(), o.t("name").orEmpty(), o.t("transport").orEmpty(), o.t("url") ?: o.t("command").orEmpty(),
         o.b("is_enabled", true), o.t("status").orEmpty(), o.t("error")?.takeIf(String::isNotBlank), o.i("tool_count"),
         o.i("enabled_tool_count"), o.b("needs_oauth"),
-        o["request_header_names"].a().mapNotNull { (it as? JsonPrimitive)?.content },
+        o["request_header_names"].a().mapNotNull { (it as? JsonPrimitive)?.content }, o.t("chat_use") ?: "needed",
     )
 
     /**
@@ -197,6 +199,7 @@ class IntegrationsApi(private val api: OutisApi) {
     }
 
     /** `PATCH /api/mcp/servers/{id}` form `is_enabled` (src/mcp_host/routes.py:423). */
+    suspend fun setMcpUse(id: String, use: String) { api.patchForm("/api/mcp/servers/$id", mapOf("chat_use" to use)) }
     suspend fun setMcpEnabled(id: String, on: Boolean) { api.patchForm("/api/mcp/servers/$id", mapOf("is_enabled" to on.toString())) }
 
     suspend fun setMcpHeaders(id: String, lines: String, token: String) { api.putJson("/api/mcp/servers/$id/headers", IntegrationsParse.headersBody(lines, token)) }
@@ -336,6 +339,13 @@ fun IntegrationsScreen(container: AppContainer, openFeature: (String, String?) -
 data class McpToolRow(val name: String, val description: String, val off: Boolean, val rule: String? = null,
                       val ruleDefault: String? = null, val override: String? = null)
 
+/** settings/index.js `MCP_USES`. */
+private val MCP_USES = listOf(
+    Triple("needed", "When needed", "The agent sees one line about it and connects it when a task needs it"),
+    Triple("always", "In every chat", "Its tools are listed from the start"),
+    Triple("user", "Only when I connect it", "You connect it in the chat: + > Connections"),
+)
+
 /** The MCP trust rule in words (settings/index.js `_MCP_RULE_WORDS`). */
 internal fun mcpRuleWords(rule: String?): String = when (rule) {
     "read" -> "runs (read-only)"
@@ -380,6 +390,16 @@ private fun McpSheet(m: McpServer, api: IntegrationsApi, snack: SnackbarHostStat
             })
             if (m.needsOauth || status == "Needs authorization") PrimaryButton("Authorize", small = true, onClick = onAuthorize)
             LinkButton("Remove", onClick = onRemove, danger = true)
+        }
+        var use by remember { mutableStateOf(m.chatUse) }
+        CardGroup("In chats") {
+            MCP_USES.forEachIndexed { i, (value, label, hint) ->
+                RadioRow(label, selected = use == value, subtitle = hint, divider = i < MCP_USES.lastIndex, onClick = {
+                    val before = use
+                    use = value
+                    scope.launch { attempt { api.setMcpUse(m.id, value) }.onFailure { use = before; snack.showSnackbar(it.userText()) } }
+                })
+            }
         }
         if (m.transport != "stdio") {
             var headers by remember { mutableStateOf(m.headerNames.joinToString("\n")) }

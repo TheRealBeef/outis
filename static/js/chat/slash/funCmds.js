@@ -107,7 +107,7 @@ export async function _cmdRoll(args, ctx) {
   const dice = results.map((v, i) => {
     return `<div style="min-width:42px;height:42px;border-radius:6px;border:2px solid var(--border);background:var(--panel);display:flex;align-items:center;justify-content:center;font-size:calc(18px * var(--font-scale));font-weight:700;color:var(--red);animation:egg-spin 0.5s ease-out ${i*0.08}s both;cursor:pointer" title="d${sides}" class="egg-die" data-sides="${sides}">${v}</div>`;
   }).join('');
-  const totalHtml = count > 1 ? `<div style="font-size:0.8em;opacity:0.5;margin-top:4px">${count}d${sides} = ${total}</div>` : '';
+  const totalHtml = count > 1 ? `<div style="font-size:0.8em;opacity:max(0.5, var(--dim-min));margin-top:4px">${count}d${sides} = ${total}</div>` : '';
   const rolled = _eggRender(`<div style="display:flex;flex-direction:column;align-items:center;gap:4px"><div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:center">${dice}</div>${totalHtml}</div>`);
   rolled?.querySelectorAll('.egg-die').forEach(die => die.addEventListener('click', () => {
     die.style.animation = 'none';
@@ -136,7 +136,7 @@ export async function _cmd8Ball(args, ctx) {
         <span style="color:#fff;font-size:calc(18px * var(--font-scale));font-weight:900">8</span>
       </div>
     </div>
-    <div style="font-size:0.8em;opacity:0.5;max-width:300px;text-align:center">${ctx.esc(q)}</div>
+    <div style="font-size:0.8em;opacity:max(0.5, var(--dim-min));max-width:300px;text-align:center">${ctx.esc(q)}</div>
     <div style="color:${clr};font-weight:600;animation:egg-fade 0.5s 0.8s both;text-align:center">${answer}</div>
   </div>`);
   if (!document.getElementById('egg-styles')) { const s=document.createElement('style');s.id='egg-styles';s.textContent='@keyframes egg-spin{0%{transform:rotateY(0) scale(0.5);opacity:0}50%{transform:rotateY(540deg) scale(1.2)}100%{transform:rotateY(720deg) scale(1)}} @keyframes egg-shake{0%,100%{transform:rotate(0)}25%{transform:rotate(-8deg)}75%{transform:rotate(8deg)}} @keyframes egg-fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}';document.head.appendChild(s); }
@@ -287,7 +287,7 @@ export async function _cmdUptime(args, ctx) {
 }
 
 export async function _cmdPing(args, ctx) {
-  slashReply('<span style="opacity:0.5">Pinging endpoints...</span>');
+  slashReply('<span style="opacity:max(0.5, var(--dim-min))">Pinging endpoints...</span>');
   try {
     const res = await fetch(`${slashState.API_BASE}/api/ping`, { credentials: 'same-origin' });
     const data = await res.json();
@@ -341,7 +341,7 @@ export async function _cmdProbe(args, ctx) {
     }
   }
 
-  slashReply('<span style="opacity:0.5">Probing models... this may take a while.</span>');
+  slashReply('<span style="opacity:max(0.5, var(--dim-min))">Probing models... this may take a while.</span>');
   const chatBox = document.getElementById('chat-history');
   const msgEl = chatBox ? lastChatChild(chatBox) : null;
   const bodyEl = msgEl ? msgEl.querySelector('.body') : null;
@@ -373,9 +373,9 @@ export async function _cmdProbe(args, ctx) {
             currentEndpoint = data.endpoint;
             const skipNote = data.skipped ? ' + ' + data.skipped + ' non-chat skipped' : '';
             html += '<div style="margin-top:8px;font-weight:600;color:var(--fg);opacity:0.8">'
-              + ctx.esc(data.endpoint) + ' <span style="opacity:0.4;font-weight:400">(' + data.model_count + ' chat models' + skipNote + ')</span></div>';
+              + ctx.esc(data.endpoint) + ' <span style="opacity:max(0.4, var(--dim-min));font-weight:400">(' + data.model_count + ' chat models' + skipNote + ')</span></div>';
             if (data.error) {
-              html += '<div style="padding:2px 0 2px 20px;opacity:0.5;font-size:0.9em">' + ctx.esc(data.error) + '</div>';
+              html += '<div style="padding:2px 0 2px 20px;opacity:max(0.5, var(--dim-min));font-size:0.9em">' + ctx.esc(data.error) + '</div>';
             }
             bodyEl.innerHTML = html + '</div>';
 

@@ -424,7 +424,7 @@ fun WikiHome(ui: NotesUi, header: @Composable () -> Unit, tabs: @Composable () -
     }
     ask?.let { a -> TreeAskDialog(a, ops, ui, tree, if (showInternal) emptyList() else internal) { ask = null } }
     if (reviewOpen) dev.outis.app.feature.projects.ListReviewDialog("wiki", ui.ctx.container.api,
-        openProject = { ui.ctx.openFeature("projects", "$it/overview") }, toast = { ui.toast(it) }, onDismiss = { reviewOpen = false })
+        openProject = { ui.ctx.openFeature("projects", "$it/work") }, toast = { ui.toast(it) }, onDismiss = { reviewOpen = false })
     if (exportOpen) ExportSheet(ui, allFolders, tags.map { it.tag }, onDismiss = { exportOpen = false })
     if (bulkOpen) BulkSheet(ui, allFolders, tags.map { it.tag }, ids = WikiFiles.pages(picked), onDismiss = { bulkOpen = false },
         onDone = { selecting = false; picked = emptySet(); reload++ })
@@ -870,7 +870,7 @@ fun PageView(ui: NotesUi, path: String) {
     }
     TidyHost(tidy) { ui.ctx.openFeature("automations", null) }
     rulesReview?.let { sc ->
-        dev.outis.app.feature.projects.ListReviewDialog("rules", ui.ctx.container.api, openProject = { ui.ctx.openFeature("projects", "$it/overview") },
+        dev.outis.app.feature.projects.ListReviewDialog("rules", ui.ctx.container.api, openProject = { ui.ctx.openFeature("projects", "$it/work") },
             toast = { ui.toast(it) }, presetKind = "scope", presetValue = sc, onDismiss = { rulesReview = null })
     }
     reviewOffer?.let { o ->
@@ -879,7 +879,7 @@ fun PageView(ui: NotesUi, path: String) {
             title = "Review chat",
             text = { Text(PageReviewText.offerLine(o)) },
             confirmButton = { PrimaryButton("Start a new one", { reviewOffer = null; p?.let { openReviewChat(ui, it.path, new = true) {} } }) },
-            dismissButton = { GhostButton("Resume", { reviewOffer = null; ui.ctx.openChat(o.sessionId) }) },
+            dismissButton = { GhostButton("Continue", { reviewOffer = null; ui.ctx.openChat(o.sessionId) }) },
         )
     }
     if (renameDialog && p != null) {

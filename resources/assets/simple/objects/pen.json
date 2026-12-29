@@ -596,8 +596,19 @@
    ],
    "parent": "body",
    "z": 1
+  },
+  {
+   "id": "grip",
+   "shapes": [],
+   "parent": "body",
+   "z": 1,
+   "joint": [
+    -41.76,
+    -45.21
+   ]
   }
  ],
+ "units": 2,
  "line": {
   "colour": "$line",
   "width": 3
@@ -636,8 +647,12 @@
    "h": 11.8,
    "w": 10.2,
    "d": 2.1
+  },
+  "wear": {
+   "part": "hand_r",
+   "point": "centre",
+   "self": "grip"
   }
  },
- "description": "Simple click ballpoint pen, side view, leaning on its point: crisp cut-card blue barrel with a darker grip, silver point, clip and push button.",
- "units": 2
+ "description": "Simple click ballpoint pen, side view, leaning on its point: crisp cut-card blue barrel with a darker grip, silver point, clip and push button. Holdable: attach {\"to\": \"<person>\"} puts it in the hand (asset.wear: its drawing-less grip part on the hand_r centre; attach keys given override it: part hand_l, fit, behind ...); front view on a front-facing person. Standalone it keeps its own drawing."
 }

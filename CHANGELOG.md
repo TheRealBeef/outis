@@ -1,5 +1,25 @@
 # Changelog
 
+### Version v1.1.1
+
+- Chat button to choose Auto, Ask, Plan, Goal or Research, replaces the Plan button. In Auto the agent can switch by itself, with Undo
+- Helpers and goals can work for hours and continue after a restart. Progress reviews replace the time and daily limits
+- Connect MCP servers per chat (Connections in the message box menu), with a default per server in Settings
+- New project page with Overview, Work and Timeline tabs
+- Remove project leads. Existing lead chats become normal chats, reviews and Restructure run in a normal chat
+- Add one-off projects, and the agent can delete projects
+- One Inbox for Needs you, Messages and Notifications. Questions no longer pop up
+- Paused chats are listed on Home with Continue
+- The wiki Inbox is filed and cleared every night, with Undo
+- Daily / Weekly switch for built-in automations
+- Animations: 93 new actions, 265 drawings and 20 rooms
+- Nobody chats no longer save slash commands, plans or questions
+- Unsent text is kept per chat, and goes back into the box when sending fails
+- Easier to read light themes
+- Android has the same project page, Inbox, chat button and Connections
+- Fix overdue tasks missing in Today, overnight jobs stopping early, and slow permanent deletion of chats
+- Many smaller fixes for helpers, reviews and the phone layout
+
 ### Version v1.1.0
 
 First release. Changes since [Odysseus](https://github.com/odysseus-dev/odysseus) 1.0.3:

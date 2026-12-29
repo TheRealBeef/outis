@@ -1,6 +1,7 @@
 """One text clipper. Result never longer than the limit."""
 from __future__ import annotations
 
+import re
 from typing import Any
 
 ELLIPSIS = "…"
@@ -32,3 +33,17 @@ def clip(text: Any, n: int, *, ellipsis: str = ELLIPSIS, word: bool = False, fla
             cut = cut[:cut.rfind(" ")]
         cut = cut.rstrip(" ,;:-")
     return cut.rstrip() + ellipsis
+
+
+_HEADING = re.compile(r"^[ \t]*#{1,6}[ \t]+(.+?)[ \t#]*$", re.M)
+
+
+def lead_text(markdown: Any, n: int) -> str:
+    """What a report says first, on one line: its first section with text, no headings."""
+    parts = _HEADING.split(str(markdown or ""))
+    return clip(next((p for p in parts[0::2] if p.strip()), ""), n, flat=True)
+
+
+def flat_report(markdown: Any, n: int) -> str:
+    """A report on one line; headings as "Findings:"."""
+    return clip(_HEADING.sub(r"\1:", str(markdown or "")), n, flat=True)

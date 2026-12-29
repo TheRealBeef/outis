@@ -3,11 +3,13 @@
 Research projects via project routes; legacy report ids fall back to files.
 """
 import html as _html
+import asyncio
 import json
 import re
 from datetime import datetime, timezone
 from typing import Any, Dict, List, Optional, Tuple
 
+from core import private_chats
 from src.research import contract as rc
 from src.constants import (
     DEEP_RESEARCH_DIR, RESEARCH_CITATION_STYLES, RESEARCH_DEPTHS, RESEARCH_FOLLOWUP_MODES,
@@ -41,6 +43,9 @@ _ACTION_ALIASES = {
     "research_more": "revise", "more": "revise", "revision": "revise",
 }
 _ROUTE_MISSING = (0, 404, 405)
+
+
+_WRITES_WORDS = ("answer", "draft", "dig", "revise")  # the chat's words go into the project
 
 
 def _err(message: str) -> Dict[str, Any]:
@@ -642,6 +647,8 @@ async def do_manage_research(content: str, owner: Optional[str] = None, session_
         return invalid_args("Invalid research id.")
     if action in _NEEDS_ID and not rid:
         return invalid_args(f"Provide the research id for action={action} (from action='list').")
+    if action in _WRITES_WORDS and private_chats.private_work(session_id):
+        return _err(private_chats.NO_RESEARCH)
     from src.trust.policy import WEB_OFF_RESEARCH_ACTIONS, disabled_tool_reason
     if action in WEB_OFF_RESEARCH_ACTIONS and web_off_this_turn():
         return _err(f"manage_research {action} searches the web. " + disabled_tool_reason("web_search")
@@ -685,8 +692,11 @@ async def do_manage_research(content: str, owner: Optional[str] = None, session_
                         "dig, revise, set_source, pin, unpin, archive, unarchive, proposals, export or delete.")
 
 
-async def do_trigger_research(content: str, owner: Optional[str] = None, *, chat_session_id: Optional[str] = None) -> Dict:
-    """Start research. Returns link + clarifying questions."""
+async def do_trigger_research(content: str, owner: Optional[str] = None, *, chat_session_id: Optional[str] = None,
+                              by_user: bool = False) -> Dict:
+    """Start research. Returns link + clarifying questions. ``by_user``: the chat's own Research type, not the agent."""
+    if private_chats.private_work(chat_session_id):
+        return _err(private_chats.NO_RESEARCH)
     try:
         args = tool_args(content)
     except ValueError as e:
@@ -724,7 +734,11 @@ async def do_trigger_research(content: str, owner: Optional[str] = None, *, chat
     else:
         text_out = (f"Research started: {anchor}. Click to open it in the Research panel and watch "
                     "progress / read the result. Give the user this link rather than a summary.")
+    from src.plans import chat_type
+    switched = None if by_user else await asyncio.to_thread(
+        chat_type.research_started, chat_session_id, owner, str(args.get("title") or topic), pid)
     return _changed({
+        **({chat_type.KEY: switched} if switched else {}),
         "output": text_out,
         "session_id": pid,
         "project_id": pid,

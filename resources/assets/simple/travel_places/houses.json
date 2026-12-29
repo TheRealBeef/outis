@@ -1,0 +1,795 @@
+{
+ "name": "Houses",
+ "kind": "object",
+ "colours": {
+  "walls": "#ffd23f",
+  "roof": "#e8443a",
+  "blue": "#3d8bff",
+  "wood": "#c98a4b",
+  "frame": "#fff3dc",
+  "glass": "#8fc4ff",
+  "lit": "#ff9a2e",
+  "leaf": "#5cc46a",
+  "smoke": "#c9d0da",
+  "line": "#8a6510"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0,
+    0
+   ],
+   "shapes": [
+    {
+     "shape": "rect",
+     "x": -124,
+     "y": -9,
+     "w": 248,
+     "h": 9,
+     "r": 1,
+     "fill": "$leaf"
+    },
+    {
+     "shape": "path",
+     "d": "M 16.3 -120.8 Q 15 -122.308 15.0 -124.3 L 15.0 -144.0 Q 15 -146 17.0 -146.0 L 26.0 -146.0 Q 28 -146 28.0 -144.0 L 28.0 -109.0 Q 28 -106.974 26.7 -108.5 Z",
+     "fill": "$roof"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       21,
+       -119.23076923076923
+      ],
+      [
+       21,
+       -144
+      ],
+      [
+       28,
+       -144
+      ],
+      [
+       28,
+       -110.97435897435898
+      ]
+     ],
+     "fill": "$roof.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "path",
+     "d": "M -31.0 -100.0 Q -31 -102 -29.0 -102.0 L 29.0 -102.0 Q 31 -102 31.0 -100.0 L 31.0 -2.0 Q 31 0 29.0 0.0 L -29.0 0.0 Q -31 0 -31.0 -2.0 Z",
+     "fill": "$walls"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       3.1,
+       0
+      ],
+      [
+       31,
+       -62.0
+      ],
+      [
+       31,
+       0
+      ]
+     ],
+     "fill": "$walls.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "path",
+     "d": "M -38.0 -94.3 Q -39 -96 -37.8 -97.6 L -1.2 -144.4 Q 0 -146 1.2 -144.4 L 37.8 -97.6 Q 39 -96 38.0 -94.3 L 37.0 -92.7 Q 36 -91 34.0 -91.0 L -34.0 -91.0 Q -36 -91 -37.0 -92.7 Z",
+     "fill": "$roof"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       19.67,
+       -120.78
+      ],
+      [
+       39,
+       -96
+      ],
+      [
+       36,
+       -91
+      ],
+      [
+       9.75,
+       -91.0
+      ]
+     ],
+     "fill": "$roof.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -9.0,
+     "y": -36,
+     "w": 18,
+     "h": 36,
+     "r": 1.5,
+     "fill": "$wood",
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -2.6999999999999997,
+       0
+      ],
+      [
+       9.0,
+       -18.0
+      ],
+      [
+       9.0,
+       0
+      ]
+     ],
+     "fill": "$wood.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": 0.5,
+     "y": -19.8,
+     "w": 6.5,
+     "h": 6.5,
+     "r": 0.5,
+     "fill": "$frame",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -24,
+     "y": -87,
+     "w": 20,
+     "h": 22,
+     "r": 1.5,
+     "fill": "$frame",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": 4,
+     "y": -87,
+     "w": 20,
+     "h": 22,
+     "r": 1.5,
+     "fill": "$frame",
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       0,
+       -122
+      ],
+      [
+       8,
+       -116.0
+      ],
+      [
+       8,
+       -108.0
+      ],
+      [
+       -8,
+       -108.0
+      ],
+      [
+       -8,
+       -116.0
+      ]
+     ],
+     "fill": "$frame",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  },
+  {
+   "id": "house_l",
+   "joint": [
+    -90,
+    0
+   ],
+   "shapes": [
+    {
+     "shape": "path",
+     "d": "M -120.0 -54.0 Q -120 -56 -118.0 -56.0 L -62.0 -56.0 Q -60 -56 -60.0 -54.0 L -60.0 -2.0 Q -60 0 -62.0 0.0 L -118.0 0.0 Q -120 0 -120.0 -2.0 Z",
+     "fill": "$blue"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -87.0,
+       0
+      ],
+      [
+       -60,
+       -33.48
+      ],
+      [
+       -60,
+       0
+      ]
+     ],
+     "fill": "$blue.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "path",
+     "d": "M -126.0 -48.3 Q -127 -50 -125.7 -51.6 L -91.3 -94.4 Q -90 -96 -88.7 -94.4 L -54.3 -51.6 Q -53 -50 -54.0 -48.3 L -55.0 -46.7 Q -56 -45 -58.0 -45.0 L -122.0 -45.0 Q -124 -45 -125.0 -46.7 Z",
+     "fill": "$wood"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -71.29,
+       -72.74
+      ],
+      [
+       -53,
+       -50
+      ],
+      [
+       -56,
+       -45
+      ],
+      [
+       -80.75,
+       -45.0
+      ]
+     ],
+     "fill": "$wood.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -113.0,
+     "y": -34,
+     "w": 18,
+     "h": 34,
+     "r": 1.5,
+     "fill": "$roof",
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -106.7,
+       0
+      ],
+      [
+       -95.0,
+       -17.0
+      ],
+      [
+       -95.0,
+       0
+      ]
+     ],
+     "fill": "$roof.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -103.5,
+     "y": -18.700000000000003,
+     "w": 6.5,
+     "h": 6.5,
+     "r": 0.5,
+     "fill": "$frame",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -87.5,
+     "y": -40.5,
+     "w": 21.0,
+     "h": 21.0,
+     "r": 1.5,
+     "fill": "$frame",
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": 1
+  },
+  {
+   "id": "house_r",
+   "joint": [
+    90,
+    0
+   ],
+   "shapes": [
+    {
+     "shape": "path",
+     "d": "M 60.0 -58.0 Q 60 -60 62.0 -60.0 L 118.0 -60.0 Q 120 -60 120.0 -58.0 L 120.0 -2.0 Q 120 0 118.0 0.0 L 62.0 0.0 Q 60 0 60.0 -2.0 Z",
+     "fill": "$frame"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       93.0,
+       0
+      ],
+      [
+       120,
+       -35.96
+      ],
+      [
+       120,
+       0
+      ]
+     ],
+     "fill": "$frame.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "path",
+     "d": "M 54.0 -52.3 Q 53 -54 53.9 -55.8 L 72.1 -90.2 Q 73 -92 75.0 -92.0 L 105.0 -92.0 Q 107 -92 107.9 -90.2 L 126.1 -55.8 Q 127 -54 126.0 -52.3 L 125.0 -50.7 Q 124 -49 122.0 -49.0 L 58.0 -49.0 Q 56 -49 55.0 -50.7 Z",
+     "fill": "$roof"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       112.45,
+       -81.64
+      ],
+      [
+       127,
+       -54
+      ],
+      [
+       124,
+       -49
+      ],
+      [
+       99.25,
+       -49.0
+      ]
+     ],
+     "fill": "$roof.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": 95.0,
+     "y": -34,
+     "w": 18,
+     "h": 34,
+     "r": 1.5,
+     "fill": "$wood",
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       101.3,
+       0
+      ],
+      [
+       113.0,
+       -17.0
+      ],
+      [
+       113.0,
+       0
+      ]
+     ],
+     "fill": "$wood.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": 104.5,
+     "y": -18.700000000000003,
+     "w": 6.5,
+     "h": 6.5,
+     "r": 0.5,
+     "fill": "$frame",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": 66.5,
+     "y": -42.5,
+     "w": 21.0,
+     "h": 21.0,
+     "r": 1.5,
+     "fill": "$wood",
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": 2
+  },
+  {
+   "id": "garden",
+   "joint": [
+    0,
+    0
+   ],
+   "shapes": [
+    {
+     "shape": "path",
+     "d": "M -57.0 0.0 Q -59 0 -59.0 -2.0 L -59.0 -8.0 Q -59 -10 -57.9 -11.7 L -53.6 -18.3 Q -52.5 -20 -50.5 -20.0 L -42.8 -20.0 Q -40.8 -20 -39.5 -18.5 L -34.3 -12.5 Q -33 -11 -33.0 -9.0 L -33.0 -2.0 Q -33 0 -35.0 0.0 Z",
+     "fill": "$leaf"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -48.6,
+       0.0
+      ],
+      [
+       -33.52,
+       -11.6
+      ],
+      [
+       -33,
+       -11.0
+      ],
+      [
+       -33,
+       0
+      ]
+     ],
+     "fill": "$leaf.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "path",
+     "d": "M 35.0 0.0 Q 33 0 33.0 -2.0 L 33.0 -8.0 Q 33 -10 34.1 -11.7 L 38.4 -18.3 Q 39.5 -20 41.5 -20.0 L 49.2 -20.0 Q 51.2 -20 52.5 -18.5 L 57.7 -12.5 Q 59 -11 59.0 -9.0 L 59.0 -2.0 Q 59 0 57.0 0.0 Z",
+     "fill": "$leaf"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       43.4,
+       0.0
+      ],
+      [
+       58.48,
+       -11.6
+      ],
+      [
+       59,
+       -11.0
+      ],
+      [
+       59,
+       0
+      ]
+     ],
+     "fill": "$leaf.shade",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": 3
+  },
+  {
+   "id": "panes",
+   "joint": [
+    0,
+    -40
+   ],
+   "shapes": [
+    {
+     "shape": "rect",
+     "x": -21,
+     "y": -84,
+     "w": 14,
+     "h": 16,
+     "r": 0.5,
+     "fill": "$glass",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": 7,
+     "y": -84,
+     "w": 14,
+     "h": 16,
+     "r": 0.5,
+     "fill": "$glass",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -84.5,
+     "y": -37.5,
+     "w": 15.0,
+     "h": 15.0,
+     "r": 0.5,
+     "fill": "$glass",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": 69.5,
+     "y": -39.5,
+     "w": 15.0,
+     "h": 15.0,
+     "r": 0.5,
+     "fill": "$glass",
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       0,
+       -118.6
+      ],
+      [
+       5,
+       -114.85
+      ],
+      [
+       5,
+       -109.85
+      ],
+      [
+       -5,
+       -109.85
+      ],
+      [
+       -5,
+       -114.85
+      ]
+     ],
+     "fill": "$glass",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": 4,
+   "swaps": {
+    "lit": {
+     "shapes": [
+      {
+       "shape": "rect",
+       "x": -21,
+       "y": -84,
+       "w": 14,
+       "h": 16,
+       "r": 0.5,
+       "fill": "$lit",
+       "stroke": "none"
+      },
+      {
+       "shape": "rect",
+       "x": 7,
+       "y": -84,
+       "w": 14,
+       "h": 16,
+       "r": 0.5,
+       "fill": "$lit",
+       "stroke": "none"
+      },
+      {
+       "shape": "rect",
+       "x": -84.5,
+       "y": -37.5,
+       "w": 15.0,
+       "h": 15.0,
+       "r": 0.5,
+       "fill": "$lit",
+       "stroke": "none"
+      },
+      {
+       "shape": "rect",
+       "x": 69.5,
+       "y": -39.5,
+       "w": 15.0,
+       "h": 15.0,
+       "r": 0.5,
+       "fill": "$lit",
+       "stroke": "none"
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         0,
+         -118.6
+        ],
+        [
+         5,
+         -114.85
+        ],
+        [
+         5,
+         -109.85
+        ],
+        [
+         -5,
+         -109.85
+        ],
+        [
+         -5,
+         -114.85
+        ]
+       ],
+       "fill": "$lit",
+       "smooth": false,
+       "stroke": "none"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "prop",
+   "joint": [
+    21.5,
+    -148
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       26.36,
+       -155.57
+      ],
+      [
+       21.95,
+       -152.55
+      ],
+      [
+       16.45,
+       -153.63
+      ],
+      [
+       14.0,
+       -158.0
+      ],
+      [
+       16.45,
+       -162.37
+      ],
+      [
+       21.95,
+       -163.45
+      ],
+      [
+       26.36,
+       -160.43
+      ]
+     ],
+     "fill": "$smoke",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       30.83,
+       -164.85
+      ],
+      [
+       26.5,
+       -162.7
+      ],
+      [
+       22.17,
+       -164.85
+      ],
+      [
+       22.17,
+       -169.15
+      ],
+      [
+       26.5,
+       -171.3
+      ],
+      [
+       30.83,
+       -169.15
+      ]
+     ],
+     "fill": "$smoke",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "std": "prop",
+   "z": -1,
+   "emit": {
+    "preset": "steam",
+    "copies": 2,
+    "distance": 2.2
+   }
+  }
+ ],
+ "units": 2,
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "simple",
+  "id": "houses",
+  "name": "houses",
+  "emoji": "1F3D8 FE0F",
+  "group": "travel_places",
+  "subgroup": "place-building",
+  "tags": [
+   "houses",
+   "homes",
+   "buildings",
+   "village",
+   "neighbourhood",
+   "street",
+   "place"
+  ],
+  "kind": "place",
+  "template": "object_rigid",
+  "size_cm": {
+   "h": 1000,
+   "w": 1720
+  },
+  "drawn": "side",
+  "main": "walls",
+  "tier": 2,
+  "aliases": [
+   "homes",
+   "neighbourhood",
+   "village"
+  ]
+ },
+ "states": {
+  "off": {
+   "panes": {
+    "swap": "plain"
+   }
+  },
+  "lights": {
+   "panes": {
+    "swap": "lit"
+   }
+  }
+ },
+ "description": "Simple houses, front: three neighbouring homes, a tall yellow one with a red roof and a smoking chimney (rising puffs, emit steam) between a low blue one with a brown roof (left) and a low cream one with a red roof (right), on a green lawn with a bush in each gap; states off / lights (every window lit); large scenery (street, village, neighbourhood); straight-sided blocks, one hard shade facet per shape, faceted bushes."
+}

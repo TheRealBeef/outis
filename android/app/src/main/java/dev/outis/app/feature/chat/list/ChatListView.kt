@@ -272,7 +272,7 @@ fun ChatListView(vm: ChatListViewModel, state: ChatListUiState, selectedId: Stri
             onPick = { p -> vm.moveToProject(d.row.id, p); dialog = null },
             onNew = { dialog = RowDialog.NewProject(d.row) },
         )
-        is RowDialog.NewProject -> dev.outis.app.feature.projects.NewProjectDialog(vm.http, onDismiss = { dialog = null }, sessionId = d.row.id) { pid, name ->
+        is RowDialog.NewProject -> dev.outis.app.feature.projects.NewProjectDialog(vm.http, onDismiss = { dialog = null }, sessionId = d.row.id) { pid, name, _ ->
             dialog = null
             vm.projectCreated(name)
             actions.onOpenProject?.invoke(pid)

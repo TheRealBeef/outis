@@ -80,7 +80,7 @@ sealed interface AppEvent {
         override val feedId: String? get() = null
     }
 
-    /** `project {project_id, what}`: something in that project changed (lead, worker, plan, turn, files, page); no content. */
+    /** `project {project_id, what}`: something in that project changed (run, plan, chats, files, page); no content. */
     data class Project(val projectId: String, val what: String) : AppEvent {
         override val feedId: String? get() = null
     }

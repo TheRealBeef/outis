@@ -9,6 +9,8 @@ import dev.outis.app.AppContainer
 import dev.outis.app.core.network.ApiException
 import dev.outis.app.core.network.ChatSend
 import dev.outis.app.core.network.PlanState
+import dev.outis.app.feature.chat.composer.ChatTypeView
+import dev.outis.app.feature.chat.composer.ChatTypes
 import dev.outis.app.core.network.SeqEvent
 import dev.outis.app.core.network.SignedOutException
 import dev.outis.app.core.network.StreamEvent
@@ -89,8 +91,8 @@ data class ChatState(
     val grants: List<ToolGrant> = emptyList(),
     /** Research jobs of this chat (`/api/research/chat-jobs/{sid}`), drawn as cards. */
     val researchJobs: List<JsonObject> = emptyList(),
-    /** `restart_paused` from `/api/autonomy/chat/{sid}`: "Paused after restart" + Resume (chat/autonomy.js:105-118). */
-    val restartPaused: String? = null,
+    /** What goes on beside the answer, and what holds it (`/api/autonomy/chat/{sid}`). */
+    val work: ChatWork = ChatWork(),
     /** A message delete that can still be undone on the server (10 min, src/chat/message_undo.py). */
     val deleteUndo: DeleteUndo? = null,
     val helpers: List<JsonObject> = emptyList(),
@@ -196,11 +198,6 @@ class ChatViewModel(
     val effects: SharedFlow<ChatEffect> = _effects
 
     val api get() = c.api
-    // A send refused because the chat's project run is paused (409): its text, for the run's send choice.
-    private val _runPausedSend = MutableStateFlow<String?>(null)
-    val runPausedSend: StateFlow<String?> = _runPausedSend.asStateFlow()
-    fun clearRunPausedSend() { _runPausedSend.value = null }
-    private var lastSentText = ""
     private val actionsApi = ChatActionsApi(c.api)
     private val cardsApi = CardsApi(c.api)
     private val drawerApi = DrawerApi(c.api)
@@ -309,7 +306,11 @@ class ChatViewModel(
 
     private suspend fun fetchPage(sid: String, limit: Int, off: Int?): HistoryChunk {
         val resp = c.api.get("/api/history/$sid", mapOf("limit" to limit, "offset" to off, "thinking" to thinkingParam()))
-        return withContext(Dispatchers.Default) { HistoryChunk.parse(resp.jsonOrEmpty()) }
+        return withContext(Dispatchers.Default) {
+            val body = resp.jsonOrEmpty()
+            if (body.b("incognito")) dev.outis.app.feature.chat.list.IncognitoChats.mark(listOf(sid))
+            HistoryChunk.parse(body)
+        }
     }
 
     /** `GET /api/history/{id}?limit=N` (src/chat/routes/history.py:415): newest page. */
@@ -422,7 +423,7 @@ class ChatViewModel(
     private suspend fun refreshOutside() {
         val sid = _state.value.sessionId ?: return
         attempt { cardsApi.outsideContent(sid) }.getOrNull()?.let { o ->
-            _state.update { s -> s.copy(outsideContent = o.b("outside_content"), outsideSources = o.a("sources").mapNotNull { (it as? JsonPrimitive)?.contentOrNull }) }
+            _state.update { s -> s.copy(outsideContent = o.b("outside_content") && !dev.outis.app.feature.chat.list.IncognitoChats.contains(sid), outsideSources = o.a("sources").mapNotNull { (it as? JsonPrimitive)?.contentOrNull }) }
         }
     }
 
@@ -447,7 +448,18 @@ class ChatViewModel(
                 val sid = _state.value.sessionId
                 var busy = _state.value.running
                 if (sid != null) {
+                    val asked = now()
                     attempt { endpoints.autonomyChat(sid) }.getOrNull()?.let { snap ->
+                        ChatTypeView.from(snap.o("chat_type"))?.let { type ->
+                            ChatTypes.snapshots.tryEmit(ChatTypes.Snapshot(sid, type, asked))
+                            shownCards().filterIsInstance<Card.ChatType>().forEach { c ->
+                                val done = type.lines[c.markerId]
+                                if (c.done == null && done != null) {
+                                    replaceCard(c.copy(done = done))
+                                    if (c.to == dev.outis.app.core.network.PlanState.PLAN) refreshPlanCards(shownCards().filterIsInstance<Card.Plan>().filter { it.status == "proposed" })
+                                }
+                            }
+                        }
                         dev.outis.app.feature.chat.drawer.HeaderFeed.put(dev.outis.app.feature.chat.drawer.HeaderFeed.AUTONOMY, sid, snap, android.os.SystemClock.elapsedRealtime())
                         val helpers = snap.a("helpers").mapNotNull { it.obj() }
                         val goal = GoalView.from(snap)
@@ -456,7 +468,7 @@ class ChatViewModel(
                             it.copy(
                                 helpers = helpers, wakeups = snap.a("wakeups").mapNotNull { w -> w.obj() }, goal = goal,
                                 queued = snap.a("queued").mapNotNull { q -> q.obj() }, planWaiting = snap.b("plan_waiting"),
-                                restartPaused = if (snap.b("restart_paused")) pausedDetail(snap) else null,
+                                work = ChatWork.from(snap),
                                 turn = dev.outis.app.feature.status.StatusRecord.from(snap.o("turn")),
                                 statuses = dev.outis.app.feature.status.StatusRecord.list(snap["statuses"]),
                             )
@@ -502,7 +514,17 @@ class ChatViewModel(
     private fun applyHeaderPlans(p: kotlinx.serialization.json.JsonObject) {
         val cur = p.o("current")?.takeIf { it.s("status") in setOf("proposed", "approved", "done") && !it.b("hidden") }
         _state.update { it.copy(currentPlan = cur) }
+        val now = p.a("plans").mapNotNull { it.obj() }.associate { it.s("id") to it.s("status") }
+        refreshPlanCards(shownCards().filterIsInstance<Card.Plan>().filter { now[it.planId] != null && now[it.planId] != it.status })
     }
+
+    private fun refreshPlanCards(cards: List<Card.Plan>) {
+        if (cards.isNotEmpty()) viewModelScope.launch {
+            cards.forEach { c -> attempt { cardsApi.plan(c.planId) }.getOrNull()?.let(CardParser::plan)?.let(::replaceCard) }
+        }
+    }
+
+    private fun shownCards(): List<Card> = _state.value.let { s -> s.items.mapNotNull { (it as? ChatItem.CardItem)?.card } + s.liveCards }
 
     private fun applyHeaderLookout(l: kotlinx.serialization.json.JsonObject) {
         val n = l.a("suggestions").mapNotNull { it.obj() }.count { (it.s("status") ?: "new") == "new" }
@@ -601,7 +623,7 @@ class ChatViewModel(
         if (g != null) { groupSend(g, req.message); return }
         val chip = _state.value.replyQuestion?.takeIf { req.message.isNotBlank() && !_state.value.running }
         val fields = if (chip != null) req.fields + dev.outis.app.feature.questions.QuestionCards.chatFields(chip.id) else req.fields
-        sendInternal(req.message, req.agentMode, req.planState, req.attachmentIds, fields, showBubble = true)
+        sendInternal(req.message, req.agentMode, req.planState.takeUnless { req.typeStored }, req.attachmentIds, fields, showBubble = true, newApproval = req.newApproval)
         if (chip != null) viewModelScope.launch { delay(1500); refreshQuestions() }
     }
 
@@ -684,25 +706,49 @@ class ChatViewModel(
         attachmentIds: List<String>,
         fields: Map<String, String>,
         showBubble: Boolean,
+        newApproval: String? = null,
     ) {
         val msg = text.trim()
         if ((msg.isEmpty() && attachmentIds.isEmpty() && fields.isEmpty()) || _state.value.running) return
         viewModelScope.launch {
-            val sid = _state.value.sessionId ?: createSession() ?: return@launch
+            val sid = _state.value.sessionId ?: createSession()?.also { made ->
+                if (newApproval != null && planState != null) attempt { dev.outis.app.feature.chat.composer.ComposerApi(c).setPlanState(made, planState, newApproval) }
+            } ?: run { dev.outis.app.feature.chat.list.RefusedSends.events.tryEmit("" to msg); return@launch }
+            val bubble = "local-${System.nanoTime()}"
+            val id = dev.outis.app.feature.chat.list.RefusedSends.idFor(sid, msg)
             _state.update {
                 it.copy(
-                    items = if (showBubble && msg.isNotEmpty()) it.items + ChatItem.User("local-${System.nanoTime()}", msg, emptyList()) else it.items,
+                    items = if (showBubble && msg.isNotEmpty()) it.items + ChatItem.User(bubble, msg, emptyList()) else it.items,
                     error = null,
                     liveCards = emptyList(),
                     unknownCards = emptyList(),
                     roundsExhausted = null,
                 )
             }
-            lastSentText = msg
-            val send = ChatSend(sessionId = sid, message = msg, agentMode = agentMode, planState = planState, attachmentIds = attachmentIds, fields = fields)
+            val send = ChatSend(sessionId = sid, message = msg, agentMode = agentMode, planState = planState, attachmentIds = attachmentIds, fields = fields + ("client_message_id" to id))
             cursor.clear()
-            runStream(c.api.chatStreamSeq(send), replay = false)
+            runStream(c.api.chatStreamSeq(send), replay = false) { why -> takeBack(sid, msg, id, bubble, why, own = showBubble) }
         }
+    }
+
+    /** The send failed before the turn started ([why] = the server's words, null = the connection; [own] = the user wrote it). false = the server has the message. */
+    private suspend fun takeBack(sid: String, msg: String, id: String, bubble: String, why: String?, own: Boolean): Boolean {
+        var got = c.api.received(sid, id)
+        if (got == false && why == null) { delay(RECEIVED_AGAIN_MS); got = c.api.received(sid, id) }
+        if (got == true) { dev.outis.app.feature.chat.list.RefusedSends.arrived(sid); return false }
+        dev.outis.app.feature.chat.list.RefusedSends.keep(sid, msg, id)
+        val reason = why?.trimEnd('.') ?: if (got == null) "Outis can't be reached" else "the connection broke"
+        refused(sid, msg, bubble, "Not sent: $reason." + if (own) " Your message is back in the box." else "", own)
+        return true
+    }
+
+    /** Nothing was sent or stored: no bubble, the text goes back to the box. */
+    private fun refused(sid: String, msg: String, bubble: String, why: String, own: Boolean) {
+        _state.update { s ->
+            s.copy(items = s.items.filterNot { it.key == bubble }, running = false, live = emptyList(), liveStatus = null, liveStartedAt = null,
+                liveOutputAt = null, error = why)
+        }
+        if (own) dev.outis.app.feature.chat.list.RefusedSends.events.tryEmit(sid to msg) else mergeAfterTurn = false
     }
 
     private suspend fun createSession(): String? = try {
@@ -713,7 +759,7 @@ class ChatViewModel(
         } else {
             val base = def.model.orEmpty().substringAfterLast('/').ifEmpty { "model" }
             val name = dev.outis.app.core.network.stampedChatName(base)
-            val created = c.api.createSession(name, def)
+            val created = c.api.createSession(name, def, mcp = dev.outis.app.feature.chat.composer.ChatServers.takeNewChat())
             _state.update { it.copy(sessionId = created.id, title = created.name ?: name) }
             onSessionCreated(created.id)
             created.id
@@ -727,7 +773,7 @@ class ChatViewModel(
         null
     }
 
-    private fun runStream(flow: Flow<SeqEvent>, replay: Boolean, keepLive: Boolean = false) {
+    private fun runStream(flow: Flow<SeqEvent>, replay: Boolean, keepLive: Boolean = false, unsent: (suspend (String?) -> Boolean)? = null) {
         streamJob?.cancel()
         liveFrame?.cancel()
         if (!keepLive) live.reset()
@@ -735,17 +781,26 @@ class ChatViewModel(
         lastEventAt = now()
         streamJob = viewModelScope.launch {
             var sawDone = false
+            var started = false
+            var refusal: String? = null
             val frame = FrameBatch(this) { publishLive() }
             liveFrame = frame
             try {
                 collectStream(flow, cursor) { ev ->
                     lastEventAt = now()
                     if (ev !is StreamEvent.Error) streamFailures = 0
-                    else if (dev.outis.app.feature.projects.SendChoice.pausedConflict(ev.status, ev.message)) _runPausedSend.value = lastSentText
                     when (ev) {
-                        is StreamEvent.Started -> cursor.started(ev.runId)
+                        is StreamEvent.Started -> {
+                            started = unsent == null || ev.stored
+                            if (unsent != null && started) _state.value.sessionId?.let(dev.outis.app.feature.chat.list.RefusedSends::arrived)
+                            cursor.started(ev.runId)
+                        }
                         is StreamEvent.Done -> sawDone = true
+                        is StreamEvent.Error -> if (!started && unsent != null) refusal = ev.message else if (live.apply(ev)) frame.mark()
                         is StreamEvent.CardEvent -> onCardEvent(ev)
+                        // Not kept by the server: its words say why
+                        is StreamEvent.FinalResponse -> if (!started && unsent != null) refusal = ev.content.removePrefix("Paused before sending: ")
+                            else if (live.apply(ev)) frame.mark()
                         is StreamEvent.ToolOutput -> {
                             if (live.apply(ev)) frame.mark()
                             if (ev.outsideContent) viewModelScope.launch { refreshOutside() }
@@ -764,10 +819,16 @@ class ChatViewModel(
                 return@launch
             } catch (e: Exception) {
                 frame.flush()
+                if (!started && unsent?.invoke(null) == true) return@launch
                 Log.d(TAG, "stream read ended: $e")
                 streamFailures++
                 delay(StreamBackoff.delayMs(streamFailures))
                 reattachIfRunning(force = true)
+                return@launch
+            }
+            val why = refusal ?: "the server did not keep it".takeIf { !started && unsent != null }
+            if (why != null) {
+                if (unsent?.invoke(why) != true) reattachIfRunning(force = true)
                 return@launch
             }
             if (sawDone || !replay) finishTurn()
@@ -1095,29 +1156,20 @@ class ChatViewModel(
         }
     }
 
-    /** "Paused after restart" → Resume (chat/autonomy.js:216 resumeChat). */
-    fun resumeAfterRestart() {
+    /** The pause banner's Continue (chat/autonomy.js `resumeChat`). */
+    fun goOn() {
         val sid = _state.value.sessionId ?: return
         viewModelScope.launch {
             try {
                 actionsApi.resumeChat(sid)
-                _state.update { it.copy(restartPaused = null) }
-                snack("Resumed: background work continues")
+                _state.update { it.copy(work = it.work.copy(pause = null, words = "")) }
+                snack(GOES_ON)
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
-                snack("Not resumed: ${e.userText()}")
+                snack("$NOT_CONTINUED: ${e.userText()}")
             }
         }
-    }
-
-    private fun pausedDetail(snap: JsonObject): String {
-        val w = snap.a("paused_wakeups").size
-        val h = snap.a("helpers").mapNotNull { it.obj() }.count { it.s("status") == "interrupted" || it.s("status") == "paused" }
-        return listOfNotNull(
-            w.takeIf { it > 0 }?.let { "$it continuation${if (it == 1) "" else "s"} waiting" },
-            h.takeIf { it > 0 }?.let { "$it helper${if (it == 1) "" else "s"} interrupted" },
-        ).joinToString(" · ")
     }
 
     /** Continue a cut-off or stopped answer (chat/renderer.js:4306 CONTINUE_TEXT, merge chat/index.js:5981). */
@@ -1212,7 +1264,7 @@ class ChatViewModel(
         viewModelScope.launch {
             val av = attempt { tts.availability(c.api) }.getOrNull()?.also { ttsAv = it } ?: ttsAv
                 ?: run { snack("Read aloud failed: could not load the voice settings"); return@launch }
-            try { tts.speak(c.api, item.key, item.answerText(), av) } catch (e: CancellationException) { throw e } catch (e: Exception) { snack("Read aloud failed: ${e.userText()}") }
+            try { tts.speak(c.api, item.key, item.answerText(), av, _state.value.sessionId) } catch (e: CancellationException) { throw e } catch (e: Exception) { snack("Read aloud failed: ${e.userText()}") }
         }
     }
 
@@ -1403,7 +1455,7 @@ class ChatViewModel(
     fun rename(name: String) {
         val sid = _state.value.sessionId ?: return
         launchSafe("Could not rename") {
-            c.api.renameSession(sid, name.trim())
+            c.api.renameSession(sid, name.trim())?.let { snack(it) }
             _state.update { it.copy(title = name.trim()) }
             onSessionCreated(sid)
         }
@@ -1624,9 +1676,15 @@ class ChatViewModel(
     override fun planApprove(card: Card.Plan) {
         val sid = _state.value.sessionId ?: return
         launchSafe("Could not approve the plan") {
+            // its run starts it: goal, helpers and walk with it
+            dev.outis.app.feature.projects.RunChats.get(sid)?.takeIf { card.brief }?.let { run ->
+                dev.outis.app.feature.projects.RunApi(api).start(run.projectId)
+                cardsApi.plan(card.planId).let(CardParser::plan)?.let(::replaceCard)
+                return@launchSafe
+            }
             val r = cardsApi.approvePlan(card.planId, sid)
             r.o("plan")?.let(CardParser::plan)?.let(::replaceCard)
-            dev.outis.app.feature.chat.composer.PlanEvents.approved.tryEmit(sid)
+            ChatTypes.changed.tryEmit(sid)
             val ev = r.o("persona_event")
             val planPersona = ev.o("persona").s("id")?.takeIf { ev.s("type") == "persona_switch" }
             _state.update { it.copy(agentMode = true, persona = if (planPersona != null) ev.o("persona").s("name") ?: it.persona else it.persona) }
@@ -1644,7 +1702,9 @@ class ChatViewModel(
     }
 
     override fun planDrop(card: Card.Plan) = launchSafe("Could not drop the plan") {
-        cardsApi.dropPlan(card.planId).o("plan")?.let(CardParser::plan)?.let(::replaceCard)
+        val r = cardsApi.dropPlan(card.planId)
+        r.o("plan")?.let(CardParser::plan)?.let(::replaceCard)
+        if (r.b("goal_paused")) snack("Plan dropped: the goal waits for you. Write what to change, or press Continue")
     }
 
     override fun planChange(card: Card.PlanChange, approve: Boolean, reason: String?) = launchSafe("Could not answer the plan change") {
@@ -1672,6 +1732,29 @@ class ChatViewModel(
         }
     }
 
+    /** Undo of the agent's switch, or accepting its suggestion: the accepted type starts with the line's text. */
+    override fun chatTypeLine(card: Card.ChatType) {
+        val sid = _state.value.sessionId ?: return
+        val marker = card.markerId ?: return
+        launchSafe(if (card.suggested) "Could not switch" else "Could not undo the switch") {
+            val r = try {
+                api.postJson("/api/plans/state/$sid/lines/$marker/${if (card.suggested) "accept" else "undo"}").jsonOrEmpty()
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                // nothing left to undo: the line says so from now on
+                if (!card.suggested && (e as? ApiException)?.status == 409) loadHistory()
+                throw e
+            }
+            replaceCard(card.copy(done = r.o("line").s("done") ?: if (card.suggested) "accepted" else "undone"))
+            ChatTypes.changed.tryEmit(sid)
+            val send = r.s("send")?.takeIf { card.suggested && it.isNotBlank() }
+            if (send == null) loadHistory()
+            else if (_state.value.running) dev.outis.app.core.platform.ComposerPrefill.requests.tryEmit(sid to send)
+            else sendInternal(send, true, null, emptyList(), vmFields(emptyMap()), showBubble = true)
+        }
+    }
+
     override fun openWeb(path: String) = effect(ChatEffect.OpenWeb(path))
 
     override fun openFeature(key: String, arg: String?) = effect(ChatEffect.OpenFeature(key, arg))
@@ -1690,6 +1773,8 @@ class ChatViewModel(
     companion object {
         private const val NOT_SAVED_YET = "This message is not saved yet. Reload the chat and try again."
         private const val TAG = "ChatViewModel"
+        /** A cut request may still be on its way: asked again after this. */
+        private const val RECEIVED_AGAIN_MS = 1000L
         const val HISTORY_PAGE = 30
         /** MESSAGE_UNDO_SECONDS (src/constants.py). */
         const val DELETE_UNDO_MS = 600_000L

@@ -1,0 +1,478 @@
+{
+ "name": "Menu stand",
+ "kind": "object",
+ "colours": {
+  "frame": "#7d5236",
+  "page": "#f3eee3",
+  "ink": "#5d4a3e",
+  "accent": "#a8352f",
+  "post": "#c2a05a",
+  "line": "#33241a"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0.0,
+    0.0
+   ],
+   "shapes": [
+    {
+     "shape": "rect",
+     "x": -3.5,
+     "y": -76,
+     "w": 7,
+     "h": 72,
+     "r": 0.14,
+     "fill": "$post"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -28.0,
+       0
+      ],
+      [
+       -28.0,
+       -6
+      ],
+      [
+       -10,
+       -13
+      ],
+      [
+       10,
+       -13
+      ],
+      [
+       28.0,
+       -6
+      ],
+      [
+       28.0,
+       0
+      ]
+     ],
+     "fill": "$post",
+     "smooth": false
+    },
+    {
+     "shape": "rect",
+     "x": -38.0,
+     "y": -172,
+     "w": 76,
+     "h": 100,
+     "r": 1.52,
+     "fill": "$frame"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -32.0,
+       -166
+      ],
+      [
+       32.0,
+       -166
+      ],
+      [
+       32.0,
+       -78
+      ],
+      [
+       -32.0,
+       -78
+      ]
+     ],
+     "fill": "$page",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       31.0,
+       -126.4
+      ],
+      [
+       31.0,
+       -79
+      ],
+      [
+       -6.399999999999999,
+       -79
+      ]
+     ],
+     "fill": "$page.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -10,
+       -153
+      ],
+      [
+       -5.2,
+       -153
+      ],
+      [
+       -5.2,
+       -136
+      ],
+      [
+       -10,
+       -136
+      ]
+     ],
+     "fill": "$accent",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -15,
+       -153
+      ],
+      [
+       -0.1999999999999993,
+       -153
+      ],
+      [
+       -0.1999999999999993,
+       -148.2
+      ],
+      [
+       -15,
+       -148.2
+      ]
+     ],
+     "fill": "$accent",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -15,
+       -161
+      ],
+      [
+       -10.2,
+       -161
+      ],
+      [
+       -10.2,
+       -151
+      ],
+      [
+       -15,
+       -151
+      ]
+     ],
+     "fill": "$accent",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -5,
+       -161
+      ],
+      [
+       -0.20000000000000018,
+       -161
+      ],
+      [
+       -0.20000000000000018,
+       -151
+      ],
+      [
+       -5,
+       -151
+      ]
+     ],
+     "fill": "$accent",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       6,
+       -161
+      ],
+      [
+       11.5,
+       -158
+      ],
+      [
+       11.5,
+       -148
+      ],
+      [
+       9.4,
+       -148
+      ],
+      [
+       9.4,
+       -138
+      ],
+      [
+       6,
+       -138
+      ]
+     ],
+     "fill": "$accent",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -27.0,
+       -131.0
+      ],
+      [
+       6.280000000000001,
+       -131.0
+      ],
+      [
+       6.280000000000001,
+       -127.6
+      ],
+      [
+       -27.0,
+       -127.6
+      ]
+     ],
+     "fill": "$ink",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       19.0,
+       -131.0
+      ],
+      [
+       27.0,
+       -131.0
+      ],
+      [
+       27.0,
+       -127.6
+      ],
+      [
+       19.0,
+       -127.6
+      ]
+     ],
+     "fill": "$accent",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -27.0,
+       -120.5
+      ],
+      [
+       -0.120000000000001,
+       -120.5
+      ],
+      [
+       -0.120000000000001,
+       -117.1
+      ],
+      [
+       -27.0,
+       -117.1
+      ]
+     ],
+     "fill": "$ink",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       19.0,
+       -120.5
+      ],
+      [
+       27.0,
+       -120.5
+      ],
+      [
+       27.0,
+       -117.1
+      ],
+      [
+       19.0,
+       -117.1
+      ]
+     ],
+     "fill": "$accent",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -27.0,
+       -110.0
+      ],
+      [
+       8.840000000000003,
+       -110.0
+      ],
+      [
+       8.840000000000003,
+       -106.6
+      ],
+      [
+       -27.0,
+       -106.6
+      ]
+     ],
+     "fill": "$ink",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       19.0,
+       -110.0
+      ],
+      [
+       27.0,
+       -110.0
+      ],
+      [
+       27.0,
+       -106.6
+      ],
+      [
+       19.0,
+       -106.6
+      ]
+     ],
+     "fill": "$accent",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -27.0,
+       -99.5
+      ],
+      [
+       2.4400000000000013,
+       -99.5
+      ],
+      [
+       2.4400000000000013,
+       -96.1
+      ],
+      [
+       -27.0,
+       -96.1
+      ]
+     ],
+     "fill": "$ink",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       19.0,
+       -99.5
+      ],
+      [
+       27.0,
+       -99.5
+      ],
+      [
+       27.0,
+       -96.1
+      ],
+      [
+       19.0,
+       -96.1
+      ]
+     ],
+     "fill": "$accent",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  }
+ ],
+ "units": 2,
+ "line": {
+  "colour": "$line",
+  "width": 2
+ },
+ "asset": {
+  "style": "professional",
+  "id": "menu_stand",
+  "name": "menu stand",
+  "group": "objects",
+  "subgroup": "household",
+  "tags": [
+   "menu stand",
+   "menu",
+   "menu board",
+   "restaurant",
+   "entrance",
+   "lectern",
+   "sign",
+   "fixture"
+  ],
+  "kind": "object",
+  "template": "object_rigid",
+  "size_cm": {
+   "h": 140,
+   "w": 62,
+   "d": 40
+  },
+  "drawn": "front",
+  "main": "frame",
+  "tier": 2,
+  "aliases": [
+   "menu holder",
+   "restaurant menu",
+   "menu lectern"
+  ]
+ },
+ "views": {
+  "front": {}
+ },
+ "description": "Professional menu stand seen front-on: a framed cream menu page with a red fork and knife and lines of dishes, on a brass post with a wide foot. Room fixture: floor slots."
+}

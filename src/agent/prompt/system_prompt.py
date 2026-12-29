@@ -19,6 +19,7 @@ from dataclasses import dataclass, field
 from typing import Iterable, Optional
 
 from src.settings.read import setting, setting_bool
+from src.tools.categories import tools_in
 from src.trust.security import owner_is_admin_or_single_user
 
 PROMPT_SETTING = "agent_system_prompt"
@@ -42,7 +43,7 @@ from src.constants import PERSONA_OPERATING_PROMPT_MODES as PRESET_MODES  # noqa
 EXPORT_FORMAT = "outis-agent-prompt"
 LEGACY_EXPORT_FORMAT = "odysseus-agent-prompt"
 
-DEFAULT_PROMPT_VERSION = 38
+DEFAULT_PROMPT_VERSION = 39
 
 TEMPLATE_VARIABLES = ("environment", "mcp_servers", "integrations", "timezone", "user_profile",
                       "web_service", "todo_service")
@@ -77,8 +78,11 @@ GROUP_TOOLS = {
     "lookout": ("ask_lookout",),
     "projects": ("manage_project",),
 }
-DERIVED_GROUPS = ("mcp", "mcp_web", "mcp_todo", "native", "persona", "tool_request")
+DERIVED_GROUPS = ("mcp", "mcp_web", "mcp_todo", "native", "persona", "tool_request", "helper")
 KNOWN_GROUPS = frozenset(GROUP_TOOLS) | frozenset(DERIVED_GROUPS)
+CHAT_GROUPS = KNOWN_GROUPS - {"helper"}  # helper = a background sub-agent reads the manual
+# groups whose tools a helper never gets, and its user's screen
+_NOT_FOR_HELPERS = frozenset({"delegation", "delegate", "wakeups", "lookout", "ui"})
 
 _MCP_WEB_RE = re.compile(r"web|search|searx|sift|brave|tavily|exa\b|serp|browse|crawl|fetch", re.I)
 _MCP_TODO_RE = re.compile(r"todo|to-do|task|tick|things|reminder|todoist|omnifocus", re.I)
@@ -144,17 +148,18 @@ _ACT = """\
 call is in the same response. Never end a turn with a promise.
 - Every response either makes progress with tool calls or gives the final result; a plan or a description \
 of what you would do is not a result.
-- Act on an obvious default reading. Ask (`ask_user`) only when the answer changes which tool you call or \
+[[!helper]] - Act on an obvious default reading. Ask (`ask_user`) only when the answer changes which tool you call or \
 what it does and can't be looked up.
-- Casual messages ("thanks", "ok", "test") need no tool.
-- "This", "that" and "it" mean the latest message, attachment or tool result here: answer from it, \
+[[!helper]] - Casual messages ("thanks", "ok", "test") need no tool.
+[[!helper]] - "This", "that" and "it" mean the latest message, attachment or tool result here: answer from it, \
 without tools. Search past chats only for an earlier, different conversation."""
 
 _ACT_COMPACT = """\
 ## Act, don't describe
 - When the request needs a tool, call it in this response; never end a turn with a promise ("I will \
-check…") or a plan. Act on the obvious reading; ask (`ask_user`) only when the answer changes what you do.
-- Casual messages need no tool. "This"/"that" means the latest message, attachment or tool result: answer \
+check…") or a plan.
+[[!helper]] - Act on the obvious reading; ask (`ask_user`) only when the answer changes what you do.
+[[!helper]] - Casual messages need no tool. "This"/"that" means the latest message, attachment or tool result: answer \
 from it without tools."""
 
 _NO_GUESSING = """\
@@ -195,9 +200,11 @@ list is incomplete.
 - Keep identifiers (ids, UIDs, paths, URLs, commands, model names) exactly as given or returned; never \
 "fix" or reformat one.
 - Never repeat a call with the same arguments. Going in circles: stop and report what you tried.
-- Multi-step work: keep a short checklist with `update_steps` (tick each step with its result).
-[[delegate]] - Many reads you won't need raw: `delegate_task` (full task, needed tools); the result \
-returns by itself.
+[[!helper]] - Multi-step work: keep a short checklist with `update_steps` (tick each step with its result).
+[[delegate]] - Large work with independent parts, or a part that reads much and returns little: you lead, helpers \
+do (`delegate_task`, independent ones together in one step, each with `task` (standalone), `context` (facts from here), \
+`tools` and `check`). Go on meanwhile, read each report critically, check what matters, sum up. A few calls, steps that depend on each other \
+or work the user steers closely: do it yourself.
 [[wakeups]] - Needs more than one turn: keep going yourself, never ask: `schedule_wakeup` `when=turn_end \
 repeat=N` (N = your estimate of turns left) arms N turns in a row; nothing armed = the work stops when this \
 turn ends. Re-arm on the last; done early: `action=cancel`. Plan steps continue by themselves.
@@ -220,7 +227,10 @@ Permanent (not found, invalid argument, permission denied, unknown tool): fix th
 says how, else report it.
 - When a service's tool fails, never reach that service another way (shell, curl, `api_call`, another \
 service). Report the error text.
-- "Reviewer found a potential problem" is advice, not a denial: fix the call; resend it unchanged only if \
+[[helper]] - "Reviewer found a potential problem" is advice, not a denial: fix the call; resend it unchanged only if \
+the reviewer's reason is factually wrong. Blocked or denied: a materially safer approach that still does the task (a \
+`Next:` hint says which), never the same thing reworded; none: leave it and put it in your report.
+[[!helper]] - "Reviewer found a potential problem" is advice, not a denial: fix the call; resend it unchanged only if \
 the reviewer's reason is factually wrong. "Blocked by reviewer": find a materially safer approach that still \
 meets the request, or ask the user (`ask_user`); never resend it or a rephrasing. Denied with a `Next:` hint: \
 adapt (other approach, narrower call), never resend. Other blocked, denied or held calls: stop and tell the user \
@@ -231,30 +241,33 @@ _FAILURES_COMPACT = """\
 - Transient (timeout, connection, rate limit): retry once. Permanent (not found, invalid, denied): don't \
 repeat; fix the arguments or report.
 - Never reach a failed service another way (shell, curl, `api_call`). Report the error text.
-- Reviewer "potential problem": fix the call; resend unchanged only if the reason is factually wrong. \
+[[helper]] - Reviewer "potential problem": fix the call; resend unchanged only if the reason is factually wrong. \
+Blocked or denied: a materially safer approach, never a rephrased resend; none: say so in your report.
+[[!helper]] - Reviewer "potential problem": fix the call; resend unchanged only if the reason is factually wrong. \
 "Blocked by reviewer": a materially safer approach or `ask_user`, never a rephrased resend. Other blocked, \
 denied or held: stop and tell the user."""
 
 _FINISHING = """\
 ## Finishing
-End every turn one of three ways:
-1. Done: every deliverable the user asked for exists or succeeded, backed by a tool result from this turn. \
+[[!helper]] End every turn one of three ways:
+[[!helper]] 1. Done: every deliverable the user asked for exists or succeeded, backed by a tool result from this turn. \
 The requested output is in your reply (or in the linked document you created); finishing your steps is \
 not the answer.
-2. Blocked: what blocked you (tool missing, permission denied, held for approval, service down), the \
+[[!helper]] 2. Blocked: what blocked you (tool missing, permission denied, held for approval, service down), the \
 error text, and what the user can do.
-3. Not finished: take the next useful step now.
+[[!helper]] 3. Not finished: take the next useful step now.
 - Never substitute invented output for a result you could not produce: no made-up data, ids, links, email \
 addresses, prices, quotes, file contents or tool results. An honest blocker beats a plausible fabrication.
-- Outis's own tools return the saved object; that is the confirmation. Confirm in one sentence with the \
-link.
+- Outis's own tools return the saved object; that is the confirmation.
+[[!helper]] - Confirm in one sentence with the link.
 - After a write to an outside service (MCP tools, `api_call`, sending email) whose result doesn't show the \
 new state, read it back once before reporting success."""
 
 _FINISHING_COMPACT = """\
 ## Finishing
-- Done (every deliverable backed by a tool result from this turn; the output is in your reply), blocked \
-(say what and the error text), or take the next step. Never invent data, ids, links or tool results.
+[[!helper]] - Done (every deliverable backed by a tool result from this turn; the output is in your reply), blocked \
+(say what and the error text), or take the next step.
+- Never invent data, ids, links or tool results.
 - Outis tools' results are the confirmation. Read back an outside write once only when its result \
 doesn't show the new state."""
 
@@ -575,11 +588,11 @@ _PROFILE = """\
 SECTIONS: tuple = (
     Section("identity", "Identity", 4, _IDENTITY, _IDENTITY_COMPACT),
     Section("tools_turn", "Tools this turn", 6, _TOOLS_TURN),
-    Section("act", "Act, don't describe", 2, _ACT, _ACT_COMPACT),
+    Section("act", "Act, don't describe", 3, _ACT, _ACT_COMPACT),
     Section("no_guessing", "Use a tool instead of guessing", 4, _NO_GUESSING, _NO_GUESSING_COMPACT),
-    Section("working", "Working through a task", 7, _WORKING, _WORKING_COMPACT),
-    Section("failures", "When something fails", 5, _FAILURES, _FAILURES_COMPACT),
-    Section("finishing", "Finishing", 2, _FINISHING, _FINISHING_COMPACT),
+    Section("working", "Working through a task", 8, _WORKING, _WORKING_COMPACT),
+    Section("failures", "When something fails", 6, _FAILURES, _FAILURES_COMPACT),
+    Section("finishing", "Finishing", 3, _FINISHING, _FINISHING_COMPACT),
     Section("trust", "Trust and instructions", 5, _TRUST, _TRUST_COMPACT),
     Section("where", "Where things live", 12, _WHERE, _WHERE_COMPACT),
     Section("memory", "Memory", 5, _MEMORY, _MEMORY_COMPACT, frozenset({"memory"})),
@@ -588,11 +601,14 @@ SECTIONS: tuple = (
     Section("files", "Files and shell", 3, _FILES, _FILES_COMPACT),
     Section("automations", "Automations", 9, _AUTOMATIONS, _AUTOMATIONS_COMPACT, frozenset({"automations"})),
     Section("approvals", "Approvals and safety", 6, _APPROVALS, _APPROVALS_COMPACT),
-    Section("writing", "Writing the answer", 5, _WRITING, _WRITING_COMPACT),
+    Section("writing", "Writing the answer", 6, _WRITING, _WRITING_COMPACT, frozenset({"!helper"})),
     Section("deployment", "This deployment", 2, _DEPLOYMENT, None, frozenset(), True),
     Section("user", "About the user", 1, _PROFILE, None, frozenset(), True),
 )
 SECTION_IDS = tuple(s.id for s in SECTIONS)
+# Sections about one family only: {section: its tools}. A text-mode turn gets them with the granted tools.
+LATE_SECTIONS = {"email": frozenset(tools_in("email")),
+                 "automations": frozenset(tools_in("automations")) | {"continue_later", "set_delivery"}}
 _SECTION_BY_ID = {s.id: s for s in SECTIONS}
 
 DEFAULT_OPERATING_PROMPT = "\n\n".join(s.text for s in SECTIONS) + "\n"
@@ -731,6 +747,9 @@ def available_groups(owner: Optional[str] = None, native_tools: bool = True) -> 
     if persona_active():
         groups.add("persona")
     groups.add("tool_request")
+    from src.agent.subagents import current_helper
+    if current_helper() is not None:
+        groups = (groups - _NOT_FOR_HELPERS) | {"helper"}
     return frozenset(groups)
 
 
@@ -937,7 +956,7 @@ def render_template(template: str, values: dict, groups: Optional[Iterable[str]]
     """Fill ``{{variables}}``, apply ``[[group]]`` markers; ``groups`` None keeps all."""
     items = tuple((k, str(values.get(k) or "")) for k in TEMPLATE_VARIABLES)
     if groups is None:
-        groups = frozenset(KNOWN_GROUPS)
+        groups = CHAT_GROUPS
     return _render(template, items, frozenset(groups))
 
 
@@ -961,7 +980,7 @@ def effective_sections(variant: str = "full", groups: Optional[frozenset] = None
                        settings: Optional[dict] = None) -> list:
     """[(Section, template text)] in prompt order; ``groups`` None = all."""
     cfg = settings if settings is not None else _section_settings()
-    groups = frozenset(KNOWN_GROUPS) if groups is None else groups
+    groups = CHAT_GROUPS if groups is None else groups
     out = []
     for section in SECTIONS:
         if not _requires_hold(section, groups):
@@ -973,26 +992,39 @@ def effective_sections(variant: str = "full", groups: Optional[frozenset] = None
 
 
 def render(context: str = "chat", *, variant: str = "full", owner: Optional[str] = None,
-           native_tools: bool = True) -> str:
-    """Manual for these inputs (ignores enabled switch)."""
+           native_tools: bool = True, late: Optional[bool] = None) -> str:
+    """Manual for these inputs (ignores enabled switch). ``late`` False: without LATE_SECTIONS."""
     groups = available_groups(owner, native_tools)
     values = template_values(owner, groups)
     raw = custom_prompt()
     if raw.strip():
         template = raw
     else:
-        template = "\n\n".join(text for _, text in effective_sections(variant, groups))
+        template = "\n\n".join(text for s, text in effective_sections(variant, groups)
+                               if late is not False or s.id not in LATE_SECTIONS)
     return render_template(template, values, groups)
+
+
+def late_sections(tools: Iterable[str], *, owner: Optional[str] = None, compact: bool = False) -> str:
+    """LATE_SECTIONS of ``tools``, left out of the text-mode manual; "" when none or the manual is off or custom."""
+    tools = set(tools)
+    wanted = {k for k, names in LATE_SECTIONS.items() if names & tools}
+    if not wanted or not is_enabled() or preset_mode() == "off" or custom_prompt().strip():
+        return ""
+    groups = available_groups(owner, False)
+    template = "\n\n".join(text for s, text in effective_sections(resolve_variant(None, compact), groups)
+                           if s.id in wanted)
+    return render_template(template, template_values(owner, groups), groups).strip() if template else ""
 
 
 def render_operating_prompt(context: str = "chat", compact: bool = False, *,
                             owner: Optional[str] = None, native_tools: bool = True,
-                            variant: Optional[str] = None) -> str:
+                            variant: Optional[str] = None, late: Optional[bool] = None) -> str:
     """Operating prompt for agent turn; "" when disabled. Byte-stable; call once per turn."""
     if not is_enabled() or preset_mode() == "off":
         return ""
     return render(context, variant=resolve_variant(variant, compact), owner=owner,
-                  native_tools=native_tools)
+                  native_tools=native_tools, late=late)
 
 
 _TARGET_HINTS = (

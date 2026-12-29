@@ -1,0 +1,496 @@
+{
+ "name": "Blackboard",
+ "kind": "object",
+ "colours": {
+  "board": "#3f7d61",
+  "wood": "#a8784e",
+  "chalk": "#eef0ea",
+  "sponge": "#e2b843",
+  "pink": "#dba0a6",
+  "line": "#26332c"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0.0,
+    0.0
+   ],
+   "shapes": [
+    {
+     "shape": "rect",
+     "x": -146.0,
+     "y": -130,
+     "w": 292,
+     "h": 124,
+     "r": 2.48,
+     "fill": "$wood"
+    },
+    {
+     "shape": "rect",
+     "x": -140.0,
+     "y": -124,
+     "w": 280,
+     "h": 112,
+     "r": 2.24,
+     "fill": "$board"
+    },
+    {
+     "shape": "line",
+     "points": [
+      [
+       -122.0,
+       -78.0
+      ],
+      [
+       -112.0,
+       -106.0
+      ],
+      [
+       -102.0,
+       -78.0
+      ]
+     ],
+     "stroke": "$chalk",
+     "width": 2.4,
+     "smooth": false
+    },
+    {
+     "shape": "line",
+     "points": [
+      [
+       -118.0,
+       -88.0
+      ],
+      [
+       -106.0,
+       -88.0
+      ]
+     ],
+     "stroke": "$chalk",
+     "width": 2.4,
+     "smooth": false
+    },
+    {
+     "shape": "line",
+     "points": [
+      [
+       -92.0,
+       -78.0
+      ],
+      [
+       -92.0,
+       -106.0
+      ],
+      [
+       -80.0,
+       -106.0
+      ],
+      [
+       -74.0,
+       -99.0
+      ],
+      [
+       -80.0,
+       -92.0
+      ],
+      [
+       -92.0,
+       -92.0
+      ]
+     ],
+     "stroke": "$chalk",
+     "width": 2.4,
+     "smooth": false
+    },
+    {
+     "shape": "line",
+     "points": [
+      [
+       -80.0,
+       -92.0
+      ],
+      [
+       -72.0,
+       -85.0
+      ],
+      [
+       -80.0,
+       -78.0
+      ],
+      [
+       -92.0,
+       -78.0
+      ]
+     ],
+     "stroke": "$chalk",
+     "width": 2.4,
+     "smooth": false
+    },
+    {
+     "shape": "line",
+     "points": [
+      [
+       -42.0,
+       -102.0
+      ],
+      [
+       -50.0,
+       -106.0
+      ],
+      [
+       -58.0,
+       -103.0
+      ],
+      [
+       -62.0,
+       -92.0
+      ],
+      [
+       -58.0,
+       -81.0
+      ],
+      [
+       -50.0,
+       -78.0
+      ],
+      [
+       -42.0,
+       -82.0
+      ]
+     ],
+     "stroke": "$chalk",
+     "width": 2.4,
+     "smooth": false
+    },
+    {
+     "shape": "line",
+     "points": [
+      [
+       -122.0,
+       -62
+      ],
+      [
+       -42.0,
+       -62
+      ]
+     ],
+     "stroke": "$chalk",
+     "width": 2.4,
+     "smooth": false
+    },
+    {
+     "shape": "line",
+     "points": [
+      [
+       19.1,
+       -85.35
+      ],
+      [
+       25.3,
+       -90.0
+      ],
+      [
+       25.3,
+       -68.3
+      ]
+     ],
+     "stroke": "$chalk",
+     "width": 2.4,
+     "smooth": false
+    },
+    {
+     "shape": "line",
+     "points": [
+      [
+       47.0,
+       -85.35
+      ],
+      [
+       47.0,
+       -71.4
+      ]
+     ],
+     "stroke": "$chalk",
+     "width": 2.4,
+     "smooth": false
+    },
+    {
+     "shape": "line",
+     "points": [
+      [
+       40.025000000000006,
+       -78.375
+      ],
+      [
+       53.975,
+       -78.375
+      ]
+     ],
+     "stroke": "$chalk",
+     "width": 2.4,
+     "smooth": false
+    },
+    {
+     "shape": "line",
+     "points": [
+      [
+       62.5,
+       -85.35
+      ],
+      [
+       67.15,
+       -90.0
+      ],
+      [
+       74.9,
+       -90.0
+      ],
+      [
+       78.0,
+       -83.8
+      ],
+      [
+       62.5,
+       -68.3
+      ],
+      [
+       78.0,
+       -68.3
+      ]
+     ],
+     "stroke": "$chalk",
+     "width": 2.4,
+     "smooth": false
+    },
+    {
+     "shape": "line",
+     "points": [
+      [
+       85.75,
+       -82.25
+      ],
+      [
+       101.25,
+       -82.25
+      ]
+     ],
+     "stroke": "$chalk",
+     "width": 2.4,
+     "smooth": false
+    },
+    {
+     "shape": "line",
+     "points": [
+      [
+       85.75,
+       -74.5
+      ],
+      [
+       101.25,
+       -74.5
+      ]
+     ],
+     "stroke": "$chalk",
+     "width": 2.4,
+     "smooth": false
+    },
+    {
+     "shape": "line",
+     "points": [
+      [
+       109.0,
+       -88.45
+      ],
+      [
+       118.3,
+       -90.0
+      ],
+      [
+       122.95,
+       -84.575
+      ],
+      [
+       116.75,
+       -79.15
+      ],
+      [
+       124.5,
+       -73.725
+      ],
+      [
+       118.3,
+       -68.3
+      ],
+      [
+       109.0,
+       -69.85
+      ]
+     ],
+     "stroke": "$chalk",
+     "width": 2.4,
+     "smooth": false
+    },
+    {
+     "shape": "line",
+     "points": [
+      [
+       -12.599999999999994,
+       -76
+      ],
+      [
+       -12.599999999999994,
+       -42
+      ]
+     ],
+     "stroke": "$chalk",
+     "width": 2.4,
+     "smooth": false
+    },
+    {
+     "shape": "line",
+     "points": [
+      [
+       -12.599999999999994,
+       -50
+      ],
+      [
+       -1.5999999999999943,
+       -62
+      ]
+     ],
+     "stroke": "$chalk",
+     "width": 2.4,
+     "smooth": false
+    },
+    {
+     "shape": "circle",
+     "cx": -12.599999999999994,
+     "cy": -94,
+     "r": 5.6,
+     "fill": "$pink",
+     "stroke": "none"
+    },
+    {
+     "shape": "circle",
+     "cx": -3.0999999999999943,
+     "cy": -87,
+     "r": 5.6,
+     "fill": "$pink",
+     "stroke": "none"
+    },
+    {
+     "shape": "circle",
+     "cx": -6.599999999999994,
+     "cy": -76,
+     "r": 5.6,
+     "fill": "$pink",
+     "stroke": "none"
+    },
+    {
+     "shape": "circle",
+     "cx": -18.599999999999994,
+     "cy": -76,
+     "r": 5.6,
+     "fill": "$pink",
+     "stroke": "none"
+    },
+    {
+     "shape": "circle",
+     "cx": -22.099999999999994,
+     "cy": -87,
+     "r": 5.6,
+     "fill": "$pink",
+     "stroke": "none"
+    },
+    {
+     "shape": "circle",
+     "cx": -12.599999999999994,
+     "cy": -84,
+     "r": 5,
+     "fill": "$sponge",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -52,
+     "y": -14,
+     "w": 18,
+     "h": 8,
+     "r": 0.16,
+     "fill": "$chalk"
+    },
+    {
+     "shape": "rect",
+     "x": -26,
+     "y": -14,
+     "w": 14,
+     "h": 8,
+     "r": 0.16,
+     "fill": "$pink"
+    },
+    {
+     "shape": "rect",
+     "x": 60,
+     "y": -17,
+     "w": 30,
+     "h": 11,
+     "r": 0.22,
+     "fill": "$sponge"
+    },
+    {
+     "shape": "rect",
+     "x": -150.0,
+     "y": -6,
+     "w": 300,
+     "h": 6,
+     "r": 0.12,
+     "fill": "$wood.shade"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  }
+ ],
+ "units": 2,
+ "line": {
+  "colour": "$line",
+  "width": 2
+ },
+ "asset": {
+  "style": "professional",
+  "id": "blackboard",
+  "name": "blackboard",
+  "group": "objects",
+  "subgroup": "household",
+  "tags": [
+   "blackboard",
+   "chalkboard",
+   "board",
+   "classroom",
+   "school",
+   "chalk",
+   "lesson",
+   "fixture"
+  ],
+  "kind": "object",
+  "template": "object_rigid",
+  "size_cm": {
+   "h": 130,
+   "w": 300,
+   "d": 8
+  },
+  "drawn": "front",
+  "main": "board",
+  "tier": 2,
+  "aliases": [
+   "chalkboard",
+   "school board"
+  ],
+  "shadow": "none"
+ },
+ "views": {
+  "front": {}
+ },
+ "description": "Professional blackboard seen front-on: a long dark green board in a wooden frame with chalk letters, a sum and a sun, a chalk tray with chalks and a sponge. Room fixture: hangs in a wall slot."
+}

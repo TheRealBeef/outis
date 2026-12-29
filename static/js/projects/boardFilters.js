@@ -1,7 +1,7 @@
 import { esc } from '../ui/widgets/escape.js';
 
 export const SIZE_ORDER = { '': 0, S: 1, M: 2, L: 3, XL: 4 };
-export const SORTS = [['updated', 'Last updated'], ['progress', 'Last progress'], ['priority', 'Highest priority'], ['target', 'Target date'], ['remaining', 'Most to do'], ['size', 'Largest first'], ['name', 'Name']];
+export const SORTS = [['updated', 'Last updated'], ['needs', 'Needs me'], ['progress', 'Last progress'], ['priority', 'Highest priority'], ['target', 'Target date'], ['remaining', 'Most to do'], ['size', 'Largest first'], ['name', 'Name']];
 export const STATUSES = [['open', 'Open (active + paused)'], ['active', 'Active'], ['paused', 'Paused'], ['done', 'Done'], ['archived', 'Archived'], ['all', 'All']];
 export const STATUS_WORDS = { active: 'Active', paused: 'Paused', done: 'Done', archived: 'Archived' };
 export const GROUPS = [['', 'No grouping'], ['category', 'Category'], ['type', 'Type'], ['status', 'Status']];
@@ -15,7 +15,7 @@ const PRIORITY_ORDER = { low: 1, medium: 2, high: 3 };
 const FLAG_KEYS = ['stale', 'waiting'];
 
 export const DEFAULT_PREFS = { sort: 'updated', machine: '', size: '', stale: false, waiting: false, type: '', category: '', status: 'open', place: '', tag: '', q: '', group: 'category',
-  layout: 'cards', detail: 'simple', shade: 'last' };
+  layout: 'cards', detail: 'simple', shade: 'last', pictures: true };
 
 /** Known keys only, defaults filled. */
 export function cleanPrefs(p = {}) {
@@ -27,6 +27,7 @@ export function cleanPrefs(p = {}) {
   out.status = STATUSES.some(([k]) => k === p?.status) ? p.status : 'open';
   out.group = GROUPS.some(([k]) => k === p?.group) ? p.group : DEFAULT_PREFS.group;
   for (const [k, known] of [['layout', LAYOUTS], ['detail', DETAILS], ['shade', SHADES]]) out[k] = known.some(([v]) => v === p?.[k]) ? p[k] : DEFAULT_PREFS[k];
+  out.pictures = p?.pictures !== false;
   return out;
 }
 
@@ -58,6 +59,7 @@ export function typeLabel(key, words = {}) {
   return key ? key.split('+').map(k => sectionWord(k, words)).join(' + ') : 'General';
 }
 
+export const initials = (name) => (String(name).match(/[\p{L}\p{N}]+/gu) || ['?']).slice(0, 2).map(w => [...w][0]).join('').toUpperCase();
 export const tagsOf = (r) => r.nav?.tags || [];
 export const pinned = (r) => !!r.nav?.pinned;
 export const placeOf = (r) => (r.place && (r.place.name || r.place.id)) || '';
@@ -142,6 +144,7 @@ export function sortRows(rows, sort = 'updated') {
   const t = (r) => Date.parse(r.last_activity || '') || 0;
   const by = {
     updated: (a, b) => t(b) - t(a),
+    needs: (a, b) => (b.needs || 0) - (a.needs || 0) || !!b.waiting - !!a.waiting || t(b) - t(a),
     progress: (a, b) => (Date.parse(b.progress?.at || '') || 0) - (Date.parse(a.progress?.at || '') || 0) || t(b) - t(a),  // never marked last
     priority: (a, b) => (PRIORITY_ORDER[b.priority] || 0) - (PRIORITY_ORDER[a.priority] || 0) || t(b) - t(a),
     target: (a, b) => (a.target || '9999').localeCompare(b.target || '9999') || t(b) - t(a),

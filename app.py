@@ -497,6 +497,8 @@ else:
     logger.info("Auth middleware disabled (set AUTH_ENABLED=true to enable)")
 from src.settings.user_time import UserTimeMiddleware  # noqa: E402
 app.add_middleware(UserTimeMiddleware)
+from src.app.shutdown import EndStreamsMiddleware  # noqa: E402
+app.add_middleware(EndStreamsMiddleware)
 
 # ── STATIC FILES ──────────────────────────────────────────────────────────
 os.makedirs(STATIC_DIR, exist_ok=True)
@@ -923,6 +925,8 @@ from src.mcp_host.routes import setup_mcp_routes
 mcp_manager = McpManager()
 set_mcp_manager(mcp_manager)
 app.include_router(setup_mcp_routes(mcp_manager))
+from src.mcp_host.chat_routes import setup_chat_mcp_routes
+app.include_router(setup_chat_mcp_routes(session_manager, mcp_manager))
 logger.info("MCP routes initialized")
 
 from src.agent.ai_interaction import (
@@ -1164,6 +1168,8 @@ def _docker_default_gateway_ip() -> str:
 @asynccontextmanager
 async def _lifespan(app):
     """App startup and shutdown."""
+    from src.app.shutdown import watch_signals
+    watch_signals()
     await _startup_event()
     yield
     await _shutdown_event()
@@ -1196,18 +1202,16 @@ async def _startup_event():
     from core import wake_signal as _wake_signal
     _wake_signal.start()
     try:
-        from core.database import SessionLocal as _SL, Session as _DbSess, ChatMessage as _DbMsg
+        from core.database import SessionLocal as _SL, Session as _DbSess
         _db = _SL()
         try:
             _ghosts = _db.query(_DbSess).filter(_DbSess.name.in_(("Nobody", "Incognito"))).all()
-            for _g in _ghosts:
-                _db.query(_DbMsg).filter(_DbMsg.session_id == _g.id).delete()
-                _db.delete(_g)
-            if _ghosts:
-                _db.commit()
-                logger.info(f"Purged {len(_ghosts)} leftover incognito session(s)")
+            _ghosts = [(_g.id, _g.owner) for _g in _ghosts]
         finally:
             _db.close()
+        if _ghosts:
+            from src.chat.routes.sessions import _purge_ghosts
+            logger.info(f"Purged {_purge_ghosts(_ghosts)} leftover incognito session(s)")
     except Exception as e:
         logger.debug(f"Incognito purge skipped: {e}")
     _startup_tasks: list[asyncio.Task] = getattr(app.state, "_startup_tasks", [])
@@ -1228,6 +1232,12 @@ async def _startup_event():
         _startup_tasks.append(start_bg_monitor())
     except Exception as _e:
         logger.warning("Failed to start background-job monitor: %s", _e)
+    try:
+        from core import private_chats as _private_chats, private_files as _private_files
+        _private_files.drop()
+        _private_chats.load()
+    except Exception as _e:
+        logger.warning("Incognito chats not read: %s", _e)
     try:
         from src.agent import subagents as _chat_helpers_mod, wakeups as _wakeups_mod
         _chat_helpers_mod.recover()
@@ -1479,11 +1489,19 @@ async def _startup_event():
 
 async def _shutdown_event():
     logger.info("Application shutting down...")
+    from src.app.shutdown import end_streams
+    end_streams()
     try:
         from src.agent import wakeups as _wakeups_stop
         await _wakeups_stop.stop()
     except Exception:
         logger.debug("wakeup runner not stopped", exc_info=True)
+    try:
+        from src.agent import subagents as _helpers_stop
+        from src.constants import HELPERS_SAVE_SECONDS
+        await _helpers_stop.go_down(HELPERS_SAVE_SECONDS)
+    except Exception:
+        logger.warning("helpers not ended", exc_info=True)
     try:
         from src.overnight import worker as _overnight_stop
         await _overnight_stop.stop()
@@ -1494,6 +1512,12 @@ async def _shutdown_event():
         await _chat_queue_stop.stop_runner()
     except Exception:
         logger.debug("chat queue runner not stopped", exc_info=True)
+    try:
+        from src.agent import runs as _runs_stop
+        from src.constants import TURNS_SAVE_SECONDS
+        await _runs_stop.go_down(TURNS_SAVE_SECONDS)
+    except Exception:
+        logger.warning("running turns not ended", exc_info=True)
     background_delivery = getattr(app.state, 'background_tool_delivery_task', None)
     if background_delivery:
         background_delivery.cancel()
@@ -1544,4 +1568,6 @@ if __name__ == "__main__":
     bind_host = os.getenv("APP_BIND", "127.0.0.1")
     bind_port = int(os.getenv("APP_PORT", "7011"))
 
-    uvicorn.run(app, host=bind_host, port=bind_port, log_level="info")
+    from src.constants import SHUTDOWN_GRACE_SECONDS
+    uvicorn.run(app, host=bind_host, port=bind_port, log_level="info",
+                timeout_graceful_shutdown=SHUTDOWN_GRACE_SECONDS)

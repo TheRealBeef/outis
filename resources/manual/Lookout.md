@@ -96,7 +96,7 @@ A tip or check about how to do or verify something names a documented route from
 ### Send to chat
 
 - Button Send to chat... on window cards and under the window view / answer (not on the chat's own cards). Once sent: one "Sent to chat" line (click: "Sent to <chat>"), no second Send; x on its chip offers it again.
-- Chat picker: New chat, This chat, open and recent chats, search; never incognito ones.
+- Chat picker: New chat, This chat, open and recent chats, search; never Nobody ones.
 - Queued as a Lookout note in that chat, sent once with your next message there; nothing runs by itself.
 - Queued notes show as Lookout chips above the message box (also chat-card tips and automatic notes). x on chip = note dropped; the chat card it came from comes back.
 - Note keeps the outside-content flag; it arms the agent's gate only with Lookout set Untrusted.
@@ -104,7 +104,7 @@ A tip or check about how to do or verify something names a documented route from
 
 ## Agent tools
 
-- `ask_lookout` ([[Manual/Reference/Tools#ask_lookout]]): agent asks Lookout a question, waits (up to ~2 min). Answer framed untrusted: verify, never authorizes action. A second opinion, not an errand runner: Lookout (and the Teacher) see the agent's own tool list and answer "use your tool X" instead of fetching for it; a project worker is pointed at `lead_workers brief` / `proposal` / `message_lead`. Interactive chat turns only, Lookout on, not Nobody mode; not in sub-agents, automations or Lookout.
+- `ask_lookout` ([[Manual/Reference/Tools#ask_lookout]]): agent asks Lookout a question, waits (up to ~2 min). Answer framed untrusted: verify, never authorizes action. A second opinion, not an errand runner: Lookout (and the Teacher) see the agent's own tool list and answer "use your tool X" instead of fetching for it. Interactive chat turns only, Lookout on, not Nobody mode; not in sub-agents, automations or Lookout.
 - `ask_lookout` with `escalate` on: asks the larger Teacher role model instead (works with Lookout off; needs `teacher_model`); may return a reusable skill ([[Manual/Sub-agents and sessions#Ask the teacher]]).
 
 ## Settings

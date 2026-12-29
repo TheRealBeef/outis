@@ -1,0 +1,797 @@
+{
+ "name": "Chopsticks",
+ "kind": "object",
+ "colours": {
+  "lacquer": "#c94a3f",
+  "gold": "#e2b843",
+  "cap": "#4a332c",
+  "line": "#501d19",
+  "gloss": "#ffffff"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    -68.685,
+    -3.18
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -65.215,
+       -0.47
+      ],
+      [
+       -64.615,
+       -0.17
+      ],
+      [
+       -64.055,
+       -0.24
+      ],
+      [
+       -63.545,
+       -0.69
+      ],
+      [
+       47.845,
+       -147.92
+      ],
+      [
+       48.275,
+       -148.58
+      ],
+      [
+       48.595,
+       -149.25
+      ],
+      [
+       48.795,
+       -149.96
+      ],
+      [
+       48.855,
+       -150.19
+      ],
+      [
+       48.935,
+       -150.87
+      ],
+      [
+       48.895,
+       -151.48
+      ],
+      [
+       48.725,
+       -152.01
+      ],
+      [
+       48.645,
+       -152.17
+      ],
+      [
+       48.355,
+       -152.6
+      ],
+      [
+       47.975,
+       -152.89
+      ],
+      [
+       47.495,
+       -153.07
+      ],
+      [
+       47.315,
+       -153.1
+      ],
+      [
+       46.765,
+       -153.14
+      ],
+      [
+       46.165,
+       -153.04
+      ],
+      [
+       45.525,
+       -152.79
+      ],
+      [
+       45.315,
+       -152.68
+      ],
+      [
+       44.675,
+       -152.32
+      ],
+      [
+       44.095,
+       -151.84
+      ],
+      [
+       43.565,
+       -151.27
+      ],
+      [
+       -72.345,
+       -7.56
+      ],
+      [
+       -72.665,
+       -6.96
+      ],
+      [
+       -72.595,
+       -6.4
+      ],
+      [
+       -72.155,
+       -5.89
+      ]
+     ],
+     "fill": "$lacquer",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -64.285,
+       0.0
+      ],
+      [
+       -48.705,
+       -20.56
+      ],
+      [
+       -56.655,
+       -26.78
+      ],
+      [
+       -72.845,
+       -6.68
+      ]
+     ],
+     "fill": "$cap",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -49.155,
+       -20.91
+      ],
+      [
+       47.695,
+       -148.29
+      ],
+      [
+       46.375,
+       -149.33
+      ],
+      [
+       -51.655,
+       -22.87
+      ]
+     ],
+     "fill": "$lacquer.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -48.905,
+       -20.72
+      ],
+      [
+       -45.885,
+       -24.7
+      ],
+      [
+       -53.315,
+       -30.51
+      ],
+      [
+       -56.445,
+       -26.62
+      ]
+     ],
+     "fill": "$gold",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -43.465,
+       -27.89
+      ],
+      [
+       -40.445,
+       -31.87
+      ],
+      [
+       -47.675,
+       -37.53
+      ],
+      [
+       -50.805,
+       -33.63
+      ]
+     ],
+     "fill": "$gold",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       29.385,
+       -124.52
+      ],
+      [
+       30.725,
+       -126.27
+      ],
+      [
+       26.705,
+       -129.41
+      ],
+      [
+       25.325,
+       -127.7
+      ]
+     ],
+     "fill": "$lacquer.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       33.025,
+       -129.3
+      ],
+      [
+       34.355,
+       -131.05
+      ],
+      [
+       30.455,
+       -134.1
+      ],
+      [
+       29.085,
+       -132.38
+      ]
+     ],
+     "fill": "$lacquer.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       36.655,
+       -134.07
+      ],
+      [
+       37.995,
+       -135.82
+      ],
+      [
+       34.205,
+       -138.78
+      ],
+      [
+       32.835,
+       -137.06
+      ]
+     ],
+     "fill": "$lacquer.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       40.295,
+       -138.84
+      ],
+      [
+       41.625,
+       -140.59
+      ],
+      [
+       37.955,
+       -143.46
+      ],
+      [
+       36.585,
+       -141.74
+      ]
+     ],
+     "fill": "$lacquer.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -40.715,
+       -40.97
+      ],
+      [
+       3.095,
+       -96.59
+      ],
+      [
+       1.985,
+       -97.46
+      ],
+      [
+       -42.135,
+       -42.08
+      ]
+     ],
+     "fill": "$gloss",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  },
+  {
+   "id": "stick",
+   "joint": [
+    -38.229,
+    -3.18
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -34.645,
+       -0.62
+      ],
+      [
+       -34.035,
+       -0.35
+      ],
+      [
+       -33.475,
+       -0.44
+      ],
+      [
+       -32.985,
+       -0.92
+      ],
+      [
+       71.885,
+       -152.86
+      ],
+      [
+       72.275,
+       -153.54
+      ],
+      [
+       72.575,
+       -154.23
+      ],
+      [
+       72.735,
+       -154.94
+      ],
+      [
+       72.785,
+       -155.18
+      ],
+      [
+       72.845,
+       -155.86
+      ],
+      [
+       72.765,
+       -156.47
+      ],
+      [
+       72.575,
+       -156.99
+      ],
+      [
+       72.495,
+       -157.14
+      ],
+      [
+       72.185,
+       -157.56
+      ],
+      [
+       71.795,
+       -157.84
+      ],
+      [
+       71.305,
+       -157.99
+      ],
+      [
+       71.125,
+       -158.02
+      ],
+      [
+       70.575,
+       -158.04
+      ],
+      [
+       69.975,
+       -157.91
+      ],
+      [
+       69.345,
+       -157.63
+      ],
+      [
+       69.135,
+       -157.51
+      ],
+      [
+       68.515,
+       -157.12
+      ],
+      [
+       67.965,
+       -156.62
+      ],
+      [
+       67.455,
+       -156.02
+      ],
+      [
+       -42.075,
+       -7.4
+      ],
+      [
+       -42.365,
+       -6.78
+      ],
+      [
+       -42.275,
+       -6.22
+      ],
+      [
+       -41.815,
+       -5.74
+      ]
+     ],
+     "fill": "$lacquer",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -33.695,
+       -0.19
+      ],
+      [
+       -19.025,
+       -21.42
+      ],
+      [
+       -27.235,
+       -27.28
+      ],
+      [
+       -42.535,
+       -6.5
+      ]
+     ],
+     "fill": "$cap",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -19.485,
+       -21.75
+      ],
+      [
+       71.715,
+       -153.23
+      ],
+      [
+       70.345,
+       -154.2
+      ],
+      [
+       -22.075,
+       -23.59
+      ]
+     ],
+     "fill": "$lacquer.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -19.235,
+       -21.57
+      ],
+      [
+       -16.385,
+       -25.68
+      ],
+      [
+       -24.065,
+       -31.16
+      ],
+      [
+       -27.025,
+       -27.13
+      ]
+     ],
+     "fill": "$gold",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -14.105,
+       -28.97
+      ],
+      [
+       -11.265,
+       -33.08
+      ],
+      [
+       -18.735,
+       -38.41
+      ],
+      [
+       -21.695,
+       -34.38
+      ]
+     ],
+     "fill": "$gold",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       54.455,
+       -128.69
+      ],
+      [
+       55.715,
+       -130.49
+      ],
+      [
+       51.565,
+       -133.45
+      ],
+      [
+       50.265,
+       -131.68
+      ]
+     ],
+     "fill": "$lacquer.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       57.885,
+       -133.61
+      ],
+      [
+       59.135,
+       -135.42
+      ],
+      [
+       55.105,
+       -138.3
+      ],
+      [
+       53.805,
+       -136.52
+      ]
+     ],
+     "fill": "$lacquer.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       61.305,
+       -138.54
+      ],
+      [
+       62.565,
+       -140.35
+      ],
+      [
+       58.655,
+       -143.14
+      ],
+      [
+       57.355,
+       -141.36
+      ]
+     ],
+     "fill": "$lacquer.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       64.735,
+       -143.47
+      ],
+      [
+       65.985,
+       -145.27
+      ],
+      [
+       62.195,
+       -147.98
+      ],
+      [
+       60.895,
+       -146.2
+      ]
+     ],
+     "fill": "$lacquer.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -11.925,
+       -42.15
+      ],
+      [
+       29.405,
+       -99.63
+      ],
+      [
+       28.255,
+       -100.45
+      ],
+      [
+       -13.405,
+       -43.2
+      ]
+     ],
+     "fill": "$gloss",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": 1
+  },
+  {
+   "id": "grip",
+   "shapes": [],
+   "parent": "body",
+   "z": 1,
+   "joint": [
+    -11.346,
+    -57.08
+   ]
+  }
+ ],
+ "units": 2,
+ "line": {
+  "colour": "$line",
+  "width": 2
+ },
+ "states": {
+  "open": {
+   "body": {
+    "y": 0.0
+   },
+   "stick": {
+    "rotate": 0,
+    "x": 0.0,
+    "y": 0.0
+   }
+  },
+  "closed": {
+   "body": {
+    "y": -0.174639
+   },
+   "stick": {
+    "rotate": -3.12,
+    "x": -0.139079,
+    "y": 0.177803
+   }
+  }
+ },
+ "asset": {
+  "style": "professional",
+  "size_cm": {
+   "h": 19.1,
+   "w": 17.6,
+   "d": 1.0
+  },
+  "id": "chopsticks",
+  "name": "chopsticks",
+  "emoji": "1F962",
+  "group": "food_drink",
+  "subgroup": "dishware",
+  "tags": [
+   "chopsticks",
+   "cutlery",
+   "eat",
+   "meal",
+   "food",
+   "noodles",
+   "sushi",
+   "rice",
+   "dinner",
+   "restaurant"
+  ],
+  "kind": "object",
+  "template": "object_rigid",
+  "drawn": "side",
+  "main": "lacquer",
+  "tier": 2,
+  "aliases": [
+   "pair of chopsticks",
+   "eating sticks",
+   "hashi",
+   "kuaizi"
+  ],
+  "wear": {
+   "part": "hand_r",
+   "point": "centre",
+   "fit": "held",
+   "self": "grip"
+  }
+ },
+ "variants": {
+  "colour": {
+   "wood": {
+    "colours": {
+     "lacquer": "#cf9f6e",
+     "gold": "#975f3c",
+     "cap": "#b98755",
+     "line": "#533d27"
+    }
+   }
+  }
+ },
+ "description": "Professional pair of red lacquered chopsticks, side view, leaning side by side with the thin eating ends up right: slim glossy sticks with two thin gold rings and fine grooves near the tip, dark thick ends; states open (at rest) and closed (the tips pinch together); colour variant wood; Holdable: attach {\"to\": \"<person>\"} puts it in the hand (asset.wear: its drawing-less grip part on the hand_r centre, fit held (its real size against the holder's); attach keys given override it: part hand_l, fit, behind ...); front view on a front-facing person. Standalone it keeps its own drawing."
+}

@@ -411,11 +411,11 @@ class TrustController(private val api: TrustApi, private val scope: CoroutineSco
         }
     }
 
-    /** Mark all as read, with Undo (trust/review.js New since line). */
+    /** Mark all read, with Undo (trust/review.js New since line). */
     fun seenAll() {
         scope.launch {
             dev.outis.app.core.ui.components.markAllSeen(api.seen, dev.outis.app.core.network.Seen.TRUST_NEW, snackbar,
-                "Marked all new memories as read") { scope.launch { reload() } }
+                "Marked all new memories read") { scope.launch { reload() } }
         }
     }
 

@@ -1,0 +1,67 @@
+{
+ "id": "shop",
+ "name": "Shop",
+ "about": "a small general store: a produce stand, a unit of stocked shelves under the shop sign and a drinks fridge along the back wall, the checkout with its till on the right, a glazed door in the left wall, a pegboard of hanging goods on the right wall, a shopping cart near the front, a strip light",
+ "size": "shop",
+ "walls": {
+  "material": "paint",
+  "colour": "yellow"
+ },
+ "floor": {
+  "material": "tiles",
+  "colour": "grey"
+ },
+ "ceiling": {
+  "colour": "white"
+ },
+ "slots": {
+  "wall_centre": {
+   "item": "shop_sign"
+  },
+  "side_left": {
+   "item": "glazed_door"
+  },
+  "side_right": {
+   "item": "pegboard_display"
+  },
+  "ceiling": {
+   "item": "strip_light",
+   "state": "on",
+   "shift_cm": [
+    0,
+    80
+   ]
+  },
+  "floor_back_left": {
+   "item": "produce_stand",
+   "shift_cm": [
+    45,
+    0
+   ]
+  },
+  "floor_back_centre": {
+   "item": "shop_shelves"
+  },
+  "floor_back_right": {
+   "item": "drinks_fridge",
+   "shift_cm": [
+    -50,
+    0
+   ]
+  },
+  "floor_middle_right": {
+   "item": "checkout_counter",
+   "shift_cm": [
+    20,
+    0
+   ]
+  },
+  "floor_front_left": {
+   "item": "shopping_cart",
+   "shift_cm": [
+    -32,
+    0
+   ]
+  }
+ }
+}

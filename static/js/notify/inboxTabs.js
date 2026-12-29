@@ -1,7 +1,11 @@
-import { el } from '../ui/widgets/dom.js';
-import { placeNear } from '../ui/widgets/placement.js';
 import { registerInboxChrome, actionsFold, inboxOpened, inboxClosed } from '../ui/widgets/toastCenter.js';
+import { openWindow, windowByKey } from '../ui/window/registry.js';
+import { isPhone } from '../ui/boot/viewport.js';
 import { unreadCount, renderFeed } from './feed.js';
+
+/** The Inbox window (messages/index.js) and its tabs. */
+export const INBOX_KEY = 'messages';
+export const INBOX_TABS = ['needs', 'messages', 'notes'];
 
 /** Own toasts missed (toast bell setting on): a dot, never a number. */
 export function missedActions() {
@@ -17,57 +21,48 @@ export function needsCount() {
   try { return globalThis.needsYou?.getState?.().total || 0; } catch (_) { return 0; }
 }
 
-let _scroll = 0;
-
-/** Body scroll to restore: the current list's on re-render, else the last kept. */
-export function inboxScroll(pop) {
-  const body = pop?.querySelector('.needs-you-pop-body');
-  return body ? body.scrollTop : _scroll;
+/** Open the Inbox on `tab` (one of INBOX_TABS; none = where something waits). */
+export function openInbox(tab) {
+  openWindow(INBOX_KEY, tab ? { tab } : {});
 }
 
-/** Anchor rule: side anchor right of it, top bar under it with right edges aligned; phones full width (CSS). */
-export function placeInbox(pop, anchor) {
-  if (!pop) return;
-  const narrow = globalThis.innerWidth <= 600;
-  pop.classList.toggle('needs-you-pop-narrow', narrow);
-  if (narrow || !anchor || !anchor.getClientRects().length) return;
-  placeNear(anchor, pop, { align: 'end', gap: 6, flip: false });
+/** A row opened something elsewhere: an Inbox that would cover it closes, one docked beside the chat stays. */
+export function leaveInbox() {
+  const win = document.getElementById(windowByKey(INBOX_KEY)?.el || '');
+  if (isPhone() || !win?.matches('.modal-col-docked')) document.querySelector(windowByKey(INBOX_KEY)?.close || null)?.click();
 }
 
-/** Open the inbox; `section` 'notes' scrolls to Notifications. */
-export function openInbox(anchor, section) {
-  _scroll = 0;
-  globalThis.needsYou?.openPopover?.(anchor, section ? { section } : undefined);
+let _host = null;
+
+/** Notifications tab: feed + "Your recent actions" fold. Own toasts turn seen while it shows. */
+export function mountNotes(host) {
+  _host = host;
+  try { inboxOpened(); } catch (_) {}
+  renderNotes();
 }
 
-export function isInboxOpen() {
-  return !!document.getElementById('needs-you-pop');
+export function unmountNotes() {
+  if (!_host) return;
+  _host.textContent = '';
+  _host = null;
+  try { inboxClosed(); } catch (_) {}
 }
 
-export function closeInbox() {
-  try { globalThis.needsYou?.closePopover?.(); } catch (_) {}
-}
-
-export function toggleInbox(anchor) {
-  if (isInboxOpen()) { closeInbox(); return; }
-  openInbox(anchor);
-}
-
-/** The inbox opened / closed: own toasts turn seen (their missed marks last while it is open). */
-export function inboxShown(open) {
-  try { if (open) inboxOpened(); else inboxClosed(); } catch (_) {}
-}
-
-/** Notifications section + "Your recent actions" fold into `body`; `wasOpen` keeps the fold's state. */
-export function renderNotes(body, { close, wasOpen } = {}) {
-  const box = renderFeed(body, { close });
+export function renderNotes() {
+  if (!_host) return;
+  const scroll = _host.scrollTop;
+  const wasOpen = _host.querySelector('.toast-bell-fold')?.open;
+  const row = _host.contains(document.activeElement) ? document.activeElement.closest('.inbox-note')?.dataset.id : null;
+  _host.textContent = '';
+  const box = renderFeed(_host, { close: leaveInbox });
   const fold = actionsFold({ feedRows: box?.querySelectorAll?.('.inbox-note').length || 0, open: wasOpen });
-  if (fold) body.appendChild(fold);
-  return box;
+  if (fold) _host.appendChild(fold);
+  _host.scrollTop = scroll;
+  if (row) _host.querySelector(`.inbox-note[data-id="${CSS.escape(row)}"] .needs-you-item`)?.focus({ preventScroll: true });
 }
 
 registerInboxChrome({
-  open: (anchor) => openInbox(anchor, 'notes'),
-  shown: isInboxOpen,
-  rerender: () => globalThis.needsYou?.rerender?.(),
+  open: () => openInbox('notes'),
+  shown: () => !!_host,
+  rerender: renderNotes,
 });

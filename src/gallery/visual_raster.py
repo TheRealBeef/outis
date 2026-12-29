@@ -1,7 +1,7 @@
 """SVG visual-tool animations as an animated WebP, rendered once from the visual spec and cached per file
 version. One render feeds video renders / inspect_media (video.sources.svg_raster), scene pictures
 (gallery.visual_sources) and ``/api/visuals/{id}/export?fmt=webp`` (phones: Coil has no SVG decoder). Never
-a request's grid tile: those use the saved file's poster (src/vault/svg_posters.py)."""
+a request's grid tile: those use the saved file's poster (src/gallery/svg_posters.py)."""
 from __future__ import annotations
 
 import hashlib

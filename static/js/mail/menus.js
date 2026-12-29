@@ -577,7 +577,7 @@ export function _showCardMenu(em, anchor) {
     }
     const item = document.createElement('div');
     item.className = 'dropdown-item-compact' + (a.danger ? ' dropdown-item-danger' : '');
-    const arrow = a.submenu ? '<span style="margin-left:auto;opacity:0.5;">›</span>' : '';
+    const arrow = a.submenu ? '<span style="margin-left:auto;opacity:max(0.5, var(--dim-min));">›</span>' : '';
     item.innerHTML = _icon(a.icon) + `<span>${a.label}</span>${arrow}`;
     item.addEventListener('click', (e) => {
       e.stopPropagation();
@@ -655,7 +655,7 @@ export function _showBulkActionsMenu(anchor) {
   for (const a of items) {
     const it = document.createElement('div');
     it.className = 'dropdown-item-compact' + (a.danger ? ' dropdown-item-danger' : '');
-    it.innerHTML = `<span class="dropdown-icon">${a.icon}</span><span>${a.label}</span>${a.submenu ? '<span style="margin-left:auto;opacity:0.5;">›</span>' : ''}`;
+    it.innerHTML = `<span class="dropdown-icon">${a.icon}</span><span>${a.label}</span>${a.submenu ? '<span style="margin-left:auto;opacity:max(0.5, var(--dim-min));">›</span>' : ''}`;
     it.addEventListener('click', (e) => { e.stopPropagation(); if (!a.submenu) close(); a.action(); });
     dropdown.appendChild(it);
   }

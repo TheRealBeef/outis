@@ -1,0 +1,1099 @@
+{
+ "name": "Aerial tramway",
+ "kind": "vehicle",
+ "colours": {
+  "body": "#e8443a",
+  "band": "#fff3dc",
+  "window": "#bfe3ff",
+  "door": "#fff3dc",
+  "metal": "#b8c4d2",
+  "rope": "#9aa3ad",
+  "dark": "#4a4f5a",
+  "tyre": "#6b7380",
+  "hub": "#d5dce4",
+  "lamp": "#ffd23f",
+  "line": "#8f231c"
+ },
+ "parts": [
+  {
+   "id": "cable",
+   "joint": [
+    0.0,
+    -180.0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -120,
+       -183.5
+      ],
+      [
+       120,
+       -183.5
+      ],
+      [
+       120,
+       -176.5
+      ],
+      [
+       -120,
+       -176.5
+      ]
+     ],
+     "fill": "$rope",
+     "smooth": false
+    }
+   ],
+   "parent": "body",
+   "z": -2,
+   "still": "place",
+   "swaps": {
+    "none": {
+     "shapes": []
+    }
+   }
+  },
+  {
+   "id": "body",
+   "joint": [
+    0.0,
+    -158.0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -40.0,
+       -203.5
+      ],
+      [
+       -39.5,
+       -205.0
+      ],
+      [
+       -38.0,
+       -205.5
+      ],
+      [
+       38.0,
+       -205.5
+      ],
+      [
+       39.5,
+       -205.0
+      ],
+      [
+       40.0,
+       -203.5
+      ],
+      [
+       40.0,
+       -193.5
+      ],
+      [
+       39.73,
+       -191.58
+      ],
+      [
+       38.93,
+       -189.81
+      ],
+      [
+       13.07,
+       -148.69
+      ],
+      [
+       11.77,
+       -147.42
+      ],
+      [
+       10.0,
+       -147.0
+      ],
+      [
+       -10.0,
+       -147.0
+      ],
+      [
+       -11.77,
+       -147.42
+      ],
+      [
+       -13.07,
+       -148.69
+      ],
+      [
+       -38.93,
+       -189.81
+      ],
+      [
+       -39.73,
+       -191.58
+      ],
+      [
+       -40.0,
+       -193.5
+      ]
+     ],
+     "fill": "$metal",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -5,
+       -163
+      ],
+      [
+       5,
+       -163
+      ],
+      [
+       5,
+       -153
+      ],
+      [
+       -5,
+       -153
+      ]
+     ],
+     "fill": "$dark",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "std": "body",
+   "z": 3,
+   "swaps": {
+    "none": {
+     "shapes": []
+    }
+   }
+  },
+  {
+   "id": "wheel_1",
+   "joint": [
+    -30,
+    -198.5
+   ],
+   "shapes": [
+    {
+     "shape": "circle",
+     "cx": -30,
+     "cy": -198.5,
+     "r": 15,
+     "fill": "$tyre"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -37,
+       -205.5
+      ],
+      [
+       -23,
+       -205.5
+      ],
+      [
+       -23,
+       -191.5
+      ],
+      [
+       -37,
+       -191.5
+      ]
+     ],
+     "fill": "$hub",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "std": "wheel_1",
+   "z": 4,
+   "swaps": {
+    "none": {
+     "shapes": []
+    }
+   }
+  },
+  {
+   "id": "wheel_2",
+   "joint": [
+    30,
+    -198.5
+   ],
+   "shapes": [
+    {
+     "shape": "circle",
+     "cx": 30,
+     "cy": -198.5,
+     "r": 15,
+     "fill": "$tyre"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       23,
+       -205.5
+      ],
+      [
+       37,
+       -205.5
+      ],
+      [
+       37,
+       -191.5
+      ],
+      [
+       23,
+       -191.5
+      ]
+     ],
+     "fill": "$hub",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "std": "wheel_2",
+   "z": 4,
+   "swaps": {
+    "none": {
+     "shapes": []
+    }
+   }
+  },
+  {
+   "id": "prop",
+   "joint": [
+    0.0,
+    -158.0
+   ],
+   "shapes": [],
+   "parent": "body",
+   "std": "prop",
+   "z": 1
+  },
+  {
+   "id": "hanger",
+   "joint": [
+    0.0,
+    -158.0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -7,
+       -163
+      ],
+      [
+       7,
+       -163
+      ],
+      [
+       9,
+       -108
+      ],
+      [
+       36,
+       -88
+      ],
+      [
+       -36,
+       -88
+      ],
+      [
+       -9,
+       -108
+      ]
+     ],
+     "fill": "$metal",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       1,
+       -150
+      ],
+      [
+       6,
+       -150
+      ],
+      [
+       8,
+       -108
+      ],
+      [
+       34,
+       -89
+      ],
+      [
+       1,
+       -89
+      ]
+     ],
+     "fill": "$metal.shade",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "prop",
+   "z": 0,
+   "swaps": {
+    "none": {
+     "shapes": []
+    }
+   }
+  },
+  {
+   "id": "cabin",
+   "joint": [
+    0.0,
+    0.0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -74.02,
+       -91.78
+      ],
+      [
+       -71.75,
+       -93.45
+      ],
+      [
+       -69.0,
+       -94.0
+      ],
+      [
+       69.0,
+       -94.0
+      ],
+      [
+       71.75,
+       -93.45
+      ],
+      [
+       74.02,
+       -91.78
+      ],
+      [
+       79.98,
+       -85.22
+      ],
+      [
+       81.56,
+       -82.81
+      ],
+      [
+       82.25,
+       -80.01
+      ],
+      [
+       85.75,
+       -38.99
+      ],
+      [
+       85.66,
+       -36.05
+      ],
+      [
+       84.91,
+       -33.2
+      ],
+      [
+       73.09,
+       -2.8
+      ],
+      [
+       71.52,
+       -0.7
+      ],
+      [
+       69.0,
+       0.0
+      ],
+      [
+       -69.0,
+       0.0
+      ],
+      [
+       -71.52,
+       -0.7
+      ],
+      [
+       -73.09,
+       -2.8
+      ],
+      [
+       -84.91,
+       -33.2
+      ],
+      [
+       -85.66,
+       -36.05
+      ],
+      [
+       -85.75,
+       -38.99
+      ],
+      [
+       -82.25,
+       -80.01
+      ],
+      [
+       -81.56,
+       -82.81
+      ],
+      [
+       -79.98,
+       -85.22
+      ]
+     ],
+     "fill": "$body",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       84.69,
+       -51.39
+      ],
+      [
+       85.75,
+       -38.99
+      ],
+      [
+       85.66,
+       -36.05
+      ],
+      [
+       84.91,
+       -33.2
+      ],
+      [
+       73.09,
+       -2.8
+      ],
+      [
+       71.52,
+       -0.7
+      ],
+      [
+       69.0,
+       0.0
+      ],
+      [
+       -25.8,
+       0.0
+      ]
+     ],
+     "fill": "$body.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -74.02,
+       -91.78
+      ],
+      [
+       -71.75,
+       -93.45
+      ],
+      [
+       -69.0,
+       -94.0
+      ],
+      [
+       69.0,
+       -94.0
+      ],
+      [
+       71.75,
+       -93.45
+      ],
+      [
+       74.02,
+       -91.78
+      ],
+      [
+       79.98,
+       -85.22
+      ],
+      [
+       81.56,
+       -82.81
+      ],
+      [
+       81.76,
+       -82.0
+      ],
+      [
+       -81.76,
+       -82.0
+      ],
+      [
+       -81.56,
+       -82.81
+      ],
+      [
+       -79.98,
+       -85.22
+      ]
+     ],
+     "fill": "$metal",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       84.44,
+       -32.0
+      ],
+      [
+       80.56,
+       -22.0
+      ],
+      [
+       -80.56,
+       -22.0
+      ],
+      [
+       -84.44,
+       -32.0
+      ]
+     ],
+     "fill": "$band",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -16.0,
+     "y": -77,
+     "w": 32,
+     "h": 69,
+     "r": 1,
+     "fill": "$dark",
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       63,
+       -17
+      ],
+      [
+       74,
+       -17
+      ],
+      [
+       74,
+       -8
+      ],
+      [
+       63,
+       -8
+      ]
+     ],
+     "fill": "$lamp",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "prop",
+   "z": 1,
+   "swaps": {
+    "none": {
+     "shapes": []
+    }
+   }
+  },
+  {
+   "id": "windows",
+   "joint": [
+    0.0,
+    -40.0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -23.0,
+       -74
+      ],
+      [
+       -73,
+       -74
+      ],
+      [
+       -76,
+       -40
+      ],
+      [
+       -23.0,
+       -40
+      ]
+     ],
+     "fill": "$window",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       23.0,
+       -74
+      ],
+      [
+       73,
+       -74
+      ],
+      [
+       76,
+       -40
+      ],
+      [
+       23.0,
+       -40
+      ]
+     ],
+     "fill": "$window",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "prop",
+   "z": 2,
+   "swaps": {
+    "on": {
+     "shapes": [
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -23.0,
+         -74
+        ],
+        [
+         -73,
+         -74
+        ],
+        [
+         -76,
+         -40
+        ],
+        [
+         -23.0,
+         -40
+        ]
+       ],
+       "fill": "$lamp",
+       "smooth": false,
+       "stroke": "none"
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         23.0,
+         -74
+        ],
+        [
+         73,
+         -74
+        ],
+        [
+         76,
+         -40
+        ],
+        [
+         23.0,
+         -40
+        ]
+       ],
+       "fill": "$lamp",
+       "smooth": false,
+       "stroke": "none"
+      }
+     ]
+    },
+    "none": {
+     "shapes": []
+    }
+   }
+  },
+  {
+   "id": "door",
+   "joint": [
+    0.0,
+    -74.0
+   ],
+   "shapes": [
+    {
+     "shape": "rect",
+     "x": -16.0,
+     "y": -77,
+     "w": 32,
+     "h": 69,
+     "r": 1,
+     "fill": "$door",
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -10.0,
+       -71
+      ],
+      [
+       10.0,
+       -71
+      ],
+      [
+       10.0,
+       -39
+      ],
+      [
+       -10.0,
+       -39
+      ]
+     ],
+     "fill": "$window",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "prop",
+   "std": "door",
+   "z": 3,
+   "swaps": {
+    "on": {
+     "shapes": [
+      {
+       "shape": "rect",
+       "x": -16.0,
+       "y": -77,
+       "w": 32,
+       "h": 69,
+       "r": 1,
+       "fill": "$door",
+       "stroke": "none"
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -10.0,
+         -71
+        ],
+        [
+         10.0,
+         -71
+        ],
+        [
+         10.0,
+         -39
+        ],
+        [
+         -10.0,
+         -39
+        ]
+       ],
+       "fill": "$lamp",
+       "smooth": false,
+       "stroke": "none"
+      }
+     ]
+    },
+    "none": {
+     "shapes": []
+    }
+   }
+  },
+  {
+   "id": "deck",
+   "joint": [
+    0.0,
+    -8.0
+   ],
+   "shapes": [],
+   "parent": "prop",
+   "z": 2
+  },
+  {
+   "id": "glow",
+   "joint": [
+    69,
+    -16.7
+   ],
+   "shapes": [],
+   "parent": "prop",
+   "z": 4,
+   "swaps": {
+    "on": {
+     "shapes": [
+      {
+       "shape": "circle",
+       "cx": 69,
+       "cy": -16.7,
+       "r": 20.4,
+       "fill": "#ffcf3a",
+       "opacity": 0.12,
+       "stroke": "none"
+      },
+      {
+       "shape": "circle",
+       "cx": 69,
+       "cy": -16.7,
+       "r": 16.8,
+       "fill": "#ffcf3a",
+       "opacity": 0.18,
+       "stroke": "none"
+      },
+      {
+       "shape": "circle",
+       "cx": 69,
+       "cy": -16.7,
+       "r": 13.8,
+       "fill": "#ffcf3a",
+       "opacity": 0.26,
+       "stroke": "none"
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "units": 2,
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "simple",
+  "id": "aerial_tramway",
+  "name": "aerial tramway",
+  "emoji": "1F6A1",
+  "group": "travel_places",
+  "subgroup": "transport-air",
+  "tags": [
+   "aerial tramway",
+   "cable car",
+   "cableway",
+   "gondola",
+   "ropeway",
+   "ski lift",
+   "mountain",
+   "cabin",
+   "transport"
+  ],
+  "kind": "vehicle",
+  "template": "object_rigid",
+  "size_cm": {
+   "h": 680,
+   "w": 780
+  },
+  "drawn": "side",
+  "main": "body",
+  "tier": 2,
+  "aliases": [
+   "cable car",
+   "gondola lift",
+   "ropeway"
+  ],
+  "ground": [
+   0,
+   0
+  ]
+ },
+ "views": {
+  "side": {}
+ },
+ "states": {
+  "off": {
+   "body": {
+    "swap": "plain"
+   },
+   "wheel_1": {
+    "swap": "plain"
+   },
+   "wheel_2": {
+    "swap": "plain"
+   },
+   "cabin": {
+    "swap": "plain"
+   },
+   "hanger": {
+    "swap": "plain"
+   },
+   "windows": {
+    "swap": "plain"
+   },
+   "door": {
+    "swap": "plain",
+    "x": 0.0
+   },
+   "cable": {
+    "swap": "plain"
+   }
+  },
+  "on": {
+   "body": {
+    "swap": "plain"
+   },
+   "wheel_1": {
+    "swap": "plain"
+   },
+   "wheel_2": {
+    "swap": "plain"
+   },
+   "cabin": {
+    "swap": "plain"
+   },
+   "hanger": {
+    "swap": "plain"
+   },
+   "windows": {
+    "swap": "on"
+   },
+   "door": {
+    "swap": "on",
+    "x": 0.0
+   },
+   "cable": {
+    "swap": "plain"
+   },
+   "glow": {
+    "swap": "on"
+   }
+  },
+  "open": {
+   "body": {
+    "swap": "plain"
+   },
+   "wheel_1": {
+    "swap": "plain"
+   },
+   "wheel_2": {
+    "swap": "plain"
+   },
+   "cabin": {
+    "swap": "plain"
+   },
+   "hanger": {
+    "swap": "plain"
+   },
+   "windows": {
+    "swap": "plain"
+   },
+   "door": {
+    "swap": "plain",
+    "x": -0.327869
+   },
+   "cable": {
+    "swap": "plain"
+   }
+  },
+  "car": {
+   "body": {
+    "swap": "plain"
+   },
+   "wheel_1": {
+    "swap": "plain"
+   },
+   "wheel_2": {
+    "swap": "plain"
+   },
+   "cabin": {
+    "swap": "plain"
+   },
+   "hanger": {
+    "swap": "plain"
+   },
+   "windows": {
+    "swap": "plain"
+   },
+   "door": {
+    "swap": "plain",
+    "x": 0.0
+   },
+   "cable": {
+    "swap": "none"
+   }
+  },
+  "rope": {
+   "body": {
+    "swap": "none"
+   },
+   "wheel_1": {
+    "swap": "none"
+   },
+   "wheel_2": {
+    "swap": "none"
+   },
+   "cabin": {
+    "swap": "none"
+   },
+   "hanger": {
+    "swap": "none"
+   },
+   "windows": {
+    "swap": "none"
+   },
+   "door": {
+    "swap": "none",
+    "x": 0.0
+   },
+   "cable": {
+    "swap": "plain"
+   }
+  }
+ },
+ "variants": {
+  "colour": {
+   "blue": {
+    "colours": {
+     "body": "#3d8bff",
+     "line": "#25549a"
+    }
+   },
+   "yellow": {
+    "colours": {
+     "body": "#ffd23f",
+     "line": "#8c6512"
+    }
+   },
+   "green": {
+    "colours": {
+     "body": "#5cc46a",
+     "line": "#2f7a3a"
+    }
+   }
+  }
+ },
+ "description": "Simple aerial tramway (cable car): a crisp red cut-card cabin with square windows, a straight shade cut and a tapered arm; side view facing right, hanging from a roller carriage on a length of level rope. States off / on (windows lit, lamp glowing) / open (door slid back) / car (cabin and carriage, no rope) / rope (the rope alone); colour variants blue, yellow, green. sway swings the cabin about its pin, drive turns the rollers; part deck = the cabin floor in the doorway. The rope travels with a driving cabin, so for a cabin gliding along a still rope use copies at one size and ground line: state rope copies end to end across the frame (still), and in front of them one in state car that drives."
+}

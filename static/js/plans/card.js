@@ -1,5 +1,4 @@
 import { notesBlock, planNotesBlock, notesByStep, noteIcon, NOTE_LABEL, changeChip, turnTitle, verifyBlock } from './notes.js';
-import { workerWord } from '../projects/words.js';
 import { apiJson } from '../ui/boot/http.js';
 import { el, btn } from '../ui/widgets/dom.js';
 import { iconEl, CONCEPT } from '../ui/widgets/icons.js';
@@ -74,10 +73,9 @@ export function stepList(p, { changes = null } = {}) {
     }
     (s.tools || []).forEach(t => body.appendChild(el('span', 'plan-card-tool', t)));
     if (s.delegate) {
-      const state = s.helper?.state || '';
-      const h = el('span', 'plan-card-tool plan-step-helper' + (state ? ' plan-step-helper-' + state : ''),
-        state ? `helper · ${state}` : 'helper');
-      h.title = state ? `Run by a helper (${state})` : 'Runs as a helper (a background sub-agent)';
+      const h = el('span');
+      h.dataset.helper = s.helper?.id || '';
+      _setHelper(h, _run?.states.get(h.dataset.helper) || s.helper?.state || '');
       body.appendChild(h);
     }
     [...new Set(byStep[i + 1] || [])].forEach((k) => {
@@ -89,70 +87,9 @@ export function stepList(p, { changes = null } = {}) {
       body.appendChild(mark);
     });
     if (ops[String(i)]) body.appendChild(changeChip(ops[String(i)]));
-    (s.workers || []).forEach((w) => {
-      const btn = el('button', 'plan-card-tool plan-step-helper plan-step-worker' + (w.status ? ' plan-step-helper-' + w.status : ''),
-        `${w.slot ? w.slot + ' ' : ''}${w.label} ${w.name || ''}`.trim() + `${w.status ? ' · ' + workerWord(w.status) : ''}${w.covers ? ' · covers ' + w.covers : ''}`);
-      btn.type = 'button';
-      btn.title = 'Open the worker chat';
-      btn.addEventListener('click', () => { try { window.sessionModule?.selectSession?.(w.session_id); } catch (_) {} });
-      body.appendChild(btn);
-      if (w.subplan) body.appendChild(subPlanEl(w.subplan, { expanded: true, prefix: w.slot || String(i + 1) }));
-    });
-    (s.pointers || []).forEach((p) => body.appendChild(el('span', 'plan-note-meta plan-step-pointer', `↳ ${p.label}, shown under ${p.under}`)));
     list.appendChild(li);
   });
-  if ((p.other || []).length) {
-    const li = list.appendChild(el('li', 'plan-card-step plan-other-work'));
-    const body = li.appendChild(el('div', 'plan-step-body'));
-    body.appendChild(el('span', 'plan-card-text', 'Other work'));
-    p.other.forEach((w) => {
-      const why = w.removed ? 'step removed' : (w.reason || '');
-      const btn = body.appendChild(el('button', 'plan-card-tool plan-step-helper plan-step-worker' + (w.status ? ' plan-step-helper-' + w.status : ''),
-        `${w.label} ${w.name || ''}`.trim() + `${w.status ? ' · ' + workerWord(w.status) : ''}${why ? ' · ' + why : ''}`));
-      btn.type = 'button';
-      btn.title = 'Open the worker chat';
-      btn.addEventListener('click', () => { try { window.sessionModule?.selectSession?.(w.session_id); } catch (_) {} });
-      if (w.subplan) body.appendChild(subPlanEl(w.subplan, { expanded: true, prefix: w.label }));
-    });
-  }
   return list;
-}
-
-const _subOpen = new Set();
-const _subShut = new Set();
-
-/** A chat's own plan, read-only ticks. Under a lead step: `expanded` (numbered `prefix`.1, .2 …, no fold); else a
- * fold ("Checklist · 2/3 done"), `open` unfolds it until folded by hand. */
-export function subPlanEl(sub, { expanded = false, prefix = '', open = false } = {}) {
-  const box = el(expanded ? 'div' : 'details', 'plan-subplan' + (expanded ? ' plan-subplan-open' : ''));
-  box.dataset.planId = sub.id || '';
-  if (!expanded) {
-    if (_subOpen.has(sub.id) || (open && !_subShut.has(sub.id))) box.open = true;
-    box.addEventListener('toggle', () => {
-      if (box.open) { _subOpen.add(sub.id); _subShut.delete(sub.id); } else { _subOpen.delete(sub.id); _subShut.add(sub.id); }
-    });
-    const kind = sub.kind === 'checklist' ? 'Checklist' : 'Plan';
-    box.appendChild(el('summary', 'plan-subplan-head',
-      `${kind}${sub.title && sub.title !== kind ? ': ' + sub.title : ''} · ${sub.done || 0}/${sub.total || 0} done`));
-  }
-  const ol = box.appendChild(el('ol', 'plan-card-steps plan-subplan-steps'));
-  (sub.steps || []).forEach((x, j) => {
-    const li = ol.appendChild(el('li', 'plan-card-step' + (x.done ? ' plan-card-step-done' : '')
-      + (x.state === 'current' ? ' plan-card-step-current' : '')));
-    li.dataset.state = x.state || '';
-    const row = li.appendChild(el('div', 'plan-step-row'));
-    row.dataset.no = prefix ? `${prefix}.${j + 1}` : `${j + 1}.`;
-    const check = row.appendChild(el('span', 'plan-card-check'));
-    check.setAttribute('role', 'img');
-    check.setAttribute('aria-label', x.done ? 'Done' : 'Not done');
-    if (x.done) {
-      check.appendChild(iconEl('check', { size: 9, stroke: 3 }));
-    }
-    const body = row.appendChild(el('div', 'plan-step-body'));
-    body.appendChild(el('span', 'plan-card-text', x.text));
-    if (x.result) body.appendChild(el('div', 'plan-subplan-result', x.result));
-  });
-  return box;
 }
 
 function _bullets(title, items) {
@@ -274,7 +211,7 @@ export function planEditor(p, onDone) {
 
 function _personaRow(card, p, editable) {
   const chooser = window.personaChooser;
-  if (!chooser?.planPersonas || chooser.autoSwitch() === 'off') return null;
+  if (p.brief || !chooser?.planPersonas || chooser.autoSwitch() === 'off') return null;
   const chosen = p.persona ? (chooser.find(p.persona.id) || { name: p.persona.name, icon: 'user' }) : null;
   const choices = chooser.planPersonas();
   if (!chosen && !(editable && choices.length)) return null;
@@ -315,6 +252,15 @@ async function _approve(card, p) {
   if (!sid) { _showError(card, 'Open the chat this plan belongs to first.'); return; }
   card.querySelectorAll('button').forEach(b => { b.disabled = true; });
   try {
+    if (p.brief) {
+      const { projectOfChat } = await import('../projects/index.js');
+      const pid = projectOfChat(sid)?.id;
+      if (pid) {
+        await apiJson(`/api/projects/${encodeURIComponent(pid)}/review/run/start`, { method: 'POST', body: {}, fallback: 'Not started' });
+        refreshPlanCard(card);
+        return;
+      }
+    }
     const res = await plansApi.approve(p.id, sid);
     announcePlan(res.plan);
     if (res.persona_event) window.personaChooser?.onPersonaEvent?.(res.persona_event);
@@ -323,15 +269,24 @@ async function _approve(card, p) {
     _showError(card, e.message);
     return;
   }
-  try { if (window.__outisGetPlanState?.() === 'plan') window.__outisSetPlanState?.('auto'); } catch (_) { /* toggle not loaded */ }
+  window.chatType?.open?.(sid);
   try { window.__outisSetChatMode?.('agent'); } catch (_) { /* toggle not loaded */ }
   window.chatModule?.sendKeepingDraft?.(`Carry out the approved plan "${p.title}".`);
+}
+
+/** The whole proposal stands on its project's Work tab. */
+async function _seeProposal(card) {
+  const { projectOfChat, openProject } = await import('../projects/index.js');
+  const project = projectOfChat(_sid());
+  if (project) openProject(project.id, 'work');
+  else _showError(card, 'This chat is in no project.');
 }
 
 export async function dropPlan(p, card) {
   try {
     const res = await plansApi.drop(p.id);
     announcePlan(res.plan);
+    if (res.goal_paused) window.uiModule?.showToast?.('Plan dropped: the goal waits for you. Write what to change, or press Continue');
   } catch (e) {
     if (card) _showError(card, e.message);
     else window.uiModule?.showToast?.(e.message);
@@ -345,12 +300,38 @@ function _chatBusy() {
 function _runNoteText(p) {
   const steps = p.steps || [];
   const done = steps.filter(s => s.done).length;
-  const tally = `${done} of ${steps.length} steps done.`;
+  const tally = `${done} of ${steps.length} step${steps.length === 1 ? '' : 's'} done.`;
   if (_chatBusy()) return `Running: ${tally}`;
+  if (_run?.paused) return `Paused: ${tally}`;
+  if (_run?.working) return `Running, by its helpers: ${tally}`;
+  if (_run?.goal) return `${_run.goal}: ${tally}`;
   return done ? `Paused after step ${done}: ${tally}` : `Not started: ${tally}`;
 }
 
+// a goal carries the plan on between its turns
+const _goalWord = (s) => (s.goal?.status !== 'active' ? '' : s.goal.wait ? 'Waiting for you' : 'Running');
+
+let _run = null;
+window.addEventListener('outis:autonomy', ({ detail: s }) => {
+  const live = (s?.helpers || []).filter(h => ['queued', 'running', 'waiting'].includes(h.status));
+  _run = s ? { paused: !!s.paused, working: live.length > 0, goal: _goalWord(s), states: new Map((s.helpers || []).map(h => [h.id, h.status])) } : null;
+  _refreshRunNotes();
+});
+
+const HELPER_WORD = { interrupted: 'paused', waiting: 'waiting for you' };
+
+function _setHelper(h, state) {
+  const word = HELPER_WORD[state] || state;
+  h.className = 'plan-card-tool plan-step-helper' + (state ? ' plan-step-helper-' + state : '');
+  h.textContent = state ? `helper · ${word}` : 'helper';
+  h.title = state ? `Run by a helper (${word})` : 'Runs as a helper (a background sub-agent)';
+}
+
 function _refreshRunNotes() {
+  document.querySelectorAll('.plan-step-helper[data-helper]').forEach((h) => {
+    const state = _run?.states.get(h.dataset.helper);
+    if (state) _setHelper(h, state);
+  });
   document.querySelectorAll('.plan-card[data-status="approved"] .plan-card-run-text').forEach((el) => {
     const card = el.closest('.plan-card');
     if (card && card._plan) el.textContent = _runNoteText(card._plan);
@@ -396,7 +377,7 @@ function _fill(card, p, confirmed = false) {
       'Approved by auto-review' + (review.reason && review.reason !== 'ok' ? ': ' + review.reason : '.')));
   } else if (review && review.action === 'held' && status === 'proposed') {
     card.appendChild(el('div', 'draft-card-note plan-card-review plan-card-review-held',
-      'Auto-review held this plan for you: ' + (review.reason || 'it needs your OK.')));
+      'Auto-review held this plan for you: ' + (review.reason || 'it needs your approval.')));
   }
   if (status === 'verifying') card.appendChild(el('div', 'draft-card-note plan-card-verify', 'All steps ticked; checking that the goal was met.'));
   const verify = verifyBlock(p);
@@ -418,9 +399,10 @@ function _fill(card, p, confirmed = false) {
       card.replaceChildren(head, form);
     };
     if (status === 'proposed') {
-      const approve = btn('Approve and run', 'memory-toolbar-btn draft-card-btn draft-card-save', () => _approve(card, p), { span: true, attrs: { 'data-plan-action': 'approve' } });
+      const approve = btn(p.brief ? 'Start' : 'Approve and run', 'memory-toolbar-btn draft-card-btn draft-card-save', () => _approve(card, p), { span: true, attrs: { 'data-plan-action': 'approve' } });
       actions.appendChild(approve);
       if (_sid()) bindWork(approve, { sessionId: _sid() });
+      if (p.brief) actions.appendChild(btn('See the proposal', 'memory-toolbar-btn draft-card-btn', () => _seeProposal(card), { span: true }));
       actions.appendChild(btn('Edit', 'memory-toolbar-btn draft-card-btn', edit, { span: true }));
       actions.appendChild(btn('Drop', 'memory-toolbar-btn draft-card-btn', () => dropPlan(p, card), { span: true, attrs: { 'data-plan-action': 'drop' } }));
     } else if (status === 'approved') {
@@ -449,6 +431,16 @@ export async function refreshPlanCard(card) {
       _showError(card, 'This plan no longer exists.');
     }
   }
+}
+
+/** Cards of the open chat whose plan changed elsewhere (another device, Undo of the switch). */
+export function refreshShown() {
+  document.querySelectorAll('#chat-history .plan-card').forEach(async (card) => {
+    if (!card.dataset.planId || ['done', 'gone'].includes(card.dataset.status) || card.querySelector('.plan-edit')) return;
+    const p = await plansApi.get(card.dataset.planId).catch(() => null);
+    if (!p || !card.isConnected || card.querySelector('.plan-edit') || JSON.stringify(p) === JSON.stringify(card._plan)) return;
+    updatePlanCard(p);
+  });
 }
 
 function _existing(root, id) {

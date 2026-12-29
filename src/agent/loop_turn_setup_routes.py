@@ -14,7 +14,7 @@ from src.agent.loop_common import (
     _small_local_context,
 )
 from src.agent.loop_context import (
-    _add_turn_note, _append_agent_directive, _strip_agent_injected_messages, _tui_local_network_directive,
+    _add_turn_note, _append_agent_directive, continued_turn, _strip_agent_injected_messages, _tui_local_network_directive,
     _tui_local_workspace_directive, _tui_read_only_inspection_directive, _tui_runtime_directive,
 )
 from src.agent.loop_evidence_requests import (
@@ -23,8 +23,8 @@ from src.agent.loop_evidence_requests import (
     _requested_post_edit_verification, _visual_text_extraction_requested,
 )
 from src.agent.loop_plan import (
-    build_active_plan_note, LONG_OUTPUT_DIRECTIVE, long_output_to_page, PLAN_CARDS_DIRECTIVES,
-    PLAN_MODE_DIRECTIVE,
+    build_active_plan_note, has_steps_to_do, LONG_OUTPUT_DIRECTIVE, long_output_to_page, PLAN_CARDS_DIRECTIVES,
+    ASK_DIRECTIVE, PLAN_MODE_DIRECTIVE, plan_note_pieces,
 )
 from src.agent.loop_prompt import _build_system_prompt
 from src.agent.loop_prompt_text import (
@@ -367,13 +367,14 @@ def setup_request_state_closure(st):
             if st._tui_local_network_turn:
                 _append_agent_directive(route_messages, _tui_local_network_directive())
         if st.plan_mode and not st.guide_only:
-            _append_agent_directive(route_messages, PLAN_MODE_DIRECTIVE)
+            _add_turn_note(route_messages, ASK_DIRECTIVE if st.run_security.ask_only else PLAN_MODE_DIRECTIVE)
         elif st.approved_plan and st.approved_plan.strip() and not st.guide_only:
-            _add_turn_note(route_messages, build_active_plan_note(st.approved_plan))
-        elif (st._interactive_chat_turn and "propose_plan" not in st.disabled_tools
-              and st._plan_cards_key):
+            _add_turn_note(route_messages, build_active_plan_note(st.approved_plan, st._pinned_plan),
+                           once=plan_note_pieces() if continued_turn(route_messages) else ())
+        if (not st.plan_mode and not st.guide_only and st._plan_cards_key and st._interactive_chat_turn
+                and "propose_plan" not in st.disabled_tools and not has_steps_to_do(st)):
             _add_turn_note(route_messages, PLAN_CARDS_DIRECTIVES[st._plan_cards_key])
-        if st._interactive_chat_turn and not st.plan_mode and long_output_to_page():
+        if st._interactive_chat_turn and long_output_to_page():
             _append_agent_directive(route_messages, LONG_OUTPUT_DIRECTIVE)
         if st.guide_only:
             _append_agent_directive(route_messages, GUIDE_ONLY_DIRECTIVE)
@@ -560,6 +561,7 @@ async def setup_history_and_counters(st):
     st._artifact_body_handoff_attempts = 0
     st._malformed_write_body_handoff_attempts = 0
     st._unoffered_call_feedback_count = 0
+    st._unoffered_asked = []
     st._artifact_observation_rounds = 0
     st._artifact_source_recovery_cycles = 0
     st._artifact_no_action_rounds = 0
@@ -766,6 +768,8 @@ def setup_round_flags(st):
 
     def _filter_route_tool_schemas(schemas):
         _model_contract = bool(st.turn_contract is not None and st.turn_contract.selection_mode == "model")
+        if st.turn_contract is not None and st.turn_contract.pinned:
+            return list(schemas or ())
         _external = {s.get("function", {}).get("name") for s in st.normalized_external_tool_schemas or ()}
         return [schema for schema in schemas or ()
                 if schema.get("function", {}).get("name", schema.get("name")) not in st._caller_hard_denials
@@ -820,7 +824,7 @@ def setup_round_flags(st):
             contract_schemas = [
                 schema for schema in st.turn_contract.array_schemas()
                 if (schema.get("function", {}).get("name") or schema.get("name"))
-                not in _schema_denials
+                not in _schema_denials or st.turn_contract.pinned
             ]
             return st._filter_route_tool_schemas(_apply_tool_surface_to_schemas(contract_schemas, tool_surface))
         if route_state["is_api_model"]:

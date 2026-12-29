@@ -3,9 +3,11 @@ package dev.outis.app.feature.shell
 import dev.outis.app.core.ui.attempt
 import dev.outis.app.core.network.jsonElement
 import dev.outis.app.core.network.userText
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material3.MaterialTheme
@@ -24,7 +26,12 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
-import dev.outis.app.AppContainer
+import androidx.lifecycle.viewmodel.compose.viewModel
+import dev.outis.app.feature.messages.MessageDeleteDialog
+import dev.outis.app.feature.messages.MessageDetailPane
+import dev.outis.app.feature.messages.MessageList
+import dev.outis.app.feature.messages.MessagesUnread
+import dev.outis.app.feature.messages.MessagesViewModel
 import dev.outis.app.core.network.OutisJson
 import dev.outis.app.core.platform.DeepLink
 import dev.outis.app.core.platform.FeedItem
@@ -95,27 +102,33 @@ object FeedRows {
     }
 }
 
-/** Tab labels: the inbox (Needs you over Notifications, as the web's) and "Your recent actions" (the web folds it
- *  under its Notifications). */
-internal val NOTIFY_TABS = listOf("Inbox", "Your recent actions")
-
-/** The one inbox: Needs you on top (`GET /api/needs-you`: decisions and unread failures, InboxLogic; tap opens,
- * alerts Dismiss with Undo), then the in-app notifications list: the server feed (`GET
- * /api/notifications/feed?limit=`, newest first; tap opens and marks read through `POST
+/** The Inbox (feature key `messages`), as the web's window: tabs Needs you (`GET /api/needs-you`: decisions and unread
+ * failures, InboxLogic; tap opens, alerts Dismiss with Undo) | Messages (MessageList) | Notifications (the server feed
+ * `GET /api/notifications/feed?limit=`, newest first; tap opens and marks read through `POST
  * /api/notifications/feed/read`; Mark all read offers Undo through `/feed/unread` with the returned ids,
- * src/notify/routes/notifications.py) and the toast history of this app run (the web's bell,
- * static/js/ui/widgets/toastCenter.js). Phone notification setup is one tap away. */
+ * src/notify/routes/notifications.py) with this app run's toasts under it. `ctx.arg` = a message id, or InboxLogic.ARG_MESSAGES. */
 @Composable
-fun NotificationsCenter(container: AppContainer, onBack: () -> Unit, onOpen: (DeepLink) -> Unit, onPhoneSetup: () -> Unit) {
-    var tab by rememberSaveable { mutableIntStateOf(0) }
+fun InboxScreen(ctx: FeatureContext) {
+    val container = ctx.container
+    val messagesVm: MessagesViewModel = viewModel { MessagesViewModel(container) }
+    val messages by messagesVm.state.collectAsState()
+    val unreadMessages by MessagesUnread.count.collectAsState()
+    var tab by rememberSaveable { mutableIntStateOf(InboxLogic.firstTab(ctx.arg)) }
+    var argHandled by rememberSaveable { mutableStateOf(false) }
+    val onOpen: (DeepLink) -> Unit = { link ->
+        when (link) {
+            is DeepLink.Chat -> ctx.openChat(link.sessionId)
+            is DeepLink.Feature -> ctx.openFeature(link.key, link.arg)
+        }
+    }
     val scope = rememberCoroutineScope()
     val toasts by ToastLog.entries.collectAsState()
     val known = remember { Features.all.map { it.key }.toSet() }
-    LaunchedEffect(Unit) { ToastLog.markSeen() }
+    LaunchedEffect(tab) { if (tab == InboxLogic.TAB_NOTES) ToastLog.markSeen() }
     val feed = dev.outis.app.core.ui.components.rememberLoad(errorText = { it.userText("Could not load notifications") }) {
         FeedRows.parse(container.api.get("/api/notifications/feed", mapOf("limit" to 100)).jsonElement())
     }
-    val needs = dev.outis.app.core.ui.components.rememberLoad(errorText = { it.userText("Could not check what waits on you") }) {
+    val needs = dev.outis.app.core.ui.components.rememberLoad(errorText = { it.userText("Could not check what waits for you") }) {
         dev.outis.app.feature.today.NeedsYouMap.parse(OutisJson.parseToJsonElement(container.api.needsYouBody()))
     }
     val today = remember { dev.outis.app.feature.today.TodayApi(container.api) }
@@ -124,6 +137,12 @@ fun NotificationsCenter(container: AppContainer, onBack: () -> Unit, onOpen: (De
     val rows = feed.data
     val error = feed.error
     val snack = remember { SnackbarHostState() }
+    LaunchedEffect(Unit) {
+        val arg = InboxLogic.messageId(ctx.arg)
+        if (!argHandled && arg != null) { messagesVm.select(arg); argHandled = true }
+        messagesVm.notices.collect { snack.showSnackbar(it) }
+    }
+    dev.outis.app.core.platform.events.OnLive(*MessagesViewModel.AREAS) { messagesVm.onLive() }
     fun markRead(ids: List<Long>?, before: Long? = null, undo: Boolean = false) = scope.launch {
         val marked = attempt { FeedRows.markedIds(container.api.postJson("/api/notifications/feed/read", FeedRows.readBody(ids, before)).jsonElement()) }
         feed.reload()
@@ -153,6 +172,12 @@ fun NotificationsCenter(container: AppContainer, onBack: () -> Unit, onOpen: (De
         }
     }
 
+    fun runNeeds(action: dev.outis.app.feature.today.NeedsAction) = scope.launch {
+        val done = attempt { today.run(action) }
+        snack.toast(scope, done.exceptionOrNull()?.userText("Not done") ?: "Going on", long = false)
+        needs.reload()
+    }
+
     fun applyNeeds(src: dev.outis.app.feature.today.NeedsSource, it: dev.outis.app.feature.today.NeedsItem) = scope.launch {
         val done = attempt { today.apply(src.key, it.id) }
         needs.reload(); feed.reload()
@@ -164,102 +189,117 @@ fun NotificationsCenter(container: AppContainer, onBack: () -> Unit, onOpen: (De
         }
     }
 
+    if (messages.selectedId != null && tab == InboxLogic.TAB_MESSAGES) {
+        BackHandler { messagesVm.select(null) }
+        MessageDetailPane(messagesVm, ctx, messages, snack = snack, onBack = { messagesVm.select(null) })
+        MessageDeleteDialog(messagesVm, messages)
+        return
+    }
+
     Scaffold(
         topBar = {
-            OutisTopBar("Inbox", onBack = onBack, icon = ShellNotifyIcons.Bell) {
-                OutisIconButton(OutisIcons.Settings, contentDescription = "Phone notifications", onClick = onPhoneSetup)
-                OutisIconButton(OutisIcons.Refresh, contentDescription = "Refresh", onClick = { needs.reload(); feed.reload() })
+            OutisTopBar("Inbox", onBack = ctx.onBack, icon = ShellNotifyIcons.Bell) {
+                OutisIconButton(OutisIcons.Settings, contentDescription = "Phone notifications", onClick = ctx.openPhoneSetup)
+                OutisIconButton(OutisIcons.Refresh, contentDescription = "Refresh", onClick = { needs.reload(); feed.reload(); messagesVm.refresh(quiet = true) })
             }
         },
         snackbarHost = { OutisSnackbarHost(snack) },
         containerColor = MaterialTheme.colorScheme.background,
     ) { pad ->
-        LazyColumn(Modifier.fillMaxSize().padding(pad), contentPadding = PaddingValues(bottom = Space.xl)) {
-            item("tabs") {
-                UnderlineTabs(
-                    listOf(TabItem(NOTIFY_TABS[0], count = needs.data?.total?.takeIf { it > 0 }), TabItem(NOTIFY_TABS[1], count = toasts.size.takeIf { it > 0 })),
-                    tab, { tab = it },
-                )
-            }
-            if (tab == 0) {
-                val waiting = InboxLogic.needsRows(needs.data)
-                item("n-h") { SectionHeader("Needs you", count = needs.data?.total ?: 0) }
-                val needsError = needs.error
-                when {
-                    needs.data == null && needsError != null -> item("n-err") { ErrorState(needsError, onRetry = { needs.reload() }) }
-                    needs.data == null -> item("n-load") { LoadingState() }
-                    waiting.isEmpty() -> item("n-empty") {
-                        Text("Nothing is waiting on you.", style = MaterialTheme.typography.bodyMedium,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(horizontal = Space.gutter, vertical = Space.sm))
-                    }
-                    else -> cardItems(waiting, key = { (_, it) -> "n:" + it.key.ifBlank { it.id } }) { (src, it) ->
-                        Column {
-                            ListRow(
-                                it.title,
-                                subtitle = it.detail.takeIf(String::isNotBlank),
-                                meta = src.label,
-                                trailing = if (it.dismissable && !it.appliable) ({ LinkButton("Dismiss", onClick = { dismissNeeds(src, it) }) }) else null,
-                                onClick = { openNeeds(src, it) },
-                            )
-                            dev.outis.app.feature.today.NeedsChange(it, onApply = { applyNeeds(src, it) }, onDismiss = { dismissNeeds(src, it) })
+        val list = rows?.let(InboxLogic::notes)
+        val unread = list?.let(InboxLogic::unread) ?: 0
+        Column(Modifier.fillMaxSize().padding(pad)) {
+            UnderlineTabs(
+                listOf(
+                    TabItem("Needs you", count = needs.data?.total?.takeIf { it > 0 }),
+                    TabItem("Messages", count = unreadMessages.takeIf { it > 0 }),
+                    TabItem("Notifications", count = unread.takeIf { it > 0 }),
+                ),
+                tab, { tab = it },
+            )
+            when (tab) {
+                InboxLogic.TAB_MESSAGES -> MessageList(messagesVm, messages, Modifier.weight(1f))
+                InboxLogic.TAB_NEEDS -> LazyColumn(Modifier.fillMaxWidth().weight(1f), contentPadding = PaddingValues(bottom = Space.xl)) {
+                    val waiting = InboxLogic.needsRows(needs.data)
+                    val needsError = needs.error
+                    when {
+                        needs.data == null && needsError != null -> item("n-err") { ErrorState(needsError, onRetry = { needs.reload() }) }
+                        needs.data == null -> item("n-load") { LoadingState() }
+                        waiting.isEmpty() -> item("n-empty") {
+                            Text("Nothing is waiting for you.", style = MaterialTheme.typography.bodyMedium,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(horizontal = Space.gutter, vertical = Space.sm))
+                        }
+                        else -> cardItems(waiting, key = { (_, it) -> "n:" + it.key.ifBlank { it.id } }) { (src, it) ->
+                            Column {
+                                ListRow(
+                                    it.title,
+                                    subtitle = it.detail.takeIf(String::isNotBlank),
+                                    subtitleLines = Int.MAX_VALUE,
+                                    meta = src.label,
+                                    trailing = it.action?.let { a -> { LinkButton(a.label, onClick = { runNeeds(a) }) } }
+                                        ?: if (it.dismissable && !it.appliable) ({ LinkButton("Dismiss", onClick = { dismissNeeds(src, it) }) }) else null,
+                                    onClick = { openNeeds(src, it) },
+                                )
+                                dev.outis.app.feature.today.NeedsChange(it, onApply = { applyNeeds(src, it) }, onDismiss = { dismissNeeds(src, it) })
+                            }
                         }
                     }
                 }
-                val list = rows?.let(InboxLogic::notes)
-                when {
-                    list == null && error != null -> item("err") { ErrorState(error, onRetry = { feed.reload() }) }
-                    list == null -> item("load") { LoadingState() }
-                    list.isEmpty() -> item("empty") { EmptyState("No notifications yet.", icon = ShellNotifyIcons.Bell) }
-                    else -> {
-                        val unread = InboxLogic.unread(list)
-                        item("h") {
-                            SectionHeader("Notifications", count = unread, action = {
-                                if (unread > 0) LinkButton("Mark all read", onClick = { markRead(null, list.mapNotNull { it.id }.maxOrNull(), undo = true) })
-                            })
+                else -> LazyColumn(Modifier.fillMaxWidth().weight(1f), contentPadding = PaddingValues(bottom = Space.xl)) {
+                    when {
+                        list == null && error != null -> item("err") { ErrorState(error, onRetry = { feed.reload() }) }
+                        list == null -> item("load") { LoadingState() }
+                        list.isEmpty() -> item("empty") { EmptyState("No notifications yet.", icon = ShellNotifyIcons.Bell) }
+                        else -> {
+                            if (unread > 0) item("h") {
+                                SectionHeader("Unread", count = unread, action = {
+                                    LinkButton("Mark all read", onClick = { markRead(null, list.mapNotNull { it.id }.maxOrNull(), undo = true) })
+                                })
+                            }
+                            cardItems(list, key = { "f:" + (it.id ?: it.item.notificationId) }) { r ->
+                                ListRow(
+                                    r.item.title,
+                                    subtitle = r.item.body.takeIf(String::isNotBlank),
+                                    subtitleLines = Int.MAX_VALUE,
+                                    meta = ago(r.createdAt),
+                                    trailing = if (r.read) null else ({
+                                        if (!r.item.routine) Badge("New", tone = BadgeTone.Accent)
+                                        r.id?.let { id -> OutisIconButton(OutisIcons.Check, contentDescription = "Mark as read", onClick = { markRead(listOf(id)) }) }
+                                    }),
+                                    onClick = {
+                                        r.id?.let { if (!r.read) markRead(listOf(it)) }
+                                        onOpen(r.item.link(known))
+                                    },
+                                )
+                            }
                         }
-                        cardItems(list, key = { "f:" + (it.id ?: it.item.notificationId) }) { r ->
+                    }
+                    if (toasts.isNotEmpty()) {
+                        item("t-h") { SectionHeader("Your recent actions", count = toasts.size, action = { LinkButton("Clear", onClick = ToastLog::clear) }) }
+                        cardItems(toasts, key = { "t:" + it.atMs + it.text }) { t ->
                             ListRow(
-                                r.item.title,
-                                subtitle = r.item.body.takeIf(String::isNotBlank),
-                                subtitleLines = 2,
-                                meta = ago(r.createdAt),
-                                trailing = if (r.read) null else ({
-                                    if (!r.item.routine) Badge("New", tone = BadgeTone.Accent)
-                                    r.id?.let { id -> OutisIconButton(OutisIcons.Check, contentDescription = "Mark as read", onClick = { markRead(listOf(id)) }) }
-                                }),
-                                onClick = {
-                                    r.id?.let { if (!r.read) markRead(listOf(it)) }
-                                    onOpen(r.item.link(known))
-                                },
+                                t.text,
+                                meta = dev.outis.app.core.ui.RelTime.ofMillis(t.atMs),
+                                subtitle = t.action?.let { "Action: $it" },
+                                chevron = t.link != null,
+                                onClick = t.link?.let { l -> { onOpen(l) } },
                             )
                         }
-                    }
-                }
-            } else {
-                if (toasts.isEmpty()) item("t-empty") { EmptyState("No toasts since the app started.", icon = ShellNotifyIcons.Bell) }
-                else {
-                    item("t-h") { SectionHeader("This session", count = toasts.size, action = { LinkButton("Clear", onClick = ToastLog::clear) }) }
-                    cardItems(toasts, key = { "t:" + it.atMs + it.text }) { t ->
-                        ListRow(
-                            t.text,
-                            meta = dev.outis.app.core.ui.RelTime.ofMillis(t.atMs),
-                            subtitle = t.action?.let { "Action: $it" },
-                            chevron = t.link != null,
-                            onClick = t.link?.let { l -> { onOpen(l) } },
-                        )
-                    }
-                    item("t-note") {
-                        Text("Undo and other toast actions work only while the toast shows.", style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(horizontal = Space.gutter, vertical = Space.sm))
+                        item("t-note") {
+                            Text("Undo and other toast actions work only while the toast shows.", style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(horizontal = Space.gutter, vertical = Space.sm))
+                        }
                     }
                 }
             }
         }
     }
+    MessageDeleteDialog(messagesVm, messages)
 }
 
 private fun ago(iso: String?): String = dev.outis.app.core.ui.RelTime.of(iso)
 
 internal object ShellNotifyIcons {
     val Bell: ImageVector get() = OutisIcons.Bell
+    val Messages: ImageVector get() = OutisIcons.MessageSquareText
 }

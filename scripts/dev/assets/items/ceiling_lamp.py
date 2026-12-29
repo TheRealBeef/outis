@@ -47,10 +47,10 @@ def build(style: str) -> Rig:
         r.poly([[-W * 0.1, -S + 3], [-W * 0.02, -S + 3], [-W * 0.26, -10], [-W * 0.36, -10]], "$shade.light",
                stroke="none")
     r.part("light", [0.0, -4], parent="body", z=-1)
-    r.glow([0.0, 6], W * 0.4, "#ffe27a", states=("on",), parent="light", rays=0)
     r.view("front", {})
     r.state("off", {})
     r.state("on", {})
+    r.glow([0.0, 6], W * 0.4, "#ffe27a", states=("on",), parent="light", rays=0)
     r.data["description"] = (f"{style.capitalize()} pendant ceiling lamp seen front-on: a dark cord from the top, a "
                              "blue dome shade, a cream bulb under it; state on glows. Room fixture: the ceiling slot.")
     return r

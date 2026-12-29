@@ -98,6 +98,7 @@ async def _spot_call(fn, *args, **kwargs):
 
 def setup_project_routes(session_manager) -> APIRouter:
     router = APIRouter(prefix="/api/projects", tags=["projects"])
+    from src.projects import guided
 
     def _chat(pid: str, owner: str, session_id: str):
         # Chat must be in this owner's project.
@@ -112,15 +113,14 @@ def setup_project_routes(session_manager) -> APIRouter:
     @router.get("")
     async def list_projects(request: Request, status: str = "active", board: bool = False):
         owner = owner_of(request, empty="")
-        from src.agent import lead
         rows = await _run(projects.list_projects, owner, status)
-        if rows:
-            roles = await asyncio.to_thread(lead.project_roles, owner, [p["id"] for p in rows])
+        if rows and board:
+            from src.projects import board as project_board
+            await asyncio.to_thread(project_board.decorate, owner, rows)
+            from src.projects import page as project_page
+            waiting = await asyncio.to_thread(project_page.needs_counts, owner)
             for p in rows:
-                p["lead"] = roles.get(p["id"])
-            if board:
-                from src.projects import board as project_board
-                await asyncio.to_thread(project_board.decorate, owner, rows)
+                p["needs"] = waiting.get(p["id"], 0)
         if board:
             from src.projects import board as project_board
             return {"projects": rows, "board": {"stale_days": C.PROJECT_BOARD_STALE_DAYS,
@@ -129,8 +129,7 @@ def setup_project_routes(session_manager) -> APIRouter:
                                                 "default_category": C.PROJECT_DEFAULT_CATEGORY,
                                                 "activity_weeks": C.PROJECT_ACTIVITY_WEEKS,
                                                 "refreshing": project_board.refreshing(owner)}}
-        return {"projects": rows, "settings": {**projects.settings(), "lead_limits": lead.default_limits(),
-                                               "lead_limit_caps": lead.limit_caps(),
+        return {"projects": rows, "settings": {**projects.settings(),
                                                "section_templates": {k: list(v) for k, v in C.PROJECT_SECTION_TEMPLATES.items()},
                                                "section_words": C.PROJECT_SECTION_WORDS,
                                                "default_category": C.PROJECT_DEFAULT_CATEGORY}}
@@ -144,26 +143,17 @@ def setup_project_routes(session_manager) -> APIRouter:
 
     @router.post("")
     async def create_project(request: Request):
-        """``{name?, goals?, session_id?, hand_off?: {goal, done_when?, limits?: {hours, turns, chats}}, from?}``.
-        No name: one is suggested from the goal. ``session_id`` joins as a member chat. ``from``: New project
+        """``{name?, goals?, session_id?, from?}``. No name: one is suggested from the goals. ``session_id`` joins as a member chat. ``from``: New project
         from a repo / folder / email / research run (human only; ``from_source.check`` then ``attach``).
-        ``hand_off``: a new lead chat starts at once; a failed hand-off removes the new project.
         """
         from src.projects import naming
         owner = owner_of(request, empty="")
         data = await json_object(request, required=False)
-        hand = data.get("hand_off")
-        if hand is not None:
-            _consent(request)
-            if not isinstance(hand, dict) or not str(hand.get("goal") or "").strip():
-                raise HTTPException(400, "Say what the project should reach (goal).")
-        goal = str((hand or {}).get("goal") or "").strip()
-        done_when = str((hand or {}).get("done_when") or "").strip()
-        goals = str(data.get("goals") or "").strip() or (goal + (f"\n\nDone when: {done_when}" if done_when else ""))
+        goals = str(data.get("goals") or "").strip()
         name = " ".join(str(data.get("name") or "").split())
         suggested = False
-        if not name and (goal or goals):
-            name, suggested = await naming.suggest_name(owner, goal or goals), True
+        if not name and goals:
+            name, suggested = await naming.suggest_name(owner, goals), True
         sid = str(data.get("session_id") or "").strip()
         template = str(data.get("template") or "").strip().lower()
         if template and template not in C.PROJECT_SECTION_TEMPLATES:
@@ -180,7 +170,8 @@ def setup_project_routes(session_manager) -> APIRouter:
         out = await _run(_as_user(projects.create), owner, name, goals=goals,
                          delete_days=data.get("delete_days"),
                          category=str(data.get("category") or "").strip() or None,
-                         folder=str(data.get("folder") or "").strip() or None)
+                         folder=str(data.get("folder") or "").strip() or None,
+                         one_off=True if data.get("one_off") is True else None)
         pid = out["id"]
         try:
             if template:
@@ -196,14 +187,6 @@ def setup_project_routes(session_manager) -> APIRouter:
                     attached = await asyncio.to_thread(from_source.attach, owner, pid, source)
                 except from_source.FromError as exc:
                     raise HTTPException(exc.status, str(exc))
-            if hand is not None:
-                from src.agent import lead
-                raw = hand.get("limits") if isinstance(hand.get("limits"), dict) else {}
-                try:
-                    await lead.hand_off(owner, pid, goal=goal, done_when=done_when, persona=hand.get("persona"),
-                                        limits={k: raw.get(k) for k in ("hours", "turns", "chats") if raw.get(k)})
-                except lead.LeadError as exc:
-                    raise _lead_http(exc)
         except BaseException:
             if attached:
                 await asyncio.to_thread(from_source.undo, owner, pid, attached)
@@ -214,8 +197,6 @@ def setup_project_routes(session_manager) -> APIRouter:
         out["name_suggested"] = suggested
         if attached:
             out["from"] = {k: attached[k] for k in ("kind", "message", "warnings")}
-        if hand is not None:
-            out["lead"] = await _lead_view(owner, pid)
         return out
 
     @router.get("/events")
@@ -233,10 +214,8 @@ def setup_project_routes(session_manager) -> APIRouter:
         owner = owner_of(request, empty="")
         info = await asyncio.to_thread(projects.project_of_session, session_id, owner)
         if info is None or info["status"] == projects.TRASHED:
-            return {"project": None, "role": None}
-        from src.agent import lead
-        role = await asyncio.to_thread(lead.chat_role, owner, info["id"], session_id, info["name"])
-        return {"project": await _run(projects.get, owner, info["id"], detail=False), "role": role}
+            return {"project": None}
+        return {"project": await _run(projects.get, owner, info["id"], detail=False)}
 
     @router.get("/categories")
     async def list_categories(request: Request):
@@ -272,13 +251,16 @@ def setup_project_routes(session_manager) -> APIRouter:
 
     @router.patch("/{pid}")
     async def update_project(request: Request, pid: str):
-        """``{name?, delete_days?, review_every? (week | month | year | never, "" = the usual rhythm), stage? (active | paused | done), category?, target? (date, "" clears),
+        """``{name?, delete_days?, review_every? (week | month | year | never, "" = the usual rhythm), stage? (active | paused | done), category?, one_off? (false = keep a one-off as a normal project), target? (date, "" clears),
         priority?, progress? ({note?, on?} = one more mark + its Log line, null takes the last one and its Log line back), waiting? ({text, since?}, null clears), picture? (Gallery image id, "" clears), folder? (an existing wiki folder the project joins)}``; a category
         change moves the wiki folder (``moved.job`` = Undo, POST /api/vault/undo)."""
         owner = owner_of(request, empty="")
         data = await json_object(request, required=False)
         kwargs = {k: data[k] for k in ("name", "delete_days", "stage", "category", "folder", "target") if k in data}
         def _save():
+            if data.get("one_off") is False:
+                from src.projects import one_off
+                one_off.keep(owner, pid)
             from src.projects import marks as m
             marks = {}
             for key in ("progress", "waiting"):
@@ -353,7 +335,7 @@ def setup_project_routes(session_manager) -> APIRouter:
         await _run(projects.get, owner, pid, detail=False)
         def _read():
             where = spot.spot_path(owner, pid, create=False)
-            return {"path": spot.log_file(owner, where), "entries": spot.in_order(spot.log_entries(owner, where))}
+            return {"path": spot.log_file(owner, where), "entries": spot.in_order(spot.entries(owner, pid))}
         return await _spot_call(_read)
 
     @router.post("/{pid}/log")
@@ -572,178 +554,49 @@ def setup_project_routes(session_manager) -> APIRouter:
             logger.error("Project recap failed for %s: %s", pid, exc)
             raise HTTPException(502, "The summary model did not answer; try again in a moment.")
 
-    def _lead_http(exc):
-        return HTTPException(getattr(exc, "status", 400), str(exc))
-
     def _consent(request: Request) -> None:
-        # every lead action is the user's own: never a tool loopback or an API token
+        # every action on a run is the user's own: never a tool loopback or an API token
         from core.deps import is_delegated_credential
         from src.tools.runtime.authority import require_user_approval_request
         require_user_approval_request(request)
         if is_delegated_credential(request):
-            raise HTTPException(403, "API tokens cannot act on a project lead.")
+            raise HTTPException(403, "API tokens cannot act on a review.")
 
-    async def _walk_alone(owner: str, pid: str) -> Optional[dict]:
-        """The walk of a project review (None for any other project); its next questions are prepared meanwhile."""
+    async def _review(owner: str, pid: str) -> dict:
+        """``{run, review_walk}``: the review or Restructure run (``guided.view``); ``review_walk`` = the walk of a
+        review the user walks alone, with ``ahead`` (its questions: ready | preparing | off), prepared meanwhile."""
         from src.projects import review_ahead, review_lists, review_walk
 
         def _read():
             row = projects.get(owner, pid, detail=False)
+            run = guided.view(owner, pid)
             if not review_lists.self_walk(review_lists.list_of_kind(row.get("kind"))):
-                return None, None
+                return row, run, None
             walk = review_walk.load(owner, pid)
-            return row, {**review_walk.view_of(walk, owner), "ahead": review_ahead.state(owner, pid, walk)}
-        row, view = await asyncio.to_thread(_read)
-        if view and view["active"] and row["status"] == projects.ACTIVE:
+            return row, run, {**review_walk.view_of(walk, owner), "ahead": review_ahead.state(owner, pid, walk)}
+        row, run, alone = await asyncio.to_thread(_read)
+        if alone and alone["active"] and row["status"] == projects.ACTIVE:
             review_ahead.kick(owner, pid)
-        return view
-
-    async def _lead_view(owner: str, pid: str, rid: Optional[str] = None) -> dict:
-        """Overview: the project's ``runs`` (active first, then ended) and the picked run's full view (``rid``,
-        else the newest active, else the newest). ``review_walk`` = the walk of a review the user walks alone, with
-        ``ahead`` (its questions: ready | preparing | off)."""
-        from src.agent import lead
-        from src.plans import store as plans_store
-        alone = await _walk_alone(owner, pid)
-        runs = await asyncio.to_thread(lead.runs_for_project, owner, pid)
-        pick = rid if rid and any(r["id"] == rid for r in runs) else (runs[0]["id"] if runs else None)
-        run = await asyncio.to_thread(lead.run_in_project, owner, pid, pick) if pick else None
-        plans = await asyncio.to_thread(lead.member_plans, owner, pid)
-        from src.agent import lead_board
-        seen = await asyncio.to_thread(lead_board.seen_at, owner, pid)
-        if run is None:
-            return lead_board.decorate({"run": None, "runs": runs, "plan": None, "slots": None, "review_walk": alone,
-                                        "limits": lead.default_limits(), "limit_caps": lead.limit_caps(),
-                                        "paused": [], "plans": plans}, seen=seen)
-        plan = await asyncio.to_thread(plans_store.current, owner or None, run["session_id"])
-        if plan and plan.get("kind") == "plan":
-            plan = await asyncio.to_thread(lead.plan_tree, owner, plan, run["workers"])
-        slots = await lead.slots(run) if run["status"] == "active" else None
-        paused = await asyncio.to_thread(lead.paused_chats, run) if run["status"] == "active" else []
-        outs = await asyncio.to_thread(lead_board.outputs, owner, pid, run["workers"])
-        return lead_board.decorate({"run": run, "runs": runs, "plan": plan, "slots": slots, "review_walk": alone,
-                                    "limits": lead.default_limits(), "limit_caps": lead.limit_caps(),
-                                    "paused": paused, "plans": plans}, seen=seen, outputs=outs)
-
-    async def _own_run(owner: str, pid: str, rid: str) -> dict:
-        """The owner's run ``rid`` of project ``pid`` (404 otherwise)."""
-        from src.agent import lead
-        await _run(projects.get, owner, pid, detail=False)
-        run = await asyncio.to_thread(lead.run_in_project, owner, pid, rid)
-        if run is None:
-            raise HTTPException(404, "No such run in this project.")
-        return run
-
-    @router.get("/{pid}/lead")
-    async def lead_get(request: Request, pid: str, run: str = ""):
-        """Overview: ``runs`` + the picked run (``?run=<id>``, else the newest active, else the newest)."""
-        owner = owner_of(request, empty="")
-        await _run(projects.get, owner, pid, detail=False)
-        return await _lead_view(owner, pid, run or None)
-
-    @router.post("/{pid}/lead/seen")
-    async def lead_seen(request: Request, pid: str):
-        """Since you last looked: marker = ``{at, run?}`` (the view's ``server_now`` on screen) or now."""
-        from src.agent import lead_board
-        owner = owner_of(request, empty="")
-        _consent(request)
-        await _run(projects.get, owner, pid, detail=False)
-        data = await json_object(request, required=False)
-        await asyncio.to_thread(lead_board.mark_seen, owner, pid, data.get("at"))
-        return await _lead_view(owner, pid, str(data.get("run") or "") or None)
-
-    @router.post("/{pid}/lead/worker_mode")
-    async def lead_worker_mode(request: Request, pid: str):
-        """``{mode: serial | parallel, run?}``: workers one at a time keep the local model's cache (the project's
-        setting: every run)."""
-        from src.agent import lead
-        owner = owner_of(request, empty="")
-        _consent(request)
-        await _run(projects.get, owner, pid, detail=False)
-        data = await json_object(request, required=False)
-        try:
-            await asyncio.to_thread(lead.set_worker_mode, pid, str(data.get("mode") or ""))
-        except ValueError as exc:
-            raise HTTPException(400, str(exc))
-        for rid in await asyncio.to_thread(lead.active_run_ids, owner, pid):
-            await lead.schedule(rid)
-        return await _lead_view(owner, pid, str(data.get("run") or "") or None)
-
-    @router.post("/{pid}/lead")
-    async def lead_hand_off(request: Request, pid: str):
-        """Hand off ``{goal, done_when, session_id?, hours?, turns?, chats?, persona?}``: a new run (a project
-        may run several leads at once); the view picks it."""
-        from src.agent import lead
-        owner = owner_of(request, empty="")
-        _consent(request)
-        data = await json_object(request, required=False)
-        try:
-            run = await lead.hand_off(owner, pid, goal=data.get("goal"), done_when=data.get("done_when"),
-                                      session_id=data.get("session_id"), persona=data.get("persona"),
-                                      limits={k: data.get(k) for k in ("hours", "turns", "chats") if data.get(k)})
-        except lead.LeadError as exc:
-            raise _lead_http(exc)
-        return await _lead_view(owner, pid, (run or {}).get("id"))
-
-    @router.post("/{pid}/lead/{rid}/steer")
-    async def lead_steer(request: Request, pid: str, rid: str):
-        from src.agent import lead
-        owner = owner_of(request, empty="")
-        _consent(request)
-        await _own_run(owner, pid, rid)
-        data = await json_object(request, required=False)
-        try:
-            if data.get("worker"):
-                out = await asyncio.to_thread(lead.user_steer_worker, owner, rid, str(data["worker"]), data.get("message"))
-            else:
-                out = await asyncio.to_thread(lead.user_steer, owner, rid, data.get("message"))
-        except lead.LeadError as exc:
-            raise _lead_http(exc)
-        return {"delivered": out["delivered"], **(await _lead_view(owner, pid, rid))}
-
-    @router.get("/{pid}/lead/{rid}/detail")
-    async def lead_detail(request: Request, pid: str, rid: str, step: int = 0, worker: str = ""):
-        """Step panel ``?step=<n>`` or ``?worker=<id>`` (Other work)."""
-        from src.agent import lead_board
-        owner = owner_of(request, empty="")
-        await _own_run(owner, pid, rid)
-        view = await _lead_view(owner, pid, rid)
-        out = await asyncio.to_thread(lead_board.detail, owner, pid, view, step=step or None,
-                                      worker=(worker or None) if not step else None)
-        if out is None:
-            raise HTTPException(404, "No such step or worker in the lead plan.")
-        return out
-
-    @router.get("/{pid}/lead/{rid}/outputs")
-    async def lead_outputs(request: Request, pid: str, rid: str, limit: int = 0):
-        """All outputs of the run's workers, newest first (Show more)."""
-        from src.agent import lead_board
-        from src.constants import LEAD_OUTPUTS_MAX
-        owner = owner_of(request, empty="")
-        run = await _own_run(owner, pid, rid)
-        n = max(1, min(int(limit or LEAD_OUTPUTS_MAX), LEAD_OUTPUTS_MAX))
-        return await asyncio.to_thread(lead_board.outputs, owner, pid, run["workers"], limit=n)
+        return {"run": run, "review_walk": alone}
 
     @router.post("/restructure")
     async def restructure_wiki(request: Request):
-        """Library > Wiki Restructure: the owner's Wiki structure project (by kind) made and handed off, opened
-        while its lead works, or continued -> ``{project_id, action: started | opened | continued}``."""
-        from src.agent import lead
+        """Library > Wiki Restructure: the owner's Wiki structure project (by kind) made and started, opened
+        while its run works, or continued -> ``{project_id, action: started | opened | resumed}``."""
         from src.projects import restructure
         owner = owner_of(request, empty="")
         _consent(request)
         try:
             return await restructure.start(owner)
-        except lead.LeadError as exc:
-            raise _lead_http(exc)
+        except guided.RunError as exc:
+            raise _http(exc)
         except projects.ProjectError as exc:
             raise _http(exc)
 
     @router.post("/review")
     async def review_slice_start(request: Request):
-        """"Review this..." ``{kind, value, name?}``: the slice's review project made and handed off, opened while its
-        lead works, or continued -> ``{project_id, action, slice, pages}``."""
-        from src.agent import lead
+        """"Review this..." ``{kind, value, name?}``: the slice's review project made and started, opened while its
+        run works, or continued -> ``{project_id, action, slice, pages}``."""
         from src.projects import review_slice
         from src.vault.store import VaultError
         owner = owner_of(request, empty="")
@@ -753,8 +606,8 @@ def setup_project_routes(session_manager) -> APIRouter:
             return await review_slice.start(owner, data)
         except VaultError as exc:
             raise HTTPException(400, str(exc))
-        except lead.LeadError as exc:
-            raise _lead_http(exc)
+        except guided.RunError as exc:
+            raise _http(exc)
         except projects.ProjectError as exc:
             raise _http(exc)
 
@@ -769,18 +622,19 @@ def setup_project_routes(session_manager) -> APIRouter:
         except review_lists.ReviewListError as exc:
             raise HTTPException(400, str(exc))
 
-    def _tell_lead(owner: str, pid: str, text: Optional[str]) -> None:
-        """The user's walk / ripple click as a steer, so the walking lead wakes on it (a review project runs
-        one lead: `lead._one_run_kind`). None: a walk without the lead reached its end, so its run closes."""
-        from src.agent import lead
-        for rid in lead.active_run_ids(owner, pid)[:1]:
-            try:
-                if text is None:
-                    lead.close_walked(lead.get(owner, rid)["session_id"])
-                else:
-                    lead.user_steer(owner, rid, text)
-            except lead.LeadError:
-                pass
+    def _tell(owner: str, pid: str, text: Optional[str]) -> None:
+        """The user's walk / ripple click as their message, so the walking agent wakes on it. None: a walk without the
+        agent reached its end, so its run closes."""
+        run = guided.active(owner, pid)
+        if run is None:
+            return
+        try:
+            if text is None:
+                guided.close_walked(run["session_id"])
+            else:
+                guided.tell(owner, pid, text)
+        except guided.RunError:
+            pass
 
     _walk_timers: Dict[str, Any] = {}
 
@@ -794,7 +648,7 @@ def setup_project_routes(session_manager) -> APIRouter:
         async def _later():
             await asyncio.sleep(WIKI_REVIEW_WALK_STEER_DELAY)
             _walk_timers.pop(pid, None)
-            await asyncio.to_thread(_tell_lead, owner, pid, text)
+            await asyncio.to_thread(_tell, owner, pid, text)
         _walk_timers[pid] = asyncio.get_running_loop().create_task(_later())
 
     @router.post("/{pid}/review/walk")
@@ -817,14 +671,16 @@ def setup_project_routes(session_manager) -> APIRouter:
         except review_walk.WalkError as exc:
             raise HTTPException(400, str(exc))
         cur = review_walk.current(walk)
-        where = f"now {review_walk._name(cur)}" if cur else "everything walked"
+        rest = len(review_walk.left_open(walk))
+        where = f"now {review_walk._name(cur)}" if cur else "everything walked" + (
+            f", {rest} left with an open question" if rest else "")
         said = {"start": "Start the walk", "next": "Next page (this one is checked)", "skip": "Skip this page",
                 "back": "Back to the previous page", "goto": "Go to this page"}.get(go, go)
-        # A page with nothing to ask doesn't wake the lead (a model turn each); quick clicks coalesce into one
+        # A page with nothing to ask doesn't wake the agent (a model turn each); quick clicks coalesce into one
         # steer, the last position wins
-        if review_walk.needs_lead(walk, go) or pid in _walk_timers:
+        if review_walk.needs_agent(walk, go) or pid in _walk_timers:
             _walk_steer(owner, pid, None if review_lists.self_walk(walk.get("list")) else f"Walk: {said}; {where}.")
-        return await _lead_view(owner, pid)
+        return await _review(owner, pid)
 
     @router.post("/{pid}/review/ripple/{rid}")
     async def review_ripple(request: Request, pid: str, rid: str):
@@ -848,95 +704,43 @@ def setup_project_routes(session_manager) -> APIRouter:
                 text = f"Ripple {rid}: I applied the ticked fixes.\n" + out["response"]
         except review_walk.WalkError as exc:
             raise HTTPException(400, str(exc))
-        await asyncio.to_thread(_tell_lead, owner, pid, text)
-        view = await _lead_view(owner, pid)
+        await asyncio.to_thread(_tell, owner, pid, text)
+        view = await _review(owner, pid)
         if out.get("undo"):
             view["ripple_undo"] = out["undo"]
         return view
 
-    def _limits_arg(data: dict) -> Optional[dict]:
-        raw = data.get("limits") if isinstance(data.get("limits"), dict) else None
-        return {k: raw.get(k) for k in ("hours", "turns", "chats") if raw.get(k)} if raw else None
+    @router.get("/{pid}/review/run")
+    async def review_run(request: Request, pid: str):
+        owner = owner_of(request, empty="")
+        await _run(projects.get, owner, pid, detail=False)
+        return await _review(owner, pid)
 
-    async def _run_action(request: Request, pid: str, rid: str, fn, *args, **kw) -> dict:
-        """One user action on run ``rid`` (consent, ownership, LeadError -> HTTP), then the view of that run."""
-        from src.agent import lead
+    @router.get("/{pid}/review/run/tree")
+    async def review_run_tree(request: Request, pid: str):
+        """Resulting wiki tree of the plan's table over the wiki now."""
+        try:
+            return await asyncio.to_thread(guided.tree, owner_of(request, empty=""), pid)
+        except guided.RunError as exc:
+            raise _http(exc)
+
+    @router.post("/{pid}/review/run/{action}")
+    async def review_run_action(request: Request, pid: str, action: str):
+        """start | stop | pause | resume | restart ``{message?}`` | change ``{message, exclude?: [{kind move | merge |
+        folder | page, ...}]}`` | tell ``{message}``."""
         owner = owner_of(request, empty="")
         _consent(request)
-        await _own_run(owner, pid, rid)
+        data = await json_object(request, required=False)
+        calls = {"start": (guided.start,), "stop": (guided.stop,), "pause": (guided.pause,), "resume": (guided.resume,),
+                 "restart": (guided.restart, data.get("message")), "tell": (guided.tell, data.get("message")),
+                 "change": (guided.change, data.get("message"), data.get("exclude"))}
+        if action not in calls:
+            raise HTTPException(404, "Not found")
+        fn, *args = calls[action]
         try:
-            await asyncio.to_thread(fn, owner, rid, *args, **kw)
-        except lead.LeadError as exc:
-            raise _lead_http(exc)
-        return await _lead_view(owner, pid, rid)
-
-    @router.post("/{pid}/lead/{rid}/start")
-    async def lead_start(request: Request, pid: str, rid: str):
-        """Start on the brief (projects whose lead waits for it, e.g. Wiki structure)."""
-        from src.agent import lead
-        return await _run_action(request, pid, rid, lead.user_start)
-
-    @router.post("/{pid}/lead/{rid}/change")
-    async def lead_change(request: Request, pid: str, rid: str):
-        """Change on the brief ``{message, exclude?: [{kind move | merge | folder | page, ...}]}``: the lead
-        revises it; Start still waits."""
-        from src.agent import lead
-        data = await json_object(request, required=False)
-        return await _run_action(request, pid, rid, lead.user_change, data.get("message"), data.get("exclude"))
-
-    @router.get("/{pid}/lead/{rid}/tree")
-    async def lead_tree(request: Request, pid: str, rid: str):
-        """Resulting wiki tree of the brief's proposal (Restructure / review moves) over the wiki now."""
-        from src.agent import lead
-        owner = owner_of(request, empty="")
-        await _own_run(owner, pid, rid)
-        try:
-            return await asyncio.to_thread(lead.tree_view, owner, rid)
-        except lead.LeadError as exc:
-            raise _lead_http(exc)
-
-    @router.post("/{pid}/lead/{rid}/workers/{wid}/stop")
-    async def lead_stop_worker(request: Request, pid: str, rid: str, wid: str):
-        from src.agent import lead
-        return await _run_action(request, pid, rid, lead.user_stop_worker, wid)
-
-    @router.post("/{pid}/lead/{rid}/stop")
-    async def lead_stop(request: Request, pid: str, rid: str):
-        """Stop this run (the project and its other runs go on)."""
-        from src.agent import lead
-        return await _run_action(request, pid, rid, lead.user_stop)
-
-    @router.post("/{pid}/lead/{rid}/pause")
-    async def lead_pause(request: Request, pid: str, rid: str):
-        """Hold the run (no new lead / worker turn or worker start) until Resume."""
-        from src.agent import lead
-        return await _run_action(request, pid, rid, lead.user_pause)
-
-    @router.post("/{pid}/lead/{rid}/resume")
-    async def lead_resume(request: Request, pid: str, rid: str):
-        """Resume any pause, or end the lead's wait ``{reset?, limits?: {hours, turns, chats}}`` (Reset & resume:
-        counts afresh and / or raised limits; a limit pause needs one or the other, else 409)."""
-        from src.agent import lead
-        data = await json_object(request, required=False)
-        return await _run_action(request, pid, rid, lead.user_resume, _limits_arg(data), bool(data.get("reset")))
-
-    @router.post("/{pid}/lead/{rid}/restart")
-    async def lead_restart(request: Request, pid: str, rid: str):
-        """Reopen an ended run ``{message?, limits?}`` (same goal, brief and plan; counts afresh; the message = the
-        user's words to the lead)."""
-        from src.agent import lead
-        data = await json_object(request, required=False)
-        return await _run_action(request, pid, rid, lead.restart, message=data.get("message"),
-                                 limits=_limits_arg(data))
-
-    @router.post("/{pid}/lead/{rid}/report")
-    async def lead_report(request: Request, pid: str, rid: str):
-        """Report now (also sent as a notification)."""
-        from src.agent import lead
-        owner = owner_of(request, empty="")
-        _consent(request)
-        await _own_run(owner, pid, rid)
-        rep = await asyncio.to_thread(lead.send_report, rid)
-        return {"report": rep, **(await _lead_view(owner, pid, rid))}
+            await asyncio.to_thread(fn, owner, pid, *args)
+        except guided.RunError as exc:
+            raise _http(exc)
+        return await _review(owner, pid)
 
     return router

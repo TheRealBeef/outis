@@ -62,7 +62,7 @@
     height: var(--dock-stripe-btn, var(--stripe-btn, 28px));
     padding: 0; flex-shrink: 0;
     display: inline-flex; align-items: center; justify-content: center;
-    background: transparent; color: color-mix(in srgb, var(--fg) 55%, transparent);
+    background: transparent; color: color-mix(in srgb, var(--fg) max(55%, var(--fg-min)), transparent);
     border: 1px solid transparent; border-radius: var(--btn-radius, 6px); cursor: pointer;
     touch-action: none;
   }
@@ -92,7 +92,7 @@
   .dock-stripe-btn[data-rail-dot="fail"]::before { background: var(--red); }
   @media (prefers-reduced-motion: reduce) { .dock-stripe-btn[data-rail-dot]::before { animation: none; } }
   .dock-stripe-divider {
-    position: relative; flex: 1 1 auto; align-self: stretch;
+    position: relative; flex: 0 0 auto; align-self: stretch;
     min-width: 12px; min-height: 12px; border-radius: var(--radius-sm);
     cursor: grab; touch-action: none;
   }
@@ -101,9 +101,9 @@
     background: var(--border);
   }
   .dock-stripe[data-area="left"] > .dock-stripe-divider::before,
-  .dock-stripe[data-area="right"] > .dock-stripe-divider::before { left: 20%; right: 20%; top: calc(var(--space-2) + var(--stripe-mark-shift, 0px)); height: 1px; }
+  .dock-stripe[data-area="right"] > .dock-stripe-divider::before { left: 20%; right: 20%; top: 50%; height: 1px; }
   .dock-stripe[data-area="top"] > .dock-stripe-divider::before,
-  .dock-stripe[data-area="bottom"] > .dock-stripe-divider::before { top: 20%; bottom: 20%; left: var(--space-2); width: 1px; }
+  .dock-stripe[data-area="bottom"] > .dock-stripe-divider::before { top: 20%; bottom: 20%; left: 50%; width: 1px; }
   .dock-stripe-divider:hover::before, .dock-stripe-divider:focus-visible::before,
   .dock-stripe.dock-stripe-sorting > .dock-stripe-divider::before { background: color-mix(in srgb, var(--fg) 45%, transparent); }
   .dock-stripe-divider:focus-visible { outline: 1px solid var(--red); outline-offset: -1px; }
@@ -131,7 +131,7 @@
     min-width: 0; max-width: 180px; flex-shrink: 0;
     border: 1px solid transparent; border-bottom: none;
     border-radius: var(--btn-radius, 6px) var(--btn-radius, 6px) 0 0;
-    color: color-mix(in srgb, var(--fg) 60%, transparent);
+    color: color-mix(in srgb, var(--fg) max(60%, var(--fg-min)), transparent);
   }
   .dockarea-tab[data-active="true"] {
     color: var(--fg);
@@ -155,7 +155,7 @@
   .dockarea-tab-close:hover { opacity: 1; background: color-mix(in srgb, var(--fg) 10%, transparent); }
   .dockarea-menu-btn {
     background: transparent;
-    color: color-mix(in srgb, var(--fg) 58%, transparent);
+    color: color-mix(in srgb, var(--fg) max(58%, var(--fg-min)), transparent);
     border: 1px solid transparent;
     cursor: pointer;
     width: var(--control-h-sm, 24px); height: var(--control-h-sm, 24px); padding: 0;

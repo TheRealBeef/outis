@@ -1,6 +1,6 @@
 {
   "generated_by": "scripts/dev/prompt_surface.py",
-  "prompt_version": 38,
+  "prompt_version": 39,
   "conversation": "turn 1 of a short tasks chat",
   "configs": {
     "admin_native": {
@@ -10,8 +10,8 @@
           "index": 0,
           "role": "system",
           "label": "# Operating manual",
-          "chars": 22392,
-          "tokens": 6721,
+          "chars": 22824,
+          "tokens": 6851,
           "per_turn": false
         },
         {
@@ -26,8 +26,8 @@
           "index": 2,
           "role": "user",
           "label": "[Context — current date/time, refreshed each turn; not part of your instructions",
-          "chars": 473,
-          "tokens": 142,
+          "chars": 476,
+          "tokens": 143,
           "per_turn": true
         },
         {
@@ -75,8 +75,8 @@
         {
           "id": "working",
           "title": "Working through a task",
-          "chars": 1460,
-          "tokens": 439
+          "chars": 1765,
+          "tokens": 530
         },
         {
           "id": "failures",
@@ -87,7 +87,7 @@
         {
           "id": "finishing",
           "title": "Finishing",
-          "chars": 944,
+          "chars": 946,
           "tokens": 283
         },
         {
@@ -99,8 +99,8 @@
         {
           "id": "where",
           "title": "Where things live",
-          "chars": 5407,
-          "tokens": 1623
+          "chars": 5517,
+          "tokens": 1656
         },
         {
           "id": "memory",
@@ -141,14 +141,14 @@
         {
           "id": "writing",
           "title": "Writing the answer",
-          "chars": 943,
-          "tokens": 282
+          "chars": 911,
+          "tokens": 273
         },
         {
           "id": "deployment",
           "title": "This deployment",
-          "chars": 525,
-          "tokens": 157
+          "chars": 572,
+          "tokens": 171
         },
         {
           "id": "user",
@@ -184,8 +184,8 @@
         },
         {
           "title": "Working through a task",
-          "chars": 1462,
-          "tokens": 440,
+          "chars": 1767,
+          "tokens": 531,
           "id": "Working through a task"
         },
         {
@@ -196,8 +196,8 @@
         },
         {
           "title": "Finishing",
-          "chars": 946,
-          "tokens": 283,
+          "chars": 948,
+          "tokens": 284,
           "id": "Finishing"
         },
         {
@@ -208,8 +208,8 @@
         },
         {
           "title": "Where things live",
-          "chars": 5409,
-          "tokens": 1624,
+          "chars": 5519,
+          "tokens": 1657,
           "id": "Where things live"
         },
         {
@@ -250,14 +250,14 @@
         },
         {
           "title": "Writing the answer",
-          "chars": 945,
-          "tokens": 283,
+          "chars": 913,
+          "tokens": 273,
           "id": "Writing the answer"
         },
         {
           "title": "This deployment",
-          "chars": 527,
-          "tokens": 158,
+          "chars": 574,
+          "tokens": 172,
           "id": "This deployment"
         },
         {
@@ -268,6 +268,11 @@
         }
       ],
       "tools": [
+        {
+          "name": "manage_project",
+          "chars": 12093,
+          "tokens": 3627
+        },
         {
           "name": "save_automation",
           "chars": 11758,
@@ -290,8 +295,13 @@
         },
         {
           "name": "manage_storyboard",
-          "chars": 6200,
-          "tokens": 1860
+          "chars": 6344,
+          "tokens": 1903
+        },
+        {
+          "name": "change_task",
+          "chars": 5906,
+          "tokens": 1771
         },
         {
           "name": "inspect_media",
@@ -304,14 +314,14 @@
           "tokens": 1725
         },
         {
-          "name": "change_task",
-          "chars": 5361,
-          "tokens": 1608
+          "name": "organise_tasks",
+          "chars": 5529,
+          "tokens": 1658
         },
         {
-          "name": "lead_workers",
-          "chars": 5331,
-          "tokens": 1599
+          "name": "web_fetch",
+          "chars": 5439,
+          "tokens": 1631
         },
         {
           "name": "edit_video",
@@ -319,24 +329,19 @@
           "tokens": 1587
         },
         {
+          "name": "manage_review",
+          "chars": 5287,
+          "tokens": 1586
+        },
+        {
           "name": "write_wiki",
-          "chars": 5267,
-          "tokens": 1580
+          "chars": 5241,
+          "tokens": 1572
         },
         {
           "name": "manage_documents",
-          "chars": 4987,
-          "tokens": 1496
-        },
-        {
-          "name": "manage_review",
-          "chars": 4754,
-          "tokens": 1426
-        },
-        {
-          "name": "web_fetch",
-          "chars": 4717,
-          "tokens": 1415
+          "chars": 4972,
+          "tokens": 1491
         },
         {
           "name": "manage_memory",
@@ -344,19 +349,19 @@
           "tokens": 1402
         },
         {
-          "name": "manage_project",
-          "chars": 4588,
-          "tokens": 1376
+          "name": "propose_plan",
+          "chars": 4529,
+          "tokens": 1358
         },
         {
           "name": "ask_user",
-          "chars": 4543,
-          "tokens": 1362
+          "chars": 4263,
+          "tokens": 1278
         },
         {
           "name": "ui_control",
-          "chars": 4050,
-          "tokens": 1215
+          "chars": 4008,
+          "tokens": 1202
         },
         {
           "name": "manage_skills",
@@ -364,24 +369,14 @@
           "tokens": 1136
         },
         {
+          "name": "delegate_task",
+          "chars": 3542,
+          "tokens": 1062
+        },
+        {
           "name": "manage_open_items",
           "chars": 3463,
           "tokens": 1041
-        },
-        {
-          "name": "manage_notes",
-          "chars": 3368,
-          "tokens": 1010
-        },
-        {
-          "name": "organise_tasks",
-          "chars": 3298,
-          "tokens": 989
-        },
-        {
-          "name": "propose_plan",
-          "chars": 2988,
-          "tokens": 896
         },
         {
           "name": "find_visual",
@@ -404,24 +399,24 @@
           "tokens": 834
         },
         {
-          "name": "organise_wiki",
-          "chars": 2664,
-          "tokens": 799
+          "name": "change_entity",
+          "chars": 2724,
+          "tokens": 817
         },
         {
           "name": "find_tasks",
-          "chars": 2483,
-          "tokens": 744
+          "chars": 2705,
+          "tokens": 811
+        },
+        {
+          "name": "organise_wiki",
+          "chars": 2700,
+          "tokens": 810
         },
         {
           "name": "manage_timeline",
           "chars": 2452,
           "tokens": 735
-        },
-        {
-          "name": "change_entity",
-          "chars": 2430,
-          "tokens": 729
         },
         {
           "name": "manage_gallery",
@@ -459,6 +454,11 @@
           "tokens": 556
         },
         {
+          "name": "schedule_wakeup",
+          "chars": 1844,
+          "tokens": 553
+        },
+        {
           "name": "update_steps",
           "chars": 1833,
           "tokens": 549
@@ -474,14 +474,9 @@
           "tokens": 546
         },
         {
-          "name": "schedule_wakeup",
-          "chars": 1759,
-          "tokens": 527
-        },
-        {
-          "name": "delegate_task",
-          "chars": 1695,
-          "tokens": 508
+          "name": "update_goal",
+          "chars": 1704,
+          "tokens": 511
         },
         {
           "name": "send_user",
@@ -510,8 +505,8 @@
         },
         {
           "name": "request_tools",
-          "chars": 1402,
-          "tokens": 420
+          "chars": 1472,
+          "tokens": 441
         },
         {
           "name": "file_to_wiki",
@@ -527,11 +522,6 @@
           "name": "link_entities",
           "chars": 1363,
           "tokens": 408
-        },
-        {
-          "name": "update_goal",
-          "chars": 1344,
-          "tokens": 403
         },
         {
           "name": "install_packages",
@@ -555,13 +545,13 @@
         },
         {
           "name": "find_entities",
-          "chars": 1218,
-          "tokens": 365
+          "chars": 1236,
+          "tokens": 370
         },
         {
           "name": "ask_lookout",
-          "chars": 1199,
-          "tokens": 359
+          "chars": 1156,
+          "tokens": 346
         },
         {
           "name": "app_api",
@@ -572,11 +562,6 @@
           "name": "report_plan_check",
           "chars": 1117,
           "tokens": 335
-        },
-        {
-          "name": "create_document",
-          "chars": 1097,
-          "tokens": 329
         },
         {
           "name": "manage_models",
@@ -592,6 +577,11 @@
           "name": "overnight_queue",
           "chars": 1081,
           "tokens": 324
+        },
+        {
+          "name": "create_document",
+          "chars": 1064,
+          "tokens": 319
         },
         {
           "name": "youtube_tool",
@@ -617,6 +607,11 @@
           "name": "text_to_speech",
           "chars": 999,
           "tokens": 299
+        },
+        {
+          "name": "resolve_entity",
+          "chars": 973,
+          "tokens": 291
         },
         {
           "name": "suggest_persona",
@@ -659,6 +654,11 @@
           "tokens": 261
         },
         {
+          "name": "manage_mcp",
+          "chars": 867,
+          "tokens": 260
+        },
+        {
           "name": "read_chat",
           "chars": 868,
           "tokens": 260
@@ -682,11 +682,6 @@
           "name": "edit_image",
           "chars": 847,
           "tokens": 254
-        },
-        {
-          "name": "resolve_entity",
-          "chars": 846,
-          "tokens": 253
         },
         {
           "name": "scan_email_unsubscribes",
@@ -719,11 +714,6 @@
           "tokens": 222
         },
         {
-          "name": "manage_mcp",
-          "chars": 730,
-          "tokens": 219
-        },
-        {
           "name": "download_attachment",
           "chars": 722,
           "tokens": 216
@@ -737,6 +727,11 @@
           "name": "use_tool",
           "chars": 705,
           "tokens": 211
+        },
+        {
+          "name": "ask_main",
+          "chars": 695,
+          "tokens": 208
         },
         {
           "name": "change_issue",
@@ -840,14 +835,14 @@
         }
       ],
       "totals": {
-        "system_chars": 22392,
-        "system_tokens": 6721,
-        "manual_tokens": 6704,
-        "messages_tokens": 6913,
-        "tools_count": 114,
-        "tools_chars": 232685,
-        "tools_tokens": 69766,
-        "total_tokens": 76679
+        "system_chars": 22824,
+        "system_tokens": 6851,
+        "manual_tokens": 6833,
+        "messages_tokens": 7044,
+        "tools_count": 113,
+        "tools_chars": 240659,
+        "tools_tokens": 72155,
+        "total_tokens": 79199
       }
     },
     "admin_native_typical": {
@@ -857,8 +852,8 @@
           "index": 0,
           "role": "system",
           "label": "# Operating manual",
-          "chars": 22392,
-          "tokens": 6721,
+          "chars": 22824,
+          "tokens": 6851,
           "per_turn": false
         },
         {
@@ -873,8 +868,8 @@
           "index": 2,
           "role": "user",
           "label": "[Context — current date/time, refreshed each turn; not part of your instructions",
-          "chars": 473,
-          "tokens": 142,
+          "chars": 476,
+          "tokens": 143,
           "per_turn": true
         },
         {
@@ -922,8 +917,8 @@
         {
           "id": "working",
           "title": "Working through a task",
-          "chars": 1460,
-          "tokens": 439
+          "chars": 1765,
+          "tokens": 530
         },
         {
           "id": "failures",
@@ -934,7 +929,7 @@
         {
           "id": "finishing",
           "title": "Finishing",
-          "chars": 944,
+          "chars": 946,
           "tokens": 283
         },
         {
@@ -946,8 +941,8 @@
         {
           "id": "where",
           "title": "Where things live",
-          "chars": 5407,
-          "tokens": 1623
+          "chars": 5517,
+          "tokens": 1656
         },
         {
           "id": "memory",
@@ -988,14 +983,14 @@
         {
           "id": "writing",
           "title": "Writing the answer",
-          "chars": 943,
-          "tokens": 282
+          "chars": 911,
+          "tokens": 273
         },
         {
           "id": "deployment",
           "title": "This deployment",
-          "chars": 525,
-          "tokens": 157
+          "chars": 572,
+          "tokens": 171
         },
         {
           "id": "user",
@@ -1031,8 +1026,8 @@
         },
         {
           "title": "Working through a task",
-          "chars": 1462,
-          "tokens": 440,
+          "chars": 1767,
+          "tokens": 531,
           "id": "Working through a task"
         },
         {
@@ -1043,8 +1038,8 @@
         },
         {
           "title": "Finishing",
-          "chars": 946,
-          "tokens": 283,
+          "chars": 948,
+          "tokens": 284,
           "id": "Finishing"
         },
         {
@@ -1055,8 +1050,8 @@
         },
         {
           "title": "Where things live",
-          "chars": 5409,
-          "tokens": 1624,
+          "chars": 5519,
+          "tokens": 1657,
           "id": "Where things live"
         },
         {
@@ -1097,14 +1092,14 @@
         },
         {
           "title": "Writing the answer",
-          "chars": 945,
-          "tokens": 283,
+          "chars": 913,
+          "tokens": 273,
           "id": "Writing the answer"
         },
         {
           "title": "This deployment",
-          "chars": 527,
-          "tokens": 158,
+          "chars": 574,
+          "tokens": 172,
           "id": "This deployment"
         },
         {
@@ -1117,13 +1112,13 @@
       "tools": [
         {
           "name": "change_task",
-          "chars": 5361,
-          "tokens": 1608
+          "chars": 5906,
+          "tokens": 1771
         },
         {
           "name": "web_fetch",
-          "chars": 4717,
-          "tokens": 1415
+          "chars": 5439,
+          "tokens": 1631
         },
         {
           "name": "manage_memory",
@@ -1132,18 +1127,18 @@
         },
         {
           "name": "ask_user",
-          "chars": 4543,
-          "tokens": 1362
+          "chars": 4263,
+          "tokens": 1278
         },
         {
-          "name": "manage_notes",
-          "chars": 3368,
-          "tokens": 1010
+          "name": "find_wiki",
+          "chars": 2845,
+          "tokens": 853
         },
         {
           "name": "find_tasks",
-          "chars": 2483,
-          "tokens": 744
+          "chars": 2705,
+          "tokens": 811
         },
         {
           "name": "web_search",
@@ -1157,14 +1152,14 @@
         }
       ],
       "totals": {
-        "system_chars": 22392,
-        "system_tokens": 6721,
-        "manual_tokens": 6704,
-        "messages_tokens": 6913,
+        "system_chars": 22824,
+        "system_tokens": 6851,
+        "manual_tokens": 6833,
+        "messages_tokens": 7044,
         "tools_count": 8,
-        "tools_chars": 26894,
-        "tools_tokens": 8065,
-        "total_tokens": 14978
+        "tools_chars": 27580,
+        "tools_tokens": 8270,
+        "total_tokens": 15314
       }
     },
     "admin_intent_typical": {
@@ -1174,8 +1169,8 @@
           "index": 0,
           "role": "system",
           "label": "# Operating manual",
-          "chars": 22392,
-          "tokens": 6721,
+          "chars": 22824,
+          "tokens": 6851,
           "per_turn": false
         },
         {
@@ -1190,8 +1185,8 @@
           "index": 2,
           "role": "user",
           "label": "[Context — current date/time, refreshed each turn; not part of your instructions",
-          "chars": 473,
-          "tokens": 142,
+          "chars": 476,
+          "tokens": 143,
           "per_turn": true
         },
         {
@@ -1239,8 +1234,8 @@
         {
           "id": "working",
           "title": "Working through a task",
-          "chars": 1460,
-          "tokens": 439
+          "chars": 1765,
+          "tokens": 530
         },
         {
           "id": "failures",
@@ -1251,7 +1246,7 @@
         {
           "id": "finishing",
           "title": "Finishing",
-          "chars": 944,
+          "chars": 946,
           "tokens": 283
         },
         {
@@ -1263,8 +1258,8 @@
         {
           "id": "where",
           "title": "Where things live",
-          "chars": 5407,
-          "tokens": 1623
+          "chars": 5517,
+          "tokens": 1656
         },
         {
           "id": "memory",
@@ -1305,14 +1300,14 @@
         {
           "id": "writing",
           "title": "Writing the answer",
-          "chars": 943,
-          "tokens": 282
+          "chars": 911,
+          "tokens": 273
         },
         {
           "id": "deployment",
           "title": "This deployment",
-          "chars": 525,
-          "tokens": 157
+          "chars": 572,
+          "tokens": 171
         },
         {
           "id": "user",
@@ -1348,8 +1343,8 @@
         },
         {
           "title": "Working through a task",
-          "chars": 1462,
-          "tokens": 440,
+          "chars": 1767,
+          "tokens": 531,
           "id": "Working through a task"
         },
         {
@@ -1360,8 +1355,8 @@
         },
         {
           "title": "Finishing",
-          "chars": 946,
-          "tokens": 283,
+          "chars": 948,
+          "tokens": 284,
           "id": "Finishing"
         },
         {
@@ -1372,8 +1367,8 @@
         },
         {
           "title": "Where things live",
-          "chars": 5409,
-          "tokens": 1624,
+          "chars": 5519,
+          "tokens": 1657,
           "id": "Where things live"
         },
         {
@@ -1414,14 +1409,14 @@
         },
         {
           "title": "Writing the answer",
-          "chars": 945,
-          "tokens": 283,
+          "chars": 913,
+          "tokens": 273,
           "id": "Writing the answer"
         },
         {
           "title": "This deployment",
-          "chars": 527,
-          "tokens": 158,
+          "chars": 574,
+          "tokens": 172,
           "id": "This deployment"
         },
         {
@@ -1438,24 +1433,24 @@
           "tokens": 3527
         },
         {
+          "name": "change_task",
+          "chars": 5906,
+          "tokens": 1771
+        },
+        {
           "name": "automation_settings",
           "chars": 5751,
           "tokens": 1725
         },
         {
-          "name": "change_task",
-          "chars": 5361,
-          "tokens": 1608
+          "name": "web_fetch",
+          "chars": 5439,
+          "tokens": 1631
         },
         {
           "name": "manage_documents",
-          "chars": 4987,
-          "tokens": 1496
-        },
-        {
-          "name": "web_fetch",
-          "chars": 4717,
-          "tokens": 1415
+          "chars": 4972,
+          "tokens": 1491
         },
         {
           "name": "manage_memory",
@@ -1464,8 +1459,8 @@
         },
         {
           "name": "ask_user",
-          "chars": 4543,
-          "tokens": 1362
+          "chars": 4263,
+          "tokens": 1278
         },
         {
           "name": "manage_skills",
@@ -1473,14 +1468,14 @@
           "tokens": 1136
         },
         {
-          "name": "manage_notes",
-          "chars": 3368,
-          "tokens": 1010
+          "name": "find_wiki",
+          "chars": 2845,
+          "tokens": 853
         },
         {
           "name": "find_tasks",
-          "chars": 2483,
-          "tokens": 744
+          "chars": 2705,
+          "tokens": 811
         },
         {
           "name": "manage_settings",
@@ -1518,6 +1513,11 @@
           "tokens": 264
         },
         {
+          "name": "manage_mcp",
+          "chars": 867,
+          "tokens": 260
+        },
+        {
           "name": "read_chat",
           "chars": 868,
           "tokens": 260
@@ -1531,11 +1531,6 @@
           "name": "search_chats",
           "chars": 858,
           "tokens": 257
-        },
-        {
-          "name": "manage_mcp",
-          "chars": 730,
-          "tokens": 219
         },
         {
           "name": "manage_webhooks",
@@ -1564,14 +1559,14 @@
         }
       ],
       "totals": {
-        "system_chars": 22392,
-        "system_tokens": 6721,
-        "manual_tokens": 6704,
-        "messages_tokens": 6913,
+        "system_chars": 22824,
+        "system_tokens": 6851,
+        "manual_tokens": 6833,
+        "messages_tokens": 7044,
         "tools_count": 26,
-        "tools_chars": 65863,
-        "tools_tokens": 19751,
-        "total_tokens": 26664
+        "tools_chars": 66671,
+        "tools_tokens": 19992,
+        "total_tokens": 27036
       }
     },
     "admin_compact_manual": {
@@ -1581,8 +1576,8 @@
           "index": 0,
           "role": "system",
           "label": "# Operating manual",
-          "chars": 8624,
-          "tokens": 2588,
+          "chars": 8773,
+          "tokens": 2633,
           "per_turn": false
         },
         {
@@ -1597,8 +1592,8 @@
           "index": 2,
           "role": "user",
           "label": "[Context — current date/time, refreshed each turn; not part of your instructions",
-          "chars": 473,
-          "tokens": 142,
+          "chars": 476,
+          "tokens": 143,
           "per_turn": true
         },
         {
@@ -1634,7 +1629,7 @@
         {
           "id": "act",
           "title": "Act, don't describe",
-          "chars": 358,
+          "chars": 360,
           "tokens": 108
         },
         {
@@ -1658,8 +1653,8 @@
         {
           "id": "finishing",
           "title": "Finishing",
-          "chars": 343,
-          "tokens": 102
+          "chars": 345,
+          "tokens": 103
         },
         {
           "id": "trust",
@@ -1670,8 +1665,8 @@
         {
           "id": "where",
           "title": "Where things live",
-          "chars": 1379,
-          "tokens": 413
+          "chars": 1503,
+          "tokens": 450
         },
         {
           "id": "memory",
@@ -1712,14 +1707,14 @@
         {
           "id": "writing",
           "title": "Writing the answer",
-          "chars": 343,
-          "tokens": 102
+          "chars": 317,
+          "tokens": 95
         },
         {
           "id": "deployment",
           "title": "This deployment",
-          "chars": 525,
-          "tokens": 157
+          "chars": 572,
+          "tokens": 171
         },
         {
           "id": "user",
@@ -1743,8 +1738,8 @@
         },
         {
           "title": "Act, don't describe",
-          "chars": 360,
-          "tokens": 108,
+          "chars": 362,
+          "tokens": 109,
           "id": "Act, don't describe"
         },
         {
@@ -1767,8 +1762,8 @@
         },
         {
           "title": "Finishing",
-          "chars": 345,
-          "tokens": 103,
+          "chars": 347,
+          "tokens": 104,
           "id": "Finishing"
         },
         {
@@ -1779,8 +1774,8 @@
         },
         {
           "title": "Where things live",
-          "chars": 1381,
-          "tokens": 414,
+          "chars": 1505,
+          "tokens": 451,
           "id": "Where things live"
         },
         {
@@ -1821,14 +1816,14 @@
         },
         {
           "title": "Writing the answer",
-          "chars": 345,
-          "tokens": 103,
+          "chars": 319,
+          "tokens": 95,
           "id": "Writing the answer"
         },
         {
           "title": "This deployment",
-          "chars": 527,
-          "tokens": 158,
+          "chars": 574,
+          "tokens": 172,
           "id": "This deployment"
         },
         {
@@ -1839,6 +1834,11 @@
         }
       ],
       "tools": [
+        {
+          "name": "manage_project",
+          "chars": 12093,
+          "tokens": 3627
+        },
         {
           "name": "save_automation",
           "chars": 11758,
@@ -1861,8 +1861,13 @@
         },
         {
           "name": "manage_storyboard",
-          "chars": 6200,
-          "tokens": 1860
+          "chars": 6344,
+          "tokens": 1903
+        },
+        {
+          "name": "change_task",
+          "chars": 5906,
+          "tokens": 1771
         },
         {
           "name": "inspect_media",
@@ -1875,14 +1880,14 @@
           "tokens": 1725
         },
         {
-          "name": "change_task",
-          "chars": 5361,
-          "tokens": 1608
+          "name": "organise_tasks",
+          "chars": 5529,
+          "tokens": 1658
         },
         {
-          "name": "lead_workers",
-          "chars": 5331,
-          "tokens": 1599
+          "name": "web_fetch",
+          "chars": 5439,
+          "tokens": 1631
         },
         {
           "name": "edit_video",
@@ -1890,24 +1895,19 @@
           "tokens": 1587
         },
         {
+          "name": "manage_review",
+          "chars": 5287,
+          "tokens": 1586
+        },
+        {
           "name": "write_wiki",
-          "chars": 5267,
-          "tokens": 1580
+          "chars": 5241,
+          "tokens": 1572
         },
         {
           "name": "manage_documents",
-          "chars": 4987,
-          "tokens": 1496
-        },
-        {
-          "name": "manage_review",
-          "chars": 4754,
-          "tokens": 1426
-        },
-        {
-          "name": "web_fetch",
-          "chars": 4717,
-          "tokens": 1415
+          "chars": 4972,
+          "tokens": 1491
         },
         {
           "name": "manage_memory",
@@ -1915,19 +1915,19 @@
           "tokens": 1402
         },
         {
-          "name": "manage_project",
-          "chars": 4588,
-          "tokens": 1376
+          "name": "propose_plan",
+          "chars": 4529,
+          "tokens": 1358
         },
         {
           "name": "ask_user",
-          "chars": 4543,
-          "tokens": 1362
+          "chars": 4263,
+          "tokens": 1278
         },
         {
           "name": "ui_control",
-          "chars": 4050,
-          "tokens": 1215
+          "chars": 4008,
+          "tokens": 1202
         },
         {
           "name": "manage_skills",
@@ -1935,24 +1935,14 @@
           "tokens": 1136
         },
         {
+          "name": "delegate_task",
+          "chars": 3542,
+          "tokens": 1062
+        },
+        {
           "name": "manage_open_items",
           "chars": 3463,
           "tokens": 1041
-        },
-        {
-          "name": "manage_notes",
-          "chars": 3368,
-          "tokens": 1010
-        },
-        {
-          "name": "organise_tasks",
-          "chars": 3298,
-          "tokens": 989
-        },
-        {
-          "name": "propose_plan",
-          "chars": 2988,
-          "tokens": 896
         },
         {
           "name": "find_visual",
@@ -1975,24 +1965,24 @@
           "tokens": 834
         },
         {
-          "name": "organise_wiki",
-          "chars": 2664,
-          "tokens": 799
+          "name": "change_entity",
+          "chars": 2724,
+          "tokens": 817
         },
         {
           "name": "find_tasks",
-          "chars": 2483,
-          "tokens": 744
+          "chars": 2705,
+          "tokens": 811
+        },
+        {
+          "name": "organise_wiki",
+          "chars": 2700,
+          "tokens": 810
         },
         {
           "name": "manage_timeline",
           "chars": 2452,
           "tokens": 735
-        },
-        {
-          "name": "change_entity",
-          "chars": 2430,
-          "tokens": 729
         },
         {
           "name": "manage_gallery",
@@ -2030,6 +2020,11 @@
           "tokens": 556
         },
         {
+          "name": "schedule_wakeup",
+          "chars": 1844,
+          "tokens": 553
+        },
+        {
           "name": "update_steps",
           "chars": 1833,
           "tokens": 549
@@ -2045,14 +2040,9 @@
           "tokens": 546
         },
         {
-          "name": "schedule_wakeup",
-          "chars": 1759,
-          "tokens": 527
-        },
-        {
-          "name": "delegate_task",
-          "chars": 1695,
-          "tokens": 508
+          "name": "update_goal",
+          "chars": 1704,
+          "tokens": 511
         },
         {
           "name": "send_user",
@@ -2081,8 +2071,8 @@
         },
         {
           "name": "request_tools",
-          "chars": 1402,
-          "tokens": 420
+          "chars": 1472,
+          "tokens": 441
         },
         {
           "name": "file_to_wiki",
@@ -2098,11 +2088,6 @@
           "name": "link_entities",
           "chars": 1363,
           "tokens": 408
-        },
-        {
-          "name": "update_goal",
-          "chars": 1344,
-          "tokens": 403
         },
         {
           "name": "install_packages",
@@ -2126,13 +2111,13 @@
         },
         {
           "name": "find_entities",
-          "chars": 1218,
-          "tokens": 365
+          "chars": 1236,
+          "tokens": 370
         },
         {
           "name": "ask_lookout",
-          "chars": 1199,
-          "tokens": 359
+          "chars": 1156,
+          "tokens": 346
         },
         {
           "name": "app_api",
@@ -2143,11 +2128,6 @@
           "name": "report_plan_check",
           "chars": 1117,
           "tokens": 335
-        },
-        {
-          "name": "create_document",
-          "chars": 1097,
-          "tokens": 329
         },
         {
           "name": "manage_models",
@@ -2163,6 +2143,11 @@
           "name": "overnight_queue",
           "chars": 1081,
           "tokens": 324
+        },
+        {
+          "name": "create_document",
+          "chars": 1064,
+          "tokens": 319
         },
         {
           "name": "youtube_tool",
@@ -2188,6 +2173,11 @@
           "name": "text_to_speech",
           "chars": 999,
           "tokens": 299
+        },
+        {
+          "name": "resolve_entity",
+          "chars": 973,
+          "tokens": 291
         },
         {
           "name": "suggest_persona",
@@ -2230,6 +2220,11 @@
           "tokens": 261
         },
         {
+          "name": "manage_mcp",
+          "chars": 867,
+          "tokens": 260
+        },
+        {
           "name": "read_chat",
           "chars": 868,
           "tokens": 260
@@ -2253,11 +2248,6 @@
           "name": "edit_image",
           "chars": 847,
           "tokens": 254
-        },
-        {
-          "name": "resolve_entity",
-          "chars": 846,
-          "tokens": 253
         },
         {
           "name": "scan_email_unsubscribes",
@@ -2290,11 +2280,6 @@
           "tokens": 222
         },
         {
-          "name": "manage_mcp",
-          "chars": 730,
-          "tokens": 219
-        },
-        {
           "name": "download_attachment",
           "chars": 722,
           "tokens": 216
@@ -2308,6 +2293,11 @@
           "name": "use_tool",
           "chars": 705,
           "tokens": 211
+        },
+        {
+          "name": "ask_main",
+          "chars": 695,
+          "tokens": 208
         },
         {
           "name": "change_issue",
@@ -2411,14 +2401,14 @@
         }
       ],
       "totals": {
-        "system_chars": 8624,
-        "system_tokens": 2588,
-        "manual_tokens": 2570,
-        "messages_tokens": 2780,
-        "tools_count": 114,
-        "tools_chars": 232685,
-        "tools_tokens": 69766,
-        "total_tokens": 72546
+        "system_chars": 8773,
+        "system_tokens": 2633,
+        "manual_tokens": 2615,
+        "messages_tokens": 2826,
+        "tools_count": 113,
+        "tools_chars": 240659,
+        "tools_tokens": 72155,
+        "total_tokens": 74981
       }
     },
     "admin_compact_tools": {
@@ -2428,8 +2418,8 @@
           "index": 0,
           "role": "system",
           "label": "# Operating manual",
-          "chars": 8624,
-          "tokens": 2588,
+          "chars": 8773,
+          "tokens": 2633,
           "per_turn": false
         },
         {
@@ -2444,8 +2434,8 @@
           "index": 2,
           "role": "user",
           "label": "[Context — current date/time, refreshed each turn; not part of your instructions",
-          "chars": 473,
-          "tokens": 142,
+          "chars": 476,
+          "tokens": 143,
           "per_turn": true
         },
         {
@@ -2481,7 +2471,7 @@
         {
           "id": "act",
           "title": "Act, don't describe",
-          "chars": 358,
+          "chars": 360,
           "tokens": 108
         },
         {
@@ -2505,8 +2495,8 @@
         {
           "id": "finishing",
           "title": "Finishing",
-          "chars": 343,
-          "tokens": 102
+          "chars": 345,
+          "tokens": 103
         },
         {
           "id": "trust",
@@ -2517,8 +2507,8 @@
         {
           "id": "where",
           "title": "Where things live",
-          "chars": 1379,
-          "tokens": 413
+          "chars": 1503,
+          "tokens": 450
         },
         {
           "id": "memory",
@@ -2559,14 +2549,14 @@
         {
           "id": "writing",
           "title": "Writing the answer",
-          "chars": 343,
-          "tokens": 102
+          "chars": 317,
+          "tokens": 95
         },
         {
           "id": "deployment",
           "title": "This deployment",
-          "chars": 525,
-          "tokens": 157
+          "chars": 572,
+          "tokens": 171
         },
         {
           "id": "user",
@@ -2590,8 +2580,8 @@
         },
         {
           "title": "Act, don't describe",
-          "chars": 360,
-          "tokens": 108,
+          "chars": 362,
+          "tokens": 109,
           "id": "Act, don't describe"
         },
         {
@@ -2614,8 +2604,8 @@
         },
         {
           "title": "Finishing",
-          "chars": 345,
-          "tokens": 103,
+          "chars": 347,
+          "tokens": 104,
           "id": "Finishing"
         },
         {
@@ -2626,8 +2616,8 @@
         },
         {
           "title": "Where things live",
-          "chars": 1381,
-          "tokens": 414,
+          "chars": 1505,
+          "tokens": 451,
           "id": "Where things live"
         },
         {
@@ -2668,14 +2658,14 @@
         },
         {
           "title": "Writing the answer",
-          "chars": 345,
-          "tokens": 103,
+          "chars": 319,
+          "tokens": 95,
           "id": "Writing the answer"
         },
         {
           "title": "This deployment",
-          "chars": 527,
-          "tokens": 158,
+          "chars": 574,
+          "tokens": 172,
           "id": "This deployment"
         },
         {
@@ -2690,6 +2680,11 @@
           "name": "save_automation",
           "chars": 2781,
           "tokens": 834
+        },
+        {
+          "name": "manage_project",
+          "chars": 2113,
+          "tokens": 633
         },
         {
           "name": "inspect_media",
@@ -2712,14 +2707,19 @@
           "tokens": 483
         },
         {
+          "name": "organise_tasks",
+          "chars": 1551,
+          "tokens": 465
+        },
+        {
           "name": "change_task",
-          "chars": 1422,
-          "tokens": 426
+          "chars": 1486,
+          "tokens": 445
         },
         {
           "name": "request_tools",
-          "chars": 1402,
-          "tokens": 420
+          "chars": 1472,
+          "tokens": 441
         },
         {
           "name": "ui_control",
@@ -2733,13 +2733,8 @@
         },
         {
           "name": "ask_user",
-          "chars": 1281,
-          "tokens": 384
-        },
-        {
-          "name": "lead_workers",
-          "chars": 1238,
-          "tokens": 371
+          "chars": 1251,
+          "tokens": 375
         },
         {
           "name": "manage_research",
@@ -2747,14 +2742,14 @@
           "tokens": 359
         },
         {
+          "name": "manage_review",
+          "chars": 1194,
+          "tokens": 358
+        },
+        {
           "name": "manage_skills",
           "chars": 1183,
           "tokens": 354
-        },
-        {
-          "name": "manage_review",
-          "chars": 1178,
-          "tokens": 353
         },
         {
           "name": "draw_custom",
@@ -2762,9 +2757,9 @@
           "tokens": 352
         },
         {
-          "name": "manage_project",
-          "chars": 1166,
-          "tokens": 349
+          "name": "web_fetch",
+          "chars": 1056,
+          "tokens": 316
         },
         {
           "name": "write_wiki",
@@ -2777,14 +2772,9 @@
           "tokens": 312
         },
         {
-          "name": "manage_notes",
-          "chars": 1036,
-          "tokens": 310
-        },
-        {
-          "name": "organise_tasks",
-          "chars": 1019,
-          "tokens": 305
+          "name": "change_entity",
+          "chars": 978,
+          "tokens": 293
         },
         {
           "name": "find_wiki",
@@ -2792,19 +2782,14 @@
           "tokens": 291
         },
         {
-          "name": "change_entity",
-          "chars": 969,
-          "tokens": 290
-        },
-        {
-          "name": "web_fetch",
-          "chars": 930,
-          "tokens": 279
+          "name": "propose_plan",
+          "chars": 966,
+          "tokens": 289
         },
         {
           "name": "manage_storyboard",
-          "chars": 864,
-          "tokens": 259
+          "chars": 916,
+          "tokens": 274
         },
         {
           "name": "manage_open_items",
@@ -2852,19 +2837,19 @@
           "tokens": 198
         },
         {
-          "name": "propose_plan",
-          "chars": 622,
-          "tokens": 186
+          "name": "delegate_task",
+          "chars": 654,
+          "tokens": 196
+        },
+        {
+          "name": "find_tasks",
+          "chars": 618,
+          "tokens": 185
         },
         {
           "name": "time_calc",
           "chars": 610,
           "tokens": 183
-        },
-        {
-          "name": "find_tasks",
-          "chars": 590,
-          "tokens": 177
         },
         {
           "name": "manage_email",
@@ -2875,11 +2860,6 @@
           "name": "transcribe_media",
           "chars": 507,
           "tokens": 152
-        },
-        {
-          "name": "delegate_task",
-          "chars": 502,
-          "tokens": 150
         },
         {
           "name": "file_to_wiki",
@@ -2902,14 +2882,14 @@
           "tokens": 140
         },
         {
+          "name": "find_entities",
+          "chars": 467,
+          "tokens": 140
+        },
+        {
           "name": "control_automation",
           "chars": 464,
           "tokens": 139
-        },
-        {
-          "name": "find_entities",
-          "chars": 458,
-          "tokens": 137
         },
         {
           "name": "manage_vault",
@@ -3007,6 +2987,11 @@
           "tokens": 94
         },
         {
+          "name": "update_goal",
+          "chars": 316,
+          "tokens": 94
+        },
+        {
           "name": "draft_email",
           "chars": 311,
           "tokens": 93
@@ -3032,6 +3017,11 @@
           "tokens": 89
         },
         {
+          "name": "resolve_entity",
+          "chars": 295,
+          "tokens": 88
+        },
+        {
           "name": "draft_email_reply",
           "chars": 292,
           "tokens": 87
@@ -3040,16 +3030,6 @@
           "name": "edit_file",
           "chars": 290,
           "tokens": 87
-        },
-        {
-          "name": "update_goal",
-          "chars": 290,
-          "tokens": 87
-        },
-        {
-          "name": "schedule_wakeup",
-          "chars": 287,
-          "tokens": 86
         },
         {
           "name": "grep",
@@ -3068,6 +3048,11 @@
         },
         {
           "name": "log_plan_item",
+          "chars": 274,
+          "tokens": 82
+        },
+        {
+          "name": "schedule_wakeup",
           "chars": 274,
           "tokens": 82
         },
@@ -3147,11 +3132,6 @@
           "tokens": 68
         },
         {
-          "name": "resolve_entity",
-          "chars": 224,
-          "tokens": 67
-        },
-        {
           "name": "scan_email_unsubscribes",
           "chars": 223,
           "tokens": 66
@@ -3222,6 +3202,11 @@
           "tokens": 53
         },
         {
+          "name": "ask_main",
+          "chars": 175,
+          "tokens": 52
+        },
+        {
           "name": "ls",
           "chars": 156,
           "tokens": 46
@@ -3258,14 +3243,14 @@
         }
       ],
       "totals": {
-        "system_chars": 8624,
-        "system_tokens": 2588,
-        "manual_tokens": 2570,
-        "messages_tokens": 2780,
-        "tools_count": 114,
-        "tools_chars": 63333,
-        "tools_tokens": 18949,
-        "total_tokens": 21729
+        "system_chars": 8773,
+        "system_tokens": 2633,
+        "manual_tokens": 2615,
+        "messages_tokens": 2826,
+        "tools_count": 113,
+        "tools_chars": 63637,
+        "tools_tokens": 19039,
+        "total_tokens": 21865
       }
     },
     "admin_full_surface": {
@@ -3275,8 +3260,8 @@
           "index": 0,
           "role": "system",
           "label": "# Operating manual",
-          "chars": 89209,
-          "tokens": 26833,
+          "chars": 127032,
+          "tokens": 38179,
           "per_turn": false
         },
         {
@@ -3291,8 +3276,8 @@
           "index": 2,
           "role": "user",
           "label": "[Context — current date/time, refreshed each turn; not part of your instructions",
-          "chars": 473,
-          "tokens": 142,
+          "chars": 476,
+          "tokens": 143,
           "per_turn": true
         },
         {
@@ -3340,8 +3325,8 @@
         {
           "id": "working",
           "title": "Working through a task",
-          "chars": 1460,
-          "tokens": 439
+          "chars": 1765,
+          "tokens": 530
         },
         {
           "id": "failures",
@@ -3352,7 +3337,7 @@
         {
           "id": "finishing",
           "title": "Finishing",
-          "chars": 944,
+          "chars": 946,
           "tokens": 283
         },
         {
@@ -3364,8 +3349,8 @@
         {
           "id": "where",
           "title": "Where things live",
-          "chars": 5407,
-          "tokens": 1623
+          "chars": 5517,
+          "tokens": 1656
         },
         {
           "id": "memory",
@@ -3406,14 +3391,14 @@
         {
           "id": "writing",
           "title": "Writing the answer",
-          "chars": 943,
-          "tokens": 282
+          "chars": 911,
+          "tokens": 273
         },
         {
           "id": "deployment",
           "title": "This deployment",
-          "chars": 525,
-          "tokens": 157
+          "chars": 572,
+          "tokens": 171
         },
         {
           "id": "user",
@@ -3449,8 +3434,8 @@
         },
         {
           "title": "Working through a task",
-          "chars": 1462,
-          "tokens": 440,
+          "chars": 1767,
+          "tokens": 531,
           "id": "Working through a task"
         },
         {
@@ -3461,8 +3446,8 @@
         },
         {
           "title": "Finishing",
-          "chars": 946,
-          "tokens": 283,
+          "chars": 948,
+          "tokens": 284,
           "id": "Finishing"
         },
         {
@@ -3473,8 +3458,8 @@
         },
         {
           "title": "Where things live",
-          "chars": 5409,
-          "tokens": 1624,
+          "chars": 5519,
+          "tokens": 1657,
           "id": "Where things live"
         },
         {
@@ -3515,14 +3500,14 @@
         },
         {
           "title": "Writing the answer",
-          "chars": 945,
-          "tokens": 283,
+          "chars": 913,
+          "tokens": 273,
           "id": "Writing the answer"
         },
         {
           "title": "This deployment",
-          "chars": 527,
-          "tokens": 158,
+          "chars": 574,
+          "tokens": 172,
           "id": "This deployment"
         },
         {
@@ -3533,24 +3518,29 @@
         },
         {
           "title": "Text-mode tool guide",
-          "chars": 23305,
-          "tokens": 6999,
+          "chars": 28414,
+          "tokens": 8531,
           "id": "Text-mode tool guide"
         },
         {
           "title": "Additional tools",
-          "chars": 42995,
-          "tokens": 12956,
+          "chars": 75330,
+          "tokens": 22657,
           "id": "Additional tools"
         },
         {
           "title": "Tool rules",
-          "chars": 587,
-          "tokens": 176,
+          "chars": 534,
+          "tokens": 160,
           "id": "Tool rules"
         }
       ],
       "tools": [
+        {
+          "name": "manage_project",
+          "chars": 12093,
+          "tokens": 3627
+        },
         {
           "name": "save_automation",
           "chars": 11758,
@@ -3573,8 +3563,13 @@
         },
         {
           "name": "manage_storyboard",
-          "chars": 6200,
-          "tokens": 1860
+          "chars": 6344,
+          "tokens": 1903
+        },
+        {
+          "name": "change_task",
+          "chars": 5906,
+          "tokens": 1771
         },
         {
           "name": "inspect_media",
@@ -3587,14 +3582,14 @@
           "tokens": 1725
         },
         {
-          "name": "change_task",
-          "chars": 5361,
-          "tokens": 1608
+          "name": "organise_tasks",
+          "chars": 5529,
+          "tokens": 1658
         },
         {
-          "name": "lead_workers",
-          "chars": 5331,
-          "tokens": 1599
+          "name": "web_fetch",
+          "chars": 5439,
+          "tokens": 1631
         },
         {
           "name": "edit_video",
@@ -3602,24 +3597,19 @@
           "tokens": 1587
         },
         {
+          "name": "manage_review",
+          "chars": 5287,
+          "tokens": 1586
+        },
+        {
           "name": "write_wiki",
-          "chars": 5267,
-          "tokens": 1580
+          "chars": 5241,
+          "tokens": 1572
         },
         {
           "name": "manage_documents",
-          "chars": 4987,
-          "tokens": 1496
-        },
-        {
-          "name": "manage_review",
-          "chars": 4754,
-          "tokens": 1426
-        },
-        {
-          "name": "web_fetch",
-          "chars": 4717,
-          "tokens": 1415
+          "chars": 4972,
+          "tokens": 1491
         },
         {
           "name": "manage_memory",
@@ -3627,19 +3617,19 @@
           "tokens": 1402
         },
         {
-          "name": "manage_project",
-          "chars": 4588,
-          "tokens": 1376
+          "name": "propose_plan",
+          "chars": 4529,
+          "tokens": 1358
         },
         {
           "name": "ask_user",
-          "chars": 4543,
-          "tokens": 1362
+          "chars": 4263,
+          "tokens": 1278
         },
         {
           "name": "ui_control",
-          "chars": 4050,
-          "tokens": 1215
+          "chars": 4008,
+          "tokens": 1202
         },
         {
           "name": "manage_skills",
@@ -3647,24 +3637,14 @@
           "tokens": 1136
         },
         {
+          "name": "delegate_task",
+          "chars": 3542,
+          "tokens": 1062
+        },
+        {
           "name": "manage_open_items",
           "chars": 3463,
           "tokens": 1041
-        },
-        {
-          "name": "manage_notes",
-          "chars": 3368,
-          "tokens": 1010
-        },
-        {
-          "name": "organise_tasks",
-          "chars": 3298,
-          "tokens": 989
-        },
-        {
-          "name": "propose_plan",
-          "chars": 2988,
-          "tokens": 896
         },
         {
           "name": "find_visual",
@@ -3687,24 +3667,24 @@
           "tokens": 834
         },
         {
-          "name": "organise_wiki",
-          "chars": 2664,
-          "tokens": 799
+          "name": "change_entity",
+          "chars": 2724,
+          "tokens": 817
         },
         {
           "name": "find_tasks",
-          "chars": 2483,
-          "tokens": 744
+          "chars": 2705,
+          "tokens": 811
+        },
+        {
+          "name": "organise_wiki",
+          "chars": 2700,
+          "tokens": 810
         },
         {
           "name": "manage_timeline",
           "chars": 2452,
           "tokens": 735
-        },
-        {
-          "name": "change_entity",
-          "chars": 2430,
-          "tokens": 729
         },
         {
           "name": "manage_gallery",
@@ -3742,6 +3722,11 @@
           "tokens": 556
         },
         {
+          "name": "schedule_wakeup",
+          "chars": 1844,
+          "tokens": 553
+        },
+        {
           "name": "update_steps",
           "chars": 1833,
           "tokens": 549
@@ -3757,14 +3742,9 @@
           "tokens": 546
         },
         {
-          "name": "schedule_wakeup",
-          "chars": 1759,
-          "tokens": 527
-        },
-        {
-          "name": "delegate_task",
-          "chars": 1695,
-          "tokens": 508
+          "name": "update_goal",
+          "chars": 1704,
+          "tokens": 511
         },
         {
           "name": "send_user",
@@ -3793,8 +3773,8 @@
         },
         {
           "name": "request_tools",
-          "chars": 1402,
-          "tokens": 420
+          "chars": 1472,
+          "tokens": 441
         },
         {
           "name": "file_to_wiki",
@@ -3810,11 +3790,6 @@
           "name": "link_entities",
           "chars": 1363,
           "tokens": 408
-        },
-        {
-          "name": "update_goal",
-          "chars": 1344,
-          "tokens": 403
         },
         {
           "name": "install_packages",
@@ -3838,13 +3813,13 @@
         },
         {
           "name": "find_entities",
-          "chars": 1218,
-          "tokens": 365
+          "chars": 1236,
+          "tokens": 370
         },
         {
           "name": "ask_lookout",
-          "chars": 1199,
-          "tokens": 359
+          "chars": 1156,
+          "tokens": 346
         },
         {
           "name": "app_api",
@@ -3855,11 +3830,6 @@
           "name": "report_plan_check",
           "chars": 1117,
           "tokens": 335
-        },
-        {
-          "name": "create_document",
-          "chars": 1097,
-          "tokens": 329
         },
         {
           "name": "manage_models",
@@ -3875,6 +3845,11 @@
           "name": "overnight_queue",
           "chars": 1081,
           "tokens": 324
+        },
+        {
+          "name": "create_document",
+          "chars": 1064,
+          "tokens": 319
         },
         {
           "name": "youtube_tool",
@@ -3900,6 +3875,11 @@
           "name": "text_to_speech",
           "chars": 999,
           "tokens": 299
+        },
+        {
+          "name": "resolve_entity",
+          "chars": 973,
+          "tokens": 291
         },
         {
           "name": "suggest_persona",
@@ -3942,6 +3922,11 @@
           "tokens": 261
         },
         {
+          "name": "manage_mcp",
+          "chars": 867,
+          "tokens": 260
+        },
+        {
           "name": "read_chat",
           "chars": 868,
           "tokens": 260
@@ -3965,11 +3950,6 @@
           "name": "edit_image",
           "chars": 847,
           "tokens": 254
-        },
-        {
-          "name": "resolve_entity",
-          "chars": 846,
-          "tokens": 253
         },
         {
           "name": "scan_email_unsubscribes",
@@ -4002,11 +3982,6 @@
           "tokens": 222
         },
         {
-          "name": "manage_mcp",
-          "chars": 730,
-          "tokens": 219
-        },
-        {
           "name": "download_attachment",
           "chars": 722,
           "tokens": 216
@@ -4020,6 +3995,11 @@
           "name": "use_tool",
           "chars": 705,
           "tokens": 211
+        },
+        {
+          "name": "ask_main",
+          "chars": 695,
+          "tokens": 208
         },
         {
           "name": "change_issue",
@@ -4123,14 +4103,14 @@
         }
       ],
       "totals": {
-        "system_chars": 89209,
-        "system_tokens": 26833,
-        "manual_tokens": 6683,
-        "messages_tokens": 27025,
-        "tools_count": 114,
-        "tools_chars": 232685,
-        "tools_tokens": 69766,
-        "total_tokens": 96791
+        "system_chars": 127032,
+        "system_tokens": 38179,
+        "manual_tokens": 6812,
+        "messages_tokens": 38372,
+        "tools_count": 113,
+        "tools_chars": 240659,
+        "tools_tokens": 72155,
+        "total_tokens": 110527
       }
     },
     "admin_text_tools": {
@@ -4140,8 +4120,8 @@
           "index": 0,
           "role": "system",
           "label": "# Operating manual",
-          "chars": 89209,
-          "tokens": 26833,
+          "chars": 127032,
+          "tokens": 38179,
           "per_turn": false
         },
         {
@@ -4156,8 +4136,8 @@
           "index": 2,
           "role": "user",
           "label": "[Context — current date/time, refreshed each turn; not part of your instructions",
-          "chars": 473,
-          "tokens": 142,
+          "chars": 476,
+          "tokens": 143,
           "per_turn": true
         },
         {
@@ -4205,8 +4185,8 @@
         {
           "id": "working",
           "title": "Working through a task",
-          "chars": 1460,
-          "tokens": 439
+          "chars": 1765,
+          "tokens": 530
         },
         {
           "id": "failures",
@@ -4217,7 +4197,7 @@
         {
           "id": "finishing",
           "title": "Finishing",
-          "chars": 944,
+          "chars": 946,
           "tokens": 283
         },
         {
@@ -4229,8 +4209,8 @@
         {
           "id": "where",
           "title": "Where things live",
-          "chars": 5407,
-          "tokens": 1623
+          "chars": 5517,
+          "tokens": 1656
         },
         {
           "id": "memory",
@@ -4271,14 +4251,14 @@
         {
           "id": "writing",
           "title": "Writing the answer",
-          "chars": 943,
-          "tokens": 282
+          "chars": 911,
+          "tokens": 273
         },
         {
           "id": "deployment",
           "title": "This deployment",
-          "chars": 525,
-          "tokens": 157
+          "chars": 572,
+          "tokens": 171
         },
         {
           "id": "user",
@@ -4314,8 +4294,8 @@
         },
         {
           "title": "Working through a task",
-          "chars": 1462,
-          "tokens": 440,
+          "chars": 1767,
+          "tokens": 531,
           "id": "Working through a task"
         },
         {
@@ -4326,8 +4306,8 @@
         },
         {
           "title": "Finishing",
-          "chars": 946,
-          "tokens": 283,
+          "chars": 948,
+          "tokens": 284,
           "id": "Finishing"
         },
         {
@@ -4338,8 +4318,8 @@
         },
         {
           "title": "Where things live",
-          "chars": 5409,
-          "tokens": 1624,
+          "chars": 5519,
+          "tokens": 1657,
           "id": "Where things live"
         },
         {
@@ -4380,14 +4360,14 @@
         },
         {
           "title": "Writing the answer",
-          "chars": 945,
-          "tokens": 283,
+          "chars": 913,
+          "tokens": 273,
           "id": "Writing the answer"
         },
         {
           "title": "This deployment",
-          "chars": 527,
-          "tokens": 158,
+          "chars": 574,
+          "tokens": 172,
           "id": "This deployment"
         },
         {
@@ -4398,33 +4378,33 @@
         },
         {
           "title": "Text-mode tool guide",
-          "chars": 23305,
-          "tokens": 6999,
+          "chars": 28414,
+          "tokens": 8531,
           "id": "Text-mode tool guide"
         },
         {
           "title": "Additional tools",
-          "chars": 42995,
-          "tokens": 12956,
+          "chars": 75330,
+          "tokens": 22657,
           "id": "Additional tools"
         },
         {
           "title": "Tool rules",
-          "chars": 587,
-          "tokens": 176,
+          "chars": 534,
+          "tokens": 160,
           "id": "Tool rules"
         }
       ],
       "tools": [],
       "totals": {
-        "system_chars": 89209,
-        "system_tokens": 26833,
-        "manual_tokens": 6683,
-        "messages_tokens": 27025,
+        "system_chars": 127032,
+        "system_tokens": 38179,
+        "manual_tokens": 6812,
+        "messages_tokens": 38372,
         "tools_count": 0,
         "tools_chars": 0,
         "tools_tokens": 0,
-        "total_tokens": 27025
+        "total_tokens": 38372
       }
     },
     "user_native": {
@@ -4434,8 +4414,8 @@
           "index": 0,
           "role": "system",
           "label": "# Operating manual",
-          "chars": 12882,
-          "tokens": 3866,
+          "chars": 13277,
+          "tokens": 3984,
           "per_turn": false
         },
         {
@@ -4450,8 +4430,8 @@
           "index": 2,
           "role": "user",
           "label": "[Context — current date/time, refreshed each turn; not part of your instructions",
-          "chars": 473,
-          "tokens": 142,
+          "chars": 476,
+          "tokens": 143,
           "per_turn": true
         },
         {
@@ -4499,8 +4479,8 @@
         {
           "id": "working",
           "title": "Working through a task",
-          "chars": 1229,
-          "tokens": 368
+          "chars": 1534,
+          "tokens": 460
         },
         {
           "id": "failures",
@@ -4511,7 +4491,7 @@
         {
           "id": "finishing",
           "title": "Finishing",
-          "chars": 944,
+          "chars": 946,
           "tokens": 283
         },
         {
@@ -4523,8 +4503,8 @@
         {
           "id": "where",
           "title": "Where things live",
-          "chars": 3859,
-          "tokens": 1157
+          "chars": 3932,
+          "tokens": 1179
         },
         {
           "id": "files",
@@ -4541,14 +4521,14 @@
         {
           "id": "writing",
           "title": "Writing the answer",
-          "chars": 731,
-          "tokens": 219
+          "chars": 699,
+          "tokens": 209
         },
         {
           "id": "deployment",
           "title": "This deployment",
-          "chars": 419,
-          "tokens": 125
+          "chars": 466,
+          "tokens": 139
         },
         {
           "id": "user",
@@ -4584,8 +4564,8 @@
         },
         {
           "title": "Working through a task",
-          "chars": 1231,
-          "tokens": 369,
+          "chars": 1536,
+          "tokens": 460,
           "id": "Working through a task"
         },
         {
@@ -4596,8 +4576,8 @@
         },
         {
           "title": "Finishing",
-          "chars": 946,
-          "tokens": 283,
+          "chars": 948,
+          "tokens": 284,
           "id": "Finishing"
         },
         {
@@ -4608,8 +4588,8 @@
         },
         {
           "title": "Where things live",
-          "chars": 3861,
-          "tokens": 1158,
+          "chars": 3934,
+          "tokens": 1180,
           "id": "Where things live"
         },
         {
@@ -4626,14 +4606,14 @@
         },
         {
           "title": "Writing the answer",
-          "chars": 733,
-          "tokens": 219,
+          "chars": 701,
+          "tokens": 210,
           "id": "Writing the answer"
         },
         {
           "title": "This deployment",
-          "chars": 421,
-          "tokens": 126,
+          "chars": 468,
+          "tokens": 140,
           "id": "This deployment"
         },
         {
@@ -4644,6 +4624,11 @@
         }
       ],
       "tools": [
+        {
+          "name": "manage_project",
+          "chars": 12093,
+          "tokens": 3627
+        },
         {
           "name": "animate_puppets",
           "chars": 8896,
@@ -4661,8 +4646,13 @@
         },
         {
           "name": "manage_storyboard",
-          "chars": 6200,
-          "tokens": 1860
+          "chars": 6344,
+          "tokens": 1903
+        },
+        {
+          "name": "change_task",
+          "chars": 5906,
+          "tokens": 1771
         },
         {
           "name": "inspect_media",
@@ -4670,14 +4660,14 @@
           "tokens": 1748
         },
         {
-          "name": "change_task",
-          "chars": 5361,
-          "tokens": 1608
+          "name": "organise_tasks",
+          "chars": 5529,
+          "tokens": 1658
         },
         {
-          "name": "lead_workers",
-          "chars": 5331,
-          "tokens": 1599
+          "name": "web_fetch",
+          "chars": 5439,
+          "tokens": 1631
         },
         {
           "name": "edit_video",
@@ -4685,24 +4675,19 @@
           "tokens": 1587
         },
         {
+          "name": "manage_review",
+          "chars": 5287,
+          "tokens": 1586
+        },
+        {
           "name": "write_wiki",
-          "chars": 5267,
-          "tokens": 1580
+          "chars": 5241,
+          "tokens": 1572
         },
         {
           "name": "manage_documents",
-          "chars": 4987,
-          "tokens": 1496
-        },
-        {
-          "name": "manage_review",
-          "chars": 4754,
-          "tokens": 1426
-        },
-        {
-          "name": "web_fetch",
-          "chars": 4717,
-          "tokens": 1415
+          "chars": 4972,
+          "tokens": 1491
         },
         {
           "name": "manage_memory",
@@ -4710,39 +4695,29 @@
           "tokens": 1402
         },
         {
-          "name": "manage_project",
-          "chars": 4588,
-          "tokens": 1376
+          "name": "propose_plan",
+          "chars": 4529,
+          "tokens": 1358
         },
         {
           "name": "ask_user",
-          "chars": 4543,
-          "tokens": 1362
+          "chars": 4263,
+          "tokens": 1278
         },
         {
           "name": "ui_control",
-          "chars": 4050,
-          "tokens": 1215
+          "chars": 4008,
+          "tokens": 1202
+        },
+        {
+          "name": "delegate_task",
+          "chars": 3542,
+          "tokens": 1062
         },
         {
           "name": "manage_open_items",
           "chars": 3463,
           "tokens": 1041
-        },
-        {
-          "name": "manage_notes",
-          "chars": 3368,
-          "tokens": 1010
-        },
-        {
-          "name": "organise_tasks",
-          "chars": 3298,
-          "tokens": 989
-        },
-        {
-          "name": "propose_plan",
-          "chars": 2988,
-          "tokens": 896
         },
         {
           "name": "find_visual",
@@ -4765,24 +4740,24 @@
           "tokens": 834
         },
         {
-          "name": "organise_wiki",
-          "chars": 2664,
-          "tokens": 799
+          "name": "change_entity",
+          "chars": 2724,
+          "tokens": 817
         },
         {
           "name": "find_tasks",
-          "chars": 2483,
-          "tokens": 744
+          "chars": 2705,
+          "tokens": 811
+        },
+        {
+          "name": "organise_wiki",
+          "chars": 2700,
+          "tokens": 810
         },
         {
           "name": "manage_timeline",
           "chars": 2452,
           "tokens": 735
-        },
-        {
-          "name": "change_entity",
-          "chars": 2430,
-          "tokens": 729
         },
         {
           "name": "manage_gallery",
@@ -4820,6 +4795,11 @@
           "tokens": 556
         },
         {
+          "name": "schedule_wakeup",
+          "chars": 1844,
+          "tokens": 553
+        },
+        {
           "name": "update_steps",
           "chars": 1833,
           "tokens": 549
@@ -4835,14 +4815,9 @@
           "tokens": 546
         },
         {
-          "name": "schedule_wakeup",
-          "chars": 1759,
-          "tokens": 527
-        },
-        {
-          "name": "delegate_task",
-          "chars": 1695,
-          "tokens": 508
+          "name": "update_goal",
+          "chars": 1704,
+          "tokens": 511
         },
         {
           "name": "send_user",
@@ -4861,8 +4836,8 @@
         },
         {
           "name": "request_tools",
-          "chars": 1402,
-          "tokens": 420
+          "chars": 1472,
+          "tokens": 441
         },
         {
           "name": "file_to_wiki",
@@ -4878,11 +4853,6 @@
           "name": "link_entities",
           "chars": 1363,
           "tokens": 408
-        },
-        {
-          "name": "update_goal",
-          "chars": 1344,
-          "tokens": 403
         },
         {
           "name": "install_packages",
@@ -4906,13 +4876,13 @@
         },
         {
           "name": "find_entities",
-          "chars": 1218,
-          "tokens": 365
+          "chars": 1236,
+          "tokens": 370
         },
         {
           "name": "ask_lookout",
-          "chars": 1199,
-          "tokens": 359
+          "chars": 1156,
+          "tokens": 346
         },
         {
           "name": "app_api",
@@ -4925,14 +4895,14 @@
           "tokens": 335
         },
         {
-          "name": "create_document",
-          "chars": 1097,
-          "tokens": 329
-        },
-        {
           "name": "api_call",
           "chars": 1081,
           "tokens": 324
+        },
+        {
+          "name": "create_document",
+          "chars": 1064,
+          "tokens": 319
         },
         {
           "name": "youtube_tool",
@@ -4958,6 +4928,11 @@
           "name": "text_to_speech",
           "chars": 999,
           "tokens": 299
+        },
+        {
+          "name": "resolve_entity",
+          "chars": 973,
+          "tokens": 291
         },
         {
           "name": "suggest_persona",
@@ -5010,11 +4985,6 @@
           "tokens": 254
         },
         {
-          "name": "resolve_entity",
-          "chars": 846,
-          "tokens": 253
-        },
-        {
           "name": "scan_email_unsubscribes",
           "chars": 842,
           "tokens": 252
@@ -5058,6 +5028,11 @@
           "name": "use_tool",
           "chars": 705,
           "tokens": 211
+        },
+        {
+          "name": "ask_main",
+          "chars": 695,
+          "tokens": 208
         },
         {
           "name": "change_issue",
@@ -5136,14 +5111,14 @@
         }
       ],
       "totals": {
-        "system_chars": 12882,
-        "system_tokens": 3866,
-        "manual_tokens": 3852,
-        "messages_tokens": 4058,
-        "tools_count": 98,
-        "tools_chars": 200521,
-        "tools_tokens": 60122,
-        "total_tokens": 64180
+        "system_chars": 13277,
+        "system_tokens": 3984,
+        "manual_tokens": 3970,
+        "messages_tokens": 4177,
+        "tools_count": 97,
+        "tools_chars": 208358,
+        "tools_tokens": 62470,
+        "total_tokens": 66647
       }
     },
     "persona_native": {
@@ -5153,8 +5128,8 @@
           "index": 0,
           "role": "system",
           "label": "You are Ada, a calm and precise assistant.",
-          "chars": 22511,
-          "tokens": 6757,
+          "chars": 22943,
+          "tokens": 6887,
           "per_turn": false
         },
         {
@@ -5169,8 +5144,8 @@
           "index": 2,
           "role": "user",
           "label": "[Context — current date/time, refreshed each turn; not part of your instructions",
-          "chars": 473,
-          "tokens": 142,
+          "chars": 476,
+          "tokens": 143,
           "per_turn": true
         },
         {
@@ -5218,8 +5193,8 @@
         {
           "id": "working",
           "title": "Working through a task",
-          "chars": 1460,
-          "tokens": 439
+          "chars": 1765,
+          "tokens": 530
         },
         {
           "id": "failures",
@@ -5230,7 +5205,7 @@
         {
           "id": "finishing",
           "title": "Finishing",
-          "chars": 944,
+          "chars": 946,
           "tokens": 283
         },
         {
@@ -5242,8 +5217,8 @@
         {
           "id": "where",
           "title": "Where things live",
-          "chars": 5407,
-          "tokens": 1623
+          "chars": 5517,
+          "tokens": 1656
         },
         {
           "id": "memory",
@@ -5284,14 +5259,14 @@
         {
           "id": "writing",
           "title": "Writing the answer",
-          "chars": 943,
-          "tokens": 282
+          "chars": 911,
+          "tokens": 273
         },
         {
           "id": "deployment",
           "title": "This deployment",
-          "chars": 525,
-          "tokens": 157
+          "chars": 572,
+          "tokens": 171
         },
         {
           "id": "user",
@@ -5333,8 +5308,8 @@
         },
         {
           "title": "Working through a task",
-          "chars": 1462,
-          "tokens": 440,
+          "chars": 1767,
+          "tokens": 531,
           "id": "Working through a task"
         },
         {
@@ -5345,8 +5320,8 @@
         },
         {
           "title": "Finishing",
-          "chars": 946,
-          "tokens": 283,
+          "chars": 948,
+          "tokens": 284,
           "id": "Finishing"
         },
         {
@@ -5357,8 +5332,8 @@
         },
         {
           "title": "Where things live",
-          "chars": 5409,
-          "tokens": 1624,
+          "chars": 5519,
+          "tokens": 1657,
           "id": "Where things live"
         },
         {
@@ -5399,14 +5374,14 @@
         },
         {
           "title": "Writing the answer",
-          "chars": 945,
-          "tokens": 283,
+          "chars": 913,
+          "tokens": 273,
           "id": "Writing the answer"
         },
         {
           "title": "This deployment",
-          "chars": 527,
-          "tokens": 158,
+          "chars": 574,
+          "tokens": 172,
           "id": "This deployment"
         },
         {
@@ -5417,6 +5392,11 @@
         }
       ],
       "tools": [
+        {
+          "name": "manage_project",
+          "chars": 12093,
+          "tokens": 3627
+        },
         {
           "name": "save_automation",
           "chars": 11758,
@@ -5439,8 +5419,13 @@
         },
         {
           "name": "manage_storyboard",
-          "chars": 6200,
-          "tokens": 1860
+          "chars": 6344,
+          "tokens": 1903
+        },
+        {
+          "name": "change_task",
+          "chars": 5906,
+          "tokens": 1771
         },
         {
           "name": "inspect_media",
@@ -5453,14 +5438,14 @@
           "tokens": 1725
         },
         {
-          "name": "change_task",
-          "chars": 5361,
-          "tokens": 1608
+          "name": "organise_tasks",
+          "chars": 5529,
+          "tokens": 1658
         },
         {
-          "name": "lead_workers",
-          "chars": 5331,
-          "tokens": 1599
+          "name": "web_fetch",
+          "chars": 5439,
+          "tokens": 1631
         },
         {
           "name": "edit_video",
@@ -5468,24 +5453,19 @@
           "tokens": 1587
         },
         {
+          "name": "manage_review",
+          "chars": 5287,
+          "tokens": 1586
+        },
+        {
           "name": "write_wiki",
-          "chars": 5267,
-          "tokens": 1580
+          "chars": 5241,
+          "tokens": 1572
         },
         {
           "name": "manage_documents",
-          "chars": 4987,
-          "tokens": 1496
-        },
-        {
-          "name": "manage_review",
-          "chars": 4754,
-          "tokens": 1426
-        },
-        {
-          "name": "web_fetch",
-          "chars": 4717,
-          "tokens": 1415
+          "chars": 4972,
+          "tokens": 1491
         },
         {
           "name": "manage_memory",
@@ -5493,19 +5473,19 @@
           "tokens": 1402
         },
         {
-          "name": "manage_project",
-          "chars": 4588,
-          "tokens": 1376
+          "name": "propose_plan",
+          "chars": 4529,
+          "tokens": 1358
         },
         {
           "name": "ask_user",
-          "chars": 4543,
-          "tokens": 1362
+          "chars": 4263,
+          "tokens": 1278
         },
         {
           "name": "ui_control",
-          "chars": 4050,
-          "tokens": 1215
+          "chars": 4008,
+          "tokens": 1202
         },
         {
           "name": "manage_skills",
@@ -5513,24 +5493,14 @@
           "tokens": 1136
         },
         {
+          "name": "delegate_task",
+          "chars": 3542,
+          "tokens": 1062
+        },
+        {
           "name": "manage_open_items",
           "chars": 3463,
           "tokens": 1041
-        },
-        {
-          "name": "manage_notes",
-          "chars": 3368,
-          "tokens": 1010
-        },
-        {
-          "name": "organise_tasks",
-          "chars": 3298,
-          "tokens": 989
-        },
-        {
-          "name": "propose_plan",
-          "chars": 2988,
-          "tokens": 896
         },
         {
           "name": "find_visual",
@@ -5553,24 +5523,24 @@
           "tokens": 834
         },
         {
-          "name": "organise_wiki",
-          "chars": 2664,
-          "tokens": 799
+          "name": "change_entity",
+          "chars": 2724,
+          "tokens": 817
         },
         {
           "name": "find_tasks",
-          "chars": 2483,
-          "tokens": 744
+          "chars": 2705,
+          "tokens": 811
+        },
+        {
+          "name": "organise_wiki",
+          "chars": 2700,
+          "tokens": 810
         },
         {
           "name": "manage_timeline",
           "chars": 2452,
           "tokens": 735
-        },
-        {
-          "name": "change_entity",
-          "chars": 2430,
-          "tokens": 729
         },
         {
           "name": "manage_gallery",
@@ -5608,6 +5578,11 @@
           "tokens": 556
         },
         {
+          "name": "schedule_wakeup",
+          "chars": 1844,
+          "tokens": 553
+        },
+        {
           "name": "update_steps",
           "chars": 1833,
           "tokens": 549
@@ -5623,14 +5598,9 @@
           "tokens": 546
         },
         {
-          "name": "schedule_wakeup",
-          "chars": 1759,
-          "tokens": 527
-        },
-        {
-          "name": "delegate_task",
-          "chars": 1695,
-          "tokens": 508
+          "name": "update_goal",
+          "chars": 1704,
+          "tokens": 511
         },
         {
           "name": "send_user",
@@ -5659,8 +5629,8 @@
         },
         {
           "name": "request_tools",
-          "chars": 1402,
-          "tokens": 420
+          "chars": 1472,
+          "tokens": 441
         },
         {
           "name": "file_to_wiki",
@@ -5676,11 +5646,6 @@
           "name": "link_entities",
           "chars": 1363,
           "tokens": 408
-        },
-        {
-          "name": "update_goal",
-          "chars": 1344,
-          "tokens": 403
         },
         {
           "name": "install_packages",
@@ -5704,13 +5669,13 @@
         },
         {
           "name": "find_entities",
-          "chars": 1218,
-          "tokens": 365
+          "chars": 1236,
+          "tokens": 370
         },
         {
           "name": "ask_lookout",
-          "chars": 1199,
-          "tokens": 359
+          "chars": 1156,
+          "tokens": 346
         },
         {
           "name": "app_api",
@@ -5721,11 +5686,6 @@
           "name": "report_plan_check",
           "chars": 1117,
           "tokens": 335
-        },
-        {
-          "name": "create_document",
-          "chars": 1097,
-          "tokens": 329
         },
         {
           "name": "manage_models",
@@ -5741,6 +5701,11 @@
           "name": "overnight_queue",
           "chars": 1081,
           "tokens": 324
+        },
+        {
+          "name": "create_document",
+          "chars": 1064,
+          "tokens": 319
         },
         {
           "name": "youtube_tool",
@@ -5766,6 +5731,11 @@
           "name": "text_to_speech",
           "chars": 999,
           "tokens": 299
+        },
+        {
+          "name": "resolve_entity",
+          "chars": 973,
+          "tokens": 291
         },
         {
           "name": "suggest_persona",
@@ -5808,6 +5778,11 @@
           "tokens": 261
         },
         {
+          "name": "manage_mcp",
+          "chars": 867,
+          "tokens": 260
+        },
+        {
           "name": "read_chat",
           "chars": 868,
           "tokens": 260
@@ -5831,11 +5806,6 @@
           "name": "edit_image",
           "chars": 847,
           "tokens": 254
-        },
-        {
-          "name": "resolve_entity",
-          "chars": 846,
-          "tokens": 253
         },
         {
           "name": "scan_email_unsubscribes",
@@ -5868,11 +5838,6 @@
           "tokens": 222
         },
         {
-          "name": "manage_mcp",
-          "chars": 730,
-          "tokens": 219
-        },
-        {
           "name": "download_attachment",
           "chars": 722,
           "tokens": 216
@@ -5886,6 +5851,11 @@
           "name": "use_tool",
           "chars": 705,
           "tokens": 211
+        },
+        {
+          "name": "ask_main",
+          "chars": 695,
+          "tokens": 208
         },
         {
           "name": "change_issue",
@@ -5989,14 +5959,14 @@
         }
       ],
       "totals": {
-        "system_chars": 22511,
-        "system_tokens": 6757,
-        "manual_tokens": 6721,
-        "messages_tokens": 6949,
-        "tools_count": 114,
-        "tools_chars": 232685,
-        "tools_tokens": 69766,
-        "total_tokens": 76715
+        "system_chars": 22943,
+        "system_tokens": 6887,
+        "manual_tokens": 6850,
+        "messages_tokens": 7080,
+        "tools_count": 113,
+        "tools_chars": 240659,
+        "tools_tokens": 72155,
+        "total_tokens": 79235
       }
     }
   }

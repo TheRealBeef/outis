@@ -151,7 +151,7 @@ mark.doc-find-mark {
   max-height: 100% !important;
 }
 #doclib-selected-count {
-  color: color-mix(in srgb, var(--fg) 50%, transparent);
+  color: color-mix(in srgb, var(--fg) max(50%, var(--fg-min)), transparent);
   font-size: calc(10px * var(--font-scale));
 }
 .gallery-modal-content:has(#gallery-editor-container[data-display="flex"]) .gallery-editor-landing {
@@ -249,7 +249,7 @@ mark.doc-find-mark {
 }
 .gallery-editor-landing p {
   margin: 0;
-  opacity: 0.75;
+  opacity: max(0.75, var(--dim-min));
   font-size: var(--text-md);
   max-width: 320px;
 }
@@ -798,7 +798,7 @@ body.doc-find-active mark.doc-find-mark.current {
 .doc-email-richbody figure.richtext-image .richtext-image-caption {
   margin-top: calc(6px * var(--space-scale));
   max-width: 100%;
-  color: color-mix(in srgb, var(--fg) 68%, transparent);
+  color: color-mix(in srgb, var(--fg) max(68%, var(--fg-min)), transparent);
   font-size: 0.84em;
   line-height: 1.4;
   text-align: center;

@@ -443,7 +443,7 @@ _VIEW_TEXT = ("type", "category", "machine", "place", "size", "tag", "q")
 
 
 def normalize_views(value: Any) -> List[Dict[str, Any]]:
-    """``[{name, filters: {type, category, status, machine, place, size, tag, q, stale, waiting}, group, sort, layout?, detail?}]``."""
+    """``[{name, filters: {type, category, status, machine, place, size, tag, q, stale, waiting}, group, sort, layout?, detail?, pictures? (only False is kept)}]``."""
     if value is None:
         return []
     if not isinstance(value, list):
@@ -465,6 +465,8 @@ def normalize_views(value: Any) -> List[Dict[str, Any]]:
         filters.update({k: True for k in ("stale", "waiting") if f.get(k)})
         group = str(v.get("group") or "")
         looks = {k: v[k] for k, known in (("layout", C.PROJECT_BOARD_LAYOUTS), ("detail", C.PROJECT_BOARD_DETAILS)) if v.get(k) in known}
+        if v.get("pictures") is False:
+            looks["pictures"] = False
         out.append({"name": name, "filters": filters, "group": group if group in C.PROJECT_BOARD_GROUPS else "",
                     "sort": " ".join(str(v.get("sort") or "").split())[:20], **looks})
     if len(out) > C.PROJECT_BOARD_VIEWS_MAX:

@@ -6,8 +6,9 @@ import { icon as svgIcon } from '../ui/widgets/icons.js';
 import { esc as _escapeQueueText } from '../ui/widgets/escape.js';
 import { apiJson } from '../ui/boot/http.js';
 import { clamp } from '../ui/widgets/placement.js';
-import { chatState } from './chatState.js';
-import { _pendingPlanButton, sendKeepingDraft } from './turn/support.js';
+import { REFUSED, chatState } from './chatState.js';
+import { _pendingPlanButton, handleSlashCommand, isCommand, sendKeepingDraft } from './turn/support.js';
+import { commandRuns } from './drafts.js';
 import { _streamGenerations, chatTurnLive, chatRunGoesOn } from './streamRegistry.js';
 import { handleChatSubmit } from './turn/submit.js';
 import { attached as attachedQuestion, replyWhileRunning } from '../questions/pending.js';
@@ -16,6 +17,7 @@ export const _queuedAgentRequests = [];
 let _queuedDrainTimer = null;
 const _sendingNow = new Set();
 const SEND_NOW_WAIT_MS = 20000;
+let _commandRunning = false;
 let _queuedBubbleHost = null;
 let _queueRefreshSeq = 0;
 const _queueHeldByStop = new Set();
@@ -313,8 +315,25 @@ function _queueError(msg) {
   } catch (_) {}
 }
 
+/** Run a slash command once. true = done, 'refused' = not now (it said why), false = plain text for the agent. */
+async function _runCommand(text) {
+  if (!isCommand(text)) return false;
+  commandRuns(true);
+  try { return await handleSlashCommand(text); }
+  catch (err) { console.warn('slash command failed', err); return REFUSED; }
+  finally { commandRuns(false); }
+}
+
 // Claimed texts start a turn in their own chat, or go back to its queue with an error; never dropped.
-async function _sendClaimed(sid, texts, { what = 'The queued message' } = {}) {
+// A slash command leaves the queue either way: a refused one is in the box again.
+async function _sendClaimed(sid, claimed, { what = 'The queued message' } = {}) {
+  const texts = [];
+  for (const text of claimed) {
+    const done = sid === _queuedSessionId() && await _runCommand(text);
+    if (done === REFUSED) _returnTextsToComposer([text]);
+    else if (!done) texts.push(text);
+  }
+  if (!texts.length) return true;
   const message = texts.join('\n\n');
   let sent = false;
   if (sid === _queuedSessionId() && !chatTurnLive(sid) && uiModule.el('message')) {
@@ -400,12 +419,23 @@ export function queueStreamingComposerRequest() {
     });
     return true;
   }
-  if (_queueAgentRequest(queuedText)) {
+  const cleared = () => {
     queuedInput.value = '';
     queuedInput.dispatchEvent(new Event('input', { bubbles: true }));
     if (uiModule.autoResize) uiModule.autoResize(queuedInput);
     try { window._updateSendBtnIcon && window._updateSendBtnIcon(); } catch (_) {}
+  };
+  if (isCommand(queuedText)) {  // never for the agent: run it now
+    if (_commandRunning) return true;
+    _commandRunning = true;
+    _runCommand(queuedText).then((done) => {
+      const same = queuedInput.value.trim() === queuedText;
+      if (done === REFUSED) return;
+      if (done || _queueAgentRequest(queuedText)) { if (same) cleared(); }
+    }).finally(() => { _commandRunning = false; });
+    return true;
   }
+  if (_queueAgentRequest(queuedText)) cleared();
   return true;
 }
 

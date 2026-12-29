@@ -52,7 +52,7 @@ data class ReviewCard(val project: BoardProject, val every: List<String> = empty
 private val EVERY = mapOf("" to "Usual rhythm", "week" to "Every week", "month" to "Every month", "year" to "Every year", "never" to "Never due")
 
 /** The project a review is at: its card (Edit = summary, size, target, waiting, picture, progress), status and
- * category, priority, next steps. Everything saves at once, without the lead. */
+ * category, priority, next steps. Everything saves at once, without the agent. */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 internal fun ReviewProject(ctx: FeatureContext, pid: String, reviewed: String, refreshKey: Int, snack: SnackbarHostState, onArchived: () -> Unit) {
@@ -122,8 +122,9 @@ internal fun ReviewProject(ctx: FeatureContext, pid: String, reviewed: String, r
                 }, icon = OutisIcons.Plus, enabled = step.isNotBlank(), small = true)
             }
         }
-        ProjectSpotCard(api, pid, ProjectState(spot = p.spot, category = p.category), p.stage, !live, refreshKey + bump, snack,
-            { said -> scope.runAction(snack) { snack.showSnackbar(said) } }, onChanged = { bump++ }, onOpenPage = { ctx.openFeature("notes", it) })
+        ProjectSpotCard(api, pid, ProjectState(spot = p.spot, category = p.category), p.stage, !live, snack,
+            { said -> scope.runAction(snack) { snack.showSnackbar(said) } }, onChanged = { bump++ })
+        LogBrief(api, pid, !live, refreshKey + bump, { said -> scope.runAction(snack) { snack.showSnackbar(said) } }, onOpenPage = { ctx.openFeature("notes", it) })
     }
     if (editing) CardSummarySheet(cards, p, onDismiss = { editing = false }) { said ->
         editing = false

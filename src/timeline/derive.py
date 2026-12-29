@@ -254,8 +254,8 @@ def row_entry(row) -> Dict[str, Any]:
 # ── project / page ────────────────────────────────────────────────────────
 
 def for_project(owner, pid: str) -> List[Dict[str, Any]]:
-    """Project made / archived; lead runs started / ended; its Log's marked entries (progress, decision, tried, ...)."""
-    from core.database import LeadRun, Project, SessionLocal
+    """Project made / archived; its chats' goals started / ended; its Log's marked entries (progress, decision, tried, ...)."""
+    from core.database import ChatGoal, Project, ProjectChat, SessionLocal
     from src.projects import log_book, store as projects
     out: List[Optional[Dict[str, Any]]] = []
     link = {"type": "project", "id": pid}
@@ -267,14 +267,14 @@ def for_project(owner, pid: str) -> List[Dict[str, Any]]:
         if row.archived_at:
             out.append(entry("event", dates.from_date(row.archived_at), "Project archived", basis="project",
                              link=link))
-        for run in db.query(LeadRun).filter(LeadRun.project_id == pid).order_by(LeadRun.started_at).all():
-            goal = " ".join(str(run.goal or "").split())[:120]
-            rl = {"type": "lead", "id": run.id, "project": pid}
-            out.append(entry("event", dates.from_date(run.started_at),
-                             f"Lead run started: {goal}" if goal else "Lead run started", basis="lead", link=rl))
-            if run.ended_at:
-                out.append(entry("event", dates.from_date(run.ended_at), f"Lead run {run.status}", basis="lead",
-                                 link=rl))
+        for g in (db.query(ChatGoal).join(ProjectChat, ProjectChat.session_id == ChatGoal.session_id)
+                  .filter(ProjectChat.project_id == pid).order_by(ChatGoal.started_at).all()):
+            text = " ".join(str(g.text or "").split())[:120]
+            to = {"type": "chat", "id": g.session_id}
+            out.append(entry("event", dates.from_date(g.started_at), f"Goal started: {text}", basis="goal", link=to))
+            if g.ended_at:
+                out.append(entry("event", dates.from_date(g.ended_at), "Goal met" if g.status == "met" else "Goal ended",
+                                 basis="goal", link=to))
     for e in log_book.entries_of(owner, [projects.get(owner, pid, detail=False)])[pid]:
         if e["look"] not in ("note", "idea"):
             out.append(entry("event", e["day"], f"{e['kind']}: {e['text']}", basis="log", link=link))

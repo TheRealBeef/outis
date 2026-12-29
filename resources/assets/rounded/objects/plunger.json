@@ -1,0 +1,503 @@
+{
+ "name": "Plunger",
+ "kind": "object",
+ "colours": {
+  "rubber": "#e8443a",
+  "wood": "#f0b060",
+  "line": "#5a1410"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0.0,
+    0.0
+   ],
+   "shapes": [
+    {
+     "shape": "capsule",
+     "a": [
+      -27.5,
+      -6.5
+     ],
+     "b": [
+      27.5,
+      -6.5
+     ],
+     "r": 6.5,
+     "r2": 6.5,
+     "fill": "$rubber"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  },
+  {
+   "id": "cup",
+   "joint": [
+    0.0,
+    -7.8
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       24.06,
+       -7.8
+      ],
+      [
+       27.69,
+       -9.33
+      ],
+      [
+       28.89,
+       -13.18
+      ],
+      [
+       29.48,
+       -17.22
+      ],
+      [
+       29.8,
+       -21.29
+      ],
+      [
+       29.59,
+       -25.37
+      ],
+      [
+       28.97,
+       -29.41
+      ],
+      [
+       27.98,
+       -33.38
+      ],
+      [
+       26.59,
+       -37.21
+      ],
+      [
+       24.6,
+       -40.78
+      ],
+      [
+       22.14,
+       -44.03
+      ],
+      [
+       19.25,
+       -46.93
+      ],
+      [
+       16.11,
+       -49.53
+      ],
+      [
+       12.54,
+       -51.5
+      ],
+      [
+       8.62,
+       -52.63
+      ],
+      [
+       4.55,
+       -53.0
+      ],
+      [
+       0.47,
+       -53.0
+      ],
+      [
+       -3.62,
+       -53.0
+      ],
+      [
+       -7.7,
+       -52.8
+      ],
+      [
+       -11.66,
+       -51.83
+      ],
+      [
+       -15.32,
+       -50.04
+      ],
+      [
+       -18.57,
+       -47.56
+      ],
+      [
+       -21.49,
+       -44.71
+      ],
+      [
+       -24.08,
+       -41.56
+      ],
+      [
+       -26.18,
+       -38.05
+      ],
+      [
+       -27.71,
+       -34.27
+      ],
+      [
+       -28.77,
+       -30.32
+      ],
+      [
+       -29.5,
+       -26.3
+      ],
+      [
+       -29.78,
+       -22.23
+      ],
+      [
+       -29.59,
+       -18.15
+      ],
+      [
+       -29.03,
+       -14.1
+      ],
+      [
+       -28.16,
+       -10.12
+      ],
+      [
+       -24.99,
+       -7.88
+      ],
+      [
+       -20.9,
+       -7.8
+      ],
+      [
+       -16.82,
+       -7.8
+      ],
+      [
+       -12.73,
+       -7.8
+      ],
+      [
+       -8.64,
+       -7.8
+      ],
+      [
+       -4.55,
+       -7.8
+      ],
+      [
+       -0.47,
+       -7.8
+      ],
+      [
+       3.62,
+       -7.8
+      ],
+      [
+       7.71,
+       -7.8
+      ],
+      [
+       11.8,
+       -7.8
+      ],
+      [
+       15.88,
+       -7.8
+      ],
+      [
+       19.97,
+       -7.8
+      ]
+     ],
+     "fill": "$rubber",
+     "smooth": true
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       14.26,
+       -47.03
+      ],
+      [
+       15.77,
+       -46.66
+      ],
+      [
+       17.67,
+       -45.19
+      ],
+      [
+       19.56,
+       -43.73
+      ],
+      [
+       21.38,
+       -42.16
+      ],
+      [
+       22.96,
+       -40.37
+      ],
+      [
+       24.32,
+       -38.4
+      ],
+      [
+       25.44,
+       -36.28
+      ],
+      [
+       26.33,
+       -34.06
+      ],
+      [
+       27.07,
+       -31.78
+      ],
+      [
+       27.69,
+       -29.47
+      ],
+      [
+       28.13,
+       -27.11
+      ],
+      [
+       28.38,
+       -24.73
+      ],
+      [
+       28.44,
+       -22.34
+      ],
+      [
+       28.3,
+       -19.94
+      ],
+      [
+       28.03,
+       -17.56
+      ],
+      [
+       27.75,
+       -15.18
+      ],
+      [
+       26.74,
+       -13.07
+      ],
+      [
+       24.5,
+       -12.35
+      ],
+      [
+       22.11,
+       -12.35
+      ],
+      [
+       19.71,
+       -12.35
+      ],
+      [
+       17.32,
+       -12.44
+      ],
+      [
+       15.87,
+       -14.08
+      ],
+      [
+       16.27,
+       -16.43
+      ],
+      [
+       16.85,
+       -18.76
+      ],
+      [
+       17.39,
+       -21.09
+      ],
+      [
+       17.78,
+       -23.45
+      ],
+      [
+       17.94,
+       -25.84
+      ],
+      [
+       17.91,
+       -28.24
+      ],
+      [
+       17.73,
+       -30.63
+      ],
+      [
+       17.39,
+       -33.0
+      ],
+      [
+       16.94,
+       -35.35
+      ],
+      [
+       16.42,
+       -37.69
+      ],
+      [
+       15.88,
+       -40.03
+      ],
+      [
+       15.34,
+       -42.36
+      ],
+      [
+       14.8,
+       -44.7
+      ]
+     ],
+     "fill": "$rubber.shade",
+     "smooth": true,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": 1
+  },
+  {
+   "id": "handle",
+   "joint": [
+    0.0,
+    -53.0
+   ],
+   "shapes": [
+    {
+     "shape": "capsule",
+     "a": [
+      0.0,
+      -59.0
+     ],
+     "b": [
+      0.0,
+      -156.0
+     ],
+     "r": 8.0,
+     "r2": 8.0,
+     "fill": "$wood"
+    },
+    {
+     "shape": "rect",
+     "x": 1.6,
+     "y": -154.4,
+     "w": 5.44,
+     "h": 93.4,
+     "r": 2.72,
+     "fill": "$wood.shade",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -14.0,
+     "y": -65.0,
+     "w": 28,
+     "h": 16,
+     "r": 6,
+     "fill": "$rubber"
+    }
+   ],
+   "parent": "body",
+   "z": 2
+  },
+  {
+   "id": "grip",
+   "joint": [
+    0.0,
+    -131.2
+   ],
+   "shapes": [],
+   "parent": "handle",
+   "z": 3
+  }
+ ],
+ "units": 2,
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "states": {
+  "up": {
+   "cup": {
+    "scale_x": 1,
+    "scale_y": 1
+   },
+   "handle": {
+    "y": 0.0
+   }
+  },
+  "pressed": {
+   "cup": {
+    "scale_x": 1.1,
+    "scale_y": 0.58
+   },
+   "handle": {
+    "y": 0.231463
+   }
+  }
+ },
+ "asset": {
+  "style": "rounded",
+  "size_cm": {
+   "h": 48.0,
+   "w": 18.0,
+   "d": 18.0
+  },
+  "id": "plunger",
+  "name": "plunger",
+  "emoji": "1FAA0",
+  "group": "objects",
+  "subgroup": "household",
+  "tags": [
+   "plunger",
+   "toilet",
+   "bathroom",
+   "plumber",
+   "plumbing",
+   "unclog",
+   "blocked drain",
+   "suction",
+   "force cup",
+   "household"
+  ],
+  "kind": "object",
+  "template": "object_rigid",
+  "drawn": "side",
+  "main": "rubber",
+  "tier": 2,
+  "aliases": [
+   "toilet plunger",
+   "force cup",
+   "sink plunger"
+  ],
+  "wear": {
+   "part": "hand_r",
+   "point": "centre",
+   "fit": "held",
+   "self": "grip"
+  }
+ },
+ "description": "Rounded plunger standing upright on its cup: a fat soft bell with a pill lip on a chunky pill stick; red rubber cup and collar, light-brown wooden handle. States up and pressed (the cup squashes flat, the handle goes down): do them in turn to plunge. Holdable: attach {\"to\": \"<person>\"} puts it in the hand (asset.wear: its drawing-less grip part on the hand_r centre, fit held (its real size against the holder's); attach keys given override it: part hand_l, fit, behind ...); front view on a front-facing person. Standalone it keeps its own drawing."
+}

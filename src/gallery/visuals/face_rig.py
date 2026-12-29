@@ -240,6 +240,11 @@ def clean_expression(raw: Any, path: str = "expression") -> Dict[str, Any]:
                         errs.append(f"{path}.offsets.{k}.{p}: a number")
                 clean[_key(k)] = got
         out["offsets"] = {**out.get("offsets", {}), **clean}
+    if raw.get("tongue") not in (None, "", False):
+        if raw["tongue"] is True or _key(raw["tongue"]) == "out":
+            out["tongue"] = "out"
+        elif _key(raw["tongue"]) != "in":
+            errs.append(f"{path}.tongue: out or in")
     if raw.get("look") is not None:
         try:
             out["look"] = [max(-1.0, min(1.0, float(raw["look"][0]))), max(-1.0, min(1.0, float(raw["look"][1])))]
@@ -445,6 +450,8 @@ class Track:
                     if o.get("scale"):
                         props["scale"] = float(o["scale"])
                 out[p["id"]] = props
+        if ex.get("tongue") == "out" and vis == "rest":
+            out["tongue"] = {"swap": "out"}
         gaze = look if look is not None else tuple(ex.get("look") or (0.0, 0.0))
         if gaze and (abs(gaze[0]) > 1e-3 or abs(gaze[1]) > 1e-3):
             movers = self.parts["pupils"] or self.parts["eyes"]
@@ -472,6 +479,321 @@ def apply(pose: Dict[str, Dict[str, Any]], face: Dict[str, Dict[str, Any]]) -> N
                 cur["scale"] = cur.get("scale", 1.0) * v
             else:
                 cur[k] = cur.get(k, 0.0) + v
+
+
+def _profile(part: Dict[str, Any]) -> Optional[Tuple[Tuple[float, float], Tuple[float, float]]]:
+    """(front corner, back corner) of a mouth drawn from the side: its joint is one end of its line; else None."""
+    from src.gallery.visuals import rigs as R
+    pts = [q for pp, _c in R._all_points(part.get("drawing") or {}) for q in pp]
+    if len(pts) < 2:
+        return None
+    a, b = min(pts), max(pts)
+    jx, w = part["joint"][0], b[0] - a[0]
+    if w <= 0 or min(abs(jx - a[0]), abs(jx - b[0])) > 0.15 * w:
+        return None
+    return (a, b) if abs(jx - a[0]) < abs(jx - b[0]) else (b, a)
+
+
+def _inside(x: float, y: float, polys: Sequence[Sequence[Tuple[float, float]]]) -> bool:
+    from src.gallery.visuals import motion_matrix as MM
+    return any(MM._inside(x, y, q) for q in polys)
+
+
+def _with_lip(drawing: Dict[str, Any], polys: Sequence[Any], fill: str, back: Tuple[float, float], size: float
+              ) -> Optional[Dict[str, Any]]:
+    """An opening along the mouth's line (``size`` long) that leaves the head, with a lower lip under it (None: it
+    stays within the head, or is a ring at its front)."""
+    from src.gallery.visuals import rigs as R
+    first = (R._all_points({"shapes": (drawing.get("shapes") or [])[:1]}) or [([], False)])[0]
+    pts, closed = first
+    if not closed or len(pts) < 3 or \
+            sum(not _inside(x, y, polys) for x, y in pts) < C.FACE_LIP_OUT_SHARE * len(pts):
+        return None
+    top, low = min(q[1] for q in pts), max(q[1] for q in pts)
+    x0, x1 = min(q[0] for q in pts), max(q[0] for q in pts)
+    t, w = C.FACE_LIP_SHARE * (low - top), x1 - x0
+    if t <= 0 or w < 0.6 * size:
+        return None
+    n, ends = 8, []
+    for k in range(n + 1):  # the opening's lower edge, front to back
+        x = x0 + w * (0.02 + 0.96 * k / n)
+        ys = [p[1] + (x - p[0]) * (q[1] - p[1]) / (q[0] - p[0]) for p, q in zip(pts, list(pts[1:]) + [pts[0]])
+              if (p[0] <= x) != (q[0] <= x)]
+        if ys:
+            ends.append((x, max(ys)))
+    if len(ends) < 3:
+        return None
+    if abs(ends[0][0] - back[0]) < abs(ends[-1][0] - back[0]):
+        ends.reverse()
+    m = len(ends) - 1
+    under = [(x, y + t * (1.0 - 0.6 * k / m)) for k, (x, y) in enumerate(ends)]
+    lip = {"shape": "poly", "points": [[_r(x), _r(y)] for x, y in ends + under[::-1]], "fill": fill, "smooth": False}
+    return {**drawing, "shapes": [lip] + list(drawing.get("shapes") or [])}
+
+
+def fit_mouth(rig: Dict[str, Any]) -> Optional[Dict[str, Any]]:
+    """Prepare a side-view rig's open mouth drawings (once per rig, in place). A jaw drawn behind the head: every
+    opening becomes the gap between head and jaw, sized per frame by ``drop_jaw``; {"mouth", "jaw", "dir", "keys"}.
+    No such jaw: an opening that leaves the head gets a lower lip; None."""
+    from src.gallery.visuals import rigs as R
+    if "_mouth_fit" in rig:
+        return rig["_mouth_fit"]
+    rig["_mouth_fit"] = None
+    by_id = {p["id"]: p for p in rig.get("parts") or []}
+    std = {(p.get("std") or p["id"]): p for p in reversed(rig.get("parts") or [])}
+    mouth, head, jaw = std.get("mouth"), std.get("head"), std.get("jaw")
+    if mouth is None or head is None or (mouth.get("baked") or {}).get("view_swap"):
+        return None
+    ends = _profile(mouth)
+    if ends is None:
+        return None
+    front, back = ends
+    keys = [k for k in mouth.get("swaps") or {} if k in C.FACE_JAW_OPEN and not _empty(mouth["swaps"][k])]
+    s = 1.0 if front[0] > back[0] else -1.0
+    if jaw is not None and jaw["z"] < head["z"] and (front[0] - jaw["joint"][0]) * s > 0:
+        up = mouth["parent"]
+        while up and up not in (jaw["id"], head["id"]):
+            up = by_id[up]["parent"]
+        side = -1.0 if up == jaw["id"] else 1.0
+        x0, y0 = min(jaw["joint"][0] * s, back[0] * s) * s, mouth["joint"][1]
+        L = abs(front[0] - x0) * 0.94
+        D = L * math.tan(math.radians(C.FACE_JAW_OPEN["open"])) * side
+        gap = {"shape": "poly", "points": [[_r(x0), _r(y0)], [_r(x0 + s * L), _r(y0)], [_r(x0 + s * L * 0.97), _r(y0 + D)]],
+               "fill": "$line", "stroke": "none", "smooth": False}
+        for k in keys:
+            mouth["swaps"][k] = {"shapes": [gap]}
+        rig["_mouth_fit"] = {"mouth": mouth["id"], "jaw": jaw["id"], "dir": s, "keys": keys, "z": jaw["z"] - 0.5}
+        return rig["_mouth_fit"]
+    kin = {head["id"]}
+    for p in rig["parts"]:
+        if p["parent"] in kin:
+            kin.add(p["id"])
+    shapes = [sh for p in sorted((by_id[i] for i in kin), key=lambda p: p["z"]) if p is not mouth and
+              not str(p.get("std") or p["id"]).startswith(("eye", "brow", "pupil", "lid", "ear", "hair"))
+              for sh in p["drawing"].get("shapes") or [] if sh.get("fill") not in (None, "none")]
+    polys = [(sh, pp) for sh in shapes for pp, closed in R.shape_points(sh) if closed and len(pp) > 2]
+    if not polys:
+        return None
+    mx, my = (front[0] + back[0]) / 2, min(front[1], back[1])
+    size = abs(front[0] - back[0])
+    fill = next((sh["fill"] for sh, pp in reversed(polys) if sh.get("stroke") != "none"
+                 and _inside(mx, my - 0.1 * size, [pp])), polys[0][0]["fill"])
+    for k in keys:
+        got = _with_lip(mouth["swaps"][k], [pp for _s, pp in polys], fill, back, size)
+        if got:
+            mouth["swaps"][k] = got
+    return None
+
+
+def _turn_jaw(rig: Dict[str, Any], pose: Dict[str, Dict[str, Any]]) -> None:
+    """The jaw of a frame's open mouth (``fit_mouth``): turned down by the drawing shown and its height scale (a
+    jaw the pose turns itself is kept), the gap drawn behind head and jaw at that angle."""
+    fit = fit_mouth(rig)
+    m = pose.get(fit["mouth"]) if fit else None
+    if not m or m.get("swap") not in fit["keys"]:
+        return
+    own = float((pose.get(fit["jaw"]) or {}).get("rotate") or 0.0)
+    deg = own * fit["dir"]
+    if abs(own) < 0.5:
+        deg = min(C.FACE_JAW_OPEN_MAX, C.FACE_JAW_OPEN[m["swap"]] * abs(float(m.get("scale", 1.0))
+                                                                         * float(m.get("scale_y", 1.0))))
+        pose.setdefault(fit["jaw"], {})["rotate"] = deg * fit["dir"]
+    for k in ("scale", "scale_x"):
+        m.pop(k, None)
+    m["scale_y"] = math.tan(math.radians(max(0.0, min(60.0, deg)))) / math.tan(math.radians(C.FACE_JAW_OPEN["open"]))
+    m["z"] = fit["z"]
+
+
+# ── tongue ────────────────────────────────────────────────────────────────
+
+def _head_shapes(rig: Dict[str, Any], mouth: Dict[str, Any]) -> List[Tuple[Any, List[Tuple[float, float]]]]:
+    """(fill, outline) of the closed shapes round the mouth (what it is drawn on and its siblings), back to front."""
+    from src.gallery.visuals import rigs as R
+    near = [p for p in rig["parts"] if p is not mouth and mouth["parent"] in (p["id"], p["parent"])
+            and not str(p.get("std") or p["id"]).startswith(("eye", "brow", "pupil", "lid", "ear", "hair"))]
+    return [(sh.get("fill"), pp) for p in sorted(near, key=lambda p: p["z"]) for sh in p["drawing"].get("shapes") or []
+            if sh.get("fill") not in (None, "none") for pp, closed in R.shape_points(sh) if closed and len(pp) > 2]
+
+
+def _tongue_colour(rig: Dict[str, Any], under: Any) -> str:
+    """The pack's own tongue slot, else its first pink (inner ear, muzzle, nose), else the default; darkened until
+    it stands off what it lies on."""
+    import colorsys
+    from src.gallery.visuals import rig_render as RR
+    cols = rig.get("colours") or {}
+    pinks = []
+    for slot, c in cols.items():
+        if RR._hex(c):
+            h, light, sat = colorsys.rgb_to_hls(*[x / 255.0 for x in RR.hex_rgb(c)])
+            if (h > C.FACE_TONGUE_HUE[0] or h < C.FACE_TONGUE_HUE[1]) and sat > 0.4 and 0.6 < light < 0.83 \
+                    and not slot.startswith(C.FACE_TONGUE_NOT_SLOTS):
+                pinks.append(c)
+    got = cols.get("tongue") if RR._hex(cols.get("tongue")) else (pinks + [C.FACE_TONGUE_COLOUR])[0]
+    ground = RR.resolve(rig, under)
+    for _ in range(8):
+        if not RR._hex(ground) or math.dist(RR._lab(RR.hex_rgb(got)), RR._lab(RR.hex_rgb(ground))) >= C.FACE_TONGUE_DE:
+            break
+        got = RR.mix(got, C.FACE_TONGUE_DEEP, 0.15)
+    return got
+
+
+def _outline_box(drawing: Dict[str, Any], opening: bool = False) -> Optional[Tuple[float, float, float, float]]:
+    """Bounds of a drawing, or of its first closed shape (the opening of an open mouth)."""
+    from src.gallery.visuals import rigs as R
+    rows = R._all_points(drawing)
+    if opening:
+        rows = [r for r in rows if r[1]][:1]
+    pts = [q for pp, _c in rows for q in pp]
+    if not pts:
+        return None
+    return min(q[0] for q in pts), min(q[1] for q in pts), max(q[0] for q in pts), max(q[1] for q in pts)
+
+
+def with_tongue(rig: Dict[str, Any]) -> Dict[str, Any]:
+    """A copy of the rig with a ``tongue`` part made from its own mouth (as seen in the rig's view): nothing at rest,
+    drawing "out" = out of the mouth. It hangs down from its root at the lips (seen from the side: forward and
+    down); ``rotate`` points it, ``scale_y`` is how far it is out. Plus the states tongue_out / tongue_in. A rig
+    that draws its own (a tongue part, a head drawing "tongue"), or has no mouth of that sort, keeps its own."""
+    from src.gallery.visuals import assets as AS
+    from src.gallery.visuals import rigs as R
+    parts = rig.get("parts") or []
+    if rig.get("kind") not in C.FACE_TONGUE_KINDS or any(p["id"] == "tongue" for p in parts):
+        return rig
+    std = {(p.get("std") or p["id"]): p for p in reversed(parts)}
+    mouth, head = std.get("mouth"), std.get("head")
+    if mouth is None or head is None or not mouth.get("parent") or AS.plan_of(rig) in C.FACE_TONGUE_NOT_PLANS:
+        return rig
+    part = {"id": "tongue", "parent": mouth["parent"], "joint": tuple(mouth["joint"]), "z": mouth["z"] + 0.5, "lag": 0.0,
+            "std": "", "rest": 0.0, "drawing": {"shapes": []}, "swaps": {"out": {"shapes": []}}, "length": 1.0}
+    own = "tongue" if "tongue" in (head.get("swaps") or {}) else ""
+    fit: Dict[str, Any] = {"mouth": mouth["id"], "head": head["id"], "own": own}
+    if not own:
+        box, hb = _outline_box(mouth["drawing"]), _outline_box(head["drawing"])
+        if box is None or hb is None:
+            return rig
+        size, wide = min(hb[2] - hb[0], hb[3] - hb[1]), max(box[2] - box[0], 1.0)
+        cx, off = (box[0] + box[2]) / 2, (box[0] + box[2]) / 2 - (hb[0] + hb[2]) / 2
+        view = rig.get("_view") or (rig.get("asset") or {}).get("drawn") or ""
+        front = view == "front" if view in ("front", "side") else \
+            abs(off) < C.FACE_TONGUE_FRONT_SHARE * (hb[2] - hb[0])
+        side = 0.0 if front else 1.0 if view == "side" else math.copysign(1.0, off)
+        least, most = min(C.FACE_TONGUE_WIDTH[1] * size, 0.8 * wide), C.FACE_TONGUE_WIDTH[2] * size
+        w = max(least, min(most, C.FACE_TONGUE_WIDTH[0] * wide))
+        long = C.FACE_TONGUE_LENGTH[0] * size
+        shapes = _head_shapes(rig, mouth)
+        if side:
+            root = cx + side * wide * (0.5 - C.FACE_TONGUE_ROOT)
+            tip = max((side * q[0] for _f, pp in shapes for q in pp), default=side * root)
+            long = max(long, min(C.FACE_TONGUE_LENGTH[1] * size, tip - side * root + C.FACE_TONGUE_PAST * size))
+            part["rest"] = -side * C.FACE_TONGUE_LEAN
+        long = min(long, C.FACE_TONGUE_LENGTH[2 if side else 3] * w)
+        sw = mouth.get("swaps") or {}
+        gap = _outline_box(sw.get(f"open_{view}") or sw.get("open") or {}, opening=True)
+        if gap:
+            long = max(long, (1.0 - C.FACE_TONGUE_DEPTH) * (gap[3] - gap[1]) + C.FACE_TONGUE_OVER * w)
+        low = box[3] + 0.2 * w
+        under = next((f for f, pp in reversed(shapes) if _inside(cx, low, [pp])), None)
+        fill = _tongue_colour(rig, under)
+        lw = max([sh.get("width") or 0.0 for sh in mouth["drawing"].get("shapes") or []] + [0.02 * size])
+        lw = min(lw * C.FACE_TONGUE_EDGE, 0.2 * w)
+        ink = "$line" if "line" in (rig.get("colours") or {}) else (rig.get("line") or {}).get("colour") or C.FACE_TONGUE_DEEP
+        jx, jy = part["joint"]
+
+        def body(grow: float) -> List[List[float]]:
+            h = w / 2 + grow
+            rows = [(-0.7 * h, -grow), (-0.92 * h, 0.3 * long), (-h, 0.62 * long), (-0.8 * h, 0.88 * long + grow * 0.6),
+                    (0.0, long + grow), (0.8 * h, 0.88 * long + grow * 0.6), (h, 0.62 * long), (0.92 * h, 0.3 * long),
+                    (0.7 * h, -grow)]
+            return [[_r(jx + x), _r(jy + y)] for x, y in rows]
+        from src.gallery.visuals import rig_render as RR
+        part["swaps"]["out"]["shapes"] = [
+            {"shape": "poly", "points": body(lw), "fill": ink, "stroke": "none", "smooth": True},
+            {"shape": "poly", "points": body(0.0), "fill": fill, "stroke": "none", "smooth": True},
+            {"shape": "line", "points": [[_r(jx), _r(jy + 0.12 * long)], [_r(jx), _r(jy + 0.6 * long)]],
+             "stroke": RR.mix(fill, C.FACE_TONGUE_DEEP, 0.4), "width": _r(max(0.12 * w, 0.5 * lw)), "smooth": False}]
+        fit.update(side=side, w=w)
+    out = {**rig, "parts": list(parts) + [part], "_tongue": fit}
+    states = dict(rig.get("states") or {})
+    if states and not {"tongue_in", "tongue_out"} & set(states):
+        out["states"] = {**states, **_TONGUE_STATES}
+    elif not states:
+        out["states"] = dict(_TONGUE_STATES)
+    return out
+
+
+_TONGUE_STATES = {"tongue_in": {"tongue": {"swap": "plain"}, "mouth": {"swap": "plain"}},
+                  "tongue_out": {"tongue": {"swap": "out"}, "mouth": {"swap": "open"}}}
+
+
+def _place_tongue(rig: Dict[str, Any], pose: Dict[str, Dict[str, Any]]) -> None:
+    """The root of a tongue that is out sits in the mouth drawing shown (inside the opening, on the line of a shut
+    mouth) and moves with it."""
+    fit = rig.get("_tongue")
+    pr = pose.get("tongue") if fit else None
+    if not pr or pr.get("swap") != "out":
+        return
+    if fit["own"]:
+        pose.setdefault(fit["head"], {})["swap"] = fit["own"]
+        return
+    from src.gallery.visuals import rigs as R
+    by_id = {p["id"]: p for p in rig["parts"]}
+    mouth, part, m = by_id[fit["mouth"]], by_id["tongue"], pose.get(fit["mouth"]) or {}
+    view, key = rig.get("_view") or "", str(m.get("swap") or "")
+    key = f"{key}_{view}" if view and f"{key}_{view}" in mouth["swaps"] else key
+    cache = fit.setdefault("roots", {})
+    if key not in cache:
+        drawing = mouth["swaps"].get(key) or mouth["drawing"]
+        box = _outline_box(drawing, opening=True)
+        gap = box is not None
+        box = box or _outline_box(drawing) or _outline_box(mouth["drawing"])
+        x = (box[0] + box[2]) / 2 + fit["side"] * (box[2] - box[0]) * (0.5 - C.FACE_TONGUE_ROOT)
+        y = box[1] + (box[3] - box[1]) * (C.FACE_TONGUE_DEPTH if gap else 0.5)
+        cache[key] = (x, y)
+    x, y = cache[key]
+    jx, jy = mouth["joint"]
+    x, y = jx + (x - jx) * float(m.get("scale_x", 1.0)), jy + (y - jy) * float(m.get("scale_y", 1.0))
+    T = R.about(jx, jy, float(m.get("scale", 1.0)), mouth["rest"] + float(m.get("rotate", 0.0)),
+                float(m.get("x", 0.0)) * rig["unit"], float(m.get("y", 0.0)) * rig["unit"])
+    x, y = R.apply(T, x, y)
+    pr["x"] = float(pr.get("x", 0.0)) + (x - part["joint"][0]) / rig["unit"]
+    pr["y"] = float(pr.get("y", 0.0)) + (y - part["joint"][1]) / rig["unit"]
+    jaw = rig.get("_mouth_fit")
+    if jaw and "z" in m:
+        pr["z"] = (by_id[jaw["jaw"]]["z"] + by_id[fit["head"]]["z"]) / 2
+
+
+def ease_tongue(rig: Dict[str, Any], frames: Sequence[Dict[str, Any]], times: Sequence[float]) -> None:
+    """A tongue slides out and back in (FACE_TONGUE_SLIDE_SECONDS); one that is out at the start or the end of the
+    scene stays out."""
+    fit = rig.get("_tongue")
+    if not fit or fit["own"]:
+        return
+    n, i, slide = len(frames), 0, C.FACE_TONGUE_SLIDE_SECONDS
+
+    def is_out(k: int) -> bool:
+        return (frames[k]["pose"].get("tongue") or {}).get("swap") == "out"
+    while i < n:
+        if not is_out(i):
+            i += 1
+            continue
+        j = i
+        while j + 1 < n and is_out(j + 1):
+            j += 1
+        for k in range(i, j + 1):
+            a = 1.0 if i == 0 else (times[k] - times[i - 1]) / slide
+            b = 1.0 if j == n - 1 else (times[j + 1] - times[k]) / slide
+            u = max(0.0, min(1.0, a, b))
+            if u < 1.0:
+                pr = frames[k]["pose"]["tongue"]
+                pr["scale_y"] = float(pr.get("scale_y", 1.0)) * max(C.FACE_TONGUE_LEAST, u * (2.0 - u))
+        i = j + 1
+
+
+
+def drop_jaw(rig: Dict[str, Any], pose: Dict[str, Dict[str, Any]]) -> None:
+    """The frame's mouth set on the head: the jaw of an open one, the root of a tongue that is out."""
+    _turn_jaw(rig, pose)
+    _place_tongue(rig, pose)
 
 
 def gaze(dx: float, dy: float, head_h: float) -> Tuple[float, float]:
@@ -604,7 +926,7 @@ def describe() -> str:
         "  L2: face {expression, blink: false | {every: [min, max] s, seed}, look: [dx, dy] -1..1}.",
         "  L3: face {expressions: [[t, name], ...], look: [[t, dx, dy], ...], slots: {eyes|brows|mouth: [[t, "
         "drawing]]}, lipsync: {visemes: [[t, viseme]]} | {text, start}}.",
-        "  L4: face.define {name: {eyes, brows, mouth, eye_l / brow_l ..., offsets: {mouth: {x, y, rotate, scale}}, "
+        "  L4: face.define {name: {eyes, brows, mouth, tongue: out, eye_l / brow_l ..., offsets: {mouth: {x, y, rotate, scale}}, "
         "look}} (or save_expression); offsets " + OFFSET_HELP + "; rotate degrees + clockwise, scale a multiplier; "
         "draw the parts on your rig (below).",
         "  contract (rig parts, std names): eye_r (near / only visible eye; a front view may draw both eyes in it), "

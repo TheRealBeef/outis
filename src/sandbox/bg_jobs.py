@@ -14,6 +14,7 @@ import uuid
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
+from core import private_chats, private_files
 from core.atomic_io import store_transaction
 from core.platform_compat import detached_popen_kwargs, pid_alive
 
@@ -27,6 +28,7 @@ DEFAULT_MAX_RUNTIME_S = 3600
 _LOG_READ_CHARS = TOOL_OUTPUT_CAPTURE_CHARS
 _RETENTION_S = 3600
 _LIVE_PROCS: dict[int, subprocess.Popen] = {}
+_PRIVATE_COMMANDS: Dict[str, tuple] = {}  # incognito chats' jobs: id -> (chat, command), not in the store
 
 
 def _status_ping(recs) -> None:
@@ -39,12 +41,28 @@ def _status_ping(recs) -> None:
 def _load() -> Dict[str, Dict[str, Any]]:
     from core.json_store import read_json
     data = read_json(_STORE, dict, on_corrupt="default")
-    return {str(job_id): rec for job_id, rec in data.items() if isinstance(rec, dict)}
+    jobs = {str(job_id): rec for job_id, rec in data.items() if isinstance(rec, dict)}
+    for job_id in jobs.keys() & _PRIVATE_COMMANDS.keys():
+        jobs[job_id]["command"] = _PRIVATE_COMMANDS[job_id][1]
+    return jobs
 
 
 def _save(jobs: Dict[str, Dict[str, Any]]) -> None:
     from core.json_store import write_json
-    write_json(_STORE, jobs, indent=2)
+    out = {}
+    for job_id, rec in jobs.items():
+        if private_chats.has(rec.get("session_id")) and rec.get("command"):
+            _PRIVATE_COMMANDS[job_id] = (str(rec["session_id"]), rec["command"])
+            rec = {**rec, "command": ""}
+        out[job_id] = rec
+    for job_id in _PRIVATE_COMMANDS.keys() - out.keys():
+        _PRIVATE_COMMANDS.pop(job_id, None)
+    write_json(_STORE, out, indent=2)
+
+
+def forget_private(session_id: str) -> None:
+    for job_id in [j for j, (sid, _c) in list(_PRIVATE_COMMANDS.items()) if sid == str(session_id)]:
+        _PRIVATE_COMMANDS.pop(job_id, None)
 
 
 def _pid_alive(pid: Optional[int]) -> bool:
@@ -73,7 +91,14 @@ def launch(command: str, session_id: str, cwd: Optional[str] = None,
         raise ValueError("Background launch authority changed")
     _JOBS_DIR.mkdir(parents=True, exist_ok=True)
     job_id = uuid.uuid4().hex[:12]
-    log_path = _JOBS_DIR / f"{job_id}.log"
+    text_dir = _JOBS_DIR  # of the script and its output
+    if private_chats.private_work(session_id):
+        in_memory = private_files.folder(session_id, "jobs")
+        if in_memory is None:
+            raise ValueError("A Nobody chat runs no background job here: there is no memory file system for its "
+                             "output. Run the command in the foreground.")
+        text_dir = Path(in_memory)
+    log_path = text_dir / f"{job_id}.log"
     exit_path = _JOBS_DIR / f"{job_id}.exit"
 
     from src.sandbox import containment
@@ -90,7 +115,7 @@ def launch(command: str, session_id: str, cwd: Optional[str] = None,
     if containment.FILESYSTEM not in grant.enforced:
         bounded_command = _replace_workspace_alias(command, grant.workspace)
     if remote:
-        bounded_command = background_wrapper(command, job_dir=_JOBS_DIR, job_id=job_id,
+        bounded_command = background_wrapper(command, job_dir=text_dir, job_id=job_id,
                                              timeout=max_runtime_s)
     result_path = _JOBS_DIR / f"{job_id}.result.json"
     payload = {
@@ -256,7 +281,7 @@ def _prune(jobs: Dict[str, Dict[str, Any]], now: float) -> bool:
         except (ValueError, TypeError, OSError):
             # Malformed publications never authorize deletion.
             pass
-        for p in _JOBS_DIR.glob(f"{jid}.*"):
+        for p in (*_JOBS_DIR.glob(f"{jid}.*"), *Path(rec.get("log_path") or _JOBS_DIR).parent.glob(f"{jid}.*")):
             try:
                 p.unlink()
             except Exception:

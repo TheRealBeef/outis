@@ -19,6 +19,7 @@ from datetime import date, datetime, timezone
 from typing import Any, Dict, Iterable, List, Optional
 
 from src import constants as C
+from src.projects import one_off
 
 logger = logging.getLogger(__name__)
 
@@ -567,6 +568,11 @@ def log_entries(owner, spot: str, *, rel: Optional[str] = None) -> List[str]:
     return [text for _a, _b, text in _blocks(library._split(data.decode("utf-8", errors="replace"))[1])]
 
 
+def entries(owner, pid: str) -> List[str]:
+    """``log_entries`` of a project, wherever its Log is."""
+    return one_off.entries(owner, pid) if one_off.is_local(owner, pid) else log_entries(owner, spot_path(owner, pid))
+
+
 def in_order(entries: Iterable[str]) -> List[str]:
     """Entries by day, then file order; an undated one stays with the entry before it."""
     day, keyed = "", []
@@ -682,11 +688,13 @@ def append_lines(owner, pid: str, lines: Iterable[str], *, skip_known: bool = Fa
     level (only a direct edit of the page does). ``skip_known``: lines whose words are already in the Log (after the
     date) are left out. Returns the lines added."""
     from src.vault import editor as vault_editor, library
-    if not _on():
-        raise SpotError("The wiki is off; the project log lives in it.", 409)
     lines = [ln for ln in lines if str(ln or "").strip()]
     if not lines:
         return []
+    if one_off.is_local(owner, pid):
+        return one_off.add_lines(owner, pid, lines, trust=trust, skip_known=skip_known, place=place)
+    if not _on():
+        raise SpotError("The wiki is off; the project log lives in it.", 409)
     with wiki_refusals():
         spot = ensure_spot(owner, pid)
         if not spot:
@@ -746,9 +754,11 @@ def replace_line(owner, pid: str, line: str, new: str, *, place: Optional[Dict[s
     -> where it was, for ``restore_line``: ``{at, prev (the entry before it), count (copies)}``; None when it is gone
     or was reworded."""
     from src.vault import editor as vault_editor, library
+    line = as_entry(line)
+    if one_off.is_local(owner, pid):
+        return one_off.replace_line(owner, pid, line, new, place=place)
     if not _on():
         return None
-    line = as_entry(line)
     with wiki_refusals(), _LOG_LOCK:
         rel = log_path(owner, pid)
         data = _read(owner, rel) if rel else None
@@ -774,6 +784,10 @@ def replace_line(owner, pid: str, line: str, new: str, *, place: Optional[Dict[s
 def restore_line(owner, pid: str, line: str, place: Optional[Dict[str, Any]] = None) -> bool:
     """A removed entry back where it was; False when it is there already."""
     count = (place or {}).get("count")
+    if one_off.is_local(owner, pid):
+        if entries(owner, pid).count(as_entry(line)) >= (count if isinstance(count, int) else 1):
+            return False
+        return bool(one_off.add_lines(owner, pid, [as_entry(line)], place=place))
     with _LOG_LOCK:
         if log_entries(owner, spot_path(owner, pid)).count(as_entry(line)) >= (count if isinstance(count, int) else 1):
             return False

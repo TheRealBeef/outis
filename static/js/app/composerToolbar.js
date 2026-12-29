@@ -3,9 +3,10 @@ import { documentModule } from '../ui/boot/lazyModules.js';
 import sessionModule from '../chat/sessions.js';
 import { placeNear } from '../ui/widgets/placement.js';
 import { toggledEscapeLayer } from '../ui/window/escMenuStack.js';
-import { _showToolSplash, _syncGroupIndicator, _syncResearchIndicator, applyModeToToggles, loadToggleState, saveToggleState, saveToolPref, updatePlusDot } from './composerModes.js';
+import { _syncGroupIndicator, loadToggleState, saveToggleState, updatePlusDot } from './composerModes.js';
 import { el } from './env.js';
 import { setChatDocsButton } from '../chat/docsButton.js';
+import { wireConnections } from '../chat/connections.js';
 
 export function wireComposerToolbar() {
 
@@ -52,8 +53,8 @@ export function wireComposerToolbar() {
   if (overflowDocBtn) overflowDocBtn.addEventListener('click', toggleChatDocuments);
   el('chat-docs-btn')?.addEventListener('click', (e) => { e.stopPropagation(); toggleChatDocuments(); });
 
-  window._syncResearchIndicator = _syncResearchIndicator;
   window._syncGroupIndicator = _syncGroupIndicator;
+  wireConnections();
   document.addEventListener('overflow-state-change', () => updatePlusDot());
 
   const chatInputBar = document.querySelector('.chat-input-bar');
@@ -109,6 +110,7 @@ export function wireComposerToolbar() {
       menu.classList.remove('hidden');
       armOverflowEsc();
       plusBtn.classList.add('expanded');
+      plusBtn.setAttribute('aria-expanded', 'true');
       document.body.appendChild(menu);  // escape the composer's container-type trap
       if (pickerWrap) pickerWrap.style.visibility = 'hidden';
       positionMenu();
@@ -117,10 +119,22 @@ export function wireComposerToolbar() {
         window.visualViewport.addEventListener('resize', _vvReposition);
         window.visualViewport.addEventListener('scroll', _vvReposition);
       }
+      if (e.detail === 0) entries()[0]?.focus({ preventScroll: true });  // opened by keyboard
+    });
+    const entries = () => [...menu.querySelectorAll('button:not([disabled])')].filter(b => b.offsetParent !== null);
+    menu.addEventListener('keydown', (e) => {
+      if (e.key === 'Tab') { e.preventDefault(); closeOverflowMenu(); return; }
+      const list = entries();
+      const at = list.indexOf(document.activeElement);
+      const to = { ArrowDown: at + 1, ArrowUp: at < 0 ? -1 : at - 1, Home: 0, End: -1 }[e.key];
+      if (to === undefined || !list.length) return;
+      e.preventDefault();
+      list.at(to % list.length)?.focus({ preventScroll: true });
     });
     function closeOverflowMenu() {
       if (menu.classList.contains('hidden')) return;
       if (menu.classList.contains('closing')) return;
+      if (menu.contains(document.activeElement)) plusBtn.focus({ preventScroll: true });
       if (_vvReposition && window.visualViewport) {
         window.visualViewport.removeEventListener('resize', _vvReposition);
         window.visualViewport.removeEventListener('scroll', _vvReposition);
@@ -128,6 +142,7 @@ export function wireComposerToolbar() {
       }
       menu.classList.add('closing');
       plusBtn.classList.remove('expanded');
+      plusBtn.setAttribute('aria-expanded', 'false');
       if (pickerWrap) pickerWrap.style.visibility = '';
       setTimeout(() => {
         menu.classList.add('hidden');
@@ -144,43 +159,6 @@ export function wireComposerToolbar() {
     });
     const armOverflowEsc = toggledEscapeLayer(() => closeOverflowMenu(),
       () => !menu.classList.contains('hidden') && !menu.classList.contains('closing'));
-
-    const researchBtn = el('research-toggle-btn');
-    if (researchBtn) {
-      const st = loadToggleState();
-      const resState = st.research || false;
-      el('research-toggle').checked = resState;
-      researchBtn.classList.toggle('active', resState);
-      researchBtn.style.display = resState ? '' : 'none';
-      const overflowRes = el('overflow-research-btn');
-      if (overflowRes) overflowRes.classList.toggle('active', resState);
-      if (resState) {
-        const webChk = el('web-toggle');
-        if (webChk && !webChk.checked) _syncResearchIndicator(false);
-      }
-
-      researchBtn.addEventListener('click', () => {
-        const chk = el('research-toggle');
-        const turningOn = chk ? !chk.checked : false;
-        _syncResearchIndicator(turningOn);
-        if (turningOn) {
-          _showToolSplash('research');
-          const rs = loadToggleState();
-          if (rs.mode === 'agent') {
-            rs.mode = 'chat';
-            saveToggleState(rs);
-            applyModeToToggles('chat');
-          }
-          const webChk = el('web-toggle');
-          const webBtn = el('web-toggle-btn');
-          if (webChk && !webChk.checked) {
-            webChk.checked = true;
-            if (webBtn) { webBtn.classList.add('active'); webBtn.setAttribute('aria-pressed', 'true'); }
-            saveToolPref('web', 'chat', true);
-          }
-        }
-      });
-    }
 
     updatePlusDot();
   })();
@@ -245,21 +223,6 @@ export function wireComposerToolbar() {
       });
 
       let totalWidth = wrapperWidth + otherWidth + btnWidths.reduce((a, b) => a + b, 0);
-
-      const _resChk = el('research-toggle');
-      const _researchOn = _resChk && _resChk.checked;
-      const _docViewOn = document.body.classList.contains('doc-view');
-      if (_researchOn && _docViewOn) {
-        collapsibleBtns.forEach(btn => {
-          btn.classList.add('toolbar-collapsed');
-          const mirror = overflowMirrors.get(btn.id);
-          if (mirror) mirror.style.display = '';
-        });
-        inputLeft.style.overflow = prevOverflow;
-        inputLeft.style.flexWrap = '';
-        syncMirrorStates();
-        return;
-      }
 
       if (totalWidth > available) {
         for (let i = 0; i < collapsibleBtns.length; i++) {

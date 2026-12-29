@@ -1,0 +1,675 @@
+{
+ "name": "Checkout counter",
+ "kind": "object",
+ "colours": {
+  "wood": "#a8784e",
+  "till": "#626b77",
+  "key": "#ccd3d9",
+  "glass": "#cbdfe8",
+  "plinth": "#5d4a3e",
+  "red": "#c94a3f",
+  "green": "#4e9a58",
+  "yellow": "#e2b843",
+  "label": "#f5f2ea",
+  "line": "#3d3a36"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0.0,
+    0.0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -99.0,
+       -9
+      ],
+      [
+       99.0,
+       -9
+      ],
+      [
+       99.0,
+       0
+      ],
+      [
+       -99.0,
+       0
+      ]
+     ],
+     "fill": "$plinth",
+     "smooth": false
+    },
+    {
+     "shape": "rect",
+     "x": -103.0,
+     "y": -108,
+     "w": 206,
+     "h": 99,
+     "r": 1.98,
+     "fill": "$wood"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -95.0,
+       -88
+      ],
+      [
+       -53.5,
+       -88
+      ],
+      [
+       -53.5,
+       -17
+      ],
+      [
+       -95.0,
+       -17
+      ]
+     ],
+     "fill": "$wood",
+     "smooth": false,
+     "stroke": "$wood.shade",
+     "stroke_width": 1.4
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -92.0,
+       -85
+      ],
+      [
+       -56.5,
+       -85
+      ],
+      [
+       -56.5,
+       -82
+      ],
+      [
+       -92.0,
+       -82
+      ]
+     ],
+     "fill": "$wood.light",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -45.5,
+       -88
+      ],
+      [
+       -4.0,
+       -88
+      ],
+      [
+       -4.0,
+       -17
+      ],
+      [
+       -45.5,
+       -17
+      ]
+     ],
+     "fill": "$wood",
+     "smooth": false,
+     "stroke": "$wood.shade",
+     "stroke_width": 1.4
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -42.5,
+       -85
+      ],
+      [
+       -7.0,
+       -85
+      ],
+      [
+       -7.0,
+       -82
+      ],
+      [
+       -42.5,
+       -82
+      ]
+     ],
+     "fill": "$wood.light",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       4.0,
+       -88
+      ],
+      [
+       45.5,
+       -88
+      ],
+      [
+       45.5,
+       -17
+      ],
+      [
+       4.0,
+       -17
+      ]
+     ],
+     "fill": "$wood",
+     "smooth": false,
+     "stroke": "$wood.shade",
+     "stroke_width": 1.4
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       7.0,
+       -85
+      ],
+      [
+       42.5,
+       -85
+      ],
+      [
+       42.5,
+       -82
+      ],
+      [
+       7.0,
+       -82
+      ]
+     ],
+     "fill": "$wood.light",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       53.5,
+       -88
+      ],
+      [
+       95.0,
+       -88
+      ],
+      [
+       95.0,
+       -17
+      ],
+      [
+       53.5,
+       -17
+      ]
+     ],
+     "fill": "$wood",
+     "smooth": false,
+     "stroke": "$wood.shade",
+     "stroke_width": 1.4
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       56.5,
+       -85
+      ],
+      [
+       92.0,
+       -85
+      ],
+      [
+       92.0,
+       -82
+      ],
+      [
+       56.5,
+       -82
+      ]
+     ],
+     "fill": "$wood.light",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -101.5,
+       -104
+      ],
+      [
+       101.5,
+       -104
+      ],
+      [
+       101.5,
+       -95
+      ],
+      [
+       -101.5,
+       -95
+      ]
+     ],
+     "fill": "$green",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -106.0,
+       -115
+      ],
+      [
+       106.0,
+       -115
+      ],
+      [
+       97.6,
+       -129
+      ],
+      [
+       -97.6,
+       -129
+      ]
+     ],
+     "fill": "$label",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -95.6,
+       -127.5
+      ],
+      [
+       -31.80000000000001,
+       -127.5
+      ],
+      [
+       -36.03999999999999,
+       -123.3
+      ],
+      [
+       -94.6,
+       -123.3
+      ]
+     ],
+     "fill": "$label.light",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -106.0,
+     "y": -115,
+     "w": 212,
+     "h": 7,
+     "r": 0.14,
+     "fill": "$label"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  },
+  {
+   "id": "till",
+   "joint": [
+    44.0,
+    -119.9
+   ],
+   "shapes": [
+    {
+     "shape": "rect",
+     "x": 10.0,
+     "y": -132.9,
+     "w": 68,
+     "h": 13,
+     "r": 0.26,
+     "fill": "$till"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       14.0,
+       -132.9
+      ],
+      [
+       20.0,
+       -151.9
+      ],
+      [
+       68.0,
+       -151.9
+      ],
+      [
+       74.0,
+       -132.9
+      ]
+     ],
+     "fill": "$till.light",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       25.0,
+       -146.4
+      ],
+      [
+       32.4,
+       -146.4
+      ],
+      [
+       32.4,
+       -138.4
+      ],
+      [
+       25.0,
+       -138.4
+      ]
+     ],
+     "fill": "$key",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       35.2,
+       -146.4
+      ],
+      [
+       42.6,
+       -146.4
+      ],
+      [
+       42.6,
+       -138.4
+      ],
+      [
+       35.2,
+       -138.4
+      ]
+     ],
+     "fill": "$key",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       45.4,
+       -146.4
+      ],
+      [
+       52.8,
+       -146.4
+      ],
+      [
+       52.8,
+       -138.4
+      ],
+      [
+       45.4,
+       -138.4
+      ]
+     ],
+     "fill": "$key",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       55.599999999999994,
+       -146.4
+      ],
+      [
+       62.99999999999999,
+       -146.4
+      ],
+      [
+       62.99999999999999,
+       -138.4
+      ],
+      [
+       55.599999999999994,
+       -138.4
+      ]
+     ],
+     "fill": "$key",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": 40.0,
+     "y": -157.9,
+     "w": 8,
+     "h": 8,
+     "r": 0.16,
+     "fill": "$till"
+    },
+    {
+     "shape": "rect",
+     "x": 21.0,
+     "y": -172.9,
+     "w": 46,
+     "h": 17,
+     "r": 0.34,
+     "fill": "$till"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       26.0,
+       -168.9
+      ],
+      [
+       62.0,
+       -168.9
+      ],
+      [
+       62.0,
+       -159.9
+      ],
+      [
+       26.0,
+       -159.9
+      ]
+     ],
+     "fill": "$green.light",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": 2
+  },
+  {
+   "id": "jar",
+   "joint": [
+    -52.0,
+    -119.9
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -66.0,
+       -119.9
+      ],
+      [
+       -67.0,
+       -144.9
+      ],
+      [
+       -62.0,
+       -150.9
+      ],
+      [
+       -42.0,
+       -150.9
+      ],
+      [
+       -37.0,
+       -144.9
+      ],
+      [
+       -38.0,
+       -119.9
+      ]
+     ],
+     "fill": "$glass",
+     "smooth": false
+    },
+    {
+     "shape": "circle",
+     "cx": -60.0,
+     "cy": -124.9,
+     "r": 3.9,
+     "fill": "$red",
+     "stroke": "none"
+    },
+    {
+     "shape": "circle",
+     "cx": -52.0,
+     "cy": -124.9,
+     "r": 3.9,
+     "fill": "$yellow",
+     "stroke": "none"
+    },
+    {
+     "shape": "circle",
+     "cx": -44.0,
+     "cy": -124.9,
+     "r": 3.9,
+     "fill": "$green",
+     "stroke": "none"
+    },
+    {
+     "shape": "circle",
+     "cx": -56.5,
+     "cy": -131.9,
+     "r": 3.9,
+     "fill": "$red",
+     "stroke": "none"
+    },
+    {
+     "shape": "circle",
+     "cx": -48.0,
+     "cy": -131.9,
+     "r": 3.9,
+     "fill": "$yellow",
+     "stroke": "none"
+    },
+    {
+     "shape": "circle",
+     "cx": -60.5,
+     "cy": -137.9,
+     "r": 3.9,
+     "fill": "$green",
+     "stroke": "none"
+    },
+    {
+     "shape": "circle",
+     "cx": -43.5,
+     "cy": -137.9,
+     "r": 3.9,
+     "fill": "$red",
+     "stroke": "none"
+    },
+    {
+     "shape": "circle",
+     "cx": -52.0,
+     "cy": -138.9,
+     "r": 3.9,
+     "fill": "$yellow",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -64.0,
+     "y": -156.9,
+     "w": 24,
+     "h": 7,
+     "r": 0.14,
+     "fill": "$red"
+    }
+   ],
+   "parent": "body",
+   "z": 2
+  }
+ ],
+ "units": 2,
+ "line": {
+  "colour": "$line",
+  "width": 2
+ },
+ "asset": {
+  "style": "professional",
+  "id": "checkout_counter",
+  "name": "checkout counter",
+  "group": "objects",
+  "subgroup": "household",
+  "tags": [
+   "checkout counter",
+   "checkout",
+   "cash register",
+   "till",
+   "counter",
+   "shop",
+   "store",
+   "cashier",
+   "fixture"
+  ],
+  "kind": "object",
+  "template": "object_rigid",
+  "size_cm": {
+   "h": 135,
+   "w": 170,
+   "d": 65
+  },
+  "drawn": "front",
+  "main": "wood",
+  "tier": 2,
+  "aliases": [
+   "shop counter",
+   "cash desk",
+   "till counter"
+  ]
+ },
+ "views": {
+  "front": {}
+ },
+ "description": "Professional shop checkout seen from the customer's side: a panelled wooden counter with a green stripe and a cream top, a grey cash register with a green display and a glass jar of sweets on it. Room fixture: a floor slot."
+}

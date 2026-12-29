@@ -43,11 +43,28 @@ internal fun AnsweredList(vm: TodayViewModel, go: (NeedsOpen) -> Unit) {
     dev.outis.app.core.platform.events.OnLive(Answers.SOURCE) { vm.loadAnswers() }
     vm.answers.error?.let { Text(it, Modifier.padding(Space.md), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error) }
     val rows = list?.answers.orEmpty()
-    if (list != null && rows.isEmpty()) {
-        Text("No answers yet. What you answer shows here with what it changed.", Modifier.padding(Space.md),
+    if (list != null && rows.isEmpty() && list.questions.isEmpty()) {
+        Text("No answers yet. What you answer shows here.", Modifier.padding(Space.md),
             style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.muted)
     }
     rows.forEach { a -> AnsweredRow(a, vm, go, Modifier.padding(horizontal = Space.gutter, vertical = Space.sm)) }
+    list?.questions.orEmpty().forEach { q -> AnsweredQuestion(q, go, Modifier.padding(horizontal = Space.gutter, vertical = Space.sm)) }
+}
+
+@Composable
+private fun AnsweredQuestion(q: dev.outis.app.feature.questions.QuestionCard, go: (NeedsOpen) -> Unit, modifier: Modifier) {
+    val c = MaterialTheme.colorScheme
+    val shown = q.answer?.shown.orEmpty().map { it.question.ifBlank { q.title } to it.answer.ifBlank { "Skipped" } }
+        .ifEmpty { listOf(q.title to q.answer?.text.orEmpty().ifBlank { "Sent" }) }
+    Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(Space.xs)) {
+        Badge("Answered", tone = BadgeTone.Success)
+        shown.forEach { (question, answer) ->
+            Text(question, style = MaterialTheme.typography.bodyMedium)
+            Text("You said", style = OutisText.meta, color = c.muted)
+            Text(answer, style = MaterialTheme.typography.bodySmall)
+        }
+        q.sessionId?.takeIf { it.isNotBlank() }?.let { sid -> LinkButton("Open its chat", onClick = { go(NeedsOpen(NeedsTarget.Chat(sid))) }) }
+    }
 }
 
 private const val ANSWERS_POLL_MS = 3000L

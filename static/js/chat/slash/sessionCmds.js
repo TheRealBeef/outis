@@ -108,9 +108,7 @@ export async function _cmdSessionArchive(args, ctx) {
 export async function _cmdSessionRename(args, ctx) {
   const newName = args.join(' ');
   if (!newName) { slashReply('Usage: /chats rename New Name'); return true; }
-  const fd = new FormData(); fd.append('name', newName);
-  const res = await fetch(`${slashState.API_BASE}/api/session/${ctx.sid}`, { method: 'PATCH', body: fd, credentials: 'same-origin' });
-  if (res.ok) { await typewriterReply(`Renamed to "${ctx.esc(newName)}"`); await sessionModule.loadSessions(); }
+  if (await sessionModule.renameChat(ctx.sid, newName)) { await typewriterReply(`Renamed to "${ctx.esc(newName)}"`); await sessionModule.loadSessions(); }
   else { slashReply('Rename failed'); }
   return true;
 }
@@ -152,7 +150,7 @@ async function _cmdSessionList(args, ctx) {
   if (!active.length) { slashReply('No active sessions'); return true; }
   const lines = active.slice(0, 40).map(s => {
     const current = s.id === ctx.sid ? ' <b>(current)</b>' : '';
-    return `${ctx.esc(s.name || 'Untitled')} <span style="opacity:0.5">${s.id.slice(0,8)}</span>${current}`;
+    return `${ctx.esc(s.name || 'Untitled')} <span style="opacity:max(0.5, var(--dim-min))">${s.id.slice(0,8)}</span>${current}`;
   });
   if (active.length > 40) lines.push(`... and ${active.length - 40} more`);
   slashReply(`<pre>${lines.join('\n')}</pre>`);

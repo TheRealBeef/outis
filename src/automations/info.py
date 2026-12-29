@@ -141,10 +141,6 @@ def _run_offer(t):
         return None
 
 
-def clear_permission_cache() -> None:
-    _PERMS_CACHE.clear()
-
-
 def _compute_permissions(t, integrations: dict | None) -> dict:
     out = {"tools": [], "backends": [], "review_tools": [], "legacy_identity_warning": []}
     try:
@@ -369,7 +365,7 @@ def validate_tool_names(values, families=None):
         from src.constants import TOOL_RETIRED
         retired = [n for n in unknown if n in TOOL_RETIRED]
         if retired:
-            raise ValueError(" ".join(f"{n} was removed. {TOOL_RETIRED[n]}" for n in retired))
+            raise ValueError(" ".join(TOOL_RETIRED[n] for n in retired))
         parts = []
         for n in unknown:
             close = difflib.get_close_matches(n, sorted(known), n=3, cutoff=0.5)

@@ -22,7 +22,8 @@ from src.settings.read import setting, setting_int
 
 logger = logging.getLogger(__name__)
 
-from src.constants import SANDBOX_SHELL_TOOLS, SHELL_TOOLS  # noqa: E402
+from core import private_chats  # noqa: E402
+from src.constants import SANDBOX_SHELL_TOOLS, SHELL_TOOLS, TOOL_REVIEW_ASK  # noqa: E402
 
 # Never run, whatever user or reviewer says.
 DEFAULT_BLOCKED = (
@@ -248,6 +249,8 @@ def hold_scope(run_security) -> bool | None:
 def plain_hold_reason(reason, *, chat_marked: bool | None = None) -> str:
     """Gate hold reason in user words (chat UI only)."""
     text = str(reason or "")
+    if TOOL_REVIEW_ASK in text:
+        return "This tool can change things or run code."
     if not text.startswith(_UNTRUSTED_PREFIX):
         return text
     what = text[len(_UNTRUSTED_PREFIX):]
@@ -2165,6 +2168,8 @@ def _log_path():
 
 def record(entry: dict, source: str = "chat") -> None:
     """Append review log entry (last REVIEW_LOG_KEEP kept)."""
+    if private_chats.text_hidden():
+        entry = {k: v for k, v in entry.items() if k not in ("command", "reason", "held", "error")}
     entry = {"ts": time.time(), "source": source or "chat", **entry}
     try:
         path = _log_path()
@@ -2266,7 +2271,8 @@ def gate_preview(run_security, security_decision, tool_name, content) -> str | N
     if key in run_security.user_approved:
         return None
     reviewer = not run_security.delegated_credential and review_enabled()
-    if getattr(run_security, "plan_mode", False) and tool_name in SHELL_TOOLS:
+    if getattr(run_security, "plan_mode", False) and not getattr(run_security, "ask_only", False) \
+            and tool_name in SHELL_TOOLS:
         return "reviewing" if reviewer else "held"
     if getattr(security_decision, "granted", False):
         return "reviewing" if reviewer else None
@@ -2618,7 +2624,8 @@ async def _gate(run_security, security_decision, tool_name, content, messages,
             "what could not be done."
         ), info
     key = (tool_name, str(content or "").strip())
-    if getattr(run_security, "plan_mode", False) and tool_name in SHELL_TOOLS and key not in run_security.user_approved:
+    if getattr(run_security, "plan_mode", False) and not getattr(run_security, "ask_only", False) \
+            and tool_name in SHELL_TOOLS and key not in run_security.user_approved:
         return await _plan_shell_gate(run_security, security_decision, tool_name, content, messages,
                                       url, model, headers, owner, key)
     if key in run_security.user_approved:

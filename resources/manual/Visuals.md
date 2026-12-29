@@ -2,7 +2,7 @@
 area: visuals
 title: Visuals
 summary: "Charts, diagrams, cards, drawings and concept animations rendered on the server as WebP by the visual tools (saved to the Gallery), plus Mermaid diagrams, math and runnable code blocks in chat."
-size_goal_exceeded: "the Manim route, codes and the annotate recipe joined a page already at the goal; every visual route reads best on one page (2026-11-28)."
+size_goal_exceeded: "every visual route (Manim, codes, annotate included) reads best on one page."
 ---
 # Visuals
 

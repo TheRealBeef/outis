@@ -1,7 +1,10 @@
 import { registerOpener } from '../ui/window/registry.js';
 import { buildToolWindow, focusIntoWindow } from '../ui/window/shell.js';
 import { isWindowShown } from '../ui/window/toolWindowZOrder.js';
-import { setWindowBadge } from '../ui/window/windowBadges.js';
+import { setWindowBadge, onBadges, badgeText } from '../ui/window/windowBadges.js';
+import { INBOX_TABS, needsCount, unseenNotifications, mountNotes, unmountNotes, renderNotes } from '../notify/inboxTabs.js';
+import { mountNeeds, unmountNeeds } from '../notify/needsYou.js';
+import { FEED_EVENT } from '../notify/feed.js';
 import { subscribe as liveSubscribe, debounce } from '../ui/live.js';
 import { createListKit } from '../ui/widgets/listKit.js';
 import { apiJson } from '../ui/boot/http.js';
@@ -20,15 +23,17 @@ import uiModule from '../ui/widgets/ui.js?v=20261027b9';
 
 const ID = 'messages-window';
 const KEY = 'messages';
+const LAUNCHER = 'top-messages';
 const API = '/api/messages';
 const PAGE = 30;
-const PREVIEW_CHARS = 160;
+const PREVIEW_CHARS = 1500;
 const PING_MS = 600;
 const PENDING_POLL_MS = 4000;
 const FIRST_READ_MS = 2500;
 
 let _win = null;
 let _kit = null;
+let _tab = '';
 let _unread = 0;
 let _cur = null;
 let _pollTimer = null;
@@ -44,6 +49,29 @@ function _setUnread(n) {
   setWindowBadge(KEY, _unread ? { count: _unread, title: `${_unread} unread ${_unread === 1 ? 'message' : 'messages'}` } : null, 'main');
   const btn = document.getElementById('messages-mark-all');
   if (btn) btn.disabled = !_unread;
+  _paintLauncher();
+}
+
+/** Top bar Messages button: unread count, pressed while its tab shows. */
+function _paintLauncher() {
+  const btn = document.getElementById(LAUNCHER);
+  if (!btn) return;
+  let badge = btn.querySelector(':scope > .needs-you-badge');
+  if (!_unread) badge?.remove();
+  else {
+    if (!badge) {
+      badge = document.createElement('span');
+      badge.className = 'needs-you-badge needs-you-badge-rail';
+      badge.setAttribute('aria-hidden', 'true');
+      btn.appendChild(badge);
+    }
+    badge.textContent = badgeText(_unread);
+  }
+  const label = _unread ? `Messages: ${_unread} unread` : 'Messages';
+  btn.dataset.twTitle = label;
+  btn.title = label;
+  btn.setAttribute('aria-label', label);
+  btn.setAttribute('aria-pressed', String(_tab === KEY && _winShown()));
 }
 
 /** GET /api/messages/unread -> the badge. */
@@ -99,7 +127,7 @@ function _rowHtml(m) {
         ${(m.attachments || []).length ? `<span class="msg-row-kind" role="img" aria-label="With pictures" title="With pictures">${_ico('image', 12)}</span>` : ''}
         <time class="msg-row-time" datetime="${esc(m.created_at || '')}" title="${esc(rel ? `${full} (${rel})` : full)}">${esc(when)}</time>
       </div>
-      <div class="msg-row-preview">${esc(plainText(m.body, PREVIEW_CHARS))}</div>
+      <div class="msg-row-preview">${esc(plainText(m.body, PREVIEW_CHARS).split(' · ').join('\n'))}</div>
     </div>`;
 }
 
@@ -295,7 +323,7 @@ function _doArchive(m) {
   const archived = !m.archived;
   _archive(m, archived).then(() => {
     if (_kit?.state.openId === String(m.id)) _kit.close();
-    uiModule.undoToastFor?.(archived ? 'Message archived' : 'Message moved to Inbox', () => {
+    uiModule.undoToastFor?.(archived ? 'Message archived' : 'Message moved out of the archive', () => {
       _archive({ ...m, archived }, !archived).then(() => _kit?.reload({ keepScroll: true })).catch(_fail);
     });
   }).catch(_fail);
@@ -342,7 +370,7 @@ function _mountKit(host) {
     noun: ['message', 'messages'],
     title: 'Messages',
     icon: 'messages',
-    layout: 'split',
+    layout: 'stack',
     rows: 'list',
     classes: { root: 'messages-lk' },
     ids: { list: 'messages-list', detail: 'messages-detail' },
@@ -353,7 +381,7 @@ function _mountKit(host) {
     load: _load,
     fetchItem: id => _fetchOne(id),
     chips: [
-      { key: 'inbox', label: 'Inbox', icon: 'inbox', title: 'Messages not archived' },
+      { key: 'inbox', label: 'Current', icon: 'messages', title: 'Messages not archived' },
       { key: 'archived', label: 'Archived', icon: CONCEPT.archive, title: 'Archived messages' },
     ],
     chipsLabel: 'Message views',
@@ -379,6 +407,7 @@ function _mountKit(host) {
     escapeLayer: (when, dismiss) => _win.escapeLayer(when, dismiss),
     liveAreas: ['messages'],
     windowKey: KEY,
+    history: KEY,
     onDraw: k => _paintCount(k),
     onLoad: k => _paintCount(k),
     onDetail: item => _onDetail(item),
@@ -394,23 +423,85 @@ async function _markAllRead() {
   } catch (e) { _fail(e); }
 }
 
-/** Open (or raise) the window; `id` = a message to show. */
-export function openMessages({ id } = {}) {
+const TABS = {
+  needs: { label: 'Needs you', icon: 'circle-help', count: () => needsCount() },
+  messages: { label: 'Messages', icon: CONCEPT.messages, count: () => _unread },
+  notes: { label: 'Notifications', icon: 'bell', count: () => unseenNotifications() },
+};
+
+const _pane = tab => _win?.modal.querySelector(`#inbox-pane-${tab}`);
+
+/** Where the bell's count comes from; Messages has its own button. */
+function _firstTab() { return INBOX_TABS.find(k => k !== KEY && TABS[k].count()) || 'needs'; }
+
+function _paintTabs() {
+  for (const b of _win?.modal.querySelectorAll('[data-inbox-tab]') || []) {
+    const key = b.dataset.inboxTab;
+    const n = TABS[key].count();
+    b.classList.toggle('active', key === _tab);
+    b.setAttribute('aria-selected', String(key === _tab));
+    b.tabIndex = key === _tab ? 0 : -1;
+    b.querySelector('.inbox-tab-count').textContent = n ? badgeText(n) : '';
+  }
+}
+
+function _showTab(tab, { focus = false } = {}) {
+  if (!_win || !TABS[tab]) return;
+  if (tab !== _tab) {
+    if (_tab === 'needs') unmountNeeds();
+    if (_tab === 'notes') unmountNotes();
+    _tab = tab;
+    for (const k of INBOX_TABS) _pane(k).hidden = k !== tab;
+    if (tab === 'needs') mountNeeds(_pane(tab));
+    else if (tab === 'notes') mountNotes(_pane(tab));
+    else if (!_kit) _mountKit(_pane(tab));
+  }
+  _paintTabs();
+  _paintLauncher();
+  if (focus) _win.modal.querySelector(`[data-inbox-tab="${tab}"]`)?.focus();
+}
+
+function _tabsHtml() {
+  return `<div class="lib-tabs inbox-window-tabs" role="tablist" aria-label="Inbox">${INBOX_TABS.map(k =>
+    `<button type="button" class="lib-tab" role="tab" id="inbox-tab-${k}" data-inbox-tab="${k}" aria-controls="inbox-pane-${k}">${_ico(TABS[k].icon, 12)}<span>${TABS[k].label}</span><span class="inbox-tab-count"></span></button>`).join('')}</div>`;
+}
+
+function _wireTabs(bar) {
+  bar.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-inbox-tab]');
+    if (b) _showTab(b.dataset.inboxTab);
+  });
+  bar.addEventListener('keydown', (e) => {
+    const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+    if (!step) return;
+    e.preventDefault();
+    const n = INBOX_TABS.length;
+    _showTab(INBOX_TABS[(INBOX_TABS.indexOf(_tab) + step + n) % n], { focus: true });
+  });
+}
+
+/** Open (or raise) the Inbox; `id` = a message to show, `tab` one of INBOX_TABS. */
+export function openMessages({ id, tab } = {}) {
+  const want = id ? 'messages' : tab;
   const modal = document.getElementById(ID);
   if (_win?.isOpen() && modal) {
     modal.classList.remove('hidden', 'modal-minimized');
+    if (want) _showTab(want);
     if (id) _kit?.open(String(id), { focus: true });
     else focusIntoWindow(modal);
     return;
   }
+  _tab = '';
   _win = buildToolWindow({
     id: ID, titleId: 'messages-window-title', closeId: 'messages-window-close',
-    title: 'Messages', icon: _ico(CONCEPT.messages, 14),
+    title: 'Inbox', icon: _ico('bell', 14),
     contentClass: 'automations-modal-content messages-window-content',
     onClose: () => closeMessages(),
-    body: '<div class="modal-body messages-body" id="messages-body"></div>',
+    body: `${_tabsHtml()}<div class="modal-body messages-body" id="messages-body">${INBOX_TABS.map(k =>
+      `<div class="inbox-pane" role="tabpanel" id="inbox-pane-${k}" aria-labelledby="inbox-tab-${k}" tabindex="-1" hidden></div>`).join('')}</div>`,
   });
-  _mountKit(_win.modal.querySelector('#messages-body'));
+  _wireTabs(_win.modal.querySelector('.inbox-window-tabs'));
+  _showTab(want || _firstTab());
   if (id) _kit.open(String(id), { focus: true });
   else requestAnimationFrame(() => focusIntoWindow(_win?.modal));
 }
@@ -419,12 +510,16 @@ export function closeMessages() {
   _cur = null;
   clearTimeout(_pollTimer);
   _pollTimer = null;
+  unmountNeeds();
+  unmountNotes();
+  _tab = '';
   const kit = _kit;
   _kit = null;
   kit?.destroy();
   const win = _win;
   _win = null;
   if (win) win.close();
+  _paintLauncher();
 }
 
 
@@ -444,18 +539,30 @@ function _start() {
     }
     if (_cur?.msg?.can_reply) _refreshThread();
   });
+  document.getElementById(LAUNCHER)?.addEventListener('click', () => {
+    if (_tab === KEY && _winShown()) closeMessages(); else openMessages({ tab: KEY });
+  });
+  onBadges((key) => { if (key === KEY) _paintTabs(); });
+  window.addEventListener(FEED_EVENT, () => { renderNotes(); _paintTabs(); });
   liveSubscribe('messages', () => _soon());
   liveSubscribe('automations', () => _threadSoon());
   document.addEventListener('visibilitychange', () => { if (!document.hidden) refreshUnread(); });
   setTimeout(refreshUnread, FIRST_READ_MS);
 }
 
-registerOpener(KEY, ({ toggle, id } = {}) => {
-  if (toggle && _winShown() && !id) { closeMessages(); return; }
-  openMessages({ id });
+/** Bell pressed while the Messages tab shows: the bell's own tab. False: a normal toggle. */
+export function bellFromMessages() {
+  if (_tab !== KEY || !_winShown()) return false;
+  _showTab(_firstTab());
+  return true;
+}
+
+registerOpener(KEY, ({ toggle, id, tab } = {}) => {
+  if (toggle && _winShown() && !id && !tab) { closeMessages(); return; }
+  openMessages({ id, tab });
 });
 
-const messagesModule = { openMessages, closeMessages, isMessagesOpen, refreshUnread };
+const messagesModule = { openMessages, closeMessages, isMessagesOpen, refreshUnread, bellFromMessages };
 if (typeof window !== 'undefined') {
   window.messagesModule = messagesModule;
   _start();

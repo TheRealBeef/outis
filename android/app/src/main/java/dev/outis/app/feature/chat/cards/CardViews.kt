@@ -38,6 +38,7 @@ import androidx.compose.ui.text.style.TextDecoration
 import dev.outis.app.core.ui.Dimens
 import dev.outis.app.core.ui.FiraCode
 import dev.outis.app.core.ui.OutisIcons
+import dev.outis.app.feature.chat.composer.icon
 import dev.outis.app.core.ui.OutisShapes
 import dev.outis.app.core.ui.OutisText
 import dev.outis.app.core.ui.Space
@@ -74,7 +75,7 @@ interface CardActions {
     fun approval(card: Card.Approval, decision: String, reason: String?)
     /** Answers a question card: in the asking chat, the formatted answer is the message (with `question_id`). */
     fun answerQuestion(card: dev.outis.app.feature.questions.QuestionCard, answers: dev.outis.app.feature.questions.QAnswers) {}
-    /** Dismisses a question card ([skip]: a scoping round's Skip all). */
+    /** Dismisses a question card ([skip]: the agent goes on its assumptions). */
     fun dismissQuestion(card: dev.outis.app.feature.questions.QuestionCard, skip: Boolean) {}
     /** Sends [text] as the user's message (a rewrite card's request). */
     fun answerForm(text: String)
@@ -92,6 +93,8 @@ interface CardActions {
     fun personaUndo(card: Card.Persona)
     /** Switches to the suggested persona (agent/personaChooser.js:319 `_appendSwitchChip`). */
     fun personaSwitch(card: Card.Persona)
+    /** Undo / Switch on the agent's chat type line. */
+    fun chatTypeLine(card: Card.ChatType) {}
     fun openWeb(path: String)
     /** "Save as new version" of a draft whose document changed since (agent/draftCard.js:426). */
     fun draftSaveNewVersion(card: Card.Draft) {}
@@ -138,6 +141,7 @@ fun CardView(card: Card, actions: CardActions) {
         is Card.Plan -> PlanCardView(card, actions)
         is Card.PlanChange -> PlanChangeCardView(card, actions)
         is Card.Persona -> PersonaCardView(card, actions)
+        is Card.ChatType -> ChatTypeLineView(card, actions)
         is Card.Line -> LineView(card)
         is Card.Unsupported -> UnsupportedRow(card.type, actions)
         is Card.VaultReveal -> LocalChatEnv.current.api?.let { api ->
@@ -199,7 +203,6 @@ private fun Int.dp() = androidx.compose.ui.unit.Dp(this.toFloat())
 private fun ApprovalCardView(c: Card.Approval, actions: CardActions) {
     var denying by remember(c.approvalId) { mutableStateOf(false) }
     var reason by rememberSaveable(c.approvalId) { mutableStateOf("") }
-    var details by remember(c.approvalId) { mutableStateOf(false) }
     if (!c.pending) {
         Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(horizontal = Space.xs)) {
             Icon(if (c.resolved == CardResume.DENY) OutisIcons.Cross else OutisIcons.Check, null, Modifier.size(14.dp()), tint = MaterialTheme.colorScheme.muted)
@@ -224,16 +227,7 @@ private fun ApprovalCardView(c: Card.Approval, actions: CardActions) {
         }
         dev.outis.app.feature.vault.VaultCardText.approvalLines(c.raw)?.let { Muted(it) }
         c.raw.s("run_scope_words")?.let { Muted(it) }
-        if (!c.content.isNullOrBlank()) {
-            LinkButton(if (details) "Hide details" else "Details", onClick = { details = !details })
-            if (details) {
-                Text(
-                    c.content,
-                    style = MaterialTheme.typography.bodySmall.copy(fontFamily = FiraCode),
-                    modifier = Modifier.fillMaxWidth().background(MaterialTheme.colorScheme.codeBg, OutisShapes.control).padding(Space.sm),
-                )
-            }
-        }
+        c.content?.takeIf { it.isNotBlank() }?.let { HeldCallBody(c.tool.orEmpty(), it, c.approvalId) }
         if (denying) {
             OutisTextField(reason, { reason = it }, Modifier.fillMaxWidth(), placeholder = "Reason (optional)", singleLine = false)
             Row(horizontalArrangement = Arrangement.spacedBy(Space.sm)) {
@@ -264,7 +258,7 @@ private fun DraftCardView(c: Card.Draft, actions: CardActions) {
     val review = d.b("review") || (d.containsKey("user_action") && d["user_action"] !is kotlinx.serialization.json.JsonNull)
     val wizard = d.b("wizard_preview")
     val notice = d.b("notice") && c.status == "saved"
-    // agent/draftCard.js: a card that starts something (project lead): own button, never "don't ask again"
+    // agent/draftCard.js: a card that starts something: own button, never "don't ask again"
     val starts = d.b("starts")
     val saveLabel = d.s("save_label")?.takeIf { it.isNotBlank() } ?: "Save"
     var sheet by remember(c.draftId) { mutableStateOf(false) }
@@ -437,21 +431,32 @@ private fun PlanCardView(c: Card.Plan, actions: CardActions) {
             review?.s("action") == "approved" && (status == "approved" || status == "done") ->
                 Muted("Approved by auto-review" + (review.s("reason")?.takeIf { it != "ok" }?.let { ": $it" } ?: "."))
             review?.s("action") == "held" && status == "proposed" ->
-                Muted("Auto-review held this plan for you: " + (review.s("reason") ?: "it needs your OK."))
+                Muted("Auto-review held this plan for you: " + (review.s("reason") ?: "it needs your approval."))
         }
         if (plan.s("untrusted") == "true") OutsideBanner("Made after outside content was read; check each step.")
         if (status == "approved") {
             val steps = plan.a("steps").mapNotNull { it.obj() }
             val done = steps.count { it.b("done") }
             val tally = "$done of ${steps.size} steps done."
-            Muted(if (running) "Running: $tally" else if (done > 0) "Paused after step $done: $tally" else "Not started: $tally")
+            val work = dev.outis.app.feature.chat.LocalChatWork.current
+            Muted(when {
+                running -> "Running: $tally"
+                work.pause != null -> "Paused: $tally"
+                work.helpersWork -> "Running, by its helpers: $tally"
+                work.goalAsks -> "Waiting for you: $tally"
+                work.goalRuns -> "Running: $tally"
+                done > 0 -> "Paused after step $done: $tally"
+                else -> "Not started: $tally"
+            })
             LinkButton("Open in the plan rail", onClick = actions::openPlanPanel)
         }
         if (confirmed) {
             FlowRow(horizontalArrangement = Arrangement.spacedBy(Space.sm), verticalArrangement = Arrangement.spacedBy(Space.sm)) {
                 when (status) {
                     "proposed" -> {
-                        PrimaryButton("Approve and run", onClick = { actions.planApprove(card) }, small = true)
+                        PrimaryButton(if (card.brief) "Start" else "Approve and run", onClick = { actions.planApprove(card); if (card.brief) tick++ }, small = true)
+                        val run = dev.outis.app.feature.projects.RunChats.get(env.sessionId)
+                        if (card.brief && run != null) GhostButton("See the proposal", onClick = { actions.openFeature("projects", "${run.projectId}/work") }, small = true)
                         GhostButton("Edit plan", onClick = { actions.planEdit(card) }, small = true)
                         GhostButton("Drop", onClick = { actions.planDrop(card); tick++ }, small = true)
                     }
@@ -562,6 +567,18 @@ fun StepDiff(diff: List<JsonObject>) {
             textDecoration = if (op == "removed") TextDecoration.LineThrough else null,
         )
         if (op == "reworded") d.s("old")?.let { Text("  was: $it", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.muted) }
+    }
+}
+
+@Composable
+private fun ChatTypeLineView(c: Card.ChatType, actions: CardActions) {
+    CardBox {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Icon(c.to.icon, null, Modifier.size(14.dp()), tint = MaterialTheme.colorScheme.muted)
+            Spacer(Modifier.width(Space.sm))
+            Text(c.line + (c.done?.let { " · ${if (it == "ended") "already over" else it}" } ?: ""), style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(1f))
+            if (c.done == null && c.markerId != null) LinkButton(if (c.suggested) "Switch to ${c.to.label}" else "Undo", onClick = { actions.chatTypeLine(c) })
+        }
     }
 }
 

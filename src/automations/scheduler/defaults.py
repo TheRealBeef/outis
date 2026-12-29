@@ -83,8 +83,84 @@ HOUSEKEEPING_DEFAULTS = {
     "system_status":         {"name": "System Status",            "schedule": "daily", "scheduled_time": SYSTEM_STATUS_TIME, "cron_expression": None, "seed_if": "admin"},
 }
 
+# Started by a button or command, never on a schedule: the row only holds their runs (Undo), Automations leaves it out
+ON_DEMAND_ACTIONS = frozenset({"memory_tidy", "wiki_tidy", "documents_tidy", "entities_tidy", "chats_tidy",
+                               "bulk_tidy", "memory_extract", "notebook_file_chats", "notebook_file_email",
+                               "notebook_file_research"})
+# Daily and weekly both make sense (switch on the row)
+CADENCE_ACTIONS = frozenset({"organise_tidy", "lookout_system_review", "suggest_automations", "audit_skills",
+                             "second_pass"})
+
 QUIET_NOOP_ACTIONS = frozenset({"ticktick_sync", "vault_enrich",
                                 "housekeeping"})
+
+
+def _has_mail(owner) -> bool:
+    from core.database import EmailAccount, SessionLocal
+    with SessionLocal() as db:
+        q = db.query(EmailAccount.id).filter(EmailAccount.enabled.is_(True))
+        if owner:
+            q = q.filter(EmailAccount.owner == owner)
+        return q.first() is not None
+
+
+def unlisted(automation) -> bool:
+    """Built-in left out of lists while paused: button-only ones, the Inbox assistant without a mail account."""
+    if (getattr(automation, "automation_type", None) or "llm") != "action" or automation.status != "paused":
+        return False
+    if automation.action in ON_DEMAND_ACTIONS:
+        return True
+    return automation.action == "email_assistant" and not _has_mail(automation.owner)
+
+
+def listed(automations) -> list:
+    return [a for a in automations if not unlisted(a)]
+
+
+def cadence_of(automation) -> str | None:
+    """'daily' | 'weekly' | 'custom' of a built-in with the switch, else None."""
+    if (getattr(automation, "automation_type", None) or "llm") != "action" or automation.action not in CADENCE_ACTIONS:
+        return None
+    if (automation.trigger_type or "schedule") != "schedule":
+        return "custom"
+    if automation.schedule in ("daily", "weekly"):
+        return automation.schedule
+    parts = str(automation.cron_expression or "").split()
+    if automation.schedule != "cron" or len(parts) != 5 or not (parts[0].isdigit() and parts[1].isdigit()) \
+            or parts[2:4] != ["*", "*"]:
+        return "custom"
+    return "daily" if parts[4] == "*" else "weekly" if parts[4].isdigit() else "custom"
+
+
+def set_cadence(db, automation, cadence: str) -> None:
+    """Switch a built-in to daily / weekly at the time it has (else its default time). No commit."""
+    if cadence not in ("daily", "weekly") or cadence_of(automation) is None:
+        raise ValueError("cadence is daily or weekly, for a built-in that has the switch")
+    if cadence_of(automation) == cadence:
+        return
+    defs = HOUSEKEEPING_DEFAULTS[automation.action]
+
+    def clock(cron, at):
+        parts = str(cron or "").split()
+        if len(parts) == 5 and parts[0].isdigit() and parts[1].isdigit():
+            return int(parts[1]), int(parts[0]), parts[4]
+        hour, _, minute = str(at or "0:0").partition(":")
+        return int(hour), int(minute or 0), "*"
+    usual = clock(defs["cron_expression"], defs["scheduled_time"])
+    now = clock(automation.cron_expression, automation.scheduled_time) if cadence_of(automation) != "custom" else usual
+    day = "*" if cadence == "daily" else usual[2] if usual[2] != "*" else "0"
+    automation.trigger_type, automation.trigger_event, automation.trigger_count = "schedule", None, None
+    automation.schedule, automation.scheduled_time = "cron", None
+    automation.scheduled_day = automation.scheduled_date = None
+    automation.cron_expression = f"{now[1]} {now[0]} * * {day}"
+    automation.builtin_customized = True
+    if usual[:2] == now[:2] and usual[2] == day:
+        automation.schedule, automation.scheduled_time = defs["schedule"], defs["scheduled_time"]
+        automation.cron_expression = defs["cron_expression"]
+    automation.next_run = (compute_next_run(automation.schedule, automation.scheduled_time, None, None,
+                                            after=_sched._utcnow(), cron_expression=automation.cron_expression,
+                                            tz_name=_sched._resolve_automation_timezone(db, automation))
+                           if automation.status == "active" else None)
 
 
 def ticktick_cron(minutes: int) -> str | None:
@@ -560,9 +636,22 @@ class _DefaultsMixin:
 
     @staticmethod
     def _pause_retired_actions(db, owner) -> list:
-        """Pause active rows of removed actions; [(name, note)] newly paused."""
+        """Rows of removed built-ins go to the Trash; an active row of an unknown action is paused.
+        [(name, note)] of those that were active."""
         from core.database import Automation
+        from src.automations import automation_trash
+        from src.constants import RETIRED_BUILTIN_ACTIONS
         paused = []
+        for automation in db.query(Automation).filter(
+                Automation.owner == owner, Automation.automation_type == "action",
+                Automation.action.in_(list(RETIRED_BUILTIN_ACTIONS))).all():
+            info = retired_action_info(automation)
+            if not info:
+                continue
+            if automation.status == "active":
+                paused.append((automation.name or info["action"], info["note"]))
+            automation_trash._trash_without_commit(db, automation)
+        db.flush()
         rows = db.query(Automation).filter(
             Automation.owner == owner,
             Automation.automation_type == "action",
@@ -586,10 +675,9 @@ class _DefaultsMixin:
             lines = "\n".join(f"- {name}: {note}" for name, note in paused)
             await notify(
                 "failures",
-                "Retired automations paused" if len(paused) > 1 else "Retired automation paused",
+                "Retired automations removed" if len(paused) > 1 else "Retired automation removed",
                 f"These built-ins were removed and will not run again:\n{lines}\n"
-                "Delete them in Automations once you no longer need them (they go to the Trash; Undo or "
-                "restore them there).",
+                "Built-ins of Outis are in the Trash; one with an unknown action is paused in Automations.",
                 owner=owner, ref="retired-automations", open="#open=automations")
         except Exception:
             logger.warning("retired-automation notice for %s not sent", owner, exc_info=True)

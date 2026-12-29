@@ -1,0 +1,1286 @@
+{
+ "name": "Parachute",
+ "kind": "object",
+ "colours": {
+  "canopy": "#e8443a",
+  "panel": "#fff3dc",
+  "panel_shade": "#ecd6b0",
+  "cord": "#8a929e",
+  "harness": "#3d8bff",
+  "strap": "#ffd23f",
+  "line": "#8e2a22"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0,
+    -128
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -80.0,
+       -128.0
+      ],
+      [
+       -69.28203230275508,
+       -158.0
+      ],
+      [
+       -39.99999999999999,
+       -179.96152422706632
+      ],
+      [
+       -0.0,
+       -188.0
+      ],
+      [
+       39.99999999999999,
+       -179.96152422706632
+      ],
+      [
+       69.28203230275508,
+       -158.0
+      ],
+      [
+       80.0,
+       -128.0
+      ],
+      [
+       64.7213595499958,
+       -121.5343622247828
+      ],
+      [
+       24.721359549995796,
+       -117.53837832075331
+      ],
+      [
+       -24.72135954999579,
+       -117.53837832075331
+      ],
+      [
+       -64.72135954999578,
+       -121.5343622247828
+      ]
+     ],
+     "fill": "$canopy.shade",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -0.0,
+       -188.0
+      ],
+      [
+       -40.0,
+       -179.96
+      ],
+      [
+       -69.28,
+       -158.0
+      ],
+      [
+       -80.0,
+       -128.0
+      ],
+      [
+       -76.08,
+       -140.4
+      ],
+      [
+       -64.72,
+       -134.47
+      ],
+      [
+       -56.05,
+       -162.85
+      ],
+      [
+       -32.36,
+       -181.58
+      ]
+     ],
+     "fill": "$canopy",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -0.0,
+       -188.0
+      ],
+      [
+       -32.36,
+       -181.58
+      ],
+      [
+       -56.05,
+       -162.85
+      ],
+      [
+       -64.72,
+       -134.47
+      ],
+      [
+       -47.02,
+       -145.9
+      ],
+      [
+       -24.72,
+       -138.46
+      ],
+      [
+       -21.41,
+       -165.85
+      ],
+      [
+       -12.36,
+       -182.58
+      ]
+     ],
+     "fill": "$panel",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -0.0,
+       -188.0
+      ],
+      [
+       -12.36,
+       -182.58
+      ],
+      [
+       -21.41,
+       -165.85
+      ],
+      [
+       -24.72,
+       -138.46
+      ],
+      [
+       0.0,
+       -148.0
+      ],
+      [
+       23.74,
+       -138.84
+      ],
+      [
+       24.59,
+       -139.54
+      ],
+      [
+       21.41,
+       -165.85
+      ],
+      [
+       12.36,
+       -182.58
+      ]
+     ],
+     "fill": "$canopy",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       0.0,
+       -188.0
+      ],
+      [
+       12.36,
+       -182.58
+      ],
+      [
+       21.41,
+       -165.85
+      ],
+      [
+       24.59,
+       -139.54
+      ],
+      [
+       54.39,
+       -164.16
+      ],
+      [
+       32.36,
+       -181.58
+      ]
+     ],
+     "fill": "$panel",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       24.59,
+       -139.54
+      ],
+      [
+       24.72,
+       -138.46
+      ],
+      [
+       47.02,
+       -145.9
+      ],
+      [
+       64.72,
+       -134.47
+      ],
+      [
+       56.05,
+       -162.85
+      ],
+      [
+       54.39,
+       -164.16
+      ]
+     ],
+     "fill": "$panel.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       0.0,
+       -188.0
+      ],
+      [
+       32.36,
+       -181.58
+      ],
+      [
+       54.39,
+       -164.16
+      ],
+      [
+       57.57,
+       -166.79
+      ],
+      [
+       40.0,
+       -179.96
+      ]
+     ],
+     "fill": "$canopy",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       54.39,
+       -164.16
+      ],
+      [
+       56.05,
+       -162.85
+      ],
+      [
+       64.72,
+       -134.47
+      ],
+      [
+       76.08,
+       -140.4
+      ],
+      [
+       80.0,
+       -128.0
+      ],
+      [
+       69.28,
+       -158.0
+      ],
+      [
+       57.57,
+       -166.79
+      ]
+     ],
+     "fill": "$canopy.shade",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "std": "body",
+   "z": 0,
+   "swaps": {
+    "streaming": {
+     "shapes": [
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -15.0,
+         -188
+        ],
+        [
+         -75.0,
+         -171.06
+        ],
+        [
+         -60.0,
+         -149.5
+        ],
+        [
+         -75.0,
+         -129.48
+        ],
+        [
+         -30.0,
+         -111
+        ],
+        [
+         30.0,
+         -111
+        ],
+        [
+         75.0,
+         -129.48
+        ],
+        [
+         60.0,
+         -149.5
+        ],
+        [
+         75.0,
+         -171.06
+        ],
+        [
+         15.0,
+         -188
+        ]
+       ],
+       "fill": "$canopy",
+       "smooth": false
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -6.75,
+         -188
+        ],
+        [
+         -33.75,
+         -171.06
+        ],
+        [
+         -27.0,
+         -149.5
+        ],
+        [
+         -33.75,
+         -129.48
+        ],
+        [
+         -13.5,
+         -111
+        ],
+        [
+         6.0,
+         -111
+        ],
+        [
+         15.0,
+         -129.48
+        ],
+        [
+         12.0,
+         -149.5
+        ],
+        [
+         15.0,
+         -171.06
+        ],
+        [
+         3.0,
+         -188
+        ]
+       ],
+       "fill": "$panel",
+       "smooth": false,
+       "stroke": "none"
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         8.25,
+         -188
+        ],
+        [
+         41.25,
+         -171.06
+        ],
+        [
+         33.0,
+         -149.5
+        ],
+        [
+         41.25,
+         -129.48
+        ],
+        [
+         16.5,
+         -111
+        ],
+        [
+         30.0,
+         -111
+        ],
+        [
+         75.0,
+         -129.48
+        ],
+        [
+         60.0,
+         -149.5
+        ],
+        [
+         75.0,
+         -171.06
+        ],
+        [
+         15.0,
+         -188
+        ]
+       ],
+       "fill": "$canopy.shade",
+       "smooth": false,
+       "stroke": "none"
+      }
+     ]
+    },
+    "landed": {
+     "shapes": [
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -78,
+         -128.0
+        ],
+        [
+         -62,
+         -162.91
+        ],
+        [
+         -40,
+         -177.45
+        ],
+        [
+         -16,
+         -192.0
+        ],
+        [
+         14,
+         -174.55
+        ],
+        [
+         34,
+         -181.82
+        ],
+        [
+         58,
+         -157.09
+        ],
+        [
+         76,
+         -128.0
+        ],
+        [
+         62.0,
+         -135.27
+        ],
+        [
+         48,
+         -128.0
+        ],
+        [
+         33.0,
+         -135.27
+        ],
+        [
+         18,
+         -128.0
+        ],
+        [
+         -1.0,
+         -135.27
+        ],
+        [
+         -20,
+         -128.0
+        ],
+        [
+         -35.0,
+         -135.27
+        ],
+        [
+         -50,
+         -128.0
+        ],
+        [
+         -64.0,
+         -135.27
+        ]
+       ],
+       "fill": "$canopy",
+       "smooth": false
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -40,
+         -177.45
+        ],
+        [
+         -16,
+         -192.0
+        ],
+        [
+         -20,
+         -128.0
+        ],
+        [
+         -35.0,
+         -135.27
+        ],
+        [
+         -50,
+         -128.0
+        ]
+       ],
+       "fill": "$panel",
+       "smooth": false,
+       "stroke": "none"
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -16,
+         -192.0
+        ],
+        [
+         14,
+         -174.55
+        ],
+        [
+         18,
+         -128.0
+        ],
+        [
+         -1.0,
+         -135.27
+        ],
+        [
+         -20,
+         -128.0
+        ]
+       ],
+       "fill": "$canopy",
+       "smooth": false,
+       "stroke": "none"
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         14,
+         -174.55
+        ],
+        [
+         34,
+         -181.82
+        ],
+        [
+         48,
+         -128.0
+        ],
+        [
+         33.0,
+         -135.27
+        ],
+        [
+         18,
+         -128.0
+        ]
+       ],
+       "fill": "$panel.shade",
+       "smooth": false,
+       "stroke": "none"
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         34,
+         -181.82
+        ],
+        [
+         58,
+         -157.09
+        ],
+        [
+         76,
+         -128.0
+        ],
+        [
+         62.0,
+         -135.27
+        ],
+        [
+         48,
+         -128.0
+        ]
+       ],
+       "fill": "$canopy.shade",
+       "smooth": false,
+       "stroke": "none"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "lines",
+   "joint": [
+    0,
+    -44
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -81.6,
+       -126.49
+      ],
+      [
+       -1.6,
+       -41.49
+      ],
+      [
+       1.6,
+       -44.51
+      ],
+      [
+       -78.4,
+       -129.51
+      ]
+     ],
+     "fill": "$cord",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -66.52,
+       -133.19
+      ],
+      [
+       -1.8,
+       -41.73
+      ],
+      [
+       1.8,
+       -44.27
+      ],
+      [
+       -62.93,
+       -135.74
+      ]
+     ],
+     "fill": "$cord",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -26.85,
+       -137.91
+      ],
+      [
+       -2.13,
+       -42.45
+      ],
+      [
+       2.13,
+       -43.55
+      ],
+      [
+       -22.59,
+       -139.01
+      ]
+     ],
+     "fill": "$cord",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       22.59,
+       -139.01
+      ],
+      [
+       -2.13,
+       -43.55
+      ],
+      [
+       2.13,
+       -42.45
+      ],
+      [
+       26.85,
+       -137.91
+      ]
+     ],
+     "fill": "$cord",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       62.93,
+       -135.74
+      ],
+      [
+       -1.8,
+       -44.27
+      ],
+      [
+       1.8,
+       -41.73
+      ],
+      [
+       66.52,
+       -133.19
+      ]
+     ],
+     "fill": "$cord",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       78.4,
+       -129.51
+      ],
+      [
+       -1.6,
+       -44.51
+      ],
+      [
+       1.6,
+       -41.49
+      ],
+      [
+       81.6,
+       -126.49
+      ]
+     ],
+     "fill": "$cord",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": 1,
+   "swaps": {
+    "slack": {
+     "shapes": [
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -34.5,
+         -115
+        ],
+        [
+         -20.499999999999996,
+         -115
+        ],
+        [
+         6.999999999999999,
+         -43
+        ],
+        [
+         -6.999999999999999,
+         -43
+        ]
+       ],
+       "fill": "$cord",
+       "smooth": false,
+       "stroke": "none"
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -6.999999999999999,
+         -115
+        ],
+        [
+         6.999999999999999,
+         -115
+        ],
+        [
+         6.999999999999999,
+         -43
+        ],
+        [
+         -6.999999999999999,
+         -43
+        ]
+       ],
+       "fill": "$cord",
+       "smooth": false,
+       "stroke": "none"
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         20.499999999999996,
+         -115
+        ],
+        [
+         34.5,
+         -115
+        ],
+        [
+         6.999999999999999,
+         -43
+        ],
+        [
+         -6.999999999999999,
+         -43
+        ]
+       ],
+       "fill": "$cord",
+       "smooth": false,
+       "stroke": "none"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "prop",
+   "joint": [
+    0,
+    -44
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -3,
+       -47
+      ],
+      [
+       3,
+       -47
+      ],
+      [
+       17,
+       -30
+      ],
+      [
+       13.94,
+       -14
+      ],
+      [
+       17,
+       -3
+      ],
+      [
+       14,
+       0
+      ],
+      [
+       3,
+       0
+      ],
+      [
+       0,
+       -8
+      ],
+      [
+       -3,
+       0
+      ],
+      [
+       -14,
+       0
+      ],
+      [
+       -17,
+       -3
+      ],
+      [
+       -13.94,
+       -14
+      ],
+      [
+       -17,
+       -30
+      ]
+     ],
+     "fill": "$harness",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       3,
+       -43
+      ],
+      [
+       17,
+       -30
+      ],
+      [
+       13.94,
+       -14
+      ],
+      [
+       3.4000000000000004,
+       -14
+      ]
+     ],
+     "fill": "$harness.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -4.5,
+       -9.5
+      ],
+      [
+       -13.5,
+       -9.5
+      ],
+      [
+       -14,
+       -4.5
+      ],
+      [
+       -4.5,
+       -4.5
+      ]
+     ],
+     "fill": "$strap",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -4.02,
+       -41.47
+      ],
+      [
+       -12.02,
+       -30.47
+      ],
+      [
+       -7.98,
+       -27.53
+      ],
+      [
+       0.02,
+       -38.53
+      ]
+     ],
+     "fill": "$strap",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       4.5,
+       -9.5
+      ],
+      [
+       13.5,
+       -9.5
+      ],
+      [
+       14,
+       -4.5
+      ],
+      [
+       4.5,
+       -4.5
+      ]
+     ],
+     "fill": "$strap",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -0.02,
+       -38.53
+      ],
+      [
+       7.98,
+       -27.53
+      ],
+      [
+       12.02,
+       -30.47
+      ],
+      [
+       4.02,
+       -41.47
+      ]
+     ],
+     "fill": "$strap",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -13.600000000000001,
+       -27
+      ],
+      [
+       13.600000000000001,
+       -27
+      ],
+      [
+       13.600000000000001,
+       -21
+      ],
+      [
+       -13.600000000000001,
+       -21
+      ]
+     ],
+     "fill": "$strap",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "std": "prop",
+   "z": 2,
+   "swaps": {
+    "empty": {
+     "shapes": []
+    }
+   }
+  },
+  {
+   "id": "wear",
+   "shapes": [],
+   "parent": "body",
+   "z": 1,
+   "joint": [
+    0.0,
+    -22.0
+   ]
+  }
+ ],
+ "units": 2,
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "simple",
+  "size_cm": {
+   "h": 720,
+   "w": 610
+  },
+  "id": "parachute",
+  "name": "parachute",
+  "emoji": "1FA82",
+  "group": "travel_places",
+  "subgroup": "transport-air",
+  "tags": [
+   "parachute",
+   "skydive",
+   "skydiving",
+   "parachuting",
+   "jump",
+   "descent",
+   "airdrop",
+   "canopy",
+   "air",
+   "sky",
+   "landing",
+   "fly"
+  ],
+  "kind": "prop",
+  "template": "object_rigid",
+  "drawn": "side",
+  "main": "canopy",
+  "tier": 2,
+  "aliases": [
+   "chute",
+   "skydiving parachute"
+  ],
+  "wear": {
+   "part": "spine",
+   "point": "centre",
+   "fit": 5,
+   "behind": true,
+   "self": "wear"
+  }
+ },
+ "views": {
+  "side": {}
+ },
+ "states": {
+  "open": {
+   "body": {
+    "swap": "plain",
+    "x": 0.0,
+    "y": 0.0,
+    "scale_x": 1,
+    "scale_y": 1
+   },
+   "lines": {
+    "swap": "plain",
+    "x": 0.0,
+    "y": 0.0,
+    "scale_x": 1,
+    "scale_y": 1,
+    "rotate": 0
+   },
+   "prop": {
+    "x": 0.0,
+    "y": 0.0,
+    "rotate": 0
+   }
+  },
+  "streaming": {
+   "body": {
+    "swap": "streaming",
+    "x": 0.0,
+    "y": 0.0,
+    "scale_x": -0.2,
+    "scale_y": 1
+   },
+   "lines": {
+    "swap": "slack",
+    "x": 0.0,
+    "y": 0.0,
+    "scale_x": -0.2,
+    "scale_y": 1,
+    "rotate": 0
+   },
+   "prop": {
+    "x": 0.0,
+    "y": 0.0,
+    "rotate": 0
+   }
+  },
+  "landed": {
+   "body": {
+    "swap": "landed",
+    "x": -0.510638,
+    "y": 1.361702,
+    "scale_x": 1,
+    "scale_y": 0.6875
+   },
+   "lines": {
+    "swap": "slack",
+    "x": 1.042553,
+    "y": -1.085106,
+    "scale_x": -0.2,
+    "scale_y": 0.571,
+    "rotate": -92
+   },
+   "prop": {
+    "x": 1.042553,
+    "y": -1.085106,
+    "rotate": -90
+   }
+  }
+ },
+ "variants": {
+  "colour": {
+   "red": {
+    "colours": {
+     "canopy": "#e8443a",
+     "line": "#8e2a22"
+    }
+   },
+   "orange": {
+    "colours": {
+     "canopy": "#ff9a2e",
+     "line": "#9a4a14"
+    }
+   },
+   "blue": {
+    "colours": {
+     "canopy": "#3d8bff",
+     "line": "#23539c"
+    }
+   },
+   "green": {
+    "colours": {
+     "canopy": "#5cc46a",
+     "line": "#2f6e38"
+    }
+   }
+  },
+  "harness": {
+   "none": {
+    "swaps": {
+     "prop": "empty"
+    }
+   }
+  }
+ },
+ "description": "Simple red and cream parachute with an empty harness: a cut-card dome of flat facets with a zigzag rim, its shaded inside showing, one straight shade cut. States open, streaming (just pulled out, a narrow bundle) and landed (the canopy in a heap, the harness lying beside it). To let it carry a person, give the parachute variant {\"harness\": \"none\"} and the person attach {\"to\": \"<parachute>\", \"part\": \"wear\", \"point\": \"joint\", \"self\": \"spine\"} and move the parachute. Colour red, orange, blue or green; harness none leaves the empty harness out. Wearable: attach {\"to\": \"<person>\"} puts it on (asset.wear: its drawing-less wear part on the spine centre, 5 x the spine width, drawn behind the wearer; attach keys given override it: part hand_l, fit, behind ...); front view on a front-facing person. Standalone it keeps its own drawing."
+}

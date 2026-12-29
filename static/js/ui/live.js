@@ -99,11 +99,21 @@ function _resyncAll() {
 
 function _hidden() { return typeof document !== 'undefined' && document.hidden; }
 
+let _lost = false;
+/** The feed was up and its connection failed (true), or it is back (false): ui/connectionLine.js. */
+function _setLost(on) {
+  if (on && (!_everOpen || _hidden())) return;
+  if (on === _lost) return;
+  _lost = on;
+  window.dispatchEvent(new CustomEvent('outis:live-lost', { detail: { lost: on } }));
+}
+
 function _relay(msg) { if (tabs.isLeader()) tabs.send(TOPIC, msg); }
 
 /** Feed (re)connected: resync when pings were missed and no cursor lets the server replay them. */
 function _opened() {
   _setConnected(true);
+  _setLost(false);
   if (_everOpen && _missed && !_cursor) _resyncAll();
   _everOpen = true;
   _missed = false;
@@ -141,6 +151,8 @@ function _open() {
     _missed = true;
     // reopen ourselves: the browser's own retry would replay from the first URL's cursor
     _close(); _later();
+    _setLost(true);
+    _relay({ k: 'conn', on: false, lost: true });
   });
 }
 
@@ -174,7 +186,7 @@ tabs.listen(TOPIC, (msg, from) => {
   _noteCursor(msg.cursor);
   if (msg.k === 'cursor') return;
   if (msg.k === 'conn') {
-    if (!msg.on) { _missed = true; _setConnected(false); return; }
+    if (!msg.on) { _missed = true; _setConnected(false); if (msg.lost) _setLost(true); return; }
     if (_hidden()) { _setConnected(true); return; }
     _opened();
     return;
@@ -261,7 +273,7 @@ if (typeof window !== 'undefined' && window.addEventListener) {
 
 if (typeof document !== 'undefined') {
   document.addEventListener('visibilitychange', () => {
-    if (document.hidden) { _missed = true; if (_es) _close(); return; }
+    if (document.hidden) { _missed = true; if (_es) _close(); _setLost(false); return; }
     _retry = 0;
     setTimeout(() => {
       _sync();

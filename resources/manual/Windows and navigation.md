@@ -17,11 +17,13 @@ Chat in the middle; tools (list: `/open`) open as tool windows over or beside it
 - Chats ▾: filter field (archived chats too), Running, Needs you, Favourites and Archived chips, running and favourite chats, the ones opened lately, recent chats by day; at the foot **Home** (the start page, [[Manual/Home dashboard]]), **All chats…** (the Chats window) and **Archived**. Ctrl+E opens it from the keyboard.
 - Projects ▾: a card per project with its latest chats, **New chat** in it and **Open project**; at the foot New project, All projects… (the Projects window), Archived projects.
 - Chats window (Chats ▾ > All chats…, its stripe icon, `/open chats`): the full chat manager: folders, sort, Tidy ("Chats Tidy"), Harvest a chat…, rearrange, Select with bulk archive / delete, tag filter. Project and automation chats are not in it: Projects ▾, the Automations window, or search in Chats ▾ (right-click a row there for its menu).
-- Inbox bell: the number counts decisions waiting on you; a dot means unread notifications. Needs you, Later, Answered and Notifications: [[Manual/Inbox and decisions]].
+- Messages: opens the Inbox window on the Messages tab; the number counts unread messages.
+- Inbox bell: opens the Inbox window with the tabs Needs you, Messages and Notifications; the number counts decisions waiting for you, a dot means unread notifications: [[Manual/Inbox and decisions]].
+- **Connection lost, trying again** under the top bar: Outis has not answered for a few seconds. Clocks and "running" marks stand still until it is back; the line goes away by itself.
 - Tool window header: drag to move, Settings gear (tool's Settings page), dock, fullscreen, close (X).
 - Dock stripes: icon bars on the edges, the home of every window: each window has one icon on one stripe ([[Manual/Dock areas#Edge stripes]]).
 - Messenger pill: workspace bottom-right (phone: slim bar) while a tool covers the chat.
-- Ctrl+K palette: Ctrl+K (no Search button).
+- Ctrl+K palette: Ctrl+K (no Search button). Finds items with all your words, in any order; exact matches first.
 - Settings > Appearance: Theme, Layout, Windows (every window, its stripe and how it opens), Chat (chat-area parts, chat-bar buttons). Settings > Shortcuts: rebind keys.
 
 ## What you can do
@@ -29,7 +31,7 @@ Chat in the middle; tools (list: `/open`) open as tool windows over or beside it
 ### Tidy and Review in list windows
 
 - Memory, Wiki, Notes, Documents, Skills and Entities show the same two verbs right after Select, at every width (labels fold to icons in a narrow window):
-  - **Review…**: one dialog everywhere: which items (a filter with counts) and how (walk them one by one with a project lead; Wiki: or a restructure proposal; Skills: or check for updates). Windows without a review list (Notes, Documents) have no Review….
+  - **Review…**: one dialog everywhere: which items (a filter with counts) and how (walk them one by one with the agent; Wiki: or a restructure proposal; Skills: or check for updates). Windows without a review list (Notes, Documents) have no Review….
   - **Tidy**: one recorded run of that window's basic upkeep (tooltip "Tidy: <steps>"), a stage per step, every change with its own Undo and Undo this run in Running > Activity. The arrow beside it lists "Only: <step>" to run one step. Chats (sort menu) and Research (Topics list) have the same Tidy.
 - **Select all matching** (Select mode): every item the search and filter match, not only the rows on screen (up to 200); the Select bar's actions (tag, move, archive, harvest, review, Move to Trash) then work on all of them, with a preview and Undo where they change many.
 
@@ -133,7 +135,7 @@ Highlight-and-tooltip walkthroughs (back, next, skip); not on phone layout. Comm
 
 ### Phone
 
-- The top bar shrinks to Chats, New chat, Inbox and Windows (Home, Running, Settings in the Windows menu; Lookout on the composer's cow). Chats and Projects open as full-screen sheets; Back closes them.
+- The top bar shrinks to Chats, New chat, Messages, Inbox and Windows (Home, Running, Settings in the Windows menu; Lookout on the composer's cow). Chats and Projects open as full-screen sheets; Back closes them.
 - Windows open full screen under the top bar; no stripes or docking.
 
 ## Agent tools

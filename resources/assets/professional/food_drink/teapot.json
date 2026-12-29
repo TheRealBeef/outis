@@ -1749,8 +1749,19 @@
     "copies": 3,
     "distance": 1.4
    }
+  },
+  {
+   "id": "grip",
+   "shapes": [],
+   "parent": "body",
+   "z": 1,
+   "joint": [
+    -82.0,
+    -54.0
+   ]
   }
  ],
+ "units": 2,
  "line": {
   "colour": "$line",
   "width": 2
@@ -1784,7 +1795,12 @@
   "aliases": [
    "tea pot",
    "pot of tea"
-  ]
+  ],
+  "wear": {
+   "part": "hand_r",
+   "point": "centre",
+   "self": "grip"
+  }
  },
  "views": {
   "side": {}
@@ -1818,6 +1834,5 @@
    }
   }
  },
- "description": "Professional blue teapot with a cream band and knob, side view, spout right, steam puffing from the spout; states closed, open (lid tipped up) and pour (tilted spout down); clean clipart at real ratios, a slim S spout.",
- "units": 2
+ "description": "Professional blue teapot with a cream band and knob, side view, spout right, steam puffing from the spout; states closed, open (lid tipped up) and pour (tilted spout down); clean clipart at real ratios, a slim S spout. Holdable: attach {\"to\": \"<person>\"} puts it in the hand (asset.wear: its drawing-less grip part on the hand_r centre; attach keys given override it: part hand_l, fit, behind ...); front view on a front-facing person. Standalone it keeps its own drawing."
 }

@@ -64,6 +64,12 @@ def contains_words(value: str, *columns):
     return and_(true(), *(or_(*(contains(c, word) for c in columns)) for word in str(value or "").split()))
 
 
+def phrase_first(value: str, *columns):
+    """Sort key for ``contains_words`` hits: rows holding ``value`` as typed come first."""
+    from sqlalchemy import case, or_
+    return case((or_(*(contains(c, value) for c in columns)), 0), else_=1)
+
+
 def endswith(column, value: str, *, ci: bool = True):
     pattern = "%" + like_escape(value)
     return column.ilike(pattern, escape="\\") if ci else column.like(pattern, escape="\\")
@@ -271,6 +277,13 @@ def set_sqlite_pragma(dbapi_connection, connection_record):
         cursor.close()
 
 
+@event.listens_for(Engine, "handle_error")
+def _log_lock_wait(context):
+    """A statement that gave up waiting for SQLite's write lock is in the log whatever its caller does with the error."""
+    if "locked" in str(context.original_exception):
+        logger.warning("Database locked: %s", " ".join(str(context.statement or "commit").split())[:160])
+
+
 class EncryptedText(TypeDecorator):
     """Text column Fernet-encrypted at rest (`enc:` prefix); plaintext passes until next write."""
     impl = Text
@@ -342,6 +355,12 @@ class Session(TimestampMixin, Base):
     outside_content = Column(Text, nullable=True, default=None)
     tool_grants = Column(Text, nullable=True, default=None)
     plan_state = Column(String, nullable=True, default=None)
+    plan_approval = Column(String, nullable=True, default=None)
+    plan_state_by = Column(String, nullable=True, default=None)
+    incognito = Column(Boolean, nullable=True, default=None)
+    incognito_temp = Column(Boolean, nullable=True, default=None)  # may be cleaned up by itself; a rename ends that
+    mcp_links = Column(Text, nullable=True, default=None)  # src/mcp_host/chat_servers.py
+    mcp_catalog = Column(Text, nullable=True, default=None)
     extracted_count = Column(Integer, nullable=True, default=None)
     # Bound ModelEndpoint id; URL can't tell accounts apart.
     endpoint_id = Column(String, nullable=True, index=True)
@@ -496,6 +515,7 @@ class ChatPlan(TimestampMixin, Base):
     verify = Column(Text, nullable=True)
     acceptance = Column(Text, nullable=True)
     persona = Column(Text, nullable=True)
+    brief = Column(Text, nullable=True)
 
 
 class ChatEvidence(Base):
@@ -521,9 +541,9 @@ class ChatAutonomy(Base):
     owner = Column(String, nullable=True, index=True)
     plan_auto = Column(Boolean, nullable=False, default=True, server_default="1")
     paused = Column(Boolean, nullable=False, default=False, server_default="0")
-    day = Column(String, nullable=True)
-    wakeups_today = Column(Integer, nullable=False, default=0, server_default="0")
-    helpers_today = Column(Integer, nullable=False, default=0, server_default="0")
+    runs_in_row = Column(Integer, nullable=False, default=0, server_default="0")
+    pause_info = Column(Text, nullable=True)
+    last_turn = Column(Text, nullable=True)
     idle_in_row = Column(Integer, nullable=False, default=0, server_default="0")
     failed_in_row = Column(Integer, nullable=False, default=0, server_default="0")
     next_helper_no = Column(Integer, nullable=False, default=1, server_default="1")
@@ -587,10 +607,38 @@ class ChatHelper(Base):
     stop_requested = Column(Boolean, nullable=False, default=False, server_default="0")
     outside_content = Column(Boolean, nullable=False, default=False, server_default="0")
     mode = Column(String, nullable=True)
+    persona = Column(String, nullable=True)
+    check_text = Column(Text, nullable=True)
+    plan_steps = Column(Text, nullable=True)
+    part = Column(Text, nullable=True)
+    pause = Column(Text, nullable=True)
+    pauses_in_row = Column(Integer, nullable=False, default=0, server_default="0")
+    reviewed_at_step = Column(Integer, nullable=False, default=0, server_default="0")
+    compactions = Column(Integer, nullable=False, default=0, server_default="0")
+    run_state = Column(Text, nullable=True)
+    open_round = Column(Text, nullable=True)
+    steer = Column(Text, nullable=True)  # messages it has not read yet
+    asked = Column(Text, nullable=True)  # why the user was asked; until they act or it makes progress
     created_at = Column(DateTime, default=utcnow_naive, nullable=False)
     started_at = Column(DateTime, nullable=True)
     finished_at = Column(DateTime, nullable=True)
     updated_at = Column(DateTime, default=utcnow_naive, onupdate=utcnow_naive, nullable=False)
+
+
+class ChatHelperMessage(Base):
+    """One message of a helper's model request, exactly as sent (src/agent/helper_work.py)."""
+    __tablename__ = "chat_helper_messages"
+    helper_id = Column(String, ForeignKey("chat_helpers.id", ondelete="CASCADE"), primary_key=True)
+    seq = Column(Integer, primary_key=True, autoincrement=False)
+    data = Column(Text, nullable=False)
+
+
+class ChatHelperStep(Base):
+    """One step of a helper's transcript."""
+    __tablename__ = "chat_helper_steps"
+    helper_id = Column(String, ForeignKey("chat_helpers.id", ondelete="CASCADE"), primary_key=True)
+    n = Column(Integer, primary_key=True, autoincrement=False)
+    data = Column(Text, nullable=False)
 
 
 class ChatAutonomyLog(Base):
@@ -628,7 +676,7 @@ class ChatGoal(Base):
 
 
 class ChatQueueItem(Base):
-    """Queued chat turn (src/agent/queue.py); one runs at a time."""
+    """Queued chat turn (src/agent/chat_queue.py); one runs at a time."""
     __tablename__ = "chat_queue_items"
     id = Column(String, primary_key=True)
     owner = Column(String, nullable=True, index=True)
@@ -992,6 +1040,8 @@ class McpServer(TimestampMixin, Base):
     disabled_tools = Column(Text, nullable=True)
     oauth_tokens = Column(EncryptedText, nullable=True)
     request_headers = Column(EncryptedText, nullable=True)
+    chat_use = Column(String, nullable=True, default=None)  # constants.MCP_CHAT_USES; NULL = when needed
+    chat_info = Column(Text, nullable=True, default=None)  # {"tools", "purpose"} as last connected
 
 
 class Signature(TimestampMixin, Base):
@@ -2430,14 +2480,13 @@ class Project(Base):
     kind          = Column(String, nullable=True)
     slice         = Column(Text, nullable=True)
     review_walk   = Column(Text, nullable=True)
-    overview_seen_at = Column(DateTime, nullable=True)
-    worker_mode   = Column(String, nullable=True)
     code          = Column(Text, nullable=True)
     sections      = Column(Text, nullable=True)
     nav           = Column(Text, nullable=True)
     stage         = Column(String, nullable=True)
     wiki_folder   = Column(String, nullable=True)
     marks         = Column(Text, nullable=True)
+    one_off       = Column(Boolean, nullable=True)  # NULL = by kind (src/projects/one_off.py)
 
 
 class ProjectChat(Base):
@@ -2447,78 +2496,6 @@ class ProjectChat(Base):
     session_id = Column(String, ForeignKey("sessions.id", ondelete="CASCADE"), primary_key=True)
     project_id = Column(String, ForeignKey("projects.id", ondelete="CASCADE"), nullable=False, index=True)
     added_at   = Column(DateTime, default=utcnow_naive, nullable=False)
-
-
-class LeadRun(Base):
-    """Lead chat over worker chats (src/agent/lead/); several active per project, one per lead chat."""
-    __tablename__ = "lead_runs"
-
-    id          = Column(String, primary_key=True)
-    kind        = Column(String, nullable=False, default="project")
-    project_id  = Column(String, ForeignKey("projects.id", ondelete="CASCADE"), nullable=True, index=True)
-    session_id  = Column(String, ForeignKey("sessions.id", ondelete="CASCADE"), nullable=False, index=True)
-    owner       = Column(String, nullable=True, index=True)
-    goal        = Column(Text, nullable=False, default="")
-    done_when   = Column(Text, nullable=False, default="")
-    status      = Column(String, nullable=False, default="active", index=True)
-    reason      = Column(Text, nullable=True)
-    max_hours   = Column(Integer, nullable=True)
-    max_turns   = Column(Integer, nullable=True)
-    max_chats   = Column(Integer, nullable=True)
-    report_day  = Column(String, nullable=True)
-    last_report = Column(Text, nullable=True)
-    phase       = Column(String, nullable=True)
-    brief       = Column(Text, nullable=True)
-    started_at  = Column(DateTime, default=utcnow_naive, nullable=False)
-    ended_at    = Column(DateTime, nullable=True)
-    continued    = Column(Integer, nullable=False, default=0)
-    counted_from = Column(DateTime, nullable=True)
-    chats_base   = Column(Integer, nullable=False, default=0)
-    ended_live   = Column(Text, nullable=True)
-    history      = Column(Text, nullable=True)
-    paused_at    = Column(DateTime, nullable=True)
-    pause_reason = Column(String, nullable=True)
-    pause_detail = Column(String, nullable=True)
-    worked_seconds = Column(Float, nullable=True)
-    worked_since = Column(DateTime, nullable=True)
-    walk_turns   = Column(Integer, nullable=False, default=0)
-    turns_base   = Column(Integer, nullable=False, default=0)
-    wait         = Column(Text, nullable=True)
-
-
-class LeadWorker(Base):
-    """Worker chat a lead started."""
-    __tablename__ = "lead_workers"
-
-    id         = Column(String, primary_key=True)
-    lead_id    = Column(String, ForeignKey("lead_runs.id", ondelete="CASCADE"), nullable=False, index=True)
-    session_id = Column(String, ForeignKey("sessions.id", ondelete="CASCADE"), nullable=False, index=True)
-    owner      = Column(String, nullable=True)
-    number     = Column(Integer, nullable=False, default=1)
-    name       = Column(String, nullable=False, default="")
-    step       = Column(Integer, nullable=True)
-    step_ids   = Column(Text, nullable=True)
-    reason     = Column(Text, nullable=True)
-    goal       = Column(Text, nullable=False, default="")
-    check      = Column(Text, nullable=True)
-    brief      = Column(Text, nullable=True)
-    persona    = Column(String, nullable=True)
-    status     = Column(String, nullable=False, default="queued", index=True)
-    last_line  = Column(Text, nullable=True)
-    result     = Column(Text, nullable=True)
-    messages   = Column(Text, nullable=True)
-    request_json   = Column(Text, nullable=True)
-    authority_json = Column(Text, nullable=True)
-    outside    = Column(Boolean, nullable=False, default=False, server_default="0")
-    read_only  = Column(Boolean, nullable=False, default=False, server_default="0")
-    mode       = Column(String, nullable=True)
-    scope      = Column(Text, nullable=True)
-    talk       = Column(Text, nullable=True)
-    waiting_lead = Column(DateTime, nullable=True)
-    created_at = Column(DateTime, default=utcnow_naive, nullable=False)
-    started_at = Column(DateTime, nullable=True)
-    ended_at   = Column(DateTime, nullable=True)
-    updated_at = Column(DateTime, nullable=True, default=utcnow_naive, onupdate=utcnow_naive)
 
 
 class LookoutDelivery(Base):
@@ -2549,19 +2526,6 @@ class LookoutDelivery(Base):
     label_reason = Column(Text, nullable=True)
     compacted_at = Column(DateTime, nullable=True)
     size         = Column(Integer, nullable=False, default=0, server_default="0")
-
-
-class LeadEvent(Base):
-    """Event for the lead (worker finished / blocked / asked, user answer)."""
-    __tablename__ = "lead_events"
-
-    id        = Column(Integer, primary_key=True, autoincrement=True)
-    lead_id   = Column(String, ForeignKey("lead_runs.id", ondelete="CASCADE"), nullable=False, index=True)
-    worker_id = Column(String, nullable=True)
-    kind      = Column(String, nullable=False)
-    text      = Column(Text, nullable=False, default="")
-    delivered = Column(Boolean, nullable=False, default=False, server_default="0")
-    at        = Column(DateTime, default=utcnow_naive, nullable=False)
 
 
 class SeenMark(Base):
@@ -2608,7 +2572,7 @@ class ForgeIssueLink(Base):
 
 
 class ActivityEvent(Base):
-    """chat-side ending for Running > Activity (core/activity_log.py): helper, goal, plan, research, lead run."""
+    """chat-side ending for Running > Activity (core/activity_log.py): helper, goal, plan, research."""
     __tablename__ = "activity_events"
 
     id         = Column(String, primary_key=True)
@@ -2699,18 +2663,6 @@ def _migrate_m16_one_item_type():
         logging.getLogger(__name__).warning(f"M16 calendar events drop: {e}")
 
 
-LEAD_LIMIT_TO_PAUSED_SQL = (
-    "UPDATE lead_runs SET "
-    "status = CASE WHEN {newest} THEN 'active' ELSE 'stopped' END, "
-    "paused_at = CASE WHEN {newest} THEN COALESCE(ended_at, started_at) END, "
-    "pause_reason = CASE WHEN {newest} THEN 'limit' END, "
-    "pause_detail = CASE WHEN {newest} THEN (CASE WHEN reason LIKE '%turns%' THEN 'turns' ELSE 'hours' END) END, "
-    "ended_at = CASE WHEN {newest} THEN NULL ELSE ended_at END "
-    "WHERE status = 'limit'").format(newest=(
-        "(NOT EXISTS (SELECT 1 FROM lead_runs o WHERE o.project_id = lead_runs.project_id "
-        "AND (o.status = 'active' OR o.started_at > lead_runs.started_at)))"))
-
-
 LATE_COLUMNS = (("sessions", "trashed_at", "DATETIME"),
                 ("sessions", "trashed_from_archive", "BOOLEAN"),
                 ("sessions", "archived_at", "DATETIME"),
@@ -2719,6 +2671,12 @@ LATE_COLUMNS = (("sessions", "trashed_at", "DATETIME"),
                 ("sessions", "last_prompt", "TEXT"),
                 ("sessions", "outside_content", "TEXT"),
                 ("sessions", "extracted_count", "INTEGER"),
+                ("sessions", "incognito", "BOOLEAN"),
+                ("sessions", "incognito_temp", "BOOLEAN"),
+                ("sessions", "mcp_links", "TEXT"),
+                ("sessions", "mcp_catalog", "TEXT"),
+                ("mcp_servers", "chat_use", "VARCHAR"),
+                ("mcp_servers", "chat_info", "TEXT"),
                 ("sessions", "tags", "TEXT"),
                 ("documents", "tags", "TEXT"),
                 ("notification_feed", "app", "BOOLEAN NOT NULL DEFAULT 0"),
@@ -2743,6 +2701,7 @@ LATE_COLUMNS = (("sessions", "trashed_at", "DATETIME"),
                 ("chat_plans", "verify", "TEXT"),
                 ("chat_plans", "acceptance", "TEXT"),
                 ("chat_plans", "persona", "TEXT"),
+                ("chat_plans", "brief", "TEXT"),
                 ("research_sources", "image_url", "TEXT"),
                 ("research_sources", "images_json", "TEXT"),
                 ("chat_wakeups", "loop_k", "INTEGER"),
@@ -2760,37 +2719,29 @@ LATE_COLUMNS = (("sessions", "trashed_at", "DATETIME"),
                 ("chat_plans", "note_id", "VARCHAR"),
                 ("sessions", "tool_grants", "TEXT"),
                 ("sessions", "plan_state", "VARCHAR"),
+                ("sessions", "plan_approval", "VARCHAR"),
+                ("sessions", "plan_state_by", "VARCHAR"),
                 ("document_versions", "source_msg", "VARCHAR"),
                 ("pending_drafts", "turn_message_id", "VARCHAR"),
                 ("projects", "kind", "VARCHAR"),
-                ("lead_runs", "phase", "VARCHAR"),
-                ("lead_runs", "brief", "TEXT"),
-                ("lead_runs", "continued", "INTEGER NOT NULL DEFAULT 0"),
-                ("lead_runs", "counted_from", "DATETIME"),
-                ("lead_runs", "chats_base", "INTEGER NOT NULL DEFAULT 0"),
-                ("lead_runs", "ended_live", "TEXT"),
-                ("lead_runs", "history", "TEXT"),
-                ("lead_runs", "paused_at", "DATETIME"),
-                ("lead_runs", "pause_reason", "VARCHAR"),
-                ("lead_runs", "pause_detail", "VARCHAR"),
-                ("lead_runs", "worked_seconds", "FLOAT"),
-                ("lead_runs", "worked_since", "DATETIME"),
-                ("lead_runs", "walk_turns", "INTEGER NOT NULL DEFAULT 0"),
-                ("lead_runs", "turns_base", "INTEGER NOT NULL DEFAULT 0"),
                 ("chat_goals", "wait", "TEXT"),
-                ("lead_runs", "wait", "TEXT"),
-                ("lead_workers", "step_ids", "TEXT"),
-                ("lead_workers", "reason", "TEXT"),
-                ("lead_workers", "updated_at", "DATETIME"),
-                ("projects", "overview_seen_at", "DATETIME"),
-                ("projects", "worker_mode", "VARCHAR"),
                 ("projects", "slice", "TEXT"),
-                ("lead_workers", "read_only", "BOOLEAN NOT NULL DEFAULT 0"),
-                ("lead_workers", "scope", "TEXT"),
-                ("lead_workers", "talk", "TEXT"),
-                ("lead_workers", "waiting_lead", "DATETIME"),
-                ("lead_workers", "mode", "VARCHAR"),
                 ("chat_helpers", "mode", "VARCHAR"),
+                ("chat_helpers", "persona", "VARCHAR"),
+                ("chat_helpers", "check_text", "TEXT"),
+                ("chat_helpers", "plan_steps", "TEXT"),
+                ("chat_helpers", "part", "TEXT"),
+                ("chat_helpers", "pause", "TEXT"),
+                ("chat_helpers", "pauses_in_row", "INTEGER NOT NULL DEFAULT 0"),
+                ("chat_helpers", "reviewed_at_step", "INTEGER NOT NULL DEFAULT 0"),
+                ("chat_helpers", "compactions", "INTEGER NOT NULL DEFAULT 0"),
+                ("chat_helpers", "run_state", "TEXT"),
+                ("chat_helpers", "steer", "TEXT"),
+                ("chat_helpers", "asked", "TEXT"),
+                ("chat_helpers", "open_round", "TEXT"),
+                ("chat_autonomy", "runs_in_row", "INTEGER NOT NULL DEFAULT 0"),
+                ("chat_autonomy", "pause_info", "TEXT"),
+                ("chat_autonomy", "last_turn", "TEXT"),
                 ("vault_pages", "unconfirmed", "INTEGER NOT NULL DEFAULT 0"),
                 ("vault_pages", "open_items", "TEXT"),
                 ("task_items", "wiki_link", "TEXT"),
@@ -2807,6 +2758,7 @@ LATE_COLUMNS = (("sessions", "trashed_at", "DATETIME"),
                 ("projects", "stage", "VARCHAR"),
                 ("projects", "wiki_folder", "VARCHAR"),
                 ("projects", "marks", "TEXT"),
+                ("projects", "one_off", "BOOLEAN"),
                 ("automations", "is_draft", "BOOLEAN NOT NULL DEFAULT 0"),
                 ("automations", "keep_runs", "INTEGER"),
                 ("automations", "task_filter", "VARCHAR"),
@@ -2856,10 +2808,12 @@ LATE_COLUMNS = (("sessions", "trashed_at", "DATETIME"),
 def _migrate_add_late_columns():
     """Later columns on deployed tables (added / dropped); guarded ALTERs."""
     late = LATE_COLUMNS
-    dropped = (("memory_index", "pinned"),)
-    renamed = (("lead_runs", "max_workers", "max_chats"),)
+    dropped = (("memory_index", "pinned"), ("chat_autonomy", "day"), ("chat_autonomy", "wakeups_today"),
+               ("chat_autonomy", "helpers_today"))
     on_add = {("calendar_events", "source_uid"): "UPDATE calendar_events SET source_uid = uid",
-              ("lead_runs", "walk_turns"): LEAD_LIMIT_TO_PAUSED_SQL}
+              ("sessions", "plan_approval"): "UPDATE sessions SET "
+              "plan_approval = CASE plan_state WHEN 'autoplan' THEN 'auto' WHEN 'plan' THEN 'ask' END, "
+              "plan_state = CASE plan_state WHEN 'autoplan' THEN 'plan' WHEN 'plan' THEN 'plan' END"}
     indexes = (("gallery_images", "CREATE INDEX IF NOT EXISTS ix_gallery_images_vault_path ON gallery_images (vault_path)"),
                ("gallery_images", "CREATE INDEX IF NOT EXISTS ix_gallery_images_origin ON gallery_images (origin)"),
                ("gallery_images", "CREATE INDEX IF NOT EXISTS ix_gallery_images_hash_source "
@@ -2885,13 +2839,6 @@ def _migrate_add_late_columns():
 
     try:
         with engine.connect() as conn:
-            for table, old, new in renamed:
-                def _rename(table=table, old=old, new=new):
-                    have = _cols(conn, table)
-                    if old in have and new not in have:
-                        conn.execute(text(f"ALTER TABLE {table} RENAME COLUMN {old} TO {new}"))
-                        cols.pop(table, None)
-                _step(conn, table, _rename)
             for table, col_name, col_def in late:
                 def _add(table=table, col_name=col_name, col_def=col_def):
                     have = _cols(conn, table)

@@ -1,0 +1,1008 @@
+{
+ "name": "Platform gate",
+ "kind": "object",
+ "colours": {
+  "brick": "#d9623f",
+  "stone": "#f8e8c8",
+  "sky": "#a9dcf3",
+  "train": "#2f7ad6",
+  "band": "#f8fafb",
+  "floor": "#a9afb8",
+  "edge": "#ffc83d",
+  "iron": "#3f4a57",
+  "sign": "#2a57a5",
+  "line": "#4a261a"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0.0,
+    0.0
+   ],
+   "shapes": [
+    {
+     "shape": "rect",
+     "x": -160.0,
+     "y": -282.0,
+     "w": 320.0,
+     "h": 282.0,
+     "r": 14.0,
+     "fill": "$brick"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -150,
+       -258
+      ],
+      [
+       -130,
+       -258
+      ],
+      [
+       -130,
+       -250
+      ],
+      [
+       -150,
+       -250
+      ]
+     ],
+     "fill": "$brick.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       112,
+       -262
+      ],
+      [
+       138,
+       -262
+      ],
+      [
+       138,
+       -254
+      ],
+      [
+       112,
+       -254
+      ]
+     ],
+     "fill": "$brick.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -152,
+       -196
+      ],
+      [
+       -132,
+       -196
+      ],
+      [
+       -132,
+       -188
+      ],
+      [
+       -152,
+       -188
+      ]
+     ],
+     "fill": "$brick.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       126,
+       -160
+      ],
+      [
+       146,
+       -160
+      ],
+      [
+       146,
+       -152
+      ],
+      [
+       126,
+       -152
+      ]
+     ],
+     "fill": "$brick.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -154,
+       -96
+      ],
+      [
+       -134,
+       -96
+      ],
+      [
+       -134,
+       -88
+      ],
+      [
+       -154,
+       -88
+      ]
+     ],
+     "fill": "$brick.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       128,
+       -60
+      ],
+      [
+       148,
+       -60
+      ],
+      [
+       148,
+       -52
+      ],
+      [
+       128,
+       -52
+      ]
+     ],
+     "fill": "$brick.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -126,
+       -240
+      ],
+      [
+       -106,
+       -240
+      ],
+      [
+       -106,
+       -232
+      ],
+      [
+       -126,
+       -232
+      ]
+     ],
+     "fill": "$brick.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       128,
+       -228
+      ],
+      [
+       148,
+       -228
+      ],
+      [
+       148,
+       -220
+      ],
+      [
+       128,
+       -220
+      ]
+     ],
+     "fill": "$brick.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -135.0,
+       0
+      ],
+      [
+       -135.0,
+       -168.0
+      ],
+      [
+       -133.85,
+       -178.83
+      ],
+      [
+       -130.4,
+       -189.48
+      ],
+      [
+       -124.72,
+       -199.76
+      ],
+      [
+       -116.91,
+       -209.5
+      ],
+      [
+       -107.1,
+       -218.53
+      ],
+      [
+       -95.46,
+       -226.69
+      ],
+      [
+       -82.18,
+       -233.85
+      ],
+      [
+       -67.5,
+       -239.88
+      ],
+      [
+       -51.66,
+       -244.68
+      ],
+      [
+       -34.94,
+       -248.17
+      ],
+      [
+       -17.62,
+       -250.29
+      ],
+      [
+       0.0,
+       -251.0
+      ],
+      [
+       17.62,
+       -250.29
+      ],
+      [
+       34.94,
+       -248.17
+      ],
+      [
+       51.66,
+       -244.68
+      ],
+      [
+       67.5,
+       -239.88
+      ],
+      [
+       82.18,
+       -233.85
+      ],
+      [
+       95.46,
+       -226.69
+      ],
+      [
+       107.1,
+       -218.53
+      ],
+      [
+       116.91,
+       -209.5
+      ],
+      [
+       124.72,
+       -199.76
+      ],
+      [
+       130.4,
+       -189.48
+      ],
+      [
+       133.85,
+       -178.83
+      ],
+      [
+       135.0,
+       -168.0
+      ],
+      [
+       135.0,
+       0
+      ]
+     ],
+     "fill": "$stone",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -122.0,
+       0
+      ],
+      [
+       -122.0,
+       -168.0
+      ],
+      [
+       -120.96,
+       -177.14
+      ],
+      [
+       -117.84,
+       -186.12
+      ],
+      [
+       -112.71,
+       -194.79
+      ],
+      [
+       -105.66,
+       -203.0
+      ],
+      [
+       -96.79,
+       -210.61
+      ],
+      [
+       -86.27,
+       -217.5
+      ],
+      [
+       -74.27,
+       -223.53
+      ],
+      [
+       -61.0,
+       -228.62
+      ],
+      [
+       -46.69,
+       -232.67
+      ],
+      [
+       -31.58,
+       -235.61
+      ],
+      [
+       -15.92,
+       -237.4
+      ],
+      [
+       0.0,
+       -238.0
+      ],
+      [
+       15.92,
+       -237.4
+      ],
+      [
+       31.58,
+       -235.61
+      ],
+      [
+       46.69,
+       -232.67
+      ],
+      [
+       61.0,
+       -228.62
+      ],
+      [
+       74.27,
+       -223.53
+      ],
+      [
+       86.27,
+       -217.5
+      ],
+      [
+       96.79,
+       -210.61
+      ],
+      [
+       105.66,
+       -203.0
+      ],
+      [
+       112.71,
+       -194.79
+      ],
+      [
+       117.84,
+       -186.12
+      ],
+      [
+       120.96,
+       -177.14
+      ],
+      [
+       122.0,
+       -168.0
+      ],
+      [
+       122.0,
+       0
+      ]
+     ],
+     "fill": "$sky",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -120.5,
+       -44
+      ],
+      [
+       120.5,
+       -44
+      ],
+      [
+       120.5,
+       0
+      ],
+      [
+       -120.5,
+       0
+      ]
+     ],
+     "fill": "$floor",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -120.5,
+       -44
+      ],
+      [
+       120.5,
+       -44
+      ],
+      [
+       120.5,
+       -35
+      ],
+      [
+       -120.5,
+       -35
+      ]
+     ],
+     "fill": "$edge",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -120.5,
+       -170.0
+      ],
+      [
+       120.5,
+       -170.0
+      ],
+      [
+       120.5,
+       -44.0
+      ],
+      [
+       -120.5,
+       -44.0
+      ]
+     ],
+     "fill": "$train",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -120.5,
+       -179.0
+      ],
+      [
+       120.5,
+       -179.0
+      ],
+      [
+       120.5,
+       -170.0
+      ],
+      [
+       -120.5,
+       -170.0
+      ]
+     ],
+     "fill": "$iron.light",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -120.5,
+       -92.0
+      ],
+      [
+       120.5,
+       -92.0
+      ],
+      [
+       120.5,
+       -82.0
+      ],
+      [
+       -120.5,
+       -82.0
+      ]
+     ],
+     "fill": "$band",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -27,
+     "y": -156.0,
+     "w": 54,
+     "h": 112.0,
+     "r": 2,
+     "fill": "$band"
+    },
+    {
+     "shape": "line",
+     "points": [
+      [
+       0,
+       -154.0
+      ],
+      [
+       0,
+       -45
+      ]
+     ],
+     "stroke": "$line",
+     "width": 4.2,
+     "smooth": true
+    },
+    {
+     "shape": "rect",
+     "x": -22.0,
+     "y": -144.0,
+     "w": 17,
+     "h": 48,
+     "r": 1,
+     "fill": "$sky",
+     "stroke_width": 1.8
+    },
+    {
+     "shape": "rect",
+     "x": -84.0,
+     "y": -146.0,
+     "w": 44,
+     "h": 42,
+     "r": 2,
+     "fill": "$sky"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -74.92,
+       -110.56
+      ],
+      [
+       -68.08,
+       -110.56
+      ],
+      [
+       -55.92,
+       -139.44
+      ],
+      [
+       -62.760000000000005,
+       -139.44
+      ]
+     ],
+     "fill": "$sky.light",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": 5.0,
+     "y": -144.0,
+     "w": 17,
+     "h": 48,
+     "r": 1,
+     "fill": "$sky",
+     "stroke_width": 1.8
+    },
+    {
+     "shape": "rect",
+     "x": 40.0,
+     "y": -146.0,
+     "w": 44,
+     "h": 42,
+     "r": 2,
+     "fill": "$sky"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       49.08,
+       -110.56
+      ],
+      [
+       55.92,
+       -110.56
+      ],
+      [
+       68.08,
+       -139.44
+      ],
+      [
+       61.239999999999995,
+       -139.44
+      ]
+     ],
+     "fill": "$sky.light",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "line",
+     "points": [
+      [
+       -118.0,
+       -16
+      ],
+      [
+       -101.0,
+       -134
+      ]
+     ],
+     "stroke": "$iron",
+     "width": 4.2,
+     "smooth": true
+    },
+    {
+     "shape": "line",
+     "points": [
+      [
+       -118.0,
+       -134
+      ],
+      [
+       -101.0,
+       -16
+      ]
+     ],
+     "stroke": "$iron",
+     "width": 4.2,
+     "smooth": true
+    },
+    {
+     "shape": "line",
+     "points": [
+      [
+       -101.0,
+       -16
+      ],
+      [
+       -84.0,
+       -134
+      ]
+     ],
+     "stroke": "$iron",
+     "width": 4.2,
+     "smooth": true
+    },
+    {
+     "shape": "line",
+     "points": [
+      [
+       -101.0,
+       -134
+      ],
+      [
+       -84.0,
+       -16
+      ]
+     ],
+     "stroke": "$iron",
+     "width": 4.2,
+     "smooth": true
+    },
+    {
+     "shape": "line",
+     "points": [
+      [
+       -118.0,
+       -3
+      ],
+      [
+       -118.0,
+       -150.0
+      ]
+     ],
+     "stroke": "$iron",
+     "width": 4.8,
+     "smooth": true
+    },
+    {
+     "shape": "line",
+     "points": [
+      [
+       -101.0,
+       -3
+      ],
+      [
+       -101.0,
+       -150.0
+      ]
+     ],
+     "stroke": "$iron",
+     "width": 4.8,
+     "smooth": true
+    },
+    {
+     "shape": "line",
+     "points": [
+      [
+       -84.0,
+       -3
+      ],
+      [
+       -84.0,
+       -150.0
+      ]
+     ],
+     "stroke": "$iron",
+     "width": 4.8,
+     "smooth": true
+    },
+    {
+     "shape": "line",
+     "points": [
+      [
+       118.0,
+       -16
+      ],
+      [
+       101.0,
+       -134
+      ]
+     ],
+     "stroke": "$iron",
+     "width": 4.2,
+     "smooth": true
+    },
+    {
+     "shape": "line",
+     "points": [
+      [
+       118.0,
+       -134
+      ],
+      [
+       101.0,
+       -16
+      ]
+     ],
+     "stroke": "$iron",
+     "width": 4.2,
+     "smooth": true
+    },
+    {
+     "shape": "line",
+     "points": [
+      [
+       101.0,
+       -16
+      ],
+      [
+       84.0,
+       -134
+      ]
+     ],
+     "stroke": "$iron",
+     "width": 4.2,
+     "smooth": true
+    },
+    {
+     "shape": "line",
+     "points": [
+      [
+       101.0,
+       -134
+      ],
+      [
+       84.0,
+       -16
+      ]
+     ],
+     "stroke": "$iron",
+     "width": 4.2,
+     "smooth": true
+    },
+    {
+     "shape": "line",
+     "points": [
+      [
+       118.0,
+       -3
+      ],
+      [
+       118.0,
+       -150.0
+      ]
+     ],
+     "stroke": "$iron",
+     "width": 4.8,
+     "smooth": true
+    },
+    {
+     "shape": "line",
+     "points": [
+      [
+       101.0,
+       -3
+      ],
+      [
+       101.0,
+       -150.0
+      ]
+     ],
+     "stroke": "$iron",
+     "width": 4.8,
+     "smooth": true
+    },
+    {
+     "shape": "line",
+     "points": [
+      [
+       84.0,
+       -3
+      ],
+      [
+       84.0,
+       -150.0
+      ]
+     ],
+     "stroke": "$iron",
+     "width": 4.8,
+     "smooth": true
+    },
+    {
+     "shape": "rect",
+     "x": -160.0,
+     "y": -290.0,
+     "w": 320.0,
+     "h": 13,
+     "r": 0.78,
+     "fill": "$stone"
+    },
+    {
+     "shape": "circle",
+     "cx": 0,
+     "cy": -249.0,
+     "r": 25.0,
+     "fill": "$sign"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -4.0,
+       -263.0
+      ],
+      [
+       4.0,
+       -263.0
+      ],
+      [
+       4.0,
+       -235.0
+      ],
+      [
+       -4.0,
+       -235.0
+      ],
+      [
+       -4.0,
+       -254.0
+      ],
+      [
+       -9.0,
+       -251.0
+      ],
+      [
+       -9.0,
+       -257.0
+      ]
+     ],
+     "fill": "$band",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  }
+ ],
+ "units": 2,
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "simple",
+  "kind": "object",
+  "template": "object_rigid",
+  "drawn": "front",
+  "tier": 2,
+  "group": "objects",
+  "id": "platform_gate",
+  "name": "platform gate",
+  "subgroup": "household",
+  "main": "brick",
+  "tags": [
+   "platform gate",
+   "platform",
+   "station gate",
+   "archway",
+   "train",
+   "station",
+   "gate",
+   "fixture"
+  ],
+  "size_cm": {
+   "h": 290,
+   "w": 320,
+   "d": 20
+  },
+  "aliases": [
+   "platform entrance",
+   "station arch",
+   "platform archway"
+  ],
+  "shadow": "none"
+ },
+ "views": {
+  "front": {}
+ },
+ "description": "Simple platform gate seen front-on: a brick arch with a stone rim and a blue number 1 sign, dark folding gates pushed open to both sides, a blue train at the platform behind. Room fixture: stands in a wall slot; people walk through it."
+}

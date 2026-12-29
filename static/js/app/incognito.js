@@ -39,17 +39,28 @@ export function wireIncognito() {
   if (incognitoBtn) {
     incognitoBtn.addEventListener('mousedown', (e) => e.preventDefault());
     incognitoBtn.addEventListener('click', () => {
+      const chk = el('incognito-toggle');
+      const ws = el('welcome-screen');
+      if (ws && ws.classList.contains('hidden') && !chk.checked) return;
+      // A private chat stays one: leaving is a new chat.
+      const open = sessionModule?.getCurrentSessionId?.();
+      if (chk.checked && open && sessionModule.isPrivateSession(open)) { window.newChat?.({ carryDocument: false }); return; }
+      _set(!chk.checked);
+    });
+  }
+
+  /** `opened`: a private chat was opened, its messages stay. */
+  function _set(on, { opened = false } = {}) {
       const ws = el('welcome-screen');
       const chk = el('incognito-toggle');
-      // Ending Nobody must work after first message too.
-      if (ws && ws.classList.contains('hidden') && !chk.checked) return;
-      chk.checked = !chk.checked;
+      if (!incognitoBtn || !chk || chk.checked === on) return;
+      chk.checked = on;
       incognitoBtn.classList.toggle('active', chk.checked);
       const tipEl = el('welcome-tip');
       incognitoBtn.title = chk.checked ? 'Leave Nobody mode (private chat)' : 'Nobody mode: a private chat with no memory or skills, and nothing saved';
       const welcomeName = document.querySelector('.welcome-name');
       if (chk.checked) {
-        try {
+        if (!opened) try {
           if (sessionModule && sessionModule.setCurrentSessionId) sessionModule.setCurrentSessionId(null);
           const box = el('chat-history');
           if (box) box.innerHTML = '';
@@ -73,19 +84,16 @@ export function wireIncognito() {
           tipEl.dataset.originalTip = tipEl.textContent;
           tipEl.classList.add('nobody-session-note');
           tipEl.innerHTML = '<span>No memory or skill activation.</span><span>Temporary chat \u2014 won\u2019t be saved.</span>';
-          tipEl.style.opacity = '0.5';
+          tipEl.style.opacity = 'max(0.5, var(--dim-min-toned))';
           tipEl.style.marginTop = '16px';
         }
         const beforeNobody = Storage.getJSON(Storage.KEYS.TOGGLES, {}) || {};
         if (!beforeNobody.nobody_prev_mode) beforeNobody.nobody_prev_mode = beforeNobody.mode || 'agent';
         Storage.setJSON(Storage.KEYS.TOGGLES, beforeNobody);
-        const _offIds = ['web-toggle', 'bash-toggle', 'research-toggle'];
+        const _offIds = ['web-toggle', 'bash-toggle'];
         _offIds.forEach(id => { const c = el(id); if (c) c.checked = false; });
         ['web-toggle-btn', 'bash-toggle-btn'].forEach(id => { const b = el(id); if (b) b.classList.remove('active'); });
         window.__outisSetChatMode('chat');
-        const ts = Storage.getJSON(Storage.KEYS.TOGGLES, {});
-        ts.research = false;
-        Storage.setJSON(Storage.KEYS.TOGGLES, ts);
       } else {
         incognitoBtn.innerHTML = INCOGNITO_EYE_OPEN + '<span class="incognito-label">Nobody</span>';
         if (welcomeName && welcomeName.dataset.originalHtml) {
@@ -126,9 +134,11 @@ export function wireIncognito() {
       }
       const _incInd = el('incognito-indicator');
       if (_incInd) _incInd.style.display = chk.checked ? '' : 'none';
+      if (opened) incognitoBtn.style.display = '';
       _syncSessionIncognitoIcon(chk.checked);
-    });
+      window.personaChooser?.syncChip?.();
   }
+  window.__outisShowNobody = () => _set(true, { opened: true });
 
   const incognitoIndicator = el('incognito-indicator');
   if (incognitoIndicator) {
@@ -143,9 +153,7 @@ export function wireIncognito() {
   }
 
   function _deactivateIncognito() {
-    const chk = el('incognito-toggle');
-    if (!chk || !chk.checked) return;
-    if (incognitoBtn) incognitoBtn.click();
+    _set(false);
   }
   return _deactivateIncognito;
 }

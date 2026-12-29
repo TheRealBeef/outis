@@ -2711,7 +2711,7 @@ function _photosHtml(startTab) {
         <div style="background:var(--border);border-radius:4px;overflow:hidden;height:6px;">
           <div id="gallery-upload-progress" style="height:100%;background:var(--accent);width:0%;transition:width 0.2s;"></div>
         </div>
-        <div id="gallery-upload-status" style="font-size:calc(10px * var(--font-scale));opacity:0.5;margin-top:2px;"></div>
+        <div id="gallery-upload-status" style="font-size:calc(10px * var(--font-scale));opacity:max(0.5, var(--dim-min));margin-top:2px;"></div>
       </div>
       <div class="gallery-images-container" id="gallery-images-container" style="margin-top:2px${startTab === 'images' ? '' : ';display:none'}">
       <div class="gallery-album-chips" id="gallery-album-chips"></div>
@@ -3177,7 +3177,7 @@ export function openStudio({ tab = 'create', render = true } = {}) {
         <div class="studio-library-container" id="studio-library-container" style="display:none;"></div>
         <div class="gallery-settings-container" id="gallery-settings-container" style="display:none;">
           <div class="admin-card">
-            <h2>AI tagging <span id="gallery-tag-count" class="memory-count" style="font-size:0.6em;opacity:0.6;font-weight:normal;"></span></h2>
+            <h2>AI tagging <span id="gallery-tag-count" class="memory-count" style="font-size:0.6em;opacity:max(0.6, var(--dim-min));font-weight:normal;"></span></h2>
             <p class="memory-desc doclib-desc">Auto-tag photos by content with your <a href="#" id="gallery-vision-link" class="ge-vision-link">vision model</a>. Your own tags are kept. The photos themselves are in Library &gt; Gallery.</p>
             <div id="gallery-tag-status" class="memory-desc" role="status" aria-live="polite"></div>
             <div class="memory-toolbar" style="display:flex;flex-direction:row;gap:6px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-top:32px;">

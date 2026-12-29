@@ -28,7 +28,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import dev.outis.app.core.ui.OutisIcons
 import dev.outis.app.core.ui.Space
-import dev.outis.app.core.network.PlanState
 import dev.outis.app.core.ui.components.CardGroup
 import dev.outis.app.core.ui.components.GhostButton
 import dev.outis.app.core.ui.components.LinkButton
@@ -40,7 +39,6 @@ import dev.outis.app.core.ui.components.OutisTextField
 import dev.outis.app.core.ui.components.Pill
 import dev.outis.app.core.ui.components.PillRow
 import dev.outis.app.core.ui.components.PrimaryButton
-import dev.outis.app.core.ui.components.RadioRow
 import dev.outis.app.core.ui.components.SearchField
 import dev.outis.app.core.ui.components.SectionHeader
 import dev.outis.app.core.ui.components.SwitchRow
@@ -49,7 +47,7 @@ import dev.outis.app.core.ui.muted
 import kotlinx.coroutines.launch
 
 @Composable
-private fun Picked(selected: Boolean) {
+internal fun Picked(selected: Boolean) {
     if (selected) Icon(OutisIcons.Check, contentDescription = "Selected", tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(20.dp))
 }
 
@@ -74,7 +72,6 @@ internal fun PlusSheet(
     onTrigger: (Char) -> Unit,
     onWeb: () -> Unit,
     onShell: () -> Unit,
-    onResearch: () -> Unit,
     onGroup: () -> Unit,
     onWorkspace: () -> Unit,
     onOverrides: () -> Unit,
@@ -82,6 +79,7 @@ internal fun PlusSheet(
     onTemplates: () -> Unit,
     onWorkspaceUpload: () -> Unit,
     onDocuments: (() -> Unit)?,
+    connections: @Composable () -> Unit = {},
 ) {
     fun go(f: () -> Unit): () -> Unit = { onDismiss(); f() }
     OutisSheet(onDismiss = onDismiss, title = "More tools", icon = OutisIcons.Plus) {
@@ -106,10 +104,11 @@ internal fun PlusSheet(
         CardGroup("Tools") {
             SwitchRow("Web", checked = s.web, onCheckedChange = { onWeb() }, icon = ComposerIcons.Web, divider = true)
             SwitchRow("Shell", checked = s.shellOn, onCheckedChange = { onShell() }, icon = ComposerIcons.Shell, enabled = s.agentMode && s.privileges.bash,
-                subtitle = when { !s.privileges.bash -> "Switched off for this account"; !s.agentMode -> "Agent personas only"; else -> null }, divider = true)
+                subtitle = when { !s.privileges.bash -> "Switched off for this account"; s.nobody -> "Not in a Nobody chat"; !s.agentMode -> "Agent personas only"; else -> null }, divider = true)
             ListRow("Group chat", subtitle = "Several models answer in turn", icon = ComposerIcons.Group, chevron = true, divider = true, onClick = go(onGroup))
             ListRow("Workspace", subtitle = s.workspace.ifBlank { "Not set" }, icon = ComposerIcons.Folder, chevron = true, onClick = go(onWorkspace))
         }
+        connections()
         CardGroup("Chat") {
             ListRow("Chat Overrides", subtitle = if (s.inject.first) "Inject on" else "Preset and inject", icon = ComposerIcons.Sliders, chevron = true, divider = true, onClick = go(onOverrides))
             ListRow("Recent messages", subtitle = "Or long-press the empty box", icon = ComposerIcons.History, chevron = true, divider = onDocuments != null, onClick = go(onRecent))
@@ -118,16 +117,17 @@ internal fun PlusSheet(
     }
 }
 
-/** Persona chooser (static/js/agent/personaChooser.js); the Plan toggle sits apart, Planner locks it on. */
+/** Persona chooser (static/js/agent/personaChooser.js). */
 @Composable
-fun PersonaSheet(state: ComposerState, onPick: (Persona) -> Unit, onPlan: (PlanState) -> Unit, onDismiss: () -> Unit, onEdit: ((String?) -> Unit)? = null) {
+fun PersonaSheet(state: ComposerState, onPick: (Persona) -> Unit, onDismiss: () -> Unit, onEdit: ((String?) -> Unit)? = null) {
+    val nobody = dev.outis.app.feature.chat.list.IncognitoChats.contains(state.sessionId)
     OutisSheet(onDismiss = onDismiss, title = "Persona", icon = ComposerIcons.Persona) {
         if (state.personas.isEmpty()) Note("Loading personas…")
         else CardGroup(null) {
             state.personas.forEachIndexed { i, p ->
                 val blocked = p.agent && !state.privileges.agent
                 val words = listOfNotNull(
-                    if (p.agent) "uses tools" else "talk only",
+                    when { nobody -> "${state.nobodyTools} in Nobody mode"; p.agent -> "uses tools"; else -> "talk only" },
                     when { p.planLocked -> "always plans first"; p.planDefault -> "plans first"; else -> null },
                 ).joinToString(" · ")
                 ListRow(
@@ -141,25 +141,6 @@ fun PersonaSheet(state: ComposerState, onPick: (Persona) -> Unit, onPlan: (PlanS
                     onLongClick = onEdit?.let { e -> { onDismiss(); e(p.id) } },
                 )
             }
-        }
-        CardGroup("Plan") {
-            val locked = state.planLocked
-            RadioRow(
-                "Agent decides", selected = state.planState == PlanState.AUTO, onClick = { onPlan(PlanState.AUTO) }, enabled = !locked, divider = true,
-                subtitle = "The agent proposes a plan when it judges one useful; you approve it",
-            )
-            RadioRow(
-                "Plan first", selected = state.planState == PlanState.PLAN, onClick = { onPlan(PlanState.PLAN) }, enabled = !locked, divider = true,
-                subtitle = if (locked) "${state.persona?.name} always plans first" else "The agent looks things up, proposes a plan card and stops",
-            )
-            RadioRow(
-                "Automatic planning", selected = state.planState == PlanState.AUTOPLAN, onClick = { onPlan(PlanState.AUTOPLAN) }, enabled = !locked, divider = true,
-                subtitle = "Every message is planned first; auto-review approves the plan and it runs on by itself",
-            )
-            RadioRow(
-                "Goal", selected = state.planState == PlanState.GOAL, onClick = { onPlan(PlanState.GOAL) }, enabled = !locked,
-                subtitle = "Your next message is the goal; the chat keeps working turn after turn until it is met",
-            )
         }
         if (onEdit != null) CardGroup(null) {
             ListRow("Edit personas…", subtitle = "Or long-press a persona", icon = ComposerIcons.Edit, chevron = true, onClick = { onDismiss(); onEdit(state.personaId) })

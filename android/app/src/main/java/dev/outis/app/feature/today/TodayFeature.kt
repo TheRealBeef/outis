@@ -5,7 +5,6 @@ import dev.outis.app.core.ui.DateText
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -24,6 +23,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -82,7 +82,6 @@ import java.time.LocalDate
 import java.time.LocalDateTime
 import java.time.OffsetDateTime
 import java.time.ZoneId
-import java.time.format.DateTimeFormatter
 
 val todayFeature = FeatureEntry(
     key = "today",
@@ -103,7 +102,6 @@ const val TODAY_POLL_MS = 60_000L
 @Composable
 fun TodayScreen(ctx: FeatureContext) {
     val vm: TodayViewModel = viewModel { TodayViewModel(TodayApi(ctx.container.api), TasksApi(ctx.container.api)) }
-    val leadApi = remember { dev.outis.app.feature.projects.LeadApi(ctx.container.api) }
     val lifecycle = LocalLifecycleOwner.current.lifecycle
     LaunchedEffect(lifecycle) {
         lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
@@ -221,7 +219,7 @@ fun TodayScreen(ctx: FeatureContext) {
                 visible.forEach { id ->
                     val e = lay?.entry(id)
                     when (id) {
-                        "needs_you" -> item("needs") { NeedsCard(vm, e, leadApi, ::go) }
+                        "needs_you" -> item("needs") { NeedsCard(vm, e, ::go) }
                         "running" -> item("running") { RunningCard(vm, e, onOpen = { ctx.openChat(it) }, onOpenHref = ::openHref, onStopAll = { confirmStop = true }, openAll = { ctx.openFeature(DeepLinks.RUNNING, null) }) }
                         "projects" -> item("projects") { ProjectsCard(vm, e, open = { ctx.openFeature("projects", it) }) }
                         HomeCards.TASK_FILTER -> item("task_filter") {
@@ -288,11 +286,11 @@ private val cardPad = Modifier.padding(horizontal = Space.gutter, vertical = Spa
 
 /** Needs you. "Titles" (default): the waiting items grouped by source up to Rows, "and N more"; "Counts only":
  * one row per source with its count (ui/boot/homeDashboard.js `_renderNeedsYou`). Tap opens the item / the
- * source and marks it seen. "Since 14:05 · N new · Mark all as read", Now / Later chips while something is put off,
+ * source and marks it seen. "Since 14:05 · N new · Mark all read", Now / Later chips while something is put off,
  * New / Changed marks with "What changed", Decide later on every item that can wait, Dismiss where the source
  * has one; Later rows say when they come back and have Bring back. */
 @Composable
-private fun NeedsCard(vm: TodayViewModel, e: WidgetEntry?, leadApi: dev.outis.app.feature.projects.LeadApi, go: (NeedsOpen) -> Unit) {
+private fun NeedsCard(vm: TodayViewModel, e: WidgetEntry?, go: (NeedsOpen) -> Unit) {
     val app = androidx.compose.ui.platform.LocalContext.current.applicationContext as dev.outis.app.OutisApp
     val questionsApi = remember(app) { dev.outis.app.feature.questions.QuestionsApi(app.container.api) }
     val n = vm.needs.value
@@ -305,7 +303,7 @@ private fun NeedsCard(vm: TodayViewModel, e: WidgetEntry?, leadApi: dev.outis.ap
     val rows = e?.int("rows", 5) ?: 5
     OutisCard(cardPad.padding(top = Space.sm), title = "Needs you", icon = OutisIcons.NeedsYou, count = shown.sumOf { it.count }.takeIf { it > 0 },
         contentPadding = PaddingValues(0.dp)) {
-        SliceBody(vm.needs, vm::refresh, { false }, "Nothing is waiting on you.") {
+        SliceBody(vm.needs, vm::refresh, { false }, "Nothing is waiting for you.") {
             if (!counts && n != null && view == "now") NewSinceBar(n.seenSince, n.seenCount, onMarkAll = { vm.markAllNeedsSeen() })
             dev.outis.app.core.ui.components.PillRow {
                 dev.outis.app.core.ui.components.Pill("Now", selected = view == "now", count = n?.total ?: 0, onClick = { view = "now" })
@@ -327,7 +325,7 @@ private fun NeedsCard(vm: TodayViewModel, e: WidgetEntry?, leadApi: dev.outis.ap
                 }
                 return@SliceBody
             }
-            if (shown.isEmpty()) { Muted("Nothing is waiting on you now.") ; return@SliceBody }
+            if (shown.isEmpty()) { Muted("Nothing is waiting for you now.") ; return@SliceBody }
             if (counts) {
                 shown.forEachIndexed { i, src ->
                     ListRow(
@@ -369,19 +367,6 @@ private fun NeedsCard(vm: TodayViewModel, e: WidgetEntry?, leadApi: dev.outis.ap
                             }
                             return@forEachIndexed
                         }
-                        it.run?.let { lr ->
-                            val overview = { go(NeedsOpen(NeedsTarget.Feature("projects", dev.outis.app.feature.projects.withRun("${lr.projectId}/overview", lr.runId))).seen(dev.outis.app.core.network.Seen.NEEDS_YOU, it.key)) }
-                            Column(Modifier.fillMaxWidth().clickable(onClick = overview).padding(horizontal = Space.gutter, vertical = Space.sm),
-                                verticalArrangement = Arrangement.spacedBy(Space.xs)) {
-                                Text(it.detail.ifBlank { it.title }, style = MaterialTheme.typography.bodyMedium)
-                                dev.outis.app.feature.projects.RunControlBar(leadApi, lr.projectId, lr.runId, lr.control, null, dev.outis.app.feature.projects.LeadLimits.CAPS,
-                                    onChanged = { vm.refresh() },
-                                    onOpen = { tab -> go(NeedsOpen(NeedsTarget.Feature("projects", dev.outis.app.feature.projects.withRun("${lr.projectId}/${if (tab == "review") "review" else "overview"}", lr.runId)))) },
-                                    toast = { m -> vm.message = m }, showStop = false)
-                                DecisionFoot(it, vm)
-                            }
-                            return@forEachIndexed
-                        }
                         it.answer?.let { a ->
                             Column(Modifier.padding(horizontal = Space.gutter, vertical = Space.sm), verticalArrangement = Arrangement.spacedBy(Space.xs)) {
                                 AnsweredRow(a, vm, go, dismiss = false)
@@ -405,10 +390,14 @@ private fun NeedsCard(vm: TodayViewModel, e: WidgetEntry?, leadApi: dev.outis.ap
                             onClick = { go(NeedsYouMap.open(it, src)) },
                             trailing = {
                                 SeenBadge(it.seen)
+                                it.action?.let { a -> LinkButton(a.label, onClick = { vm.run(it, a) }) }
                                 if (it.snooze) OutisIconButton(OutisIcons.Clock, contentDescription = DECIDE_LATER, onClick = { vm.later(it) })
                                 if (it.dismissable && !it.appliable) OutisIconButton(OutisIcons.Close, contentDescription = "Dismiss", onClick = { vm.dismiss(it) })
                             },
                         )
+                        it.call?.let { (tool, text) ->
+                            dev.outis.app.feature.chat.cards.HeldCallBody(tool, text, it.key, Modifier.padding(horizontal = Space.gutter, vertical = Space.xs))
+                        }
                         NeedsChange(it, onApply = { vm.apply(it) }, onDismiss = { vm.dismiss(it) })
                         SeenDiffBlock(it.seen.diff, Modifier.padding(horizontal = Space.gutter, vertical = Space.xs))
                     }
@@ -453,29 +442,26 @@ private fun DecisionFoot(item: NeedsItem, vm: TodayViewModel) {
     }
 }
 
-/** Record actions a Running work row runs in place. */
-private val TODAY_ROW_ACTIONS = setOf("stop", "cancel", "resume", "pause")
-
-/** Running (Home card `running`, GET /api/status): live records; "Counts only" = running / waiting on you. The header and "and N more" open the Running window. */
+/** Running (Home card `running`, GET /api/status): live records and paused chats (reason, Continue); "Counts only" = running, waiting for you, paused. The header and "and N more" open the Running window. */
 @Composable
 private fun RunningCard(vm: TodayViewModel, e: WidgetEntry?, onOpen: (String) -> Unit, onOpenHref: (String) -> Unit, onStopAll: () -> Unit, openAll: () -> Unit) {
     val r = vm.running.value
     val counts = e?.countsOnly == true
-    if (!counts && r != null && r.records.isEmpty() && vm.running.error == null) return
+    if (!counts && r != null && r.isEmpty && vm.running.error == null) return
     OutisCard(
         cardPad, title = "Running", icon = OutisIcons.Agent, count = r?.total?.takeIf { it > 0 },
         headerAction = { if ((r?.total ?: 0) > 0) LinkButton("Stop all", onClick = onStopAll, danger = true) },
         onClick = openAll,
         contentPadding = PaddingValues(0.dp),
     ) {
-        SliceBody(vm.running, vm::refresh, { !counts && it.records.isEmpty() }, "Nothing is running.") { run ->
+        SliceBody(vm.running, vm::refresh, { !counts && it.isEmpty }, "Nothing is running.") { run ->
             if (counts) {
-                val waiting = run.records.count { it.state == "waiting_you" }
-                ListRow("${run.total} running", meta = if (waiting > 0) "$waiting waiting on you" else null)
+                ListRow(dev.outis.app.feature.status.StatusText.countWords(run.records, run.paused.size).ifBlank { "Nothing is running." })
                 return@SliceBody
             }
             var now by remember { mutableLongStateOf(System.currentTimeMillis()) }
-            LaunchedEffect(run) { while (true) { delay(1000); now = System.currentTimeMillis() } }
+            val lost by dev.outis.app.core.platform.events.LiveEvents.lost.collectAsState()
+            LaunchedEffect(run, lost) { while (!lost) { delay(1000); now = System.currentTimeMillis() } }
             val rows = run.records.take(e?.int("rows", 5) ?: 5)
             rows.forEachIndexed { i, rec ->
                 ListRow(
@@ -483,17 +469,27 @@ private fun RunningCard(vm: TodayViewModel, e: WidgetEntry?, onOpen: (String) ->
                     subtitle = dev.outis.app.feature.status.StatusText.meta(rec, now).ifBlank { null },
                     subtitleLines = 1,
                     trailing = {
-                        Badge(rec.text(), tone = dev.outis.app.feature.status.StatusText.tone(rec.state))
-                        rec.action?.takeIf { it.kind in TODAY_ROW_ACTIONS }?.let { a ->
-                            LinkButton(a.label.ifBlank { a.kind }, onClick = { vm.statusAction(rec) }, danger = a.kind == "stop")
-                        }
+                        Badge(rec.text(), tone = if (lost) BadgeTone.Neutral else dev.outis.app.feature.status.StatusText.tone(rec.state))
+                        rec.actions.filterNot { it.follows }.forEach { a -> LinkButton(a.text(), onClick = { vm.statusAction(rec, a.kind) }, danger = a.kind == "stop") }
                     },
                     divider = i < rows.size - 1 || run.records.size > rows.size,
-                    onClick = rec.sessionId?.let { sid -> { onOpen(sid) } }
-                        ?: rec.href?.takeIf { it.isNotBlank() }?.let { h -> { onOpenHref(h) } },
+                    onClick = rec.href?.takeIf { it.isNotBlank() }?.let { h -> { onOpenHref(h) } }
+                        ?: rec.sessionId?.let { sid -> { onOpen(sid) } },
                 )
             }
             if (run.records.size > rows.size) LinkButton("and ${run.records.size - rows.size} more", onClick = openAll, modifier = Modifier.padding(horizontal = Space.gutter))
+            val held = run.paused.take(e?.int("rows", 5) ?: 5)
+            held.forEachIndexed { i, c ->
+                ListRow(
+                    c.title.ifBlank { "Chat" },
+                    subtitle = c.why.ifBlank { null },
+                    subtitleLines = 2,
+                    trailing = c.action?.let { a -> { LinkButton(a.label.ifBlank { "Continue" }, onClick = { vm.runPaused(a) }) } },
+                    divider = i < held.size - 1,
+                    onClick = { onOpen(c.sessionId) },
+                )
+            }
+            if (run.paused.size > held.size) Muted("and ${run.paused.size - held.size} more paused")
         }
     }
 }
@@ -507,17 +503,17 @@ private fun ProjectsCard(vm: TodayViewModel, e: WidgetEntry?, open: (String?) ->
         contentPadding = PaddingValues(0.dp)) {
         SliceBody(vm.projects, vm::refresh, { !counts && it.items.isEmpty() }, "No active projects.") { list ->
             if (counts) {
-                ListRow("${list.count} active", meta = listOfNotNull("${list.leadRunning} lead running",
-                    list.waiting.takeIf { it > 0 }?.let { "$it waiting on you" }).joinToString(" · "))
+                ListRow("${list.count} active", meta = listOfNotNull("${list.running} running",
+                    list.waiting.takeIf { it > 0 }?.let { "$it waiting for you" }).joinToString(" · "))
                 return@SliceBody
             }
             list.items.forEachIndexed { i, pr ->
-                val lead = pr.lead
+                val goal = pr.goal
                 ListRow(
                     pr.name.ifBlank { "Project" },
                     subtitle = listOf("${pr.chats} ${if (pr.chats == 1) "chat" else "chats"}", relativeTime(pr.lastActivity)).filter(String::isNotBlank).joinToString(" · "),
                     subtitleLines = 1,
-                    trailing = if (lead != null) ({ Badge(lead.text(), tone = dev.outis.app.feature.status.StatusText.tone(lead.state)) }) else null,
+                    trailing = if (goal != null) ({ Badge(goal.text(), tone = dev.outis.app.feature.status.StatusText.tone(goal.state)) }) else null,
                     divider = i < list.items.size - 1 || list.count > list.items.size,
                     onClick = { open(pr.id) },
                 )

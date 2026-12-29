@@ -1,7 +1,7 @@
 """auto-review approval card denies itself after ``approval_card_timeout_minutes``.
 
 Wakeup runner pass (``wakeups.tick``) claims cards past ``deny_at``, marks the saved card denied and,
-when the chat wants to continue (continued / queued turn, goal, project lead or worker, plan loop),
+when the chat wants to continue (continued / queued turn, goal, plan loop),
 resumes the turn with the denial as the held call's result through an ``approval_timeout`` wakeup.
 Plain attended chat: card ends denied, turn stays ended.
 """
@@ -16,7 +16,6 @@ logger = logging.getLogger(__name__)
 
 KIND = "approval_timeout"
 NOTE = "An approval card timed out unanswered; its call did not run (its result says the choices)."
-_GOAL_ORIGINS = ("goal", "lead", "worker")
 
 
 async def sweep(now: Optional[float] = None) -> int:
@@ -65,7 +64,7 @@ def expire(pending: Any) -> Optional[str]:
     if not origin:
         wakeups.trigger(sid, "approval")
         return None
-    request, authority = autonomy._last_sealed(sid)
+    request, authority = autonomy.last_sealed(sid)
     card = {"tool": pending.tool_name, "text": text, "query": pending.continuation_query,
             "tainted": bool(pending.external_untrusted_context_seen)}
     return wakeups.add_server(sid, owner, kind=KIND, origin=origin, note=NOTE, arg=pending.approval_id,
@@ -75,18 +74,14 @@ def expire(pending: Any) -> Optional[str]:
 
 def continue_origin(pending: Any) -> str:
     """Origin to resume as when the chat wants to continue; '' = leave the turn ended."""
-    from src.agent import autonomy, goals, lead
+    from src.agent import autonomy, goals
     sid, owner = str(pending.session_id or ""), pending.owner
     if not sid or autonomy.chat_usable(sid) or autonomy.paused(sid):
         return ""
-    if lead.is_lead_chat(sid):
-        return "lead"
-    if lead.is_live_worker_chat(sid):
-        return "worker"
     if goals.active(sid) is not None:
         return goals.ORIGIN
     origin = str(getattr(pending, "resume_origin", "") or "")
-    if origin in _GOAL_ORIGINS:
+    if origin == goals.ORIGIN:
         return ""
     if autonomy._plan_open(sid, owner) and (origin == "plan" or autonomy.state(sid, owner).get("plan_auto")):
         return "plan"

@@ -105,7 +105,7 @@ import { docEditor, editorDocText } from './editorPort.js';
 
       const jumpBar = document.createElement('div');
       jumpBar.style.cssText = 'position:sticky;top:0;background:var(--panel);padding:6px 0;margin-bottom:8px;border-bottom:1px solid var(--border);display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:0.72rem;z-index:1;';
-      jumpBar.innerHTML = '<span style="opacity:0.6;margin-right:4px;">Jump to:</span>';
+      jumpBar.innerHTML = '<span style="opacity:max(0.6, var(--dim-min));margin-right:4px;">Jump to:</span>';
       const pageAnchors = {};
       const _smallBtnClass = 'confirm-btn confirm-btn-secondary';
       const _smallBtnStyle = 'padding:2px 8px;font-size:0.72rem;';

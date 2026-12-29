@@ -121,8 +121,8 @@ async function loadUsers() {
           <div style="display:flex;align-items:center;justify-content:space-between;">
             <span style="font-size:var(--text-sm);">Allowed models</span>
             <div style="display:flex;gap:8px;">
-              <a href="#" class="priv-models-all" data-user="${esc(u.username)}" style="font-size:calc(10px * var(--font-scale));opacity:0.5;">All</a>
-              <a href="#" class="priv-models-none" data-user="${esc(u.username)}" style="font-size:calc(10px * var(--font-scale));opacity:0.5;">None</a>
+              <a href="#" class="priv-models-all" data-user="${esc(u.username)}" style="font-size:calc(10px * var(--font-scale));opacity:max(0.5, var(--dim-min));">All</a>
+              <a href="#" class="priv-models-none" data-user="${esc(u.username)}" style="font-size:calc(10px * var(--font-scale));opacity:max(0.5, var(--dim-min));">None</a>
             </div>
           </div>
           <div class="priv-models-hint" style="font-size:calc(10px * var(--font-scale));color:var(--color-muted);margin-bottom:4px;">${blockAllModels ? 'No models allowed' : (!modelsRestricted ? 'All models allowed (no restrictions)' : (allowedSet.size === 0 ? 'No models allowed' : allowedSet.size + ' model(s) allowed'))}</div>
@@ -471,7 +471,7 @@ function _ensureEndpointBulkControls() {
   bulk.id = 'adm-epBulkActions';
   bulk.style.cssText = 'display:none;align-items:center;gap:5px;';
   bulk.innerHTML = `
-    <span id="adm-epSelectedCount" style="font-size:var(--text-xs);font-weight:normal;opacity:.65;white-space:nowrap;">0 selected</span>
+    <span id="adm-epSelectedCount" style="font-size:var(--text-xs);font-weight:normal;opacity:max(.65, var(--dim-min));white-space:nowrap;">0 selected</span>
     <button type="button" class="admin-btn-sm" id="adm-epSelectAllBtn" style="font-size:var(--text-xs);font-weight:normal;">All</button>
     <button type="button" class="admin-btn-delete" id="adm-epDeleteSelectedBtn" disabled style="font-size:var(--text-xs);display:inline-flex;align-items:center;gap:4px;">${icon('trash-2', { size: 11 })}Delete</button>
     <button type="button" class="admin-btn-sm" id="adm-epCancelSelectBtn" style="font-size:var(--text-xs);font-weight:normal;display:inline-flex;align-items:center;gap:4px;">${icon('x', { size: 11 })}Cancel</button>`;
@@ -556,7 +556,7 @@ function isFeatherlessEndpoint(ep) {
 function endpointDetailHtml(ep, category) {
   const showUrl = shouldDisplayEndpointBaseUrl(ep);
   const copyBtn = (showUrl && category === 'local')
-    ? `<button type="button" class="admin-ep-copy-btn" data-adm-copy-url="${esc(ep.base_url)}" title="Copy URL" aria-label="Copy URL" style="background:none;border:none;padding:0 2px;margin-left:6px;cursor:pointer;color:inherit;opacity:0.45;vertical-align:-2px;line-height:1;">${icon('copy', { size: 11 })}</button>`
+    ? `<button type="button" class="admin-ep-copy-btn" data-adm-copy-url="${esc(ep.base_url)}" title="Copy URL" aria-label="Copy URL" style="background:none;border:none;padding:0 2px;margin-left:6px;cursor:pointer;color:inherit;opacity:max(0.45, var(--dim-min));vertical-align:-2px;line-height:1;">${icon('copy', { size: 11 })}</button>`
     : '';
   const keyLabel = ep.has_key
     ? (ep.api_key_fingerprint ? ` (key ${esc(ep.api_key_fingerprint)})` : ' (key set)')
@@ -586,20 +586,20 @@ function renderFeatherlessPanel(panel, ep, row) {
   <div class="featherless-panel" style="display:flex;flex-direction:column;gap:12px;padding:6px 0;">
     <div class="featherless-search-bar" style="position:relative;display:flex;align-items:center;">
       <input type="search" class="mcp-tools-search featherless-search-input" placeholder="Search Featherless models (min 2 chars)..." style="width:100%;box-sizing:border-box;" data-featherless-search="${esc(epId)}">
-      <span class="featherless-spinner-host" style="display:none;position:absolute;right:8px;font-size:calc(10px * var(--font-scale));opacity:0.55;">Searching...</span>
+      <span class="featherless-spinner-host" style="display:none;position:absolute;right:8px;font-size:calc(10px * var(--font-scale));opacity:max(0.55, var(--dim-min));">Searching...</span>
     </div>
     <div class="featherless-enabled-section">
-      <div style="font-size:var(--text-xs);font-weight:600;opacity:0.8;margin-bottom:4px;">
+      <div style="font-size:var(--text-xs);font-weight:600;opacity:max(0.8, var(--dim-min));margin-bottom:4px;">
         Enabled models (<span class="featherless-enabled-count">${enabledSet.size}</span>)
       </div>
       <div class="featherless-enabled-list mcp-tools-list" style="max-height:160px;overflow-y:auto;"></div>
     </div>
     <div class="featherless-results-section">
-      <div style="font-size:var(--text-xs);font-weight:600;opacity:0.8;margin-bottom:4px;">
+      <div style="font-size:var(--text-xs);font-weight:600;opacity:max(0.8, var(--dim-min));margin-bottom:4px;">
         Search results
       </div>
       <div class="featherless-results-list mcp-tools-list" style="max-height:280px;overflow-y:auto;">
-        <span class="featherless-search-hint" style="opacity:0.5;font-size:var(--text-xs);padding:4px 0;display:block;">Type at least 2 characters to search over 20,000+ models.</span>
+        <span class="featherless-search-hint" style="opacity:max(0.5, var(--dim-min));font-size:var(--text-xs);padding:4px 0;display:block;">Type at least 2 characters to search over 20,000+ models.</span>
       </div>
       <div class="featherless-pagination" style="display:none;margin-top:6px;text-align:center;">
         <button type="button" class="admin-btn-sm featherless-load-more" style="width:100%;">Load more</button>
@@ -662,7 +662,7 @@ function renderFeatherlessPanel(panel, ep, row) {
   const renderEnabledList = () => {
     if (!enabledListEl) return;
     if (enabledSet.size === 0) {
-      enabledListEl.innerHTML = '<span style="opacity:0.5;font-size:var(--text-xs);padding:4px 0;display:block;">No models enabled. Search below to add models.</span>';
+      enabledListEl.innerHTML = '<span style="opacity:max(0.5, var(--dim-min));font-size:var(--text-xs);padding:4px 0;display:block;">No models enabled. Search below to add models.</span>';
       return;
     }
     const sortedIds = Array.from(enabledSet).sort((a, b) => a.localeCompare(b));
@@ -725,7 +725,7 @@ function renderFeatherlessPanel(panel, ep, row) {
           <input type="checkbox" class="adm-cb-hidden" data-featherless-search-id="${esc(item.id)}" ${isChecked ? 'checked' : ''}>
           <span class="adm-check-dot" aria-hidden="true"></span>
           <span class="adm-model-name" style="flex:1;">${esc(displayName)}</span>
-          ${ctx ? `<span class="admin-badge" style="margin-left:auto;font-size:calc(9px * var(--font-scale));opacity:0.6;">${esc(ctx)}</span>` : ''}
+          ${ctx ? `<span class="admin-badge" style="margin-left:auto;font-size:calc(9px * var(--font-scale));opacity:max(0.6, var(--dim-min));">${esc(ctx)}</span>` : ''}
         </label>
       </div>`;
     }).join('');
@@ -774,7 +774,7 @@ function renderFeatherlessPanel(panel, ep, row) {
         if (q.length < 2) {
           if (searchAbortController) searchAbortController.abort();
           hideSpinner();
-          resultsList.innerHTML = '<span class="featherless-search-hint" style="opacity:0.5;font-size:var(--text-xs);padding:4px 0;display:block;">Type at least 2 characters to search over 20,000+ models.</span>';
+          resultsList.innerHTML = '<span class="featherless-search-hint" style="opacity:max(0.5, var(--dim-min));font-size:var(--text-xs);padding:4px 0;display:block;">Type at least 2 characters to search over 20,000+ models.</span>';
           if (paginationHost) paginationHost.style.display = 'none';
           return;
         }
@@ -1070,7 +1070,7 @@ async function loadEndpoints() {
         const isOpen = !panel.classList.contains('hidden');
         if (chevron) {
           chevron.style.transform = isOpen ? 'rotate(180deg)' : '';
-          chevron.style.opacity = isOpen ? '0.7' : '0.3';
+          chevron.style.opacity = `max(${isOpen ? 0.7 : 0.3}, var(--icon-min))`;
         }
         if (!_modelsLoaded && isOpen) {
           _modelsLoaded = true;
@@ -1092,7 +1092,7 @@ async function loadEndpoints() {
           } catch (_) {}
           panel.appendChild(_ld);
           const _stopSpin = () => { try { _modelsSpin && _modelsSpin.stop(); } catch (_) {} };
-          const _loadingHtml = (label) => `<span style="opacity:0.55;font-size:var(--text-xs);display:inline-flex;align-items:center;gap:8px;">${esc(label)}</span>`;
+          const _loadingHtml = (label) => `<span style="opacity:max(0.55, var(--dim-min));font-size:var(--text-xs);display:inline-flex;align-items:center;gap:8px;">${esc(label)}</span>`;
           const renderModels = (models, warning = '') => {
             const sortedModels = sortModelObjects(models);
             const usesPinnedPicker = sortedModels.some(m => !!m.picker_requires_pinning);
@@ -1120,7 +1120,7 @@ async function loadEndpoints() {
                 <span style="display:flex;gap:8px;align-items:center;">
                   <a href="#" data-ep-refresh-models="${epId}">Refresh</a>
                 </span>
-              </div>${warningHtml}<span style="opacity:0.5;font-size:var(--text-xs);">No models</span>`;
+              </div>${warningHtml}<span style="opacity:max(0.5, var(--dim-min));font-size:var(--text-xs);">No models</span>`;
               attachRefresh();
               return;
             }
@@ -1418,7 +1418,7 @@ function initEndpointForm() {
           _wp.element.style.cssText = 'display:inline-flex;width:11px;height:11px;margin:0 4px 0 0;';
           await _setProbeAllButtonLabel(probeAllBtn, 'Probing', _wp);
         } catch (_) {
-          probeAllBtn.innerHTML = '<span style="opacity:0.7;">Probing...</span>';
+          probeAllBtn.innerHTML = '<span style="opacity:max(0.7, var(--dim-min));">Probing...</span>';
         }
         const ids = await _collectAddedEndpointIds();
         if (!ids.length) {
@@ -1595,12 +1595,12 @@ async function loadBuiltinTools() {
         <div class="admin-tool-cat-header" data-tool-cat="${catId}" role="button" tabindex="0" aria-expanded="${isOpen ? 'true' : 'false'}" style="cursor:pointer;display:flex;align-items:center;justify-content:space-between;">
           <span>${esc(label)}</span>
           <span style="display:flex;align-items:center;gap:6px;" class="admin-tool-cat-right">
-            <span class="admin-tool-cat-count" style="font-size:calc(10px * var(--font-scale));opacity:0.75;">${enabledCount}/${totalCount}</span>
+            <span class="admin-tool-cat-count" style="font-size:calc(10px * var(--font-scale));opacity:max(0.75, var(--dim-min));">${enabledCount}/${totalCount}</span>
             <label class="admin-switch" style="flex-shrink:0;">
               <input type="checkbox" data-tool-cat-toggle="${catId}" ${allEnabled ? 'checked' : ''}${mixed ? ' data-mixed="1" aria-checked="mixed"' : ''} aria-label="${esc('All tools in ' + label)}">
               <span class="admin-slider"></span>
             </label>
-            ${icon('chevron-down', { size: 12, cls: 'admin-tool-cat-chevron', attrs: `style="transition:transform 0.2s,opacity 0.2s;${isOpen ? 'transform:rotate(180deg);opacity:0.7;' : 'opacity:0.3;'}"` })}
+            ${icon('chevron-down', { size: 12, cls: 'admin-tool-cat-chevron', attrs: `style="transition:transform 0.2s,opacity 0.2s;${isOpen ? 'transform:rotate(180deg);opacity:max(0.7, var(--icon-min));' : 'opacity:max(0.3, var(--icon-min));'}"` })}
           </span>
         </div>
         <div class="admin-tool-cat-body${isOpen ? '' : ' hidden'}" id="${catId}">`;
@@ -1680,7 +1680,7 @@ async function loadBuiltinTools() {
         if (cat) { if (isOpen) _openToolCats.add(cat); else _openToolCats.delete(cat); }
         if (chevron) {
           chevron.style.transform = isOpen ? 'rotate(180deg)' : '';
-          chevron.style.opacity = isOpen ? '0.7' : '0.3';
+          chevron.style.opacity = `max(${isOpen ? 0.7 : 0.3}, var(--icon-min))`;
         }
       };
       header.addEventListener('click', toggleCat);
@@ -1802,7 +1802,7 @@ function _renderTokenScopeRows(t) {
       <label style="display:flex;align-items:center;gap:8px;min-height:28px;padding:1px 0;">
         <span class="settings-label" style="width:90px;flex-shrink:0;padding:0;font-size:var(--text-sm);">${esc(tool)}</span>
         <span style="font-size:calc(9px * var(--font-scale));font-weight:600;text-transform:uppercase;letter-spacing:0.5px;padding:1px 7px;border-radius:999px;flex-shrink:0;min-width:44px;text-align:center;box-sizing:border-box;${pill}">${esc(action)}</span>
-        <span style="font-size:var(--text-xs);line-height:1.35;opacity:0.62;flex:1;min-width:0;">${esc(s.detail)}</span>
+        <span style="font-size:var(--text-xs);line-height:1.35;opacity:max(0.62, var(--dim-min));flex:1;min-width:0;">${esc(s.detail)}</span>
         <label class="admin-switch" style="margin-left:auto;flex-shrink:0;"><input type="checkbox" class="adm-tok-scope" data-token-id="${esc(t.id)}" data-scope="${esc(s.key)}" ${have.has(s.key) ? 'checked' : ''}><span class="admin-slider"></span></label>
       </label>`;
   }).join('');
@@ -1825,7 +1825,7 @@ async function loadTokens() {
             <span class="admin-badge">${esc(t.token_prefix)}…</span>
             <span class="admin-toggle-sub" style="margin:0;">${[t.owner ? `Owner: ${esc(t.owner)}` : '', t.last_used_at ? `Last used: ${fmtDate(t.last_used_at)}` : 'Never used'].filter(Boolean).join(' · ')}</span>
           </div>
-          <button class="admin-btn-sm" data-adm-tok-toggle="${esc(t.id)}" style="opacity:0.75;">Permissions</button>
+          <button class="admin-btn-sm" data-adm-tok-toggle="${esc(t.id)}" style="opacity:max(0.75, var(--dim-min));">Permissions</button>
           <button class="admin-btn-delete" data-adm-del-token="${esc(t.id)}">Revoke</button>
         </div>
         <div data-adm-tok-perm="${esc(t.id)}" style="display:none;margin-top:8px;padding:8px 4px 0;border-top:1px solid var(--border);">

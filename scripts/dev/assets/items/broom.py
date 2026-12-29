@@ -44,6 +44,7 @@ SKELETON = {"body": (None, 0), "handle": ("body", -1)}
 
 ANGLE = 48.0
 SKEW = 0.4
+GRIP = 0.72  # of its length from the foot
 
 PROPS = {
     "rounded": {"L": 205, "T": 15, "Lb": 84, "B": 86, "Wn": 15, "Wt": 11, "teeth": 4, "td": 6,
@@ -206,14 +207,17 @@ LOOK = {"rounded": "one soft fan hull with a scalloped foot on a chunky pill sti
 
 def build(style: str) -> Rig:
     r = Rig("Broom", "object", line={"colour": "$line", "width": LINE_W[style]}, colours=COLOURS[style])
-    DRAW[style](r, PROPS[style], Frame())
+    F = Frame()
+    DRAW[style](r, PROPS[style], F)
+    r.part("grip", F.pt(PROPS[style]["L"] * GRIP, 0), parent="handle", z=0)
     r.ground()
     x0, y0, x1, y1 = bounds(r.shapes())
     h = round(REAL_LEN * math.sin(math.radians(ANGLE)) * 1.08, 1)
     r.asset(style=style, size_cm={"h": h, "w": round(h * (x1 - x0) / (y1 - y0), 1), "d": 8}, **META)
+    r.wear("hand_r", "centre")
     r.data["description"] = (f"{style.capitalize()} straw broom leaning about 45 degrees, bristles on the floor at "
                              f"the lower left: {LOOK[style]}; straw-yellow bristles with two red stitched bands, "
-                             f"brown wooden stick. Rocks on its bristles (sway) like a sweep.")
+                             f"brown wooden stick. Rocks on its bristles (sway) like a sweep. " + r.wear_text())
     return r
 
 

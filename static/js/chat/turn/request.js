@@ -13,8 +13,9 @@ import { CLOSE_ICON } from '../../ui/widgets/closeIcon.js';
 import { fmtTime } from '../../ui/widgets/fmtTime.js';
 import { tzHeaders, apiJson } from '../../ui/boot/http.js';
 import { chatState } from '../chatState.js';
-import { DEFAULT_TIMEOUT_MS, RESEARCH_TIMEOUT_MS, RUN_ID_ABORT_GRACE_MS, _applyModelColor, _bestKnownStreamModel, _modelRouteLabel, _restoreDraftMentions, _restoreHeldFiles, _webToggleOn, addMessage, updateSubmitButton } from './support.js';
+import { DEFAULT_TIMEOUT_MS, RESEARCH_TIMEOUT_MS, RUN_ID_ABORT_GRACE_MS, _applyModelColor, _bestKnownStreamModel, _modelRouteLabel, _restoreDraftMentions, _restoreHeldFiles, _webToggleOn, addMessage, typedSince, updateSubmitButton } from './support.js';
 import { _activeStreams, _rememberStreamRunId, _stopExactRun, _streamGenerations, _streamRunIds, _syncForegroundStreamGlobals } from '../streamRegistry.js';
+import { alreadyThere, answered, backInTheBox, keptFileIds, messageId, sayNotSent, wasReceived } from './unsent.js';
 
 export async function openTurnStream(ctx) {
   uiModule.setAutoScroll(true);
@@ -36,12 +37,16 @@ export async function openTurnStream(ctx) {
   chatState._displayOverride = null;
   const skipBubble = chatState._hideUserBubble || !!ctx.approvalForSend;
   chatState._hideUserBubble = false;
+  ctx._nudge = skipBubble && !!chatState._pendingContinue;
   if (!skipBubble) { chatState._autoNudges = 0; chatState._autoContinuePending = false; }
   else if (chatState._autoContinuePending) { chatState._autoContinuePending = false; }
   const _refsForSend = !ctx.approvalForSend && chatState._contextRefsMod ? chatState._contextRefsMod.takeRefs() : [];
   const _pendingAttachInfo = !ctx.approvalForSend && fileHandlerModule.getPendingCount()
     ? fileHandlerModule.getPendingInfo()
     : null;
+  const _rawFilesForSend = _pendingAttachInfo ? [...(fileHandlerModule.getPendingRaw?.() || [])] : [];
+  ctx._files = _rawFilesForSend;
+  ctx._refs = _refsForSend;
   const IMPORTABLE_EXT = /\.(txt|py|js|ts|html|htm|css|md|json|csv|yml|yaml|sh|sql|rs|go|java|c|cpp|h|rb|php|xml|jsx|tsx|log|toml|ini|conf|env|vue|svelte|scss|sass|less)$/i;
   const _importableFiles = [];
   if (_pendingAttachInfo && documentModule) {
@@ -53,7 +58,9 @@ export async function openTurnStream(ctx) {
       }
     }
   }
-  ctx._userMsgEl = null;
+  // a resend without a new bubble: the one on screen is no longer stored
+  ctx._userMsgEl = skipBubble && !ctx._nudge && !ctx.approvalForSend
+    ? [...document.querySelectorAll('#chat-history > .msg-user:not(.msg-user-queued)')].pop() || null : null;
   const _keptAttachInfo = !ctx.approvalForSend && chatState._pendingRegenAttachInfo && chatState._pendingRegenAttachInfo.length
     ? chatState._pendingRegenAttachInfo : null;
   if (!skipBubble) {
@@ -70,7 +77,11 @@ export async function openTurnStream(ctx) {
     ctx._userMsgEl = addMessage('user', userDisplay, null, _bubbleMeta);
   }
   ctx._sendPerf.mark('user_bubble_visible');
-  ctx.messageInput.value = ctx.approvalForSend ? (ctx.approvalForSend.draft || '') : (chatState._draftAfterSend || '');
+  if (!ctx.approvalForSend) {
+    ctx.messageInput.value = (chatState._draftAfterSend || '') + typedSince(ctx.msg, ctx.messageInput.value);
+  }
+  chatState._boxTaken = false;
+  chatState._sentAt = performance.now();
   chatState._draftAfterSend = null;
   ctx.messageInput.style.height = '';
   ctx.messageInput.dispatchEvent(new Event('input'));
@@ -106,19 +117,16 @@ export async function openTurnStream(ctx) {
   }
   _restoreHeldFiles();
   if (_pendingAttachInfo && !ids.length && !(chatState._pendingRegenAttachments && chatState._pendingRegenAttachments.length)) {
-    if (ctx._userMsgEl && ctx._userMsgEl.parentNode) ctx._userMsgEl.remove();
-    if (fileHandlerModule.wasLastUploadCancelled && !fileHandlerModule.wasLastUploadCancelled()) {
-      uiModule.showError && uiModule.showError('Upload failed. Attachment kept so you can retry.');
-    }
+    const here = backInTheBox(ctx);
+    if (!fileHandlerModule.wasLastUploadCancelled()) sayNotSent(here, 'the files could not be uploaded');
     updateSubmitButton('idle', ctx.submitBtn);
     ctx._releaseSendFlag();
     return true;
   }
 
   // Regen carries original file ids; slot always consumed so ids can't leak.
-  if (!ctx.approvalForSend && chatState._pendingRegenAttachments && chatState._pendingRegenAttachments.length) {
-    ids = ids.concat(chatState._pendingRegenAttachments);
-  }
+  ctx._regenIds = ctx.approvalForSend ? [] : (chatState._pendingRegenAttachments?.length ? chatState._pendingRegenAttachments : keptFileIds(ctx));
+  ids = ids.concat(ctx._regenIds);
   if (!ctx.approvalForSend) { chatState._pendingRegenAttachments = null; chatState._pendingRegenAttachInfo = null; }
 
   if (ctx._userMsgEl && _pendingAttachInfo && ids.length) {
@@ -296,16 +304,13 @@ export async function openTurnStream(ctx) {
     }
   } catch (_e) { /* best-effort */ }
   const toggleState = Storage.loadToggleState();
-  const _researchOn = !!(ctx.el('research-toggle') && ctx.el('research-toggle').checked);
-  let planState = 'auto';
-  try { planState = window.__outisPlanStateForChat ? window.__outisPlanStateForChat(ctx.streamSessionId) : 'auto'; } catch (_) { planState = 'auto'; }
-  if (_researchOn || !['auto', 'plan', 'autoplan', 'goal'].includes(planState)) planState = 'auto';
-  const isPlanMode = planState === 'plan';
-  const _agentPlanState = planState !== 'auto';
+  const chatTypeForSend = ctx.approvalForSend ? { state: 'auto', send: '' }
+    : await (window.chatType?.forSend?.(ctx.streamSessionId) || { state: 'auto', send: '' });
+  const _agentType = ['plan', 'goal'].includes(chatTypeForSend.state);
   let isAgentMode = (toggleState.mode || 'chat') === 'agent';
   const isIncognito = ctx.isIncognitoForSend;
   const workspaceAgentIntent = false;
-  if (isPlanMode || _agentPlanState) {
+  if (_agentType) {
     isAgentMode = true;
   }
   if (!isAgentMode && workspaceAgentIntent) {
@@ -315,19 +320,13 @@ export async function openTurnStream(ctx) {
     isAgentMode = true;
   }
   fd.append('mode', isAgentMode ? 'agent' : 'chat');
-  fd.append('plan_state', planState);
-  const _researchSend = !ctx.approvalForSend && _researchOn;
+  if (chatTypeForSend.send) fd.append('plan_state', chatTypeForSend.send);
   if (_webToggleOn()) {
-    if (!isAgentMode && !_researchSend) {
+    if (!isAgentMode && chatTypeForSend.state !== 'research') {
       fd.append('use_web', 'true');
     }
   }
   fd.append('allow_web_search', _webToggleOn() ? 'true' : 'false');
-  if (_researchSend) {
-    fd.append('use_research', 'true');
-    fd.set('mode', 'chat');
-    fd.set('plan_state', 'auto');
-  }
   fd.append('allow_bash', ctx.el('bash-toggle').checked ? 'true' : 'false');
   if (isIncognito) {
     fd.append('incognito', 'true');
@@ -348,13 +347,7 @@ export async function openTurnStream(ctx) {
 
 
   if (_streamGenerations.get(ctx.streamSessionId) !== ctx.streamGeneration) {
-    // Optimistic bubble never sent: say so.
-    if (ctx._userMsgEl && ctx._userMsgEl.parentNode) {
-      const _notSentNote = document.createElement('div');
-      _notSentNote.style.cssText = 'color: var(--color-error); font-style: italic; font-size: 0.85em; padding: 2px 0;';
-      _notSentNote.textContent = '[Not sent — superseded by a newer message]';
-      ctx._userMsgEl.appendChild(_notSentNote);
-    }
+    if (!ctx.approvalForSend && !ctx._nudge) sayNotSent(backInTheBox(ctx), 'something newer was sent first');
     return true;
   }
   ctx.abortCtrl = new AbortController();
@@ -363,10 +356,10 @@ export async function openTurnStream(ctx) {
   chatState.currentAbort = ctx.abortCtrl;
 
   const _tState = Storage.loadToggleState();
-  const _isAgent = (_tState.mode || 'chat') === 'agent' || isPlanMode || _agentPlanState || workspaceAgentIntent;
+  const _isAgent = (_tState.mode || 'chat') === 'agent' || _agentType || workspaceAgentIntent;
   ctx.isAgent = !!_isAgent;
 
-  const timeoutMs = ctx.el('research-toggle').checked || _isAgent ? RESEARCH_TIMEOUT_MS : DEFAULT_TIMEOUT_MS;
+  const timeoutMs = _isAgent ? RESEARCH_TIMEOUT_MS : DEFAULT_TIMEOUT_MS;
   const _timeoutKill = () => {
     ctx.timedOut = true;
     ctx.abortCtrl._reason = 'timeout';
@@ -463,11 +456,9 @@ export async function openTurnStream(ctx) {
   if (_webToggleOn() && !_isAgent) {
     const _searchLabel = searchModule ? searchModule.getProviderLabel() : 'web';
     loadingText = `Searching via ${_searchLabel}...<br>
-                       <span style="font-size: 0.9em; opacity: 0.8;">
+                       <span style="font-size: 0.9em; opacity: max(0.8, var(--dim-min));">
                        Query: "${ctx.msg.substring(0, 50)}${ctx.msg.length > 50 ? '...' : ''}"<br>
                        Fetching top results...</span>`;
-  } else if (ctx.el('research-toggle').checked) {
-    loadingText = 'Research mode active...';
   } else {
     loadingText = 'Processing request...';
   }
@@ -489,33 +480,14 @@ export async function openTurnStream(ctx) {
   if (_webToggleOn() && !_isAgent) {
     ctx.spinner.updateMessage('Searching web with ' + (searchModule ? searchModule.getProviderLabel() : 'SearXNG'));
     setTimeout(() => ctx.spinner.updateMessage('Processing results'), 1500);
-  } else if (ctx.el('research-toggle').checked) {
-    ctx.spinner.updateMessage('Researching');
-    setTimeout(() => ctx.spinner.updateMessage('Analyzing sources'), 1500);
   } else {
     ctx._startTtftDisplay();
   }
   
-  const researchBtn = ctx.el('research-toggle-btn');
-  if (ctx.el('research-toggle').checked && researchBtn) {
-    researchBtn.disabled = true;
-    researchBtn.classList.remove('active');
-  }
   ctx.box.appendChild(ctx.holder);
   uiModule.scrollHistory();
 
-  const enableResearchBtn = () => {
-    if (!researchBtn) return;
-    researchBtn.disabled = false;
-    researchBtn.classList.toggle('active', ctx.el('research-toggle').checked);
-  };
-
-  if (ctx.el('research-toggle').checked && researchBtn) {
-    researchBtn.style.display = 'none';
-    // Uncheck research so follow-ups don't re-research
-    ctx.el('research-toggle').checked = false;
-  }
-
+  if (!ctx.approvalForSend) fd.append('client_message_id', messageId(ctx));
   ctx._sendPerf.mark('chat_stream_post_begin');
   const res = await fetch(`${chatState.API_BASE}/api/chat_stream`, {
     method: 'POST',
@@ -531,8 +503,10 @@ export async function openTurnStream(ctx) {
     if (res.status === 404) {
       ctx.holder.remove();
       if (sessionModule) await sessionModule.loadSessions();
+      if (!ctx.approvalForSend && !ctx._nudge) sayNotSent(backInTheBox(ctx), 'this chat is gone');
       return true;
     }
+    if (res.status >= 500 && ctx._messageId && await wasReceived(ctx)) { alreadyThere(ctx); return true; }
     let errText = `Error ${res.status}`;
     try {
       const errBody = await res.text();
@@ -543,11 +517,16 @@ export async function openTurnStream(ctx) {
         : parsed.detail?.message || parsed.error?.message || parsed.error || parsed.message);
       if (typeof detail === 'string' && detail.trim()) errText = detail.trim();
       else if (!parsed && errBody.length < 200) errText = errBody;
+      const code = parsed?.code || parsed?.detail?.code;
+      if (res.status === 409 && (code === 'already_received' || (code === 'being_prepared' && await wasReceived(ctx)))) {
+        alreadyThere(ctx);
+        return true;
+      }
+      if (code === 'being_prepared') errText = 'Not sent. Your message is back in the box.';
       if (res.status === 409 && parsed?.code === 'stale') {
         ctx.holder.remove();
         window.uiModule?.showToast?.(errText);
         window.dispatchEvent(new CustomEvent('outis:needs-you-refresh'));
-        enableResearchBtn();
         return true;
       }
     } catch {}
@@ -560,10 +539,11 @@ export async function openTurnStream(ctx) {
         Storage.setJSON(Storage.KEYS.TOGGLES, _st);
       }
     }
+    if (!ctx.approvalForSend && !ctx._nudge) backInTheBox(ctx);
     typewriterInto(ctx.holder.querySelector('.body'), errText);
-    enableResearchBtn();
     return true;
   }
+  answered(ctx, res);
   ctx.streamRunId = res.headers.get('X-Outis-Run-Id') || '';
   if (ctx.streamRunId) _rememberStreamRunId(ctx.streamSessionId, ctx.streamRunId, ctx.streamGeneration);
 

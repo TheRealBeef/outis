@@ -43,6 +43,10 @@ export function onPersonaEvent(ctx, json, _isBg) {
   try { window.personaChooser?.onPersonaEvent?.(json.data || {}); } catch (_) {}
 }
 
+export function onChatType(ctx, json, _isBg) {
+  if (!_isBg) window.chatType?.onEvent?.(json.data || {});
+}
+
 export function onPlanCard(ctx, json, _isBg) {
   if (_isBg) return;
   if (json.data && typeof json.data === 'object') { ctx._streamPlanCards.push(json.data); }

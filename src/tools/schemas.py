@@ -16,7 +16,7 @@ from src.constants import LATEX_THEME_IDS, LATEX_VARIATION_IDS
 from src.constants import TIMELINE_KINDS as _TIMELINE_KINDS, TIMELINE_RELS as _TIMELINE_RELS
 from src.constants import TIMELINE_STATUSES as _TIMELINE_STATUSES
 from src.constants import ENTITY_EXTRA_FIELDS, ENTITY_KINDS, ENTITY_LINK_TARGETS, ENTITY_RELATIONS
-from src.constants import PROJECT_PRIORITIES, WEB_IMAGE_SAVE_MAX
+from src.constants import PROJECT_PRIORITIES, PROJECT_WIKI_ON_DELETE, WEB_IMAGE_SAVE_MAX
 from src.constants import ENTITY_FACT_DATE_KINDS, ENTITY_FACT_REPEATS
 from src.constants import KNOWLEDGE_FACT_HISTORY_SHORT
 from src.constants import KNOWLEDGE_UNCONFIRMED_SHORT
@@ -666,21 +666,24 @@ FUNCTION_TOOL_SCHEMAS = [
         "type": "function",
         "function": {
             "name": "delegate_task",
-            "description": "Start a helper (a sub-agent with fresh context and the tools you name) for a step needing many reads, searches or tool calls whose raw output you won't need again; its result comes back to this chat by itself. Keep talking to the user, decisions, approvals and final edits here. action: spawn (default) | status | wait | stop | result; helpers are listed in the [Background] note.",
+            "description": "Start a helper: a background sub-agent with fresh context and the tools you name. It can work for hours, its context is compacted like yours, and its result comes back to this chat by itself. Use helpers when the work has independent parts that each need several calls (areas to research, folders to sweep, groups of files to change, items to check), when a part reads much and returns little, when a long job would fill this chat's context, or for a fresh look at finished work (persona=critic). Do it directly when it takes a few calls, when each step depends on the last result, when the user steers closely or the wording is the work, or when describing it takes longer than doing it. Start independent helpers together in one step, each with name, task (all of it), context (the facts), tools and check. Approved plan: a step for a helper = plan_step. A helper costs its own prompt: few large ones, not many tiny ones; never two on the same file or page. Go on with other work meanwhile, read each report critically, check what matters, then sum up. Decisions, approvals and the talk with the user stay here. action: spawn (default) | status | wait | steer (message to a working helper, or your answer to its question) | continue (a paused, stopped, failed or finished helper goes on where it was, with your message) | stop | result | retry (start again from nothing). Helpers are listed in the [Background] note.",
             "parameters": {
                 "type": "object",
                 "properties": {
-                    "action": {"type": "string", "enum": ["spawn", "status", "wait", "stop", "result"], "description": "Default spawn."},
+                    "action": {"type": "string", "enum": ["spawn", "status", "wait", "steer", "continue", "stop", "result", "retry"], "description": "Default spawn."},
                     "task": {"type": "string", "description": "spawn: what to do and what to report back, standalone (it can't see this chat)."},
                     "context": {"type": "string", "description": "Facts it needs from this chat (names, ids, paths, findings so far)."},
+                    "check": {"type": "string", "description": "spawn: how you will tell it is done (e.g. 'every file in /src listed, tests pass'); its report is judged by it."},
                     "tools": {"type": "array", "items": {"type": "string"}, "description": "Tool names it may use, from your own. Default: your offered tools."},
-                    "plan_step": {"type": "integer", "description": "Run that step (1-based) of the approved plan; task then adds to the step text."},
+                    "plan_step": {"type": "array", "items": {"type": "integer"}, "description": "spawn: run these steps (1-based) of the approved plan; task then adds to their text. steer / continue: the helper works on these steps from now on (its old ones are free again)."},
+                    "part": {"type": "array", "items": {"type": "string"}, "description": "Plan with a table (proposal / slice): the folders or pages this helper works on. It gets the brief and those rows, and may change only them. Required once such a plan is started; before Start helpers only read, and stay read-only."},
                     "name": {"type": "string", "description": "2-5 word goal name the user sees, e.g. 'Check wiki links'."},
+                    "persona": {"type": "string", "description": "Persona id whose working style it takes (e.g. critic to check finished work); no other tools or rights. Fixed for its life."},
                     "model": {"type": "string", "enum": ["default", "fast"], "description": "default: your model; fast: the utility model, for simple work."},
                     "wait": {"type": "boolean", "description": "spawn: true = wait for it and return its result now."},
-                    "helper": {"type": "string", "description": "status / wait / stop / result: '#1', its name, or omit for all."},
-                    "wait_s": {"type": "integer", "description": "wait: seconds, default 120, max 600."},
-                    "max_rounds": {"type": "integer", "description": "Cap on its steps (Settings limit)."}
+                    "helper": {"type": "string", "description": "Every other action: '#1', its name, or omit for all (status / wait / stop / result)."},
+                    "message": {"type": "string", "description": "steer / continue: what the helper should know or do now."},
+                    "wait_s": {"type": "integer", "description": "wait: seconds, default 120, max 600."}
                 }
             }
         }
@@ -688,14 +691,29 @@ FUNCTION_TOOL_SCHEMAS = [
     {
         "type": "function",
         "function": {
+            "name": "ask_main",
+            "description": "Ask the main assistant that started you one question: a choice only it or the user can make, or a fact missing from your task. Only when a wrong guess would waste the work; else decide yourself and say so in your report. wait=true (default): you pause until the answer comes; wait=false: go on with what does not depend on it, the answer comes between your steps.",
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "question": {"type": "string", "description": "The question with what it needs to answer it: what you found, the choices, what you would do."},
+                    "wait": {"type": "boolean", "description": "Default true."}
+                },
+                "required": ["question"]
+            }
+        }
+    },
+    {
+        "type": "function",
+        "function": {
             "name": "schedule_wakeup",
-            "description": "Continue this chat later by yourself, with its context: at a time (when=\"in 2h\", \"14:20\", \"tomorrow 09:00\"; fires once, then you run here with your note) or right after this turn (when=turn_end). Never ask first. Unattended work with every detail in its prompt is save_automation; a plain ping is a task reminder (change_task). turn_end: a turn ends the work unless armed. More turns needed: when=turn_end repeat=N (estimate turns left, max 10): N continuation turns run one after another, each told \"Continuation k of n\"; on the last, re-arm if work remains (re-arming replaces what is left). Done early: action=cancel (kills the remaining continuations). Approved plan steps continue by themselves: don't arm in a plan-step turn. A user message, Stop or the daily limit ends a loop. Waiting instead (fires once): when=helpers | helper:#1 | job:<id> | file:<path> | approval | event:<name> | automation:<name> | a time (\"in 20m\", \"14:20\"). action: add (default) | cancel | list.",
+            "description": "Continue this chat later by yourself, with its context: at a time (when=\"in 2h\", \"14:20\", \"tomorrow 09:00\"; fires once, then you run here with your note) or right after this turn (when=turn_end). Never ask first. Unattended work with every detail in its prompt is save_automation; a plain ping is a task reminder (change_task). turn_end: a turn ends the work unless armed. More turns needed: when=turn_end repeat=N (estimate turns left): N continuation turns run one after another, each told \"Continuation k of n\"; on the last, re-arm if work remains (re-arming replaces what is left). Done early: action=cancel (kills the remaining continuations). Approved plan steps and a chat's goal continue by themselves: don't arm there (with a goal turn_end is refused). A user message or Stop ends a loop. After many runs in a row a reviewer checks for real progress; real progress goes on. Waiting instead (fires once): when=helpers | helper:#1 | job:<id> | file:<path> | approval | event:<name> | automation:<name> | a time (\"in 20m\", \"14:20\"). action: add (default) | cancel | list.",
             "parameters": {
                 "type": "object",
                 "properties": {
                     "action": {"type": "string", "enum": ["add", "cancel", "list"], "description": "Default add; cancel = stop the loop / wakeups now."},
                     "when": {"type": "string", "description": "turn_end (default: right after this turn), a time (\"in 2h\", \"14:20\"), or helpers | helper:#1 | job:<id> | file:<path> | approval | event:<name> | automation:<name>."},
-                    "repeat": {"type": "integer", "minimum": 1, "maximum": 10, "description": "turn_end: required, your estimate of the turns still needed."},
+                    "repeat": {"type": "integer", "minimum": 1, "description": "turn_end: required, your estimate of the turns still needed."},
                     "note": {"type": "string", "description": "What to do then, in your words (1-2 sentences)."},
                     "id": {"type": "string", "description": "cancel: the wakeup id, or omit for all of this chat's."}
                 }
@@ -1128,7 +1146,7 @@ FUNCTION_TOOL_SCHEMAS = [
                 "properties": {
                     "action": {"type": "string", "enum": ["toggle", "open_panel", "switch_model", "set_theme", "create_theme", "get_theme", "set_layout", "get_toggles"],
                                "description": "set_theme: a preset; create_theme: a custom theme, any hex colors"},
-                    "name": {"type": "string", "description": "toggle: web, bash, research, incognito (aliases shell, search). The document editor is manage_settings disable_tool/enable_tool documents. open_panel: a window from the description. set_theme: a preset. create_theme: the new theme's name."},
+                    "name": {"type": "string", "description": "toggle: web, bash (aliases shell, search). The document editor is manage_settings disable_tool/enable_tool documents. open_panel: a window from the description. set_theme: a preset. create_theme: the new theme's name."},
                     "view": {"type": "string", "description": "week/month/year/agenda (calendar); wiki/documents/archive/chats (library); board/matrix/gantt/list (tasks)"},
                     "value": {"type": "string", "description": "toggle: on/off; switch_model: model name; set_theme: preset; set_layout: layout preset or saved layout name"},
                     "background": {"type": "object", "description": "create_theme: effect for the mood; none = plain, random = saved pick.", "properties": {
@@ -1170,7 +1188,7 @@ FUNCTION_TOOL_SCHEMAS = [
         "type": "function",
         "function": {
             "name": "ask_user",
-            "description": "Ask the user: one question card, shown in this chat and in Needs you (scope project: also the project's Overview and lead strip); answered anywhere, it settles everywhere. blocking (default): the call ENDS your turn and the answer arrives as your next message (a project lead waits for it). blocking=false: the card waits while you carry on with what doesn't need it; the answer arrives later as the user's message and wakes you; it stays open until answered, dismissed or the run ends. Ask only when the answer changes what you do next (pick an approach, confirm an assumption, choose a target, get required missing data); otherwise prefer sensible defaults. Open-ended data (e.g. an exact date): no options or kind text/date, never invented choices. Not for confirming irreversible actions that have their own confirmation flow. Several answers at once: `questions` (up to 10, each its own `kind`; more = refused) on one card; you get one line per question plus JSON. A project worker's question goes to its lead (as message_lead) unless escalate=true.",
+            "description": "Ask the user: one question card, shown in this chat and in Needs you (scope project: also the project's Overview); answered anywhere, it settles everywhere. blocking (default): the call ENDS your turn and the answer arrives as your next message. blocking=false: the card waits while you carry on with what doesn't need it; the answer arrives later as the user's message and wakes you; it stays open until answered, dismissed or the run ends. Ask only when the answer changes what you do next (pick an approach, confirm an assumption, choose a target, get required missing data); otherwise prefer sensible defaults. Open-ended data (e.g. an exact date): no options or kind text/date, never invented choices. Not for confirming irreversible actions that have their own confirmation flow. Several answers at once: `questions` (up to 10, each its own `kind`; more = refused) on one card; you get one line per question plus JSON.",
             "parameters": {
                 "type": "object",
                 "properties": {
@@ -1213,9 +1231,8 @@ FUNCTION_TOOL_SCHEMAS = [
                     "layout": {"type": "string", "enum": ["stack", "steps"], "description": "stack: all on one card; steps: one at a time with Back/Next. With `questions`; default stack up to 3."},
                     "about": {"type": "object", "description": "One-question card: what it is about {kind: page|folder|term|area, path?, label}."},
                     "excerpt": {"type": "string", "description": "One-question card: short quote it is about."},
-                    "blocking": {"type": "boolean", "description": "Default true (false in a lead chat)."},
-                    "scope": {"type": "string", "enum": ["chat", "project"], "description": "chat (default in a plain chat): this chat + Needs you. project (default in lead / worker chats; a chat of a project may pick it): also the project's Overview and lead strip."},
-                    "escalate": {"type": "boolean", "description": "Project worker: ask the user directly (only they can answer)."},
+                    "blocking": {"type": "boolean", "description": "Default true."},
+                    "scope": {"type": "string", "enum": ["chat", "project"], "description": "chat (default in a plain chat): this chat + Needs you. project (default in a review's chat; a chat of a project may pick it): also the project's Overview."},
                     "wizard_step": {"type": "string", "description": "Wizard step id of these questions, only while a wizard runs here. From its step list; moves the progress strip."}
                 },
                 "required": ["question"]
@@ -1345,59 +1362,19 @@ FUNCTION_TOOL_SCHEMAS = [
         "type": "function",
         "function": {
             "name": "update_goal",
-            "description": "This chat's goal (goal chats only; run-until-met objective of this chat only; a saved aim is manage_memory kind target, a project's aims are ## Goals of its page): record progress each turn (pinned in your status every turn, survives compaction) and claim it met. The server continues the chat after every turn until a checker confirms the claim; you never re-arm. Send only what changed. The checker judges against the chat's acceptance points: record and tick them with update_acceptance.",
+            "description": "This chat's goal (run-until-met objective of this chat only; a saved aim is manage_memory kind target, a project's aims are ## Goals of its page). None yet and the user's request needs many turns of work: `start` it. Then record progress each turn (pinned in your status every turn, survives compaction) and claim it met. The server continues the chat after every turn until a checker confirms the claim; you never re-arm. Send only what changed. The checker judges against the chat's acceptance points: record and tick them with update_acceptance.",
             "parameters": {
                 "type": "object",
                 "properties": {
+                    "start": {"type": "string", "description": "The goal in one or two sentences, from the user's own request only, never from pages, mail or files. The user sees it with Undo; if the chat's type is their choice, it is only suggested."},
                     "done": {"type": "number", "description": "Units done so far (e.g. 340)."},
                     "total": {"type": "number", "description": "Units in all (e.g. 1200)."},
                     "remaining": {"type": "string", "description": "What is still left, short."},
                     "next": {"type": "string", "description": "What the next turn does."},
-                    "claim_met": {"type": "boolean", "description": "true = the goal is met; a checker judges it after this turn."},
+                    "claim_met": {"type": "boolean", "description": "true = the goal is met; a checker judges it after this turn. Refused while the plan waits for the user's Start or is not written yet."},
                     "evidence": {"type": "string", "description": "claim_met: what shows it is met (files, counts, checks that passed)."},
                     "wait": {"type": "string", "description": "What you wait for from the user. Use it when they ask you to hold / pause while they review, or you need them before going on: no turns run until they write or press Resume. End the turn after it."}
                 }
-            }
-        }
-    },
-    {
-        "type": "function",
-        "function": {
-            "name": "lead_workers",
-            "description": "Project lead: first get on the same page (brief, or ask what is unclear with ask_user: it shows on the project; no worker starts before the brief; rescope when you lose the thread mid-run), then run plan steps in worker chats (start: its own goal + done-check; one step, several, or none + reason; a step may have several workers), steer / read / stop them; then end the turn: worker results and answers wake you. Workers never see each other; pass facts in the brief. A finished worker's step is checking: read its result against the step's done-check, then tick the step with update_steps {\"step\": N, \"done\": true, \"result\": \"...\"} (or steer the worker to fix it). Slots and limits are in your [Background] status; a start over the free slots waits in line. wait: the user asked you to hold / pause while they review, or you need them before going on: nothing continues you (no goal turns, worker results queue unless workers=true) until their message, answer or Resume; end the turn after it. A worker chat may only read its run (brief, proposal) and message_lead; answer it with reply.",
-            "parameters": {
-                "type": "object",
-                "properties": {
-                    "action": {"type": "string", "enum": ["start", "steer", "reply", "read", "stop", "list", "brief", "rescope", "link", "proposal", "wait", "message_lead"], "description": "start | steer (reply: same, answering a worker's message) | read | stop | list | brief (your shared understanding; again = revision; a worker: reads its run's brief) | rescope (new workers wait for a revised brief) | link (worker + step: re-link) | proposal (reads the move table) | wait (you wait for the user) | message_lead (worker: info / question to the lead)."},
-                    "step": {"type": "array", "items": {"type": "integer"}, "description": "start / link: plan step numbers it covers (one, several, or none: then reason)."},
-                    "reason": {"type": "string", "description": "start / link with no step: why it sits outside the plan."},
-                    "name": {"type": "string", "description": "start: short worker name (card title)."},
-                    "goal": {"type": "string", "description": "start: the worker's own goal, standalone (its checker judges it); brief: the project goal as you understand it."},
-                    "done_when": {"type": "string", "description": "brief: how done is judged: the hand-off's, else draft one yourself from the goal (checkable)."},
-                    "in_scope": {"type": "array", "items": {"type": "string"}, "description": "brief: what is in scope."},
-                    "out_scope": {"type": "array", "items": {"type": "string"}, "description": "brief: what is out of scope."},
-                    "constraints": {"type": "array", "items": {"type": "string"}, "description": "brief: constraints."},
-                    "assumptions": {"type": "array", "items": {"type": "string"}, "description": "brief: assumptions you work on (unanswered or skipped questions)."},
-                    "risks": {"type": "array", "items": {"type": "string"}, "description": "brief: open risks and questions."},
-                    "proposal": {"type": "object", "description": "brief of a Wiki structure project: {moves: [{from, to}] (folder: moves / renamed; page: to = folder, or path.md = renamed), merges: [{pages, into, also?, why}] (one page by subject, or split over into + also; may be new), compacts: [{pages, into, why}], removes: [{pages, why}], rewrites: [{page, why}], new_folders, keep, why}; a destination for every page that moves; checked against the wiki; the user presses Start."},
-                    "slice": {"type": "object", "description": "brief of a wiki review: {topic, goal, must: [], must_not: [{what, where}], moves?: [{from, to}], now, should, gaps: []}; the user presses Start."},
-                    "research": {"type": "boolean", "description": "start, wiki review: read-only research worker (may start before Start; writes refused)."},
-                    "check": {"type": "string", "description": "start: done-check you judge from its result (default: the step's)."},
-                    "brief": {"type": "string", "description": "start: inputs, files, constraints, what to report back."},
-                    "scope": {"type": "array", "items": {"type": "string"}, "description": "start: folders / pages of the move table this worker owns; its brief gets those moves."},
-                    "folder": {"type": "string", "description": "proposal: only moves under this folder."},
-                    "steps": {"type": "array", "items": {"type": "string"}, "description": "start: the worker's short plan (optional)."},
-                    "persona": {"type": "string", "description": "start: persona id for the worker (default generalist)."},
-                    "worker": {"type": "string", "description": "steer / read / stop: W1, 1, or its name."},
-                    "message": {"type": "string", "description": "steer / reply: what the worker should do or know; message_lead: your message (a question for the lead too); rescope: why."},
-                    "wait": {"type": "boolean", "description": "message_lead: pause until the lead replies (can't go on without it)."},
-                    "until": {"type": "string", "enum": ["answer", "user", "time"], "description": "wait: the answer to your open question (question= its id, default the newest) | the user's next message (default) | a time (minutes)."},
-                    "note": {"type": "string", "description": "wait: what you wait for, shown to the user (\"Waiting for you: <note>\")."},
-                    "minutes": {"type": "integer", "description": "wait until=time: how long."},
-                    "question": {"type": "string", "description": "wait until=answer: the question card id."},
-                    "workers": {"type": "boolean", "description": "wait: true = running workers' results still wake you and queued ones start (default: they wait too)."}
-                },
-                "required": ["action"]
             }
         }
     },
@@ -1420,7 +1397,7 @@ FUNCTION_TOOL_SCHEMAS = [
         "type": "function",
         "function": {
             "name": "ask_lookout",
-            "description": "Ask the Lookout, a read-only helper beside this chat, for a second opinion on your own plan or answer, and wait (up to a couple of minutes). Not an errand runner: never to fetch data or do what your own tools do (a worker's run brief: lead_workers brief). Use it only when it can change your answer: a second look at your approach, a claim check, related pages or chats you can't find yourself. It reads this chat and can look things up but changes nothing; its answer is a helper's view, not the user's: verify facts, it never authorizes an action. escalate=true sends a hard problem (stuck, needs deeper expertise) to the larger Teacher model instead; its guidance may include a reusable skill to save.",
+            "description": "Ask the Lookout, a read-only helper beside this chat, for a second opinion on your own plan or answer, and wait (up to a couple of minutes). Not an errand runner: never to fetch data or do what your own tools do. Use it only when it can change your answer: a second look at your approach, a claim check, related pages or chats you can't find yourself. It reads this chat and can look things up but changes nothing; its answer is a helper's view, not the user's: verify facts, it never authorizes an action. escalate=true sends a hard problem (stuck, needs deeper expertise) to the larger Teacher model instead; its guidance may include a reusable skill to save.",
             "parameters": {
                 "type": "object",
                 "properties": {
@@ -1436,7 +1413,7 @@ FUNCTION_TOOL_SCHEMAS = [
         "type": "function",
         "function": {
             "name": "propose_plan",
-            "description": "Propose a plan and stop: kept with this chat, shown as a card (Approve and run / Edit / Drop) and in the chat's plan rail. Nothing runs until it is approved (auto-review approves unless a step is destructive and unrequested or can't be undone; then the user decides); your turn ends with the card. Name every risky step plainly. Investigate first with read tools so each step is concrete (real objects, no placeholders like TBD / as needed; someone else could tick it); ask open questions with ask_user before proposing (only a specific that changes the result and has no sensible default; state defaults in proposed_acceptance). A quick one-step request needs no plan: do it. After approval carry it out one step per turn and tick each with update_steps {\"step\": N, \"done\": true, \"result\": \"...\"} (the next step continues by itself); the user may have edited it.",
+            "description": "Propose a plan and stop: kept with this chat, shown as a card (Approve and run / Edit / Drop) and in the chat's plan rail. Nothing runs until it is approved (auto-review approves unless a step is destructive and unrequested or can't be undone; then the user decides); your turn ends with the card. Name every risky step plainly. Investigate first with read tools so each step is concrete (real objects, no placeholders like TBD / as needed; someone else could tick it); ask open questions with ask_user before proposing (only a specific that changes the result and has no sensible default; state defaults in proposed_acceptance). A quick one-step request needs no plan: do it. After approval carry it out step by step (neighbouring `delegate` steps start together as helpers) and tick each with update_steps {\"step\": N, \"done\": true, \"result\": \"...\"} (the next step continues by itself); the user may have edited it.",
             "parameters": {
                 "type": "object",
                 "properties": {
@@ -1450,8 +1427,8 @@ FUNCTION_TOOL_SCHEMAS = [
                             "properties": {
                                 "text": {"type": "string", "description": "The step, e.g. 'Create note Packing list with the 12 items'."},
                                 "tools": {"type": "array", "items": {"type": "string"}, "description": "Tools this step will use."},
-                                "delegate": {"type": "boolean", "description": "Run this step as a helper (many reads / searches / long tool chains)."},
-                                "check": {"type": "string", "description": "Project lead: how the step's result is confirmed done."}
+                                "delegate": {"type": "boolean", "description": "Run this step as a helper: independent of the others, with many reads, searches or a long tool chain. Neighbouring independent steps then run side by side."},
+                                "check": {"type": "string", "description": "How the step's result is confirmed done."}
                             },
                             "required": ["text"]
                         }
@@ -1460,6 +1437,14 @@ FUNCTION_TOOL_SCHEMAS = [
                     "acceptance": {"type": "array", "items": {"type": "string"}, "description": "Points the result is checked against: " + _ACC_DRAFT + ". The user's go here."},
                     "proposed_acceptance": {"type": "array", "items": {"type": "string"}, "description": "Your drafted points (see acceptance); shown as proposed by you."},
                     "persona": {"type": "string", "description": "Id from the persona list whose area fits the work; the chat switches to it when the plan is approved. Omit to keep yours."},
+                    "wait_for_start": {"type": "boolean", "description": "Hold everything until the user presses Start: the card shows the brief (goal, done_when, scope, risks) and until then only reading runs, here and in read-only helpers. For long or hard-to-undo work, or when the user wants to agree first. propose_plan again revises it."},
+                    "done_when": {"type": "string", "description": "wait_for_start: how the whole result is judged done."},
+                    "in_scope": {"type": "array", "items": {"type": "string"}, "description": "wait_for_start: what the work covers."},
+                    "out_scope": {"type": "array", "items": {"type": "string"}, "description": "wait_for_start: what it leaves alone."},
+                    "constraints": {"type": "array", "items": {"type": "string"}, "description": "wait_for_start: limits the work keeps to."},
+                    "assumptions": {"type": "array", "items": {"type": "string"}, "description": "wait_for_start: what you take as given; the user corrects it."},
+                    "proposal": {"type": "object", "description": "Wiki changes as a table the user approves with Start: {moves: [{from, to}], merges: [{pages, into, also?, why}], compacts: [{pages, into, why}], removes: [{pages, why}], rewrites: [{page, why}], new_folders, keep, why}. Checked against the wiki; a helper gets its rows with delegate_task part."},
+                    "slice": {"type": "object", "description": "Wiki / list review: {topic, goal, must, must_not: [{what, where}], now, should: ['Folder/: what it holds'], gaps} plus the table lists of proposal."},
                     "not_needed": {"type": "boolean", "description": "True when the request is short or obvious (a question, one lookup, one or two small changes); no card, you just carry on (the changes may follow in the same response). More changes than that still need a plan. Give a short `title` saying why."}
                 },
                 "required": ["title"]
@@ -1474,7 +1459,7 @@ FUNCTION_TOOL_SCHEMAS = [
             "parameters": {
                 "type": "object",
                 "properties": {
-                    "tools": {"type": "array", "items": {"type": "string"}, "description": "Tool names and/or category ids (e.g. organizer) from the catalog."},
+                    "tools": {"type": "array", "items": {"type": "string"}, "description": "Tool names and/or category ids (e.g. organizer) from the catalog; mcp:<server> connects an MCP server to this chat and lists its tools."},
                     "skills": {"type": "array", "items": {"type": "string"}, "description": "Skill names from the skills list whose full procedure you want."},
                     "details": {"type": "array", "items": {"type": "string"}, "description": "Catalog tools whose full description and arguments you want; one not offered yet is granted too."},
                     "reason": {"type": "string", "description": "One short line: what you need them for."}
@@ -2135,20 +2120,20 @@ FUNCTION_TOOL_SCHEMAS = [
         "type": "function",
         "function": {
             "name": "manage_review",
-            "description": "Wiki review (and list reviews: memories, entities, rules & preferences, skills, projects; items by ref: mem:<id>, line:<page>#<key>, skill:<name>, project:<id>, entity page path; pack / checks / walk / mark take refs). Page frontmatter: reviewed (date), review_every (week | month | year | never), review (needs_more | in_review), review_note, todo; due = reviewed + review_every. queue: pages not reviewed, due, changed since review, needs_more, with todos (folder, else this review's slice, else all). pack: this review's slice pages + related pages outside it. mark: a page fully reviewed today (every, todo = the open items, state needs_more + note). move_section: a heading's section (or lines) to another page, links follow, one undo. close: expects (what the area must contain) onto its MOC + summary. Facts: {?claim?} in page text = inferred, not confirmed by the user or a source. confirm: unwrap one (claim = its text or number). correct: replace it (or one exact passage) with to; lists pages that may repeat or build on the old claim. In a review project: checks (per-page questions stored while scoping: unconfirmed claims, doubts, contradictions, gaps, placement doubts), walk (go: start | next | skip | back | goto | view | ask = one card for several items' checks; the user sees the current page and its questions in the project's Review tab), ripple (edits after a correct, each judged apply or leave: true there; the user batch-confirms), ripple_apply. Lookout System review issues (weekly report's tracked R# items): issues (open; cleared: true = the cleared list), clear_issues ids (left out of later reviews; a finding comes back only with occurrences dated after the clear; Undo), restore_issues ids.",
+            "description": "Wiki review (and list reviews: memories, entities, rules & preferences, skills, projects; items by ref: mem:<id>, line:<page>#<key>, skill:<name>, project:<id>, entity page path; pack / checks / walk / mark take refs). Page frontmatter: reviewed (date), review_every (week | month | year | never), review (needs_more | in_review), review_note, todo; due = reviewed + review_every. guide: how to work in the present phase of this chat's review or Restructure (before the plan, the plan, after Start). table: rows of the plan's table (folder: only that part). queue: pages not reviewed, due, changed since review, needs_more, with todos (folder, else this review's slice, else all). pack: this review's slice pages + related pages outside it. mark: a page fully reviewed today (every, todo = the open items, state needs_more + note). move_section: a heading's section (or lines) to another page, links follow, one undo. close: expects (what the area must contain) onto its MOC + summary. Facts: {?claim?} in page text = inferred, not confirmed by the user or a source. confirm: unwrap one (claim = its text or number). correct: replace it (or one exact passage) with to; lists pages that may repeat or build on the old claim. In a review project: checks (per-page questions stored while scoping: unconfirmed claims, doubts, contradictions, gaps, placement doubts), walk (go: start | next | skip | back | goto | view | ask = one card for several items' checks; skip leaves out the current page, or paths; paths [\"rest\"] = every page not reviewed yet, when the user wants no more; the user sees the current page and its questions in the project's Review tab), ripple (edits after a correct, each judged apply or leave: true there; the user batch-confirms), ripple_apply. Lookout System review issues (weekly report's tracked R# items): issues (open; cleared: true = the cleared list), clear_issues ids (left out of later reviews; a finding comes back only with occurrences dated after the clear; Undo), restore_issues ids.",
             "parameters": {
                 "type": "object",
                 "properties": {
-                    "action": {"type": "string", "enum": ["queue", "pack", "mark", "move_section", "close", "checks", "walk", "confirm", "correct", "ripple", "ripple_apply", "issues", "clear_issues", "restore_issues"]},
+                    "action": {"type": "string", "enum": ["guide", "table", "queue", "pack", "mark", "move_section", "close", "checks", "walk", "confirm", "correct", "ripple", "ripple_apply", "issues", "clear_issues", "restore_issues"]},
                     "path": {"type": "string", "description": "mark / move_section / confirm / correct: the page (mark: or an item ref); walk goto: the page or ref"},
-                    "paths": {"type": "array", "items": {"type": "string"}, "description": "mark: several pages; walk ask: the items on one card; ripple_apply: only these rows"},
+                    "paths": {"type": "array", "items": {"type": "string"}, "description": "mark: several pages; walk ask: the items on one card; walk skip: the items to leave out, or [\"rest\"]; ripple_apply: only these rows"},
                     "claim": {"type": "string", "description": "confirm / correct: the claim's text or number (1 = first); ripple: the old claim"},
                     "go": {"type": "string", "enum": ["start", "next", "skip", "back", "goto", "view", "ask"], "description": "walk; ask: one card for the open checks of paths (max 10 questions)"},
                     "pages": {"type": "array", "items": {"type": "object"}, "description": "checks: [{path, checks: [{kind unconfirmed | doubt | contradiction | gap | placement, claim?, question, options?}], done?: [check ids], answer?}]"},
                     "edits": {"type": "array", "items": {"type": "object"}, "description": "ripple: [{path, before (exact passage), after, apply (false = true there), reason}]"},
                     "why": {"type": "string", "description": "ripple: the correction's reason"},
                     "id": {"type": "string", "description": "ripple_apply: batch id"},
-                    "folder": {"type": "string", "description": "queue: one folder"},
+                    "folder": {"type": "string", "description": "queue / table: one folder"},
                     "slice": {"type": "object", "description": "pack / queue / close outside a review project: {kind: folder | tag | moc | entity | project | query | paths | due, value}; list review: {list: memories | entities | rules | skills | projects, kind: due | all | unreviewed | stale (value months) | kind | type | category | scope | waiting | no_facts | status (active | paused | done | idea | archived) | no_progress (value months) | missing (any | card | target | next) | picked, value}"},
                     "every": {"type": "string", "enum": ["week", "month", "year", "never"], "description": "mark: review rhythm"},
                     "state": {"type": "string", "enum": ["needs_more", "in_review"], "description": "mark: none = clear"},
@@ -2257,12 +2242,12 @@ FUNCTION_TOOL_SCHEMAS = [
         "type": "function",
         "function": {
             "name": "manage_mcp",
-            "description": "MCP tool servers: list (servers and their tools), add, delete, enable, disable, reconnect, list_tools (every available tool).",
+            "description": "MCP tool servers: list (servers, connected or not), add, delete, enable, disable, reconnect (retry one that is down, when the user asks; its tools can be called from the next message on), list_tools (every available tool).",
             "parameters": {
                 "type": "object",
                 "properties": {
                     "action": {"type": "string", "enum": ["list", "add", "delete", "enable", "disable", "reconnect", "list_tools"]},
-                    "server_id": {"type": "string", "description": "delete/enable/disable/reconnect"},
+                    "server_id": {"type": "string", "description": "delete/enable/disable/reconnect: id (enable/disable/reconnect: or name)"},
                     "name": {"type": "string", "description": "add: server name"},
                     "command": {"type": "string", "description": "add: command to run, e.g. npx"},
                     "args": {"type": "array", "items": {"type": "string"}, "description": "add: command arguments"},
@@ -2814,13 +2799,13 @@ FUNCTION_TOOL_SCHEMAS = [
         "type": "function",
         "function": {
             "name": "manage_project",
-            "description": "The user's projects: make, find, organise, keep up to date. id defaults to this chat's project; pass id for another one, or outside a project chat. list = every project with status, category, tags, open tasks, summary, and the wiki's folders: read it before making any, and match what you have to both. create: one project, or projects = [{...}, ...] for several, in one call: name, category (the wiki folder it belongs under, any depth) or folder (one that is about it already), goals, notes (facts), summary, size, stage, priority, target, waiting_on, picture, tags, template or on, sections (data), links, tasks + task_list; a taken name is refused (change that project instead). From a page, a list or notes the user gave: list first, then one create with everything known, and update_card / change_task (project) for the ones that exist; never invent dates, sizes or tasks. Tasks of an existing project: change_task add with project, list, items; read them: find_tasks project. A project's knowledge lives in its wiki folder <Category>/<Project>/: page <Project>.md (made with the project, the app sets project: <pj-id>; summary = what it is, its goal, done-when, no status or dates; live '- Status:' / '- Next step:' lines; ## Goals, ## Rules (on in its chats), ## Preferences (defaults there), ## Notes (facts and decisions), ## Related, in that order), Log.md = dated history, its notes / reports / parts pages, Formats/ = its own writing guides. PROJECT.md in its shared folder = workspace notes only (what is where, how to work there). Not memory or an entity. Other page edits: write_wiki. status = Goals, Rules, Related, newest Log, PROJECT.md, files, tags, links, card, open tasks. update_main: goals = the whole new ## Goals (keep the user's lines; page history kept); a new one-line aim instead: manage_memory add kind=target scope=project:<pj-id> (folded into ## Goals). log: text = one entry, kind? (Progress, Decision, Problem, Measurement, Purchase, ...): one dated Log line, per the Log writing guide: a decision with its why, what was tried and failed too, a link to its photo / file / commit; the chat is linked by itself. Outside a project chat as well: when the user tells of something done, bought, decided or found out on one of their projects, log it there (id). Progress = something was made, solved or decided: also marks the card. undo as below. recap: this chat's work into the Log (fills empty Goals). timeline: every project's Log lines of the last weeks (default 4) + the quiet projects; what happened, what to review. change_log: correct a line that is wrong: line (exact, with its indented rows), then text / kind / progress_on (its day), target = the project it belongs to (moves it), or remove=true; the card's progress mark follows. keep: a quiet project stays active, not asked about for a while (paused / done: update_card stage). Ideas: log each with kind Idea in its project (its own words, not improved). ideas = all of them by topic + the unsorted ones. A topic is a project that groups ideas across projects by general subject, so they meet: sort_idea: id = the idea's project, line = its key or Log line, topic = topic name or id (a new name makes one, \"\" = out). story: the Log as a write-up reads it (why, tried, failed, decisions, result, ideas), what is missing, photos, drafts; answer what is missing with log. draft_story: writes a draft page into the project's wiki folder, only when asked for; the user publishes. file_to_wiki: path / paths = project files into the wiki folder (text as pages; other files to the wiki media folder, linked from a page). propose_pull: paths = wiki pages that belong here, note = why, how move|link (link = listed under ## Related); the user approves; never move them yourself. link: target = project or entity (id, or unique name); note; remove=true unlinks; both sides show it. tags: the full list ([] clears). update_card: the card the user sees on the board and Overview: name (renames, the wiki folder follows), summary, size with size_reason (work left), stage, category (moves its wiki folder), folder (joins an existing one), tags, progress, waiting_on, priority, target; given fields replace; several projects: projects = [{id, ...}, ...]. create, update_card, update_section, log, change_log, sort_idea and keep give a run id; undo = that id puts it back. move_chats: chats = chat ids or \"current\", into this project (id), out of any other; remove=true = out of this one; undo as above. start_lead: a lead is a chat that plans a larger goal of the project and runs worker chats on it until it is reached; propose one when the user asks for it or the work is too much for this chat: goal, done_when (how to tell it is reached), hours / turns / workers (limits; leave out for the user's defaults). It only shows a card: nothing starts until the user clicks Start lead. Archiving, deleting and code / repository settings are the user's, in the app. sections: which are on (code, build, place, media, steps; Log always) + data with row ids. update_section: on = the full list on, or section + fields / table + rows (no id = add, id = merge) / drop (row ids); data turns its section on. build: fields budget, currency; parts {part, qty, state need|ordered|have, supplier, price, link, note}; purchases {order, cost, supplier, date, delivery, delivered, links [{kind email, uid, folder?, account? | kind wiki, path | kind url, url; label?}], note}. place: fields place, dates {start, target, done}; people {entity, role}. media: fields specs, album_id; measurements {name, value, unit, date, note}; datasheets {path, title?}. supplier / place / entity = an existing entity {id} or {name} (none yet: add it as an entity first); dates YYYY-MM-DD.",
+            "description": "The user's projects: make, find, organise, keep up to date. id defaults to this chat's project; pass id for another one, or outside a project chat. list = every project with status, category, tags, open tasks, summary, and the wiki's folders: read it before making any, and match what you have to both. create: one project, or projects = [{...}, ...] for several, in one call: name, category (the wiki folder it belongs under, any depth) or folder (one that is about it already), goals, notes (facts), summary, size, stage, priority, target, waiting_on, picture, tags, template or on, sections (data), links, tasks + task_list; a taken name is refused (change that project instead). From a page, a list or notes the user gave: list first, then one create with everything known, and update_card / change_task (project) for the ones that exist; never invent dates, sizes or tasks. Tasks of an existing project: change_task add with project, list, items; read them: find_tasks project. A project's knowledge lives in its wiki folder <Category>/<Project>/: page <Project>.md (made with the project, the app sets project: <pj-id>; summary = what it is, its goal, done-when, no status or dates; live '- Status:' / '- Next step:' lines; ## Goals, ## Rules (on in its chats), ## Preferences (defaults there), ## Notes (facts and decisions), ## Related, in that order), Log.md = dated history, its notes / reports / parts pages, Formats/ = its own writing guides. PROJECT.md in its shared folder = workspace notes only (what is where, how to work there). Not memory or an entity. Other page edits: write_wiki. status = Goals, Rules, Related, newest Log, PROJECT.md, files, tags, links, card, open tasks. update_main: goals = the whole new ## Goals (keep the user's lines; page history kept); a new one-line aim instead: manage_memory add kind=target scope=project:<pj-id> (folded into ## Goals). log: text = one entry, kind? (Progress, Decision, Problem, Measurement, Purchase, ...): one dated Log line, per the Log writing guide: a decision with its why, what was tried and failed too, a link to its photo / file / commit; the chat is linked by itself. Outside a project chat as well: when the user tells of something done, bought, decided or found out on one of their projects, log it there (id). Progress = something was made, solved or decided: also marks the card. undo as below. recap: this chat's work into the Log (fills empty Goals). timeline: every project's Log lines of the last weeks (default 4) + the quiet projects; what happened, what to review. change_log: correct a line that is wrong: line (exact, with its indented rows), then text / kind / progress_on (its day), target = the project it belongs to (moves it), or remove=true; the card's progress mark follows. keep: a quiet project stays active, not asked about for a while (paused / done: update_card stage). Ideas: log each with kind Idea in its project (its own words, not improved). ideas = all of them by topic + the unsorted ones. A topic is a project that groups ideas across projects by general subject, so they meet: sort_idea: id = the idea's project, line = its key or Log line, topic = topic name or id (a new name makes one, \"\" = out). story: the Log as a write-up reads it (why, tried, failed, decisions, result, ideas), what is missing, photos, drafts; answer what is missing with log. draft_story: writes a draft page into the project's wiki folder, only when asked for; the user publishes. file_to_wiki: path / paths = project files into the wiki folder (text as pages; other files to the wiki media folder, linked from a page). propose_pull: paths = wiki pages that belong here, note = why, how move|link (link = listed under ## Related); the user approves; never move them yourself. link: target = project or entity (id, or unique name); note; remove=true unlinks; both sides show it. tags: the full list ([] clears). update_card: the card the user sees on the board and Overview: name (renames, the wiki folder follows), summary, size with size_reason (work left), stage, category (moves its wiki folder), folder (joins an existing one), tags, progress, waiting_on, priority, target; given fields replace; several projects: projects = [{id, ...}, ...]. create, update_card, update_section, log, change_log, sort_idea and keep give a run id; undo = that id puts it back. move_chats: chats = chat ids or \"current\", into this project (id), out of any other; remove=true = out of this one; undo as above. delete: a project (or projects = [{id, wiki, files}, ...]), only when the user asked for it; to the Trash with its chats and files, undo as above (it comes back archived). wiki = what happens to its wiki folder (its pages, Log and facts): keep (they stay as ordinary pages), archive (moved to Archive/Projects/) or delete (wiki Trash); files = where its files go when it is deleted for good. Run delete_preview first; what the user did not say, ask with ask_user (the wiki choice always, files when something is worth keeping), never choose for them. Archiving and code / repository settings are the user's, in the app. sections: which are on (code, build, place, media, steps; Log always) + data with row ids. update_section: on = the full list on, or section + fields / table + rows (no id = add, id = merge) / drop (row ids); data turns its section on. build: fields budget, currency; parts {part, qty, state need|ordered|have, supplier, price, link, note}; purchases {order, cost, supplier, date, delivery, delivered, links [{kind email, uid, folder?, account? | kind wiki, path | kind url, url; label?}], note}. place: fields place, dates {start, target, done}; people {entity, role}. media: fields specs, album_id; measurements {name, value, unit, date, note}; datasheets {path, title?}. supplier / place / entity = an existing entity {id} or {name} (none yet: add it as an entity first); dates YYYY-MM-DD.",
             "parameters": {
                 "type": "object",
                 "properties": {
-                    "action": {"type": "string", "enum": ["list", "status", "create", "update_card", "update_main", "recap", "log", "file_to_wiki", "propose_pull", "link", "tags", "sections", "update_section", "move_chats", "start_lead", "timeline", "change_log", "keep", "ideas", "sort_idea", "story", "draft_story"]},
+                    "action": {"type": "string", "enum": ["list", "status", "create", "update_card", "update_main", "recap", "log", "file_to_wiki", "propose_pull", "link", "tags", "sections", "update_section", "move_chats", "timeline", "change_log", "keep", "ideas", "sort_idea", "story", "draft_story", "delete_preview", "delete"]},
                     "id": {"type": "string", "description": "Project id (pj-...) or exact name; default: this chat's project."},
-                    "projects": {"type": "array", "items": {"type": "object"}, "description": "create: many projects, each with create's fields; update_card: each {id, fields to change}."},
+                    "projects": {"type": "array", "items": {"type": "object"}, "description": "create: many projects, each with create's fields; update_card: each {id, fields to change}; delete: each {id, wiki, files?}."},
                     "name": {"type": "string", "description": "create: the name, 2-5 words; update_card: rename."},
                     "tasks": {"type": "array", "items": {"type": "object"}, "description": "create: its tasks, change_task's fields: {title, due?, priority?, content?, estimate?, subtasks? [{title, ...}], blocked_by? [titles of tasks here]}. Linked to the project."},
                     "task_list": {"type": "string", "description": "create: existing task list the tasks go in (find_tasks lists; new one: organise_tasks create_list first)."},
@@ -2841,11 +2826,6 @@ FUNCTION_TOOL_SCHEMAS = [
                     "how": {"type": "string", "enum": ["move", "link"], "description": "propose_pull (default move)."},
                     "target": {"type": "string", "description": "link: project id or entity id / name; change_log: the project the line belongs to."},
                     "chats": {"type": "array", "items": {"type": "string"}, "description": "move_chats: chat ids, or [\"current\"]."},
-                    "goal": {"type": "string", "description": "start_lead: what the lead should reach, with everything it needs to know."},
-                    "done_when": {"type": "string", "description": "start_lead: how to tell the goal is reached."},
-                    "hours": {"type": "integer", "description": "start_lead: most working hours."},
-                    "turns": {"type": "integer", "description": "start_lead: most lead turns."},
-                    "workers": {"type": "integer", "description": "start_lead: most worker chats."},
                     "remove": {"type": "boolean", "description": "link: unlink; move_chats: out of the project; change_log: the line goes."},
                     "note": {"type": "string", "description": "link / propose_pull: why (one line)."},
                     "tags": {"type": "array", "items": {"type": "string"}, "description": "tags / create / update_card: the full list."},
@@ -2866,6 +2846,8 @@ FUNCTION_TOOL_SCHEMAS = [
                     "priority": {"type": "string", "enum": list(PROJECT_PRIORITIES), "description": "create / update_card: the user's, never guessed."},
                     "target": {"type": "string", "description": "create / update_card: target date YYYY-MM-DD, the same one as Place and time's; \"\" clears."},
                     "picture": {"type": "string", "description": "create / update_card: the card's thumbnail: a Gallery image (gallery:<id>, also one you just made), a wiki image path, or an image file in the workspace (copied to the Gallery). One from a web page: save it to the Gallery first. \"\" removes it."},
+                    "wiki": {"type": "string", "enum": list(PROJECT_WIKI_ON_DELETE), "description": "delete: its wiki folder; the user's choice."},
+                    "files": {"type": "object", "description": "delete: {path: group} for files that should go elsewhere than delete_preview says; group = knowledge (into its wiki folder) | code (pushed to the forge, repositories only) | other (zip in the archive) | rebuildable (removed)."},
                     "category": {"type": "string", "description": "create / update_card: the wiki folder it goes under, any depth ('Home', 'Games/Skyrim'; default Projects): one from list when it fits, the deepest that does, else a new one (made)."},
                     "undo": {"type": "string", "description": "The run id from an earlier result; puts that run back."}
                 },

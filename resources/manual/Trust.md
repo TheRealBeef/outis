@@ -43,7 +43,7 @@ Review every untrusted item (wiki, notes, documents, research, memories, entitie
 ### Check new memories
 
 - New memories from outside content (default; `memory_ask_check` All lists every new one) are listed under New since your last review, newest first. Your first look starts the count. A seen memory rewritten later is new again. Triage marks the ones it trusts as seen.
-- Per memory: Mark trusted (outside ones), Edit (saved as yours), Trash (Undo), Seen. Mark all seen moves your review point to now (Undo).
+- Per memory: Mark trusted (outside ones), Edit (saved as yours), Trash (Undo), Seen. Mark all read moves your review point to now (Undo).
 - With triage off: one notification "N new memories to check", at most every 15 minutes or once the run that saved them ends (Settings > Notifications). A failed send goes in the next; a restart or backup import resends nothing. With triage on, only flagged items notify.
 
 ### Work through many items

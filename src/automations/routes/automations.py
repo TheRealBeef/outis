@@ -23,7 +23,7 @@ from src.models.endpoints import resolve_owner_registered_endpoint_url
 from src.automations.action_policy import (
     ADMIN_ONLY_AUTOMATION_ACTIONS, is_admin_only_automation_action, owner_has_admin_automation_privileges,
 )
-from src.automations.scheduler import compute_next_run, HOUSEKEEPING_DEFAULTS, _resolve_automation_timezone, automation_timezone_for
+from src.automations.scheduler import cadence_of, listed, set_cadence, compute_next_run, HOUSEKEEPING_DEFAULTS, _resolve_automation_timezone, automation_timezone_for
 from src.settings.routes.prefs import PREFS_LOCK, _load_for_user, _save_for_user
 
 from src.constants import UI_HELPER_TIMEOUT_SECONDS  # noqa: E402
@@ -529,6 +529,7 @@ def _automation_to_dict(t: Automation, include_last_run_result: bool = False, ex
         "updated_at": t.updated_at.isoformat() + "Z" if t.updated_at else None,
     }
     d["is_builtin"] = defs is not None
+    d["cadence"] = cadence_of(t)
     from src.automations.scheduler import retired_action_info
     d["retired"] = retired_action_info(t)
     if d["retired"] and not d["is_builtin"]:
@@ -1137,7 +1138,7 @@ def setup_automation_routes(automation_scheduler) -> APIRouter:
                 q = q.filter(Automation.owner == user)
             if status:
                 q = q.filter(Automation.status == status)
-            automations = q.order_by(Automation.created_at.desc()).all()
+            automations = listed(q.order_by(Automation.created_at.desc()).all())
             extras = _extras(db, automations, request)
             return {"automations": [_automation_to_dict(t, include_last_run_result=include_last_run, extras=extras)
                               for t in automations]}
@@ -2198,6 +2199,28 @@ def setup_automation_routes(automation_scheduler) -> APIRouter:
                 )
             db.commit()
             return {"ok": True, "status": "active", "next_run": automation.next_run.isoformat() + "Z" if automation.next_run else None}
+
+    @router.post("/{automation_id}/cadence")
+    @off_loop
+    async def set_automation_cadence(request: Request, automation_id: str, body: dict):
+        """Built-in daily / weekly switch. Body {cadence}."""
+        user = owner_of(request)
+        from src.automations import versions as _versions
+        _versions.set_source("user", "")
+        with SessionLocal() as db:
+            automation = db.query(Automation).filter(Automation.id == automation_id).first()
+            if not automation:
+                raise HTTPException(404, "Automation not found")
+            if user and automation.owner != user:
+                raise HTTPException(403, "Access denied")
+            _require_admin_for_automation_action(user, automation.automation_type, automation.action)
+            try:
+                set_cadence(db, automation, str(body.get("cadence") or ""))
+            except ValueError as exc:
+                raise HTTPException(400, str(exc))
+            db.commit()
+            db.refresh(automation)
+            return {"ok": True, "automation": _dict(db, automation, request)}
 
     @router.post("/{automation_id}/revert")
     @off_loop

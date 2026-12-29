@@ -236,13 +236,13 @@ class TodayViewModel(private val api: TodayApi, private val tasksApi: TasksApi) 
         }
     }
 
-    /** Needs you "Mark all as read" (seen list `needs_you`), with Undo. */
+    /** Needs you "Mark all read" (seen list `needs_you`), with Undo. */
     fun markAllNeedsSeen() = viewModelScope.launch {
         val res = attempt { api.seen.markAll(Seen.NEEDS_YOU) }.onFailure { message = "Not marked as read: ${it.userText()}" }.getOrNull()
             ?: return@launch
         refresh()
         res.undo?.let { token ->
-            _notices.tryEmit(Notice("Marked all as read", "Undo") {
+            _notices.tryEmit(Notice("Marked all read", "Undo") {
                 attempt { api.seen.undo(Seen.NEEDS_YOU, token) }.onFailure { message = it.userText("Nothing to undo") }
                 refresh()
             })
@@ -273,6 +273,14 @@ class TodayViewModel(private val api: TodayApi, private val tasksApi: TasksApi) 
         needs.value?.let { n -> needs = needs.copy(value = n.copy(later = n.later.filterNot { it.key == l.key })) }
         viewModelScope.launch {
             attempt { api.wake(l.source, l.id) }.onFailure { message = "Not brought back: ${it.userText()}" }
+            refresh()
+        }
+    }
+
+    /** The row's own button (Continue). */
+    fun run(item: NeedsItem, action: NeedsAction) {
+        viewModelScope.launch {
+            attempt { api.run(action) }.onSuccess { drop(item.key); message = "Going on" }.onFailure { message = it.userText("Not done") }
             refresh()
         }
     }
@@ -390,9 +398,15 @@ class TodayViewModel(private val api: TodayApi, private val tasksApi: TasksApi) 
     }
 
     /** A running row's Stop / Cancel (its record's one action). */
-    fun statusAction(rec: dev.outis.app.feature.status.StatusRecord) = viewModelScope.launch {
-        attempt { api.statusAction(rec) }
+    fun statusAction(rec: dev.outis.app.feature.status.StatusRecord, action: String) = viewModelScope.launch {
+        attempt { api.statusAction(rec, action) }
             .onFailure { message = "Not done: ${it.userText()}" }
+        refresh()
+    }
+
+    /** Continue of a paused chat. */
+    fun runPaused(action: NeedsAction) = viewModelScope.launch {
+        attempt { api.run(action) }.onFailure { message = "Not continued: ${it.userText()}" }
         refresh()
     }
 

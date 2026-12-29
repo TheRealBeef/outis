@@ -971,12 +971,12 @@ function _ensureKit() {
           { key: 'export', label: 'Export all…', icon: 'upload', run: () => document.getElementById('memory-export-btn')?.click() },
         ] },
     ],
-    review: { title: 'Review: walk through these with a lead, one by one (it asks, you confirm, correct or add)',
+    review: { title: 'Review: walk through these with the agent, one by one (it asks, you confirm, correct or add)',
       run: () => import('../projects/reviewStart.js').then(m => m.openListReview('memories')) },
     tidy: () => tidyControl('memory', { id: 'memory-tidy-btn', onDone: () => _refresh() }),
     select: {
       actions: [
-        { key: 'review', id: 'memory-bulk-review', label: 'Review picked', icon: 'circle-check', title: 'Walk through the picked ones with a lead', run: ids => _bulkReview(ids) },
+        { key: 'review', id: 'memory-bulk-review', label: 'Review picked', icon: 'circle-check', title: 'Walk through the picked ones with the agent', run: ids => _bulkReview(ids) },
         { key: 'trash', id: 'memory-bulk-delete', label: 'Move to Trash', icon: 'trash-2', danger: true, run: ids => _bulkTrash(ids) },
       ],
       errorText: 'Could not change those memories.',

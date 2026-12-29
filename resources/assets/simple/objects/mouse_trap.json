@@ -1,0 +1,756 @@
+{
+ "name": "Mouse trap",
+ "kind": "object",
+ "colours": {
+  "wood": "#d29552",
+  "metal": "#c3cedb",
+  "plate": "#e8443a",
+  "cheese": "#ffd23f",
+  "line": "#7a4f26"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    -23.0,
+    0.0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -118.0,
+       -3.0
+      ],
+      [
+       -117.25,
+       -0.75
+      ],
+      [
+       -115.0,
+       0.0
+      ],
+      [
+       69.0,
+       0.0
+      ],
+      [
+       71.7,
+       -0.6
+      ],
+      [
+       73.79,
+       -2.41
+      ],
+      [
+       116.21,
+       -59.59
+      ],
+      [
+       117.55,
+       -62.15
+      ],
+      [
+       118.0,
+       -65.0
+      ],
+      [
+       118.0,
+       -79.0
+      ],
+      [
+       117.25,
+       -81.25
+      ],
+      [
+       115.0,
+       -82.0
+      ],
+      [
+       -69.0,
+       -82.0
+      ],
+      [
+       -71.7,
+       -81.4
+      ],
+      [
+       -73.79,
+       -79.59
+      ],
+      [
+       -116.21,
+       -22.41
+      ],
+      [
+       -117.55,
+       -19.85
+      ],
+      [
+       -118.0,
+       -17.0
+      ]
+     ],
+     "fill": "$wood.shade",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -116.81,
+       -21.61
+      ],
+      [
+       -117.2,
+       -20.4
+      ],
+      [
+       -116.0,
+       -20.0
+      ],
+      [
+       70.0,
+       -20.0
+      ],
+      [
+       71.8,
+       -20.4
+      ],
+      [
+       73.19,
+       -21.61
+      ],
+      [
+       116.81,
+       -80.39
+      ],
+      [
+       117.2,
+       -81.6
+      ],
+      [
+       116.0,
+       -82.0
+      ],
+      [
+       -70.0,
+       -82.0
+      ],
+      [
+       -71.8,
+       -81.6
+      ],
+      [
+       -73.19,
+       -80.39
+      ]
+     ],
+     "fill": "$wood",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  },
+  {
+   "id": "pedal",
+   "joint": [
+    4.0,
+    -51.0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -6.31,
+       -37.11
+      ],
+      [
+       -6.7,
+       -35.9
+      ],
+      [
+       -5.5,
+       -35.5
+      ],
+      [
+       54.5,
+       -35.5
+      ],
+      [
+       56.3,
+       -35.9
+      ],
+      [
+       57.69,
+       -37.11
+      ],
+      [
+       78.31,
+       -64.89
+      ],
+      [
+       78.7,
+       -66.1
+      ],
+      [
+       77.5,
+       -66.5
+      ],
+      [
+       17.5,
+       -66.5
+      ],
+      [
+       15.7,
+       -66.1
+      ],
+      [
+       14.31,
+       -64.89
+      ]
+     ],
+     "fill": "$plate",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": 1
+  },
+  {
+   "id": "spring",
+   "joint": [
+    -4.0,
+    -54.6
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -26.796,
+       -37.301
+      ],
+      [
+       -14.293,
+       -54.153
+      ],
+      [
+       -1.444,
+       -44.619
+      ],
+      [
+       -13.947,
+       -27.767
+      ]
+     ],
+     "fill": "$metal.shade",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -22.615,
+       -42.937
+      ],
+      [
+       -18.475,
+       -48.517
+      ],
+      [
+       -5.625,
+       -38.983
+      ],
+      [
+       -9.765,
+       -33.403
+      ]
+     ],
+     "fill": "$metal",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -6.556,
+       -64.581
+      ],
+      [
+       5.947,
+       -81.433
+      ],
+      [
+       18.796,
+       -71.899
+      ],
+      [
+       6.293,
+       -55.047
+      ]
+     ],
+     "fill": "$metal.shade",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -2.375,
+       -70.217
+      ],
+      [
+       1.765,
+       -75.797
+      ],
+      [
+       14.615,
+       -66.263
+      ],
+      [
+       10.475,
+       -60.683
+      ]
+     ],
+     "fill": "$metal",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": 3
+  },
+  {
+   "id": "cheese",
+   "joint": [
+    31.0,
+    -51.0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       3.5,
+       -42.5
+      ],
+      [
+       2.3,
+       -42.9
+      ],
+      [
+       2.71,
+       -44.09
+      ],
+      [
+       13.29,
+       -57.91
+      ],
+      [
+       14.56,
+       -59.45
+      ],
+      [
+       15.95,
+       -60.88
+      ],
+      [
+       59.05,
+       -102.12
+      ],
+      [
+       60.14,
+       -102.65
+      ],
+      [
+       60.5,
+       -101.5
+      ],
+      [
+       60.5,
+       -61.5
+      ],
+      [
+       60.2,
+       -59.6
+      ],
+      [
+       59.29,
+       -57.91
+      ],
+      [
+       48.71,
+       -44.09
+      ],
+      [
+       47.3,
+       -42.9
+      ],
+      [
+       45.5,
+       -42.5
+      ]
+     ],
+     "fill": "$cheese",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       47.5,
+       -43.07
+      ],
+      [
+       48.71,
+       -44.09
+      ],
+      [
+       54.0,
+       -51.0
+      ],
+      [
+       59.3,
+       -57.94
+      ],
+      [
+       60.2,
+       -59.6
+      ],
+      [
+       60.5,
+       -61.5
+      ],
+      [
+       60.5,
+       -101.5
+      ],
+      [
+       60.14,
+       -102.65
+      ],
+      [
+       59.68,
+       -102.43
+      ],
+      [
+       47.5,
+       -86.5
+      ]
+     ],
+     "fill": "$cheese.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       40.311,
+       -57.743
+      ],
+      [
+       36.977,
+       -54.409
+      ],
+      [
+       32.263,
+       -54.409
+      ],
+      [
+       28.929,
+       -57.743
+      ],
+      [
+       28.929,
+       -62.457
+      ],
+      [
+       32.263,
+       -65.791
+      ],
+      [
+       36.977,
+       -65.791
+      ],
+      [
+       40.311,
+       -62.457
+      ]
+     ],
+     "fill": "$cheese.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       24.682,
+       -48.38
+      ],
+      [
+       22.42,
+       -46.118
+      ],
+      [
+       19.22,
+       -46.118
+      ],
+      [
+       16.958,
+       -48.38
+      ],
+      [
+       16.958,
+       -51.58
+      ],
+      [
+       19.22,
+       -53.842
+      ],
+      [
+       22.42,
+       -53.842
+      ],
+      [
+       24.682,
+       -51.58
+      ]
+     ],
+     "fill": "$cheese.shade",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": 4,
+   "swaps": {
+    "gone": {
+     "shapes": []
+    }
+   }
+  },
+  {
+   "id": "bar_l",
+   "joint": [
+    12.1,
+    -76.3
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       14.98,
+       -72.7
+      ],
+      [
+       -62.78,
+       -72.7
+      ],
+      [
+       -62.78,
+       -79.9
+      ],
+      [
+       14.98,
+       -79.9
+      ]
+     ],
+     "fill": "$metal",
+     "smooth": false
+    }
+   ],
+   "parent": "body",
+   "z": 2
+  },
+  {
+   "id": "bar_r",
+   "joint": [
+    -20.1,
+    -32.9
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -17.22,
+       -29.3
+      ],
+      [
+       -94.98,
+       -29.3
+      ],
+      [
+       -94.98,
+       -36.5
+      ],
+      [
+       -17.22,
+       -36.5
+      ]
+     ],
+     "fill": "$metal",
+     "smooth": false
+    }
+   ],
+   "parent": "body",
+   "z": 6
+  },
+  {
+   "id": "cross",
+   "joint": [
+    -92.1,
+    -32.9
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -96.707,
+       -32.732
+      ],
+      [
+       -61.075,
+       -80.758
+      ],
+      [
+       -55.293,
+       -76.468
+      ],
+      [
+       -90.925,
+       -28.442
+      ]
+     ],
+     "fill": "$metal",
+     "smooth": false
+    }
+   ],
+   "parent": "bar_r",
+   "z": 7
+  },
+  {
+   "id": "rod",
+   "joint": [
+    -86.0,
+    -58.2
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -88.88,
+       -61.8
+      ],
+      [
+       8.88,
+       -61.8
+      ],
+      [
+       8.88,
+       -54.6
+      ],
+      [
+       -88.88,
+       -54.6
+      ]
+     ],
+     "fill": "$metal",
+     "smooth": false
+    }
+   ],
+   "parent": "body",
+   "z": 8
+  },
+  {
+   "id": "bait",
+   "joint": [
+    31.0,
+    -51.0
+   ],
+   "shapes": [],
+   "parent": "body",
+   "z": 4
+  }
+ ],
+ "units": 2,
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "states": {
+  "set": {
+   "bar_r": 0,
+   "bar_l": 0,
+   "cross": 0,
+   "rod": 0,
+   "cheese": {
+    "swap": "plain"
+   }
+  },
+  "sprung": {
+   "bar_r": 178,
+   "bar_l": 178,
+   "cross": -178,
+   "rod": -178,
+   "cheese": {
+    "swap": "plain"
+   }
+  },
+  "empty": {
+   "bar_r": 0,
+   "bar_l": 0,
+   "cross": 0,
+   "rod": 0,
+   "cheese": {
+    "swap": "gone"
+   }
+  }
+ },
+ "asset": {
+  "style": "simple",
+  "size_cm": {
+   "h": 5.2,
+   "w": 12.0,
+   "d": 5.0
+  },
+  "id": "mouse_trap",
+  "name": "mouse trap",
+  "emoji": "1FAA4",
+  "group": "objects",
+  "subgroup": "household",
+  "tags": [
+   "mouse trap",
+   "mousetrap",
+   "trap",
+   "snap trap",
+   "mouse",
+   "cheese",
+   "bait",
+   "pest"
+  ],
+  "kind": "object",
+  "template": "object_rigid",
+  "drawn": "side",
+  "main": "wood",
+  "tier": 2,
+  "aliases": [
+   "mousetrap",
+   "rat trap",
+   "snap trap"
+  ]
+ },
+ "description": "Simple wooden snap mouse trap with a piece of cheese on the bait plate, seen from its long side: a cut-card board with straight wires and a faceted cheese wedge. States: set (the bar held back by the rod), sprung (the bar snapped over to the bait, the rod thrown off to the left), empty (still set, the cheese gone). Another bait goes on part bait."
+}

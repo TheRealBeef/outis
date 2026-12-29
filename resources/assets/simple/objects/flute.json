@@ -1,0 +1,626 @@
+{
+ "name": "Flute",
+ "kind": "object",
+ "colours": {
+  "silver": "#b8c4d2",
+  "ring": "#848e9b",
+  "key": "#e2e8ef",
+  "gold": "#f2b632",
+  "hole": "#5f4a1c",
+  "line": "#4a525e"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0.0,
+    -44.43
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -93.63,
+       -87.65
+      ],
+      [
+       -92.6,
+       -88.85
+      ],
+      [
+       -91.03,
+       -88.75
+      ],
+      [
+       96.27,
+       -13.08
+      ],
+      [
+       97.47,
+       -12.05
+      ],
+      [
+       97.37,
+       -10.48
+      ],
+      [
+       93.63,
+       -1.2
+      ],
+      [
+       92.6,
+       0.0
+      ],
+      [
+       91.03,
+       -0.1
+      ],
+      [
+       -96.27,
+       -75.77
+      ],
+      [
+       -97.47,
+       -76.8
+      ],
+      [
+       -97.37,
+       -78.37
+      ]
+     ],
+     "fill": "$silver",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -93.91,
+       -81.61
+      ],
+      [
+       93.38,
+       -5.94
+      ],
+      [
+       91.55,
+       -1.4
+      ],
+      [
+       -95.74,
+       -77.07
+      ]
+     ],
+     "fill": "$silver.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -48.21,
+       -70.59
+      ],
+      [
+       -41.72,
+       -67.97
+      ],
+      [
+       -46.36,
+       -56.47
+      ],
+      [
+       -52.85,
+       -59.09
+      ]
+     ],
+     "fill": "$ring",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       81.6,
+       -18.15
+      ],
+      [
+       88.09,
+       -15.52
+      ],
+      [
+       83.44,
+       -4.03
+      ],
+      [
+       76.95,
+       -6.65
+      ]
+     ],
+     "fill": "$ring",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -82.2,
+       -79.9
+      ],
+      [
+       -82.96,
+       -80.56
+      ],
+      [
+       -82.44,
+       -81.43
+      ],
+      [
+       -78.37,
+       -84.85
+      ],
+      [
+       -77.16,
+       -85.44
+      ],
+      [
+       -75.83,
+       -85.26
+      ],
+      [
+       -61.73,
+       -79.56
+      ],
+      [
+       -60.65,
+       -78.77
+      ],
+      [
+       -60.19,
+       -77.51
+      ],
+      [
+       -59.63,
+       -72.21
+      ],
+      [
+       -59.87,
+       -71.23
+      ],
+      [
+       -60.87,
+       -71.28
+      ]
+     ],
+     "fill": "$gold",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -73.42,
+       -82.02
+      ],
+      [
+       -65.71,
+       -78.9
+      ],
+      [
+       -66.68,
+       -76.5
+      ],
+      [
+       -74.39,
+       -79.62
+      ]
+     ],
+     "fill": "$hole",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  },
+  {
+   "id": "piece_1",
+   "joint": [
+    -20.56,
+    -60.28
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -26.03,
+       -65.41
+      ],
+      [
+       -25.26,
+       -66.31
+      ],
+      [
+       -24.08,
+       -66.24
+      ],
+      [
+       -13.88,
+       -62.11
+      ],
+      [
+       -12.98,
+       -61.34
+      ],
+      [
+       -13.05,
+       -60.16
+      ],
+      [
+       -14.56,
+       -56.45
+      ],
+      [
+       -15.33,
+       -55.55
+      ],
+      [
+       -16.51,
+       -55.62
+      ],
+      [
+       -26.71,
+       -59.75
+      ],
+      [
+       -27.61,
+       -60.52
+      ],
+      [
+       -27.54,
+       -61.7
+      ]
+     ],
+     "fill": "$key",
+     "smooth": false
+    }
+   ],
+   "parent": "body",
+   "z": 1
+  },
+  {
+   "id": "piece_2",
+   "joint": [
+    2.16,
+    -51.1
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -3.32,
+       -56.23
+      ],
+      [
+       -2.55,
+       -57.13
+      ],
+      [
+       -1.37,
+       -57.06
+      ],
+      [
+       8.83,
+       -52.94
+      ],
+      [
+       9.73,
+       -52.17
+      ],
+      [
+       9.66,
+       -50.99
+      ],
+      [
+       8.16,
+       -47.27
+      ],
+      [
+       7.39,
+       -46.37
+      ],
+      [
+       6.21,
+       -46.44
+      ],
+      [
+       -3.99,
+       -50.57
+      ],
+      [
+       -4.89,
+       -51.34
+      ],
+      [
+       -4.82,
+       -52.52
+      ]
+     ],
+     "fill": "$key",
+     "smooth": false
+    }
+   ],
+   "parent": "body",
+   "z": 1
+  },
+  {
+   "id": "piece_3",
+   "joint": [
+    24.87,
+    -41.93
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       19.4,
+       -47.05
+      ],
+      [
+       20.17,
+       -47.95
+      ],
+      [
+       21.35,
+       -47.88
+      ],
+      [
+       31.55,
+       -43.76
+      ],
+      [
+       32.45,
+       -42.99
+      ],
+      [
+       32.38,
+       -41.81
+      ],
+      [
+       30.88,
+       -38.1
+      ],
+      [
+       30.11,
+       -37.2
+      ],
+      [
+       28.93,
+       -37.27
+      ],
+      [
+       18.73,
+       -41.39
+      ],
+      [
+       17.83,
+       -42.16
+      ],
+      [
+       17.9,
+       -43.34
+      ]
+     ],
+     "fill": "$key",
+     "smooth": false
+    }
+   ],
+   "parent": "body",
+   "z": 1
+  },
+  {
+   "id": "piece_4",
+   "joint": [
+    47.59,
+    -32.75
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       42.11,
+       -37.87
+      ],
+      [
+       42.88,
+       -38.77
+      ],
+      [
+       44.06,
+       -38.7
+      ],
+      [
+       54.26,
+       -34.58
+      ],
+      [
+       55.16,
+       -33.81
+      ],
+      [
+       55.09,
+       -32.63
+      ],
+      [
+       53.59,
+       -28.92
+      ],
+      [
+       52.82,
+       -28.02
+      ],
+      [
+       51.64,
+       -28.09
+      ],
+      [
+       41.44,
+       -32.21
+      ],
+      [
+       40.54,
+       -32.98
+      ],
+      [
+       40.61,
+       -34.16
+      ]
+     ],
+     "fill": "$key",
+     "smooth": false
+    }
+   ],
+   "parent": "body",
+   "z": 1
+  },
+  {
+   "id": "piece_5",
+   "joint": [
+    70.31,
+    -23.57
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       64.83,
+       -28.7
+      ],
+      [
+       65.6,
+       -29.6
+      ],
+      [
+       66.78,
+       -29.53
+      ],
+      [
+       76.98,
+       -25.4
+      ],
+      [
+       77.88,
+       -24.63
+      ],
+      [
+       77.81,
+       -23.45
+      ],
+      [
+       76.31,
+       -19.74
+      ],
+      [
+       75.54,
+       -18.84
+      ],
+      [
+       74.36,
+       -18.91
+      ],
+      [
+       64.16,
+       -23.04
+      ],
+      [
+       63.26,
+       -23.81
+      ],
+      [
+       63.33,
+       -24.99
+      ]
+     ],
+     "fill": "$key",
+     "smooth": false
+    }
+   ],
+   "parent": "body",
+   "z": 1
+  },
+  {
+   "id": "grip",
+   "joint": [
+    -57.3,
+    -67.58
+   ],
+   "shapes": [],
+   "parent": "body",
+   "z": 2
+  },
+  {
+   "id": "hold",
+   "joint": [
+    3.82,
+    -42.88
+   ],
+   "shapes": [],
+   "parent": "body",
+   "z": 2
+  }
+ ],
+ "units": 2,
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "simple",
+  "size_cm": {
+   "h": 28.9,
+   "w": 63.4,
+   "d": 3.0
+  },
+  "id": "flute",
+  "name": "flute",
+  "emoji": "1FA88",
+  "group": "objects",
+  "subgroup": "musical-instrument",
+  "tags": [
+   "flute",
+   "woodwind",
+   "instrument",
+   "music",
+   "melody",
+   "orchestra",
+   "band",
+   "play",
+   "holdable"
+  ],
+  "kind": "object",
+  "template": "object_rigid",
+  "drawn": "side",
+  "main": "silver",
+  "tier": 2,
+  "aliases": [
+   "concert flute",
+   "transverse flute"
+  ],
+  "wear": {
+   "part": "hand_r",
+   "point": "grip",
+   "fit": "held",
+   "self": "grip"
+  }
+ },
+ "description": "Simple concert flute seen from the side, mouth end at the upper left, foot lower at the right, as it is played: a straight cut-card tube with block keys; silver, a gold lip plate. Part hold = where the second hand lies. Holdable: attach {\"to\": \"<person>\"} puts it in the hand (asset.wear: its drawing-less grip part on the hand_r top, fit held (its real size against the holder's); attach keys given override it: part hand_l, fit, behind ...); front view on a front-facing person. Standalone it keeps its own drawing."
+}

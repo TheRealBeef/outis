@@ -142,13 +142,14 @@ def _photos(albums: Dict[str, str]) -> Dict[str, Dict[str, Any]]:
     img, out = database.GalleryImage, {}
     with database.SessionLocal() as db:
         for pid, album in albums.items():
-            newest = (db.query(img.id, img.vault_path, img.created_at)
+            newest = (db.query(img.id, img.vault_path, img.created_at, img.width, img.height)
                       .filter(img.album_id == album, img.is_active == True, img.vault_path.isnot(None))  # noqa: E712
                       .order_by(img.created_at.desc()).limit(20).all())
             hit = next((r for r in newest if not is_video_name(r.vault_path)), None)
             if hit:
                 at = hit.created_at.replace(tzinfo=timezone.utc) if hit.created_at else None
-                out[pid] = {"text": label_date_short(at, year=True) if at else "", "image": stable_url(hit.id) + "?thumb=1"}
+                out[pid] = {"text": label_date_short(at, year=True) if at else "", "image": stable_url(hit.id) + "?thumb=1",
+                            "width": hit.width, "height": hit.height}
     return out
 
 

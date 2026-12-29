@@ -703,7 +703,7 @@ function _createCard(em) {
 
   const meta = document.createElement('div');
   meta.className = 'memory-item-meta';
-  meta.style.cssText = 'font-size:calc(10px * var(--font-scale));opacity:0.85;margin-top:2px;';
+  meta.style.cssText = 'font-size:calc(10px * var(--font-scale));opacity:max(0.85, var(--dim-min));margin-top:2px;';
   const showFolderChip = !!(_libSearchHadResults && cardFolder);
   const prettyFolder = folderDisplayName(cardFolder);
   const sentChip = isSentFolderEarly ? '<span class="email-sent-chip" title="Sent email">Sent</span>' : '';
@@ -711,7 +711,7 @@ function _createCard(em) {
     ? `<span class="email-folder-chip" title="${_esc(cardFolder)}">${_esc(prettyFolder)}</span>`
     : '';
   const senderPrefix = isSentFolderEarly ? 'to ' : '';
-  meta.innerHTML = `${sentChip}<span class="email-meta-sender" data-email="${_esc(senderAddress || '')}" data-name="${_esc(senderName || '')}"><span style="opacity:0.55">${senderPrefix}</span><span style="color:${color};font-weight:600">${_esc(senderName)}</span></span><span class="email-meta-sep"> · </span><span class="email-meta-date-group"><span class="email-meta-date">${_esc(dateStr)}</span>${folderChip}</span>`;
+  meta.innerHTML = `${sentChip}<span class="email-meta-sender" data-email="${_esc(senderAddress || '')}" data-name="${_esc(senderName || '')}"><span style="opacity:max(0.55, var(--dim-min))">${senderPrefix}</span><span style="color:${color};font-weight:600">${_esc(senderName)}</span></span><span class="email-meta-sep"> · </span><span class="email-meta-date-group"><span class="email-meta-date">${_esc(dateStr)}</span>${folderChip}</span>`;
   content.appendChild(meta);
 
   card.appendChild(content);

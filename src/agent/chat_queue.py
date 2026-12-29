@@ -519,7 +519,7 @@ def set_digest(owner: Any, clock: Any, tz: Optional[str] = None) -> Dict[str, An
 def _chat_unusable(session_id: str) -> str:
     """'' when a queued turn may start there (chat-mode chats included). Archive / Trash reasons hold the item."""
     from core.database import Session as DbSession
-    from src.constants import CHAT_ARCHIVED_REASON, CHAT_TRASHED_REASON, PROJECT_ARCHIVED_REASON
+    from src.constants import CHAT_ARCHIVED_REASON, CHAT_TRASHED_REASON
     db = _db()
     try:
         row = db.query(DbSession).filter(DbSession.id == session_id).first()
@@ -531,9 +531,9 @@ def _chat_unusable(session_id: str) -> str:
         return CHAT_TRASHED_REASON
     try:
         from src.projects import store as _projects
-        info = _projects.project_of_session(session_id, getattr(row, "owner", "") or "")
-        if info is not None and info.get("status") != "active":
-            return PROJECT_ARCHIVED_REASON
+        why = _projects.hold_reason(_projects.project_of_session(session_id, getattr(row, "owner", "") or ""))
+        if why:
+            return why
     except Exception:
         pass
     if getattr(row, "archived", False):
@@ -546,8 +546,9 @@ def _held(why: str) -> bool:
     return bool(why) and why in LIFECYCLE_HOLD_REASONS
 
 
-def chat_live(session_id: str) -> str:
-    """'' when the chat is idle, else what keeps it going (turn, helper, waiting continuation)."""
+def chat_live(session_id: str, *, paused: bool = False) -> str:
+    """'' when the chat is idle, else what keeps it going (turn, helper, waiting continuation). ``paused``: a paused
+    helper counts too (it is not finished, but it holds up no other chat)."""
     from core.database import ChatHelper, ChatWakeup
     try:
         from src.agent import runs as agent_runs
@@ -564,12 +565,6 @@ def chat_live(session_id: str) -> str:
     except Exception:
         pass
     try:
-        from src.sandbox import bg_monitor
-        if bg_monitor.is_following_up(session_id):
-            return "a background job follow-up runs"
-    except Exception:
-        pass
-    try:
         from src.agent import goals
         goal = goals.active(session_id)
         if goal is not None and goal.get("checking"):
@@ -581,6 +576,9 @@ def chat_live(session_id: str) -> str:
         if db.query(ChatHelper.id).filter(ChatHelper.session_id == session_id,
                                           ChatHelper.status.in_(("queued", "running"))).first():
             return "helpers run"
+        if paused and any(not loads_or(p, {}).get("ask_user") for (p,) in db.query(ChatHelper.pause).filter(
+                ChatHelper.session_id == session_id, ChatHelper.status == "paused")):
+            return "a helper is paused"
         from datetime import datetime, timedelta, timezone
         from src.constants import QUEUE_TIME_WAKEUP_GRACE_MINUTES
         horizon = datetime.now(timezone.utc).replace(tzinfo=None) + timedelta(minutes=QUEUE_TIME_WAKEUP_GRACE_MINUTES)
@@ -601,10 +599,7 @@ def turn_running(session_id: str) -> bool:
     """A turn runs or is being started in the chat now."""
     try:
         from src.agent import runs as agent_runs, wakeups
-        if agent_runs.is_busy(session_id) or session_id in wakeups._FIRING:
-            return True
-        from src.sandbox import bg_monitor
-        return bool(bg_monitor.is_following_up(session_id))
+        return bool(agent_runs.is_busy(session_id) or session_id in wakeups._FIRING)
     except Exception:
         return False
 
@@ -625,11 +620,12 @@ def chat_busy(session_id: str) -> bool:
 
 
 def _waiting_helper(session_id: str) -> bool:
+    """A helper waits for the user: an approval card, or paused twice without progress."""
     from core.database import ChatHelper
     db = _db()
     try:
         return db.query(ChatHelper.id).filter(ChatHelper.session_id == session_id,
-                                              ChatHelper.status == "waiting").first() is not None
+                                              ChatHelper.status.in_(("waiting", "paused"))).first() is not None
     finally:
         db.close()
 
@@ -767,6 +763,8 @@ async def stop_runner() -> None:
         except (asyncio.CancelledError, Exception):
             pass
     _RUNNER = None
+    for task in list(_TASKS):
+        task.cancel()
 
 
 def recover() -> List[str]:
@@ -897,7 +895,7 @@ def _ready(row, now: datetime, live_ids: set) -> bool:
         return row.start_at is None or row.start_at <= now
     if row.start_kind == "after_chat" and row.start_session_id:
         target = row.start_session_id
-        if target != row.session_id and chat_live(target):
+        if target != row.session_id and chat_live(target, paused=True):
             return False
         return not any(sid == target for iid, sid in live_ids if iid != row.id)
     return True
@@ -983,7 +981,8 @@ async def tick() -> Optional[str]:
     now = _utcnow()
     running = await asyncio.to_thread(_settle_running, now)
     from core import app_pause
-    if running is None and app_pause.paused():
+    from src.data import maintenance as data_maintenance
+    if running is None and (app_pause.paused() or data_maintenance.active()):
         return None
     if running is None:
         item_id, _pending = await asyncio.to_thread(_pick, now)

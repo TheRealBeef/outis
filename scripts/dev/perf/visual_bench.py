@@ -1,7 +1,6 @@
 """Visual render budgets, pass / fail.
 
-Exit 1 when a budget (``BUDGETS`` x ``--factor``) is exceeded. Guard:
-``tests/gallery/visuals/test_visual_perf_budgets.py`` (slow lane).
+Exit 1 when a budget (``BUDGETS`` x ``--factor``) is exceeded.
 """
 from __future__ import annotations
 

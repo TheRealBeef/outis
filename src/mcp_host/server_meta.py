@@ -253,6 +253,8 @@ def instructions_for_turn(mgr, schemas: Iterable[Any] = (), relevant_tools: Opti
         contract = active_turn_contract()
     except Exception:
         contract = None
+    if contract is not None and contract.mcp is not None:
+        return ""  # part of the chat's catalog text (chat_servers.build_section) or of the connect's answer
     if contract is not None:
         names = contract.executable if contract.selection_mode == "model" else contract.offered
     else:

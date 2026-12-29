@@ -220,11 +220,12 @@ def build(style: str) -> Rig:
     r.state("closed", {"body": {"rotate": 0, "y": 0}, "lid": {"rotate": 0}})
     r.state("open", {"body": {"rotate": 0, "y": 0}, "lid": {"rotate": OPEN}})
     r.state("pour", {"body": {"rotate": POUR, "y": in_px(lift)}, "lid": {"rotate": 0}})
+    r.wear("hand_r", "centre", spot=(P["hx"] - P["hrx"] + P["hg"] / 2 + 1, P["hy"]))
     look = {"rounded": "a chunky toy pot with a fat spout", "simple": "crisp cut-card facets",
             "professional": "clean clipart at real ratios, a slim S spout"}[style]
     r.data["description"] = (f"{style.capitalize()} blue teapot with a cream band and knob, side view, spout right, "
                              f"steam puffing from the spout; states closed, open (lid tipped up) and pour (tilted "
-                             f"spout down); {look}.")
+                             f"spout down); {look}. " + r.wear_text())
     return r
 
 

@@ -9,6 +9,7 @@ import re
 from typing import Dict, Any, Optional
 
 from fastapi import APIRouter, Request, HTTPException, Depends
+from core import private_chats
 from core.error_shape import server_error
 
 from core.models import ChatMessage
@@ -398,6 +399,29 @@ def setup_history_routes(session_manager, upload_handler=None) -> APIRouter:
             entry["metadata"] = meta
         return entry
 
+    def _incognito_history(session_id: str, shape) -> Dict[str, Any]:
+        """Kept in memory only; a turn that ended while nobody watched is read here."""
+        from src.chat.request import _incognito_messages
+        try:
+            session = session_manager.get_session(session_id)
+        except KeyError:
+            raise HTTPException(404, f"Session '{session_id}' not found")
+        with SessionLocal() as db:  # only a chat that had messages before it was private
+            saved = [_db_history_entry(m) for m in db.query(DbChatMessage).filter(
+                DbChatMessage.session_id == session_id).order_by(DbChatMessage.timestamp).all()]
+        saved_rows = [r for r in saved if not (r.get("metadata") or {}).get("hidden")]
+        rows = list(saved_rows)
+        rows += [{"role": m.get("role", ""),
+                  "content": strip_tui_local_context(_history_display_content(m.get("content", ""))),
+                  **({"metadata": _display_metadata(m["metadata"])} if m.get("metadata") else {})}
+                 for m in _incognito_messages(session_id) if not (m.get("metadata") or {}).get("hidden")]
+        if not private_chats.is_temp(session_id):  # one that stays in the list
+            rows.insert(len(saved_rows), {"role": "assistant", "content": private_chats.KEPT_NOTE,
+                                          "metadata": {"source": "slash"}})
+        return {"history": shape(rows), "model": session.model, "endpoint_url": session.endpoint_url,
+                "endpoint_id": getattr(session, "endpoint_id", None), "name": session.name, "offset": 0,
+                "incognito": True, "limit": len(rows), "total": len(rows), "has_more_before": False, "has_more_after": False}
+
     @router.get("/api/history/{session_id}")
     @off_loop
     async def get_session_history(
@@ -416,6 +440,8 @@ def setup_history_routes(session_manager, upload_handler=None) -> APIRouter:
                 return rows
             from src.models.thinking_normalize import split_entry
             return [split_entry(row) for row in rows]
+        if private_chats.has(session_id):
+            return _incognito_history(session_id, _shape)
         if limit is not None:
             page_limit = max(1, min(int(limit), 100))
             with SessionLocal() as db:
@@ -540,9 +566,8 @@ def setup_history_routes(session_manager, upload_handler=None) -> APIRouter:
                                             if 0 < keep_count <= len(all_db_messages) else None)
                         rewind_rows = chat_rewind.copies(all_db_messages[keep_count:])
                     if signal:
-                        sess_row = db.query(DbSession.model, DbSession.name).filter(
-                            DbSession.id == session_id).first()
-                        if sess_row and (sess_row[1] or "").strip() in ("Nobody", "Incognito"):
+                        sess_row = db.query(DbSession.model).filter(DbSession.id == session_id).first()
+                        if private_chats.has(session_id):
                             signal = None
                         else:
                             signal_model = _truncate_signal_model(all_db_messages, keep_count)
@@ -646,7 +671,7 @@ def setup_history_routes(session_manager, upload_handler=None) -> APIRouter:
                 if msg_ids:
                     deleted = 0
                     removed_rows = []
-                    for mid in msg_ids:
+                    for mid in dict.fromkeys(msg_ids):
                         db_msg = db.query(DbChatMessage).filter(
                             DbChatMessage.id == mid,
                             DbChatMessage.session_id == session_id,
@@ -656,6 +681,7 @@ def setup_history_routes(session_manager, upload_handler=None) -> APIRouter:
                             db.delete(db_msg)
                             deleted += 1
                     held_rows = message_undo.snapshot(removed_rows)
+                    message_undo.removing(db, session_id, removed_rows)
 
                     def _get_db_id(m):
                         meta = m.metadata if isinstance(m, ChatMessage) else (m.get('metadata') if isinstance(m, dict) else None)
@@ -667,6 +693,8 @@ def setup_history_routes(session_manager, upload_handler=None) -> APIRouter:
                         DbChatMessage.session_id == session_id
                     ).order_by(DbChatMessage.timestamp).all()
 
+                    message_undo.removing(db, session_id, [db_messages[i] for i in indices
+                                                           if 0 <= i < len(db_messages)])
                     deleted = 0
                     for idx in indices:
                         if 0 <= idx < len(db_messages):
@@ -713,9 +741,9 @@ def setup_history_routes(session_manager, upload_handler=None) -> APIRouter:
             try:
                 existing = {r.id for r in db.query(DbChatMessage.id).filter(
                     DbChatMessage.id.in_([row["id"] for row in rows])).all()}
-                for row in rows:
-                    if row["id"] not in existing:
-                        db.add(DbChatMessage(**row))
+                back = [DbChatMessage(**row) for row in rows if row["id"] not in existing]
+                db.add_all(back)
+                message_undo.restoring(db, session_id, back)
                 db.commit()
             except Exception:
                 db.rollback()
@@ -969,6 +997,8 @@ def setup_history_routes(session_manager, upload_handler=None) -> APIRouter:
     async def fork_session(request: Request, session_id: str):
         """New session with messages copied up to keep_count."""
         verify_session_owner(request, session_id)
+        if private_chats.has(session_id):
+            raise HTTPException(400, private_chats.NO_COPY)
         body = await json_object(request)
         try:
             keep_count = body.get("keep_count", 0)
@@ -1004,6 +1034,8 @@ def setup_history_routes(session_manager, upload_handler=None) -> APIRouter:
                     chat_branch.link_summary_message(new_session, meta)
             from src.trust import chat_grants
             chat_grants.inherit(session_id, new_id, msgs_to_copy)
+            from src.mcp_host import chat_servers
+            chat_servers.inherit(session_id, new_id)
             try:
                 from src.automations.event_bus import fire_event
                 fire_event("session_created", getattr(source, 'owner', None))

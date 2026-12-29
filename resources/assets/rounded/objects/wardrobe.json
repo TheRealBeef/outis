@@ -1,0 +1,144 @@
+{
+ "name": "Wardrobe",
+ "kind": "object",
+ "colours": {
+  "wood": "#d9a066",
+  "metal": "#b8c2cc",
+  "plinth": "#5a4636",
+  "line": "#3a2c22"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0.0,
+    0.0
+   ],
+   "shapes": [
+    {
+     "shape": "rect",
+     "x": -73.0,
+     "y": -11,
+     "w": 146.0,
+     "h": 11,
+     "r": 3.0,
+     "fill": "$plinth"
+    },
+    {
+     "shape": "rect",
+     "x": -77.0,
+     "y": -275,
+     "w": 154,
+     "h": 264,
+     "r": 14.0,
+     "fill": "$wood.shade"
+    },
+    {
+     "shape": "rect",
+     "x": -71.0,
+     "y": -269,
+     "w": 68.0,
+     "h": 200,
+     "r": 10.88,
+     "fill": "$wood"
+    },
+    {
+     "shape": "rect",
+     "x": -17.0,
+     "y": -179.0,
+     "w": 8,
+     "h": 36,
+     "r": 1.28,
+     "fill": "$metal"
+    },
+    {
+     "shape": "rect",
+     "x": 3.0,
+     "y": -269,
+     "w": 68.0,
+     "h": 200,
+     "r": 10.88,
+     "fill": "$wood"
+    },
+    {
+     "shape": "rect",
+     "x": 9.0,
+     "y": -179.0,
+     "w": 8,
+     "h": 36,
+     "r": 1.28,
+     "fill": "$metal"
+    },
+    {
+     "shape": "rect",
+     "x": -71.0,
+     "y": -63,
+     "w": 142,
+     "h": 46,
+     "r": 7.36,
+     "fill": "$wood"
+    },
+    {
+     "shape": "rect",
+     "x": -18,
+     "y": -44.0,
+     "w": 36,
+     "h": 8,
+     "r": 1.28,
+     "fill": "$metal"
+    },
+    {
+     "shape": "rect",
+     "x": -82.0,
+     "y": -290,
+     "w": 164,
+     "h": 15,
+     "r": 2.4,
+     "fill": "$wood"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  }
+ ],
+ "units": 2,
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "rounded",
+  "id": "wardrobe",
+  "name": "wardrobe",
+  "group": "objects",
+  "subgroup": "household",
+  "tags": [
+   "wardrobe",
+   "closet",
+   "clothes cupboard",
+   "armoire",
+   "bedroom",
+   "furniture",
+   "fixture"
+  ],
+  "kind": "object",
+  "template": "object_rigid",
+  "size_cm": {
+   "h": 200,
+   "w": 110,
+   "d": 60
+  },
+  "drawn": "front",
+  "main": "wood",
+  "tier": 2,
+  "aliases": [
+   "closet",
+   "armoire",
+   "clothes cupboard"
+  ]
+ },
+ "views": {
+  "front": {}
+ },
+ "description": "Rounded wooden wardrobe seen front-on: two tall doors with steel handles by the middle, a long drawer under them, a cornice and a dark plinth. Room fixture: floor_back_* slots."
+}

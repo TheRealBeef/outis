@@ -631,7 +631,7 @@ private fun plainFieldColors() = TextFieldDefaults.colors(
     unfocusedContainerColor = MaterialTheme.colorScheme.background,
 )
 
-/** Inserts markdown markers the server renders (`_md_to_email_html`, src/mail/routes.py:1813). */
+/** Inserts markdown markers the server renders (`_md_to_email_html`, src/mail/routes/). */
 @Composable
 private fun MarkdownToolbar(s: ComposeState) {
     fun wrap(mark: String) {

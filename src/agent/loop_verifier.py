@@ -1,7 +1,10 @@
 """Agent loop completion verifier and empty/thin final reply fallbacks."""
 
 import logging
+from typing import Sequence
+
 from core.sse import format_sse
+from src.constants import UNKNOWN_TOOL_NO_ANSWER
 from src.models import time_ledger as _time_ledger
 from src.models.text_helpers import strip_closed_think_blocks
 from src.settings.read import setting
@@ -106,8 +109,9 @@ def _empty_response_fallback(
     full_response: str,
     round_reasoning: str,
     tool_events: list,
+    unoffered: Sequence[str] = (),
 ) -> tuple:
-    """End-of-loop empty-response guard.
+    """End-of-loop empty-response guard; ``unoffered`` = names called that the turn has no tool for.
     Returns (final_response, chunk): chunk = SSE string or None.
     """
     if _visible_response_text(full_response):
@@ -157,6 +161,8 @@ def _empty_response_fallback(
     if _visible_response_text(round_reasoning):
         return round_reasoning, None
     _error_msg = "The model returned an empty response. Please try again or switch to a different model."
+    if unoffered:
+        _error_msg = f"{UNKNOWN_TOOL_NO_ANSWER} ({', '.join(str(n)[:80] for n in list(unoffered)[:5])})."
     return _error_msg, format_sse({"delta": _error_msg})
 
 

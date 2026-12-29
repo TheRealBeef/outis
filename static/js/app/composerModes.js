@@ -8,6 +8,7 @@ import sessionModule from '../chat/sessions.js';
 import * as researchPanelModule from '../research/panel.js?v=20261027b9';
 import { getTools } from '../ui/boot/appConfig.js';
 import { icon } from '../ui/widgets/icons.js';
+import chatType from '../agent/chatType.js';
 import { el } from './env.js';
 
 
@@ -27,38 +28,8 @@ function _startFreshChat() {
   }
   if (documentModule && documentModule.closePanel) documentModule.closePanel();
   if (researchPanelModule && researchPanelModule.isOpen()) researchPanelModule.closePanel();
-  const _overflowRes = el('overflow-research-btn');
-  if (_overflowRes) _overflowRes.classList.remove('active');
   if (typeof updatePlusDot === 'function') updatePlusDot();
   if (presetsModule && presetsModule.deactivateOverrides) presetsModule.deactivateOverrides({ save: true });
-}
-
-/** Sync Research indicator button + overflow active state. */
-function _syncResearchIndicator(active) {
-  const btn = el('research-toggle-btn');
-  const overflow = el('overflow-research-btn');
-  const chk = el('research-toggle');
-  if (btn) {
-    btn.style.display = active ? '' : 'none';
-    btn.classList.toggle('active', active);
-  }
-  if (overflow) {
-    overflow.classList.toggle('active', active);
-    overflow.style.display = active ? 'none' : '';
-  }
-  if (chk) chk.checked = active;
-  const bashChk = el('bash-toggle');
-  const bashBtn = el('bash-toggle-btn');
-  if (active) {
-    if (bashChk && bashChk.checked) {
-      bashChk.checked = false;
-      if (bashBtn) bashBtn.classList.remove('active');
-      saveToolPref('bash', (loadToggleState().mode || 'chat'), false);
-    }
-  }
-  const s = loadToggleState(); s.research = active; saveToggleState(s);
-  updatePlusDot();
-  document.dispatchEvent(new CustomEvent('overflow-state-change'));
 }
 
 /** Sync Group Chat indicator button + overflow. */
@@ -78,7 +49,6 @@ function _syncGroupIndicator(active) {
   const _mpw = el('model-picker-wrap');
   if (_mpw) _mpw.style.display = active ? 'none' : '';
   if (active) {
-    _syncResearchIndicator(false);
     const _webChk = el('web-toggle');
     if (_webChk && _webChk.checked) {
       _webChk.checked = false;
@@ -201,7 +171,7 @@ async function _pullWebTogglePref() {
     const btn = el('web-toggle-btn');
     if (chk) chk.checked = on;
     if (btn) { btn.classList.toggle('active', on); btn.setAttribute('aria-pressed', String(on)); }
-    if (!on && el('research-toggle')?.checked) _syncResearchIndicator(false);
+    window.personaChooser?.syncChip?.();
   } catch (_) { /* keep the local state */ }
 }
 let _webPrefWired = false;
@@ -223,104 +193,6 @@ function showToolToggleToast(stateKey, active) {
   uiModule.showToast(`${label} ${active ? 'on' : 'off'}`, 1800);
 }
 
-const PLAN_STATES = ['auto', 'plan', 'autoplan', 'goal'];
-const PLAN_NEXT = { auto: 'plan', plan: 'autoplan', autoplan: 'goal', goal: 'auto' };
-const PLAN_STATE_TEXT = {
-  auto: 'Plan: agent decides when to plan; you approve its plan',
-  plan: 'Plan first: the next message looks things up, proposes a plan and stops',
-  autoplan: 'Automatic planning: every message is planned first; auto-review approves the plan and it runs on by itself',
-  goal: 'Goal: your next message is the goal; the chat keeps working turn after turn until it is met',
-};
-const PLAN_STATE_TOAST = { auto: 'Plan: only when the agent needs one', plan: 'Plan first, then wait for you', autoplan: 'Plan every message, then run on', goal: 'Goal: the next message sets it' };
-const PLAN_STATE_LABEL = { auto: 'Plan', plan: 'Plan', autoplan: 'Plan', goal: 'Goal' };
-const PLAN_STATES_KEEP = 200;
-let _planSid = null;
-
-function _currentSid() {
-  try { return window.sessionModule?.getCurrentSessionId?.() || ''; } catch (_) { return ''; }
-}
-
-function _planKey(sid) { return String(sid || ''); }
-
-function loadPlanState(sid = _currentSid()) {
-  const by = loadToggleState().plan_states || {};
-  const v = by[_planKey(sid)];
-  return PLAN_STATES.includes(v) ? v : 'auto';
-}
-
-function _storePlanState(sid, state) {
-  const st = loadToggleState();
-  const by = { ...(st.plan_states || {}) };
-  delete by[_planKey(sid)];
-  by[_planKey(sid)] = state;
-  const keys = Object.keys(by);
-  keys.slice(0, Math.max(0, keys.length - PLAN_STATES_KEEP)).forEach(k => { if (k) delete by[k]; });
-  st.plan_states = by;
-  delete st.plan_mode;
-  saveToggleState(st);
-}
-
-function nextPlanState(state) { return PLAN_NEXT[state] || 'plan'; }
-
-function syncPlanToggle(state) {
-  state = PLAN_STATES.includes(state) ? state : 'auto';
-  const chk = el('plan-toggle');
-  if (chk) chk.checked = state === 'plan';
-  document.body.classList.toggle('plan-mode-active', state === 'plan');
-  document.body.classList.toggle('plan-auto-active', state === 'autoplan');
-  document.body.classList.toggle('plan-goal-active', state === 'goal');
-  document.body.dataset.planState = state;
-}
-
-function _savePlanStateOnServer(sid, state) {
-  if (!sid) return;
-  fetch('/api/plans/state', {
-    method: 'PUT', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ session_id: sid, state }),
-  }).catch(() => { /* the next send carries it */ });
-}
-
-function setPlanState(state, options = {}) {
-  state = PLAN_STATES.includes(state) ? state : 'auto';
-  const sid = options.sid !== undefined ? options.sid : _currentSid();
-  _storePlanState(sid, state);
-  _planSid = _planKey(sid);
-  syncPlanToggle(state);
-  if (!options.local) _savePlanStateOnServer(_planKey(sid), state);
-  if (state === 'plan') {
-    const resChk = el('research-toggle');
-    if (resChk && resChk.checked) _syncResearchIndicator(false);
-  }
-  if (!options.silent && uiModule?.showToast) uiModule.showToast(PLAN_STATE_TOAST[state], 1600);
-}
-
-/** The chat's state; a chat with none takes the new-chat state it was started with. */
-function planStateForChat(sid, options = {}) {
-  const key = _planKey(sid);
-  const by = loadToggleState().plan_states || {};
-  if (key && !(key in by) && (_planSid === '' || _planSid === null) && PLAN_STATES.includes(by[''])) {
-    _storePlanState(key, by['']);
-    const st = loadToggleState();
-    delete st.plan_states[''];
-    saveToggleState(st);
-  }
-  _planSid = key;
-  const state = loadPlanState(key);
-  syncPlanToggle(state);
-  if (key && options.fetch) {
-    // The server's state wins (set on another device, or reset by an approval).
-    fetch('/api/plans/state?session_id=' + encodeURIComponent(key), { credentials: 'same-origin' })
-      .then(r => (r.ok ? r.json() : null))
-      .then((d) => {
-        if (!d || !PLAN_STATES.includes(d.state) || _planSid !== key || d.state === loadPlanState(key)) return;
-        _storePlanState(key, d.state);
-        syncPlanToggle(d.state);
-      })
-      .catch(() => {});
-  }
-  return state;
-}
-
 function applyModeToToggles(mode) {
   MODE_TOOLS.forEach(({ btnId, checkboxId, stateKey }) => {
     const btn = el(btnId);
@@ -334,6 +206,7 @@ function applyModeToToggles(mode) {
     btn.classList.toggle('active', on);
     if (checkboxId) { const chk = el(checkboxId); if (chk) chk.checked = on; }
   });
+  window.personaChooser?.syncChip?.();
 }
 
 const SPLASH_COUNT_KEY = 'outis-tool-splash-counts';
@@ -342,7 +215,6 @@ const _toolSplashes = {
   web: { role: 'Web Search', text: 'Searches the web for relevant information to include in the response. Results are fetched and summarized before the AI answers.' },
   bash: { role: 'Shell access', text: 'Gives the AI access to a sandboxed shell for running commands, installing packages, and executing scripts. Use with caution.' },
   builder: { role: 'Tool Builder', text: 'Create custom mini-apps and tools the AI can use. Describe what you need and the AI will build a tool you can reuse across conversations.' },
-  research: { role: 'Research', text: 'Multi-round web search with source analysis. Takes longer but produces comprehensive, well-sourced answers. Your next message will start a research run.' },
 };
 function _showToolSplash(key) {
   const splash = _toolSplashes[key];
@@ -359,7 +231,7 @@ function _showToolSplash(key) {
   if (!chatBox) return;
   const div = document.createElement('div');
   div.className = 'msg msg-ai tool-splash';
-  div.innerHTML = '<div class="role">' + splash.role + '</div><div class="body" style="opacity:0.7;font-size:0.92em">' + splash.text + '</div>';
+  div.innerHTML = '<div class="role">' + splash.role + '</div><div class="body" style="opacity:max(0.7, var(--dim-min));font-size:0.92em">' + splash.text + '</div>';
   chatBox.appendChild(div);
   if (uiModule) uiModule.scrollHistory();
 }
@@ -376,7 +248,7 @@ function updatePlusDot() {
 }
 
 export {
-  _startFreshChat, _syncResearchIndicator, _syncGroupIndicator, loadToggleState, saveToggleState,
+  _startFreshChat, _syncGroupIndicator, loadToggleState, saveToggleState,
   loadToolPref, saveToolPref, applyModeToToggles, _showToolSplash, updatePlusDot,
 };
 
@@ -400,31 +272,16 @@ export function wireModeToggles() {
     setMode(currentMode);
   })();
 
-  (function initPlanToggle() {
-    syncPlanToggle(planStateForChat(_currentSid(), { fetch: true }));
-    window.__outisPlanStates = PLAN_STATES;
-    window.__outisPlanStateText = PLAN_STATE_TEXT;
-    window.__outisPlanStateLabel = PLAN_STATE_LABEL;
-    window.__outisNextPlanState = nextPlanState;
-    window.__outisGetPlanState = () => loadPlanState(_planSid === null ? _currentSid() : _planSid);
-    window.__outisSetPlanState = (state, opts = {}) => setPlanState(state, { silent: true, ...opts });
-    window.__outisPlanStateForChat = planStateForChat;
-    const cycle = () => {
-      const next = nextPlanState(window.__outisGetPlanState());
-      setPlanState(next);
-      if (next !== 'auto') { try { window.__outisSetChatMode?.('agent'); } catch (_) {} }
-    };
-    window.__outisCyclePlanState = cycle;
+  (function initChatTypeKeys() {
     const msgInput = el('message');
-    if (msgInput && !msgInput._outisPlanTabToggle) {
-      msgInput._outisPlanTabToggle = true;
+    if (msgInput && !msgInput._outisTypeKeys) {
+      msgInput._outisTypeKeys = true;
       msgInput.addEventListener('keydown', (e) => {
         if (e.key !== 'Tab' || e.altKey || e.ctrlKey || e.metaKey || e.isComposing) return;
         if (e.shiftKey) {
           e.preventDefault();
           e.stopPropagation();
-          if (window.personaChooser?.current?.()?.plan_locked) return;
-          cycle();
+          chatType.step();
           return;
         }
         const pane = window.appFocus?.current?.();
@@ -437,8 +294,8 @@ export function wireModeToggles() {
       });
     }
     const chatBar = document.querySelector('.chat-input-bar');
-    if (chatBar && !chatBar._outisPlanSwipeToggle) {
-      chatBar._outisPlanSwipeToggle = true;
+    if (chatBar && !chatBar._outisTypeSwipe) {
+      chatBar._outisTypeSwipe = true;
       let touchStartX = 0;
       let touchStartY = 0;
       let touchStartAt = 0;
@@ -458,8 +315,7 @@ export function wireModeToggles() {
         const dt = Date.now() - touchStartAt;
         touchStartAt = 0;
         if (dt > 700 || Math.abs(dx) < 56 || Math.abs(dy) > 28 || Math.abs(dx) < Math.abs(dy) * 2) return;
-        if (window.personaChooser?.current?.()?.plan_locked) return;
-        cycle();
+        chatType.step(dx > 0);
       }, { passive: true });
     }
   })();
@@ -483,14 +339,9 @@ export function wireModeToggles() {
       btn.classList.toggle('active', chk.checked);
       btn.setAttribute('aria-pressed', String(chk.checked));
       saveToolPref(stateKey, curMode, chk.checked);
+      window.personaChooser?.syncChip?.();
       showToolToggleToast(stateKey, chk.checked);
       if (chk.checked) _showToolSplash(stateKey);
-      if (stateKey === 'web' && !chk.checked) {
-        const resChk = el('research-toggle');
-        if (resChk && resChk.checked) {
-          _syncResearchIndicator(false);
-        }
-      }
     });
   }
   setupToggle('web-toggle-btn', 'web-toggle', 'web');

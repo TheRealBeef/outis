@@ -4,7 +4,7 @@ import uiModule from '../../ui/widgets/ui.js?v=20261027b9';
 import { cowSvg } from '../../ui/theme/branding.js';
 import markdownModule from '../../ui/widgets/markdown.js';
 import { diffRowsHtml, unifiedRows } from '../../ui/widgets/lineDiff.js';
-import { isLeadAnswer, leadAnswersHtml } from '../../projects/answerBubble.js';
+import { hasAnswers, answersHtml } from '../../projects/answerBubble.js';
 import { icon as svgIcon, CONCEPT } from '../../ui/widgets/icons.js';
 import { safeUrl, WEB, WEB_RESOLVED } from '../../ui/widgets/safeUrl.js';
 import { CALENDAR_ICON, CHAT_ABOUT_ICON, EMAIL_ICON, REPORT_ICON, SEARCH_ICON } from './shared.js';
@@ -483,6 +483,8 @@ const _INJECTED_ICON = svgIcon('eye', { size: 12 });
 
 const _CONT_ICON = svgIcon('refresh-cw', { size: 12 });
 const _CONT_ORIGIN = { plan: 'with the approved plan', helper: 'after a helper finished', goal: 'toward the goal' };
+// the user set these going
+const _BY_YOU = { guided: 'Started by you', question: 'Started by you' };
 export function buildContinuationLine(cont) {
   const line = document.createElement('div');
   line.className = 'continuation-line';
@@ -494,7 +496,7 @@ export function buildContinuationLine(cont) {
   text.className = 'continuation-line-text';
   const origin = _CONT_ORIGIN[cont?.origin] || (cont?.trigger ? String(cont.trigger) : 'by itself');
   const k = Number(cont?.loop_k) || 0, n = Number(cont?.loop_n) || 0;
-  text.textContent = `Continued ${origin}${k && n ? ` · ${k} of ${n}` : ''}`;
+  text.textContent = _BY_YOU[cont?.origin] || `Continued ${origin}${k && n ? ` · ${k} of ${n}` : ''}`;
   line.append(icon, text);
   const note = String(cont?.note || '').trim();
   if (note && cont?.origin === 'agent') {
@@ -523,7 +525,7 @@ export function buildSteerBubble(item) {
   role.appendChild(pill);
   const body = document.createElement('div');
   body.className = 'body';
-  body.innerHTML = isLeadAnswer(item?.meta) ? leadAnswersHtml(item.meta)
+  body.innerHTML = hasAnswers(item?.meta) ? answersHtml(item.meta)
     : markdownModule.processWithThinking(markdownModule.squashOutsideCode(text));
   wrap.appendChild(role);
   wrap.appendChild(body);
@@ -859,14 +861,23 @@ export function buildStoppedIndicator(wrap, metadata) {
   const stoppedIndicator = document.createElement('div');
   stoppedIndicator.className = 'stopped-indicator';
   const stoppedLabel = document.createElement('span');
-  stoppedLabel.textContent = metadata.cancelled
+  const cut = metadata.stopped_by === 'restart';
+  stoppedLabel.textContent = cut ? 'Outis restarted; this answer was cut' : metadata.cancelled
     ? 'You stopped this reply'
     : 'Reply interrupted';
   stoppedIndicator.appendChild(stoppedLabel);
   if (Array.isArray(metadata.tool_events) && metadata.tool_events.length) {
     wrap.dataset.stoppedToolTurn = '1';
   }
-  if (!metadata.cancelled && !metadata.resumed) {
+  if (cut) {
+    const again = document.createElement('button');
+    again.className = 'continue-btn resume-btn';
+    again.innerHTML = '<span class="resume-btn-label">Regenerate</span>';
+    again.title = 'Answer your message again';
+    again.addEventListener('click', () => window.chatModule?.regenerateFrom?.(stoppedIndicator.closest('.msg')));
+    stoppedIndicator.appendChild(again);
+  }
+  if (!metadata.cancelled && !metadata.resumed && !(cut && !wrap.dataset.raw && !metadata.tool_events?.length)) {
     const continueBtn = document.createElement('button');
     continueBtn.className = 'continue-btn resume-btn';
     continueBtn.title = 'Resume response';

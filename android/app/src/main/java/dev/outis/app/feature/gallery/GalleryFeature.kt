@@ -106,7 +106,7 @@ import kotlinx.coroutines.withContext
 /**
  * Gallery (src/gallery/routes/; web static/js/gallery/index.js). Tabs as the web: Albums (first), All images,
  * Create, AI tagging; the web's Edit tab is the native photo editor, opened from a photo.
- * `ctx.arg` = a gallery image id, opened in the viewer.
+ * `ctx.arg` = a gallery image id, opened in the viewer, or "album:<id>".
  */
 val galleryFeature = FeatureEntry(
     key = "gallery",
@@ -187,6 +187,7 @@ private fun GalleryRoot(ctx: FeatureContext, studio: Boolean) {
 
     LaunchedEffect(Unit) {
         ctx.arg?.takeIf { it.isNotBlank() && !studio }?.let { id ->
+            if (id.startsWith("album:")) { st.query = GalleryQuery(album = id.removePrefix("album:")); tab = GTab.Photos; return@let }
             attempt { api.get(id) }.onSuccess { push(GOverlay.Viewer(listOf(it), 0)) }
                 .onFailure { snack.toast(scope, it.userText()) }
         }

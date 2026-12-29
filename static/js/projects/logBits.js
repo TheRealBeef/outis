@@ -6,6 +6,7 @@ import { errorText } from '../ui/widgets/panelStates.js';
 import { openContextMenu } from '../ui/widgets/contextMenu.js';
 import { fmtDate } from '../ui/widgets/fmtTime.js';
 import { upgradeDateFields } from '../ui/widgets/dateField.js';
+import { picHtml } from '../ui/widgets/picPreview.js';
 
 const LOOKS = { progress: 'Progress', decision: 'Decision', failed: "Didn't work", tried: 'Tried', idea: 'Idea', photo: 'Photos', note: 'Note' };
 const KINDS = [['', 'Note'], ['Progress', 'Progress'], ['Decision', 'Decision'], ['Problem', "Didn't work"], ['Tried', 'Tried'], ['Idea', 'Idea']];
@@ -25,6 +26,7 @@ export const lookWord = (e) => (e.look === 'note' && e.kind) || LOOKS[e.look] ||
 export const legendHtml = () => `<span class="log-legend">${Object.entries(LOOKS).map(([k, l]) => `<span>${mark(k)}${l}</span>`).join('')}</span>`;
 export const fail = (e, text = 'That did not go through') => uiModule.showError(errorText(e, text));
 export const send = (method, path, body) => apiJson(`/api/projects${path}`, { method, ...(body ? { body } : {}) });
+export const photoHtml = (p, words = p.title || '') => picHtml(p, { max: [120, 80], cls: 'project-card-pic', alt: p.title || '', title: words });
 export const small = (name) => icon(name, { size: 12 });
 export const btn = (act, label, { ic = '', primary = false, attrs = '', title = '' } = {}) => `<button type="button" class="${primary ? 'btn btn-primary btn-sm' : 'memory-toolbar-btn'}" data-pg="${act}" ${attrs}${title ? ` title="${esc(title)}"` : ''}>${ic ? small(ic) : ''}<span>${esc(label)}</span></button>`;
 export const moreBtn = (act, attrs, title) => `<button type="button" class="todo-icon-btn" data-pg="${act}" ${attrs} title="${esc(title)}" aria-label="Actions">${icon('ellipsis', { size: 13 })}</button>`;
@@ -107,4 +109,4 @@ export function entryMenu(el, pid, e, { projects, onDone, open, openChat }) {
 
 /** One entry as a row: mark, words, `where` (HTML) + kind + day, `tail` (buttons). */
 export const rowHtml = (e, { where = '', tail = '' } = {}) => `<div class="log-row">${mark(e.look)}<div class="log-row-text"><span>${esc(e.text)}</span>
-  <span class="project-muted">${[where, esc(lookWord(e)), esc(day(e.day))].filter(Boolean).join(' · ')}</span>${e.photos?.length ? `<span class="log-photos">${e.photos.map(p => `<img class="project-card-pic" src="${esc(p.url)}" alt="${esc(p.title || '')}" loading="lazy">`).join('')}</span>` : ''}</div>${tail}</div>`;
+  <span class="project-muted">${[where, esc(lookWord(e)), esc(day(e.day))].filter(Boolean).join(' · ')}</span>${e.photos?.length ? `<span class="log-photos">${e.photos.map(p => photoHtml(p)).join('')}</span>` : ''}</div>${tail}</div>`;

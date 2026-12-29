@@ -260,13 +260,12 @@ async function _resolveCurrentSessionId({ adopt = false } = {}) {
   }
   if (!adopt) return targetId;
   try {
-    window.__outisComposerUserEdited = true;
     if (sm && sm.selectSession) {
-      await sm.selectSession(targetId, { showLoading: false });
+      await sm.selectSession(targetId, { showLoading: false, keepText: true });
     } else if (sm && sm.setCurrentSessionId) {
       sm.setCurrentSessionId(targetId);
     } else if (sessionModule && sessionModule.selectSession) {
-      await sessionModule.selectSession(targetId, { showLoading: false });
+      await sessionModule.selectSession(targetId, { showLoading: false, keepText: true });
     }
   } catch (_) {}
   return (sm && sm.getCurrentSessionId && sm.getCurrentSessionId()) || targetId;

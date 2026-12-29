@@ -7,6 +7,7 @@ import logging
 import re
 from core.jsonutil import loads_or
 from core.sse import format_sse
+from src.agent import helper_guard
 from src.agent.draft_cards import cards as _draft_cards
 from src.agent.loop_artifacts import (
     _record_successful_workspace_mutation, _redundant_read_should_block, _workspace_inspection_tool_block,
@@ -31,6 +32,7 @@ from src.agent.loop_summaries import (
     _memory_list_summary_from_tool_output,
 )
 from src.agent.loop_tool_surface import _contract_mutation_signature, _tool_rejection_reason
+from src.agent.loop_turn_approval import note_approved_call
 from src.agent.loop_turn_state import BREAK
 from src.agent.loop_turn_tools_after import tool_result_events, tool_result_followups, tool_terminal_shortcuts
 from src.agent.loop_web import (
@@ -50,11 +52,32 @@ logger = logging.getLogger("src.agent.loop")
 # plan-first never counts or holds these (bookkeeping, questions, cards)
 from src.constants import PLAN_TOOLS as _PLAN_TOOLS  # noqa: E402
 _PF_NEVER_HELD = frozenset({"propose_plan", "ask_user", "request_tools", "schedule_wakeup", "update_goal",
-                            "lead_workers"}) | _PLAN_TOOLS
+                            "ask_main"}) | _PLAN_TOOLS
+
+
+async def _suggest_type(st) -> str:
+    """A plan or a research run called in a chat the user keeps on another type: offered to them with a button."""
+    to = {"propose_plan": "plan", "trigger_research": "research"}.get(st.block.tool_type)
+    if not to:
+        return ""
+    from src.plans import chat_type
+    from src.tools.utils import tool_args
+    try:
+        args = tool_args(st.block.content)
+    except ValueError:
+        args = {}
+    text = str((args.get("goal") or args.get("title") if to == "plan" else args.get("topic") or args.get("query")) or "")
+    event = await asyncio.to_thread(chat_type.suggest, st.session_id, st.owner, to, text)
+    if not event:
+        return ""
+    st.result["chat_type"] = event
+    return "The user was offered the other type with a button."
 
 
 async def run_tool_blocks(st):
     """Run each tool block of the round."""
+    if st.keeper is not None and st.tool_blocks:
+        await st.keeper.calls(st)
     for st.i, st.block in enumerate(st.tool_blocks):
         async with contextlib.aclosing(tool_prepare_call(st)) as _phase:
             async for _frame in _phase:
@@ -64,6 +87,10 @@ async def run_tool_blocks(st):
         async with contextlib.aclosing(tool_gate_and_run(st)) as _phase:
             async for _frame in _phase:
                 yield _frame
+        if st.keeper is not None and st.keeper.card is not None and _held_card(st):
+            async with contextlib.aclosing(helper_card_wait(st)) as _phase:
+                async for _frame in _phase:
+                    yield _frame
 
         async with contextlib.aclosing(tool_record_result(st)) as _phase:
             async for _frame in _phase:
@@ -82,8 +109,40 @@ async def run_tool_blocks(st):
         async with contextlib.aclosing(tool_result_events(st)) as _phase:
             async for _frame in _phase:
                 yield _frame
+        if st.keeper is not None:
+            await st.keeper.call_done(st, st.i)
         if st.take_flow(BREAK):
             break
+
+
+def _held_card(st) -> dict:
+    """Approval card the call just ended on, {} when none."""
+    card = st.result.get("ask_user") if isinstance(st.result, dict) else None
+    return card if isinstance(card, dict) and card.get("approval_id") else {}
+
+
+async def helper_card_wait(st):
+    """A helper's held call waits here, in place: approved = it runs now, denied = the model reads why. The
+    request before and after the wait is the same conversation."""
+    card = _held_card(st)
+    await st.keeper.call_state(st.i, "card")
+    yield format_sse({"type": "tool_output", "tool": st.block.tool_type, "command": st.cmd_display,
+                      "round": st.round_num, "ask_user": card, "waiting": True})
+    exact, why = await st.keeper.card(st, card)
+    if exact is None:
+        st.desc = f"{st.block.tool_type}: DENIED"
+        st.result = {"error": why, "exit_code": 1, "blocked": True, "policy": "helper_approval"}
+        return
+    if exact.allow_remaining_actions:
+        st.run_security.approval_gate_bypassed = True
+    await note_approved_call(st, exact.pending)
+    st.helper_approval = exact
+    try:
+        async with contextlib.aclosing(tool_execute(st)) as _phase:
+            async for _frame in _phase:
+                yield _frame
+    finally:
+        st.helper_approval = None
 
 
 async def tool_prepare_call(st):
@@ -297,14 +356,20 @@ async def tool_prepare_call(st):
     _dispatch_denials = (
         st._model_runtime_denials if st._model_runtime_denials is not None else st.disabled_tools
     )
-    st.blocked_by_disabled_tools = bool(
-        _dispatch_denials and not st.policy_names.isdisjoint(_dispatch_denials)
-    )
+    st.blocked_by_disabled_tools = not st.policy_names.isdisjoint(set(_dispatch_denials or ()) | st._mode_denied)
     from src.trust.security import plan_mode_refuses_action as _plan_refuses
     st._plan_read_only_refused = _plan_refuses(
         st.block.tool_type, st.block.content, set(_dispatch_denials or ()) | set(st.disabled_tools or ()),
         owner=st.owner, session_id=st.session_id)
-    if st._plan_read_only_refused:
+    from src.trust.security import mcp_mode_refusal as _mcp_mode
+    st._mcp_mode_refused = _mcp_mode(st.block.tool_type, set(_dispatch_denials or ()) | set(st.disabled_tools or ()),
+                                     inherited=not st.plan_mode)
+    if not st._mcp_mode_refused and str(st.block.tool_type).startswith("mcp__"):
+        # Refused before an approval card is shown: a Yes could not run it
+        from core import hooks as _core_hooks
+        st._mcp_mode_refused = next((r for r in _core_hooks.run(
+            "tool.refusal", st.session_id, st.block.tool_type, st.block.content) if r), "")
+    if st._plan_read_only_refused or st._mcp_mode_refused:
         st.blocked_by_disabled_tools = True
     st._plan_first_held = False
     st._plan_first_over_small = False
@@ -593,6 +658,10 @@ async def tool_gate_and_run(st):
             "Use the prior result and perform the required mutation instead "
             "of inspecting again."
             if st._artifact_creation_requested
+            else "Use the prior result and go on with your task, or report. Only inspect "
+            "again with materially different arguments when the prior evidence "
+            "is genuinely insufficient."
+            if helper_guard.in_helper()
             else "Use the prior result and answer the user now. Only inspect "
             "again with materially different arguments when the prior evidence "
             "is genuinely insufficient."
@@ -642,6 +711,8 @@ async def tool_gate_and_run(st):
             )
         elif st.broad_host_read_reason:
             st.reason = st.broad_host_read_reason
+        elif st._mcp_mode_refused:
+            st.reason = st._mcp_mode_refused
         elif st._plan_read_only_refused:
             from src.tools.impl.delegate import in_delegated_run as _in_child
             from src.trust.security import plan_drafts_folder as _drafts_folder, plan_mode_refusal as _plan_refusal
@@ -651,7 +722,11 @@ async def tool_gate_and_run(st):
             st.reason = _plan_refusal(st.block.tool_type, read_actions=True,
                                       inherited=not st.plan_mode or _in_child(),
                                       drafts=_drafts_folder(st.session_id) if _wiki_write and st.session_id else "",
-                                      check=_check)
+                                      check=_check, ask=st.run_security.ask_only)
+        elif not st.policy_names.isdisjoint(st._mode_denied):
+            from src.tools.impl.delegate import in_delegated_run as _in_child
+            from src.trust.security import plan_mode_refusal as _plan_refusal
+            st.reason = _plan_refusal(st.block.tool_type, inherited=_in_child(), ask=st.run_security.ask_only)
         elif st._plan_first_held and st._plan_first_over_small:
             logger.info("[plan-first] held %s: more than a small change", st.block.tool_type)
             st.reason = (f"Not run: this is more than a small change (not_needed covered {PLAN_FIRST_SMALL_CHANGES} "
@@ -679,6 +754,10 @@ async def tool_gate_and_run(st):
             "blocked": True,
             "policy": "plan_first_hold" if st._plan_first_held else "current_tool_policy",
         }
+        if st._interactive_chat_turn and st.plan_mode:
+            _suggested = await _suggest_type(st)
+            if _suggested:
+                st.result["error"] = st.reason = f"{st.reason} {_suggested}"
         if st._plan_first_held:
             yield (format_sse({"type": "tool_start", "tool": st.block.tool_type, "command": st.cmd_display, "full_command": st.full_command, "round": st.round_num, "held": True, **({"call_id": st.tool_call_id, "tool_call_id": st.tool_call_id} if st.tool_call_id else {})}))
         logger.info(
@@ -897,6 +976,8 @@ def tool_security_denied(st, *, review_stop: str = "", review_stop_calls=()):
 async def tool_execute(st):
     """Tool call allowed: execute it."""
     st._execution_attempted = True
+    if st.keeper is not None:
+        await st.keeper.call_state(st.i, "running")
     if st.turn_contract is not None:
         from src.tools.request import note_tool_called as _note_called
         _note_called(st.block.tool_type)
@@ -916,7 +997,7 @@ async def tool_execute(st):
     async def _run_tool():
         _bind_delegate_run(
             endpoint_url=st.endpoint_url, model=st.model, headers=st.headers,
-            disabled=set(st.disabled_tools if st._model_runtime_denials is None else st._model_runtime_denials) | set(st._caller_hard_denials),
+            disabled=set(st.disabled_tools if st._model_runtime_denials is None else st._model_runtime_denials) | set(st._caller_hard_denials) | st._mode_denied,
             tool_policy=st.tool_policy, workspace=st.workspace,
             plan_mode=st.plan_mode, delegated_credential=st.delegated_credential,
             external_untrusted=bool(st.run_security.external_untrusted_context_seen),
@@ -965,6 +1046,7 @@ async def tool_execute(st):
                         else None
                     ),
                     client_runtime_context=st.client_runtime_context,
+                    **({"exact_approval": st.helper_approval} if st.helper_approval is not None else {}),
                 )
         finally:
             await st._progress_q.put(None)
@@ -1284,8 +1366,8 @@ async def tool_record_result(st):
         st._awaiting_user = True
         from src.plans import review as _plan_review
         if (st._interactive_chat_turn and st._plan_card_payload.get("session_id")
-                and st._plan_card_payload.get("status") == "proposed"
-                and _plan_review.applies(plan_review=bool(st.plan_review), plan_mode=bool(st.plan_mode))):
+                and st._plan_card_payload.get("status") == "proposed" and not st._plan_card_payload.get("brief")
+                and _plan_review.applies(st.plan_review)):
             st._plan_card_payload = await _plan_review.decide(
                 st._plan_card_payload, st.messages, st.endpoint_url, st.model, st.headers, owner=st.owner,
                 session_id=st.session_id,
@@ -1327,6 +1409,14 @@ async def tool_record_result(st):
             except Exception:
                 logger.warning("persona take-over skipped", exc_info=True)
         yield format_sse({"type": "persona_event", "data": st.result["persona_event"]})
+    if st.block.tool_type == "propose_plan" and st._interactive_chat_turn \
+            and (st._plan_card_payload or {}).get("status") == "proposed":
+        from src.plans import chat_type as _chat_type
+        _switched = await asyncio.to_thread(_chat_type.plan_proposed, st.session_id, st.owner, st._plan_card_payload)
+        if _switched:
+            st.result["chat_type"] = _switched
+    if isinstance(st.result.get("chat_type"), dict):
+        yield format_sse({"type": "chat_type", "data": st.result["chat_type"]})
 
 
     st.output_text = ""

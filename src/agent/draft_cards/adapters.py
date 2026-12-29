@@ -137,8 +137,6 @@ class Adapter:
     create_is_big = False
     editable: frozenset = frozenset()
     has_amend = True
-    starts = False  # The card starts something: always asks, no "don't ask again", no Undo
-    save_label = ""
 
     def parse(self, tool: str, content: str) -> Optional[Dict[str, Any]]:
         try:
@@ -1181,91 +1179,9 @@ class SkillsAdapter(Adapter):
         return f"#skill-{target_id}" if target_id else ""
 
 
-# ── project lead ──────────────────────────────────────────────────────────
-
-class LeadAdapter(Adapter):
-    """``manage_project`` start_lead: the tool never starts a run; the user's click on this card does."""
-    object_type, label = "leads", "lead"
-    actions = {"manage_project": {"start_lead": CREATE}}
-    editable = frozenset({"goal", "done_when", "hours", "turns", "workers"})
-    has_amend = False
-    starts, save_label = True, "Start lead"
-
-    def prepare(self, tool, action, args, owner, session_id):
-        from src.projects import lead_request, store as projects
-        try:
-            return {"action": action, **lead_request.check(owner, args, session_id), "_owner": owner}
-        except projects.ProjectError as exc:
-            raise AdapterError(str(exc))
-
-    def snapshot(self, owner, target_id):
-        from src.agent import lead
-        run = lead.get(owner, str(target_id or "")) if target_id else None
-        if not run:
-            return None
-        from core.database import LeadRun, Project, SessionLocal
-        with SessionLocal() as db:
-            row = db.get(LeadRun, str(target_id))
-            project = db.get(Project, row.project_id) if row is not None and row.project_id else None
-            return {"project": project.name if project is not None else "", "id": row.project_id, "goal": row.goal,
-                    "done_when": row.done_when, "hours": row.max_hours, "turns": row.max_turns, "workers": row.max_chats}
-
-    def name_of(self, snap):
-        return str((snap or {}).get("project") or "")
-
-    def title(self, kind, before, after):
-        return f"Start a lead on '{self.name_of(after)}'"
-
-    def fields(self, snap):
-        if not snap:
-            return []
-        out = [_field("project", "Project", snap["project"]), _field("goal", "Goal", snap["goal"], "long")]
-        if snap.get("done_when"):
-            out.append(_field("done_when", "Done when", snap["done_when"], "long"))
-        out.append(_field("limits", "Limits", f"{snap['hours']} hours, {snap['turns']} turns, {snap['workers']} worker chats"))
-        return out
-
-    def preview_after(self, tool, action, before, args, owner):
-        return dict(args)
-
-    def form(self, tool, kind, args, after):
-        if not after or not args:
-            return []
-        return [_form_field("goal", "Goal", "long", after["goal"]),
-                _form_field("done_when", "Done when", "long", after["done_when"]),
-                _form_field("hours", "Hours", "text", str(after["hours"])),
-                _form_field("turns", "Turns", "text", str(after["turns"])),
-                _form_field("workers", "Worker chats", "text", str(after["workers"]))]
-
-    def merge(self, tool, action, args, edited):
-        return self.prepare(tool, action, {**args, **edited}, args.get("_owner") or "", None)
-
-    def created_id(self, tool, result, args):
-        return result.get("run_id")
-
-    async def run_save(self, row, args):
-        from src.agent import lead
-        from src.projects.lead_request import LIMITS
-        try:
-            run = await lead.hand_off(row.owner, args["id"], goal=args["goal"], done_when=args["done_when"],
-                                      limits={limit: args[k] for k, limit in LIMITS.items()})
-        except lead.LeadError as exc:
-            return {"error": str(exc), "exit_code": 1}
-        return {"output": f"The lead started in its own chat on '{args['project']}'.", "exit_code": 0,
-                "run_id": run["id"]}
-
-    def open_href(self, target_id):
-        from core.database import LeadRun, SessionLocal
-        if not target_id:
-            return ""
-        with SessionLocal() as db:
-            row = db.get(LeadRun, str(target_id))
-            return f"#open=projects&id={row.project_id}&tab=lead&run={row.id}" if row is not None else ""
-
-
 # ── registry ──────────────────────────────────────────────────────────────
 
-ADAPTERS: List[Adapter] = [SkillsAdapter(), EntitiesAdapter(), TasksAdapter(), DocumentsAdapter(), LeadAdapter()]
+ADAPTERS: List[Adapter] = [SkillsAdapter(), EntitiesAdapter(), TasksAdapter(), DocumentsAdapter()]
 BY_TOOL: Dict[str, Adapter] = {tool: a for a in ADAPTERS for tool in a.actions}
 BY_TYPE: Dict[str, Adapter] = {a.object_type: a for a in ADAPTERS}
 
@@ -1292,7 +1208,7 @@ def object_types() -> Dict[str, str]:
 def default_modes() -> Dict[str, str]:
     """Every type saves and shows with Undo (task/document deletes are soft)."""
     return {a.object_type: "notify" for a in ADAPTERS
-            if a.object_type != "entities" and not a.starts}
+            if a.object_type != "entities"}
 
 
 def state_digest(adapter: Adapter, snap: Optional[Dict[str, Any]]) -> Optional[str]:
@@ -1346,7 +1262,6 @@ def preview(adapter: Adapter, tool: str, kind: str, before: Optional[Dict[str, A
         "amend": bool(adapter.has_amend),
         "open_href": adapter.open_href(target_id),
         "after": {"name": adapter.name_of(shown)},
-        **({"starts": True, "save_label": adapter.save_label} if adapter.starts else {}),
     }
 
 
@@ -1368,7 +1283,7 @@ def wants_card(tool: str, content: str, *, owner: Optional[str], session_id: Opt
         return False
     if p is None:
         return False
-    if asked or adapter.starts:
+    if asked:
         return True
     if mode == "never":
         return False
@@ -1519,10 +1434,17 @@ def is_stale(row) -> bool:
     return state_digest(adapter, adapter.snapshot(row.owner, row.target_id)) != row.base_digest
 
 
+def _update_row(db, draft_id: str, values: Dict[str, Any]) -> None:
+    from core.database import PendingDraft
+    for row in db.query(PendingDraft).filter(PendingDraft.draft_id == draft_id).all():
+        for key, value in values.items():
+            setattr(row, key, value)
+
+
 def _set_row(draft_id: str, **values) -> None:
     from core.database import PendingDraft, SessionLocal
     with SessionLocal() as db:
-        db.query(PendingDraft).filter(PendingDraft.draft_id == draft_id).update(values, synchronize_session=False)
+        _update_row(db, draft_id, values)
         db.commit()
 
 
@@ -1612,8 +1534,7 @@ async def resolve_save(draft_id: str, *, edited_args: Optional[Dict[str, Any]], 
         name = adapter.name_of(after or before)
         label = adapter.label[:1].upper() + adapter.label[1:]
         note = dc._note("change_confirmed", "draft saved", "Saved by the user from a draft card.",
-                        f"{label} " + dc._quote(name) + (" started." if adapter.starts else
-                                                         " deleted." if kind == DELETE else
+                        f"{label} " + dc._quote(name) + (" deleted." if kind == DELETE else
                                                          " already existed; nothing new was created."
                                                          if duplicate else " saved."))
         text = adapter.saved_text(str(result.get("response") or result.get("output") or result.get("results")
@@ -1640,7 +1561,7 @@ async def resolve_save(draft_id: str, *, edited_args: Optional[Dict[str, Any]], 
     else:
         values["resolved_at"] = None
     with SessionLocal() as db:
-        db.query(PendingDraft).filter(PendingDraft.draft_id == draft_id).update(values, synchronize_session=False)
+        _update_row(db, draft_id, values)
         if ok and remember in ("chat", "object") and not row.untrusted_seen and not adapter.starts:
             scope_id = row.session_id if remember == "chat" else (result_id or row.target_id)
             if scope_id:

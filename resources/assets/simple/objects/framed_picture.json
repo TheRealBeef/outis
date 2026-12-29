@@ -1,0 +1,239 @@
+{
+ "name": "Framed picture",
+ "kind": "object",
+ "colours": {
+  "frame": "#c98a4b",
+  "mount": "#f6f1e7",
+  "sky": "#9acbff",
+  "sun": "#f9cf3a",
+  "far": "#74bf98",
+  "near": "#4fa857",
+  "line": "#5a3f28"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0.0,
+    0.0
+   ],
+   "shapes": [
+    {
+     "shape": "rect",
+     "x": -81.0,
+     "y": -116,
+     "w": 162,
+     "h": 116,
+     "r": 6.96,
+     "fill": "$frame"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       81.0,
+       -42.63
+      ],
+      [
+       81.0,
+       0
+      ],
+      [
+       22.2,
+       0.0
+      ]
+     ],
+     "fill": "$frame.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -70.0,
+       -105
+      ],
+      [
+       70.0,
+       -105
+      ],
+      [
+       70.0,
+       -11
+      ],
+      [
+       -70.0,
+       -11
+      ]
+     ],
+     "fill": "$mount",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -60.0,
+       -95
+      ],
+      [
+       60.0,
+       -95
+      ],
+      [
+       60.0,
+       -21
+      ],
+      [
+       -60.0,
+       -21
+      ]
+     ],
+     "fill": "$sky",
+     "smooth": false
+    },
+    {
+     "shape": "circle",
+     "cx": -24.0,
+     "cy": -69.84,
+     "r": 11.1,
+     "fill": "$sun",
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -58.5,
+       -22.5
+      ],
+      [
+       -58.5,
+       -41.72
+      ],
+      [
+       -19.199999999999996,
+       -53.559999999999995
+      ],
+      [
+       19.200000000000003,
+       -72.8
+      ],
+      [
+       58.5,
+       -50.6
+      ],
+      [
+       58.5,
+       -22.5
+      ]
+     ],
+     "fill": "$far",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -58.5,
+       -22.5
+      ],
+      [
+       -58.5,
+       -37.28
+      ],
+      [
+       -12.0,
+       -44.68
+      ],
+      [
+       58.5,
+       -29.879999999999995
+      ],
+      [
+       58.5,
+       -22.5
+      ]
+     ],
+     "fill": "$near",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  }
+ ],
+ "units": 2,
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "simple",
+  "id": "framed_picture",
+  "name": "framed picture",
+  "group": "objects",
+  "subgroup": "household",
+  "tags": [
+   "framed picture",
+   "picture",
+   "painting",
+   "frame",
+   "landscape",
+   "wall art",
+   "decoration",
+   "fixture"
+  ],
+  "kind": "object",
+  "template": "object_rigid",
+  "size_cm": {
+   "h": 50,
+   "w": 70,
+   "d": 3
+  },
+  "drawn": "front",
+  "main": "frame",
+  "tier": 2,
+  "aliases": [
+   "painting",
+   "picture on the wall",
+   "wall art"
+  ],
+  "shadow": "none"
+ },
+ "views": {
+  "front": {}
+ },
+ "variants": {
+  "picture": {
+   "hills": {
+    "colours": {
+     "sky": "#9acbff",
+     "sun": "#f9cf3a",
+     "far": "#74bf98",
+     "near": "#4fa857"
+    }
+   },
+   "sunset": {
+    "colours": {
+     "sky": "#f7b27a",
+     "sun": "#f26b4a",
+     "far": "#a878b0",
+     "near": "#6b4f8f"
+    }
+   },
+   "mountains": {
+    "colours": {
+     "sky": "#cfe9f7",
+     "sun": "#ffe08a",
+     "far": "#5aa9d6",
+     "near": "#2f78b0"
+    }
+   }
+  }
+ },
+ "description": "Simple framed picture seen front-on: a landscape (sky, sun, two hills) with a cream mount in a wooden frame; variant picture hills / sunset / mountains. Room fixture: hangs in a wall or side wall slot."
+}

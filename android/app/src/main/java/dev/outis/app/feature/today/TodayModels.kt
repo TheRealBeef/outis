@@ -20,8 +20,6 @@ import kotlinx.serialization.json.intOrNull
 data class NeedsItem(val id: String, val title: String, val detail: String, val link: JsonObject?, val question: EntityQuestion? = null,
                      /** A `questions` item's card (feature/questions), answered inline. */
                      val card: dev.outis.app.feature.questions.QuestionCard? = null,
-                     /** A project lead item's run state (`control` + `project_id`; ids end :paused / :start). */
-                     val run: NeedsLeadRun? = null,
                      /** `source:id`: the seen list `needs_you` id and the Decide later key. */
                      val key: String = "",
                      val source: String = "",
@@ -40,23 +38,18 @@ data class NeedsItem(val id: String, val title: String, val detail: String, val 
                      /** Roll-up count (one row standing for N). */
                      val weight: Int = 1,
                      /** A `knowledge_answers` item: the answer that needs you (acted on in place). */
-                     val answer: KnowledgeAnswer? = null)
+                     val answer: KnowledgeAnswer? = null,
+                     /** What its button does (paused work: Continue). */
+                     val action: NeedsAction? = null,
+                     /** An approval's message (tool, whole call), read in the row. */
+                     val call: Pair<String, String>? = null)
+
+/** The server's button of a Needs you row: a POST to [url]. */
+data class NeedsAction(val label: String, val url: String)
 
 /** A put-off decision (Later): back on Now at [until] (epoch s). */
 data class NeedsLater(val source: String, val id: String, val key: String, val title: String, val detail: String,
                       val until: Double, val label: String, val link: JsonObject?)
-
-data class NeedsLeadRun(val projectId: String, val control: dev.outis.app.feature.projects.RunControl, val runId: String = "") {
-    companion object {
-        fun parse(o: JsonObject): NeedsLeadRun? {
-            val pid = o.s("project_id")?.takeIf { it.isNotBlank() } ?: return null
-            val c = (o["control"] as? JsonObject)?.let {
-                attempt { dev.outis.app.core.network.OutisJson.decodeFromJsonElement(dev.outis.app.feature.projects.RunControl.serializer(), it) }.getOrNull()
-            } ?: return null
-            return NeedsLeadRun(pid, c, o.s("run_id").orEmpty())
-        }
-    }
-}
 
 /** An `entity_questions` item's card data (src/entities/questions.py `public`): the extractor was unsure and asks. */
 data class EntityQuestion(
@@ -200,9 +193,6 @@ data class NeedsOpen(val target: NeedsTarget, val seenList: String? = null, val 
 }
 
 object NeedsYouMap {
-    /** Project leads: Start on a proposal, paused runs, a lead waiting for you (questions are under "questions"). */
-    const val LEADS = "lead_questions"
-
     /**
      * An item's link (src/notify/needs_you.py:9-22) to an app destination, as static/js/notify/needsYou.js:369-420
      * `openItem` maps it to a window. Feature keys are feature/shell/Features.kt keys; `arg` is what
@@ -212,7 +202,9 @@ object NeedsYouMap {
         val kind = link?.s("kind")
         val t: NeedsOpen? = when (kind) {
             null -> null
-            "chat" -> link.s("session_id")?.let { NeedsOpen(NeedsTarget.Chat(it)) }
+            "chat" -> link.s("session_id")?.let { sid ->
+                NeedsOpen(link.s("helper_id")?.let { NeedsTarget.Feature(DeepLinks.HELPER_WINDOW, "$sid/$it") } ?: NeedsTarget.Chat(sid))
+            }
             "automation_run" -> link.s("automation_id")?.let {
                 val run = link.s("run_id")?.takeIf { r -> r.isNotBlank() }
                 NeedsOpen(NeedsTarget.Feature("automations", run?.let { r -> "run:$r" } ?: it)).seen(Seen.ACTIVITY, run?.let { r -> "run:$r" })
@@ -222,7 +214,7 @@ object NeedsYouMap {
             "notification" -> NeedsOpen(NeedsTarget.Href(link.s("url").orEmpty(),
                 (link["id"] as? JsonPrimitive)?.contentOrNull?.toLongOrNull()))
             "project" -> NeedsOpen(NeedsTarget.Feature("projects", link.s("project_id")?.let { pid ->
-                if (link.s("tab") == "lead") "$pid/lead" + (link.s("run_id")?.takeIf { it.isNotBlank() }?.let { "?run=$it" } ?: "") else pid } ?: "archived"))
+                link.s("tab")?.takeIf { it.isNotBlank() }?.let { "$pid/$it" } ?: pid } ?: "archived"))
             "trash" -> NeedsOpen(NeedsTarget.Feature(DeepLinks.ARCHIVE,
                 DeepLinks.archiveArg(view = DeepLinks.TRASH_ARG, source = link.s("source"))))
             else -> spec.needsOpen[kind]?.let { o ->
@@ -272,9 +264,11 @@ object NeedsYouMap {
                         title = io.s("title").orEmpty(),
                         detail = io.s("detail").orEmpty(),
                         link = io["link"] as? JsonObject,
-                        question = if (key == LEADS || key == dev.outis.app.feature.questions.QuestionCards.NEEDS_SOURCE) null else EntityQuestions.parse(io["question"] as? JsonObject),
+                        action = (io["action"] as? JsonObject)?.let { a -> a.s("url")?.takeIf { u -> u.startsWith("/api/") }?.let { u -> NeedsAction(a.s("label") ?: "Continue", u) } },
+                        call = (io["call"] as? JsonObject)?.let { x -> x.s("tool").orEmpty() to x.s("content").orEmpty() }
+                            ?.takeIf { (tool, text) -> dev.outis.app.feature.chat.cards.HeldCalls.isMessage(tool, text) },
+                        question = if (key == dev.outis.app.feature.questions.QuestionCards.NEEDS_SOURCE) null else EntityQuestions.parse(io["question"] as? JsonObject),
                         card = if (key == dev.outis.app.feature.questions.QuestionCards.NEEDS_SOURCE) dev.outis.app.feature.questions.QuestionCards.parse(io["question"] as? JsonObject) else null,
-                        run = if (key == LEADS) NeedsLeadRun.parse(io) else null,
                         answer = if (key == Answers.SOURCE) Answers.parse(io["answer"] as? JsonObject) else null,
                     )
                 },
@@ -372,7 +366,14 @@ data class TodayRow(
 
 // ── Running work (GET /api/status; src/app/routes/status.py): live status records, server words ───
 
-data class Running(val total: Int, val records: List<dev.outis.app.feature.status.StatusRecord>)
+/** [total]: at work, without what is paused. [paused]: chats on hold; their own waiting records are left out of [records]. */
+data class Running(val total: Int, val records: List<dev.outis.app.feature.status.StatusRecord>, val paused: List<PausedChat> = emptyList()) {
+    val isEmpty: Boolean get() = records.isEmpty() && paused.isEmpty()
+}
+
+data class PausedChat(val sessionId: String, val title: String, val head: String, val reason: String, val action: NeedsAction?) {
+    val why: String get() = listOf(head, reason).filter(String::isNotBlank).joinToString(" · ")
+}
 
 object TodayParse {
     fun today(root: JsonElement): List<TodayRow> =
@@ -395,15 +396,28 @@ object TodayParse {
             )
         }
 
-    /** `GET /api/status` → `{records, count, at}`: the owner's live records, most urgent first. */
-    fun running(root: JsonElement): Running {
-        val o = root as? JsonObject ?: return Running(0, emptyList())
-        val recs = dev.outis.app.feature.status.StatusRecord.list(o["records"])
-            .sortedBy { dev.outis.app.feature.status.StatusText.rank(it.state) }
-        return Running(o.i("count") ?: recs.size, recs)
+    private val AT_WORK = setOf("running", "preparing", "waiting_you")
+
+    private fun pausedChat(e: JsonElement): PausedChat? {
+        val o = e as? JsonObject ?: return null
+        val a = o["action"] as? JsonObject
+        val url = a?.s("url")?.takeIf { it.startsWith("/api/") }
+        return PausedChat(o.s("session_id") ?: return null, o.s("title").orEmpty(), o.s("head").orEmpty(), o.s("reason").orEmpty(),
+            url?.let { NeedsAction(a.s("label") ?: "Continue", it) })
     }
 
-    /** `GET /api/email/unread-state` (src/mail/routes.py:3096-3174): count, or null when no account. */
+    /** `GET /api/status` → `{records, count, paused_chats, at}`: the owner's live records, most urgent first, and paused chats. */
+    fun running(root: JsonElement): Running {
+        val o = root as? JsonObject ?: return Running(0, emptyList())
+        val paused = (o["paused_chats"] as? JsonArray).orEmpty().mapNotNull(::pausedChat)
+        val held = paused.mapTo(mutableSetOf()) { it.sessionId }
+        val recs = dev.outis.app.feature.status.StatusRecord.list(o["records"])
+            .filter { it.sessionId !in held || it.state in AT_WORK }
+            .sortedBy { dev.outis.app.feature.status.StatusText.rank(it.state) }
+        return Running(recs.count { it.state != "paused" }, recs, paused)
+    }
+
+    /** `GET /api/email/unread-state` (src/mail/routes/): count, or null when no account. */
     fun unread(root: JsonElement): Int? {
         val o = root as? JsonObject ?: return null
         if ((o["configured"] as? JsonPrimitive)?.booleanOrNull == false) return null
@@ -540,9 +554,9 @@ object TodayWidgets {
 // ── Projects (GET /api/home/projects; src/ui/routes/home.py `home_projects`) ───
 
 data class HomeProject(val id: String, val name: String, val chats: Int, val lastActivity: String?,
-                       val lead: dev.outis.app.feature.status.StatusRecord?)
+                       val goal: dev.outis.app.feature.status.StatusRecord?)
 
-data class HomeProjects(val count: Int, val leadRunning: Int, val waiting: Int, val items: List<HomeProject>)
+data class HomeProjects(val count: Int, val running: Int, val waiting: Int, val items: List<HomeProject>)
 
 /** Home "Saved filter" card (`GET /api/home/task-filter`, src/tasks/filters.py `card`). */
 data class HomeFilterCard(
@@ -596,9 +610,9 @@ object HomeCards {
             val p = e as? JsonObject ?: return@mapNotNull null
             val id = p.s("id") ?: return@mapNotNull null
             HomeProject(id, p.s("name").orEmpty(), p.i("chats") ?: 0, p.s("last_activity"),
-                dev.outis.app.feature.status.StatusRecord.from(p["lead"] as? JsonObject))
+                dev.outis.app.feature.status.StatusRecord.from(p["goal"] as? JsonObject))
         }
-        return HomeProjects(o.i("count") ?: items.size, o.i("lead_running") ?: 0, o.i("waiting") ?: 0, items)
+        return HomeProjects(o.i("count") ?: items.size, o.i("running") ?: 0, o.i("waiting") ?: 0, items)
     }
 
     /** Knowledge lists with New / Changed items (`GET /api/seen` counts), in [KNOWLEDGE_KINDS] order. */

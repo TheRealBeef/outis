@@ -6,6 +6,7 @@ Rules (data in ``C.POSE_READ_*``; every threshold is relative to the rig's own r
   limb paints over, past the rest share by ``POSE_READ_FACE_SHARE``.
 - ``pair``: in side view the two legs that carry a body (two ground ends), bent and both off the ground, under
   ``POSE_READ_PAIR_APART_DEG`` apart: drawn as one leg.
+- ``prop_head``: what a hand holds by the rig's own drawing (a staff, a club) over the face, same share.
 - ``gap``: the head coming off its drawn parent (gap growth over ``POSE_READ_HEAD_GAP`` of the height).
 
 ``measure(ch, frames, times)`` -> faults; ``fix(ch, frames, times)`` corrects frames played by the engine's own
@@ -56,7 +57,7 @@ def _desc(rig: Dict[str, Any], root: str) -> List[str]:
 
 def groups(rig: Dict[str, Any]) -> Dict[str, Any]:
     """Part groups the rules read: head (head + its parts + neck, ears left out), free limbs per side (arm chain
-    whose end does not stand on the ground), limb pairs (arm / leg chains, side l / r: upper, lower, end)."""
+    whose end does not stand on the ground), carry (what is drawn in such a limb's hand), limb pairs (arm / leg chains, side l / r: upper, lower, end)."""
     got = rig.get("_pose_groups")
     if got is not None:
         return got
@@ -81,7 +82,9 @@ def groups(rig: Dict[str, Any]) -> Dict[str, Any]:
     support = [limb for limb, sides in chains.items() if len(sides) == 2 and all(ids[-1] in ground for ids in sides.values())]
     support = support if len(ground) == 2 else []
     face = [q for q in head_ids if std[q].split("_")[0] in C.POSE_READ_FACE_PARTS]
-    got = rig["_pose_groups"] = {"head": head_ids, "free": free, "pairs": chains, "support": support, "face": face}
+    carry = {name: [q for q in _desc(rig, ids[-1]) if q != ids[-1]] for name, ids in free.items()}
+    got = rig["_pose_groups"] = {"head": head_ids, "free": free, "pairs": chains, "support": support, "face": face,
+                                 "carry": {name: ids for name, ids in carry.items() if ids}}
     return got
 
 
@@ -189,7 +192,7 @@ def frame_faults(rig: Dict[str, Any], T: Dict[str, Any], pose: Dict[str, Any], r
     rest = rest if rest is not None else rest_shares(rig)
     out: List[Dict[str, Any]] = []
     side = view_of(rig) == "side"
-    ids = list(dict.fromkeys(g["head"] + [i for c in g["free"].values() for i in c]))
+    ids = list(dict.fromkeys(g["head"] + [i for c in [*g["free"].values(), *g["carry"].values()] for i in c]))
     if ids and g["head"] and g["free"]:
         ras = _Raster(rig, T, ids)
         fms = _face_masks(rig, T, ras)
@@ -200,6 +203,10 @@ def frame_faults(rig: Dict[str, Any], T: Dict[str, Any], pose: Dict[str, Any], r
             share = _covered(lm, fms)
             if share > max(C.POSE_READ_FACE_SHARE, rest.get(name, 0.0) + C.POSE_READ_FACE_SHARE):
                 out.append({"rule": "limb_head", "parts": chain, "limb": name, "value": round(share, 3)})
+        for name, own in g["carry"].items():
+            share = _covered(ras.mask(_over_head(rig, own, pose)), fms)
+            if share > rest.get(f"{name}:carry", 0.0) + C.POSE_READ_FACE_SHARE:
+                out.append({"rule": "prop_head", "parts": own, "limb": name, "value": round(share, 3)})
     if side and loose:
         for limb, sides in g["pairs"].items():
             if len(sides) < 2 or not g["support"] or limb not in g["support"]:
@@ -229,12 +236,14 @@ def rest_shares(rig: Dict[str, Any]) -> Dict[str, float]:
     T0 = R.pose_transforms(rig, {})
     g = groups(rig)
     got: Dict[str, float] = {}
-    ids = list(dict.fromkeys(g["head"] + [i for c in g["free"].values() for i in c]))
+    ids = list(dict.fromkeys(g["head"] + [i for c in [*g["free"].values(), *g["carry"].values()] for i in c]))
     if ids:
         ras = _Raster(rig, T0, ids)
         fms = _face_masks(rig, T0, ras) if g["head"] else []
         for name, chain in g["free"].items():
             got[name] = _covered(ras.mask(_over_head(rig, chain, {})), fms)
+        for name, own in g["carry"].items():
+            got[f"{name}:carry"] = _covered(ras.mask(_over_head(rig, own, {})), fms)
     rig["_pose_rest"] = got
     return got
 
@@ -372,22 +381,46 @@ def measure(ch, frames: List[Dict[str, Any]], times: Sequence[float], idx: Optio
 
 # ── fixing the engine's own motions ───────────────────────────────────────
 
-def _try(rig, fr, pid: str, delta: float, rest, loose=()) -> Tuple[List[Dict[str, Any]], Dict[str, Any]]:
+def _try(rig, fr, pid: str, delta: float, rest, loose=(), limits: bool = False) -> Tuple[List[Dict[str, Any]], Dict[str, Any]]:
     from src.gallery.visuals import rigs as R
     pose = {q: dict(p) for q, p in fr["pose"].items()}
     pose.setdefault(pid, {})["rotate"] = float(pose.get(pid, {}).get("rotate", 0.0)) + delta
+    if limits:
+        R.limit_pose(rig, pose)
     T = R.pose_transforms(rig, {**pose, "__root__": fr["root"]})
     return frame_faults(rig, T, pose, rest, loose), T
+
+
+def _low(rig: Dict[str, Any], T: Dict[str, Any], ids: Sequence[str]) -> float:
+    """y of the lowest point of these parts (rig px, y down)."""
+    from src.gallery.visuals import rigs as R
+    polys = _polys(rig)
+    return max([R.apply(T[pid], *q)[1] for pid in ids for poly in polys.get(pid, ()) for q in poly] + [-math.inf])
+
+
+def _digs(rig: Dict[str, Any], fr: Dict[str, Any], pid: str, turn: float, ids: Sequence[str]) -> bool:
+    """``turn`` at ``pid`` puts one of the parts ``ids`` into the ground, or deeper than it was."""
+    from src.gallery.visuals import rigs as R
+    pose = {**fr["pose"], pid: {**(fr["pose"].get(pid) or {})}}
+    pose[pid]["rotate"] = float(pose[pid].get("rotate", 0.0)) + turn
+    T = R.pose_transforms(rig, {**pose, "__root__": fr["root"]})
+    floor = _floor(rig)
+    return any(_low(rig, T, [q]) > max(floor, _low(rig, fr["T"], [q])) + 1e-6 for q in ids)
+
+
+def _floor(rig: Dict[str, Any]) -> float:
+    from src.gallery.visuals import rigs as R
+    return _low(rig, _rest_T(rig), list(R.ground_parts(rig)[0]) or [p["id"] for p in rig["parts"]])
 
 
 def clearing_turn(rig: Dict[str, Any], fr: Dict[str, Any], fault: Dict[str, Any], loose: Sequence[str] = (),
                   prefer: int = 0) -> Optional[Tuple[str, float]]:
     """(joint, turn in degrees) that clears ``fault`` in frame ``fr`` with the least change: the limb's top joint
-    (a pair: the near chain's top) in ``POSE_READ_STEP_DEG`` steps up to ``POSE_READ_MAX_TURN_DEG`` (pairs
+    (what a hand holds: turned in the hand; a pair: the near chain's top) in ``POSE_READ_STEP_DEG`` steps up to ``POSE_READ_MAX_TURN_DEG`` (pairs
     ``POSE_READ_PAIR_SPREAD_MAX_DEG``); ``prefer`` +1 / -1 = only that way (one way over a whole run: no flip
     through the fault between two frames). None when no turn in range clears it."""
     rest = rest_shares(rig)
-    if fault["rule"] == "limb_head":
+    if fault["rule"] in ("limb_head", "prop_head"):
         pid = fault["parts"][0]
     elif fault["rule"] == "pair":
         pid = fault["parts"][len(fault["parts"]) // 2]
@@ -396,10 +429,15 @@ def clearing_turn(rig: Dict[str, Any], fr: Dict[str, Any], fault: Dict[str, Any]
     step, most = C.POSE_READ_STEP_DEG, C.POSE_READ_MAX_TURN_DEG
     if fault["rule"] == "pair":
         most = C.POSE_READ_PAIR_SPREAD_MAX_DEG
+    elif fault["rule"] == "prop_head":
+        most = 180.0
     k = step
     while k <= most + 1e-9:
         for d in ((k,) if prefer > 0 else (-k,) if prefer < 0 else (k, -k)):
-            left, _T = _try(rig, fr, pid, d, rest, loose)
+            held = fault["rule"] == "prop_head"
+            if held and _digs(rig, fr, pid, d, fault["parts"]):
+                continue  # never turned into the ground
+            left, _T = _try(rig, fr, pid, d, rest, loose, held)
             if not any(f["rule"] == fault["rule"] and f["limb"] == fault["limb"] for f in left):
                 return pid, d
         k += step
@@ -409,9 +447,14 @@ def clearing_turn(rig: Dict[str, Any], fr: Dict[str, Any], fault: Dict[str, Any]
 def fix(ch, frames: List[Dict[str, Any]], times: Sequence[float]) -> List[Dict[str, Any]]:
     """``fix_pass`` until nothing is left or POSE_READ_FIX_PASSES (a turn that cleared one frame can leave the
     frames round it, a limit can stop it short); rows of one joint and window merged."""
+    found: Optional[List[Dict[str, Any]]] = measure(ch, frames, times)
     done: List[Dict[str, Any]] = []
+    if any(f["own"] and f["rule"] == "limb_head" for f in found):
+        done = tuck(ch, frames, times)
+        found = None if done else found
     for _ in range(C.POSE_READ_FIX_PASSES):
-        got = fix_pass(ch, frames, times)
+        got = fix_pass(ch, frames, times, found)
+        found = None
         if not got:
             break
         for g in got:
@@ -425,13 +468,26 @@ def fix(ch, frames: List[Dict[str, Any]], times: Sequence[float]) -> List[Dict[s
     return done
 
 
-def fix_pass(ch, frames: List[Dict[str, Any]], times: Sequence[float]) -> List[Dict[str, Any]]:
+def _callers(ch, t: float, fault: Dict[str, Any]) -> bool:
+    """The call's own beat poses the faulty part at t. What the rig itself holds is the call's only where its beat
+    keys that very part."""
+    own = own_at(ch, t)
+    if own is None or fault["rule"] != "prop_head":
+        return own is not None
+    bound = getattr(own, "bound", None)
+    return bound is not None and any(set(fault["parts"]) & set(b[0]) for b in bound.bindings)
+
+
+def fix_pass(ch, frames: List[Dict[str, Any]], times: Sequence[float],
+             found: Optional[List[Dict[str, Any]]] = None) -> List[Dict[str, Any]]:
     """Correct faults in frames the engine's own motions play (never the call's own beats). Runs of one fault
     closer than two eases merge into one window; every sampled frame of it gets the least turn that clears it, one
-    way for the whole window, held between samples and eased in / out over ``POSE_READ_EASE_SECONDS``; one pass.
+    way for the whole window, held between samples and eased in / out over ``POSE_READ_EASE_SECONDS``; one pass
+    (``found``: ``measure`` of these very frames, where known).
     Returns [{"rule", "limb", "joint", "turn" (largest), "t0", "t1"}]."""
     from src.gallery.visuals import rigs as R
-    faults = [f for f in measure(ch, frames, times) if not f["own"] and f["rule"] in ("limb_head", "pair")]
+    faults = [f for f in (measure(ch, frames, times) if found is None else found) if f["rule"] == "prop_head" or (
+        not f["own"] and f["rule"] in ("limb_head", "pair"))]
     if not faults:
         return []
     rig = ch.rig
@@ -453,10 +509,10 @@ def fix_pass(ch, frames: List[Dict[str, Any]], times: Sequence[float]) -> List[D
         signs = ch.__dict__.setdefault("_pose_signs", {})
         sign = signs.get(key, 0)
         for w in lst:
-            joint, needs = None, []
+            joint, needs, stuck = None, [], None
             for i in idx:
                 t = times[i]
-                if t < w["t0"] - 1e-9 or t > w["t1"] + 1e-9 or own_at(ch, t) is not None:
+                if t < w["t0"] - 1e-9 or t > w["t1"] + 1e-9 or _callers(ch, t, w):
                     continue
                 if not any(f["rule"] == w["rule"] and f["limb"] == w["limb"]
                            for f in frame_faults(rig, frames[i]["T"], frames[i]["pose"], None,
@@ -464,25 +520,35 @@ def fix_pass(ch, frames: List[Dict[str, Any]], times: Sequence[float]) -> List[D
                     continue
                 c = clearing_turn(rig, frames[i], w, loose_ends(ch, t), sign)
                 if c is None:
+                    stuck = i
                     continue
                 joint, sign = joint or c[0], sign or (1 if c[1] > 0 else -1)
                 needs.append((t, c[1]))
+            own = [0.0] * len(times)
+            end = ends.get(joint) if w["rule"] != "prop_head" else None  # what a hand holds stands on nothing
+            for j, t in enumerate(times):
+                if _callers(ch, t, w):
+                    continue  # never the call's own frames
+                if end is not None and end not in loose_ends(ch, t):
+                    continue  # never a leg while its foot is planted (it would slide)
+                for tn, need in needs:
+                    gap = abs(t - tn) - hold - 2 * ease
+                    k = 1.0 if gap <= 0 else _smooth(1.0 - gap / ease) if gap < ease else 0.0
+                    if abs(need * k) > abs(own[j]):
+                        own[j] = need * k
+                if stuck is None and own[j] and w["rule"] == "prop_head" and _digs(rig, frames[j], joint, own[j], w["parts"]):
+                    stuck = max(range(len(times)), key=lambda n: -abs(times[n] - needs[0][0]))
+            if stuck is not None and w["rule"] == "prop_head":  # no turn in the hand clears it all: behind the head
+                span = _under_head(ch, frames, w["parts"], stuck)
+                if span is not None:
+                    done.append({"rule": w["rule"], "limb": w["limb"], "joint": "", "turn": 0.0,
+                                 "t0": float(times[span[0]]), "t1": float(times[span[1]])})
+                    continue
             if joint is None:
                 continue
             signs[key] = sign
             row = adds.setdefault(joint, [0.0] * len(times))
-            end = ends.get(joint)
-            for j, t in enumerate(times):
-                if own_at(ch, t) is not None:
-                    continue  # never the call's own frames
-                if end is not None and end not in loose_ends(ch, t):
-                    continue  # never a leg while its foot is planted (it would slide)
-                best = 0.0
-                for tn, need in needs:
-                    gap = abs(t - tn) - hold - 2 * ease
-                    k = 1.0 if gap <= 0 else _smooth(1.0 - gap / ease) if gap < ease else 0.0
-                    if abs(need * k) > abs(best):
-                        best = need * k
+            for j, best in enumerate(own):
                 if abs(best) > abs(row[j]):
                     row[j] = best
             done.append({"rule": w["rule"], "limb": w["limb"], "joint": joint,
@@ -500,6 +566,179 @@ def fix_pass(ch, frames: List[Dict[str, Any]], times: Sequence[float]) -> List[D
     return done
 
 
+def tuck(ch, frames: List[Dict[str, Any]], times: Sequence[float]) -> List[Dict[str, Any]]:
+    """An arm that crosses its own face to reach (a big head bent over a short arm) is drawn behind the head for that
+    reach, from the last frame clear of the head to the next one: the target and the arm's way stay."""
+    rig = ch.rig
+    spans: List[List[int]] = []  # sampled frames of the reaches, one list per reach
+    was = None
+    for i in _sample_idx(times):
+        own = own_at(ch, float(times[i]))
+        own = own if getattr(own, "aim_beat", None) is not None else None
+        if own is not None:
+            if own is not was:
+                spans.append([])
+            spans[-1].append(i)
+        was = own
+    faults = [f for idx in spans for f in measure(ch, frames, times, idx)
+              if f["rule"] == "limb_head" and f.get("aim")]
+    if not faults:
+        return []
+    g = groups(rig)
+    done: List[Dict[str, Any]] = []
+    for f in faults:
+        span = _under_head(ch, frames, g["free"][f["limb"]] + g["carry"].get(f["limb"], []), f["i"])
+        if span is not None:
+            done.append({"rule": "limb_head", "limb": f["limb"], "joint": "", "turn": 0.0, "t0": float(times[span[0]]),
+                         "t1": float(times[span[1]])})
+    return done
+
+
+def _under_head(ch, frames: List[Dict[str, Any]], ids: Sequence[str], i: int) -> Optional[Tuple[int, int]]:
+    """Draw parts ``ids`` behind the head (over the trunk) round frame i, from the last frame they are clear of the
+    head to the next one: (first, last) frame; None where the rig has no room there or they are there already."""
+    rig = ch.rig
+    by_id = {p["id"]: p for p in rig["parts"]}
+    head = next((p for p in rig["parts"] if p["std"] == "head"), None)
+    if head is None:
+        return None
+    under = float(head["z"])
+    trunk = max([float(p["z"]) for p in rig["parts"] if p["std"] in ("hips", "spine", "chest", "neck")] or [under])
+    order = sorted(ids, key=lambda q: float(by_id[q]["z"]))
+    z = {q: under - (under - trunk) * 0.5 * (1 - n / (len(order) + 1)) for n, q in enumerate(order)}
+    if trunk >= under or (frames[i]["pose"].get(ids[0]) or {}).get("z") == z[ids[0]]:
+        return None
+    skull = [q for q in groups(rig)["head"] if by_id[q]["std"] != "neck"]
+
+    def over(n: int) -> bool:
+        ras = _Raster(rig, frames[n]["T"], skull + list(ids))
+        return bool((ras.mask(skull) & ras.mask(ids)).any())
+    a = b = i
+    while a > 0 and over(a - 1):
+        a -= 1
+    while b < len(frames) - 1 and over(b + 1):
+        b += 1
+    for fr in frames[a:b + 1]:
+        for q in ids:
+            fr["pose"].setdefault(q, {})["z"] = z[q]
+    return a, b
+
+
+def fix_held(chars: Dict[str, Any], frames: Dict[str, List[Dict[str, Any]]], times: Sequence[float]) -> None:
+    """A tool at work before its holder's own face (a short arm, a big head): the head leans back from it for those
+    beats, the least that clears it; where no lean clears it (a thing big for its holder) the thing is drawn
+    behind its holder from the grip on, unless the call orders it. Never where something rides on the head."""
+    from src.gallery.visuals import rigs as R
+    for tid, tool in chars.items():
+        for hid in dict.fromkeys(e["to"] for e in getattr(tool, "attach_events", None) or () if not e.get("flight")):
+            ch = chars.get(hid)
+            if ch is None or not frames.get(hid) or not frames.get(tid) or ch.rig.get("kind") in C.VERB_THING_KINDS:
+                continue
+            g = groups(ch.rig)
+            turn = [p["id"] for n in ("neck", "head") for p in ch.rig["parts"] if p["std"] == n]
+            if not g["face"] or not turn or any(e.get("part") in g["head"] for c in chars.values()
+                                                for e in getattr(c, "attach_events", None) or () if e["to"] == hid):
+                continue
+            needs, stuck, shows = [], [], 1.0
+            for i in _sample_idx(times):
+                t = float(times[i])
+                cur, _add = seg_at(ch, t)
+                if getattr(cur, "aim_beat", None) is None or getattr(cur.aim_beat, "own", None) \
+                        or _had(tool, t) != hid:
+                    continue
+                need = _head_back(ch, frames[hid][i], tool, frames[tid][i], turn)
+                if need[1] > C.POSE_READ_FACE_SHARE:
+                    stuck.append(t)
+                    shows = min(shows, _shows_behind(ch, frames[hid][i], tool, frames[tid][i]))
+                if need[0]:
+                    needs.append((t, need[0]))
+            for t0 in _behind(tool, hid, stuck) if shows >= C.POSE_READ_BEHIND_SHOWS else ():
+                needs = [(t, n) for t, n in needs if _grip_t0(tool, t) != t0]
+            if not needs:
+                continue
+            ease = C.POSE_READ_BACK_EASE_SECONDS
+            for i, t in enumerate(times):
+                own = own_at(ch, t)
+                if own is not None and getattr(own, "aim_beat", None) is None:
+                    continue
+                k = max((n * _smooth(1.0 - max(0.0, abs(t - tn) - ease / 2) / ease) for tn, n in needs), default=0.0)
+                if k <= 0:
+                    continue
+                fr = frames[hid][i]
+                for pid in turn:
+                    p = fr["pose"].setdefault(pid, {})
+                    p["rotate"] = float(p.get("rotate", 0.0)) - k / len(turn)
+                R.limit_pose(ch.rig, fr["pose"])
+                fr["T"] = R.pose_transforms(ch.rig, {**fr["pose"], "__root__": fr["root"]})
+
+
+def _grip_t0(tool, t: float) -> Optional[float]:
+    """When whoever has ``tool`` at t (or had it last) took it."""
+    return max((e["t0"] for e in tool.attach_events if e["t0"] <= t), default=None)
+
+
+def _behind(tool, hid: str, stuck: Sequence[float]) -> List[float]:
+    """Restack ``tool`` behind its holder for the grips it covers the face in (``stuck``): their start times."""
+    if not stuck or getattr(tool, "place_given", False) or getattr(tool, "z", None) is not None \
+            or getattr(tool, "z_keys", None) or getattr(tool, "restack", None):
+        return []
+    grips = sorted({t0 for t0 in (_grip_t0(tool, t) for t in stuck) if t0 is not None})
+    tool.restack = [(t0, {"below": hid}, getattr(tool, "where", tool.id)) for t0 in grips]
+    return grips
+
+
+def _shows_behind(ch, fr: Dict[str, Any], tool, tool_fr: Dict[str, Any]) -> float:
+    """Share of ``tool`` in sight with its holder drawn over it."""
+    mine = _stage_polys(ch, fr, [p["id"] for p in ch.rig["parts"]])
+    polys = _stage_polys(tool, tool_fr, [p["id"] for p in tool.rig["parts"]])
+    xs, ys = [q[0] for p in polys for q in p], [q[1] for p in polys for q in p]
+    k = C.POSE_READ_CROSS_CELLS / max(1.0, max(ys) - min(ys), max(xs) - min(xs))
+    box = (min(xs) - 1, min(ys) - 1, int((max(xs) - min(xs) + 2) * k) + 1, int((max(ys) - min(ys) + 2) * k) + 1)
+    return 1.0 - _covered(_mask_of(mine, box, k), [_mask_of(polys, box, k)])
+
+
+def _head_back(ch, fr: Dict[str, Any], tool, tool_fr: Dict[str, Any], turn: Sequence[str]) -> Tuple[float, float]:
+    """(degrees the head leans back so ``tool`` leaves the face, the share it covers then); 0: no lean helps."""
+    from src.gallery.visuals import cutout as CU
+    from src.gallery.visuals import rigs as R
+    g = groups(ch.rig)
+    polys = _stage_polys(tool, tool_fr, [p["id"] for p in tool.rig["parts"]])
+    if not polys:
+        return 0.0, 0.0
+
+    def cover(deg: float) -> float:
+        T = fr["T"]
+        if deg:
+            pose = {q: dict(p) for q, p in fr["pose"].items()}
+            for pid in turn:
+                pose.setdefault(pid, {})["rotate"] = float(pose.get(pid, {}).get("rotate", 0.0)) - deg / len(turn)
+            R.limit_pose(ch.rig, pose)
+            T = R.pose_transforms(ch.rig, {**pose, "__root__": fr["root"]})
+        posed = {**fr, "T": T}
+        head = _stage_polys(ch, posed, g["head"])
+        xs, ys = [q[0] for poly in head for q in poly], [q[1] for poly in head for q in poly]
+        if not xs or not any(min(q[0] for q in p) <= max(xs) and max(q[0] for q in p) >= min(xs)
+                             and min(q[1] for q in p) <= max(ys) and max(q[1] for q in p) >= min(ys) for p in polys):
+            return 0.0
+        k = C.POSE_READ_CROSS_CELLS / max(1.0, max(ys) - min(ys))
+        box = (min(xs) - 1, min(ys) - 1, int((max(xs) - min(xs) + 2) * k) + 1, int((max(ys) - min(ys) + 2) * k) + 1)
+        hm, tm = _mask_of(head, box, k), _mask_of(polys, box, k)
+        return _covered(tm, [hm & _mask_of([[CU._stage_pt(ch, posed, *q) for q in b]], box, k)
+                             for b in _face_boxes(ch.rig, T)])
+    at = cover(0.0)
+    if at <= C.POSE_READ_FACE_SHARE:
+        return 0.0, at
+    best = (at, 0.0)
+    deg = C.POSE_READ_STEP_DEG
+    while deg <= C.POSE_READ_BACK_MAX_DEG:
+        got = cover(deg)
+        if got <= C.POSE_READ_FACE_SHARE * 0.8:  # the ease between two samples stays clear too
+            return deg, got
+        best = min(best, (got, deg))
+        deg += C.POSE_READ_STEP_DEG
+    return (best[1], best[0]) if best[0] <= at / 2 else (0.0, at)
+
+
 def _smooth(u: float) -> float:
     u = max(0.0, min(1.0, u))
     return u * u * (3 - 2 * u)
@@ -508,6 +747,7 @@ def _smooth(u: float) -> float:
 # ── words ─────────────────────────────────────────────────────────────────
 
 _WHAT = {"limb_head": "{limb} covers the face ({value:.0%} of an eye / the mouth)",
+         "prop_head": "what the {limb} holds covers the face ({value:.0%} of an eye / the mouth)",
          "pair": "both {limb}s draw as one shape (only {value:.0f} deg apart, bent and off the ground)",
          "gap": "head comes off the body ({value:.1%} of the height)"}
 
@@ -529,7 +769,7 @@ def fault_text(ch, f: Dict[str, Any], frames: Optional[List[Dict[str, Any]]] = N
         far = f["limb"].endswith("_r") and AIM.arms(ch.rig, "far")
         text += (f"; the arm crosses the face to {f['aim']} at that target: {f['aim']} at a point lower or further "
                  "ahead of it" + (', or with hand "far" (drawn behind the head)' if far else ""))
-    elif frames is not None and f["rule"] in ("limb_head", "pair"):
+    elif frames is not None and f["rule"] in ("limb_head", "prop_head", "pair"):
         fr = frames[f["i"]]
         c = clearing_turn(ch.rig, fr, f, loose_ends(ch, fr.get("t", f["worst_t"])))
         if c is not None:
@@ -564,7 +804,8 @@ def check(facts) -> List[Dict[str, Any]]:
             span = f"{fx['t0']:.2f}s" if fx["t1"] - fx["t0"] < 1e-6 else f"{fx['t0']:.2f}-{fx['t1']:.2f}s"
             out.append({"kind": "pose", "class": FIXED, "t": [fx["t0"], fx["t1"]],
                         "text": f"{cid}: engine motion re-posed for readability ({_WHAT[fx['rule']].split(' (')[0].format(limb=_limb_word(fx['limb']) if fx['rule'] != 'pair' else fx['limb'])}): "
-                                f"{fx['joint']} turned {fx['turn']:+.0f} deg at {span}"})
+                                + (f"{fx['joint']} turned {fx['turn']:+.0f} deg" if fx["joint"] else
+                                   "drawn behind the head") + f" at {span}"})
         for sg in ch.segs:
             if getattr(sg, "hand_note", "") == "far":
                 out.append({"kind": "pose", "class": FIXED, "t": [sg.t0, sg.t1],
@@ -626,7 +867,7 @@ def check_gestures(facts) -> List[Dict[str, Any]]:
             from src.gallery.visuals import aim as AIM
             what = aim.ev["to"] + (f"'s {aim.ev['part']}" if aim.ev.get("part") else "") if aim.ev else \
                 f"[{aim.xy[0]:.0f}, {aim.xy[1]:.0f}]"
-            limb = "hand" if AIM.arms(ch.rig, aim.hand) else ("beak" if ch.rig.get("kind") == "bird" else "muzzle")
+            limb = (aim.use or "hand") if AIM.arms(ch.rig, aim.hand, aim.use) else ("beak" if ch.rig.get("kind") == "bird" else "muzzle")
             low = getattr(s, "aim_below", 0.0) > C.CUTOUT_AIM_LOW_SHARE * miss  # short downwards: nearer won't help
             came = [c for c in ch.segs if not c.additive and c.t1 <= s.t0 + 1e-6]
             placed = bool(came) and getattr(max(came, key=lambda c: c.t1), "reach_touch", False)
@@ -694,6 +935,12 @@ def _holder(ch, t: float) -> Optional[str]:
     return None
 
 
+def _had(ch, t: float) -> Optional[str]:
+    """Who holds ``ch`` at t, or held it last (set down, the hand still at it)."""
+    last = max((e for e in getattr(ch, "attach_events", None) or [] if e["t0"] <= t), key=lambda e: e["t0"], default=None)
+    return last["to"] if last is not None and not last.get("flight") else None
+
+
 def _mask_of(polys, box, k):
     import numpy as np
     from PIL import Image, ImageDraw
@@ -707,20 +954,53 @@ def _mask_of(polys, box, k):
 
 
 def draw_rank(chars: Dict[str, Any], depth: Optional[Tuple[List[str], Dict[str, Any]]], t: float) -> List[str]:
-    """Ids in drawing order at t: the render's own (depth order + z keys) when known, else the cast order with
-    held things after their holder."""
+    """Ids in drawing order at t: the render's own (depth order + z keys) when known, else the cast order with held
+    things after their holder; then what the call stacks itself (above / below / layer, from its beat on, and z)."""
     if depth:
         from src.gallery.visuals import depth as DEPTH
         ids, keys = depth
         got = [chars[c] for c in ids if c in chars]
-        return [c.id for c in DEPTH._rank_at(got, keys or {}, t)] + [c for c in chars if c not in ids]
-    order = list(chars)
-    for cid in list(order):
-        h = _holder(chars[cid], t)
-        if h in order and order.index(h) > order.index(cid):
-            order.remove(cid)
-            order.insert(order.index(h) + 1, cid)
-    return order
+        order = [c.id for c in DEPTH._rank_at(got, keys or {}, t)] + [c for c in chars if c not in ids]
+    else:
+        order = list(chars)
+        for cid in list(order):
+            h = _holder(chars[cid], t)
+            if h in order and order.index(h) > order.index(cid):
+                order.remove(cid)
+                order.insert(order.index(h) + 1, cid)
+    return _stacked(chars, order, t)
+
+
+def _stacked(chars: Dict[str, Any], order: List[str], t: float) -> List[str]:
+    """``order`` with the places live at t (cutout ``_layered_scene``: the character's own, or its last restack)."""
+    from src.gallery.visuals import layering as LY
+    places = {}
+    for cid in order:
+        ch = chars[cid]
+        place = dict(getattr(ch, "place", None) or {})
+        if not place and getattr(ch, "attach_events", None):
+            place = {"above": ch.attach_events[0]["to"]}
+        for t0, pl, _w in sorted(getattr(ch, "restack", None) or [], key=lambda r: r[0]):
+            if t0 <= t + 1e-6:
+                place = pl
+        places[cid] = {k: x for k, x in place.items() if k not in ("above", "below") or x in chars and x != cid}
+    zs = {cid: _z_now(chars[cid], t) for cid in order}
+    if not any(zs.values()) and not any(getattr(chars[c], "place", None) or getattr(chars[c], "restack", None)
+                                        for c in order):
+        return order
+    rows = LY.stack([{"id": c, "default": C.LAYER_DEFAULT, "where": c, **places[c]} for c in order], C.LAYER_NAMES, [])
+    out = [order[i] for n in C.LAYER_NAMES for i in sorted(rows.get(n, []), key=lambda i: zs[order[i]])]
+    return out + [c for c in order if c not in out]
+
+
+def _z_now(ch, t: float) -> float:
+    z = getattr(ch, "z", None)
+    for t0, x in sorted(getattr(ch, "z_keys", None) or []):
+        if t0 <= t + 1e-6:
+            z = x
+    if z == C.VISUAL_Z_GROUND:
+        return float(ch.pos_at(t)[1])
+    return float(z) if isinstance(z, (int, float)) else 0.0
 
 
 def cross_faults(chars: Dict[str, Any], frames: Dict[str, List[Dict[str, Any]]], times: Sequence[float],

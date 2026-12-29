@@ -271,6 +271,29 @@ def _validate_mcp_command(command, args, env) -> Optional[str]:
     return None
 
 
+def _find_mcp_server(db, ref: str):
+    """Server row by id, else by its one matching name."""
+    from core.database import McpServer
+    ref = str(ref or "").strip()
+    rows = db.query(McpServer).all()
+    hit = [s for s in rows if s.id == ref] or [
+        s for s in rows if ref and str(s.name or "").strip().casefold() == ref.casefold()]
+    return hit[0] if len(hit) == 1 else None
+
+
+def _mcp_connect_result(name: str, sid: str, out: Dict, done: str) -> Dict:
+    """What a connect attempt gave; a turn's tools are fixed at its start, so new ones wait for the next message."""
+    if out["connected"]:
+        text = f"{done} '{name}': connected, {len(out['tools'])} tools"
+        if out["tools"]:
+            text += (": " + ", ".join(out["tools"]) + ". Tools not in this turn's TOOL CATALOG can be called from "
+                     "the user's next message on; say so.")
+        return {"response": text, "server_id": sid, "tools": out["tools"], "exit_code": 0}
+    why = ("it needs the user to authorize it (Settings > Integrations, the server's card)" if out["needs_auth"]
+           else out["error"] or "no answer")
+    return {"error": f"{done} '{name}', but it is not connected: {why}", "server_id": sid, "exit_code": 1}
+
+
 async def do_manage_mcp(content: str, owner: Optional[str] = None) -> Dict:
     """Manage MCP servers: list, add, delete, enable, disable, reconnect."""
     try:
@@ -294,7 +317,8 @@ async def do_manage_mcp(content: str, owner: Optional[str] = None) -> Dict:
                 tool_count = st.get("tool_count", 0)
                 items.append({"id": s.id, "name": s.name, "transport": s.transport,
                               "is_enabled": s.is_enabled, "status": status,
-                              "tool_count": tool_count})
+                              "tool_count": tool_count,
+                              **({"error": st["error"]} if st.get("error") else {})})
             return {"response": f"{len(items)} MCP servers", "servers": items, "exit_code": 0}
 
     elif action == "add":
@@ -319,19 +343,14 @@ async def do_manage_mcp(content: str, owner: Optional[str] = None) -> Dict:
             db.add(srv)
             db.commit()
         mcp = get_mcp_manager()
-        tool_count = 0
-        if mcp:
-            try:
-                await mcp.connect_server(
-                    sid, name, "stdio", command=command,
-                    args=cmd_args if isinstance(cmd_args, list) else json.loads(cmd_args),
-                    env=env if isinstance(env, dict) else json.loads(env),
-                )
-                st = mcp.get_server_status(sid)
-                tool_count = st.get("tool_count", 0)
-            except Exception as e:
-                logger.warning(f"MCP connect failed for {name}: {e}")
-        return {"response": f"Added MCP server '{name}' ({tool_count} tools)", "exit_code": 0}
+        if not mcp:
+            return {"response": f"Added MCP server '{name}' (not connected: no MCP manager)", "exit_code": 0}
+        from src.mcp_host.connect import reconnect_saved
+        out = await reconnect_saved(mcp, {
+            "server_id": sid, "name": name, "transport": "stdio", "command": command,
+            "args": cmd_args if isinstance(cmd_args, list) else json.loads(cmd_args),
+            "env": env if isinstance(env, dict) else json.loads(env), "url": None, "headers": None})
+        return _mcp_connect_result(name, sid, out, "Added")
 
     elif action == "delete":
         sid = args.get("server_id", "")
@@ -351,46 +370,30 @@ async def do_manage_mcp(content: str, owner: Optional[str] = None) -> Dict:
             db.commit()
             return {"response": f"Deleted MCP server '{name}'", "exit_code": 0}
 
-    elif action == "reconnect":
-        sid = args.get("server_id", "")
+    elif action in ("reconnect", "enable", "disable"):
+        from core.database import SessionLocal
+        from src.mcp_host.connect import reconnect_saved, saved_config
+        ref = args.get("server_id") or args.get("name") or ""
         mcp = get_mcp_manager()
-        if not mcp:
+        if action == "reconnect" and not mcp:
             return {"error": "MCP manager not available", "exit_code": 1}
-        try:
-            await mcp.disconnect_server(sid)
-            from core.database import SessionLocal, McpServer
-            with SessionLocal() as db2:
-                srv = db2.query(McpServer).filter(McpServer.id == sid).first()
-                if srv:
-                    from src.mcp_host.manager import server_request_headers
-                    _args = json.loads(srv.args) if srv.args else []
-                    _env = json.loads(srv.env) if srv.env else {}
-                    await mcp.connect_server(
-                        server_id=sid,
-                        name=srv.name,
-                        transport=srv.transport,
-                        command=srv.command,
-                        args=_args,
-                        env=_env,
-                        url=srv.url,
-                        headers=server_request_headers(srv),
-                    )
-                    st = mcp.get_server_status(sid)
-                    return {"response": f"Reconnected '{srv.name}' ({st.get('tool_count', 0)} tools)", "exit_code": 0}
-                return {"error": f"Server {sid} not found", "exit_code": 1}
-        except Exception as e:
-            return {"error": str(e), "exit_code": 1}
-
-    elif action in ("enable", "disable"):
-        sid = args.get("server_id", "")
-        from core.database import SessionLocal, McpServer
         with SessionLocal() as db:
-            srv = db.query(McpServer).filter(McpServer.id == sid).first()
+            srv = _find_mcp_server(db, ref)
             if not srv:
-                return {"error": f"Server {sid} not found", "exit_code": 1}
-            srv.is_enabled = (action == "enable")
-            db.commit()
-            return {"response": f"MCP server '{srv.name}' {action}d", "exit_code": 0}
+                return {"error": f"Server {ref} not found (list gives ids and names)", "exit_code": 1}
+            sid, name = srv.id, srv.name
+            if action == "reconnect" and not srv.is_enabled:
+                return {"error": f"MCP server '{name}' is switched off; enable it instead", "exit_code": 1}
+            if action != "reconnect":
+                srv.is_enabled = (action == "enable")
+                db.commit()
+            config = saved_config(srv) if action != "disable" else None
+        if action == "disable" or not mcp:
+            if mcp:
+                await mcp.disconnect_server(sid)
+            return {"response": f"MCP server '{name}' {action}d", "exit_code": 0}
+        out = await reconnect_saved(mcp, config)
+        return _mcp_connect_result(name, sid, out, "Retried" if action == "reconnect" else "Enabled")
 
     elif action == "list_tools":
         mcp = get_mcp_manager()

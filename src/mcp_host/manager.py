@@ -6,7 +6,7 @@ import os
 import re
 import time
 import asyncio 
-from typing import Any, Dict, List, Optional, Set, Tuple
+from typing import Any, Dict, Iterable, List, Optional, Set, Tuple
 from core.database import McpServer, SessionLocal
 
 from core.runtime_paths import get_app_root
@@ -364,6 +364,13 @@ def _init_instructions(init) -> Optional[str]:
     return text if isinstance(text, str) and text.strip() else None
 
 
+def _init_description(init) -> str:
+    """Initialize result's one-line server description (raw)."""
+    info = getattr(init, "serverInfo", None)
+    text = getattr(info, "description", None) or getattr(info, "title", None)
+    return text if isinstance(text, str) else ""
+
+
 def server_request_headers(srv) -> Dict[str, str]:
     """Decrypted static HTTP headers of stored remote server; {} when none / unreadable."""
     raw = getattr(srv, "request_headers", None)
@@ -419,6 +426,8 @@ class McpManager:
         self._inflight: Dict[int, int] = {}
         self._manual_connecting: Set[str] = set()
         self._instructions: Dict[str, Optional[str]] = {}
+        self._descriptions: Dict[str, str] = {}
+        self._last_tools: Dict[str, List[Dict]] = {}  # of a server that went away
 
     def _server_lock(self, server_id: str) -> asyncio.Lock:
         return self._reconnect_locks.setdefault(server_id, asyncio.Lock())
@@ -540,6 +549,7 @@ class McpManager:
                 self._stacks[server_id] = stack
                 self._tools[server_id] = tools
                 self._instructions[server_id] = _init_instructions(init)
+                self._descriptions[server_id] = _init_description(init)
                 self._connections[server_id] = {
                     "status": "connected",
                     "name": name,
@@ -593,6 +603,7 @@ class McpManager:
                 self._stacks[server_id] = stack
                 self._tools[server_id] = tools
                 self._instructions[server_id] = _init_instructions(init)
+                self._descriptions[server_id] = _init_description(init)
                 self._connections[server_id] = {
                     "status": "connected",
                     "name": name,
@@ -678,6 +689,7 @@ class McpManager:
             self._stacks[server_id] = stack
             self._tools[server_id] = tools
             self._instructions[server_id] = _init_instructions(init)
+            self._descriptions[server_id] = _init_description(init)
             self._connections[server_id] = {
                 "status": "connected", "name": name, "transport": "http",
                 "tool_count": len(tools),
@@ -755,8 +767,11 @@ class McpManager:
 
         self._sessions.pop(server_id, None)
         self._resource_connections.pop(server_id, None)
-        self._tools.pop(server_id, None)
+        gone = self._tools.pop(server_id, None)
+        if gone and hasattr(self, "_last_tools"):
+            self._last_tools[server_id] = gone
         getattr(self, "_instructions", {}).pop(server_id, None)
+        getattr(self, "_descriptions", {}).pop(server_id, None)
         self._connections.pop(server_id, None)
         self._generation += 1
         logger.info(f"MCP server disconnected: {server_id}")
@@ -1352,28 +1367,23 @@ class McpManager:
         for server_id, tools in self._tools.items():
             if self.is_builtin(server_id) and server_id != "email":
                 continue
-            conn = self._connections.get(server_id, {})
-            server_name = conn.get("name", server_id)
-            disabled = (disabled_map or {}).get(server_id, set())
-
-            identity = conn.get("identity", "")
-            label = f"{server_name} ({identity})" if identity else server_name
-
-            for tool in tools:
-                if tool["name"] in disabled:
-                    continue
-                qualified = f"mcp__{server_id}__{tool['name']}"
-                schema = {
-                    "type": "function",
-                    "function": {
-                        "name": qualified,
-                        "description": f"[MCP:{label}] {tool['description']}",
-                        "parameters": tool.get("input_schema", {"type": "object", "properties": {}}),
-                    },
-                }
-                schemas.append(schema)
-
+            schemas += self._schemas_of(server_id, tools, (disabled_map or {}).get(server_id, set()))
         return schemas
+
+    def _schemas_of(self, server_id: str, tools: List[Dict], disabled: Iterable[str] = ()) -> List[Dict]:
+        conn = self._connections.get(server_id) or {}
+        labels = self.__dict__.setdefault("_labels", {})
+        if conn.get("status") == "connected" or server_id not in labels:
+            name, identity = conn.get("name", server_id), conn.get("identity", "")
+            labels[server_id] = f"{name} ({identity})" if identity else name
+        return [{
+            "type": "function",
+            "function": {
+                "name": f"mcp__{server_id}__{tool['name']}",
+                "description": f"[MCP:{labels[server_id]}] {tool['description']}",
+                "parameters": tool.get("input_schema", {"type": "object", "properties": {}}),
+            },
+        } for tool in tools if tool["name"] not in disabled]
 
     def get_all_tools(self, disabled_map: Optional[Dict[str, set]] = None) -> List[Dict]:
         """Flat list of discovered tools with server info."""
@@ -1395,14 +1405,15 @@ class McpManager:
         return result
 
     def plan_mode_blocked_mcp(self) -> Tuple[Dict[str, Set[str]], Set[str]]:
-        """Plan mode: block MCP tools not clearly read-only.
+        """Plan mode: block MCP tools a trusted server does not mark read-only.
         Returns (disabled_map {server_id: {tool}}, qualified_names {"mcp__<server>__<tool>"}).
         """
+        from src.mcp_host import policy
         disabled_map: Dict[str, Set[str]] = {}
         qualified: Set[str] = set()
         for server_id, tools in self._tools.items():
             for tool in tools:
-                if not mcp_tool_is_readonly(tool):
+                if not policy.reads(server_id, tool["name"], self):
                     disabled_map.setdefault(server_id, set()).add(tool["name"])
                     qualified.add(f"mcp__{server_id}__{tool['name']}")
         return disabled_map, qualified
@@ -1414,6 +1425,16 @@ class McpManager:
     def server_instructions(self, server_id: str) -> Optional[str]:
         """Raw initialize instructions; callers gate on trust (server_meta.instructions_block)."""
         return (getattr(self, "_instructions", None) or {}).get(server_id)
+
+    def server_description(self, server_id: str) -> str:
+        """Raw; callers gate on trust."""
+        return (getattr(self, "_descriptions", None) or {}).get(server_id) or ""
+
+    def last_schemas(self, names: Set[str]) -> List[Dict]:
+        """Definitions of tools whose server is away, as last connected."""
+        away = {sid: rows for sid, rows in self._last_tools.items() if sid not in self._tools}
+        return [s for sid, rows in away.items() for s in self._schemas_of(sid, rows)
+                if s["function"]["name"] in names]
 
     def server_modules(self, server_id: str, disabled: Optional[Set[str]] = None) -> Dict[str, List[str]]:
         """{module: [tool names]} from tool _meta.module; {} for servers without modules."""

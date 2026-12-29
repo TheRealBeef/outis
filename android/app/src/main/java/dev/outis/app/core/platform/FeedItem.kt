@@ -28,7 +28,7 @@ data class FeedItem(
     val quiet: Boolean = false,
     /** `summary`: the short text a notification shows. */
     val summary: String? = null,
-    /** `read`: seen elsewhere, or settled (a lead question answered; server notifications.settle): never notified. */
+    /** `read`: seen elsewhere, or settled (a question answered; server notifications.settle): never notified. */
     val read: Boolean = false,
     /** Messages with pictures: the first picture's URL (`data.attachments[0].url`), shown big. */
     val picture: String? = null,
@@ -139,10 +139,10 @@ data class FeedPage(val items: List<FeedItem>, val lastId: String?) {
 enum class NotifyChannel(val id: String, val label: String, val description: String, val important: Boolean) {
     SECURITY("security", "Security", "Keys use, system status and Trust triage flags", true),
     TURNS("turns", "Chat turns", "A chat turn finished while the app was closed", false),
-    APPROVALS("approvals", "Approvals", "A tool call waits for your OK", true),
+    APPROVALS("approvals", "Approvals", "A tool call waits for your approval", true),
     QUESTIONS("questions", "Questions", "The agent asked you something", true),
     PLAN_CHANGES("plan_changes", "Plan changes", "A plan change waits for you", false),
-    HELPERS("helpers", "Helpers and continuations", "Helpers, goals and project leads: finished, failed or stopped", false),
+    HELPERS("helpers", "Helpers and continuations", "Helpers and goals: finished, failed or stopped", false),
     AUTOMATIONS("automations", "Automations", "Automation results and failures", false),
     EMAIL("email", "Email", "New and urgent email", true),
     REMINDERS("reminders", "Task reminders", "Reminders for your tasks", true),

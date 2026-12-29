@@ -1,0 +1,711 @@
+{
+ "name": "Cake display",
+ "kind": "object",
+ "colours": {
+  "wood": "#8f5f3b",
+  "frame": "#d9d2c4",
+  "plinth": "#5d4a3e",
+  "glass": "#d3e2e6",
+  "pink": "#dc8f9d",
+  "cream": "#f2e8d4",
+  "choc": "#69422b",
+  "crust": "#c98a3e",
+  "red": "#b03b33",
+  "line": "#35302b"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0.0,
+    0.0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -59.5,
+       -8
+      ],
+      [
+       59.5,
+       -8
+      ],
+      [
+       59.5,
+       0
+      ],
+      [
+       -59.5,
+       0
+      ]
+     ],
+     "fill": "$plinth",
+     "smooth": false
+    },
+    {
+     "shape": "rect",
+     "x": -63.5,
+     "y": -56,
+     "w": 127,
+     "h": 48,
+     "r": 0.96,
+     "fill": "$wood"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       60.14,
+       -52.64
+      ],
+      [
+       63.5,
+       -56
+      ],
+      [
+       63.5,
+       -8
+      ],
+      [
+       -63.5,
+       -8
+      ],
+      [
+       -60.14,
+       -11.36
+      ],
+      [
+       60.14,
+       -11.36
+      ]
+     ],
+     "fill": "$wood.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -40.4,
+       -48
+      ],
+      [
+       -35.8,
+       -48
+      ],
+      [
+       -35.8,
+       -16
+      ],
+      [
+       -40.4,
+       -16
+      ]
+     ],
+     "fill": "$wood.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -15.000000000000004,
+       -48
+      ],
+      [
+       -10.400000000000004,
+       -48
+      ],
+      [
+       -10.400000000000004,
+       -16
+      ],
+      [
+       -15.000000000000004,
+       -16
+      ]
+     ],
+     "fill": "$wood.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       10.400000000000002,
+       -48
+      ],
+      [
+       15.000000000000002,
+       -48
+      ],
+      [
+       15.000000000000002,
+       -16
+      ],
+      [
+       10.400000000000002,
+       -16
+      ]
+     ],
+     "fill": "$wood.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       35.8,
+       -48
+      ],
+      [
+       40.4,
+       -48
+      ],
+      [
+       40.4,
+       -16
+      ],
+      [
+       35.8,
+       -16
+      ]
+     ],
+     "fill": "$wood.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -63.5,
+     "y": -153,
+     "w": 127,
+     "h": 97,
+     "r": 1.94,
+     "fill": "$frame"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -59.5,
+       -148
+      ],
+      [
+       59.5,
+       -148
+      ],
+      [
+       59.5,
+       -60
+      ],
+      [
+       -59.5,
+       -60
+      ]
+     ],
+     "fill": "$glass",
+     "smooth": false
+    },
+    {
+     "shape": "rect",
+     "x": -59.5,
+     "y": -104.0,
+     "w": 119,
+     "h": 5,
+     "r": 0.1,
+     "fill": "$frame"
+    },
+    {
+     "shape": "rect",
+     "x": -29.4,
+     "y": -111.0,
+     "w": 8,
+     "h": 7,
+     "r": 0.14,
+     "fill": "$frame"
+    },
+    {
+     "shape": "rect",
+     "x": -47.4,
+     "y": -115.0,
+     "w": 44,
+     "h": 5,
+     "r": 0.1,
+     "fill": "$frame"
+    },
+    {
+     "shape": "rect",
+     "x": -43.4,
+     "y": -132.0,
+     "w": 36,
+     "h": 18,
+     "r": 0.36,
+     "fill": "$choc"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -42.4,
+       -124.5
+      ],
+      [
+       -8.399999999999999,
+       -124.5
+      ],
+      [
+       -8.399999999999999,
+       -119.9
+      ],
+      [
+       -42.4,
+       -119.9
+      ]
+     ],
+     "fill": "$cream",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -44.4,
+       -136.0
+      ],
+      [
+       -6.399999999999999,
+       -136.0
+      ],
+      [
+       -6.399999999999999,
+       -128.0
+      ],
+      [
+       -15.399999999999999,
+       -130.0
+      ],
+      [
+       -23.4,
+       -127.0
+      ],
+      [
+       -33.4,
+       -130.0
+      ],
+      [
+       -44.4,
+       -128.0
+      ]
+     ],
+     "fill": "$pink",
+     "smooth": false
+    },
+    {
+     "shape": "circle",
+     "cx": -25.4,
+     "cy": -138.0,
+     "r": 4,
+     "fill": "$red"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       4.969999999999999,
+       -115.0
+      ],
+      [
+       22.97,
+       -115.0
+      ],
+      [
+       19.97,
+       -104.0
+      ],
+      [
+       7.969999999999999,
+       -104.0
+      ]
+     ],
+     "fill": "$choc",
+     "smooth": false
+    },
+    {
+     "shape": "ellipse",
+     "cx": 13.969999999999999,
+     "cy": -118.0,
+     "rx": 11,
+     "ry": 6,
+     "rotate": 0,
+     "fill": "$pink"
+    },
+    {
+     "shape": "ellipse",
+     "cx": 13.969999999999999,
+     "cy": -123.0,
+     "rx": 7,
+     "ry": 5,
+     "rotate": 0,
+     "fill": "$pink"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       30.370000000000005,
+       -115.0
+      ],
+      [
+       48.370000000000005,
+       -115.0
+      ],
+      [
+       45.370000000000005,
+       -104.0
+      ],
+      [
+       33.370000000000005,
+       -104.0
+      ]
+     ],
+     "fill": "$choc",
+     "smooth": false
+    },
+    {
+     "shape": "ellipse",
+     "cx": 39.370000000000005,
+     "cy": -118.0,
+     "rx": 11,
+     "ry": 6,
+     "rotate": 0,
+     "fill": "$cream"
+    },
+    {
+     "shape": "ellipse",
+     "cx": 39.370000000000005,
+     "cy": -123.0,
+     "rx": 7,
+     "ry": 5,
+     "rotate": 0,
+     "fill": "$cream"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -50.019999999999996,
+       -61
+      ],
+      [
+       -47.019999999999996,
+       -70
+      ],
+      [
+       -39.019999999999996,
+       -76
+      ],
+      [
+       -27.019999999999996,
+       -76
+      ],
+      [
+       -19.019999999999996,
+       -70
+      ],
+      [
+       -16.019999999999996,
+       -61
+      ],
+      [
+       -24.019999999999996,
+       -64
+      ],
+      [
+       -33.019999999999996,
+       -66
+      ],
+      [
+       -42.019999999999996,
+       -64
+      ]
+     ],
+     "fill": "$crust",
+     "smooth": false
+    },
+    {
+     "shape": "line",
+     "points": [
+      [
+       -38.019999999999996,
+       -75
+      ],
+      [
+       -40.019999999999996,
+       -66
+      ]
+     ],
+     "stroke": "$crust.shade",
+     "width": 2.2,
+     "smooth": false
+    },
+    {
+     "shape": "line",
+     "points": [
+      [
+       -28.019999999999996,
+       -75
+      ],
+      [
+       -26.019999999999996,
+       -66
+      ]
+     ],
+     "stroke": "$crust.shade",
+     "width": 2.2,
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -14.459999999999994,
+       -61
+      ],
+      [
+       -11.459999999999994,
+       -70
+      ],
+      [
+       -3.4599999999999937,
+       -76
+      ],
+      [
+       8.540000000000006,
+       -76
+      ],
+      [
+       16.540000000000006,
+       -70
+      ],
+      [
+       19.540000000000006,
+       -61
+      ],
+      [
+       11.540000000000006,
+       -64
+      ],
+      [
+       2.5400000000000063,
+       -66
+      ],
+      [
+       -6.459999999999994,
+       -64
+      ]
+     ],
+     "fill": "$crust",
+     "smooth": false
+    },
+    {
+     "shape": "line",
+     "points": [
+      [
+       -2.4599999999999937,
+       -75
+      ],
+      [
+       -4.459999999999994,
+       -66
+      ]
+     ],
+     "stroke": "$crust.shade",
+     "width": 2.2,
+     "smooth": false
+    },
+    {
+     "shape": "line",
+     "points": [
+      [
+       7.540000000000006,
+       -75
+      ],
+      [
+       9.540000000000006,
+       -66
+      ]
+     ],
+     "stroke": "$crust.shade",
+     "width": 2.2,
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       19.83,
+       -70
+      ],
+      [
+       53.83,
+       -70
+      ],
+      [
+       49.83,
+       -61
+      ],
+      [
+       23.83,
+       -61
+      ]
+     ],
+     "fill": "$crust",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       21.83,
+       -70
+      ],
+      [
+       27.83,
+       -76
+      ],
+      [
+       45.83,
+       -76
+      ],
+      [
+       51.83,
+       -70
+      ]
+     ],
+     "fill": "$red",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       38.10000000000001,
+       -145
+      ],
+      [
+       56.5,
+       -145
+      ],
+      [
+       56.5,
+       -124
+      ]
+     ],
+     "fill": "$glass.light",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -63.5,
+       -153
+      ],
+      [
+       63.5,
+       -153
+      ],
+      [
+       56.9,
+       -164
+      ],
+      [
+       -56.9,
+       -164
+      ]
+     ],
+     "fill": "$frame",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -54.9,
+       -162.5
+      ],
+      [
+       -19.050000000000004,
+       -162.5
+      ],
+      [
+       -21.589999999999996,
+       -159.2
+      ],
+      [
+       -53.9,
+       -159.2
+      ]
+     ],
+     "fill": "$frame.light",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  }
+ ],
+ "units": 2,
+ "line": {
+  "colour": "$line",
+  "width": 2
+ },
+ "asset": {
+  "style": "professional",
+  "id": "cake_display",
+  "name": "cake display",
+  "group": "objects",
+  "subgroup": "household",
+  "tags": [
+   "cake display",
+   "pastry case",
+   "display case",
+   "glass case",
+   "cakes",
+   "croissant",
+   "bakery",
+   "cafe",
+   "shop",
+   "fixture"
+  ],
+  "kind": "object",
+  "template": "object_rigid",
+  "size_cm": {
+   "h": 130,
+   "w": 100,
+   "d": 65
+  },
+  "drawn": "front",
+  "main": "wood",
+  "tier": 2,
+  "aliases": [
+   "pastry case",
+   "cake cabinet",
+   "bakery display"
+  ]
+ },
+ "views": {
+  "front": {}
+ },
+ "description": "Professional cake display seen front-on: a glass case on a slatted wooden base, a pink-iced chocolate cake and two cupcakes on the upper shelf, two croissants and a cherry pie below. Room fixture: floor_* slots."
+}

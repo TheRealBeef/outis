@@ -53,20 +53,19 @@ export function dayGroup(value, now = Date.now()) {
   return 'Older';
 }
 
-/** Live chats: not archived, named, not incognito. */
+/** Live chats: not archived, not a Nobody chat of this tab. */
 export function liveChats(sessions, { isIncognito = () => false } = {}) {
-  return (sessions || []).filter((s) => s && s.id && !s.archived && !isIncognito(s.id)
-    && (s.name || '').trim() !== 'Nobody' && (s.name || '').trim() !== 'Incognito');
+  return (sessions || []).filter((s) => s && s.id && !s.archived && !isIncognito(s.id));
 }
 
-/** Project id of a chat: the row's `project_id`, else the loaded project list. Lead and worker chats are members too. */
+/** Project id of a chat: the row's `project_id`, else the loaded project list. */
 export function projectIdOf(s, projectOf = new Map()) {
   if (!s) return '';
   const p = projectOf.get(s.id);
   return String(s.project_id || (p && p.id) || '');
 }
 
-/** Chats lists: chats in no project (project, lead and worker chats live under Projects) and no page review
+/** Chats lists: chats in no project (those live under Projects) and no page review
  *  chat (those live under their wiki page). */
 export const AUTOMATIONS_FOLDER = 'Automations';
 export function isAutomationChat(s) {
@@ -79,19 +78,18 @@ export function plainChats(chats, projectOf = new Map()) {
 
 /**
  * Strip candidates: plain chats, plus project chats the user wrote in (automation chats never) (`user_wrote`: a user row typed in that
- * chat; lead steers, project-page messages and wakeups don't count).
+ * chat; project-page messages and wakeups don't count).
  */
 export function stripChats(chats, projectOf = new Map()) {
   return (chats || []).filter((s) => !s.page_review && !isAutomationChat(s)
     && (!projectIdOf(s, projectOf) || !!s.user_wrote));
 }
 
-/** Projects button state: {running, needs} counts of projects (a lead runs or a member chat runs / needs you). */
+/** Projects button state: {running, needs} counts of projects (a member chat runs / needs you). */
 export function projectStates({ projects = [], chats = [], states = new Map(), projectOf = new Map(), needProjects = new Set() }) {
   const run = new Set();
   const need = new Set();
   for (const p of projects) {
-    if (p && p.lead && p.lead.status === 'active') run.add(p.id);
     if (p && needProjects.has(p.id)) need.add(p.id);
   }
   const live = new Set(projects.map((p) => p && p.id));

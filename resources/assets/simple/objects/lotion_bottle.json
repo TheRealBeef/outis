@@ -1,0 +1,725 @@
+{
+ "name": "Lotion bottle",
+ "kind": "object",
+ "colours": {
+  "bottle": "#ff8fa3",
+  "collar": "#e8557a",
+  "pump": "#fff8ee",
+  "label": "#fff3dc",
+  "leaf": "#5cc46a",
+  "cream": "#fffdf6",
+  "line": "#a03a52"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    -9.055,
+    -50.0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       10.945,
+       -96.0
+      ],
+      [
+       9.885,
+       -114.5
+      ],
+      [
+       9.535,
+       -115.89
+      ],
+      [
+       8.645,
+       -116.72
+      ],
+      [
+       7.245,
+       -117.0
+      ],
+      [
+       -25.355,
+       -117.0
+      ],
+      [
+       -26.755,
+       -116.72
+      ],
+      [
+       -27.645,
+       -115.89
+      ],
+      [
+       -27.995,
+       -114.5
+      ],
+      [
+       -29.055,
+       -96.0
+      ]
+     ],
+     "fill": "$collar",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -5.265,
+       -96.0
+      ],
+      [
+       10.945,
+       -96.0
+      ],
+      [
+       9.885,
+       -114.5
+      ],
+      [
+       9.535,
+       -115.89
+      ],
+      [
+       8.645,
+       -116.72
+      ],
+      [
+       7.245,
+       -117.0
+      ],
+      [
+       4.155,
+       -117.0
+      ]
+     ],
+     "fill": "$collar.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       19.845,
+       0.0
+      ],
+      [
+       22.075,
+       -0.44
+      ],
+      [
+       23.455,
+       -1.78
+      ],
+      [
+       23.955,
+       -4.0
+      ],
+      [
+       25.835,
+       -70.0
+      ],
+      [
+       25.705,
+       -72.62
+      ],
+      [
+       25.155,
+       -75.16
+      ],
+      [
+       24.205,
+       -77.6
+      ],
+      [
+       14.655,
+       -97.3
+      ],
+      [
+       13.595,
+       -98.8
+      ],
+      [
+       12.155,
+       -99.7
+      ],
+      [
+       10.345,
+       -100.0
+      ],
+      [
+       -28.455,
+       -100.0
+      ],
+      [
+       -30.265,
+       -99.7
+      ],
+      [
+       -31.705,
+       -98.8
+      ],
+      [
+       -32.765,
+       -97.3
+      ],
+      [
+       -42.315,
+       -77.6
+      ],
+      [
+       -43.265,
+       -75.16
+      ],
+      [
+       -43.815,
+       -72.62
+      ],
+      [
+       -43.945,
+       -70.0
+      ],
+      [
+       -42.065,
+       -4.0
+      ],
+      [
+       -41.565,
+       -1.78
+      ],
+      [
+       -40.185,
+       -0.44
+      ],
+      [
+       -37.955,
+       0.0
+      ]
+     ],
+     "fill": "$bottle",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -18.135,
+       0.0
+      ],
+      [
+       19.845,
+       0.0
+      ],
+      [
+       22.075,
+       -0.44
+      ],
+      [
+       23.455,
+       -1.78
+      ],
+      [
+       23.955,
+       -4.0
+      ],
+      [
+       25.835,
+       -70.0
+      ],
+      [
+       25.705,
+       -72.62
+      ],
+      [
+       25.665,
+       -72.81
+      ]
+     ],
+     "fill": "$bottle.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -32.155,
+       -21.0
+      ],
+      [
+       -31.825,
+       -19.33
+      ],
+      [
+       -30.825,
+       -18.33
+      ],
+      [
+       -29.155,
+       -18.0
+      ],
+      [
+       11.045,
+       -18.0
+      ],
+      [
+       12.715,
+       -18.33
+      ],
+      [
+       13.715,
+       -19.33
+      ],
+      [
+       14.045,
+       -21.0
+      ],
+      [
+       14.045,
+       -65.0
+      ],
+      [
+       13.715,
+       -66.67
+      ],
+      [
+       12.715,
+       -67.67
+      ],
+      [
+       11.045,
+       -68.0
+      ],
+      [
+       -29.155,
+       -68.0
+      ],
+      [
+       -30.825,
+       -67.67
+      ],
+      [
+       -31.825,
+       -66.67
+      ],
+      [
+       -32.155,
+       -65.0
+      ]
+     ],
+     "fill": "$label",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -7.305,
+       -18.0
+      ],
+      [
+       11.045,
+       -18.0
+      ],
+      [
+       12.715,
+       -18.33
+      ],
+      [
+       13.715,
+       -19.33
+      ],
+      [
+       14.045,
+       -21.0
+      ],
+      [
+       14.045,
+       -53.49
+      ]
+     ],
+     "fill": "$label.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -9.055,
+       -31.0
+      ],
+      [
+       2.286,
+       -36.623
+      ],
+      [
+       4.945,
+       -49.0
+      ],
+      [
+       -6.396,
+       -43.377
+      ]
+     ],
+     "fill": "$leaf",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -9.055,
+       -31.0
+      ],
+      [
+       -11.714,
+       -43.377
+      ],
+      [
+       -23.055,
+       -49.0
+      ],
+      [
+       -20.396,
+       -36.623
+      ]
+     ],
+     "fill": "$leaf",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  },
+  {
+   "id": "pump",
+   "joint": [
+    -9.055,
+    -117.0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -16.055,
+       -138.0
+      ],
+      [
+       -2.055,
+       -138.0
+      ],
+      [
+       -2.055,
+       -109.0
+      ],
+      [
+       -16.055,
+       -109.0
+      ]
+     ],
+     "fill": "$pump.shade",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -27.055,
+       -134.0
+      ],
+      [
+       -28.135,
+       -134.22
+      ],
+      [
+       -28.705,
+       -134.88
+      ],
+      [
+       -28.755,
+       -135.98
+      ],
+      [
+       -26.505,
+       -151.03
+      ],
+      [
+       -25.915,
+       -152.68
+      ],
+      [
+       -24.775,
+       -153.67
+      ],
+      [
+       -23.055,
+       -154.0
+      ],
+      [
+       2.945,
+       -154.0
+      ],
+      [
+       4.275,
+       -153.96
+      ],
+      [
+       5.595,
+       -153.84
+      ],
+      [
+       6.915,
+       -153.65
+      ],
+      [
+       41.485,
+       -147.44
+      ],
+      [
+       42.855,
+       -146.92
+      ],
+      [
+       43.675,
+       -145.94
+      ],
+      [
+       43.945,
+       -144.5
+      ],
+      [
+       43.945,
+       -126.5
+      ],
+      [
+       43.775,
+       -125.67
+      ],
+      [
+       43.275,
+       -125.17
+      ],
+      [
+       42.445,
+       -125.0
+      ],
+      [
+       30.445,
+       -125.0
+      ],
+      [
+       29.575,
+       -125.16
+      ],
+      [
+       28.965,
+       -125.65
+      ],
+      [
+       28.615,
+       -126.46
+      ],
+      [
+       26.945,
+       -134.0
+      ]
+     ],
+     "fill": "$pump",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -27.555,
+       -135.0
+      ],
+      [
+       -27.055,
+       -141.0
+      ],
+      [
+       42.445,
+       -137.0
+      ],
+      [
+       42.445,
+       -126.0
+      ],
+      [
+       29.945,
+       -126.0
+      ],
+      [
+       27.945,
+       -135.0
+      ]
+     ],
+     "fill": "$pump.shade",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": -1
+  },
+  {
+   "id": "lotion",
+   "joint": [
+    35.945,
+    -130.0
+   ],
+   "shapes": [],
+   "parent": "pump",
+   "z": -2,
+   "swaps": {
+    "drop": {
+     "shapes": [
+      {
+       "shape": "poly",
+       "points": [
+        [
+         40.945,
+         -107.0
+        ],
+        [
+         44.945,
+         -115.0
+        ],
+        [
+         40.945,
+         -130.0
+        ],
+        [
+         30.945,
+         -130.0
+        ],
+        [
+         26.945,
+         -115.0
+        ],
+        [
+         30.945,
+         -107.0
+        ]
+       ],
+       "fill": "$cream",
+       "smooth": false
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "grip",
+   "joint": [
+    -9.055,
+    -50.0
+   ],
+   "shapes": [],
+   "parent": "body",
+   "z": 0
+  }
+ ],
+ "units": 2,
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "views": {
+  "side": {}
+ },
+ "states": {
+  "idle": {
+   "pump": {
+    "y": 0.0
+   },
+   "lotion": {
+    "swap": "drop",
+    "scale_x": 0.08,
+    "scale_y": 0.08
+   }
+  },
+  "pressed": {
+   "pump": {
+    "y": 0.233766
+   },
+   "lotion": {
+    "swap": "drop",
+    "scale_x": 1,
+    "scale_y": 1
+   }
+  }
+ },
+ "variants": {
+  "colour": {
+   "light_blue": {
+    "colours": {
+     "bottle": "#6cc3ff",
+     "line": "#2a6a96",
+     "collar": "#2f8be0"
+    }
+   },
+   "green": {
+    "colours": {
+     "bottle": "#7ed98a",
+     "line": "#33753d",
+     "collar": "#3fa552"
+    }
+   },
+   "yellow": {
+    "colours": {
+     "bottle": "#ffd23f",
+     "line": "#94690f",
+     "collar": "#f29a1f"
+    }
+   }
+  }
+ },
+ "asset": {
+  "style": "simple",
+  "size_cm": {
+   "h": 20,
+   "w": 11
+  },
+  "id": "lotion_bottle",
+  "name": "lotion bottle",
+  "emoji": "1F9F4",
+  "group": "objects",
+  "subgroup": "household",
+  "tags": [
+   "lotion",
+   "lotion bottle",
+   "pump bottle",
+   "hand cream",
+   "moisturizer",
+   "sunscreen",
+   "shampoo",
+   "liquid soap",
+   "bathroom",
+   "household"
+  ],
+  "kind": "object",
+  "template": "object_rigid",
+  "drawn": "side",
+  "main": "bottle",
+  "tier": 2,
+  "wear": {
+   "part": "hand_r",
+   "point": "centre",
+   "fit": "held",
+   "self": "grip"
+  }
+ },
+ "description": "Simple lotion bottle with a pump, side view, nozzle to the right: a straight-sided bottle with cut shoulders, a wedge nozzle and one chord shade; pink bottle, deeper pink collar, white pump, cream label with a green leaf sprig. States idle and pressed (the pump goes down and a dollop of lotion comes out of the nozzle): do them in turn to pump. Colours pink / light_blue / green / yellow. Holdable: attach {\"to\": \"<person>\"} puts it in the hand (asset.wear: its drawing-less grip part on the hand_r centre, fit held (its real size against the holder's); attach keys given override it: part hand_l, fit, behind ...); front view on a front-facing person. Standalone it keeps its own drawing."
+}

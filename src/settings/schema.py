@@ -81,7 +81,7 @@ CHOICES: dict[str, tuple[tuple[Any, str], ...]] = {
                                  ("chat", "Ask once per chat, then auto-review")),
     "persona_auto_switch": (("off", "Only when I pick"), ("suggest", "Suggest a switch"), ("auto", "Switch automatically")),
     "plan_cards_mode": (("first_and_big", "First message and big tasks"), ("big", "Big tasks"),
-                        ("always", "Before any change"), ("off", "Only in Plan mode")),
+                        ("always", "Before any change"), ("off", "Only in a Plan chat")),
     "plan_edits_ask": (("always", "Always"), ("outside", "Only after outside content"),
                        ("never", "Never (applied, shown as changed, Undo)")),
     "plan_outside_adds": (("ask", "Ask with a plan change card"), ("direct", "Apply directly (marked)")),
@@ -131,21 +131,13 @@ DISPLAY_SCALES: dict[str, tuple[int, str]] = {
 NUMBERS: dict[str, tuple] = {
     "agent_max_rounds": (1, 500, 1, "steps"),
     "wakeup_max_pending": (1, 10, 1, "wakeups"),
-    "wakeup_max_per_day": (0, 500, 1, "wakeups"),
+    "autonomous_run_check": (1, 500, 1, "runs"),
     "wakeup_max_idle": (1, 10, 1, "wakeups"),
     "wakeup_min_delay_minutes": (1, 60, 1, "min"),
-    "wakeup_loop_max": (1, 50, 1, "turns"),
-    "goal_max_turns": (1, 1000, 1, "turns"),
-    "goal_max_hours": (1, 168, 1, "h"),
     "video_render_max_minutes": (1, C.VIDEO_RENDER_MAX_MINUTES_LIMIT, 1, "min"),
     "goal_max_idle": (1, 20, 1, "turns"),
-    "lead_max_hours": (1, C.LEAD_MAX_HOURS_CAP, 1, "h"),
-    "lead_max_turns": (1, C.LEAD_MAX_TURNS_CAP, 1, "turns"),
-    "lead_max_chats": (1, C.LEAD_MAX_CHATS_CAP, 1, "chats"),
     "helper_max_parallel": (0, 8, 1, "helpers"),
-    "helper_max_per_day": (0, 200, 1, "helpers"),
-    "helper_max_rounds": (1, 200, 1, "steps"),
-    "helper_timeout_minutes": (1, 480, 1, "min"),
+    "helper_step_check": (5, 1000, 5, "steps"),
     "agent_max_tool_calls": (0, 1000, 1, "calls"),
     "auto_compact_threshold_percent": (50, 95, 1, "%"),
     "compaction_summary_max_percent": (2, 25, 1, "%"),
@@ -310,21 +302,17 @@ _adv("organise_batch_items", "organise_run_tokens", "organise_call_tokens", "org
 _card("library.structure", "organise_inbox_filing", "organise_consolidate",
       "vault_enrich", "vault_media_folder")
 _card("projects.lifecycle", "project_delete_days", "project_warn_days", "project_recap_every", "project_quiet_again_days",
-      "project_purge_archive_folder", "project_card_facts",
-      "lead_max_hours", "lead_max_turns", "lead_max_chats")
-_adv("lead_max_hours", "lead_max_turns", "lead_max_chats")
+      "project_purge_archive_folder", "project_card_facts")
 _card("agent.loop", "plan_cards_mode", "plan_verify", "long_output_to_page", "chat_tool_grants",
       "agent_max_tool_calls", "agent_max_rounds", "agent_empty_final_retry", "full_tool_descriptions",
       "chat_grant_groups", "tool_grants_as_messages", "agent_verifier_subagent",
       "agent_stream_timeout_seconds")
 _adv("agent_max_rounds", "agent_max_tool_calls", "agent_stream_timeout_seconds", "agent_empty_final_retry",
      "agent_verifier_subagent", "full_tool_descriptions", "chat_grant_groups", "tool_grants_as_messages")
-_card("agent.continuations", "helper_max_parallel", "wakeup_max_per_day", "wakeup_lookout_watch",
-      "wakeup_loop_max", "wakeup_max_pending", "wakeup_max_idle", "wakeup_min_delay_minutes",
-      "goal_max_turns", "goal_max_hours", "goal_max_idle",
-      "helper_max_per_day", "helper_max_rounds", "helper_timeout_minutes", "video_render_max_minutes")
-_adv("wakeup_loop_max", "wakeup_max_pending", "wakeup_max_idle", "wakeup_min_delay_minutes", "goal_max_turns",
-     "goal_max_hours", "goal_max_idle", "helper_max_per_day", "helper_max_rounds", "helper_timeout_minutes",
+_card("agent.continuations", "autonomous_run_check", "helper_max_parallel", "helper_step_check",
+      "wakeup_lookout_watch", "wakeup_max_pending", "wakeup_max_idle", "wakeup_min_delay_minutes",
+      "goal_max_idle", "video_render_max_minutes")
+_adv("wakeup_max_pending", "wakeup_max_idle", "wakeup_min_delay_minutes", "goal_max_idle",
      "video_render_max_minutes")
 _card("personas.switch", "persona_auto_switch")
 _card("agent.context", "agent_input_token_budget_mode", "agent_input_token_budget", "auto_compact_threshold_percent",

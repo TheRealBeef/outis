@@ -16,7 +16,7 @@ const SKILL_EDITOR = '../skills/editor.js?v=20261027b9';
 const API = '/api/drafts/';
 const TYPE_ICON = {
   automations: CONCEPT.automations, skills: CONCEPT.skills, entities: CONCEPT.entities, tasks: CONCEPT.tasks,
-  notes: CONCEPT.notes, leads: CONCEPT.lead, events: CONCEPT.calendar, documents: CONCEPT.documents,
+  notes: CONCEPT.notes, events: CONCEPT.calendar, documents: CONCEPT.documents,
 };
 const STATUS_LABEL = {
   pending: 'Not saved', saving: 'Saving', saved: 'Saved', discarded: 'Discarded', expired: 'Expired', failed: 'Failed',
@@ -220,7 +220,7 @@ async function _openSuggestionWizard(card, d) {
   try {
     const mod = await import('../automations/wizard.js');
     if (!(await mod.startAutomationWizard(d.wizard_text || d.title || '', { direct: true }))) return;
-    window.needsYou?.closePopover?.();
+    window.needsYou?.leaveInbox?.();
     (await import('./reviewUpdates.js?v=20261027b9')).closeReviewUpdates();
   } catch (e) {
     _showError(card, e.message);

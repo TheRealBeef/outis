@@ -1,4 +1,4 @@
-"""Wiki folder structure: structural overview (Restructure lead's scoping input, ``find_wiki overview``),
+"""Wiki folder structure: structural overview (Restructure's scoping input, ``find_wiki overview``),
 folder moves, folder notes."""
 from __future__ import annotations
 
@@ -42,7 +42,7 @@ _FIXED_GUARD: ContextVar[bool] = ContextVar("wiki_fixed_guard", default=False)
 
 
 def restructure_chat(owner, session_id: Optional[str]) -> bool:
-    """Chat belongs to the owner's Wiki structure project (lead, workers, members)."""
+    """Chat belongs to the owner's Wiki structure project."""
     if not session_id:
         return False
     from src.constants import PROJECT_KIND_WIKI_STRUCTURE
@@ -240,7 +240,7 @@ def _in(path: str, folder: str) -> bool:
 
 def overview(owner) -> Dict[str, Any]:
     """Structural map of the wiki (no page text): folders with page counts, MOCs, most-linked pages and the
-    folders they link to, root pages, Inbox, fixed internal folders, lint counts. The Restructure lead's
+    folders they link to, root pages, Inbox, fixed internal folders, lint counts. The Restructure run's
     scoping input and ``find_wiki overview``."""
     from core.database import VaultLink, VaultPage
     from src.constants import (VAULT_INBOX_FOLDER, VAULT_TRASH_FOLDER, WIKI_FIXED_FOLDERS,

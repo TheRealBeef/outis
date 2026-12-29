@@ -1,0 +1,522 @@
+{
+ "name": "Whiteboard",
+ "kind": "object",
+ "colours": {
+  "frame": "#b4bcc4",
+  "board": "#f6f8f9",
+  "ink": "#33639a",
+  "red": "#b84a40",
+  "green": "#3f8152",
+  "note": "#ecc95a",
+  "note2": "#dd8d9b",
+  "line": "#3a4048"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0.0,
+    0.0
+   ],
+   "shapes": [
+    {
+     "shape": "rect",
+     "x": -105.0,
+     "y": -128,
+     "w": 210,
+     "h": 122,
+     "r": 2.44,
+     "fill": "$frame"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -101.0,
+       -124
+      ],
+      [
+       101.0,
+       -124
+      ],
+      [
+       101.0,
+       -10
+      ],
+      [
+       -101.0,
+       -10
+      ]
+     ],
+     "fill": "$board",
+     "smooth": false,
+     "stroke_width": 1.4
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -98.0,
+       -121
+      ],
+      [
+       -61.0,
+       -121
+      ],
+      [
+       -87.0,
+       -55.60000000000001
+      ],
+      [
+       -98.0,
+       -55.60000000000001
+      ]
+     ],
+     "fill": "$board.light",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "line",
+     "points": [
+      [
+       -87.0,
+       -106
+      ],
+      [
+       -87.0,
+       -24
+      ],
+      [
+       -19.0,
+       -24
+      ]
+     ],
+     "stroke": "$line",
+     "width": 1.92,
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -79.0,
+       -44
+      ],
+      [
+       -69.0,
+       -44
+      ],
+      [
+       -69.0,
+       -24
+      ],
+      [
+       -79.0,
+       -24
+      ]
+     ],
+     "fill": "$ink",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -64.0,
+       -56
+      ],
+      [
+       -54.0,
+       -56
+      ],
+      [
+       -54.0,
+       -24
+      ],
+      [
+       -64.0,
+       -24
+      ]
+     ],
+     "fill": "$ink",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -49.0,
+       -52
+      ],
+      [
+       -39.0,
+       -52
+      ],
+      [
+       -39.0,
+       -24
+      ],
+      [
+       -49.0,
+       -24
+      ]
+     ],
+     "fill": "$red",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -34.0,
+       -76
+      ],
+      [
+       -24.0,
+       -76
+      ],
+      [
+       -24.0,
+       -24
+      ],
+      [
+       -34.0,
+       -24
+      ]
+     ],
+     "fill": "$green",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -5.0,
+       -106
+      ],
+      [
+       3.0,
+       -106
+      ],
+      [
+       3.0,
+       -98
+      ],
+      [
+       -5.0,
+       -98
+      ]
+     ],
+     "fill": "$green",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "line",
+     "points": [
+      [
+       9.0,
+       -102
+      ],
+      [
+       51.0,
+       -102
+      ]
+     ],
+     "stroke": "$ink",
+     "width": 2.4,
+     "smooth": true
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -5.0,
+       -89
+      ],
+      [
+       3.0,
+       -89
+      ],
+      [
+       3.0,
+       -81
+      ],
+      [
+       -5.0,
+       -81
+      ]
+     ],
+     "fill": "$green",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "line",
+     "points": [
+      [
+       9.0,
+       -85
+      ],
+      [
+       41.0,
+       -85
+      ]
+     ],
+     "stroke": "$ink",
+     "width": 2.4,
+     "smooth": true
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -5.0,
+       -72
+      ],
+      [
+       3.0,
+       -72
+      ],
+      [
+       3.0,
+       -64
+      ],
+      [
+       -5.0,
+       -64
+      ]
+     ],
+     "fill": "$red",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "line",
+     "points": [
+      [
+       9.0,
+       -68
+      ],
+      [
+       47.0,
+       -68
+      ]
+     ],
+     "stroke": "$ink",
+     "width": 2.4,
+     "smooth": true
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -5.0,
+       -55
+      ],
+      [
+       3.0,
+       -55
+      ],
+      [
+       3.0,
+       -47
+      ],
+      [
+       -5.0,
+       -47
+      ]
+     ],
+     "fill": "$red",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "line",
+     "points": [
+      [
+       9.0,
+       -51
+      ],
+      [
+       35.0,
+       -51
+      ]
+     ],
+     "stroke": "$ink",
+     "width": 2.4,
+     "smooth": true
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       67.0,
+       -112
+      ],
+      [
+       89.0,
+       -112
+      ],
+      [
+       89.0,
+       -90
+      ],
+      [
+       67.0,
+       -90
+      ]
+     ],
+     "fill": "$note",
+     "smooth": false,
+     "stroke_width": 1.4
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       63.0,
+       -83
+      ],
+      [
+       85.0,
+       -83
+      ],
+      [
+       85.0,
+       -61
+      ],
+      [
+       63.0,
+       -61
+      ]
+     ],
+     "fill": "$note2",
+     "smooth": false,
+     "stroke_width": 1.4
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       68.0,
+       -55
+      ],
+      [
+       90.0,
+       -55
+      ],
+      [
+       90.0,
+       -33
+      ],
+      [
+       68.0,
+       -33
+      ]
+     ],
+     "fill": "$note",
+     "smooth": false,
+     "stroke_width": 1.4
+    },
+    {
+     "shape": "rect",
+     "x": -58.800000000000004,
+     "y": -10,
+     "w": 117.60000000000001,
+     "h": 10,
+     "r": 0.2,
+     "fill": "$frame"
+    },
+    {
+     "shape": "rect",
+     "x": -44,
+     "y": -15,
+     "w": 19,
+     "h": 5,
+     "r": 2,
+     "fill": "$ink",
+     "stroke_width": 1.2
+    },
+    {
+     "shape": "rect",
+     "x": -20,
+     "y": -15,
+     "w": 19,
+     "h": 5,
+     "r": 2,
+     "fill": "$red",
+     "stroke_width": 1.2
+    },
+    {
+     "shape": "rect",
+     "x": 4,
+     "y": -15,
+     "w": 19,
+     "h": 5,
+     "r": 2,
+     "fill": "$green",
+     "stroke_width": 1.2
+    },
+    {
+     "shape": "rect",
+     "x": 32,
+     "y": -18,
+     "w": 20,
+     "h": 8,
+     "r": 2,
+     "fill": "$frame.shade",
+     "stroke_width": 1.2
+    }
+   ],
+   "std": "body",
+   "z": 0
+  }
+ ],
+ "units": 2,
+ "line": {
+  "colour": "$line",
+  "width": 2
+ },
+ "asset": {
+  "style": "professional",
+  "id": "whiteboard",
+  "name": "whiteboard",
+  "group": "objects",
+  "subgroup": "office",
+  "tags": [
+   "whiteboard",
+   "meeting board",
+   "board",
+   "office",
+   "plan",
+   "chart",
+   "sticky notes",
+   "fixture"
+  ],
+  "kind": "object",
+  "template": "object_rigid",
+  "size_cm": {
+   "h": 98,
+   "w": 160,
+   "d": 6
+  },
+  "drawn": "front",
+  "main": "board",
+  "tier": 2,
+  "aliases": [
+   "meeting board",
+   "dry erase board"
+  ],
+  "shadow": "none"
+ },
+ "views": {
+  "front": {}
+ },
+ "description": "Professional whiteboard seen front-on: a white board in a metal frame with a rising bar chart, a list, three sticky notes and a tray with pens and an eraser. Room fixture: hangs on a wall."
+}

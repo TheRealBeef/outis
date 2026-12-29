@@ -22,18 +22,6 @@ logger = logging.getLogger(__name__)
 RESEARCH_DATA_DIR = Path(DEEP_RESEARCH_DIR)
 _PAGE_FALLBACK_MODE = "rendered_page_fallback"
 _RESEARCH_SESSION_ID_RE = re.compile(r"^[A-Za-z0-9-]{1,128}$")
-_SEARCH_CONTINUATIONS = {
-    "search",
-    "search this",
-    "can you search",
-    "can you search this",
-    "please search",
-    "look it up",
-    "look this up",
-    "web search",
-    "use web",
-    "search online",
-}
 
 
 def _bounded_int(value, *, default: int, minimum: int, maximum: int) -> int:
@@ -261,106 +249,12 @@ def update_research_json(session_id: str, mutate, *, create: bool = True) -> Opt
     return store_transaction(lambda: lock_base)(_txn)()
 
 
-def persist_chat_research(session_manager, session_id: str, result: str, sources=None, findings=None) -> bool:
-    """Append finished report to chat. False if chat gone; save error raises."""
-    from core.models import ChatMessage
-    from src.chat.request import clean_thinking_for_save
-    sess = session_manager.get_session(session_id)
-    if not sess:
-        logger.warning("Session %s expired before research completed", session_id)
-        return False
-    md = {"research": True, "model": sess.model}
-    if sources:
-        md["research_sources"] = sources
-    if findings:
-        md["research_findings"] = findings
-    clean, md = clean_thinking_for_save(result, md)
-    already = any(
-        getattr(m, "role", None) == "assistant" and getattr(m, "content", None) == clean
-        and (getattr(m, "metadata", None) or {}).get("research")
-        for m in (sess.history or [])
-    )
-    if not already:
-        sess.add_message(ChatMessage("assistant", clean, metadata=md))
-    session_manager.save_sessions()
-    logger.info("Research result persisted to DB for session %s", session_id)
-    return True
-
-
 class ResearchHandler:
 
     def __init__(self):
         self._active_tasks: Dict[str, dict] = {}
         RESEARCH_DATA_DIR.mkdir(parents=True, exist_ok=True)
 
-
-    async def synthesize_query(
-        self, sess, latest_message: str,
-        llm_endpoint: str, llm_model: str, llm_headers: dict = None,
-    ) -> str:
-        """Conversation -> one research query; latest message on failure."""
-        history = getattr(sess, 'history', [])
-
-        _AFFIRMATIONS = {
-            "yes", "y", "yeah", "yep", "yup", "sure", "sure thing", "ok", "okay",
-            "k", "kk", "go", "go ahead", "go for it", "do it", "please",
-            "yes please", "sounds good", "continue", "proceed", "lets go",
-            "let's go", "yes go ahead",
-        }
-
-        def _normalize(text: str) -> str:
-            return (text or "").strip().lower().strip("!.? ")
-
-        def _is_continuation(text: str) -> bool:
-            normalized = re.sub(r"\s+", " ", _normalize(text))
-            return normalized in _AFFIRMATIONS or normalized in _SEARCH_CONTINUATIONS
-
-        def _fallback() -> str:
-            normalized = _normalize(latest_message)
-            if normalized and not _is_continuation(latest_message):
-                return latest_message
-            for m in history:
-                c = (m.content or "").strip()
-                if m.role == "user" and c and not _is_continuation(c):
-                    return c
-            return latest_message
-
-        if len(history) <= 1:
-            return _fallback()
-
-        recent = history[-6:]
-        convo = "\n".join(
-            f"{'User' if m.role == 'user' else 'Assistant'}: {m.content[:500]}"
-            for m in recent if m.content
-        )
-        convo += f"\nUser: {latest_message}"
-
-        try:
-            from src.constants import UI_HELPER_TIMEOUT_SECONDS
-            from src.models.llm_core import helper_call_kwargs, llm_call_async
-
-            response = await llm_call_async(
-                url=llm_endpoint,
-                model=llm_model,
-                messages=[{"role": "user", "content":
-                    "Read this conversation and write a single, specific research query that captures "
-                    "what the user wants to know. Include all relevant context, constraints, and preferences "
-                    "they mentioned. Output ONLY the research query — nothing else.\n\n"
-                    f"Conversation:\n{convo}"
-                }],
-                temperature=0.1,
-                headers=llm_headers,
-                timeout=UI_HELPER_TIMEOUT_SECONDS,
-                max_retries=1,
-                **helper_call_kwargs(200),
-            )
-            query = strip_thinking(response).strip().strip('"\'')
-            if query and len(query) > 5:
-                return query
-        except Exception as e:
-            logger.warning(f"Query synthesis failed: {e}")
-
-        return _fallback()
 
     async def generate_plan(
         self, query: str, llm_endpoint: str, llm_model: str, llm_headers: dict = None,

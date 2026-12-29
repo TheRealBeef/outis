@@ -96,7 +96,8 @@ def _chats(owner, ids: Iterable[str]) -> Dict[str, Dict[str, Any]]:
         q = db.query(Session).filter(Session.id.in_(ids), Session.trashed_at.is_(None))
         if owner:
             q = q.filter(Session.owner == owner)
-        rows = [s for s in q.all() if not _is_hidden_session_name(s.name) and s.memory_extraction_enabled is not False]
+        rows = [s for s in q.all() if not s.incognito and not _is_hidden_session_name(s.name)
+                and s.memory_extraction_enabled is not False]
         auto = {r[0] for r in db.query(Automation.session_id).filter(Automation.session_id.isnot(None)).all()}
         proj = {r[0] for r in db.query(ProjectChat.session_id).filter(ProjectChat.session_id.in_(ids)).all()}
     return {s.id: {"name": s.name or "Chat", "project": s.id in proj} for s in rows if s.id not in auto}

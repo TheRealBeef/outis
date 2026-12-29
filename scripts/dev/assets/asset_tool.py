@@ -17,7 +17,9 @@
     python scripts/dev/assets/asset_tool.py room-sheet kitchen -o sheet.png   # light + dark, empty shell, a walk
     python scripts/dev/assets/asset_tool.py room-save kitchen.json            # check + write resources/assets/interiors/
     python scripts/dev/assets/asset_tool.py verb-prompt hug [--about "..."] [--bodies biped]   # verb prompt
-    python scripts/dev/assets/asset_tool.py verb-save hug.json [--delete]     # validate + locked write of the verb
+    python scripts/dev/assets/asset_tool.py verbs hug --file hug.json -o out/ # preview an entry, nothing saved
+    python scripts/dev/assets/asset_tool.py verbs hug [--file hug.json] --cast -o out/   # ... on odd-shaped bodies
+    python scripts/dev/assets/asset_tool.py verb-save hug.json [--allow "biped=why"]   # saved only when all is clear
     python scripts/dev/assets/asset_tool.py verbs pet [--body biped] [--item X] [--partner Y] -o out/  # review strip + checks (exit 1 = look)
 
 ``save`` refuses an asset whose self-check is not clear unless --force. ``recheck`` re-runs the checks on
@@ -71,6 +73,7 @@ def main(argv=None) -> int:
     p.add_argument("json", nargs="?", default="", help='keys to set, e.g. \'{"hues": ["red"], "colours": "..."}\' '
                    "(null drops a key); none = print the row")
     p.add_argument("--replace", action="store_true", help="replace the whole row instead of merging keys")
+    p.add_argument("--append", action="store_true", help="add list entries (interiors, tags) to the row's lists")
     p.add_argument("--delete", action="store_true", help="remove the row")
     sub.add_parser("styles", help="list the style sheets (validated)")
     p = sub.add_parser("recheck", help="self-check every saved pack item again (after tooling changes)")
@@ -109,16 +112,22 @@ def main(argv=None) -> int:
     p.add_argument("file", nargs="?", default="")
     p.add_argument("--name", default="")
     p.add_argument("--delete", action="store_true", help="remove the verb --name")
-    p.add_argument("--full", action="store_true", help="a clip verb: the motion matrix on every pack of its kinds "
-                   "(default: one per style, kind and body plan)")
+    p.add_argument("--allow", action="append", default=[], metavar="ROW=REASON", help="save although this row (biped, "
+                   "fish/flipper) or pack (simple/crocodile) fails; stored in the entry, shown as known later")
+    p.add_argument("--jobs", type=int, default=0, help="rows and packs at once (default: half the cores)")
     p = sub.add_parser("verbs", help="review strip of a verb (a row per body plan) + every verb check")
-    p.add_argument("verb", nargs="?", default="", help="one verb (default: every verb)")
+    p.add_argument("verb", nargs="*", help="verbs (default: every verb)")
+    p.add_argument("--file", default="", help="preview this .json entry instead of the saved one (nothing is saved)")
+    p.add_argument("--cast", action="store_true", help="on the library's short-legged, long-bodied, long-tailed, "
+                   "big-headed and very small bodies instead of the stock actors")
+    p.add_argument("--full", action="store_true", help="its own clips on every pack (default: one per style and plan)")
     p.add_argument("--body", default="", help="only these body plans (comma list)")
-    p.add_argument("--item", default="", help="actor item instead of the body plan's stock one")
+    p.add_argument("--item", default="", help="this actor (item or style/item): only the row of its own body")
     p.add_argument("--partner", default="", help="target / partner item instead of the verb's demo one")
     p.add_argument("--frames", type=int, default=6)
     p.add_argument("--theme", default="light", choices=("light", "dark"))
     p.add_argument("--no-check", action="store_true", help="pictures only")
+    p.add_argument("--jobs", type=int, default=0, help="rows and packs at once (default: half the cores)")
     p.add_argument("-o", "--out", default=".", help="folder for verb-<name>.png")
     a = ap.parse_args(argv)
     if a.cmd.startswith("verb"):
@@ -165,7 +174,7 @@ def main(argv=None) -> int:
             print(f"{a.item}: removed")
         elif a.json:
             try:  # Hue words outside the families are refused (names the valid ones)
-                row = AS.set_item_row(a.item, json.loads(a.json), merge=not a.replace)
+                row = AS.set_item_row(a.item, json.loads(a.json), merge=not a.replace, append=a.append)
             except ValueError as exc:
                 print(f"not changed: {exc}", file=sys.stderr)
                 return 1
@@ -184,7 +193,8 @@ def main(argv=None) -> int:
             print(f"no pack item {a.item!r}" + AS.unknown_note(a.item))
             return 1
         os.makedirs(a.out, exist_ok=True)
-        bad = 0
+        from src.gallery.visuals import motions as M
+        bad = unfit = 0
         for style in styles:
             raw = _raw(f"{style}/{a.item}")
             clips = [c.strip() for c in a.clip.split(",") if c.strip()] or None
@@ -192,22 +202,37 @@ def main(argv=None) -> int:
                                 f"{'-dark' if a.theme == 'dark' else ''}.png")
             from src.gallery.visuals import rigs as R
             rig, _e = R.validate_rig(raw)
-            names = clips or MM.applicable(rig)
+            fits = MM.applicable(rig)
+            names = clips or fits
             unknown = [n for n in names if not n.startswith("state:") and _builtin(n) is None]
             if unknown:
                 print(f"no built-in clip {', '.join(unknown)}; clips that suit it: {', '.join(MM.applicable(rig))}")
                 return 1
-            _motion_sheet(raw, names, a).save(path)
-            print(path)
-            if a.no_check:
+            if not names:
+                print(f"{style}/{a.item}: no clips")
                 continue
+            shown = [n for n in names if n in fits or n.startswith("state:")]
+            if shown:
+                _motion_sheet(raw, shown, a).save(path)
+                print(path)
             for name in names:
+                if name not in shown:
+                    clip = _builtin(name)
+                    why = (f"is made for {', '.join(clip['for'])}, this is a {rig['kind']}" if not M.suits(clip, rig)
+                           else f"does not suit this {rig['kind']} (nothing it moves here)")
+                    print(f"  {style}/{a.item} {name}: left out: {why}")
+                    unfit += 1
+                    continue
+                if a.no_check:
+                    continue
                 found = MM.findings(MM.measure(raw, name))
                 bad += bool(found)
                 for x in found:
                     print(f"  {style}/{a.item} {name}: {x}")
-        print("motion checks:", "clear" if not bad else f"{bad} clip(s) to look at")
-        return 1 if bad else 0
+        text = [f"{bad} clip(s) to look at"] if bad else []
+        text += [f"{unfit} clip(s) do not suit it"] if unfit else []
+        print("motion checks:", "not run" if a.no_check else "; ".join(text) or "clear")
+        return 1 if bad or unfit else 0
     elif a.cmd.startswith("room-"):
         return _room(a)
     elif a.cmd == "styles":
@@ -284,63 +309,167 @@ def _verbs(a) -> int:
         print(VC.prompt(a.verb, a.about, a.bodies))
         return 0
     if a.cmd == "verb-save":
-        if a.delete:
-            if not a.name:
-                print("verb-save --delete needs --name")
-                return 1
-            VB.set_verb(a.name, None)
-            print(f"{a.name}: removed")
-            return 0
-        with open(a.file, encoding="utf-8") as fh:
-            data = json.load(fh)
-        rows = {a.name: data} if a.name else data
-        if not isinstance(rows, dict) or not rows:
-            print("verb-save takes {name: entry} (or an entry with --name)")
-            return 1
-        for name, entry in rows.items():
-            bad = VC.matrix_check(name, entry, full=a.full, workers=min(16, os.cpu_count() or 1))
-            if bad:
-                print(f"{name}: not saved: the motion matrix fails on {len(bad)} pack(s) (fix the clip, never the "
-                      "packs):")
-                for pack, lines in sorted(bad.items()):
-                    print(f"  {pack}: {'; '.join(lines)}")
-                return 1
-            try:
-                VB.set_verb(name, entry)
-            except ValueError as exc:
-                print(f"{name}: not saved:\n{exc}")
-                return 1
-            print(f"{name}: saved in {os.path.relpath(VB.C.VERBS_FILE, ROOT)}")
-        return 0
+        return _verb_save(a)
     for x in VB.problems():
         print(f"table: {x}")
-    names = [a.verb] if a.verb else VB.names()
+    names, entries = list(a.verb), None
+    if a.file:
+        entries = _entries(a.file, names[0] if len(names) == 1 else "")
+        lost = [n for n in names if n not in entries]
+        if lost:
+            print(f"{a.file} has no entry {', '.join(lost)}; it has {', '.join(entries)}")
+            return 1
+        names = names or list(entries)
+    unknown = [n for n in names if n not in (entries or {}) and VB.find(n) is None]
+    if unknown:
+        print(f"no verb {', '.join(unknown)}; the table has {', '.join(VB.names())}")
+        return 1
+    if a.cast and a.item:
+        print("--cast or --item, not both")
+        return 1
+    try:
+        got = VC.review(names or VB.names(), bodies=[b.strip() for b in a.body.split(",") if b.strip()] or None,
+                        item=a.item, partner=a.partner, frames=a.frames, theme=a.theme, check=not a.no_check,
+                        matrix="all" if a.full else "plans", cast=a.cast, entries=entries, workers=max(0, a.jobs))
+    except ValueError as exc:
+        print(f"not played: {exc}")
+        return 1
     os.makedirs(a.out, exist_ok=True)
-    bad = 0
-    for name in names:
-        bodies = [b.strip() for b in a.body.split(",") if b.strip()] or None
-        sheet, res = VC.strip(name, bodies, frames=a.frames, theme=a.theme, item=a.item, check=not a.no_check,
-                              partner=a.partner)
-        path = os.path.join(a.out, f"verb-{name}{'-dark' if a.theme == 'dark' else ''}.png")
-        sheet.save(path)
-        print(path)
-        for body, m in res.items():
-            for x in m["lines"]:
-                print(f"  {name} {body}: {x}")
-            for x in m["body_lines"]:
-                text = " ".join(ln.strip().lstrip("- ") for ln in x.splitlines() if ln.strip()
-                                and not ln.strip().startswith("Invalid cutout"))
-                print(f"  {name} {body}: {text} (body limit: pick a part this body reaches)")
-            bad += bool(m["lines"] or m["body_lines"])  # a body limit is a row to look at, never clear
-        if VB.find(name) and VB.find(name).get("clip") and not a.no_check:
-            with open(VB.C.VERBS_FILE, encoding="utf-8") as fh:
-                raw = json.load(fh)["verbs"].get(VB.find(name)["name"])
-            got = VC.matrix_check(name, raw, workers=min(16, os.cpu_count() or 1)) if raw else {}
-            for pack, lines in sorted(got.items()):
-                print(f"  {name} matrix {pack}: {'; '.join(lines)}")
-            bad += bool(got)
-    print("verb checks:", "clear" if not bad else f"{bad} row(s) to look at")
+    bad = known = played = 0
+    for name, res in got.items():
+        for why in res["left_out"]:
+            print(f"  {name}: left out: {why}")
+        ok = ((entries or {}).get(name) or VB.find(name) or {}).get("known") or {}
+        if res["rows"]:
+            path = os.path.join(a.out, f"verb-{name}{'-cast' if a.cast else ''}{'-dark' if a.theme == 'dark' else ''}.png")
+            VC.compose(name, [r[1] for r in res["rows"] if r[1]], a.theme, "not saved" if entries else "",
+                       ((entries or {}).get(name) or {}).get("description", "")).save(path)
+            print(path + (" (preview: nothing saved)" if entries else ""))
+            played += 1
+        b, k = _verb_lines(name, res, ok)
+        bad, known = bad + b, known + k
+    if a.full:
+        _full_note(a, list(got), entries or {})
+    if a.no_check or not played:
+        print("verb checks: not run" if a.no_check else "verb checks: nothing played")
+        return 0 if played else 1
+    print("verb checks:", (f"{bad} row(s) to look at" if bad else "clear") + (f"; {known} known" if known else ""))
     return 1 if bad or VB.problems() else 0
+
+
+def _full_note(a, names, entries):
+    """Says so where ``--full`` changed nothing."""
+    from src.gallery.visuals import verb_check as VC
+    if a.cast or a.item or a.no_check:
+        print("--full adds nothing with --cast, --item or --no-check: no pack matrix is run there")
+        return
+    with open(VC.C.VERBS_FILE, encoding="utf-8") as fh:
+        table = {**(json.load(fh).get("verbs") or {}), **entries}
+    same = [n for n in names if not VC.full_adds(table.get(n) or {}, n)]
+    if same:
+        print(f"--full adds nothing for {', '.join(same)}: no clip of its own that plays on more packs")
+
+
+def _entries(path, name=""):
+    """{verb: entry} of a verb .json ({name: entry}, or one entry with its name given)."""
+    with open(path, encoding="utf-8") as fh:
+        data = json.load(fh)
+    rows = {name: data} if name and isinstance(data, dict) and name not in data else data
+    if not isinstance(rows, dict) or not rows or not all(isinstance(e, dict) for e in rows.values()):
+        raise SystemExit(f"{path}: takes {{name: entry}} (or one entry, with its name on the command line)")
+    from src.gallery.visuals.words import snake
+    return {snake(n): e for n, e in rows.items()}
+
+
+def _verb_lines(name, res, ok):
+    """Prints a verb's findings; (rows to look at, known rows). ``ok``: {row: reason} accepted at the save."""
+    bad = known = 0
+    for row, _im, m in res["rows"]:
+        head = f"  {name} {row}: " + (f"known ({ok[row]}): " if row in ok else "")
+        for x in m["lines"]:
+            print(head + x)
+        for x in m["body_lines"]:
+            text = " ".join(ln.strip().lstrip("- ") for ln in x.splitlines() if ln.strip()
+                            and not ln.strip().startswith("Invalid cutout"))
+            print(f"{head}{text} (body limit: pick a part this body reaches)")
+        for x in m["facts"]:
+            print(f"  {name} {row}: {x} (a fact, not a fault)")
+        if m["lines"] or m["body_lines"]:  # a body limit is a row to look at, never clear
+            known, bad = known + (row in ok), bad + (row not in ok)
+    for pack, lines in sorted(res["matrix"].items()):
+        print(f"  {name} matrix {pack}: " + (f"known ({ok[pack]}): " if pack in ok else "") + "; ".join(lines))
+        known, bad = known + (pack in ok), bad + (pack not in ok)
+    return bad, known
+
+
+def _verb_save(a) -> int:
+    """Every row of the strip, a step verb's person in every style and every pack its clips play on must be clear, or
+    named by --allow; the --cast rows are printed with their count and hold nothing back."""
+    from src.gallery.visuals import verb_check as VC
+    from src.gallery.visuals import verbs as VB
+    if a.delete:
+        if not a.name:
+            print("verb-save --delete needs --name")
+            return 1
+        VB.set_verb(a.name, None)
+        print(f"{a.name}: removed")
+        return 0
+    if not a.file:
+        print("verb-save takes a .json file ({name: entry}, or an entry with --name)")
+        return 1
+    allow = {}
+    for x in a.allow:
+        row, eq, why = x.partition("=")
+        if not eq or not row.strip() or not why.strip():
+            print(f'--allow {x!r}: "<row>=<reason>", e.g. "biped=the arm crosses the face"')
+            return 1
+        allow[row.strip()] = why.strip()
+    entries = _entries(a.file, a.name)
+    if allow and len(entries) > 1:
+        print("--allow: one verb at a time")
+        return 1
+    try:
+        got = VC.review(list(entries), picture=False, matrix="all", entries=entries, workers=max(0, a.jobs), styles=True)
+        steps = [n for n, e in entries.items() if e.get("bodies")]
+        cast = VC.review(steps, picture=False, matrix="", cast=True, entries=entries,
+                         workers=max(0, a.jobs)) if steps else {}
+    except ValueError as exc:
+        print(f"not saved:\n{exc}")
+        return _refused(a.file, entries)
+    for name, res in got.items():
+        entry = dict(entries[name])
+        if entry.pop("known", None) and not allow:
+            print(f"{name}: known in the file is not read: give --allow again")
+        fails = {r for r, _im, m in res["rows"] if m["lines"] or m["body_lines"]} | set(res["matrix"])
+        bad, _known = _verb_lines(name, res, allow)
+        if name in cast:
+            odd, _known = _verb_lines(f"{name} cast", cast[name], {})
+            print(f"{name}: {odd} of {len(cast[name]['rows'])} --cast rows to look at (information: the save does not "
+                  "wait for them)")
+        if bad:
+            print(f"{name}: not saved: {bad} row(s) fail. Fix the entry (never the packs), or accept a row: --allow "
+                  '"<row>=<reason>"')
+            return _refused(a.file, entries)
+        for row in sorted(set(allow) - fails):
+            print(f"{name}: --allow {row}: no such failing row, not stored")
+        known = {r: allow[r] for r in sorted(fails)}
+        try:
+            VB.set_verb(name, {**entry, **({"known": known} if known else {})})
+        except ValueError as exc:
+            print(f"{name}: not saved:\n{exc}")
+            return _refused(a.file, entries)
+        print(f"{name}: saved in {os.path.relpath(VB.C.VERBS_FILE, ROOT)}" + (
+            f", known: {', '.join(known)}" if known else ""))
+    return 0
+
+
+def _refused(path, entries) -> int:
+    from src.gallery.visuals import verbs as VB
+    for name in entries:
+        print(f"{name}: " + ("the table still has the old entry: `verbs " if VB.find(name) else
+                             "not in the table: `verbs ") + f"{name}` does not show this one. Look at it with "
+              f"`verbs {name} --file {path} -o out/`")
+    return 1
 
 
 if __name__ == "__main__":

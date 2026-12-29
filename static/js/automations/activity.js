@@ -25,7 +25,7 @@ const SEEN_LIST = 'activity';
 const RUN_KEY = (id) => `run:${id}`;
 const EVENT_KIND = {
   helper: [CONCEPT.helper, 'Helper'], goal: [CONCEPT.goal, 'Goal'], plan: [CONCEPT.plan, 'Plan'],
-  research: [CONCEPT.research, 'Research'], lead_run: [CONCEPT.lead, 'Project lead'],
+  research: [CONCEPT.research, 'Research'], lead_run: ['crown', 'Project lead'],  // rows of earlier versions
   mcp: [CONCEPT.external, 'MCP call'],
   issues: [CONCEPT.external, 'Issue sync'],
 };
@@ -329,7 +329,7 @@ function _renderList() {
   if (!_entries.length && !_events.length) {
     list.innerHTML = _error
       ? errorHtml({ text: _error, className: 'automations-empty', action: { label: 'Retry', data: { act: 'retry' } } })
-      : (_loading || !_sig ? '' : (skippedHint || emptyHtml({ icon: 'automation', text: 'Nothing finished yet. Automation runs and chat work that ends (helpers, goals, plans, research, project leads) show up here.', className: 'automations-empty' })));
+      : (_loading || !_sig ? '' : (skippedHint || emptyHtml({ icon: 'automation', text: 'Nothing finished yet. Automation runs and chat work that ends (helpers, goals, plans, research) show up here.', className: 'automations-empty' })));
     if (!list.innerHTML && _loading) renderLoading(list);
     _updateBulk();
     return;
@@ -624,7 +624,7 @@ function _rowHtml(r) {
   const bodyHtml = !open ? '' : `
     <div class="automation-run-body">
       <div class="automation-run-meta">${runMetaHtml(r)}<span class="automation-run-meta-sep" aria-hidden="true">·</span><span class="automation-run-meta-item">${esc(fmtInZone(r.started_at, S.zone, { seconds: true }))}</span></div>
-      ${err ? `<div class="automation-run-error"><div class="automation-section-label">Error</div><pre>${esc(err)}</pre></div>` : ''}
+      ${err ? `<div class="automation-run-error"><div class="automation-section-label">${r.status === 'aborted' ? 'Stopped' : 'Error'}</div><pre>${esc(err)}</pre></div>` : ''}
       ${toolFailuresHtml(r.tool_failures)}
       ${hasMessageArea(r) ? runMessagesHtml(r) : (result.trim() ? `<div class="automation-run-output automation-log-row-body">${outputHtml(result)}</div>` : '')}
       ${timelineSlot(r)}

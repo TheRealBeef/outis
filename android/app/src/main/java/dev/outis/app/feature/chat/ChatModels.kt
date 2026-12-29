@@ -53,7 +53,7 @@ sealed interface Block {
     ) : Block
     /** A message you sent while the agent worked, at the step it reached the agent (chat/renderer.js:509 buildSteerBubble). */
     data class Steer(val text: String, val id: String?,
-                     /** `meta.question_answers`: answered from a question card (LeadAnswersBody). */
+                     /** `meta.question_answers`: answered from a question card (web answerBubble.js). */
                      val questionAnswers: dev.outis.app.feature.projects.QuestionAnswers? = null) : Block
     /** A one-line notice inside the turn (agent guard, budget, Server check, Lookout note). */
     data class Note(
@@ -115,6 +115,7 @@ data class InjectedLine(val label: String, val sender: String, val text: String,
 
 /** The muted line above a turn the agent continued by itself (chat/renderer.js:481 buildContinuationLine). */
 fun continuationText(c: JsonObject): String {
+    if (c.s("origin") in setOf("guided", "question")) return "Started by you"
     val origin = when (c.s("origin")) {
         "plan" -> "with the approved plan"
         "helper" -> "after a helper finished"
@@ -152,6 +153,8 @@ data class AnswerMeta(
     /** A Server check `cut_off` note offering "continue" (src/tools/runtime/server_check.py:766). */
     val cutOff: Boolean = false,
     val cancelled: Boolean = false,
+    /** Outis restarted in the middle of this answer. */
+    val cutByRestart: Boolean = false,
     val resumed: Boolean = false,
     val toolSchemaNames: List<String> = emptyList(),
     val requestedModel: String? = null,
@@ -404,6 +407,7 @@ object HistoryMapper {
     private fun marker(key: String, r: HistoryRow): ChatItem? {
         val m = r.meta
         return when {
+            m.o("chat_type") != null -> CardParser.chatType(m.o("chat_type")!!, r.dbId)?.let { ChatItem.CardItem(key, it) }
             m.o("handoff") != null -> ChatItem.Marker(key, "handoff", r.content, m, r.dbId)
             m.b("compacted") || m.containsKey("compaction_event") -> ChatItem.Marker(key, "compaction", r.content, m, r.dbId)
             else -> null
@@ -446,6 +450,7 @@ object HistoryMapper {
             edited = m.b("edited"),
             cutOff = sc.any { it.s("kind") == "cut_off" && it.a("actions").any { a -> (a as? JsonPrimitive)?.contentOrNull == "continue" } },
             cancelled = m.b("cancelled"),
+            cutByRestart = m.s("stopped_by") == "restart",
             resumed = m.b("resumed"),
             toolSchemaNames = m.a("tool_schema_names").mapNotNull { (it as? JsonPrimitive)?.contentOrNull },
             requestedModel = m.s("requested_model") ?: m.s("selected_model"),
@@ -490,7 +495,7 @@ object HistoryMapper {
      * with the tool rows of each round after them; the saved content replaces the last non-empty round
      * text; `metadata.thinking` goes first; generated images follow their round.
      */
-    /** A steer item (`steer_messages[i]`, `steer_taken` items): text, id, its `meta` lead answers. */
+    /** A steer item (`steer_messages[i]`, `steer_taken` items): text, id, its `meta` answers. */
     fun steerBlock(o: JsonObject): Block.Steer =
         Block.Steer(o.s("text").orEmpty(), o.s("id"), dev.outis.app.feature.projects.QuestionAnswers.parse(o.o("meta")))
 

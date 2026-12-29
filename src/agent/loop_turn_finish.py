@@ -201,7 +201,7 @@ async def finish_unattended(st):
                 yield format_sse({"type": "final_response", "content": st.full_response})
             break
     st.full_response, _fallback_chunk = _empty_response_fallback(
-        st.full_response, st.round_reasoning, st.tool_events
+        st.full_response, st.round_reasoning, st.tool_events, st._unoffered_asked
     )
     if _fallback_chunk:
         yield _fallback_chunk

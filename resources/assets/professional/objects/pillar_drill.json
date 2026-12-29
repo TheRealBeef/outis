@@ -1,0 +1,503 @@
+{
+ "name": "Pillar drill",
+ "kind": "object",
+ "colours": {
+  "machine": "#4a8a6a",
+  "metal": "#c6cdd3",
+  "steel": "#7e8891",
+  "dark": "#555b63",
+  "red": "#a9483a",
+  "green": "#7ba05c",
+  "line": "#2b2b2a"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0.0,
+    0.0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -34,
+       -11
+      ],
+      [
+       34,
+       -11
+      ],
+      [
+       28.6,
+       -20
+      ],
+      [
+       -28.6,
+       -20
+      ]
+     ],
+     "fill": "$machine",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -26.6,
+       -18.5
+      ],
+      [
+       -10.200000000000003,
+       -18.5
+      ],
+      [
+       -11.559999999999999,
+       -15.5
+      ],
+      [
+       -25.6,
+       -15.5
+      ]
+     ],
+     "fill": "$machine.light",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -34,
+     "y": -11,
+     "w": 68,
+     "h": 11,
+     "r": 0.22,
+     "fill": "$machine"
+    },
+    {
+     "shape": "rect",
+     "x": -5.5,
+     "y": -166,
+     "w": 11,
+     "h": 150,
+     "r": 0.22,
+     "fill": "$metal"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       3.5,
+       -164.0
+      ],
+      [
+       5.5,
+       -166
+      ],
+      [
+       5.5,
+       -16
+      ],
+      [
+       -5.5,
+       -16
+      ],
+      [
+       -3.5,
+       -18.0
+      ],
+      [
+       3.5,
+       -18.0
+      ]
+     ],
+     "fill": "$metal.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -10.5,
+     "y": -25,
+     "w": 21,
+     "h": 11,
+     "r": 0.22,
+     "fill": "$machine"
+    },
+    {
+     "shape": "rect",
+     "x": -10.5,
+     "y": -91,
+     "w": 21,
+     "h": 20,
+     "r": 0.4,
+     "fill": "$machine"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -31,
+       -92
+      ],
+      [
+       31,
+       -92
+      ],
+      [
+       26.2,
+       -100
+      ],
+      [
+       -26.2,
+       -100
+      ]
+     ],
+     "fill": "$metal",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -24.2,
+       -98.5
+      ],
+      [
+       -9.3,
+       -98.5
+      ],
+      [
+       -10.54,
+       -95.5
+      ],
+      [
+       -23.2,
+       -95.5
+      ]
+     ],
+     "fill": "$metal.light",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -31,
+     "y": -92,
+     "w": 62,
+     "h": 8,
+     "r": 0.16,
+     "fill": "$steel"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -3,
+       -122
+      ],
+      [
+       3,
+       -122
+      ],
+      [
+       3,
+       -102
+      ],
+      [
+       0,
+       -98
+      ],
+      [
+       -3,
+       -102
+      ]
+     ],
+     "fill": "$steel",
+     "smooth": false
+    },
+    {
+     "shape": "rect",
+     "x": -5,
+     "y": -148,
+     "w": 10,
+     "h": 12,
+     "r": 0.2,
+     "fill": "$metal"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -9,
+       -139
+      ],
+      [
+       9,
+       -139
+      ],
+      [
+       9,
+       -129
+      ],
+      [
+       4.5,
+       -120
+      ],
+      [
+       -4.5,
+       -120
+      ],
+      [
+       -9,
+       -129
+      ]
+     ],
+     "fill": "$dark",
+     "smooth": false
+    },
+    {
+     "shape": "rect",
+     "x": -26.0,
+     "y": -182,
+     "w": 52,
+     "h": 40,
+     "r": 0.8,
+     "fill": "$machine"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       23.2,
+       -179.2
+      ],
+      [
+       26.0,
+       -182
+      ],
+      [
+       26.0,
+       -142
+      ],
+      [
+       -26.0,
+       -142
+      ],
+      [
+       -23.2,
+       -144.8
+      ],
+      [
+       23.2,
+       -144.8
+      ]
+     ],
+     "fill": "$machine.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -23.6,
+       -179.6
+      ],
+      [
+       -12.160000000000002,
+       -179.6
+      ],
+      [
+       -21.2,
+       -177.2
+      ],
+      [
+       -21.2,
+       -162.0
+      ],
+      [
+       -23.6,
+       -160.0
+      ]
+     ],
+     "fill": "$machine.light",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -31.0,
+       -180
+      ],
+      [
+       31.0,
+       -180
+      ],
+      [
+       27.0,
+       -206
+      ],
+      [
+       -27.0,
+       -206
+      ]
+     ],
+     "fill": "$machine",
+     "smooth": false
+    },
+    {
+     "shape": "rect",
+     "x": -21.0,
+     "y": -192,
+     "w": 42,
+     "h": 5.4,
+     "r": 0.8,
+     "fill": "$machine.shade",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -19.0,
+     "y": -175,
+     "w": 17,
+     "h": 24,
+     "r": 0.34,
+     "fill": "$dark"
+    },
+    {
+     "shape": "circle",
+     "cx": -10.5,
+     "cy": -168.5,
+     "r": 4,
+     "fill": "$green",
+     "stroke": "none"
+    },
+    {
+     "shape": "circle",
+     "cx": -10.5,
+     "cy": -157.5,
+     "r": 4,
+     "fill": "$red",
+     "stroke": "none"
+    },
+    {
+     "shape": "capsule",
+     "a": [
+      15.0,
+      -160
+     ],
+     "b": [
+      11.006091913660603,
+      -137.34942168071922
+     ],
+     "r": 2.7,
+     "r2": 2.7,
+     "fill": "$metal"
+    },
+    {
+     "shape": "circle",
+     "cx": 11.006091913660603,
+     "cy": -137.34942168071922,
+     "r": 4.6,
+     "fill": "$red"
+    },
+    {
+     "shape": "capsule",
+     "a": [
+      15.0,
+      -160
+     ],
+     "b": [
+      -2.6190221917364944,
+      -174.7841150227904
+     ],
+     "r": 2.7,
+     "r2": 2.7,
+     "fill": "$metal"
+    },
+    {
+     "shape": "circle",
+     "cx": -2.6190221917364944,
+     "cy": -174.7841150227904,
+     "r": 4.6,
+     "fill": "$red"
+    },
+    {
+     "shape": "capsule",
+     "a": [
+      15.0,
+      -160
+     ],
+     "b": [
+      36.61293027807589,
+      -167.86646329649037
+     ],
+     "r": 2.7,
+     "r2": 2.7,
+     "fill": "$metal"
+    },
+    {
+     "shape": "circle",
+     "cx": 36.61293027807589,
+     "cy": -167.86646329649037,
+     "r": 4.6,
+     "fill": "$red"
+    },
+    {
+     "shape": "circle",
+     "cx": 15.0,
+     "cy": -160,
+     "r": 6.5,
+     "fill": "$metal"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  }
+ ],
+ "units": 2,
+ "line": {
+  "colour": "$line",
+  "width": 2
+ },
+ "asset": {
+  "style": "professional",
+  "id": "pillar_drill",
+  "name": "pillar drill",
+  "group": "objects",
+  "subgroup": "tool",
+  "tags": [
+   "pillar drill",
+   "drill press",
+   "drill",
+   "machine",
+   "workshop",
+   "garage",
+   "metalwork",
+   "woodwork",
+   "fixture"
+  ],
+  "kind": "object",
+  "template": "object_rigid",
+  "size_cm": {
+   "h": 165,
+   "w": 55,
+   "d": 65
+  },
+  "drawn": "front",
+  "main": "machine",
+  "tier": 2,
+  "aliases": [
+   "drill press",
+   "bench drill",
+   "column drill"
+  ]
+ },
+ "views": {
+  "front": {}
+ },
+ "description": "Professional pillar drill seen front-on: a green drill head with a belt cover, green and red buttons and a three-spoke feed handle on a steel column, the chuck and bit over a round-edged work table, a heavy base. Room fixture: stands in a floor slot."
+}

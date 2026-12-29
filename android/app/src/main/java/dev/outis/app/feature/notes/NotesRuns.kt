@@ -348,17 +348,17 @@ fun fileRecentChats(ui: NotesUi) {
     }
 }
 
-/** "Restructure": the Wiki structure project's lead (made, reopened or continued); opens its Overview (vault/libraryWiki.js `restructureWiki`). */
+/** "Restructure": the Wiki structure project's run (made, restarted or continued); opens Work at it (vault/libraryWiki.js `restructureWiki`). */
 fun restructure(ui: NotesUi) {
     ui.scope.launch {
         attempt { ui.api.restructure() }
             .onSuccess { (pid, action) ->
                 ui.toast(when (action) {
-                    "started" -> "Restructure started: the lead reads the wiki, then proposes a structure."
+                    "started" -> "Restructure started: the agent reads the wiki, then proposes a structure."
                     "continued" -> "Restructure continued."
                     else -> "Restructure is at work."
                 })
-                ui.ctx.openFeature("projects", "$pid/lead")
+                ui.ctx.openFeature("projects", "$pid/work")
             }
             .onFailure { ui.toast(it.userText()) }
     }

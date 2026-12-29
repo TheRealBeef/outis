@@ -1474,6 +1474,7 @@
   ],
   "kind": "creature",
   "template": "snake",
+  "plan": "creeping",
   "drawn": "side",
   "main": "body",
   "tier": 3

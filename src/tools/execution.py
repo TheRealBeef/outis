@@ -1132,6 +1132,16 @@ def _chat_upload_read_root(operation: Any, owner: str) -> tuple:
     return tuple(roots)
 
 
+def _private_output_root(operation: Any, authority: Any) -> tuple:
+    """An incognito chat's own tool output in memory (core/private_files.py), to read."""
+    from core import private_chats
+    if getattr(operation, "tool", "") not in ("read_file", "grep") or not private_chats.has(authority.session_id):
+        return ()
+    from src.tools.runtime.resources import FilesystemRoot, FilesystemScope
+    path = _own_spill_dir()
+    return (FilesystemRoot.seal(path, scope=FilesystemScope.PRIVATE, owner=authority.owner),) if path else ()
+
+
 _FILE_READ_TOOLS = frozenset({"read_file", "grep", "extract_text", "inspect_media", "transcribe_media"})
 _MEDIA_READ_TOOLS = frozenset({"extract_text", "inspect_media", "transcribe_media"})
 
@@ -1373,6 +1383,11 @@ def outside_content_seen() -> bool:
 def run_taint_seen() -> bool:
     """Running tool's run read outside content first-hand."""
     return bool(getattr(_active_security_context.get(), "firsthand_outside_seen", False))
+
+
+def chat_outside_seen() -> bool:
+    """This run or an earlier turn of its chat read outside content first-hand."""
+    return run_taint_seen() or bool(getattr(_active_security_context.get(), "chat_taint_inherited", False))
 
 
 def get_active_workspace() -> Optional[str]:
@@ -1817,14 +1832,21 @@ async def _execute_tool_block_core(
     _tool = getattr(block, "tool_type", None)
     if plan_mode_refuses_action(_tool, getattr(block, "content", None), disabled_tools):
         logger.info("Plan mode refused a write action of %s", _tool)
-        return f"{_tool}: BLOCKED", {
-            "error": f"Plan mode: {_tool} can only be read now (list, search, view/read). "
-                     "Put the change in the plan instead.", "exit_code": 1, "blocked": True}
+        from src.trust.security import is_ask, plan_mode_refusal
+        return f"{_tool}: BLOCKED", {"error": plan_mode_refusal(
+            _tool, inherited=False, read_actions=True, ask=is_ask(disabled_tools)), "exit_code": 1, "blocked": True}
+
+    from src.trust.security import mcp_mode_refusal
+    _live = active_request_authority() if request_authority is MISSING_AUTHORITY else request_authority
+    _mode_ro = mcp_mode_refusal(_tool, set(disabled_tools or ()) | set(getattr(_live, "denied", None) or ()))
+    if _mode_ro:
+        logger.info("Ask / Plan refused %s", _tool)
+        return f"{_tool}: BLOCKED", {"error": _mode_ro, "exit_code": 1, "blocked": True}
 
     from core import hooks as _hooks
     _ro = next((r for r in _hooks.run("tool.refusal", session_id, _tool, getattr(block, "content", None)) if r), "")
     if _ro:
-        logger.info("Read-only review worker refused a write of %s", _tool)
+        logger.info("Change of %s refused: read-only until Start, or outside the helper's part", _tool)
         return f"{_tool}: BLOCKED", {"error": _ro, "exit_code": 1, "blocked": True}
 
     authority = active_request_authority() if request_authority is MISSING_AUTHORITY else request_authority
@@ -1879,7 +1901,7 @@ async def _execute_tool_block_core(
     contract = active_turn_contract()
     if contract is not None and not contract.admit(getattr(block, "tool_type", "")):
         return f"{getattr(block, 'tool_type', '')}: BLOCKED", {
-            "error": "Tool is outside the requested turn capabilities.",
+            "error": contract.mcp_refusal(getattr(block, "tool_type", "")) or "Tool is outside the requested turn capabilities.",
             "exit_code": 1, "failure_kind": "turn_contract_denied",
         }
 
@@ -1931,7 +1953,8 @@ async def _execute_tool_block_core(
                 roots = tuple(dict.fromkeys(b.resource.root for b in approved_resource.bindings))
             if any(r.owner and r.owner != authority.owner for r in roots):
                 raise ValueError("Filesystem resource owner differs from request authority")
-            upload_roots = () if exact_approval is not None else _chat_upload_read_root(operation, authority.owner)
+            upload_roots = () if exact_approval is not None else (
+                *_chat_upload_read_root(operation, authority.owner), *_private_output_root(operation, authority))
             if upload_roots:
                 roots = (*roots, *upload_roots)
             resource_operation = resolve_filesystem_operation(
@@ -3092,6 +3115,7 @@ _FORMATTER_HANDLED_KEYS = {
     "tool_outcome", "tool_outcome_reason", "tool_notes",
     "structured_content",
     "mcp_held",
+    "plan_update", "plan_card", "plan_change", "goal", "helper",  # cards for the app; the output line says it
 }
 
 

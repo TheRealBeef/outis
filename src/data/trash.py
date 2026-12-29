@@ -371,7 +371,7 @@ def empty(owner: Optional[str], source: Optional[str] = None,
           gone: Optional[List[Dict[str, Any]]] = None,
           kept: Optional[List[Dict[str, Any]]] = None) -> Dict[str, int]:
     """Purge whole Trash (or one source); ``gone`` collects (source, id, title); ``kept`` the items left, each with
-    ``reason`` / ``action`` / ``action_label`` (lead chats, busy database)."""
+    ``reason`` / ``action`` / ``action_label`` (busy database)."""
     counts: Dict[str, int] = {}
     items, _ok = _collect(owner, source, None)
     for item in items:
@@ -738,7 +738,7 @@ def _chats_restore(owner, sid: str) -> Dict[str, Any]:
 
 
 def _chats_purge(owner, sid: str) -> None:
-    """Chat alone; a lead chat's run ends (``session.deleting``), its project stays."""
+    """Chat alone; its project stays."""
     db = _db()
     try:
         _chat(db, owner, sid, trashed=True)
@@ -792,11 +792,13 @@ def retry_busy(attempt: Callable[[], Any]) -> Any:
 
 
 def chats_deleting(sids: List[str]) -> List[Callable[[], Any]]:
-    """``session.deleting`` of chats about to go together (work ends, images detached), each in its own short
-    transaction before the delete holds the write lock. Returns after-commit callables."""
+    """``session.ending`` (work ends, own connections), then ``session.deleting`` (images detached, on ``db``) of
+    chats about to go together, each in its own short transaction before the delete holds the write lock.
+    Returns after-commit callables."""
     from core import hooks
     after: List[Callable[[], Any]] = []
     for sid in sids:
+        hooks.run("session.ending", sid)
         db = _db()
         try:
             after += [fn for fn in hooks.run("session.deleting", sid, db) if callable(fn)]

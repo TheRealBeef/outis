@@ -90,8 +90,12 @@ class TurnContract:
     chat_grants: tuple[str, ...] = field(default=(), compare=False)
     chat_scope: Mapping[str, str] | None = field(default=None, compare=False, repr=False)
     array: tuple[str, ...] | None = field(default=None, compare=False)
+    # Resumed run: tools[] stays as first sent; a tool switched off meanwhile is refused when called.
+    pinned: bool = field(default=False, compare=False)
     # Known cause per withheld tool (request_tools refusal text)
     reasons: Mapping[str, str] = field(default_factory=dict, compare=False, repr=False)
+    # The chat's MCP servers (src/mcp_host/chat_servers.View); None = no such view, every server counts as connected
+    mcp: object = field(default=None, compare=False, repr=False)
 
     def seed_chat_grants(self, entries: Iterable, *, scope: Mapping[str, str] | None = None) -> list[str]:
         """Offer chat's earlier grants after base tools. Returns names offered."""
@@ -122,6 +126,10 @@ class TurnContract:
         """Freeze tools[] to the tools offered now; later grants stay out of it."""
         if self.array is None:
             object.__setattr__(self, "array", tuple(json.loads(s)["function"]["name"] for s in self.schema_json))
+
+    def pin(self) -> None:
+        """From now on tools[] stays as sent; denials only stop the call."""
+        object.__setattr__(self, "pinned", True)
 
     def fold(self, names: Iterable[str]) -> list[str]:
         """Add offered grants to a fixed tools[] (compaction: cache restarts). Returns names added."""
@@ -164,6 +172,8 @@ class TurnContract:
         if self.selection_mode != "model":
             return []
         drop = {canonical_tool(str(n)) for n in names or () if n}
+        if self.pinned:
+            drop -= {canonical_tool(n) for n in self.array or ()}
         gone = sorted(n for n in self.executable if canonical_tool(n) in drop and n not in self.required)
         if not gone:
             return []
@@ -192,8 +202,20 @@ class TurnContract:
             return True
         return canonical_tool(name) in {canonical_tool(n) for n in self.offered}
 
+    def set_mcp(self, view) -> None:
+        object.__setattr__(self, "mcp", view)
+
+    def mcp_refusal(self, name: str) -> str:
+        """The chat's own switch for this MCP tool's server, read now ("" = on)."""
+        if self.mcp is None or not str(name or "").startswith("mcp__"):
+            return ""
+        from src.mcp_host import chat_servers
+        return chat_servers.refused(self.mcp.session_id, name)
+
     def admit(self, name: str) -> bool:
         """Permits, or model mode: executable tool granted on call (as request_tools)."""
+        if self.mcp_refusal(name):
+            return False
         if self.permits(name):
             return True
         if self.selection_mode != "model":
@@ -221,13 +243,14 @@ class TurnContract:
         return result
 
 
-from src.constants import MODEL_SELECTION_BASE_TOOLS  # noqa: E402
+from src.constants import HELPER_ONLY_TOOLS, MODEL_SELECTION_BASE_TOOLS  # noqa: E402
 
 
 def _inventory_and_executable(schemas: Iterable[dict], policy: ToolPolicy) -> tuple[dict, set]:
     """Schemas by name and the names this policy lets the turn execute."""
     inventory = {s["function"]["name"]: s for s in schemas
-                 if isinstance(s.get("function"), dict) and s["function"].get("name")}
+                 if isinstance(s.get("function"), dict) and s["function"].get("name")
+                 and s["function"]["name"] not in HELPER_ONLY_TOOLS}
     denied = {canonical_tool(n) for n in policy.all_disabled_names()}
     executable = {n for n in inventory
                   if not policy.blocks(n) and canonical_tool(n) not in denied

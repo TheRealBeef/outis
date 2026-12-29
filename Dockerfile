@@ -212,4 +212,4 @@ ENV OUTIS_SOURCE_COMMIT=$OUTIS_SOURCE_COMMIT
 EXPOSE 7000
 
 ENTRYPOINT ["/usr/local/bin/entrypoint.sh"]
-CMD ["uvicorn", "app:app", "--host", "0.0.0.0", "--port", "7000"]
+CMD ["uvicorn", "app:app", "--host", "0.0.0.0", "--port", "7000", "--timeout-graceful-shutdown", "3"]

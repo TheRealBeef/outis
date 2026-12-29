@@ -1,0 +1,606 @@
+{
+ "name": "Luggage shelf",
+ "kind": "object",
+ "colours": {
+  "metal": "#9aa4af",
+  "red": "#a8443f",
+  "teal": "#3b7f78",
+  "yellow": "#c79d45",
+  "bag": "#5d5488",
+  "canvas": "#96704a",
+  "dark": "#59626d",
+  "line": "#2d353e"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0.0,
+    0.0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -59.75,
+       -226
+      ],
+      [
+       59.75,
+       -226
+      ],
+      [
+       59.75,
+       -10
+      ],
+      [
+       -59.75,
+       -10
+      ]
+     ],
+     "fill": "$metal.shade",
+     "smooth": false
+    },
+    {
+     "shape": "rect",
+     "x": -45.0,
+     "y": -81,
+     "w": 22,
+     "h": 10,
+     "r": 0.2,
+     "fill": "$dark"
+    },
+    {
+     "shape": "rect",
+     "x": -54.0,
+     "y": -74,
+     "w": 40,
+     "h": 58,
+     "r": 5,
+     "fill": "$red"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -42.166666666666664,
+       -67
+      ],
+      [
+       -39.166666666666664,
+       -67
+      ],
+      [
+       -39.166666666666664,
+       -23
+      ],
+      [
+       -42.166666666666664,
+       -23
+      ]
+     ],
+     "fill": "$red.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -28.833333333333332,
+       -67
+      ],
+      [
+       -25.833333333333332,
+       -67
+      ],
+      [
+       -25.833333333333332,
+       -23
+      ],
+      [
+       -28.833333333333332,
+       -23
+      ]
+     ],
+     "fill": "$red.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -50.0,
+       -71
+      ],
+      [
+       -18.0,
+       -71
+      ],
+      [
+       -18.0,
+       -68.1
+      ],
+      [
+       -50.0,
+       -68.1
+      ]
+     ],
+     "fill": "$red.light",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": 11.0,
+     "y": -69,
+     "w": 22,
+     "h": 10,
+     "r": 0.2,
+     "fill": "$dark"
+    },
+    {
+     "shape": "rect",
+     "x": -9.0,
+     "y": -62,
+     "w": 62.0,
+     "h": 46,
+     "r": 5,
+     "fill": "$teal"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       10.166666666666668,
+       -55
+      ],
+      [
+       13.166666666666668,
+       -55
+      ],
+      [
+       13.166666666666668,
+       -23
+      ],
+      [
+       10.166666666666668,
+       -23
+      ]
+     ],
+     "fill": "$teal.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       30.833333333333336,
+       -55
+      ],
+      [
+       33.833333333333336,
+       -55
+      ],
+      [
+       33.833333333333336,
+       -23
+      ],
+      [
+       30.833333333333336,
+       -23
+      ]
+     ],
+     "fill": "$teal.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -5.0,
+       -59
+      ],
+      [
+       49.0,
+       -59
+      ],
+      [
+       49.0,
+       -56.1
+      ],
+      [
+       -5.0,
+       -56.1
+      ]
+     ],
+     "fill": "$teal.light",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -42.0,
+     "y": -153,
+     "w": 16,
+     "h": 9,
+     "r": 0.18,
+     "fill": "$dark"
+    },
+    {
+     "shape": "path",
+     "d": "M -53.0 -95 L -53.0 -123.6 Q -53.0 -147 -34.0 -147 Q -15.0 -147 -15.0 -123.6 L -15.0 -95 Z",
+     "fill": "$bag"
+    },
+    {
+     "shape": "rect",
+     "x": -47.0,
+     "y": -119.96000000000001,
+     "w": 26,
+     "h": 21.84,
+     "r": 5,
+     "fill": "$bag.light"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -44.0,
+       -113.72
+      ],
+      [
+       -24.0,
+       -113.72
+      ],
+      [
+       -24.0,
+       -110.72
+      ],
+      [
+       -44.0,
+       -110.72
+      ]
+     ],
+     "fill": "$dark",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": 10.0,
+     "y": -140,
+     "w": 22,
+     "h": 10,
+     "r": 0.2,
+     "fill": "$dark"
+    },
+    {
+     "shape": "rect",
+     "x": -9.0,
+     "y": -133,
+     "w": 60.0,
+     "h": 38,
+     "r": 5,
+     "fill": "$yellow"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       9.5,
+       -126
+      ],
+      [
+       12.5,
+       -126
+      ],
+      [
+       12.5,
+       -102
+      ],
+      [
+       9.5,
+       -102
+      ]
+     ],
+     "fill": "$yellow.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       29.5,
+       -126
+      ],
+      [
+       32.5,
+       -126
+      ],
+      [
+       32.5,
+       -102
+      ],
+      [
+       29.5,
+       -102
+      ]
+     ],
+     "fill": "$yellow.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -5.0,
+       -130
+      ],
+      [
+       47.0,
+       -130
+      ],
+      [
+       47.0,
+       -127.1
+      ],
+      [
+       -5.0,
+       -127.1
+      ]
+     ],
+     "fill": "$yellow.light",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -46.0,
+     "y": -203,
+     "w": 90.0,
+     "h": 36,
+     "r": 15.12,
+     "fill": "$canvas"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -24.400000000000002,
+       -202
+      ],
+      [
+       -18.400000000000002,
+       -202
+      ],
+      [
+       -18.400000000000002,
+       -168
+      ],
+      [
+       -24.400000000000002,
+       -168
+      ]
+     ],
+     "fill": "$dark",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       16.999999999999993,
+       -202
+      ],
+      [
+       22.999999999999993,
+       -202
+      ],
+      [
+       22.999999999999993,
+       -168
+      ],
+      [
+       16.999999999999993,
+       -168
+      ]
+     ],
+     "fill": "$dark",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -14.500000000000004,
+     "y": -209,
+     "w": 27.0,
+     "h": 7,
+     "r": 0.14,
+     "fill": "$dark"
+    },
+    {
+     "shape": "rect",
+     "x": -60.5,
+     "y": -18,
+     "w": 121,
+     "h": 6,
+     "r": 0.12,
+     "fill": "$metal"
+    },
+    {
+     "shape": "rect",
+     "x": -60.5,
+     "y": -97,
+     "w": 121,
+     "h": 6,
+     "r": 0.12,
+     "fill": "$metal"
+    },
+    {
+     "shape": "rect",
+     "x": -60.5,
+     "y": -169,
+     "w": 121,
+     "h": 6,
+     "r": 0.12,
+     "fill": "$metal"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -62.5,
+       -232
+      ],
+      [
+       -57.0,
+       -232
+      ],
+      [
+       -57.0,
+       0
+      ],
+      [
+       -62.5,
+       0
+      ]
+     ],
+     "fill": "$metal",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -61.5,
+       -230
+      ],
+      [
+       -58.6,
+       -230
+      ],
+      [
+       -58.6,
+       -2
+      ],
+      [
+       -61.5,
+       -2
+      ]
+     ],
+     "fill": "$metal.light",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       57.0,
+       -232
+      ],
+      [
+       62.5,
+       -232
+      ],
+      [
+       62.5,
+       0
+      ],
+      [
+       57.0,
+       0
+      ]
+     ],
+     "fill": "$metal",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       58.0,
+       -230
+      ],
+      [
+       60.9,
+       -230
+      ],
+      [
+       60.9,
+       -2
+      ],
+      [
+       58.0,
+       -2
+      ]
+     ],
+     "fill": "$metal.light",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -59.75,
+     "y": -232,
+     "w": 119.5,
+     "h": 5.5,
+     "r": 0.11,
+     "fill": "$metal"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  }
+ ],
+ "units": 2,
+ "line": {
+  "colour": "$line",
+  "width": 2
+ },
+ "asset": {
+  "style": "professional",
+  "id": "luggage_shelf",
+  "name": "luggage shelf",
+  "group": "objects",
+  "subgroup": "household",
+  "tags": [
+   "luggage shelf",
+   "train luggage rack",
+   "baggage rack",
+   "suitcases",
+   "backpack",
+   "railway",
+   "train",
+   "airport",
+   "travel",
+   "fixture"
+  ],
+  "kind": "object",
+  "template": "object_rigid",
+  "size_cm": {
+   "h": 172,
+   "w": 92,
+   "d": 50
+  },
+  "drawn": "front",
+  "main": "metal",
+  "tier": 2,
+  "aliases": [
+   "carriage luggage rack",
+   "baggage shelf",
+   "train luggage rack"
+  ]
+ },
+ "views": {
+  "front": {}
+ },
+ "description": "Professional luggage rack of a train carriage: a grey tube frame with three tiers, a red and a teal suitcase below, a purple backpack and a yellow case in the middle, a brown duffel bag on top. Room fixture: a floor item."
+}

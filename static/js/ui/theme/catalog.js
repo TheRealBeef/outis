@@ -6,7 +6,7 @@ export const THEMES = {
   beef:      { bg:'#1c2a38', fg:'#d0e4e1', panel:'#111a23', border:'#717981', red:'#ff7449' },
   dark:      { bg:'#282c34', fg:'#9cdef2', panel:'#111111', border:'#62808d', red:'#f28b93' },
   light:     { bg:'#f3f5f7', fg:'#1f2a33', panel:'#ffffff', border:'#7d8995', red:'#a52f42' },
-  paper:     { bg:'#f4eee1', fg:'#2f2519', panel:'#fbf7ee', border:'#8c7b60', red:'#a1401f' },
+  paper:     { bg:'#f4eee1', fg:'#2f2519', panel:'#fbf7ee', border:'#8c7b60', red:'#953a1b' },
   contrast:  { bg:'#000000', fg:'#ffffff', panel:'#0d0d0d', border:'#9a9a9a', red:'#ff6b5e' },
   terminal:  { bg:'#0b1110', fg:'#b8e6c1', panel:'#060a09', border:'#3f7a55', red:'#2fb35f' },
   gpt:       { bg:'#212121', fg:'#ececec', panel:'#171717', border:'#7a7a7a', red:'#a0a0a0',
@@ -16,7 +16,7 @@ export const THEMES = {
   claude:    { bg:'#1f1e1b', fg:'#f5f1e8', panel:'#2b2926', border:'#7a7166', red:'#ea8a6b' },
   cyberpunk: { bg:'#140f22', fg:'#e6dcff', panel:'#1d1530', border:'#7a5fb0', red:'#f2559f' },
   blueprint: { bg:'#10263b', fg:'#e8f1f5', panel:'#0b1d2e', border:'#5f8ba3', red:'#e8a33a' },
-  cute:      { bg:'#fff4f7', fg:'#5a2c41', panel:'#fffafc', border:'#b07a91', red:'#a8325c' },
+  cute:      { bg:'#fff4f7', fg:'#5a2c41', panel:'#fffafc', border:'#b07a91', red:'#a2305a' },
 };
 
 export const DEFAULT_THEME = 'beef';
@@ -159,7 +159,31 @@ export function onAccentColor(colors) {
 /** Warning amber adjusted to 4.5:1 on bg + panel. */
 export const WARN_BASE = '#f0ad4e';
 export function warnColor(colors) {
-  return readableOn(WARN_BASE, [colors.bg, colors.panel], 4.5, isLightPalette(colors));
+  return isLightPalette(colors) ? _darkerLabel(WARN_BASE, colors) : readableOn(WARN_BASE, [colors.bg, colors.panel], 4.5, false);
+}
+
+/** Status colours made for dark pages (00-tokens.css); a light palette gets darker ones. */
+export const STATUS_BASE = {
+  '--green': '#50fa7b', '--color-success': '#4caf50', '--color-warning': WARN_BASE, '--color-blind-orange': '#ff9800',
+  '--accent-warm': '#d19a66', '--color-agent-active': '#00c000', '--color-error': '#ff4444', '--color-error-light': '#ff6666',
+  '--color-accent': '#00aaff', '--color-brand-blue': '#3b82f6', '--color-link-hover': '#66c7ff', '--color-subheader': '#6b8a94',
+};
+const LABEL_TINT = 0.18;
+
+/** `hex` dark enough for small text on page, panel and its own tint on them. */
+function _darkerLabel(hex, colors) {
+  let out = hex;
+  for (let i = 0; i < 4; i++) {
+    const on = [colors.bg, colors.panel];
+    out = readableOn(hex, [...on, ...on.map(b => mixHex(out, b, LABEL_TINT))], 4.6, true);
+  }
+  return out;
+}
+
+/** {css variable: colour} for a light palette, null for a dark one (the tokens stay). */
+export function statusColors(colors) {
+  if (!isLightPalette(colors)) return null;
+  return Object.fromEntries(Object.entries(STATUS_BASE).map(([k, hex]) => [k, _darkerLabel(hex, colors)]));
 }
 
 /** Muted text of a palette (>= 4.5:1 on bg and panel where fg allows). */

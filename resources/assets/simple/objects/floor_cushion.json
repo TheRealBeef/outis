@@ -1,0 +1,195 @@
+{
+ "name": "Floor cushion",
+ "kind": "object",
+ "colours": {
+  "cloth": "#9c5fd6",
+  "trim": "#ffd23f",
+  "line": "#5c2f8a"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0.0,
+    0.0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -68.0,
+       0
+      ],
+      [
+       -82.0,
+       -14
+      ],
+      [
+       -82.0,
+       -42.0
+      ],
+      [
+       82.0,
+       -42.0
+      ],
+      [
+       82.0,
+       -14
+      ],
+      [
+       68.0,
+       0
+      ]
+     ],
+     "fill": "$cloth.shade",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -82.0,
+       -24.36
+      ],
+      [
+       82.0,
+       -24.36
+      ],
+      [
+       82.0,
+       -17.36
+      ],
+      [
+       -82.0,
+       -17.36
+      ]
+     ],
+     "fill": "$trim",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -82.0,
+       -41.0
+      ],
+      [
+       -54.120000000000005,
+       -54
+      ],
+      [
+       -24.599999999999998,
+       -58
+      ],
+      [
+       24.599999999999998,
+       -58
+      ],
+      [
+       54.120000000000005,
+       -54
+      ],
+      [
+       82.0,
+       -41.0
+      ],
+      [
+       54.120000000000005,
+       -28.0
+      ],
+      [
+       24.599999999999998,
+       -24.0
+      ],
+      [
+       -24.599999999999998,
+       -24.0
+      ],
+      [
+       -54.120000000000005,
+       -28.0
+      ]
+     ],
+     "fill": "$cloth",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -13,
+       -41.0
+      ],
+      [
+       -6,
+       -47.0
+      ],
+      [
+       6,
+       -47.0
+      ],
+      [
+       13,
+       -41.0
+      ],
+      [
+       6,
+       -35.0
+      ],
+      [
+       -6,
+       -35.0
+      ]
+     ],
+     "fill": "$trim",
+     "smooth": false
+    }
+   ],
+   "std": "body",
+   "z": 0
+  }
+ ],
+ "units": 2,
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "simple",
+  "id": "floor_cushion",
+  "name": "floor cushion",
+  "group": "objects",
+  "subgroup": "household",
+  "tags": [
+   "floor cushion",
+   "cushion",
+   "meditation cushion",
+   "prayer cushion",
+   "seat",
+   "pouffe",
+   "temple",
+   "fixture"
+  ],
+  "kind": "object",
+  "template": "object_rigid",
+  "size_cm": {
+   "h": 22,
+   "w": 62,
+   "d": 60
+  },
+  "drawn": "front",
+  "main": "cloth",
+  "tier": 2,
+  "aliases": [
+   "meditation cushion",
+   "zafu",
+   "sitting cushion"
+  ]
+ },
+ "views": {
+  "front": {}
+ },
+ "description": "Simple round floor cushion seen front-on and a little from above: a plump purple sitting cushion with a golden button and piping. Room fixture: a floor slot."
+}

@@ -42,21 +42,17 @@ class ApiException(val status: Int, message: String, val body: String? = null) :
 /** Thrown after a 401 on an authed call; the token has already been cleared. */
 class SignedOutException : Exception("This device was signed out")
 
-/**
- * The composer's four-state Plan control, sent as `/api/chat_stream` `plan_state`.
- * [AUTO]: the agent decides whether to propose a plan, and plan cards wait for the user's OK.
- * [PLAN]: the agent looks things up, proposes a plan and stops (forces an agent turn).
- * [AUTOPLAN]: every message is planned first; auto-review approves the plan and it runs on by itself.
- * [GOAL]: the next message is the chat's goal; the server keeps continuing until a checker confirms it met.
- */
-enum class PlanState(val wire: String) {
-    AUTO("auto"), PLAN("plan"), AUTOPLAN("autoplan"), GOAL("goal");
-
-    /** The tap cycle: auto -> plan -> autoplan -> goal -> auto. */
-    fun next(): PlanState = when (this) { AUTO -> PLAN; PLAN -> AUTOPLAN; AUTOPLAN -> GOAL; GOAL -> AUTO }
+/** "What should this chat do?": the chat's type, sent as `/api/chat_stream` `plan_state` (src/plans/state.py). */
+enum class PlanState(val wire: String, val label: String, val about: String) {
+    AUTO("auto", "Auto", "The agent picks what fits"),
+    ASK("ask", "Ask", "Only looks and answers; changes nothing"),
+    PLAN("plan", "Plan", "Makes a plan before it changes anything"),
+    GOAL("goal", "Goal", "Keeps working until it is done and checked"),
+    RESEARCH("research", "Research", "Reads many sources and writes a report");
 
     companion object {
-        fun fromWire(s: String?): PlanState? = entries.firstOrNull { it.wire == s }
+        /** `autoplan`: queued messages stored before Plan became one type. */
+        fun fromWire(s: String?): PlanState? = if (s == "autoplan") PLAN else entries.firstOrNull { it.wire == s }
     }
 }
 
@@ -70,8 +66,8 @@ data class ChatSend(
     val message: String,
     val agentMode: Boolean,
     /**
-     * The composer's Plan control, sent as `plan_state` (no `plan_mode`); the server saves it as the chat's state.
-     * Null omits the field: resumed / continued / internal turns run with the chat's stored state.
+     * The chat's type, sent as `plan_state`; the server saves it as the chat's.
+     * Null omits the field: the turn runs with the type the server has for the chat.
      */
     val planState: PlanState? = null,
     /** Upload ids; sent as `attachments` = JSON list (chat/index.js:2766, src/chat/routes/chat.py:2570-2572). */
@@ -189,8 +185,11 @@ class OutisApi(
      * `POST /api/session` form `name, endpoint_url, model, skip_validation, endpoint_id`
      * (src/chat/routes/sessions.py:496-644), as the web's materializePendingSession does (static/js/chat/sessions.js:2792).
      */
-    suspend fun createSession(name: String, def: DefaultChat): CreatedSession {
+    /** [private]: a Nobody chat, never stored. [mcp]: MCP servers picked for it, `{"id": on}`. */
+    suspend fun createSession(name: String, def: DefaultChat, private: Boolean = false, mcp: String? = null): CreatedSession {
         val form = formData {
+            if (mcp != null) append("mcp", mcp)
+            if (private) append("incognito", "true")
             append("name", name)
             append("endpoint_url", def.endpointUrl.orEmpty())
             append("model", def.model.orEmpty())
@@ -211,6 +210,23 @@ class OutisApi(
         ).decode()
 
     // ── Turns (src/chat/routes/chat.py) ─────────────────────────────
+
+    /** Is the message sent with `client_message_id` = [id] in the chat? Waits while it is being prepared; null = the server can't be reached. */
+    suspend fun received(sessionId: String, id: String): Boolean? = try {
+        suspend fun ask() = get("/api/chat/received/$sessionId", mapOf("id" to id)).jsonElement() as? JsonObject
+        var o = ask()
+        while (o?.get("preparing")?.toString() == "true") {
+            kotlinx.coroutines.delay(RECEIVED_ASK_MS)
+            o = ask()
+        }
+        o?.get("received")?.toString() == "true"
+    } catch (e: kotlinx.coroutines.CancellationException) {
+        throw e
+    } catch (e: ApiException) {
+        if (e.status == 404) false else null
+    } catch (e: Exception) {
+        null
+    }
 
     /**
      * `POST /api/chat_stream` as multipart (form-only fields such as `mode` are ignored over JSON,
@@ -252,10 +268,9 @@ class OutisApi(
         emitSeqStream(stmt, idleIs404 = true)
     }
 
-    /** `PATCH /api/session/{sid}` form `name` (src/chat/routes/sessions.py:645; web static/js/chat/sessions.js:972). */
-    suspend fun renameSession(sessionId: String, name: String) {
-        patchForm("/api/session/$sessionId", mapOf("name" to name))
-    }
+    /** `PATCH /api/session/{sid}` form `name` -> the server's note when the chat is private. */
+    suspend fun renameSession(sessionId: String, name: String): String? =
+        patchForm("/api/session/$sessionId", mapOf("name" to name)).jsonOrEmpty().s("note")
 
     /**
      * The one reader of `GET /api/version` `features` (src/app/handshake.py: `web_session`,
@@ -317,7 +332,8 @@ class OutisApi(
                 put(StreamEvent.Done)
                 return@execute
             }
-            put(StreamEvent.Started(resp.headers["X-Outis-Run-Id"]))
+            val run = resp.headers["X-Outis-Run-Id"]
+            put(StreamEvent.Started(run, resp.headers["X-Outis-Message"]?.let { it == "stored" } ?: (run != null)))
             val channel = resp.bodyAsChannel()
             val parser = SseParser()
             while (true) {
@@ -599,6 +615,7 @@ class OutisApi(
     private companion object {
         const val TAG = "OutisApi"
         const val FEATURES_TTL_MS = 5 * 60_000L
+        private const val RECEIVED_ASK_MS = 1000L
         /** Writes that change neither prefs nor needs-you (sent at every start / reconnect). */
         val NO_STATE_WRITES = setOf("/api/events/presence")
     }

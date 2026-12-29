@@ -1,0 +1,964 @@
+{
+ "name": "Tram car",
+ "kind": "vehicle",
+ "colours": {
+  "body": "#e8443a",
+  "cream": "#fff3dc",
+  "roof": "#9aa3ad",
+  "window": "#bfe3ff",
+  "lit": "#ffe27a",
+  "wood": "#c98a4b",
+  "metal": "#b8c4d2",
+  "tyre": "#575d68",
+  "dark": "#4a4f5a",
+  "line": "#5a1410"
+ },
+ "parts": [
+  {
+   "id": "truck",
+   "joint": [
+    0.0,
+    -26
+   ],
+   "shapes": [
+    {
+     "shape": "rect",
+     "x": -132,
+     "y": -34,
+     "w": 264,
+     "h": 13,
+     "r": 6.5,
+     "fill": "$metal"
+    }
+   ],
+   "parent": "body",
+   "z": -3,
+   "swaps": {
+    "front": {
+     "shapes": [
+      {
+       "shape": "rect",
+       "x": -44,
+       "y": -33,
+       "w": 88,
+       "h": 14,
+       "r": 7,
+       "fill": "$metal"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "pole",
+   "joint": [
+    18,
+    -123
+   ],
+   "shapes": [
+    {
+     "shape": "capsule",
+     "a": [
+      18,
+      -123
+     ],
+     "b": [
+      -84,
+      -152
+     ],
+     "r": 5,
+     "r2": 4.4,
+     "fill": "$metal"
+    },
+    {
+     "shape": "circle",
+     "cx": -84,
+     "cy": -150,
+     "r": 7,
+     "fill": "$metal"
+    },
+    {
+     "shape": "rect",
+     "x": 4,
+     "y": -128,
+     "w": 28,
+     "h": 14,
+     "r": 7,
+     "fill": "$metal"
+    }
+   ],
+   "parent": "body",
+   "z": -2,
+   "swaps": {
+    "front": {
+     "shapes": [
+      {
+       "shape": "capsule",
+       "a": [
+        0,
+        -121
+       ],
+       "b": [
+        0,
+        -151
+       ],
+       "r": 5.5,
+       "r2": 5,
+       "fill": "$metal"
+      },
+      {
+       "shape": "circle",
+       "cx": 0,
+       "cy": -149,
+       "r": 7,
+       "fill": "$metal"
+      },
+      {
+       "shape": "rect",
+       "x": -13,
+       "y": -128,
+       "w": 26,
+       "h": 14,
+       "r": 7,
+       "fill": "$metal"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "body",
+   "joint": [
+    0.0,
+    0.0
+   ],
+   "shapes": [
+    {
+     "shape": "rect",
+     "x": -78,
+     "y": -121,
+     "w": 156,
+     "h": 27,
+     "r": 10,
+     "fill": "$roof"
+    },
+    {
+     "shape": "rect",
+     "x": -124,
+     "y": -99,
+     "w": 248,
+     "h": 73,
+     "r": 15,
+     "fill": "$body"
+    },
+    {
+     "shape": "rect",
+     "x": -119,
+     "y": -95,
+     "w": 238,
+     "h": 44,
+     "r": 5,
+     "fill": "$cream",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -128,
+     "y": -108,
+     "w": 256,
+     "h": 18,
+     "r": 9,
+     "fill": "$roof"
+    },
+    {
+     "shape": "rect",
+     "x": -117,
+     "y": -35,
+     "w": 234,
+     "h": 6,
+     "r": 3,
+     "fill": "$body.shade",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": 78,
+     "y": -89,
+     "w": 24,
+     "h": 57,
+     "r": 5,
+     "fill": "$dark",
+     "stroke": "none"
+    },
+    {
+     "shape": "circle",
+     "cx": 125.0,
+     "cy": -41.0,
+     "r": 8,
+     "fill": "$metal"
+    },
+    {
+     "shape": "rect",
+     "x": -102,
+     "y": -89,
+     "w": 24,
+     "h": 57,
+     "r": 5,
+     "fill": "$dark",
+     "stroke": "none"
+    },
+    {
+     "shape": "circle",
+     "cx": -125.0,
+     "cy": -41.0,
+     "r": 8,
+     "fill": "$metal"
+    },
+    {
+     "shape": "ellipse",
+     "cx": 127.0,
+     "cy": -41.0,
+     "rx": 4.4,
+     "ry": 5.4,
+     "rotate": 0,
+     "fill": "$cream",
+     "stroke": "none"
+    }
+   ],
+   "std": "body",
+   "z": 0,
+   "swaps": {
+    "front": {
+     "shapes": [
+      {
+       "shape": "rect",
+       "x": -30,
+       "y": -121,
+       "w": 60,
+       "h": 27,
+       "r": 10,
+       "fill": "$roof"
+      },
+      {
+       "shape": "rect",
+       "x": -43,
+       "y": -99,
+       "w": 86,
+       "h": 73,
+       "r": 15,
+       "fill": "$body"
+      },
+      {
+       "shape": "rect",
+       "x": -38,
+       "y": -95,
+       "w": 76,
+       "h": 44,
+       "r": 5,
+       "fill": "$cream",
+       "stroke": "none"
+      },
+      {
+       "shape": "rect",
+       "x": -47,
+       "y": -108,
+       "w": 94,
+       "h": 18,
+       "r": 9,
+       "fill": "$roof"
+      },
+      {
+       "shape": "rect",
+       "x": -36,
+       "y": -35,
+       "w": 72,
+       "h": 6,
+       "r": 3,
+       "fill": "$body.shade",
+       "stroke": "none"
+      },
+      {
+       "shape": "circle",
+       "cx": 0.0,
+       "cy": -41.0,
+       "r": 11,
+       "fill": "$metal",
+       "stroke": "none"
+      },
+      {
+       "shape": "circle",
+       "cx": 0.0,
+       "cy": -41.0,
+       "r": 7.5,
+       "fill": "$cream",
+       "stroke": "none"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "windows",
+   "joint": [
+    0.0,
+    -72.5
+   ],
+   "shapes": [
+    {
+     "shape": "rect",
+     "x": -69.0,
+     "y": -87,
+     "w": 40.0,
+     "h": 29,
+     "r": 8,
+     "fill": "$window",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -20.0,
+     "y": -87,
+     "w": 40.0,
+     "h": 29,
+     "r": 8,
+     "fill": "$window",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": 29.0,
+     "y": -87,
+     "w": 40.0,
+     "h": 29,
+     "r": 8,
+     "fill": "$window",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": 108,
+     "y": -87,
+     "w": 10,
+     "h": 29,
+     "r": 4.5,
+     "fill": "$window",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -118,
+     "y": -87,
+     "w": 10,
+     "h": 29,
+     "r": 4.5,
+     "fill": "$window",
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": 1,
+   "swaps": {
+    "lit": {
+     "shapes": [
+      {
+       "shape": "rect",
+       "x": -69.0,
+       "y": -87,
+       "w": 40.0,
+       "h": 29,
+       "r": 8,
+       "fill": "$lit",
+       "stroke": "none"
+      },
+      {
+       "shape": "rect",
+       "x": -20.0,
+       "y": -87,
+       "w": 40.0,
+       "h": 29,
+       "r": 8,
+       "fill": "$lit",
+       "stroke": "none"
+      },
+      {
+       "shape": "rect",
+       "x": 29.0,
+       "y": -87,
+       "w": 40.0,
+       "h": 29,
+       "r": 8,
+       "fill": "$lit",
+       "stroke": "none"
+      },
+      {
+       "shape": "rect",
+       "x": 108,
+       "y": -87,
+       "w": 10,
+       "h": 29,
+       "r": 4.5,
+       "fill": "$lit",
+       "stroke": "none"
+      },
+      {
+       "shape": "rect",
+       "x": -118,
+       "y": -87,
+       "w": 10,
+       "h": 29,
+       "r": 4.5,
+       "fill": "$lit",
+       "stroke": "none"
+      }
+     ]
+    },
+    "front": {
+     "shapes": [
+      {
+       "shape": "rect",
+       "x": -34.0,
+       "y": -87,
+       "w": 30.0,
+       "h": 29,
+       "r": 8,
+       "fill": "$window",
+       "stroke": "none"
+      },
+      {
+       "shape": "rect",
+       "x": 4.0,
+       "y": -87,
+       "w": 30.0,
+       "h": 29,
+       "r": 8,
+       "fill": "$window",
+       "stroke": "none"
+      }
+     ]
+    },
+    "lit@front": {
+     "shapes": [
+      {
+       "shape": "rect",
+       "x": -34.0,
+       "y": -87,
+       "w": 30.0,
+       "h": 29,
+       "r": 8,
+       "fill": "$lit",
+       "stroke": "none"
+      },
+      {
+       "shape": "rect",
+       "x": 4.0,
+       "y": -87,
+       "w": 30.0,
+       "h": 29,
+       "r": 8,
+       "fill": "$lit",
+       "stroke": "none"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "door",
+   "joint": [
+    102,
+    -56.5
+   ],
+   "shapes": [
+    {
+     "shape": "rect",
+     "x": 78,
+     "y": -89,
+     "w": 24,
+     "h": 57,
+     "r": 5,
+     "fill": "$wood",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": 83,
+     "y": -83,
+     "w": 14,
+     "h": 28,
+     "r": 5,
+     "fill": "$window",
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "std": "door",
+   "z": 2,
+   "swaps": {
+    "lit": {
+     "shapes": [
+      {
+       "shape": "rect",
+       "x": 78,
+       "y": -89,
+       "w": 24,
+       "h": 57,
+       "r": 5,
+       "fill": "$wood",
+       "stroke": "none"
+      },
+      {
+       "shape": "rect",
+       "x": 83,
+       "y": -83,
+       "w": 14,
+       "h": 28,
+       "r": 5,
+       "fill": "$lit",
+       "stroke": "none"
+      }
+     ]
+    },
+    "front": {
+     "shapes": []
+    },
+    "lit@front": {
+     "shapes": []
+    }
+   }
+  },
+  {
+   "id": "door_2",
+   "joint": [
+    -102,
+    -56.5
+   ],
+   "shapes": [
+    {
+     "shape": "rect",
+     "x": -102,
+     "y": -89,
+     "w": 24,
+     "h": 57,
+     "r": 5,
+     "fill": "$wood",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -97,
+     "y": -83,
+     "w": 14,
+     "h": 28,
+     "r": 5,
+     "fill": "$window",
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": 3,
+   "swaps": {
+    "lit": {
+     "shapes": [
+      {
+       "shape": "rect",
+       "x": -102,
+       "y": -89,
+       "w": 24,
+       "h": 57,
+       "r": 5,
+       "fill": "$wood",
+       "stroke": "none"
+      },
+      {
+       "shape": "rect",
+       "x": -97,
+       "y": -83,
+       "w": 14,
+       "h": 28,
+       "r": 5,
+       "fill": "$lit",
+       "stroke": "none"
+      }
+     ]
+    },
+    "front": {
+     "shapes": []
+    },
+    "lit@front": {
+     "shapes": []
+    }
+   }
+  },
+  {
+   "id": "wheel_1",
+   "joint": [
+    -42,
+    -17
+   ],
+   "shapes": [
+    {
+     "shape": "circle",
+     "cx": -42,
+     "cy": -17,
+     "r": 17,
+     "fill": "$tyre"
+    },
+    {
+     "shape": "circle",
+     "cx": -42,
+     "cy": -17,
+     "r": 9.350000000000001,
+     "fill": "$metal",
+     "stroke": "none"
+    },
+    {
+     "shape": "capsule",
+     "a": [
+      -47.44,
+      -17
+     ],
+     "b": [
+      -36.56,
+      -17
+     ],
+     "r": 3.4,
+     "r2": 3.4,
+     "fill": "$tyre",
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "std": "wheel_1",
+   "z": -1,
+   "swaps": {
+    "front": {
+     "shapes": [
+      {
+       "shape": "rect",
+       "x": -36,
+       "y": -34,
+       "w": 14,
+       "h": 34,
+       "r": 5,
+       "fill": "$tyre"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "wheel_2",
+   "joint": [
+    42,
+    -17
+   ],
+   "shapes": [
+    {
+     "shape": "circle",
+     "cx": 42,
+     "cy": -17,
+     "r": 17,
+     "fill": "$tyre"
+    },
+    {
+     "shape": "circle",
+     "cx": 42,
+     "cy": -17,
+     "r": 9.350000000000001,
+     "fill": "$metal",
+     "stroke": "none"
+    },
+    {
+     "shape": "capsule",
+     "a": [
+      36.56,
+      -17
+     ],
+     "b": [
+      47.44,
+      -17
+     ],
+     "r": 3.4,
+     "r2": 3.4,
+     "fill": "$tyre",
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "std": "wheel_2",
+   "z": -1,
+   "swaps": {
+    "front": {
+     "shapes": [
+      {
+       "shape": "rect",
+       "x": 22,
+       "y": -34,
+       "w": 14,
+       "h": 34,
+       "r": 5,
+       "fill": "$tyre"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "glow",
+   "joint": [
+    125.0,
+    -41.0
+   ],
+   "shapes": [],
+   "parent": "body",
+   "z": -5,
+   "swaps": {
+    "on": {
+     "shapes": [
+      {
+       "shape": "circle",
+       "cx": 125.0,
+       "cy": -41.0,
+       "r": 27.2,
+       "fill": "#ffe27a",
+       "opacity": 0.12,
+       "stroke": "none"
+      },
+      {
+       "shape": "circle",
+       "cx": 125.0,
+       "cy": -41.0,
+       "r": 22.4,
+       "fill": "#ffe27a",
+       "opacity": 0.18,
+       "stroke": "none"
+      },
+      {
+       "shape": "circle",
+       "cx": 125.0,
+       "cy": -41.0,
+       "r": 18.4,
+       "fill": "#ffe27a",
+       "opacity": 0.26,
+       "stroke": "none"
+      }
+     ]
+    },
+    "on@front": {
+     "shapes": [
+      {
+       "shape": "circle",
+       "cx": 0.0,
+       "cy": -41.0,
+       "r": 21.76,
+       "fill": "#ffe27a",
+       "opacity": 0.12,
+       "stroke": "none"
+      },
+      {
+       "shape": "circle",
+       "cx": 0.0,
+       "cy": -41.0,
+       "r": 17.92,
+       "fill": "#ffe27a",
+       "opacity": 0.18,
+       "stroke": "none"
+      },
+      {
+       "shape": "circle",
+       "cx": 0.0,
+       "cy": -41.0,
+       "r": 14.72,
+       "fill": "#ffe27a",
+       "opacity": 0.26,
+       "stroke": "none"
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "units": 2,
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "rounded",
+  "id": "tram_car",
+  "name": "tram car",
+  "emoji": "1F68B",
+  "group": "travel_places",
+  "subgroup": "transport-ground",
+  "tags": [
+   "tram car",
+   "tram",
+   "streetcar",
+   "trolley",
+   "heritage tram",
+   "rail",
+   "vehicle",
+   "transport",
+   "city"
+  ],
+  "kind": "vehicle",
+  "template": "vehicle_wheeled",
+  "size_cm": {
+   "h": 460,
+   "w": 920,
+   "d": 230
+  },
+  "drawn": "side",
+  "main": "body",
+  "tier": 2,
+  "aliases": [
+   "heritage tram",
+   "vintage tram",
+   "trolley car",
+   "old tram"
+  ]
+ },
+ "views": {
+  "side": {},
+  "front": {
+   "body": {
+    "swap": "front"
+   },
+   "truck": {
+    "swap": "front"
+   },
+   "pole": {
+    "swap": "front"
+   },
+   "wheel_1": {
+    "swap": "front"
+   },
+   "wheel_2": {
+    "swap": "front"
+   },
+   "windows": {
+    "swap": "front"
+   },
+   "door": {
+    "swap": "front"
+   },
+   "door_2": {
+    "swap": "front"
+   },
+   "glow": {
+    "joint_x": 0.0,
+    "joint_y": -41.0,
+    "z": 4
+   }
+  }
+ },
+ "states": {
+  "closed": {
+   "door": {
+    "scale_x": 1,
+    "swap": "plain"
+   },
+   "door_2": {
+    "scale_x": 1,
+    "swap": "plain"
+   },
+   "windows": {
+    "swap": "plain"
+   }
+  },
+  "closed@front": {
+   "door": {
+    "scale_x": 1,
+    "swap": "front"
+   },
+   "door_2": {
+    "scale_x": 1,
+    "swap": "front"
+   },
+   "windows": {
+    "swap": "front"
+   }
+  },
+  "open": {
+   "door": {
+    "scale_x": 0.2,
+    "swap": "plain"
+   },
+   "door_2": {
+    "scale_x": 0.2,
+    "swap": "plain"
+   },
+   "windows": {
+    "swap": "plain"
+   }
+  },
+  "open@front": {
+   "door": {
+    "scale_x": 1,
+    "swap": "front"
+   },
+   "door_2": {
+    "scale_x": 1,
+    "swap": "front"
+   },
+   "windows": {
+    "swap": "front"
+   }
+  },
+  "on": {
+   "door": {
+    "scale_x": 1,
+    "swap": "lit"
+   },
+   "door_2": {
+    "scale_x": 1,
+    "swap": "lit"
+   },
+   "windows": {
+    "swap": "lit"
+   },
+   "glow": {
+    "swap": "on"
+   }
+  },
+  "on@front": {
+   "door": {
+    "scale_x": 1,
+    "swap": "lit@front"
+   },
+   "door_2": {
+    "scale_x": 1,
+    "swap": "lit@front"
+   },
+   "windows": {
+    "swap": "lit@front"
+   },
+   "glow": {
+    "swap": "on@front"
+   }
+  }
+ },
+ "variants": {
+  "colour": {
+   "green": {
+    "colours": {
+     "body": "#5cc46a",
+     "line": "#1f4a24"
+    }
+   },
+   "blue": {
+    "colours": {
+     "body": "#3d8bff",
+     "line": "#143468"
+    }
+   },
+   "yellow": {
+    "colours": {
+     "body": "#ffd23f",
+     "line": "#5a4510"
+    }
+   }
+  }
+ },
+ "description": "Rounded heritage tram car: a short red car with a cream window band, a grey roof with a raised lantern, wooden doors on both end platforms, a trolley pole trailing back and two axles; side view facing right, front view; colour variants green, blue, yellow. States closed / open (the doors fold), on (headlamp and windows lit). Drives with rolling wheels; the pole turns about its roof base."
+}

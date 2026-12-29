@@ -65,22 +65,20 @@ _TEACHER_SKILL_HINT = (
 )
 
 
-def teacher_messages(question: str, focus: str = "", *, asker_tools: Optional[list] = None,
-                     worker: bool = False) -> list:
+def teacher_messages(question: str, focus: str = "", *, asker_tools: Optional[list] = None) -> list:
     """Teacher request: system prompt (+ the asker's own tools and the errand rule), the problem."""
     from src.lookout.core import asker_tools_text
     system = _TEACHER_SYSTEM_PROMPT + _TEACHER_SKILL_HINT
     out = [{"role": "system", "content": system}]
-    if asker_tools is not None or worker:
-        out.append({"role": "system", "content": asker_tools_text(asker_tools or [], worker=worker),
-                    "metadata": {"asker_tools": sorted({str(t) for t in asker_tools or () if t}),
-                                 "asker_worker": bool(worker)}})
+    if asker_tools is not None:
+        out.append({"role": "system", "content": asker_tools_text(asker_tools),
+                    "metadata": {"asker_tools": sorted({str(t) for t in asker_tools if t})}})
     problem = f"Problem:\n{question}" + (f"\n\nContext:\n{focus}" if focus else "")
     return out + [{"role": "user", "content": problem}]
 
 
 async def escalate_to_teacher(question: str, focus: str = "", owner: Optional[str] = None, *,
-                              asker_tools: Optional[list] = None, worker: bool = False) -> Dict:
+                              asker_tools: Optional[list] = None) -> Dict:
     """Ask Teacher role model. Returns {"model", "response", "skill"} or {"error"}."""
     from src.models.resolve import AI_CHAT_TIMEOUT, resolve_role_model
     from src.models.llm_core import llm_call_async
@@ -93,7 +91,7 @@ async def escalate_to_teacher(question: str, focus: str = "", owner: Optional[st
         url, model, headers = await asyncio.to_thread(resolve_role_model, "teacher", spec, owner)
     except ValueError as e:
         return {"error": str(e)}
-    messages = teacher_messages(question, focus, asker_tools=asker_tools, worker=worker)
+    messages = teacher_messages(question, focus, asker_tools=asker_tools)
     try:
         from src.models.llm_core import side_call_affinity
         with side_call_affinity("teacher"):

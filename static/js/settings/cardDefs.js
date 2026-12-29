@@ -2007,7 +2007,7 @@ export const CARD_DEFS = {
     title: 'Agent', page: 'tools', icon: ICON.wrench,
     intro: 'How the agent plans, answers and keeps the tools it asked for.',
     rows: [
-      { key: 'plan_cards_mode', hint: 'When the agent proposes a plan (kept with the chat, shown in its plan rail). First message and big tasks (default): a chat\'s first request gets a short plan unless it is short or obvious; later, big tasks only. Big tasks: 3 or more steps that change things. Who approves follows Tool approvals (Security > Approve): auto-review approves a plan and it runs, unless a step is destructive and you did not ask for it, or risky and can\'t be undone (permanent deletes, sending, payments, other people\'s data, permissions); then it waits for you with the reason. Manual: every plan waits for you. Plan mode (the Plan chip, Shift+Tab in the message box or /plan) always ends with a plan that waits for you.' },
+      { key: 'plan_cards_mode', hint: 'When the agent proposes a plan (kept with the chat, shown in its plan rail). First message and big tasks (default): a chat\'s first request gets a short plan unless it is short or obvious; later, big tasks only. Big tasks: 3 or more steps that change things. Who approves follows Tool approvals (Security > Approve): auto-review approves a plan and it runs, unless a step is destructive and you did not ask for it, or risky and can\'t be undone (permanent deletes, sending, payments, other people\'s data, permissions); then it waits for you with the reason. Manual: every plan waits for you. A chat set to Plan (the button beside the persona, Shift+Tab in the message box or /plan) always makes a plan; who approves can be set there for that chat.' },
       { key: 'plan_verify', hint: 'After the agent ticks the last step of an approved plan, one more short turn checks with read-only tools that the goal was really met. Passed: the plan is done, with the check\'s note. Failed: the steps to redo open again and the plan continues. Stop in the plan view (or Stop this chat) ends the check.' },
       { key: 'long_output_to_page', hint: 'Material over about 15 lines that is kept, shared or exported (code, reports, drafts, lists) is saved as a document, knowledge for later as a wiki page, and linked; the chat gets a short summary.' },
       { key: 'chat_tool_grants', hint: 'On (default): a tool the agent requested stays offered for the rest of that chat (with its full description), so it asks only for more. Each call is still checked as usual. The granted tools show as chips above the message box; x removes one. Off: grants last one message.' },
@@ -2025,24 +2025,19 @@ export const CARD_DEFS = {
   },
   'agent.continuations': {
     title: 'Long runs', page: 'tools', icon: ICON.clock,
-    intro: 'The agent keeps a chat going by itself when the work needs more than one turn, without asking: it arms a loop of N continuation turns (after its turn) and re-arms on the last, or waits for a helper, a job, a file change or a time. It also starts helpers (background sub-agents). Everything shows in the chat (helper cards, the "Continues · 3 of 5 left" chip, the Background tab) and stops with one click; writing in the chat cancels the rest of a loop. In a continued turn or a helper, auto-review decides: a call it holds is denied with its reason and the agent changes course; only cards that always ask (outside-sandbox runs in manual mode, Keys, package installs) wait for you.',
+    intro: 'The agent keeps a chat going by itself when the work needs more than one turn, without asking: it arms a loop of N continuation turns (after its turn) and re-arms on the last, or waits for a helper, a job, a file change or a time. It also starts helpers (background sub-agents). There is no daily limit: after a number of runs or steps a reviewer looks at what really changed; real progress goes on, otherwise the work pauses and you are asked. Everything shows in the chat (helper cards, the "Continues · 3 of 5 left" chip, the Background tab) and stops with one click; writing in the chat cancels the rest of a loop. In a continued turn or a helper, auto-review decides: a call it holds is denied with its reason and the agent changes course; only cards that always ask (outside-sandbox runs in manual mode, Keys, package installs) wait for you.',
     rows: [
-      { key: 'helper_max_parallel', hint: 'Helpers running or waiting at once in one chat; 0 turns background helpers off. They also wait for a free model slot (Settings > Roles > Advanced, Sharing a local host).' },
-      { key: 'wakeup_max_per_day', hint: 'Continuations per chat per day, helper results and plan steps included. 0 turns wakeups off.' },
-      { key: 'wakeup_lookout_watch', hint: 'Lookout looks at long-running helpers and continuation chains (and the "no progress" flags) and can steer or stop one it finds stuck, with a note in the chat; write to resume.' },
+      { key: 'autonomous_run_check', hint: 'After this many runs in a row without a message from you (goal turns, loops, wakeups, helper results) a review checks for real progress. It goes on with a new count, goes on with a hint, or pauses the chat and asks you.' },
+      { key: 'helper_max_parallel', hint: 'Helpers working at once on one model host; more wait in line. Fewer run when the host has fewer free slots or no room for their caches (Settings > Roles > Advanced, Sharing a local host). 0 turns background helpers off.' },
+      { key: 'helper_step_check', hint: 'After this many steps a helper gets the same review. Without real progress it pauses, keeps its context, and the main agent decides how to go on.' },
+      { key: 'wakeup_lookout_watch', hint: 'Lookout looks at long-running helpers and continuation chains (and the "no progress" flags) and can steer or pause one it finds stuck, with a note in the chat.' },
     ],
     advanced: [
-      { key: 'wakeup_loop_max', hint: 'Most continuation turns one loop may pre-arm (schedule_wakeup repeat). The agent estimates the turns it needs and re-arms on the last one; each turn counts against the daily wakeups.' },
       { key: 'wakeup_max_pending', describe: n => `${n} wakeups may wait per chat` },
       { key: 'wakeup_max_idle', hint: 'After this many continued turns in a row that changed nothing the agent gets a strong note to change course, ask or stop, and Lookout looks (nothing is stopped by this guess).' },
       { key: 'wakeup_min_delay_minutes', hint: 'The shortest "in N minutes" a wakeup may use (after-this-turn wakeups are not affected).' },
-      { key: 'goal_max_turns', hint: 'A goal (Plan control orange) ends after this many turns, with a chat line and a notification. Goal turns do not count against the daily wakeups.' },
-      { key: 'goal_max_hours', hint: 'A goal ends this many hours after it started (a restart pause counts too).' },
       { key: 'video_render_max_minutes', hint: 'A video render (render_video, the timeline window) running in the sandbox is stopped after this long.' },
       { key: 'goal_max_idle', hint: 'After this many goal turns in a row whose progress (update_goal) did not change the agent gets a strong note to change course, and Lookout looks (nothing is stopped by this guess).' },
-      { key: 'helper_max_per_day', hint: 'Helpers a chat may start per day.' },
-      { key: 'helper_max_rounds', describe: n => `${n} steps per helper` },
-      { key: 'helper_timeout_minutes', hint: 'Wall time per helper (waiting for your approval does not count).' },
     ],
   },
   'agent.context': {
@@ -2106,14 +2101,14 @@ export const CARD_DEFS = {
     rows: [
       { key: 'agent_approval_mode', hint: 'Auto-review asks you only about high-risk calls, and approves the agent\'s plans unless one has a destructive step you did not ask for or a risk that can\'t be undone; Manual only asks about every held call and every plan. Hard-blocked commands never run.' },
       { key: 'approval_card_timeout_minutes', describe: n => (n ? `Unanswered held-call cards are denied after ${_plural(n, 'minute')}.` : 'Held-call cards wait until you answer them.'),
-        hint: 'A call auto-review holds for you gets an Allow / Deny card. Not answered in this time, it is denied; a goal, project lead, plan loop, queued or continued turn then carries on without it, a plain chat turn just stays ended. 0 = the card waits until you answer.' },
+        hint: 'A call auto-review holds for you gets an Allow / Deny card. Not answered in this time, it is denied; a goal, plan loop, queued or continued turn then carries on without it, a plain chat turn just stays ended. 0 = the card waits until you answer.' },
       { key: 'outside_sandbox_runs', hint: 'Lets the agent ask to run one bash or python call outside the sandbox: in the Outis container (sees uploads, app data and every workspace) or on the host over SSH (only when OUTIS_HOST_SHELL_SSH_TARGET is set). Every such call is refused or asked as Outside-sandbox approval says; "Allow for this chat" and rules never allow it. Off: such calls are refused.' },
       { key: 'outside_sandbox_approval', enabledWhen: v => v.outside_sandbox_runs !== 'off', offTitle: 'Turn on Outside-sandbox runs first', hint: 'Who answers a call outside the sandbox. Ask every call: a card each time. Auto-review: a read-only command (ls, cat, grep, ...) that names no config, key, SSH, auth or Keys file runs without a card; anything else goes to the reviewer, and when it is unsure you get the card. Ask once per chat: cards until you approve one call of that scope in the chat, then Auto-review there. Python, scripts and pipes into a shell always go to the reviewer. Auto-review and Ask once per chat work only while Tool approvals is Auto-review; with Manual only, every outside call gets a card. Automations, Lookout, API tokens, Keys secrets and #!bg stay refused.' },
       { custom: _scriptReview },
       { custom: _draftModes },
       { key: 'plan_edits_ask', hint: 'When the agent rewords, reorders or removes steps of a plan. Never (default): the change applies at once, the plan shows it as changed with Undo, and the plan note keeps its history; steps reworded after the turn read web pages, mail or files are marked "after outside content". Always: a plan change card to approve or reject every time. Only after outside content: the card only when the turn read web pages, mail or files. Ticks, added steps and its appended notes always apply directly (added steps after outside content: Advanced, Steps added after outside content).' },
       { key: 'agent_email_confirm', hint: 'Mail the agent writes to other people needs an OK: under Auto-review the reviewer clears it (or you, on a card when it is unsure) and it sends; otherwise it waits in Email > Scheduled for your Send. Mail to your own addresses always sends. Off: the agent sends everything directly.' },
-      { key: 'rule_checks', hint: 'Rules on the Rules page and project pages that are about tool calls are turned into checks when you save them. A call that breaks a checked rule waits for your OK on a card naming the rule; rules that need judgement go to the reviewer. Off: rules are guidance only.' },
+      { key: 'rule_checks', hint: 'Rules on the Rules page and project pages that are about tool calls are turned into checks when you save them. A call that breaks a checked rule waits for your approval on a card naming the rule; rules that need judgement go to the reviewer. Off: rules are guidance only.' },
       { link: 'reviewer_model', page: 'roles', label: 'Reviewer', empty: 'Same as the chat', hint: 'The model that rates held tool calls in Auto-review is the Approval reviewer role (empty: the chat\'s own model).' },
       { custom: _health },
     ],
@@ -2340,9 +2335,9 @@ export const CARD_DEFS = {
   },
   'library.structure': {
     title: 'Wiki upkeep', page: 'library', icon: ICON.folder,
-    intro: 'Each night new and changed wiki pages that are the record of a subject (where its facts belong, not guides or research about it) get "aliases": the words people use for it, so search finds the page and the agent adds to it instead of making a second one. Aliases are only added; yours are kept. Map of contents pages show each linked page\'s outline: what it holds, never its values. New pages with no area land in Inbox/; each night they are filed into an area folder. Library > Wiki > Restructure lets a project lead propose a new structure.',
+    intro: 'Each night new and changed wiki pages that are the record of a subject (where its facts belong, not guides or research about it) get "aliases": the words people use for it, so search finds the page and the agent adds to it instead of making a second one. Aliases are only added; yours are kept. Map of contents pages show each linked page\'s outline: what it holds, never its values. New pages with no area land in Inbox/; each night they are filed into an area folder. Library > Wiki > Restructure lets the agent propose a new structure.',
     rows: [
-      { key: 'organise_inbox_filing', hint: 'Each night trusted Inbox pages left alone for a while are moved into the area folder they belong in (links follow) and listed in its map of contents; each move is undoable in Activity. Untrusted pages wait in Inbox for Trust.' },
+      { key: 'organise_inbox_filing', hint: 'Each night Inbox pages left alone for a while are judged: a page worth keeping moves to the folder it belongs in, a page with only a fact or two is saved as memories, the rest goes to the Trash. Every change has Undo in Activity. Pages from outside are never kept on their own: they go to the Trash or wait for you.' },
       { key: 'organise_consolidate', hint: 'Tidy and the nightly run write pages that cover the same subject as one page, organised by subject. Nothing is dropped: a rewrite that loses a fact, link, number or open task is not saved. The old pages go to Trash, their names stay as aliases; each one is undoable in Activity.' },
       { key: 'vault_enrich', hint: 'In the background, a few pages at a time: pages you wrote that have no tags get them in their properties (pages edited in the last 10 minutes wait). Run by the "Wiki: Enrich metadata" automation, which also embeds sections for search. Summaries come from the nightly "Organise: Cards" automation.' },
       { custom: _tagAllRow },
@@ -2394,7 +2389,7 @@ export const CARD_DEFS = {
   },
   'projects.lifecycle': {
     title: 'Projects', page: 'library', icon: ICON.case,
-    intro: 'Projects are never archived automatically: you archive one (its files are sorted and kept first). An archived project moves to the Trash after the period below (a project can keep its own: Keep how long… in its menu); Housekeeping (its Projects lifecycle option) applies it daily. Also how often a project\'s Log is updated and what its card shows.',
+    intro: 'Projects are never archived automatically (only a finished one-off is): you archive one (its files are sorted and kept first). An archived project moves to the Trash after the period below (a project can keep its own: Keep how long… in its menu); Housekeeping (its Projects lifecycle option) applies it daily. Also how often a project\'s Log is updated and what its card shows.',
     rows: [
       { key: 'project_delete_days', hint: 'Days after you archive a project; it moves to the Trash with its chats and files. Its files were already kept when it was archived; 0 = never.',
         describe: n => _never(n, d => `Archived projects go to the Trash after ${_plural(d, 'day')}.`, 'Archived projects are kept.') },
@@ -2407,12 +2402,6 @@ export const CARD_DEFS = {
         describe: n => `A kept quiet project is offered again after ${_plural(n, 'day')}.` },
       { custom: _projectFacts },
       { link: 'workspace_upload_max_mb', page: 'tools', label: 'Largest upload', hint: 'Uploads to project Files and the Workspace window (Agent Tools > Files, Advanced, with the file count).' },
-    ],
-    advanced: [
-      { heading: 'Project lead (Hand off defaults)' },
-      { key: 'lead_max_hours', hint: 'Default for a project lead run (Hand off can lower or raise it): the run, its lead and every worker stop after this many hours.' },
-      { key: 'lead_max_turns', hint: 'Default turns for a whole project lead run, the lead and all its workers together; the run stops when they are used.' },
-      { key: 'lead_max_chats', hint: 'Total chats the lead may start over the run; how many run at once follows your model host\'s slots (one kept for Lookout and the lead).' },
     ],
   },
   // Email page links to Security (agent_email_confirm lives in Approvals).
@@ -2483,7 +2472,7 @@ export const CARD_DEFS = {
   },
   'memory.library': {
     title: 'Knowledge library', page: 'memory', icon: ICON.sliders,
-    intro: 'The wiki is the agent\'s library. Always on, with every chat: your user page summary (Profile/, the "About the user" prompt section) and the Rules page (Profile/Rules.md, one directive per line); in a project\'s chats also the "## Rules" section of its page (<Category>/<name>/<name>.md, made with the project: ## Goals, ## Rules, ## Notes; its Log.md sits beside it). New pages about a project\'s subject go in its folder; other new pages go in their area\'s folder next to the nearest subject page, else Inbox/ (filed nightly). These pages sit in the hidden Profile/ folder (show all files to see them). Only trusted text is sent: while a change waits in Trust, the last trusted version is used. Each chat turn records which memories, wiki sections, skills, entities and rules were sent and which the agent used (Memory window counts; incognito chats record nothing).',
+    intro: 'The wiki is the agent\'s library. Always on, with every chat: your user page summary (Profile/, the "About the user" prompt section) and the Rules page (Profile/Rules.md, one directive per line); in a project\'s chats also the "## Rules" section of its page (<Category>/<name>/<name>.md, made with the project: ## Goals, ## Rules, ## Notes; its Log.md sits beside it). New pages about a project\'s subject go in its folder; other new pages go in their area\'s folder next to the nearest subject page, else Inbox/ (filed nightly). These pages sit in the hidden Profile/ folder (show all files to see them). Only trusted text is sent: while a change waits in Trust, the last trusted version is used. Each chat turn records which memories, wiki sections, skills, entities and rules were sent and which the agent used (Memory window counts; Nobody chats record nothing).',
     rows: [
       { key: 'knowledge_lifting', hint: 'In the weekly Tidy: a correction you repeat across chats (Deny, Stop, Regenerate, Edit and resend) becomes a one-line rule on the Rules page; a procedure the agent ran in two or more chats becomes a skill draft; memories that fit no page for a week, several on one subject, get their own page. Each change is in Running > Activity with Undo. Chats that read outside content never feed it.' },
     ],

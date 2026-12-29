@@ -5,23 +5,25 @@ import markdownModule from '../ui/widgets/markdown.js';
 import { icon as drawIcon, CONCEPT } from '../ui/widgets/icons.js';
 import { apiJson } from '../ui/boot/http.js';
 import { el, btn } from '../ui/widgets/dom.js';
-import * as RC from '../projects/runControl.js';
 import Storage from '../ui/boot/storage.js';
 import { toggledEscapeLayer } from '../ui/window/escMenuStack.js';
 import { subscribe as liveSubscribe, touches as liveTouches, connected as liveConnected, debounce as liveDebounce } from '../ui/live.js';
 import { chipHtml, mount as mountChips, BACKSTOP_MS } from '../ui/widgets/statusChip.js';
 import ticker from '../ui/widgets/ticker.js';
+import { actionFacts, callBody } from '../ui/widgets/callBody.js';
+import { keepField, helperKey } from './drafts.js';
 
 const API = '/api/autonomy';
 const POLL_MS = 3000;
 const SUBCHAT_POLL_MS = 1500;
 const IDLE_POLL_MS = 15000;
 const PING_MS = 250;
-const LIVE = new Set(['queued', 'running', 'waiting']);
+const LIVE = new Set(['queued', 'running', 'waiting', 'paused']);
 const RETRYABLE = new Set(['failed', 'interrupted', 'stopped']);
 
 let _sid = '';
 let _snap = null;
+let _snapTypeAt = 0;
 let _timer = null;
 let _inflight = false;
 let _again = false;
@@ -38,6 +40,8 @@ const ICONS = {
   running: _i(CONCEPT.running),
   queued: _i(CONCEPT.queued),
   waiting: _i(CONCEPT.approval),
+  paused: _i(CONCEPT.paused),
+  play: _i('play', 13),
   done: _i(CONCEPT.done),
   stopped: _i(CONCEPT.stopped),
   failed: _i(CONCEPT.failed),
@@ -60,14 +64,30 @@ export function formatAge(sec) {
   return `${Math.floor(s / 3600)} h ${String(Math.floor((s % 3600) / 60)).padStart(2, '0')} m`;
 }
 
-/** Helper card status line (pure; tests). Inherited mode named ("Plan mode"). */
+/** Helper card status line (pure; tests). Inherited mode named ("Plan", "Ask"). */
 export function helperLine(h) {
   const line = _statusLine(h);
   return h?.mode_label ? [line, h.mode_label].filter(Boolean).join(' · ') : line;
 }
 
+const _stepText = (h) => `step ${h.rounds || 0}${h.max_rounds ? `/${h.max_rounds}` : ''}`;
+const _steps = (h) => `${h.rounds || 0} step${h.rounds === 1 ? '' : 's'}`;
+
+/** Why a helper is paused and who it waits for (pure; tests). */
+function pauseLine(h) {
+  const p = h?.pause || {};
+  const why = String(p.reason || '').trim();
+  switch (p.kind) {
+    case 'ask': return `asks the main agent${why ? `: ${why}` : ''}`;
+    case 'host': return 'paused · waits for the model host, goes on by itself';
+    case 'review_wait': return 'waits for the progress review';
+    case 'goal': return 'paused with the goal';
+    default: return `paused · ${p.ask_user ? 'waiting for you' : 'the main agent decides'}${why ? `: ${why}` : ''}`;
+  }
+}
+
 function _statusLine(h) {
-  const steps = `step ${h.rounds || 0}/${h.max_rounds || 0}`;
+  const steps = _stepText(h);
   switch (h.status) {
     case 'running':
       if (h.sync) return `${steps} · ${formatAge(h.elapsed_s)} · main agent waits for its result`;
@@ -75,38 +95,23 @@ function _statusLine(h) {
         h.flag ? `${h.flag} (it got a note; Lookout looks)` : '']
         .filter(Boolean).join(' · ');
     case 'queued':
-      return h.queue_ahead ? `queued · ${h.queue_ahead} ahead · starts when a model slot is free`
+      return h.no_room ? "queued · waiting for room in the model's memory"
+        : h.queue_ahead ? `queued · ${h.queue_ahead} ahead · starts when a model slot is free`
         : 'queued · starts when a model slot is free';
-    case 'waiting': return 'needs your approval to go on (below)';
-    case 'done': return `done · ${h.rounds || 0} steps · ${formatAge(h.elapsed_s)}`;
-    case 'stopped': return `stopped${h.stopped ? ` (${h.stopped})` : ''} after ${h.rounds || 0} steps · partial result kept`;
+    case 'waiting': return 'waiting for your approval (below)';
+    case 'paused': return `${pauseLine(h)} · ${_steps(h)}`;
+    case 'done': return `done · ${_steps(h)} · ${formatAge(h.elapsed_s)}`;
+    case 'stopped': return `stopped${h.stopped ? ` (${h.stopped})` : ''} after ${_steps(h)} · partial result kept`;
     case 'failed': return `failed: ${h.error || 'no result'}`;
-    case 'interrupted': return `interrupted by a restart after ${h.rounds || 0} steps`;
+    case 'interrupted': return `${_cutOff(h)} · ${_steps(h)}`;
     default: return h.status || '';
   }
 }
 
-/** Background tab head / detail for snapshot (pure; tests); null = nothing. "Paused after restart" + Resume when
- * restart paused work. */
-export function bannerText(s) {
-  if (!s) return null;
-  const live = (s.helpers || []).filter(h => LIVE.has(h.status));
-  const waits = s.wakeups || [];
-  const pausedWaits = s.paused_wakeups || [];
-  if (s.restart_paused) {
-    const bits = [];
-    if (pausedWaits.length) bits.push(`${pausedWaits.length} continuation${pausedWaits.length === 1 ? '' : 's'} waiting`);
-    const cut = (s.helpers || []).filter(h => h.status === 'interrupted' && !h.delivered).length;
-    if (cut) bits.push(`${cut} helper${cut === 1 ? '' : 's'} interrupted`);
-    return { head: 'Paused after restart', detail: bits.join(' · '), warning: s.warning || '', resume: true };
-  }
-  if (!live.length && !waits.length) return null;
-  const parts = [];
-  if (live.length) parts.push(`${live.length} helper${live.length === 1 ? '' : 's'}`);
-  if (live.some(h => h.status === 'waiting')) parts.push('a helper needs you');
-  if (waits.length) parts.push(waits[0].loop_n ? wakeupLabel(waits[0]) : `next: ${waits[0].when_text}`);
-  return { head: 'Background', detail: parts.join(' · '), warning: s.warning || '' };
-}
+/** A restart cut it off: it goes on with the chat, or its report is what it had. */
+const _cutOff = (h) => (_onHold(h) ? 'paused after a restart' : 'cut off by a restart');
+const _onHold = (h) => h.status === 'interrupted' && h.resumable && !h.delivered;
+const _needsYou = (h) => h.status === 'waiting' || (h.status === 'paused' && !!h.pause?.ask_user);
 
 /** Wakeup chip / row label (pure; tests). Loops show continuations left. */
 export function wakeupLabel(w) {
@@ -131,12 +136,14 @@ export async function refresh(sid = _currentSid()) {
   _inflight = true;
   _inflightSid = sid;
   _inflightAt = Date.now();
+  const typeAt = window.chatType?.version?.() || 0;
   try {
     const res = await fetch(`${API}/chat/${encodeURIComponent(sid)}`, { credentials: 'same-origin' });
     if (!res.ok || sid !== _sid) return _snap;
     const next = await res.json();
     if (sid !== _sid) return _snap;  // switched while the body was read: the last chat's state never lands here
     _snap = next;
+    _snapTypeAt = typeAt;
   } catch (_) {
     return _snap;
   } finally {
@@ -227,18 +234,35 @@ async function cancelWakeup(sid, id) {
   refresh();
 }
 
+/** Go on where it was; `text` = a message it reads first. */
+async function continueHelper(id, text = '') {
+  try { await apiJson(`${API}/helpers/${encodeURIComponent(id)}/continue`, { body: { text } }); }
+  catch (e) { window.uiModule?.showToast?.(`Not continued: ${e.message}`); refresh(); return false; }
+  window.uiModule?.showToast?.('The helper goes on where it was');
+  refresh();
+  return true;
+}
+
+async function pauseGoal(sid) {
+  if (!sid) return;
+  try { await apiJson(`${API}/chat/${encodeURIComponent(sid)}/goal/pause`, { body: {} }); }
+  catch (e) { window.uiModule?.showToast?.(`Not paused: ${e.message}`); return; }
+  window.uiModule?.showToast?.('Goal paused: the answer being written still ends, its helpers hold');
+  refresh();
+}
+
 async function retryHelper(id) {
   try { await apiJson(`${API}/helpers/${encodeURIComponent(id)}/retry`, { body: {} }); }
   catch (e) { window.uiModule?.showToast?.(`Not retried: ${e.message}`); return; }
-  window.uiModule?.showToast?.('Retrying: the agent starts the helper again with the same brief');
+  window.uiModule?.showToast?.('Retrying: the agent starts the helper again with the same task');
   refresh();
 }
 
 export async function resumeChat(sid = _sid) {
   if (!sid) return;
   try { await apiJson(`${API}/chat/${encodeURIComponent(sid)}/resume`, { body: {} }); }
-  catch (e) { window.uiModule?.showToast?.(`Not resumed: ${e.message}`); return; }
-  window.uiModule?.showToast?.('Resumed: background work continues');
+  catch (e) { window.uiModule?.showToast?.(`Not continued: ${e.message}`); return; }
+  window.uiModule?.showToast?.('The chat goes on with its work');
   refresh();
 }
 
@@ -305,22 +329,23 @@ export function helperLabel(h) {
   return `Helper #${h?.number ?? '?'}`;
 }
 
-/** Card progress text (pure; tests). Inherited mode named ("Plan mode"). */
+/** Card progress text (pure; tests). Inherited mode named ("Plan", "Ask"). */
 export function cardProgress(h) {
   const line = _cardProgress(h);
   return h?.mode_label ? [line, h.mode_label].filter(Boolean).join(' · ') : line;
 }
 
 function _cardProgress(h) {
-  const steps = `${h.rounds || 0}/${h.max_rounds || 0} steps`;
+  const steps = h.max_rounds ? `${h.rounds || 0}/${h.max_rounds} steps` : _steps(h);
   switch (h.status) {
     case 'running': return [h.writing ? 'writing' : 'working', steps, formatAge(h.elapsed_s)].join(' · ');
-    case 'queued': return h.queue_ahead ? `queued · ${h.queue_ahead} ahead` : 'queued';
-    case 'waiting': return 'needs your approval';
-    case 'done': return `done · ${h.rounds || 0} steps · ${formatAge(h.elapsed_s)}`;
-    case 'stopped': return `stopped · ${h.rounds || 0} steps · partial result`;
+    case 'queued': return h.no_room ? 'queued · waiting for room' : h.queue_ahead ? `queued · ${h.queue_ahead} ahead` : 'queued';
+    case 'waiting': return 'waiting for your approval';
+    case 'paused': return pauseLine(h);
+    case 'done': return `done · ${_steps(h)} · ${formatAge(h.elapsed_s)}`;
+    case 'stopped': return `stopped · ${_steps(h)} · partial result`;
     case 'failed': return `failed${h.error ? `: ${h.error}` : ''}`;
-    case 'interrupted': return `interrupted by a restart · ${h.rounds || 0} steps`;
+    case 'interrupted': return `${_cutOff(h)} · ${_steps(h)}`;
     default: return h.status || '';
   }
 }
@@ -332,19 +357,13 @@ function _approvalBox(h) {
   box.dataset.approvalId = String(a.approval_id || '');
   box.setAttribute('role', 'group');
   box.setAttribute('aria-label', `Approval for ${who}`);
-  box.appendChild(el('div', 'helper-approval-label', `${who} wants to run ${a.action?.tool || 'a tool'}`));
+  box.appendChild(el('div', 'helper-approval-label', `${who} asks to do this`));
   if (a.summary) box.appendChild(el('div', 'helper-approval-summary', a.summary));
   if (a.run_scope_words) box.appendChild(el('div', 'helper-approval-scope', `Runs ${a.run_scope_words}`));
   if (Array.isArray(a.effect_words) && a.effect_words.length) {
-    box.appendChild(el('div', 'helper-approval-effects', a.effect_words.join(' · ')));
+    box.appendChild(el('div', 'helper-approval-effects', `This can ${a.effect_words.join(', ')}.`));
   }
-  if (a.description) box.appendChild(el('div', 'helper-approval-reason', a.description));
-  if (a.action?.content) {
-    const det = el('details', 'helper-approval-details');
-    det.appendChild(el('summary', '', 'Details'));
-    det.appendChild(el('pre', 'helper-approval-code', a.action.content));
-    box.appendChild(det);
-  }
+  if (a.action) box.appendChild(callBody(a.action, { more: actionFacts(a.action, a.description) }));
   const row = el('div', 'helper-approval-actions');
   const opts = (Array.isArray(a.options) && a.options.length ? a.options
     : [{ label: 'Allow this time', value: 'approve_task' }, { label: 'Deny', value: 'deny' }]);
@@ -425,11 +444,21 @@ function _buildCard(h) {
   return card;
 }
 
+function _canContinue(h) {
+  // one held with the goal goes on with it
+  return !!h.resumable && (h.status === 'paused' ? h.pause?.kind !== 'goal' : RETRYABLE.has(h.status));
+}
+
+const _planSteps = (h) => {
+  const s = h.plan_steps?.length ? h.plan_steps : h.plan_step ? [h.plan_step] : [];
+  return s.length ? `plan step${s.length === 1 ? '' : 's'} ${s.join(', ')}` : '';
+};
+
 function _patchCard(card, h, force = false) {
   const prev = card._helper || {};
   card._helper = h;
   const who = helperLabel(h);
-  if (force || prev.status !== h.status) {
+  if (force || prev.status !== h.status || prev.resumable !== h.resumable) {
     card.className = `helper-card ${h.status}`;
     card.dataset.status = h.status;
     const icon = card.querySelector('.helper-card-icon');
@@ -437,10 +466,16 @@ function _patchCard(card, h, force = false) {
     icon.innerHTML = ICONS[h.status] || ICONS.queued;
     const actions = card.querySelector('.helper-card-actions');
     actions.replaceChildren();
+    if (_canContinue(h)) {
+      const go = btn('', 'helper-card-continue helper-icon-btn', async () => { go.disabled = true; if (!await continueHelper(h.id)) go.disabled = false; }, { title: 'Continue: it goes on where it was. Open it to add a message' });
+      go.innerHTML = ICONS.play;
+      go.setAttribute('aria-label', `Continue ${who}`);
+      actions.appendChild(go);
+    }
     if (RETRYABLE.has(h.status)) {
-      const retry = btn('', 'helper-card-retry helper-icon-btn', () => { retry.disabled = true; retryHelper(h.id); }, { title: 'Retry: start this helper again with the same brief' });
+      const retry = btn('', 'helper-card-retry helper-icon-btn', () => { retry.disabled = true; retryHelper(h.id); }, { title: 'Start again: a new helper with the same task' });
       retry.innerHTML = ICONS.retry;
-      retry.setAttribute('aria-label', `Retry ${who}`);
+      retry.setAttribute('aria-label', `Start ${who} again`);
       actions.appendChild(retry);
     }
     const open = btn('', 'helper-card-open helper-icon-btn', () => openTranscript(h.id), { title: 'Open its sub-chat: what it does, its full result; message it while it works' });
@@ -457,9 +492,9 @@ function _patchCard(card, h, force = false) {
   const name = card.querySelector('.helper-card-name');
   if (name.textContent !== who) name.textContent = who;
   const title = card.querySelector('.helper-card-title');
-  title.title = `${who} (helper #${h.number}${h.plan_step ? `, plan step ${h.plan_step}` : ''}): ${h.status === 'running' && h.current ? `now ${h.current}` : helperLine(h)}`;
+  title.title = `${who} (helper #${h.number}${_planSteps(h) ? `, ${_planSteps(h)}` : ''}${h.persona ? `, as ${h.persona}` : ''}): ${h.status === 'running' && h.current ? `now ${h.current}` : helperLine(h)}`;
   const prog = card.querySelector('.helper-card-progress');
-  const progText = (h.plan_step ? `plan step ${h.plan_step} · ` : '') + cardProgress(h);
+  const progText = [cardProgress(h), _planSteps(h), h.persona].filter(Boolean).join(' · ');
   if (prog.textContent !== progText) prog.textContent = progText;
   const open = _expanded.has(h.id);
   title.setAttribute('aria-expanded', String(open));
@@ -535,7 +570,7 @@ const BLOCK_MIN = 3;
 const HELPER_GROUP_GAP_MS = 60000;
 const _blocks = new Map();
 const _blockOpen = new Map();
-const URGENCY = ['waiting', 'failed', 'running', 'queued', 'interrupted', 'stopped', 'done'];
+const URGENCY = ['waiting', 'paused', 'failed', 'running', 'queued', 'interrupted', 'stopped', 'done'];
 
 function _rankOf(h) {
   const i = URGENCY.indexOf(h.status);
@@ -546,11 +581,15 @@ function _rankOf(h) {
 export function blockSummary(hs) {
   const n = (st) => hs.filter(h => h.status === st).length;
   const parts = [`${hs.length} helpers`];
-  if (n('waiting')) parts.push(`${n('waiting')} needs you`);
+  const needs = hs.filter(_needsYou).length;
+  if (needs) parts.push(`${needs} waiting for you`);
   if (n('failed')) parts.push(`${n('failed')} failed`);
   if (n('running')) parts.push(`${n('running')} running`);
   if (n('queued')) parts.push(`${n('queued')} queued`);
-  const stopped = n('stopped') + n('interrupted');
+  const cut = hs.filter(_onHold).length;
+  const held = n('paused') + n('waiting') - needs + cut;
+  if (held) parts.push(`${held} paused`);
+  const stopped = n('stopped') + n('interrupted') - cut;
   if (stopped) parts.push(`${stopped} stopped`);
   if (n('done')) parts.push(`${n('done')} done`);
   const top = [...hs].sort((a, b) => _rankOf(a) - _rankOf(b))[0]?.status || 'done';
@@ -586,7 +625,7 @@ function _patchBlock(block, key, hs) {
   if (text.textContent !== sum.text) text.textContent = sum.text;
   const settled = hs.every(h => !LIVE.has(h.status) && h.delivered);
   const open = _blockOpen.has(key) ? _blockOpen.get(key) : !settled;
-  const folded = !open && !hs.some(h => h.status === 'waiting');  // approvals never hidden
+  const folded = !open && !hs.some(_needsYou);  // what needs you is never hidden
   block.classList.toggle('folded', folded);
   const head = block.querySelector('.helper-block-head');
   head.setAttribute('aria-expanded', String(!folded));
@@ -683,6 +722,13 @@ let _subInflight = false;
 function _chatTitle() {
   const t = (document.getElementById('current-meta')?.textContent || '').trim();
   return t && t !== 'Outis Chat' ? t : 'Chat';
+}
+
+/** A helper of any chat: its chat opens, then its sub-chat. */
+export async function openHelper(sid, id) {
+  if (sid && sid !== _currentSid()) await window.sessionModule?.selectSession?.(sid);
+  await refresh();
+  await openTranscript(id);
 }
 
 export async function openTranscript(id) {
@@ -786,13 +832,14 @@ function _patchTool(entry, st) {
 }
 
 function _steerNode(st) {
-  const text = String(st.text || '').replace(/^(You|Lookout):\s*/, '');
+  const text = String(st.text || '').replace(/^(You|Lookout|Main agent|Outis):\s*/, '');
   let node;
   try { node = chatRenderer.buildSteerBubble({ text }); } catch (_) { node = el('div', 'msg msg-user', text); }
   node.classList.add('helper-subchat-steer');
-  if (st.by === 'lookout') {
+  const who = { lookout: 'Lookout', agent: 'Main agent', server: 'Outis' }[st.by];
+  if (who) {
     const role = node.querySelector('.role');
-    if (role && role.firstChild) role.firstChild.textContent = 'Lookout ';
+    if (role && role.firstChild) role.firstChild.textContent = `${who} `;
   }
   return node;
 }
@@ -803,6 +850,8 @@ function _patchSteer(entry, st) {
   pill.textContent = st.state === 'delivered' ? 'Read at its next step' : 'Waits for its next step';
   pill.title = 'Messages reach the helper between its steps';
 }
+
+function _noteNode() { return el('div', 'helper-transcript-meta'); }
 
 function _stepKey(st, i) { return st.n != null ? `n${st.n}` : `i${i}`; }
 
@@ -822,8 +871,40 @@ function _appendStepNode(sub, st, node) {
   }
 }
 
+const NOTE_STEPS = new Set(['compacted', 'review', 'ask']);
+
+async function _loadOlder(sub) {
+  const before = sub.first;
+  if (!(before > 1)) return;
+  sub.more.disabled = true;
+  try {
+    const res = await fetch(`${API}/helpers/${encodeURIComponent(sub.id)}/steps?before=${before}`, { credentials: 'same-origin' });
+    if (!res.ok) throw new Error(res.statusText);
+    const got = (await res.json()).steps || [];
+    sub.older = [...got, ...sub.older];
+    sub.noMore = !got.length;
+    const bottom = sub.log.scrollHeight - sub.log.scrollTop;
+    sub.nodes.clear();
+    sub.flow.replaceChildren();
+    if (sub.last) _patchSteps(sub, sub.last);
+    sub.log.scrollTop = sub.log.scrollHeight - bottom;
+  } catch (e) { window.uiModule?.showToast?.(`Earlier steps not loaded: ${e.message}`); }
+  sub.more.disabled = false;
+}
+
 function _patchSteps(sub, h) {
-  const steps = h.steps || [];
+  const newest = h.steps || [];
+  // steps that left the newest page stay shown once earlier ones were opened
+  if (sub.older.length && sub.last) {
+    const have = new Set(sub.older.map(s => s.n));
+    const from = newest[0]?.n ?? 0;
+    for (const s of sub.last.steps || []) if (s.n < from && !have.has(s.n)) sub.older.push(s);
+  }
+  sub.last = h;
+  const inPage = new Set(newest.map(s => s.n));
+  const steps = [...sub.older.filter(s => !inPage.has(s.n)), ...newest];
+  sub.first = steps[0]?.n ?? 1;
+  sub.more.hidden = !(sub.first > 1) || sub.noMore;
   const seen = new Set();
   steps.forEach((st, i) => {
     const key = _stepKey(st, i);
@@ -834,6 +915,7 @@ function _patchSteps(sub, h) {
       let node;
       if (st.kind === 'tool') node = el('div', 'agent-thread-node');
       else if (st.kind === 'steer') node = _steerNode(st);
+      else if (NOTE_STEPS.has(st.kind)) node = _noteNode();
       else node = _textNode(h, st);
       entry = { el: node, sig: '', kind: st.kind };
       sub.nodes.set(key, entry);
@@ -843,6 +925,7 @@ function _patchSteps(sub, h) {
     entry.sig = sig;
     if (st.kind === 'tool') _patchTool(entry, st);
     else if (st.kind === 'steer') _patchSteer(entry, st);
+    else if (NOTE_STEPS.has(st.kind)) entry.el.textContent = st.text || '';
     else _patchText(entry, h, st);
   });
   for (const [key, entry] of sub.nodes) {
@@ -908,9 +991,16 @@ function _patchHead(sub, h) {
   if (state.textContent !== line) state.textContent = line;
   const stop = el.querySelector('.helper-transcript-stop');
   stop.hidden = !LIVE.has(h.status);
-  const retry = el.querySelector('.helper-subchat-retry');
-  retry.hidden = !RETRYABLE.has(h.status);
-  sub.form.hidden = !LIVE.has(h.status);
+  const again = el.querySelector('.helper-subchat-again');
+  again.hidden = !RETRYABLE.has(h.status);
+  if (again.hidden) again.disabled = false;
+  const goes = _canContinue(h);
+  el.querySelector('.helper-subchat-continue').hidden = !goes;
+  sub.form.hidden = !LIVE.has(h.status) && !goes;
+  sub.form.dataset.continues = goes ? '1' : '';
+  const input = sub.form.querySelector('textarea');
+  const hint = goes ? `Message ${who}; it then goes on` : `Message ${who}`;
+  if (input.placeholder !== hint) input.placeholder = hint;
 }
 
 function _buildSub(h) {
@@ -937,9 +1027,10 @@ function _buildSub(h) {
   const status = el('span', 'helper-transcript-status');
   status.setAttribute('role', 'status');
   state.append(icon, status);
-  const retry = btn('Retry', 'helper-card-retry helper-subchat-retry', () => { retry.disabled = true; retryHelper(h.id); }, { title: 'Start this helper again with the same brief' });
+  const go = btn('Continue', 'helper-subchat-retry helper-subchat-continue', async () => { go.disabled = true; await continueHelper(h.id); go.disabled = false; _renderTranscript(); }, { title: 'It goes on where it was' });
+  const retry = btn('Start again', 'helper-card-retry helper-subchat-retry helper-subchat-again', () => { retry.disabled = true; retryHelper(h.id); }, { title: 'A new helper with the same task' });
   const stop = btn('Stop', 'helper-transcript-stop', () => { stop.disabled = true; stopHelper(h.id); }, { title: 'Stop this helper (it keeps what it did)' });
-  head.append(crumb, state, retry, stop);
+  head.append(crumb, state, go, retry, stop);
   root.appendChild(head);
 
   // no-animate: patched steps never re-fade
@@ -951,13 +1042,18 @@ function _buildSub(h) {
   body.innerHTML = markdownModule.processWithThinking(markdownModule.squashOutsideCode(String(h.task || '')));
   brief.appendChild(body);
   const meta = [`${h.model || 'the chat’s model'}${h.model_choice === 'fast' ? ' (fast)' : ''}`,
-    `tools: ${(h.tools || []).join(', ') || 'none'}`, `up to ${h.max_rounds || 0} steps`];
-  if (h.plan_step) meta.unshift(`plan step ${h.plan_step}`);
+    `tools: ${(h.tool_titles || h.tools || []).join(', ') || 'none'}`];
+  if (h.max_rounds) meta.push(`up to ${h.max_rounds} steps`);
+  if (_planSteps(h)) meta.unshift(_planSteps(h));
+  if (h.persona) meta.unshift(`persona: ${h.persona}`);
+  if (h.check) meta.unshift(`done when: ${h.check}`);
   brief.appendChild(el('div', 'helper-transcript-meta', meta.join(' · ')));
   log.appendChild(brief);
   const flow = el('div', 'helper-subchat-flow');
   const end = el('div', 'helper-subchat-end');
-  log.append(flow, end);
+  const more = btn('Show earlier steps', 'helper-subchat-retry', () => _loadOlder(sub), { title: 'Load the steps before these' });
+  more.hidden = true;
+  log.append(more, flow, end);
   root.appendChild(log);
 
   const form = el('form', 'helper-steer');
@@ -969,15 +1065,24 @@ function _buildSub(h) {
   const send = el('button', 'helper-steer-send', 'Send');
   send.type = 'submit';
   form.append(input, send);
+  const sid = _sid;
+  const forget = keepField(input, () => (window.sessionModule?.isPrivateSession?.(sid) ? '' : helperKey(sid, h.id)));
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     const text = input.value.trim();
     if (!text) return;
     send.disabled = true;
+    if (form.dataset.continues) {
+      if (await continueHelper(h.id, text)) { input.value = ''; input.style.height = ''; forget(); }
+      send.disabled = false;
+      _renderTranscript();
+      return;
+    }
     try {
       await apiJson(`${API}/helpers/${encodeURIComponent(h.id)}/steer`, { body: { text } });
       input.value = '';
       input.style.height = '';
+      forget();
     } catch (err) { window.uiModule?.showToast?.(`Not sent: ${err.message}`); }
     send.disabled = false;
     _renderTranscript();
@@ -990,7 +1095,9 @@ function _buildSub(h) {
     input.style.height = `${Math.min(input.scrollHeight, 160)}px`;
   });
   root.appendChild(form);
-  return { id: h.id, el: root, log, flow, end, form, nodes: new Map(), endSig: '' };
+  const sub = { id: h.id, el: root, log, flow, end, form, more, nodes: new Map(), endSig: '',
+    older: [], first: 1, last: null, noMore: false };
+  return sub;
 }
 
 async function _renderTranscript(first = false) {
@@ -1044,7 +1151,6 @@ const _armTranscriptEsc = toggledEscapeLayer(() => closeTranscript(), () => !!_o
 let _tab = null;
 let _wake = null;
 let _goalTab = null;
-const _goalSeen = new Set();
 let _research = [];
 
 /** Shell / research job is still running (pure). */
@@ -1065,6 +1171,8 @@ export function queueLine(item, q = {}) {
 
 /** Background tab content (pure; tests): null = no tab. `research` = research chat jobs. `queue` = owner's
  * running + waiting queued chats (snapshot `queue`). */
+const _waits = (s) => [...(s?.wakeups || []), ...(s?.paused_wakeups || [])].filter(w => w.origin !== 'goal');
+
 export function tabState(s, research = []) {
   const helpers = (s?.helpers || []).filter(h => LIVE.has(h.status) || !h.delivered)
     .map((h, i) => [_rankOf(h), i, h]).sort((a, b) => a[0] - b[0] || a[1] - b[1]).map(x => x[2]);
@@ -1076,53 +1184,61 @@ export function tabState(s, research = []) {
   const queue = (s?.queue?.items || []).filter(i => i && (i.status === 'running' || i.status === 'queued'));
   const qRun = queue.filter(i => i.status === 'running').length;
   const qWait = queue.length - qRun;
-  const paused = !!s?.restart_paused;
+  // the user's own pause shows on the Goal tab
+  const pause = s?.pause && s.pause.kind !== 'goal' ? s.pause : null;
+  const paused = !!pause;
   if (!helpers.length && !jobs.length && !queue.length && !paused) return null;
   const live = helpers.filter(h => LIVE.has(h.status));
   const liveJobs = jobs.filter(_jobLive);
-  const needs = live.some(h => h.status === 'waiting');
-  const running = live.length + liveJobs.length + qRun;
+  const needs = live.some(_needsYou);
+  const held = live.filter(h => h.status === 'paused').length;
+  const waiting = live.filter(h => h.status === 'queued').length;
+  const running = live.filter(h => h.status === 'running').length + liveJobs.length + qRun;
   const results = helpers.length + jobs.length;
   let label;
   if (paused) label = 'Paused';
-  else if (needs) label = 'Needs you';
-  else if (running === 1) label = live.length ? '1 helper' : liveJobs.length ? '1 job' : '1 running';
+  else if (needs) label = 'Waiting for you';
+  else if (running === 1) label = liveJobs.length ? '1 job' : qRun ? '1 running' : '1 helper';
   else if (running) label = `${running} running`;
+  else if (waiting) label = `${waiting} queued`;
+  else if (held) label = `${held} paused`;
   else if (results) label = results === 1 ? '1 result' : `${results} results`;
   else label = `${qWait} queued`;
   let head = 'Background';
   let detail;
   if (paused) {
-    const b = bannerText(s);
-    head = b.head;
-    detail = b.detail;
+    head = pause.head;
+    const w = _waits(s).length;
+    detail = [pause.count ? `${pause.count} runs without you` : '', pause.detail, w ? `${w} continuation${w === 1 ? '' : 's'} on hold` : ''].filter(Boolean).join(' · ');
   } else {
     const parts = [];
     if (live.length) parts.push(`${live.length} helper${live.length === 1 ? '' : 's'}`);
-    if (needs) parts.push('a helper needs you');
+    if (needs) parts.push('one waits for you');
+    else if (held) parts.push(`${held} paused`);
     if (liveJobs.length) parts.push(`${liveJobs.length} job${liveJobs.length === 1 ? '' : 's'} running`);
     if (qRun) parts.push('a queued chat running');
     if (qWait) parts.push(`${qWait} queued`);
     detail = parts.join(' · ');
   }
   return {
-    label, count: results + queue.length,
+    label, count: paused || (held && !running && !needs) ? label : results + queue.length,
     busy: live.some(h => h.status === 'running' || h.status === 'queued') || liveJobs.length > 0 || qRun > 0 || !!s?.run_active,
-    needs, warning: s?.warning || '', paused, head, detail, helpers, jobs,
+    needs, warning: s?.warning || '', paused, asksYou: !!pause?.ask_user || pause?.kind === 'review', head, detail, helpers, jobs,
     queue, queuePaused: !!s?.queue?.paused, queueHold: s?.queue?.hold_clock || '',
   };
 }
 
 /** Continues tab content (pure; tests): null = no tab. */
 export function wakeState(s) {
-  const waits = [...(s?.wakeups || []), ...(s?.paused_wakeups || [])].filter(w => w.origin !== 'goal');
-  if (!waits.length) return null;
+  const waits = _waits(s);
+  if (!waits.length || (s?.pause && s.pause.kind !== 'goal')) return null;  // a paused chat's tab counts them
   const first = waits.find(w => w.loop_n) || waits[0];
   const short = first.origin === 'verify' ? 'plan check'
     : (first.loop_n ? (first.loop_text || `${first.loop_left || 0} of ${first.loop_n} left`) : (first.when_text || 'later'));
   const more = waits.length > 1 ? ` +${waits.length - 1}` : '';
+  const paused = !!s?.paused || waits.some(w => w.status === 'paused');
   return {
-    label: `${short}${more}`, count: waits.length, paused: waits.some(w => w.status === 'paused'), waits,
+    label: paused ? `${waits.length} on hold` : `${short}${more}`, count: waits.length, paused, waits,
     title: waits.map(w => `${wakeupLabel(w)}: “${w.note}”`).join('\n'),
   };
 }
@@ -1133,16 +1249,18 @@ export function goalState(s) {
   if (!g || g.status !== 'active') return null;
   const p = g.progress || {};
   const wait = g.wait && !s.run_active ? g.wait : null;
-  const paused = !!s.restart_paused || !!s.paused || !!wait;
+  const rec = recordFor(s, 'goal', g.id);
+  const asks = !!wait || (!s.paused && rec?.reason === 'you');
+  const paused = !!s.paused || !!wait;
   const lines = [];
   if (g.progress_text) lines.push(`Progress ${g.progress_text}`);
-  lines.push(`Turn ${(g.turns || 0) + 1} of ${g.max_turns || '?'}${g.elapsed ? ` · ${g.elapsed} of ${g.max_hours} h` : ''}`);
+  lines.push([g.turns ? `${g.turns} turn${g.turns === 1 ? '' : 's'}` : '', g.elapsed].filter(Boolean).join(' · '));
   return {
-    label: g.label || 'Goal', text: g.text || '', paused, waiting: !!wait, checking: !!g.checking,
-    detail: wait ? `Waiting for you: ${wait.note || 'your message'}` : paused ? 'Paused' : g.checking ? 'Checking the claim' : (s.run_active ? 'Working' : 'Continues by itself'),
+    label: asks ? 'Goal · waiting for you' : s.paused ? 'Goal · paused' : g.label || 'Goal', text: g.shown || g.text || '', paused, waiting: !!wait, checking: !!g.checking,
+    detail: wait ? `Waiting for you: ${wait.note || 'your message'}` : paused ? [s.pause?.head || 'Paused', s.pause?.detail].filter(Boolean).join(' · ') : g.checking ? 'Checking the claim' : (s.run_active ? 'Working' : 'Continues by itself'),
     lines, remaining: p.remaining || '', next: p.next || '',
     checker: g.checked && g.checked.verdict === 'not_met' && !g.checking ? g.checked.reason || '' : '',
-    title: `Goal: ${g.text || ''}`,
+    title: `Goal: ${g.shown || g.text || ''}`, review: s.last_review || null,
   };
 }
 
@@ -1314,7 +1432,7 @@ function _helperRow(h) {
   _setIcon(row, h.status);
   _setText(row.querySelector('.autonomy-row-name'), label);
   _setMeta(row, recordFor(_snap, 'helper', h.id),
-    h.status === 'running' ? `step ${h.rounds || 0}/${h.max_rounds || 0}` : cardProgress(h));
+    h.status === 'running' ? _stepText(h) : cardProgress(h));
   const open = row.querySelector('.helper-row-open');
   if (open.title !== `Open ${label}`) { open.title = `Open ${label}`; open.setAttribute('aria-label', `Open ${label}`); }
   const x = row.querySelector('.helper-row-stop');
@@ -1485,9 +1603,12 @@ function _renderTabPanel() {
   }
   if (st.paused) {
     want.push(_tabNode(_tab, 'paused', () => {
-      const resume = btn('Resume', 'autonomy-panel-btn autonomy-panel-resume', () => { resume.disabled = true; resumeChat(_sid); }, { title: 'Outis restarted: continue the waiting continuations and loops and interrupted helpers' });
-      return _row('paused', [['autonomy-row-name', 'Paused after restart']], [resume]);
+      const resume = btn('Continue', 'autonomy-panel-btn autonomy-panel-resume', () => { resume.disabled = true; resumeChat(_sid); });
+      return _row('paused', [['autonomy-row-name', ' ']], [resume]);
     }));
+    const row = want[want.length - 1];
+    _setText(row.querySelector('.autonomy-row-name'), st.asksYou ? 'Waiting for you' : 'Paused');
+    row.querySelector('.autonomy-panel-resume').title = 'Go on where it was; or write what to do instead';
   }
   for (const h of st.helpers) want.push(_helperRow(h));
   for (const j of st.jobs) want.push(_jobRow(j));
@@ -1514,6 +1635,20 @@ function _renderTabPanel() {
     return foot;
   }));
   _placeRows(_tab, want);
+}
+
+/** What the chat-type box shows of the running goal. */
+function goalBox() {
+  const st = _snap && _snap.session_id === _sid ? goalState(_snap) : null;
+  return st && { text: st.text, paused: st.paused, turn: _snap.goal.turns || 0,
+    helpers: (_snap.helpers || []).filter(h => LIVE.has(h.status)).length };
+}
+
+/** The last progress review that let the chat go on. */
+function _reviewNode(tab, review) {
+  const n = _tabNode(tab, 'review', () => el('div', 'autonomy-row-meta goal-panel-line'));
+  _setText(n, `Last progress review: ${review.text}`);
+  return n;
 }
 
 function _renderWakePanel() {
@@ -1543,6 +1678,7 @@ function _renderWakePanel() {
     _setMeta(row, wrec, `“${w.note}” · asked by ${by}`);
     want.push(row);
   }
+  if (_snap.last_review && !_snap.goal) want.push(_reviewNode(_wake, _snap.last_review));
   _placeRows(_wake, want);
 }
 
@@ -1557,7 +1693,7 @@ function _renderGoalPanel() {
     return n;
   });
   const grec = _snap?.goal ? recordFor(_snap, 'goal', _snap.goal.id) : null;
-  _setText(head.lastChild, _snap?.project_run?.control?.label || (grec && !st.waiting ? '' : st.detail));
+  _setText(head.lastChild, grec && !st.waiting && !st.paused ? '' : st.detail);
   want.push(head);
   const text = _tabNode(_goalTab, 'text', () => el('div', 'goal-panel-text'));
   _setText(text, st.text);
@@ -1590,45 +1726,23 @@ function _renderGoalPanel() {
     _setText(warn, `Not met yet: ${st.checker}`);
     want.push(warn);
   }
-  const pr = _snap?.project_run;
-  if (pr?.control) {
-    const run = _tabNode(_goalTab, 'run', () => {
-      const n = el('div', 'goal-panel-run');
-      n.addEventListener('click', (e) => RC.onClick(e, n, { pid: n._pid, rid: n._rid, onView: () => refresh(),
-        openOverview: (tab) => import('../projects/index.js').then(m => m.openProject(n._pid, tab === 'review' ? 'review' : 'overview')) }));
-      return n;
-    });
-    run._pid = pr.project_id;
-    run._rid = pr.run_id;
-    const html = `<span class="project-field-label">Project run</span>` + RC.controlHtml(pr.control, { limits: pr.limits || {}, caps: pr.limit_caps || {}, stop: false, detail: false });
-    if (run._html !== html && !run.querySelector('.run-raise:not([hidden])')) { run._html = html; run.innerHTML = html; }
-    want.push(run);
-  }
+  if (st.review) want.push(_reviewNode(_goalTab, st.review));
   const foot = _tabNode(_goalTab, 'foot', () => {
     const n = el('div', 'autonomy-panel-foot');
-    const resume = btn('Resume', 'autonomy-panel-btn autonomy-panel-resume goal-panel-resume', () => { resume.disabled = true; resumeChat(_sid); }, { title: 'Continue the goal' });
+    const resume = btn('Continue', 'autonomy-panel-btn autonomy-panel-resume goal-panel-resume', () => { resume.disabled = true; resumeChat(_sid); }, { title: 'The goal and its helpers go on' });
     const stop = btn('Stop', 'autonomy-panel-btn goal-panel-stop', () => { _setOpen(_goalTab, false); stopGoal(_sid); }, { title: 'End the goal (the running turn stops too)' });
-    n.append(resume, stop);
+    const hold = btn('Pause', 'autonomy-panel-btn goal-panel-pause', () => { hold.disabled = true; pauseGoal(_sid); }, { title: 'The running turn ends, then nothing goes on until Continue; its helpers hold at their next step' });
+    n.append(resume, hold, stop);
     return n;
   });
+  const holdBtn = foot.querySelector('.goal-panel-pause');
+  holdBtn.hidden = st.paused;
+  if (st.paused) holdBtn.disabled = false;
   const resumeBtn = foot.querySelector('.goal-panel-resume');
-  resumeBtn.hidden = !st.paused || !!pr;
+  resumeBtn.hidden = !st.paused;
   if (!st.paused) resumeBtn.disabled = false;
-  const stopBtn = foot.querySelector('.goal-panel-stop');
-  _setText(stopBtn, pr ? 'Stop turn' : 'Stop');
-  stopBtn.title = pr ? 'Stop the running turn only; the project run goes on (Stop run on its Overview ends it)' : 'End the goal (the running turn stops too)';
   want.push(foot);
   _placeRows(_goalTab, want);
-}
-
-/** Goal ended on the server: the orange control goes back to grey (local copy). */
-function _syncGoalControl(gs) {
-  if (gs) { _goalSeen.add(_sid); return; }
-  if (!_goalSeen.has(_sid)) return;
-  _goalSeen.delete(_sid);
-  try {
-    if (window.__outisGetPlanState?.() === 'goal') window.__outisSetPlanState?.('auto', { local: true });
-  } catch (_) { /* no plan control */ }
 }
 
 function _paintTab(tab, st, cls) {
@@ -1672,7 +1786,7 @@ function _renderBanner() {
       _renderGoalPanel();
     }
   }
-  if (own && _snap) _syncGoalControl(gs);
+  if (own && _snap?.chat_type) window.chatType?.fromSnapshot?.(_sid, _snap.chat_type, _snapTypeAt);
   const ws = own ? wakeState(_snap) : null;
   const wake = _ensureWake();
   if (wake) {
@@ -1689,6 +1803,17 @@ function _renderBanner() {
   measureDock();
 }
 
+/** What still goes on under an ended turn. */
+function _bgWords(live) {
+  if (_snap?.pause) return _snap.pause.head;
+  const held = live.filter(h => h.status === 'paused').length;
+  const some = (n, word) => (n ? `${n} helper${n === 1 ? '' : 's'} ${word}` : '');
+  const goal = _snap?.goal?.status === 'active' && !live.length ? recordFor(_snap, 'goal', _snap.goal.id)?.label || 'Continues by itself' : '';
+  const asks = live.filter(h => h.status === 'waiting').length;
+  const queued = live.filter(h => h.status === 'queued').length;
+  return [some(live.length - held - asks - queued, 'running'), some(queued, 'queued'), some(asks, 'waiting for you'), some(held, 'paused'), goal ? `Goal: ${goal.charAt(0).toLowerCase()}${goal.slice(1)}` : ''].filter(Boolean).join(' · ');
+}
+
 function _render() {
   _watchHistory();
   _renderBanner();
@@ -1696,7 +1821,7 @@ function _render() {
   renderStrip();
   const live = _snap && _snap.session_id === _sid ? (_snap.helpers || []).filter(h => LIVE.has(h.status)) : [];
   try {
-    window.turnStatus?.setBackground?.(_sid, live.length ? `${live.length} helper${live.length === 1 ? '' : 's'} running` : '');
+    window.turnStatus?.setBackground?.(_sid, _bgWords(live));
   } catch (_) { /* no status line */ }
   try { window.dispatchEvent(new CustomEvent('outis:autonomy', { detail: _snap })); } catch (_) {}
   if (_openHelper) _renderTranscript();
@@ -1749,7 +1874,7 @@ window.addEventListener('outis:agent-tool-output', (e) => {
 document.addEventListener('visibilitychange', () => { if (!document.hidden) refresh(); });
 setTimeout(() => { refresh(); _schedule(); }, 500);
 
-const chatAutonomy = { refresh, recordFor, stopChat, stopGoal, goalState, setPlanAuto, openTranscript, helperLine, bannerText, formatAge, wakeupLabel,
+const chatAutonomy = { refresh, recordFor, stopChat, stopGoal, pauseGoal, goalBox, goalState, setPlanAuto, openTranscript, helperLine, formatAge, wakeupLabel,
   resumeChat, continuePlan, helperLabel, cardProgress, tabState, queueLine, wakeState, blockSummary, measureDock };
 try { window.chatAutonomy = chatAutonomy; } catch (_) {}
 export default chatAutonomy;

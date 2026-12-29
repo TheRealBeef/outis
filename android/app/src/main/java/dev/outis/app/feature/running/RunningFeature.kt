@@ -1,8 +1,10 @@
 package dev.outis.app.feature.running
 
 import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
@@ -19,6 +21,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import dev.outis.app.core.network.AppSpecs
 import dev.outis.app.core.network.userText
@@ -34,6 +37,7 @@ import dev.outis.app.core.ui.components.CardGroup
 import dev.outis.app.core.ui.components.LinkButton
 import dev.outis.app.core.ui.components.ListRow
 import dev.outis.app.core.ui.components.LoadBox
+import dev.outis.app.core.ui.components.OutisDivider
 import dev.outis.app.core.ui.components.OutisSnackbarHost
 import dev.outis.app.core.ui.components.OutisTopBar
 import dev.outis.app.core.ui.components.PollQuietly
@@ -48,6 +52,7 @@ import dev.outis.app.feature.automations.RunScreen
 import dev.outis.app.feature.shell.FeatureContext
 import dev.outis.app.feature.shell.FeatureEntry
 import dev.outis.app.feature.status.StatusApi
+import dev.outis.app.feature.status.StatusAction
 import dev.outis.app.feature.status.StatusRecord
 import dev.outis.app.feature.status.StatusText
 import kotlinx.coroutines.CancellationException
@@ -152,11 +157,10 @@ private fun RunningList(ctx: FeatureContext, snackbar: SnackbarHostState, follow
     var now by remember { mutableLongStateOf(System.currentTimeMillis()) }
     LaunchedEffect(Unit) { while (true) { delay(1000); now = System.currentTimeMillis() } }
 
-    fun act(rec: StatusRecord) {
-        val a = rec.action ?: return
-        if (a.kind !in RunningLogic.IN_PLACE_ACTIONS) { RunningLogic.target(rec)?.let(follow); return }
+    fun act(rec: StatusRecord, a: StatusAction) {
+        if (a.follows) { RunningLogic.target(rec)?.let(follow); return }
         scope.launch {
-            try { api.act(rec) } catch (e: CancellationException) { throw e } catch (e: Exception) { snackbar.showSnackbar(e.userText("Not done")) }
+            try { api.act(rec, a.kind) } catch (e: CancellationException) { throw e } catch (e: Exception) { snackbar.showSnackbar(e.userText("Not done")) }
             load.reload(quiet = true)
         }
     }
@@ -188,21 +192,28 @@ private fun RunningList(ctx: FeatureContext, snackbar: SnackbarHostState, follow
     }
 }
 
-/** One record: its title (unless the heading names it), steps · clock · progress, the state badge and its action. */
+private const val BADGE_BESIDE = 20
+
+/** One record: its title (unless the heading names it), steps · clock · progress, the state badge and its actions. */
 @Composable
-private fun RecordRow(rec: StatusRecord, now: Long, named: Boolean, divider: Boolean, onAct: (StatusRecord) -> Unit, follow: (String) -> Unit) {
+private fun RecordRow(rec: StatusRecord, now: Long, named: Boolean, divider: Boolean, onAct: (StatusRecord, StatusAction) -> Unit, follow: (String) -> Unit) {
     val meta = StatusText.meta(rec, now, detail = true).ifBlank { null }
+    // a long state or two actions stand under the row
+    val wide = rec.actions.size > 1 || rec.text().length > BADGE_BESIDE
+    @Composable fun State() {
+        Badge(rec.text(), tone = StatusText.tone(rec.state))
+        rec.actions.forEach { a -> LinkButton(a.text(), onClick = { onAct(rec, a) }, danger = a.kind == "stop") }
+    }
     ListRow(
         if (named) rec.text() else rec.title.ifBlank { RunningLogic.kindName(rec.kind) },
         subtitle = if (named) meta else listOfNotNull(RunningLogic.kindName(rec.kind), meta).joinToString(" · "),
         subtitleLines = 2,
-        trailing = {
-            Badge(rec.text(), tone = StatusText.tone(rec.state))
-            rec.action?.let { a ->
-                LinkButton(a.label.ifBlank { AppSpecs.current.status.actions[a.kind] ?: a.kind }, onClick = { onAct(rec) }, danger = a.kind == "stop")
-            }
-        },
-        divider = divider,
+        trailing = if (wide) null else ({ State() }),
+        divider = divider && !wide,
         onClick = RunningLogic.target(rec)?.let { h -> { follow(h) } },
     )
+    if (wide) {
+        Row(Modifier.padding(horizontal = Space.gutter), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Space.sm)) { State() }
+        if (divider) OutisDivider()
+    }
 }

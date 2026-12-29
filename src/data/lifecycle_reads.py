@@ -58,3 +58,9 @@ def parked_chats(chat_ids: Iterable[str]) -> Dict[str, Any]:
                 .filter(DbSession.id.in_(ids)).all())
     return {sid: (at or trashed) for sid, archived, at, trashed in rows if archived or trashed}
 
+
+def parked_project_chats(db) -> Set[str]:
+    """Chats of archived / trashed projects: they come back with their project."""
+    from core.database import Project, ProjectChat
+    return {r[0] for r in db.query(ProjectChat.session_id).join(Project, Project.id == ProjectChat.project_id)
+            .filter(Project.status != "active").all()}

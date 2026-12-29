@@ -1,6 +1,7 @@
 """TTS API routes: server Kokoro or a speech host; "none" = devices speak."""
 
 from fastapi import APIRouter, HTTPException, Request
+from core import private_chats
 from core.error_shape import server_error
 from fastapi.responses import FileResponse, Response
 from pydantic import BaseModel
@@ -15,6 +16,7 @@ logger = logging.getLogger(__name__)
 class TTSRequest(BaseModel):
     text: str
     format: str = "audio"
+    session: str = ""  # the chat it reads out; none named = audio not cached, it could be a private one
 
 def setup_tts_routes(tts_service):
     router = APIRouter(prefix="/api/tts", tags=["tts"])
@@ -39,6 +41,8 @@ def setup_tts_routes(tts_service):
         if why:
             raise HTTPException(status_code=503, detail={"error_code": "no_server_tts", "message": why})
         try:
+            if not request.session or private_chats.has(request.session):
+                private_chats.hide_log_text()
             audio_data = await asyncio.to_thread(tts_service.synthesize, request.text)
         except SpeechError as e:
             code = {"failed": "server_tts_failed", "too_long": "tts_text_too_long"}.get(e.code, e.code)

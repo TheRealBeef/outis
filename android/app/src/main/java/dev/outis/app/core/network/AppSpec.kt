@@ -32,8 +32,6 @@ data class AppSpec(
     val emailTags: Map<String, String>,
     /** List filters, in order: value -> label. */
     val emailFilters: List<Pair<String, String>>,
-    val leadCaps: Triple<Int, Int, Int>,
-    val leadStateWords: Map<String, String>,
     val heartbeatSeconds: Int,
     /** Persona field limits (`PERSONA_*_MAX`): name, intro, instructions, greeting, avoid, working_style, ... */
     val personaCaps: Map<String, Int> = emptyMap(),
@@ -148,10 +146,10 @@ data class AppSpec(
             channels = listOf(
                 Channel("security", "Security", "Keys use, system status and Trust triage flags", true),
                 Channel("turns", "Chat turns", "A chat turn finished while the app was closed", false),
-                Channel("approvals", "Approvals", "A tool call waits for your OK", true),
+                Channel("approvals", "Approvals", "A tool call waits for your approval", true),
                 Channel("questions", "Questions", "The agent asked you something", true),
                 Channel("plan_changes", "Plan changes", "A plan change waits for you", false),
-                Channel("helpers", "Helpers and continuations", "Helpers, goals and project leads: finished, failed or stopped", false),
+                Channel("helpers", "Helpers and continuations", "Helpers and goals: finished, failed or stopped", false),
                 Channel("automations", "Automations", "Automation results and failures", false),
                 Channel("email", "Email", "New and urgent email", true),
                 Channel("reminders", "Task reminders", "Reminders for your tasks", true),
@@ -163,7 +161,7 @@ data class AppSpec(
                 "approvals" to "approvals", "research_done" to "other", "urgent_email" to "email", "new_email" to "email",
                 "mail_calendar" to "email",
                 "system_review" to "other", "system_status" to "security", "trust_review" to "security",
-                "plan_changes" to "plan_changes", "background_work" to "helpers", "goal" to "helpers", "project_lead" to "helpers",
+                "plan_changes" to "plan_changes", "background_work" to "helpers", "goal" to "helpers",
                 "turn_done" to "turns", "waiting_for_you" to "approvals", "queue" to "turns", "vault" to "security",
                 "entity_questions" to "questions", "item_questions" to "questions", "forge" to "other", "projects" to "other", "ticktick_deletes" to "other", "model_hosts" to "other",
                 "automation_done" to "automations", "knowledge_answers" to "questions", "messages" to "messages",
@@ -223,11 +221,6 @@ data class AppSpec(
                 "tag:action-needed" to "Action needed", "tag:calendar" to "Calendar", "tag:bills" to "Bills",
                 "tag:receipt" to "Receipt", "tag:travel" to "Travel", "tag:spam" to "Spam",
             ),
-            leadCaps = Triple(24 * 14, 5000, 500),
-            leadStateWords = mapOf(
-                "todo" to "to do", "running" to "in progress", "checking" to "being checked", "queued" to "waiting to start",
-                "needs_you" to "needs you", "stuck" to "stuck", "done" to "done", "failed" to "failed", "stopped" to "stopped",
-            ),
             heartbeatSeconds = 300,
             personaCaps = mapOf(
                 "avoid" to 500, "greeting" to 300, "hand_back" to 300, "instructions" to 6000, "intro" to 500, "name" to 60,
@@ -275,24 +268,31 @@ data class AppSpec(
             ),
             status = StatusSpec(
                 kinds = listOf("chat_turn", "helper", "wakeup", "bg_job", "queue_item", "goal", "plan", "research",
-                    "automation_run", "lead_run", "lookout_review", "model_host", "item_talk", "automation_reply",
+                    "automation_run", "lookout_review", "model_host", "item_talk", "automation_reply",
                     "ticktick_sync", "doc_import", "image_gen", "gallery_tag", "reference_shelf", "skill_test", "wiki_rescan",
                     "research_queue", "embed_reindex", "data_export", "data_import", "trust_check", "speech_pack", "keys_scan",
                     "review_updates", "image_guard", "app_pause", "answer_intake", "video_render"),
                 states = listOf("queued", "preparing", "running", "waiting", "waiting_you", "paused", "idle", "done", "failed", "stopped"),
                 liveStates = setOf("queued", "preparing", "running", "waiting", "waiting_you", "paused"),
                 labels = mapOf(
-                    "done" to "Done", "failed" to "Failed", "idle" to "Not running", "paused" to "Paused",
-                    "paused:answer" to "Waiting for you", "paused:app_pause" to "New work paused", "paused:archived" to "Parked: archived", "paused:limit" to "Paused at a limit", "paused:restart" to "Paused after restart", "paused:user" to "Paused",
-                    "preparing" to "Preparing", "queued" to "Queued", "running" to "Running",
-                    "running:claim" to "Checking the claim", "running:verify" to "Checking the result", "stopped" to "Stopped",
-                    "waiting" to "Waiting", "waiting:cache" to "Waiting for the model cache", "waiting:fit" to "Fitting the model", "waiting:host" to "Waiting for the model host",
-                    "waiting:model" to "Loading the model", "waiting:next_turn" to "Continues by itself", "waiting:other_chats" to "Waiting for other chats to finish", "waiting:time" to "Continues {when}",
-                    "waiting:workers" to "Waiting for its workers", "waiting_you" to "Waiting for you",
+                    "done" to "Done", "failed" to "Failed", "idle" to "Not running", "paused" to "Paused", "paused:answer" to "Waiting for you",
+                    "paused:app_pause" to "New work paused", "paused:archived" to "Parked: archived",
+                    "paused:dropped" to "Paused: you dropped the plan", "paused:goal" to "Paused with the goal",
+                    "paused:host" to "Paused: the model host does not answer", "paused:limit" to "Paused at a limit",
+                    "paused:main" to "Waiting for the main agent", "paused:model" to "Paused: the model's answers fail",
+                    "paused:restart" to "Paused after a restart", "paused:review" to "Paused: no real progress",
+                    "paused:review_wait" to "Waiting for the progress review", "paused:user" to "Paused", "preparing" to "Preparing",
+                    "queued" to "Queued", "running" to "Running", "running:claim" to "Checking the claim", "running:verify" to "Checking the result",
+                    "stopped" to "Stopped", "waiting" to "Waiting", "waiting:cache" to "Waiting for the model cache",
+                    "waiting:fit" to "Fitting the model", "waiting:helpers" to "Waiting for its helpers",
+                    "waiting:host" to "Waiting for the model host", "waiting:model" to "Loading the model",
+                    "waiting:next_turn" to "Continues by itself", "waiting:other_chats" to "Waiting for other chats to finish",
+                    "waiting:time" to "Continues {when}", "waiting:you" to "Waiting for you", "waiting_you" to "Waiting for you",
                     "waiting_you:answer" to "Waiting for your answer", "waiting_you:approval" to "Waiting for your approval",
-                    "waiting_you:card" to "Waiting for you", "waiting_you:image_model" to "Waiting for you: image-capable model", "waiting_you:plan" to "Waiting for your plan decision",
+                    "waiting_you:card" to "Waiting for you", "waiting_you:image_model" to "Waiting for you: image-capable model",
+                    "waiting_you:plan" to "Waiting for your Start", "waiting_you:review" to "Waiting for you: no real progress",
                 ),
-                actions = mapOf("answer" to "Answer", "cancel" to "Cancel", "open" to "Open", "pause" to "Pause", "resume" to "Resume",
+                actions = mapOf("answer" to "Answer", "cancel" to "Cancel", "open" to "Open", "pause" to "Pause", "resume" to "Continue",
                     "run_anyway" to "Run anyway", "stop" to "Stop"),
                 sources = listOf("facts", "model"),
                 modelMark = "agent reports",
@@ -306,7 +306,7 @@ data class AppSpec(
                 staleCode = "stale",
                 staleText = "Already changed",
                 sources = listOf("alerts", "memory_conflicts", "tool_approvals", "plan_cards", "plan_changes", "draft_cards",
-                    "wiki_rewrites", "review_proposals", "lookout_cards", "questions", "lead_questions",
+                    "wiki_rewrites", "review_proposals", "lookout_cards", "questions", "paused_work",
                     "project_pulls", "project_purges", "held_automation_calls", "mcp_held", "research_waiting", "task_conflicts", "email_sends",
                     "mail_calendar_changes",
                     "review_cards", "relook_questions", "vault_proposals", "entity_questions",
@@ -335,12 +335,6 @@ data class AppSpec(
                 ?.let { linkedMapOf(*it.toTypedArray()) }?.takeIf { it.isNotEmpty() }
             val filters = email?.arr("filters")?.mapNotNull { (it as? JsonObject)?.let { f -> f.s("value")?.let { v -> v to (f.s("label") ?: v) } } }
                 ?.takeIf { it.isNotEmpty() }
-            val leads = o.obj("leads")
-            val caps = leads?.obj("caps")?.let { c ->
-                val h = c.i("hours"); val t = c.i("turns"); val ch = c.i("chats")
-                if (h != null && t != null && ch != null) Triple(h, t, ch) else null
-            }
-            val words = leads?.obj("state_words")?.mapNotNull { (k, v) -> (v as? JsonPrimitive)?.contentOrNull?.let { k to it } }?.toMap()?.takeIf { it.isNotEmpty() }
             val hb = o.obj("events")?.i("heartbeat_seconds")?.takeIf { it > 0 }
             val personas = o.obj("personas")
             val pCaps = personas?.obj("caps")?.mapNotNull { (k, v) -> (v as? JsonPrimitive)?.intOrNull?.let { k to it } }?.toMap()?.takeIf { it.isNotEmpty() }
@@ -400,8 +394,6 @@ data class AppSpec(
                 emailPresets = presets ?: base.emailPresets,
                 emailTags = tags ?: base.emailTags,
                 emailFilters = filters ?: base.emailFilters,
-                leadCaps = caps ?: base.leadCaps,
-                leadStateWords = words ?: base.leadStateWords,
                 heartbeatSeconds = hb ?: base.heartbeatSeconds,
                 personaCaps = pCaps ?: base.personaCaps,
                 personaIcons = pIcons ?: base.personaIcons,

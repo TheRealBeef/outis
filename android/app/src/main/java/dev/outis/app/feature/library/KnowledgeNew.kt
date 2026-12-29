@@ -84,7 +84,7 @@ class SeenListState(private val seen: SeenApi, val key: String, private val scop
         }
     }
 
-    /** Mark all as read with an Undo snackbar. */
+    /** Mark all read with an Undo snackbar. */
     fun markAll(snackbar: SnackbarHostState, after: () -> Unit = {}) {
         scope.launch { markAllSeen(seen, key, snackbar) { reload(); after() } }
     }

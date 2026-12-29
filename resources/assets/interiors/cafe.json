@@ -1,0 +1,89 @@
+{
+ "id": "cafe",
+ "name": "Cafe",
+ "about": "a small neighbourhood cafe: the coffee bar with an espresso machine and a cake display along the back with a staff lane behind, a menu board and a cup shelf over it, a glazed door on the left, two tables for two, a globe lamp in the middle, an indoor tree, a window in each side wall",
+ "size": "cafe",
+ "walls": {
+  "material": "wood",
+  "colour": "#e8cfa6"
+ },
+ "floor": {
+  "material": "tiles",
+  "colour": "#a9b7b0"
+ },
+ "ceiling": {
+  "colour": "white"
+ },
+ "slots": {
+  "wall_left": {
+   "item": "glazed_door",
+   "shift_cm": [
+    -10,
+    0
+   ]
+  },
+  "wall_centre": {
+   "item": "menu_board",
+   "shift_cm": [
+    -15,
+    0
+   ]
+  },
+  "wall_right": {
+   "item": "cup_shelf",
+   "shift_cm": [
+    -70,
+    0
+   ]
+  },
+  "side_left": {
+   "item": "window"
+  },
+  "side_right": {
+   "item": "window"
+  },
+  "ceiling": {
+   "item": "globe_lamp",
+   "state": "on",
+   "shift_cm": [
+    0,
+    60
+   ]
+  },
+  "floor_back_left": {
+   "item": "cake_display",
+   "shift_cm": [
+    120,
+    70
+   ]
+  },
+  "floor_back_centre": {
+   "item": "cafe_counter",
+   "shift_cm": [
+    54,
+    70
+   ]
+  },
+  "floor_back_right": {
+   "item": "indoor_tree",
+   "shift_cm": [
+    40,
+    0
+   ]
+  },
+  "floor_middle_left": {
+   "item": "cafe_table",
+   "shift_cm": [
+    -10,
+    0
+   ]
+  },
+  "floor_middle_right": {
+   "item": "cafe_table",
+   "shift_cm": [
+    15,
+    0
+   ]
+  }
+ }
+}

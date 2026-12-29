@@ -1,5 +1,5 @@
 // Seen service client ("New" since you looked; server core/seen.py, routes /api/seen*). seenApi: counts / state /
-// mark / markAll / undo / onChange. newSinceBar: the one "Since 14:05 · 3 new · Mark all as read" line (Undo toast on
+// mark / markAll / undo / onChange. newSinceBar: the one "Since 14:05 · 3 new · Mark all read" line (Undo toast on
 // Mark all; list kits draw the same line). seenMarkHtml: New dot or "Changed". diffBlock: folded "What changed"
 // (before -> after; long text through lineDiff.js). Server text: escaped. seenCounts: shared GET /api/seen counts
 // (window badges, Home card), refreshed on the lists' pings.
@@ -67,7 +67,7 @@ export const seenApi = {
   },
   /** Mark the whole list read; {undo, marked, since}. */
   markAll(key) {
-    return _counted(apiJson(_url(key), { body: { all: true }, fallback: 'Could not mark all as read' }));
+    return _counted(apiJson(_url(key), { body: { all: true }, fallback: 'Could not mark all read' }));
   },
   /** Put back what a markAll replaced; {ok}. */
   undo(key, token) {
@@ -100,12 +100,12 @@ export function countText(count, word = 'new') {
 }
 
 /**
- * The since line. opts: count, since (epoch s), onMarkAll(result) after Mark all as read, onUndone() after its
+ * The since line. opts: count, since (epoch s), onMarkAll(result) after Mark all read, onUndone() after its
  * Undo, toast (Undo toast text), label (button text), word (count word). Returns the element;
  * el.update({count, since}) redraws it in place.
  */
 export function newSinceBar(key, { count = 0, since = null, onMarkAll = null, onUndone = null,
-  toast = 'Marked all as read', label = 'Mark all as read', word = 'new' } = {}) {
+  toast = 'Marked all read', label = 'Mark all read', word = 'new' } = {}) {
   const bar = document.createElement('div');
   bar.className = 'new-since-bar';
   bar.style.padding = 'var(--space-1) 0';
@@ -149,7 +149,7 @@ export function newSinceBar(key, { count = 0, since = null, onMarkAll = null, on
       });
       if (typeof onMarkAll === 'function') onMarkAll(res);
     } catch (e) {
-      err.innerHTML = errorHtml({ text: errorText(e, 'Could not mark all as read.'), compact: true });
+      err.innerHTML = errorHtml({ text: errorText(e, 'Could not mark all read.'), compact: true });
       err.hidden = false;
     } finally {
       btn.disabled = false;

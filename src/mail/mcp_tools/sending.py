@@ -170,7 +170,7 @@ def _stash_agent_draft(*, to, subject, body, in_reply_to=None, references=None,
 # Agent can't approve; "send" must not restage.
 AGENT_DRAFT_STAGED_TEXT = (
     "Nothing has been sent yet. The user sends, edits or discards it in Email > Scheduled "
-    "(Waiting for your OK) or from Needs you; you cannot approve it, and "
+    "(Waiting for your approval) or from Needs you; you cannot approve it, and "
     f"calling send again would stage a second copy. It expires after {AGENT_EMAIL_DRAFT_EXPIRE_DAYS} days."
 )
 

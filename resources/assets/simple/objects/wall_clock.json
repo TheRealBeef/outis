@@ -1,0 +1,403 @@
+{
+ "name": "Wall clock",
+ "kind": "object",
+ "colours": {
+  "rim": "#4a5561",
+  "face": "#f8fafb",
+  "ink": "#36404a",
+  "red": "#d64f45",
+  "line": "#36404a"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0.0,
+    0.0
+   ],
+   "shapes": [
+    {
+     "shape": "circle",
+     "cx": 0,
+     "cy": -60,
+     "r": 60,
+     "fill": "$rim"
+    },
+    {
+     "shape": "circle",
+     "cx": 0,
+     "cy": -60,
+     "r": 49,
+     "fill": "$face",
+     "stroke_width": 1.6
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       41.57,
+       -84.0
+      ],
+      [
+       45.11,
+       -76.42
+      ],
+      [
+       47.27,
+       -68.34
+      ],
+      [
+       48.0,
+       -60.0
+      ],
+      [
+       47.27,
+       -51.66
+      ],
+      [
+       45.11,
+       -43.58
+      ],
+      [
+       41.57,
+       -36.0
+      ],
+      [
+       36.77,
+       -29.15
+      ],
+      [
+       30.85,
+       -23.23
+      ],
+      [
+       24.0,
+       -18.43
+      ],
+      [
+       16.42,
+       -14.89
+      ],
+      [
+       8.34,
+       -12.73
+      ],
+      [
+       0.0,
+       -12.0
+      ]
+     ],
+     "fill": "$face.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "line",
+     "points": [
+      [
+       0.0,
+       -103.0
+      ],
+      [
+       0.0,
+       -95.0
+      ]
+     ],
+     "stroke": "$ink",
+     "width": 4.0,
+     "smooth": true
+    },
+    {
+     "shape": "line",
+     "points": [
+      [
+       21.5,
+       -97.24
+      ],
+      [
+       19.0,
+       -92.91
+      ]
+     ],
+     "stroke": "$ink",
+     "width": 2.6,
+     "smooth": true
+    },
+    {
+     "shape": "line",
+     "points": [
+      [
+       37.24,
+       -81.5
+      ],
+      [
+       32.91,
+       -79.0
+      ]
+     ],
+     "stroke": "$ink",
+     "width": 2.6,
+     "smooth": true
+    },
+    {
+     "shape": "line",
+     "points": [
+      [
+       43.0,
+       -60.0
+      ],
+      [
+       35.0,
+       -60.0
+      ]
+     ],
+     "stroke": "$ink",
+     "width": 4.0,
+     "smooth": true
+    },
+    {
+     "shape": "line",
+     "points": [
+      [
+       37.24,
+       -38.5
+      ],
+      [
+       32.91,
+       -41.0
+      ]
+     ],
+     "stroke": "$ink",
+     "width": 2.6,
+     "smooth": true
+    },
+    {
+     "shape": "line",
+     "points": [
+      [
+       21.5,
+       -22.76
+      ],
+      [
+       19.0,
+       -27.09
+      ]
+     ],
+     "stroke": "$ink",
+     "width": 2.6,
+     "smooth": true
+    },
+    {
+     "shape": "line",
+     "points": [
+      [
+       0.0,
+       -17.0
+      ],
+      [
+       0.0,
+       -25.0
+      ]
+     ],
+     "stroke": "$ink",
+     "width": 4.0,
+     "smooth": true
+    },
+    {
+     "shape": "line",
+     "points": [
+      [
+       -21.5,
+       -22.76
+      ],
+      [
+       -19.0,
+       -27.09
+      ]
+     ],
+     "stroke": "$ink",
+     "width": 2.6,
+     "smooth": true
+    },
+    {
+     "shape": "line",
+     "points": [
+      [
+       -37.24,
+       -38.5
+      ],
+      [
+       -32.91,
+       -41.0
+      ]
+     ],
+     "stroke": "$ink",
+     "width": 2.6,
+     "smooth": true
+    },
+    {
+     "shape": "line",
+     "points": [
+      [
+       -43.0,
+       -60.0
+      ],
+      [
+       -35.0,
+       -60.0
+      ]
+     ],
+     "stroke": "$ink",
+     "width": 4.0,
+     "smooth": true
+    },
+    {
+     "shape": "line",
+     "points": [
+      [
+       -37.24,
+       -81.5
+      ],
+      [
+       -32.91,
+       -79.0
+      ]
+     ],
+     "stroke": "$ink",
+     "width": 2.6,
+     "smooth": true
+    },
+    {
+     "shape": "line",
+     "points": [
+      [
+       -21.5,
+       -97.24
+      ],
+      [
+       -19.0,
+       -92.91
+      ]
+     ],
+     "stroke": "$ink",
+     "width": 2.6,
+     "smooth": true
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -1.7207293090531381,
+       -57.54254386713303
+      ],
+      [
+       1.7207293090531381,
+       -62.45745613286697
+      ],
+      [
+       -19.037562414568118,
+       -75.52447367972019
+      ],
+      [
+       -21.102437585431883,
+       -72.5755263202798
+      ]
+     ],
+     "fill": "$ink",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -1.1250000000000002,
+       -61.94855715851499
+      ],
+      [
+       1.1250000000000002,
+       -58.05144284148501
+      ],
+      [
+       28.685000000000002,
+       -75.00086570489101
+      ],
+      [
+       27.335,
+       -77.33913429510899
+      ]
+     ],
+     "fill": "$ink",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "line",
+     "points": [
+      [
+       -0.0,
+       -51.18
+      ],
+      [
+       0.0,
+       -25.7
+      ]
+     ],
+     "stroke": "$red",
+     "width": 1.7999999999999998,
+     "smooth": true
+    },
+    {
+     "shape": "circle",
+     "cx": 0,
+     "cy": -60,
+     "r": 4.800000000000001,
+     "fill": "$ink",
+     "stroke": "none"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  }
+ ],
+ "units": 2,
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "simple",
+  "id": "wall_clock",
+  "name": "wall clock",
+  "group": "objects",
+  "subgroup": "household",
+  "tags": [
+   "wall clock",
+   "clock",
+   "time",
+   "office",
+   "classroom",
+   "station",
+   "fixture"
+  ],
+  "kind": "object",
+  "template": "object_rigid",
+  "size_cm": {
+   "h": 36,
+   "w": 36,
+   "d": 5
+  },
+  "drawn": "front",
+  "main": "rim",
+  "tier": 2,
+  "aliases": [
+   "office clock",
+   "round clock"
+  ],
+  "shadow": "none"
+ },
+ "views": {
+  "front": {}
+ },
+ "description": "Simple round wall clock seen front-on: a dark rim, a white face with hour marks, black hands at ten past ten and a red second hand. Room fixture: hangs on a wall."
+}

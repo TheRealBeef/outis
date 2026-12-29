@@ -1,0 +1,79 @@
+{
+ "id": "classroom",
+ "name": "Classroom",
+ "about": "a primary school classroom seen from the back of the class: the blackboard in the middle of the back wall, the teacher's desk under the notice board on the left, a low bookcase with a globe under the world map on the right, pupils' double desks in rows with lanes between them, a wide window in the left wall, the door in the right wall, a strip light, a snake plant",
+ "size": "classroom",
+ "walls": {
+  "material": "paint",
+  "colour": "yellow"
+ },
+ "floor": {
+  "material": "boards",
+  "colour": "brown"
+ },
+ "ceiling": {
+  "colour": "white"
+ },
+ "slots": {
+  "wall_left": {
+   "item": "notice_board",
+   "mount_cm": 135
+  },
+  "wall_centre": {
+   "item": "blackboard"
+  },
+  "wall_right": {
+   "item": "world_map",
+   "size_cm": 95,
+   "mount_cm": 145
+  },
+  "side_left": {
+   "item": "office_window",
+   "size_cm": 110
+  },
+  "side_right": {
+   "item": "door"
+  },
+  "ceiling": {
+   "item": "strip_light",
+   "state": "on",
+   "shift_cm": [
+    0,
+    60
+   ]
+  },
+  "floor_back_left": {
+   "item": "teacher_desk",
+   "shift_cm": [
+    0,
+    40
+   ]
+  },
+  "floor_back_right": {
+   "item": "bookcase"
+  },
+  "floor_middle_left": {
+   "item": "school_desk"
+  },
+  "floor_middle_centre": {
+   "item": "school_desk"
+  },
+  "floor_middle_right": {
+   "item": "school_desk"
+  },
+  "floor_front_left": {
+   "item": "snake_plant",
+   "shift_cm": [
+    -45,
+    0
+   ]
+  },
+  "floor_front_right": {
+   "item": "school_desk",
+   "shift_cm": [
+    5,
+    0
+   ]
+  }
+ }
+}

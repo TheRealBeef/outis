@@ -6,6 +6,7 @@ import { relTime } from '../ui/widgets/relTime.js';
 import { ANSWER_CHARS } from '../entities/questions.js';
 
 const API = `${window.location.origin}/api/items/answers`;
+const QUESTIONS = `${window.location.origin}/api/questions?status=answered`;
 const POLL_MS = 3000;
 export const STATUS_WORDS = {
   queued: 'Queued', working: 'Working', applied: 'Applied', needs_you: 'Needs you', failed: 'Failed', undone: 'Undone',
@@ -195,31 +196,71 @@ export function answeredRow(a, opts = {}) {
   return row;
 }
 
-/** The Answered list (Needs you chip). Refetches on `knowledge_answers` pings and while answers are worked on. */
+/** An answered question of a chat or project (src/questions/store.py card). */
+function _questionRow(card) {
+  const a = card.answer || {};
+  const row = el('div', 'entity-q answered-row');
+  row.dataset.questionId = card.id;
+  const head = el('div', 'answered-head');
+  head.appendChild(el('span', 'answered-status answered-applied', 'Answered'));
+  if (card.asker_label) head.appendChild(el('span', 'entity-q-meta', card.asker_label));
+  const when = relTime(card.answered_at || card.created_at);
+  if (when) head.appendChild(el('span', 'entity-q-meta', when));
+  row.appendChild(head);
+  const shown = (Array.isArray(a.shown) ? a.shown : []).filter(r => r && (r.question || r.answer));
+  const pairs = shown.length ? shown.map(r => [r.question || card.title, r.answer || 'Skipped']) : [[card.title, a.text || 'Sent']];
+  for (const [question, answer] of pairs) {
+    row.appendChild(el('div', 'entity-q-text', question || 'Question'));
+    const said = el('div', 'answered-said');
+    said.append(el('span', 'entity-q-meta', 'You said'), el('div', 'answered-text', answer));
+    row.appendChild(said);
+  }
+  if (card.session_id) {
+    const tail = el('div', 'entity-q-tail');
+    const o = el('button', 'memory-toolbar-btn', 'Open its chat');
+    o.type = 'button';
+    o.addEventListener('click', (e) => {
+      e.stopPropagation();
+      Promise.all([import('./inboxTabs.js'), import('./needsYou.js')]).then(([tabs, m]) => { tabs.leaveInbox(); m.openItem({ kind: 'chat', session_id: card.session_id }, 'questions'); });
+    });
+    tail.appendChild(o);
+    row.appendChild(tail);
+  }
+  return row;
+}
+
+const _questions = () => apiJson(QUESTIONS, { fallback: 'Could not load your answers' }).then(d => d.questions || []);
+const _at = (t) => (typeof t === 'number' ? t * 1000 : Date.parse(t || '') || 0);
+
+/** The Answered list (Needs you chip): what you answered about your knowledge and in chats and projects, newest
+ * first. Refetches on their pings and while answers are worked on. */
 export function answeredView(opts = {}) {
   const box = el('div', 'answered-list');
   box.appendChild(createLoadingRow('Loading your answers…'));
   let timer = null;
-  let stopLive = null;
+  const stops = [];
+  const stopLive = () => stops.forEach(stop => stop?.());
   const draw = (data) => {
-    if (!box.isConnected && timer !== null) { clearTimeout(timer); stopLive?.(); return; }
+    if (!box.isConnected && timer !== null) { clearTimeout(timer); stopLive(); return; }
     const typing = box.contains(document.activeElement) && document.activeElement.matches('textarea');
     if (typing) { timer = setTimeout(load, POLL_MS); return; }
     box.textContent = '';
-    const rows = data?.answers || [];
+    const rows = [...(data?.answers || []).map(a => ({ at: _at(a.updated_at || a.created_at), make: () => answeredRow(a, { onChange: load }) })),
+      ...(data?.questions || []).map(c => ({ at: _at(c.answered_at || c.created_at), make: () => _questionRow(c) }))]
+      .sort((x, y) => y.at - x.at);
     if (!rows.length) {
-      box.appendChild(emptyState({ text: 'No answers yet. What you answer shows here with what it changed.', compact: true, className: 'needs-you-empty' }));
+      box.appendChild(emptyState({ text: 'No answers yet. What you answer shows here.', compact: true, className: 'needs-you-empty' }));
     }
-    for (const a of rows) box.appendChild(answeredRow(a, { onChange: load }));
+    for (const r of rows) box.appendChild(r.make());
     clearTimeout(timer);
     if (data?.working) timer = setTimeout(load, POLL_MS);
     opts.onCount?.(data);
   };
-  const load = () => list().then(draw).catch((e) => {
+  const load = () => Promise.all([list(), _questions()]).then(([d, questions]) => draw({ ...d, questions })).catch((e) => {
     box.textContent = '';
     box.appendChild(errorState({ text: e?.message || "Couldn't load your answers.", onRetry: load }));
   });
-  import('../ui/live.js').then(m => { stopLive = m.watch('knowledge_answers', load, { root: () => (box.isConnected ? box : null) }); }).catch(() => {});
+  import('../ui/live.js').then(m => { for (const area of ['knowledge_answers', 'needs_you']) stops.push(m.watch(area, load, { root: () => (box.isConnected ? box : null) })); }).catch(() => {});
   const onChanged = () => { if (box.isConnected) load(); else window.removeEventListener('outis:answers-changed', onChanged); };
   window.addEventListener('outis:answers-changed', onChanged);
   load();

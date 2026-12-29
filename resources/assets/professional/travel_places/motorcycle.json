@@ -1988,7 +1988,7 @@
        "shape": "circle",
        "cx": 51,
        "cy": -80,
-       "r": 9.35,
+       "r": 12.75,
        "fill": "#fffbe6",
        "opacity": 0.12,
        "stroke": "none"
@@ -1997,7 +1997,7 @@
        "shape": "circle",
        "cx": 51,
        "cy": -80,
-       "r": 7.7,
+       "r": 10.5,
        "fill": "#fffbe6",
        "opacity": 0.18,
        "stroke": "none"
@@ -2006,7 +2006,7 @@
        "shape": "circle",
        "cx": 51,
        "cy": -80,
-       "r": 6.32,
+       "r": 8.62,
        "fill": "#fffbe6",
        "opacity": 0.26,
        "stroke": "none"
@@ -2015,11 +2015,11 @@
        "shape": "capsule",
        "a": [
         51.0,
-        -87.15
+        -89.75
        ],
        "b": [
         51.0,
-        -89.62
+        -93.12
        ],
        "r": 1.5,
        "r2": 0.9,
@@ -2030,12 +2030,12 @@
       {
        "shape": "capsule",
        "a": [
-        54.58,
-        -86.19
+        55.88,
+        -88.44
        ],
        "b": [
-        55.81,
-        -88.34
+        57.56,
+        -91.37
        ],
        "r": 1.5,
        "r2": 0.9,
@@ -2046,12 +2046,12 @@
       {
        "shape": "capsule",
        "a": [
-        57.19,
-        -83.58
+        59.44,
+        -84.88
        ],
        "b": [
-        59.34,
-        -84.81
+        62.37,
+        -86.56
        ],
        "r": 1.5,
        "r2": 0.9,
@@ -2062,11 +2062,11 @@
       {
        "shape": "capsule",
        "a": [
-        58.15,
+        60.75,
         -80.0
        ],
        "b": [
-        60.62,
+        64.12,
         -80.0
        ],
        "r": 1.5,
@@ -2078,12 +2078,12 @@
       {
        "shape": "capsule",
        "a": [
-        57.19,
-        -76.42
+        59.44,
+        -75.12
        ],
        "b": [
-        59.34,
-        -75.19
+        62.37,
+        -73.44
        ],
        "r": 1.5,
        "r2": 0.9,
@@ -2094,12 +2094,12 @@
       {
        "shape": "capsule",
        "a": [
-        54.58,
-        -73.81
+        55.88,
+        -71.56
        ],
        "b": [
-        55.81,
-        -71.66
+        57.56,
+        -68.63
        ],
        "r": 1.5,
        "r2": 0.9,
@@ -2111,11 +2111,11 @@
        "shape": "capsule",
        "a": [
         51.0,
-        -72.85
+        -70.25
        ],
        "b": [
         51.0,
-        -70.38
+        -66.88
        ],
        "r": 1.5,
        "r2": 0.9,
@@ -2126,12 +2126,12 @@
       {
        "shape": "capsule",
        "a": [
-        47.43,
-        -73.81
+        46.12,
+        -71.56
        ],
        "b": [
-        46.19,
-        -71.66
+        44.44,
+        -68.63
        ],
        "r": 1.5,
        "r2": 0.9,
@@ -2142,12 +2142,12 @@
       {
        "shape": "capsule",
        "a": [
-        44.81,
-        -76.42
+        42.56,
+        -75.12
        ],
        "b": [
-        42.66,
-        -75.19
+        39.63,
+        -73.44
        ],
        "r": 1.5,
        "r2": 0.9,
@@ -2158,11 +2158,11 @@
       {
        "shape": "capsule",
        "a": [
-        43.85,
+        41.25,
         -80.0
        ],
        "b": [
-        41.38,
+        37.88,
         -80.0
        ],
        "r": 1.5,
@@ -2174,12 +2174,12 @@
       {
        "shape": "capsule",
        "a": [
-        44.81,
-        -83.58
+        42.56,
+        -84.88
        ],
        "b": [
-        42.66,
-        -84.81
+        39.63,
+        -86.56
        ],
        "r": 1.5,
        "r2": 0.9,
@@ -2190,12 +2190,12 @@
       {
        "shape": "capsule",
        "a": [
-        47.42,
-        -86.19
+        46.12,
+        -88.44
        ],
        "b": [
-        46.19,
-        -88.34
+        44.44,
+        -91.37
        ],
        "r": 1.5,
        "r2": 0.9,
@@ -2431,6 +2431,7 @@
    }
   }
  ],
+ "units": 2,
  "line": {
   "colour": "$line",
   "width": 2
@@ -2545,6 +2546,5 @@
    }
   }
  },
- "description": "Professional red motorcycle, side view facing right: real-ratio road bike with finned engine, chrome silencer, tank gloss and spoked wheels; front view (narrow wheel, fork, round headlamp, wide bars); colour variants black, blue, orange, green. States off / on light the headlamp (glow); drives with spinning wheels; a drawing-less seat part on the saddle is the rider spot (attach part seat).",
- "units": 2
+ "description": "Professional red motorcycle, side view facing right: real-ratio road bike with finned engine, chrome silencer, tank gloss and spoked wheels; front view (narrow wheel, fork, round headlamp, wide bars); colour variants black, blue, orange, green. States off / on light the headlamp (glow); drives with spinning wheels; a drawing-less seat part on the saddle is the rider spot (attach part seat)."
 }

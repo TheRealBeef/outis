@@ -20,26 +20,10 @@ import dev.outis.app.core.ui.muted
 
 
 object RemoveChatsLogic {
-    /** Worker states still at work (web index.js WORKER_LIVE). */
-    val WORKER_LIVE = setOf("queued", "running", "blocked", "checking")
+    fun question(n: Int, name: String): String =
+        "Take $n chat${if (n == 1) "" else "s"} out of \"$name\"? The project keeps its page, Log, sections and files."
 
-    /** Chats the live lead run holds: its own chat and its working workers' chats. */
-    fun busy(run: LeadRun?): Set<String> =
-        if (run == null || run.status != "active") emptySet()
-        else (listOf(run.sessionId) + run.workers.filter { it.status in WORKER_LIVE }.map { it.sessionId }).filter { it.isNotBlank() }.toSet()
-
-    /** Every live run of the project (a project may run several leads). */
-    fun busy(runs: List<LeadRun>): Set<String> = runs.flatMap { busy(it) }.toSet()
-
-    fun removable(chatIds: List<String>, busy: Set<String>): List<String> = chatIds.filter { it !in busy }
-
-    fun question(n: Int, name: String, busy: Boolean): String =
-        "Take $n chat${if (n == 1) "" else "s"} out of \"$name\"? The project keeps its page, Log, sections and files." +
-            if (busy) " The running lead and its workers stay." else ""
-
-    const val ONLY_BUSY = "Only the running lead and its workers are in this project; stop the run first."
-
-    /** After the run: [failed] trashes failed (a favourite is refused by the server). */
+    /** Said afterwards: [failed] trashes failed (a favourite is refused by the server). */
     fun done(left: Int, trashed: Int, failed: Int, name: String): String = when {
         trashed > 0 -> (if (trashed == 1) "Chat" else "$trashed chats") + " moved to Trash" +
             if (failed > 0) ", $failed not moved (favourites stay)" else ""
@@ -50,10 +34,10 @@ object RemoveChatsLogic {
 
 /** Leave as plain chats (default) or move them to the Trash; [onPick] gets true for Trash. */
 @Composable
-internal fun RemoveChatsSheet(n: Int, name: String, busy: Boolean, onDismiss: () -> Unit, onPick: (Boolean) -> Unit) {
+internal fun RemoveChatsSheet(n: Int, name: String, onDismiss: () -> Unit, onPick: (Boolean) -> Unit) {
     var trash by remember { mutableStateOf(false) }
     OutisSheet(onDismiss = onDismiss, title = "Remove chats") {
-        Text(RemoveChatsLogic.question(n, name, busy), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.muted)
+        Text(RemoveChatsLogic.question(n, name), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.muted)
         RadioRow("Keep them as plain chats", selected = !trash, onClick = { trash = false })
         RadioRow("Move them to the Trash", selected = trash, onClick = { trash = true }, subtitle = "Favourites are kept.")
         Row(Modifier.padding(top = Space.sm), horizontalArrangement = Arrangement.spacedBy(Space.xs)) {

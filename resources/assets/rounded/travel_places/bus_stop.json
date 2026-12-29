@@ -1,0 +1,481 @@
+{
+ "name": "Bus stop",
+ "kind": "object",
+ "colours": {
+  "paint": "#3d8bff",
+  "glass": "#bfe3ff",
+  "lit": "#ffeca6",
+  "metal": "#9aa3ad",
+  "bench": "#ff9a3d",
+  "poster": "#fff3dc",
+  "bus": "#ffffff",
+  "line": "#143468"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0.5,
+    0.0
+   ],
+   "shapes": [
+    {
+     "shape": "rect",
+     "x": -27.5,
+     "y": -127,
+     "w": 136,
+     "h": 101,
+     "r": 12,
+     "fill": "$glass"
+    },
+    {
+     "shape": "rect",
+     "x": -29.5,
+     "y": -127,
+     "w": 12,
+     "h": 127,
+     "r": 6.0,
+     "fill": "$metal"
+    },
+    {
+     "shape": "rect",
+     "x": 98.5,
+     "y": -127,
+     "w": 12,
+     "h": 127,
+     "r": 6.0,
+     "fill": "$metal"
+    }
+   ],
+   "std": "body",
+   "z": 0,
+   "swaps": {
+    "lit": {
+     "shapes": [
+      {
+       "shape": "rect",
+       "x": -27.5,
+       "y": -127,
+       "w": 136,
+       "h": 101,
+       "r": 12,
+       "fill": "$lit"
+      },
+      {
+       "shape": "rect",
+       "x": -29.5,
+       "y": -127,
+       "w": 12,
+       "h": 127,
+       "r": 6.0,
+       "fill": "$metal"
+      },
+      {
+       "shape": "rect",
+       "x": 98.5,
+       "y": -127,
+       "w": 12,
+       "h": 127,
+       "r": 6.0,
+       "fill": "$metal"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "poster",
+   "joint": [
+    77.0,
+    -80.5
+   ],
+   "shapes": [
+    {
+     "shape": "rect",
+     "x": 60.5,
+     "y": -107,
+     "w": 33,
+     "h": 53,
+     "r": 7,
+     "fill": "$poster",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": 64.5,
+     "y": -103,
+     "w": 25,
+     "h": 9,
+     "r": 4.5,
+     "fill": "$paint",
+     "stroke": "none"
+    },
+    {
+     "shape": "circle",
+     "cx": 68.5,
+     "cy": -86.5,
+     "r": 3.6,
+     "fill": "$bench",
+     "stroke": "none"
+    },
+    {
+     "shape": "capsule",
+     "a": [
+      79.0,
+      -86.5
+     ],
+     "b": [
+      86.0,
+      -86.5
+     ],
+     "r": 3.2,
+     "r2": 3.2,
+     "fill": "$metal",
+     "stroke": "none"
+    },
+    {
+     "shape": "circle",
+     "cx": 68.5,
+     "cy": -75.0,
+     "r": 3.6,
+     "fill": "$bench",
+     "stroke": "none"
+    },
+    {
+     "shape": "capsule",
+     "a": [
+      79.0,
+      -75.0
+     ],
+     "b": [
+      86.0,
+      -75.0
+     ],
+     "r": 3.2,
+     "r2": 3.2,
+     "fill": "$metal",
+     "stroke": "none"
+    },
+    {
+     "shape": "circle",
+     "cx": 68.5,
+     "cy": -63.5,
+     "r": 3.6,
+     "fill": "$bench",
+     "stroke": "none"
+    },
+    {
+     "shape": "capsule",
+     "a": [
+      79.0,
+      -63.5
+     ],
+     "b": [
+      86.0,
+      -63.5
+     ],
+     "r": 3.2,
+     "r2": 3.2,
+     "fill": "$metal",
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "z": 1
+  },
+  {
+   "id": "roof",
+   "joint": [
+    40.5,
+    -119
+   ],
+   "shapes": [
+    {
+     "shape": "rect",
+     "x": -41.5,
+     "y": -141,
+     "w": 164,
+     "h": 22,
+     "r": 11.0,
+     "fill": "$paint"
+    }
+   ],
+   "parent": "body",
+   "z": 2
+  },
+  {
+   "id": "bench",
+   "joint": [
+    38.5,
+    0.0
+   ],
+   "shapes": [
+    {
+     "shape": "capsule",
+     "a": [
+      14.5,
+      -26
+     ],
+     "b": [
+      14.5,
+      -5.5
+     ],
+     "r": 5.5,
+     "r2": 5.5,
+     "fill": "$metal"
+    },
+    {
+     "shape": "capsule",
+     "a": [
+      62.5,
+      -26
+     ],
+     "b": [
+      62.5,
+      -5.5
+     ],
+     "r": 5.5,
+     "r2": 5.5,
+     "fill": "$metal"
+    },
+    {
+     "shape": "rect",
+     "x": 0.5,
+     "y": -34,
+     "w": 76,
+     "h": 12,
+     "r": 6.0,
+     "fill": "$bench"
+    }
+   ],
+   "parent": "body",
+   "z": 3
+  },
+  {
+   "id": "pole",
+   "joint": [
+    -91.5,
+    0.0
+   ],
+   "shapes": [
+    {
+     "shape": "rect",
+     "x": -97.5,
+     "y": -180,
+     "w": 12,
+     "h": 180,
+     "r": 6.0,
+     "fill": "$metal"
+    },
+    {
+     "shape": "rect",
+     "x": -108.5,
+     "y": -11,
+     "w": 34,
+     "h": 11,
+     "r": 5.5,
+     "fill": "$metal"
+    }
+   ],
+   "parent": "body",
+   "z": -2
+  },
+  {
+   "id": "sign",
+   "joint": [
+    -91.5,
+    -171.0
+   ],
+   "shapes": [
+    {
+     "shape": "rect",
+     "x": -122.5,
+     "y": -200.0,
+     "w": 62,
+     "h": 58,
+     "r": 16,
+     "fill": "$paint"
+    },
+    {
+     "shape": "rect",
+     "x": -113.5,
+     "y": -186.0,
+     "w": 44,
+     "h": 27,
+     "r": 8,
+     "fill": "$bus",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -108.0,
+     "y": -180.5,
+     "w": 7.5,
+     "h": 9,
+     "r": 2.6,
+     "fill": "$paint",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -96.0,
+     "y": -180.5,
+     "w": 7.5,
+     "h": 9,
+     "r": 2.6,
+     "fill": "$paint",
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -84.0,
+     "y": -180.5,
+     "w": 10.5,
+     "h": 9,
+     "r": 2.6,
+     "fill": "$paint",
+     "stroke": "none"
+    },
+    {
+     "shape": "ellipse",
+     "cx": -103.0,
+     "cy": -159.0,
+     "rx": 6.4,
+     "ry": 6.4,
+     "rotate": 0,
+     "fill": "$bus",
+     "stroke": "none"
+    },
+    {
+     "shape": "ellipse",
+     "cx": -80.0,
+     "cy": -159.0,
+     "rx": 6.4,
+     "ry": 6.4,
+     "rotate": 0,
+     "fill": "$bus",
+     "stroke": "none"
+    }
+   ],
+   "parent": "pole",
+   "z": 4
+  },
+  {
+   "id": "seat",
+   "joint": [
+    38.5,
+    -34
+   ],
+   "shapes": [],
+   "parent": "body",
+   "z": 5
+  },
+  {
+   "id": "text",
+   "joint": [
+    40.5,
+    -130.0
+   ],
+   "shapes": [],
+   "parent": "roof",
+   "z": 6
+  },
+  {
+   "id": "glow",
+   "joint": [
+    40.5,
+    -114
+   ],
+   "shapes": [],
+   "parent": "body",
+   "z": 1,
+   "swaps": {
+    "on": {
+     "shapes": [
+      {
+       "shape": "circle",
+       "cx": 40.5,
+       "cy": -114,
+       "r": 18.7,
+       "fill": "#ffd84a",
+       "opacity": 0.12,
+       "stroke": "none"
+      },
+      {
+       "shape": "circle",
+       "cx": 40.5,
+       "cy": -114,
+       "r": 15.4,
+       "fill": "#ffd84a",
+       "opacity": 0.18,
+       "stroke": "none"
+      },
+      {
+       "shape": "circle",
+       "cx": 40.5,
+       "cy": -114,
+       "r": 12.65,
+       "fill": "#ffd84a",
+       "opacity": 0.26,
+       "stroke": "none"
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "units": 2,
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "rounded",
+  "id": "bus_stop",
+  "name": "bus stop",
+  "emoji": "1F68F",
+  "group": "travel_places",
+  "subgroup": "transport-ground",
+  "tags": [
+   "bus stop",
+   "bus shelter",
+   "bus",
+   "stop",
+   "shelter",
+   "waiting",
+   "public transport",
+   "street",
+   "road",
+   "sign",
+   "bench"
+  ],
+  "kind": "prop",
+  "template": "object_rigid",
+  "size_cm": {
+   "h": 320,
+   "w": 385
+  },
+  "drawn": "front",
+  "main": "paint",
+  "tier": 2
+ },
+ "views": {
+  "front": {}
+ },
+ "states": {
+  "off": {
+   "body": {
+    "swap": "plain"
+   }
+  },
+  "on": {
+   "body": {
+    "swap": "lit"
+   },
+   "glow": {
+    "swap": "on"
+   }
+  }
+ },
+ "description": "Rounded bus stop seen face-on from the road: a pillowy blue roof on pill posts, one soft glass wall, a chunky orange bench, and a pole with a blue sign showing a white bus. Stands still. States off (rest) / on (the shelter light at night). Spots: part seat (a person sits on the bench), part text (the stop's name on the roof edge: attach a text element, box 141 x 15 rig px, white). About 3.2 m tall at the sign, the roof 2.2 m; people wait in front of it."
+}

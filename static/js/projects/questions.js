@@ -1,4 +1,3 @@
-import { esc as _esc } from '../ui/widgets/escape.js';
 import { icon } from '../ui/widgets/icons.js';
 import { mountQuestionCards, holdQuestions, openAbout as _openAbout } from '../questions/card.js';
 
@@ -12,8 +11,8 @@ export const ABOUT_ICON = {
 export const openAbout = _openAbout;
 
 export const openOf = (qs) => (qs || []).filter(q => q?.status === 'open');
-/** Answered, not yet read by the lead's turn. */
-export const sentOf = (qs) => (qs || []).filter(q => q?.status === 'answered' && !q.read_at && q.asker === 'lead');
+/** Answered, not yet read by the asking turn. */
+export const sentOf = (qs) => (qs || []).filter(q => q?.status === 'answered' && !q.read_at && q.asker === 'agent' && q.run_id);
 
 let _pointer = null;
 const _kept = new Map();
@@ -65,36 +64,31 @@ function _section(root, cls, head) {
 }
 
 /**
- * A run's cards (its `waiting`) into `root`: open ones under "Waiting on you" (`label`: Needs you's project
- * line; `chat`: the lead chat strip), sent answers, earlier settled ones folded (`earlier`). Returns open count.
- * opts: onSettled(card), toast(text), onOpen(path, kind), surface.
+ * A run's cards (its `waiting`) into `root`: open ones under "Waiting for you", sent answers, earlier settled ones
+ * folded (`earlier`). Returns open count. opts: onSettled(card), toast(text), onOpen(path, kind), surface.
  */
-export function mountWaiting(root, cards, { label = '', chat = false, sent = true, earlier = false, surface = 'overview', ...opts } = {}) {
+export function mountWaiting(root, cards, { earlier = false, surface = 'run', ...opts } = {}) {
   if (!root) return 0;
   const all = (cards || []).filter(c => c && c.id);
   const open = openOf(all);
-  const done = sent ? sentOf(all) : [];
+  const done = sentOf(all);
   const past = earlier ? all.filter(c => c.status !== 'open' && !done.includes(c)) : [];
   if (!_kept.has(surface)) _kept.set(surface, new Map());
   const keep = _kept.get(surface);
   for (const id of [...keep.keys()]) if (!all.some(c => c.id === id)) keep.delete(id);
   const cardOpts = { surface, keep, ...opts };
   if (!open.length && !done.length && !past.length) { root.replaceChildren(); return 0; }
-  root.querySelector(':scope > .lq-label')?.remove();
-  if (label) root.insertAdjacentHTML('afterbegin', `<div class="project-field-label lq-label">${_esc(label)}</div>`);
-  const asks = _section(root, 'lq-asks', label ? '' : `<h6>Waiting on you</h6><p class="project-muted lq-hint">${chat
-    ? 'Answer here or in the card where it was asked; the asker carries on meanwhile.'
-    : 'The lead carries on meanwhile; your answer wakes it.'}</p>`);
+  const asks = _section(root, 'lq-asks', '<h6>Waiting for you</h6><p class="project-muted lq-hint">The agent carries on meanwhile; your answer wakes it.</p>');
   asks.hidden = !open.length;
   mountQuestionCards(asks.querySelector('.qcard-list'), open, cardOpts);
-  const sentBox = _section(root, 'lq-sent-list', '<h6 class="project-muted">Sent to the lead</h6>');
+  const sentBox = _section(root, 'lq-sent-list', '<h6 class="project-muted">Sent to the agent</h6>');
   sentBox.hidden = !done.length;
   mountQuestionCards(sentBox.querySelector('.qcard-list'), done, cardOpts);
   let fold = root.querySelector(':scope > .lq-rounds-past');
   if (past.length) {
     if (!fold) {
       fold = document.createElement('details');
-      fold.className = 'lead-brief-fold lq-rounds-past';
+      fold.className = 'run-brief-fold lq-rounds-past';
       fold.innerHTML = '<summary><span class="project-field-label">Earlier questions</span> <span class="project-muted lq-past-count"></span></summary><div class="qcard-list"></div>';
       root.appendChild(fold);
     }

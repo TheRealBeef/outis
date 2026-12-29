@@ -7,6 +7,8 @@ import { pluralOf } from './reviewWalk.js';
 
 /** Project kinds with the Review tab (src/constants.py REVIEW_PROJECT_KINDS). */
 export const REVIEW_KINDS = new Set(['wiki_review', 'memory_review', 'entity_review', 'rules_review', 'skill_review', 'projects_review']);
+/** Kinds whose project keeps a run: the reviews and Restructure. */
+export const hasRun = (kind) => REVIEW_KINDS.has(kind) || kind === 'wiki_structure';
 
 const FILTER_LABEL = {
   due: 'Due for review', all: 'All', unreviewed: 'Never reviewed', stale: 'Not reviewed in', kind: 'Of kind', type: 'Of type',
@@ -20,8 +22,8 @@ const _monthKinds = new Set(['stale', 'no_progress']);
 const ALONE = 'One at a time: change its card right there, answer a question or two if there are any, then go on to the next. Nothing to wait for; stop any time and carry on later.';
 /** How to review: mode -> [label, help, Start button]. */
 export const MODES = {
-  walk: ['Walk through', 'A lead walks the items with you: its questions beside each (quick ones several at a time, up to 10 on one card), you confirm, correct or add. Nothing changes before you press Start on its brief.', 'Start review'],
-  restructure: ['Restructure proposal', 'A lead reads the whole wiki and proposes a new layout (moves, merges, new folders). Nothing moves before you press Start on it.', 'Start restructure'],
+  walk: ['Walk through', 'The agent walks the items with you: its questions beside each (quick ones several at a time, up to 10 on one card), you confirm, correct or add. Nothing changes before you press Start on its plan.', 'Start review'],
+  restructure: ['Restructure', 'The agent reads the whole wiki and plans a new layout (moves, merges, new folders). Nothing moves before you press Start on it.', 'Start restructure'],
   updates: ['Check for updates', 'Proposes updated versions of your skills for new features. Nothing changes until you save one.', 'Check for updates'],
 };
 
@@ -103,15 +105,15 @@ export function sliceFrom(form, list) {
   return { list, kind, value };
 }
 
-/** Restructure: the Wiki structure project's lead (made, reopened or continued); opens its Overview. */
+/** Restructure: the Wiki structure project's run (made, reopened or continued); opens it on Work. */
 export async function startRestructure(btn = null) {
   if (btn) btn.disabled = true;
   try {
     const data = await apiJson('/api/projects/restructure', { method: 'POST', body: {}, fallback: 'Restructure failed' });
-    uiModule.showToast({ started: 'Restructure started: the lead reads the wiki, then proposes a structure.',
+    uiModule.showToast({ started: 'Restructure started: the agent reads the wiki, then proposes a structure.',
       resumed: 'Restructure resumed.', opened: 'Restructure is at work.' }[data.action] || 'Restructure');
     const m = await import('./index.js');
-    await m.openProject(data.project_id, 'overview');
+    await m.openProject(data.project_id, 'work');
     return data;
   } catch (e) {
     uiModule.showToast('Restructure: ' + (e.message || e));
@@ -195,7 +197,7 @@ export function reviewPickedButton(id, onClick) {
   b.type = 'button';
   b.id = id;
   b.className = 'memory-toolbar-btn review-start-btn';
-  b.title = 'Walk through the picked ones with a lead';
+  b.title = 'Walk through the picked ones with the agent';
   b.innerHTML = `${REVIEW_ICON}<span>Review picked</span>`;
   b.disabled = true;
   b.addEventListener('click', (e) => { e.preventDefault(); onClick(b); });
@@ -208,7 +210,7 @@ export function reviewButton(list, { cls = 'memory-toolbar-btn', preset = null, 
   b.type = 'button';
   b.className = `${cls} review-start-btn`;
   b.dataset.reviewList = list;
-  b.title = title || 'Walk through these with a lead, one by one (it asks, you confirm, correct or add)';
+  b.title = title || 'Walk through these with the agent, one by one (it asks, you confirm, correct or add)';
   b.innerHTML = `${REVIEW_ICON}<span>Review…</span>`;
   b.addEventListener('click', (e) => { e.preventDefault(); openListReview(list, typeof preset === 'function' ? preset() : (preset || {})); });
   return b;

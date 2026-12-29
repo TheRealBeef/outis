@@ -511,7 +511,7 @@ export const CONCEPT = Object.freeze({
   partial: 'circle-half', interrupted: 'unplug', retry: 'rotate-cw', approval: 'hand', needs_you: 'bell-dot',
   untrusted: 'shield-alert', unread: 'dot', pinned: 'pin', favourite: 'star', draft: 'file-pen',
   unconfirmed: 'circle-dashed', map: 'map', attachment: 'paperclip', ai: 'sparkles', agent: 'bot',
-  helper: 'split', lead: 'crown', goal: 'target', sync: 'arrow-right-left', offline: 'wifi-off',
+  helper: 'split', goal: 'target', sync: 'arrow-right-left', offline: 'wifi-off',
   warning: 'triangle-alert', spam: 'octagon-alert', info: 'info', history: 'file-clock', more: 'ellipsis',
   grip: 'grip-vertical', edit: 'square-pen', copy: 'copy', move: 'folder-input', move_to_trash: 'trash-2',
   undo: 'undo-2', restore: 'archive-restore', refresh: 'refresh-cw', dock: 'panel-right',

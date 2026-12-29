@@ -6,7 +6,7 @@ Manual/Agent/Guides/Making assets).
   material sticking out of the handle's silhouette, its own part), the same in every style;
 - ``PROPS``: per style the handle length / width and the head's thickness, face and claw reach;
 - ``draw_<style>(r, P, F)``: that style's own construction;
-- ``build(style)``: skeleton + drawing + metadata.
+- ``build(style)``: skeleton + drawing + metadata + how a hand holds it (a drawing-less grip on the handle).
 
     python scripts/dev/assets/items/hammer.py                      # every style: check sheets (no save)
     python scripts/dev/assets/items/hammer.py --style simple --save
@@ -41,6 +41,7 @@ META = dict(id="hammer", name="hammer", emoji="1F528", group="objects", subgroup
 SKELETON = {"body": (None, 0), "head": ("body", 1)}
 
 ANGLE = 45.0
+GRIP = 0.25  # of the handle: middle of its lower half
 
 PROPS = {
     "rounded": {"L": 150, "T": 26, "Tg": 34, "Hh": 26, "Fv": 44, "Cv": 44, "nk": 4, "fl": 5, "ct": 16,
@@ -216,8 +217,10 @@ def build(style: str) -> Rig:
     x0, y0, x1, y1 = RG.bounds(RG.validate_rig(probe.data)[0])
     r = _make(style, (-(x0 + x1) / 2, -y1))
     r.asset(style=style, size_cm={"h": SIZE_H, "w": round(SIZE_H * (x1 - x0) / (y1 - y0), 1), "d": 3.2}, **META)
+    P = PROPS[style]
+    r.wear("hand_r", "centre", spot=Frame((-(x0 + x1) / 2, -y1))([((P["L"] - P["Hh"]) * GRIP, 0)])[0])
     r.data["description"] = (f"{style.capitalize()} claw hammer leaning at 45 degrees, grip end on the ground: "
-                             f"{LOOK[style]}; light-brown wooden handle, grey steel head.")
+                             f"{LOOK[style]}; light-brown wooden handle, grey steel head. " + r.wear_text())
     return r
 
 

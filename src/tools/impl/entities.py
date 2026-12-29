@@ -219,6 +219,9 @@ def _pick_id(owner, args: dict, key: str = "id", name_key: str = "name") -> str:
     entity_id = entity_id.strip("[]").strip()
     if entity_id.lower().startswith("id="):
         entity_id = entity_id[3:].strip()
+    if "/" in entity_id:  # its page's path sent as the id
+        page = _by_page(owner, "", _link_parts(entity_id)[0])
+        return page[0]["id"] if len(page) == 1 else entity_id
     if entity_id:
         return entity_id
     name = _link_parts(args.get(name_key))[0]

@@ -1,0 +1,589 @@
+{
+ "name": "Cabin windows",
+ "kind": "object",
+ "colours": {
+  "locker": "#eef2f6",
+  "panel": "#d5dee7",
+  "frame": "#fbfcfd",
+  "sky": "#6fc0fb",
+  "cloud": "#ffffff",
+  "lamp": "#ffd84d",
+  "metal": "#8d9aa8",
+  "line": "#51637a"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0.0,
+    0.0
+   ],
+   "shapes": [
+    {
+     "shape": "rect",
+     "x": -120.0,
+     "y": -90,
+     "w": 240,
+     "h": 90,
+     "r": 0,
+     "fill": "$panel"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -91.2,
+       -63
+      ],
+      [
+       -68.8,
+       -63
+      ],
+      [
+       -59.0,
+       -53.2
+      ],
+      [
+       -59.0,
+       -16.799999999999997
+      ],
+      [
+       -68.8,
+       -7
+      ],
+      [
+       -91.2,
+       -7
+      ],
+      [
+       -101.0,
+       -16.799999999999997
+      ],
+      [
+       -101.0,
+       -53.2
+      ]
+     ],
+     "fill": "$frame",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -89.4,
+       -57
+      ],
+      [
+       -70.6,
+       -57
+      ],
+      [
+       -65.0,
+       -51.4
+      ],
+      [
+       -65.0,
+       -18.6
+      ],
+      [
+       -70.6,
+       -13
+      ],
+      [
+       -89.4,
+       -13
+      ],
+      [
+       -95.0,
+       -18.6
+      ],
+      [
+       -95.0,
+       -51.4
+      ]
+     ],
+     "fill": "$sky",
+     "smooth": false,
+     "stroke_width": 2.0999999999999996
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -92.0,
+       -22.32
+      ],
+      [
+       -84.5,
+       -31.32
+      ],
+      [
+       -77.0,
+       -28.32
+      ],
+      [
+       -68.0,
+       -22.32
+      ]
+     ],
+     "fill": "$cloud",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -11.200000000000001,
+       -63
+      ],
+      [
+       11.200000000000001,
+       -63
+      ],
+      [
+       21.0,
+       -53.2
+      ],
+      [
+       21.0,
+       -16.799999999999997
+      ],
+      [
+       11.200000000000001,
+       -7
+      ],
+      [
+       -11.200000000000001,
+       -7
+      ],
+      [
+       -21.0,
+       -16.799999999999997
+      ],
+      [
+       -21.0,
+       -53.2
+      ]
+     ],
+     "fill": "$frame",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -9.4,
+       -57
+      ],
+      [
+       9.4,
+       -57
+      ],
+      [
+       15.0,
+       -51.4
+      ],
+      [
+       15.0,
+       -18.6
+      ],
+      [
+       9.4,
+       -13
+      ],
+      [
+       -9.4,
+       -13
+      ],
+      [
+       -15.0,
+       -18.6
+      ],
+      [
+       -15.0,
+       -51.4
+      ]
+     ],
+     "fill": "$sky",
+     "smooth": false,
+     "stroke_width": 2.0999999999999996
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -12.0,
+       -18.799999999999997
+      ],
+      [
+       -4.5,
+       -27.799999999999997
+      ],
+      [
+       3.0,
+       -24.799999999999997
+      ],
+      [
+       12.0,
+       -18.799999999999997
+      ]
+     ],
+     "fill": "$cloud",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       68.8,
+       -63
+      ],
+      [
+       91.2,
+       -63
+      ],
+      [
+       101.0,
+       -53.2
+      ],
+      [
+       101.0,
+       -16.799999999999997
+      ],
+      [
+       91.2,
+       -7
+      ],
+      [
+       68.8,
+       -7
+      ],
+      [
+       59.0,
+       -16.799999999999997
+      ],
+      [
+       59.0,
+       -53.2
+      ]
+     ],
+     "fill": "$frame",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       70.6,
+       -57
+      ],
+      [
+       89.4,
+       -57
+      ],
+      [
+       95.0,
+       -51.4
+      ],
+      [
+       95.0,
+       -18.6
+      ],
+      [
+       89.4,
+       -13
+      ],
+      [
+       70.6,
+       -13
+      ],
+      [
+       65.0,
+       -18.6
+      ],
+      [
+       65.0,
+       -51.4
+      ]
+     ],
+     "fill": "$sky",
+     "smooth": false,
+     "stroke_width": 2.0999999999999996
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       68.0,
+       -22.32
+      ],
+      [
+       75.5,
+       -31.32
+      ],
+      [
+       83.0,
+       -28.32
+      ],
+      [
+       92.0,
+       -22.32
+      ]
+     ],
+     "fill": "$cloud",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       70.6,
+       -57
+      ],
+      [
+       89.4,
+       -57
+      ],
+      [
+       95.0,
+       -51.4
+      ],
+      [
+       95.0,
+       -42.36
+      ],
+      [
+       89.4,
+       -36.76
+      ],
+      [
+       70.6,
+       -36.76
+      ],
+      [
+       65.0,
+       -42.36
+      ],
+      [
+       65.0,
+       -51.4
+      ]
+     ],
+     "fill": "$frame.shade",
+     "smooth": false,
+     "stroke_width": 2.0999999999999996
+    }
+   ],
+   "std": "body",
+   "z": 0
+  },
+  {
+   "id": "lockers",
+   "joint": [
+    0.0,
+    -84.0
+   ],
+   "shapes": [
+    {
+     "shape": "rect",
+     "x": -120.0,
+     "y": -87,
+     "w": 240,
+     "h": 9,
+     "r": 0.54,
+     "fill": "$panel.shade"
+    },
+    {
+     "shape": "circle",
+     "cx": -72.0,
+     "cy": -82.5,
+     "r": 3.6,
+     "fill": "$lamp",
+     "stroke_width": 1.5
+    },
+    {
+     "shape": "circle",
+     "cx": -48.0,
+     "cy": -82.5,
+     "r": 3.6,
+     "fill": "$lamp",
+     "stroke_width": 1.5
+    },
+    {
+     "shape": "circle",
+     "cx": 48.0,
+     "cy": -82.5,
+     "r": 3.6,
+     "fill": "$lamp",
+     "stroke_width": 1.5
+    },
+    {
+     "shape": "circle",
+     "cx": 72.0,
+     "cy": -82.5,
+     "r": 3.6,
+     "fill": "$lamp",
+     "stroke_width": 1.5
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -120.0,
+       -152
+      ],
+      [
+       0.0,
+       -152
+      ],
+      [
+       0.0,
+       -87
+      ],
+      [
+       -120.0,
+       -87
+      ]
+     ],
+     "fill": "$locker",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -118.5,
+       -105.2
+      ],
+      [
+       -1.5,
+       -105.2
+      ],
+      [
+       -1.5,
+       -88.5
+      ],
+      [
+       -118.5,
+       -88.5
+      ]
+     ],
+     "fill": "$locker.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": -73.0,
+     "y": -101.4,
+     "w": 26,
+     "h": 8,
+     "r": 0,
+     "fill": "$metal"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       0.0,
+       -152
+      ],
+      [
+       120.0,
+       -152
+      ],
+      [
+       120.0,
+       -87
+      ],
+      [
+       0.0,
+       -87
+      ]
+     ],
+     "fill": "$locker",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       1.5,
+       -105.2
+      ],
+      [
+       118.5,
+       -105.2
+      ],
+      [
+       118.5,
+       -88.5
+      ],
+      [
+       1.5,
+       -88.5
+      ]
+     ],
+     "fill": "$locker.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "rect",
+     "x": 47.0,
+     "y": -101.4,
+     "w": 26,
+     "h": 8,
+     "r": 0,
+     "fill": "$metal"
+    }
+   ],
+   "parent": "body",
+   "z": 1
+  }
+ ],
+ "units": 2,
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "simple",
+  "id": "cabin_windows",
+  "name": "cabin windows",
+  "group": "objects",
+  "subgroup": "household",
+  "tags": [
+   "cabin windows",
+   "plane window",
+   "aircraft window",
+   "overhead locker",
+   "overhead bin",
+   "cabin wall",
+   "fixture"
+  ],
+  "kind": "object",
+  "template": "object_rigid",
+  "size_cm": {
+   "h": 101,
+   "w": 160,
+   "d": 30
+  },
+  "drawn": "front",
+  "main": "locker",
+  "tier": 2,
+  "aliases": [
+   "airplane window",
+   "overhead lockers",
+   "plane windows"
+  ]
+ },
+ "views": {
+  "front": {}
+ },
+ "description": "Simple section of an airliner cabin wall seen front-on: three windows onto blue sky and cloud, one with its shade half down, a strip of reading lamps and two overhead lockers. Room fixture: hangs on the back wall over the seats; sections join side by side."
+}

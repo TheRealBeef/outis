@@ -3417,7 +3417,8 @@
    ],
    "shapes": [],
    "parent": "body",
-   "z": 3
+   "z": 3,
+   "use": "astride"
   },
   {
    "id": "grip",
@@ -3427,9 +3428,11 @@
    ],
    "shapes": [],
    "parent": "body",
-   "z": 3
+   "z": 3,
+   "use": "hold"
   }
  ],
+ "units": 2,
  "line": {
   "colour": "$line",
   "width": 2
@@ -3538,6 +3541,5 @@
    }
   }
  },
- "description": "Professional blue bicycle, side view facing right: thin real-ratio diamond frame, spoked wheels with silver rims, swept bar, top-tube gloss; front view (head-on tyre, fork, wide bar with grips, pedals); colour variants red, green, yellow, black. States ride / parked swing the kickstand down to the ground; drives with spinning wheels and the crank turning. Spots: seat (a rider attaches with part seat), grip (hands on the bar).",
- "units": 2
+ "description": "Professional blue bicycle, side view facing right: thin real-ratio diamond frame, spoked wheels with silver rims, swept bar, top-tube gloss; front view (head-on tyre, fork, wide bar with grips, pedals); colour variants red, green, yellow, black. States ride / parked swing the kickstand down to the ground; drives with spinning wheels and the crank turning. Spots: seat (a rider attaches with part seat), grip (hands on the bar)."
 }

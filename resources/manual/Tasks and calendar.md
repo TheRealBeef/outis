@@ -2,7 +2,7 @@
 area: tasks
 title: Tasks and calendar
 summary: "Tasks window (lists, dates, time spans, repeats, checklists; optional TickTick sync); its Calendar view shows dated tasks plus read-only subscribed calendars; reminder delivery."
-size_goal_exceeded: "boards, folders, filters and plan_day joined the agent section (2026-12-22); the window and its tools read best on one page."
+size_goal_exceeded: "the window (boards, folders, filters) and its agent tools read best on one page."
 ---
 # Tasks and calendar
 
@@ -131,7 +131,7 @@ Tasks window (lists, dates, time spans, repeats, checklists; optional TickTick s
 - The Inbox assistant's Calendar events option (`email_assistant`, Email area) adds booking / meeting confirmations and calendar invitations from mail as dated tasks; a cancelled invitation deletes its task: [[Manual/Email#Automations]].
 - Background jobs (the Inbox assistant's Calendar events and invitations, starred email -> tasks, research follow-ups, Lookout) change tasks on their own. Each run is under **Recent changes** (foot of the list column) with one **Undo**: added tasks go to the Trash, deleted ones come back, changed ones get old values; a task you edited since is kept and named. The job's result line points there too.
 - `todo_moved` fires when a task moves to another list or board section (any way: drag, detail, agent, TickTick); filters list (where it went), tag, title, `column` (the section it went to).
-- `todo_overdue` triggers and the `overdue` view (and Today's overdue part) list deadlines (a due date passed), not calendar occasions: a timed span that simply ended, or a yearly all-day item (birthday, anniversary).
+- The `overdue` view and Today's overdue part list every open task whose day has passed, also one planned with a start and end time; only yearly all-day items (birthday, anniversary) are left out. `todo_overdue` triggers fire for deadlines only, not when a timed span simply ends.
 
 ## Tips & limits
 

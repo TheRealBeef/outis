@@ -13,6 +13,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.remember
@@ -61,10 +62,13 @@ data class StatusPhase(val state: String, val label: String, val detail: String,
 /** Live step count and the current activity (a tool name, "" while the model works). */
 data class StatusSteps(val n: Int, val current: String, val kind: String)
 
-/** The record's one action (`POST /api/status/{kind}/{id}/{action}`). */
-data class StatusAction(val kind: String, val label: String)
+/** An action of the record (`POST /api/status/{kind}/{id}/{action}`; [follows]: it opens the record's link). */
+data class StatusAction(val kind: String, val label: String) {
+    val follows: Boolean get() = kind == "open" || kind == "answer"
+    fun text(): String = label.ifBlank { AppSpecs.current.status.actions[kind] ?: kind }
+}
 
-/** `{key, kind, id, session_id, project_id, title, state, reason, label, detail, since, started_at, ended_at, phase, steps, progress, action, href}`. */
+/** `{key, kind, id, session_id, project_id, title, state, reason, label, detail, since, started_at, ended_at, phase, steps, progress, action, more_actions, href}`. */
 data class StatusRecord(
     val key: String,
     val kind: String,
@@ -83,8 +87,12 @@ data class StatusRecord(
     val steps: StatusSteps? = null,
     val progress: List<StatusProgress> = emptyList(),
     val action: StatusAction? = null,
+    /** Further actions, after [action]. */
+    val moreActions: List<StatusAction> = emptyList(),
     val href: String? = null,
 ) {
+    val actions: List<StatusAction> get() = listOfNotNull(action) + moreActions
+
     fun isLive(spec: AppSpec.StatusSpec = AppSpecs.current.status): Boolean = state in spec.liveStates
 
     /** The server's label, else the spec's words for the state. */
@@ -130,10 +138,14 @@ data class StatusRecord(
                     val p = e as? JsonObject ?: return@mapNotNull null
                     StatusProgress(p.s("source") ?: "facts", p.d("done"), p.d("total"), p.s("unit").orEmpty(), p.s("label").orEmpty())
                 }.sortedBy { if (it.isModel) 1 else 0 },
-                action = (o["action"] as? JsonObject)?.let { a -> a.s("kind")?.let { StatusAction(it, a.s("label").orEmpty()) } },
+                action = action(o["action"]),
+                moreActions = (o["more_actions"] as? JsonArray).orEmpty().mapNotNull(::action),
                 href = o.s("href"),
             )
         }
+
+        private fun action(el: JsonElement?): StatusAction? =
+            (el as? JsonObject)?.let { a -> a.s("kind")?.let { StatusAction(it, a.s("label").orEmpty()) } }
 
         /** A `records` array (or any array of records); unreadable entries dropped. */
         fun list(el: JsonElement?): List<StatusRecord> =
@@ -234,6 +246,17 @@ object StatusText {
         else -> BadgeTone.Neutral
     }
 
+    private fun asksYou(r: StatusRecord) = r.state == "waiting_you" || (r.state == "waiting" && r.reason == "you")
+
+    /** "2 running · 1 queued · 1 waiting for you · 1 paused" (web statusChip.js `countWords`). */
+    fun countWords(records: List<StatusRecord>, paused: Int = 0, spec: AppSpec.StatusSpec = AppSpecs.current.status): String {
+        val you = records.count(::asksYou)
+        val held = paused + records.count { it.state == "paused" }
+        val queued = records.count { it.state == "queued" }
+        val on = records.count { it.isLive(spec) && !asksYou(it) && it.state !in setOf("paused", "queued") }
+        return listOfNotNull("$on running".takeIf { on > 0 }, "$queued queued".takeIf { queued > 0 }, "$you waiting for you".takeIf { you > 0 }, "$held paused".takeIf { held > 0 }).joinToString(" · ")
+    }
+
     /** States drawn with a spinner instead of a dot. */
     fun spins(rec: StatusRecord): Boolean = rec.state in setOf("preparing", "running") && rec.endedAt == null
 
@@ -256,7 +279,7 @@ class StatusApi(private val api: OutisApi) {
         StatusRecord.list(api.get("/api/status/chat/${sid.encodeURLPathPart()}").jsonOrEmpty()["records"])
 
     /** `POST /api/status/{kind}/{id}/{action}` → `{ok, result, record}`; the new record (null when it is gone). */
-    suspend fun act(rec: StatusRecord, action: String = rec.action?.kind.orEmpty()): StatusRecord? {
+    suspend fun act(rec: StatusRecord, action: String): StatusRecord? {
         val out = api.postJson("/api/status/${rec.kind.encodeURLPathPart()}/${rec.id.encodeURLPathPart()}/${action.encodeURLPathPart()}").jsonOrEmpty()
         return StatusRecord.from(out["record"] as? JsonObject)
     }
@@ -266,11 +289,12 @@ class StatusApi(private val api: OutisApi) {
 @Composable
 fun StatusDot(rec: StatusRecord, modifier: Modifier = Modifier) {
     val c = MaterialTheme.colorScheme
-    if (StatusText.spins(rec)) {
+    val lost by dev.outis.app.core.platform.events.LiveEvents.lost.collectAsState()
+    if (StatusText.spins(rec) && !lost) {
         InlineSpinner(modifier, size = 12.dp)
         return
     }
-    val color: Color = when (StatusText.tone(rec.state)) {
+    val color: Color = if (lost) c.muted else when (StatusText.tone(rec.state)) {
         BadgeTone.Accent -> c.primary
         BadgeTone.Warn -> c.warn
         BadgeTone.Error -> c.error
@@ -282,8 +306,8 @@ fun StatusDot(rec: StatusRecord, modifier: Modifier = Modifier) {
 
 /**
  * One status chip: dot by state, the server's label, then steps · elapsed · progress (facts first, the agent's
- * report in italics) and the one action. [compact]: dot + label only (rows that show more elsewhere).
- * [onAction] null hides the action; "open" is the caller's to follow (href).
+ * report in italics) and its actions. [compact]: dot + label only (rows that show more elsewhere).
+ * [onAction] null hides them; one that [StatusAction.follows] is the caller's to follow (href).
  */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
@@ -292,14 +316,15 @@ fun StatusChip(
     modifier: Modifier = Modifier,
     compact: Boolean = false,
     detail: Boolean = false,
-    onAction: ((StatusRecord) -> Unit)? = null,
+    onAction: ((StatusRecord, StatusAction) -> Unit)? = null,
 ) {
     val c = MaterialTheme.colorScheme
     var now by remember { mutableLongStateOf(System.currentTimeMillis()) }
-    val ticks = rec.ticks()
+    val lost by dev.outis.app.core.platform.events.LiveEvents.lost.collectAsState()
+    val ticks = rec.ticks() && !lost
     LaunchedEffect(rec.key, ticks) { while (ticks) { delay(1000); now = System.currentTimeMillis() } }
     val tone = StatusText.tone(rec.state)
-    val fg = when (tone) {
+    val fg = if (lost) c.muted else when (tone) {
         BadgeTone.Accent -> c.primary
         BadgeTone.Warn -> c.warn
         BadgeTone.Error -> c.error
@@ -312,8 +337,7 @@ fun StatusChip(
             StatusDot(rec)
             Text(text, style = OutisText.meta, color = fg, maxLines = 1, modifier = Modifier.weight(1f, fill = false))
             if (!compact) {
-                val a = rec.action
-                if (a != null && onAction != null) GhostButton(a.label.ifBlank { AppSpecs.current.status.actions[a.kind] ?: a.kind }, onClick = { onAction(rec) }, small = true)
+                if (onAction != null) rec.actions.forEach { a -> GhostButton(a.text(), onClick = { onAction(rec, a) }, small = true) }
             }
         }
         if (!compact) {

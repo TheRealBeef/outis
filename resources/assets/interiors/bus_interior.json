@@ -1,0 +1,110 @@
+{
+ "id": "bus_interior",
+ "name": "Bus interior",
+ "about": "inside a city bus, seen across the aisle with the front on the left: the driver's cab and the windscreen, the folding door with a ticket validator, wide windows with stop buttons over seat pairs, grab poles, hanging straps, a next stop sign, a near seat pair seen from behind",
+ "size": {
+  "kind": "bus",
+  "width": 6.2,
+  "depth": 2.0
+ },
+ "walls": {
+  "material": "paint",
+  "colour": "#cfdcea"
+ },
+ "floor": {
+  "material": "carpet",
+  "colour": "#7f8a9c"
+ },
+ "ceiling": {
+  "colour": "white"
+ },
+ "slots": {
+  "wall_left": {
+   "item": "bus_door",
+   "shift_cm": [
+    67,
+    0
+   ]
+  },
+  "wall_centre": {
+   "item": "bus_window",
+   "size_cm": 86,
+   "mount_cm": 103,
+   "shift_cm": [
+    32,
+    0
+   ]
+  },
+  "wall_right": {
+   "item": "bus_window",
+   "size_cm": 86,
+   "mount_cm": 103,
+   "shift_cm": [
+    12,
+    0
+   ]
+  },
+  "side_left": {
+   "item": "bus_windscreen"
+  },
+  "side_right": {
+   "item": "next_stop_sign",
+   "mount_cm": 165
+  },
+  "ceiling": {
+   "item": "hanging_straps"
+  },
+  "floor_back_left": {
+   "item": "drivers_cab",
+   "shift_cm": [
+    -46,
+    0
+   ]
+  },
+  "floor_back_centre": {
+   "item": "bus_seats",
+   "state": "front",
+   "shift_cm": [
+    30,
+    0
+   ]
+  },
+  "floor_back_right": {
+   "item": "bus_seats",
+   "state": "front",
+   "shift_cm": [
+    -20,
+    0
+   ]
+  },
+  "floor_middle_left": {
+   "item": "ticket_validator",
+   "shift_cm": [
+    95,
+    -15
+   ]
+  },
+  "floor_middle_centre": {
+   "item": "grab_pole",
+   "shift_cm": [
+    -60,
+    0
+   ]
+  },
+  "floor_middle_right": {
+   "item": "grab_pole",
+   "shift_cm": [
+    -131,
+    0
+   ]
+  },
+  "floor_front_right": {
+   "item": "bus_seats",
+   "state": "back",
+   "shift_cm": [
+    44,
+    0
+   ]
+  }
+ }
+}

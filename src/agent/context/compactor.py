@@ -1272,6 +1272,16 @@ def split_plan(convo: List[Any], context_length: int, *, tail_fraction: float,
 
     Run outgrowing tail cut between rounds; request ``pinned``.
     """
+    plan = _split_plan(convo, context_length, tail_fraction=tail_fraction, min_tail=min_tail)
+    if plan.start is not None:
+        # A helper's task and report format stay word for word, also after someone wrote to it.
+        tasks = [i for i, m in enumerate(convo[:plan.start]) if _meta(m).get("delegated_task") and i not in plan.pinned]
+        plan.pinned = tuple(sorted({*tasks, *plan.pinned}))
+    return plan
+
+
+def _split_plan(convo: List[Any], context_length: int, *, tail_fraction: float,
+                min_tail: Optional[int] = None) -> SplitPlan:
     from src.constants import COMPACTION_MIN_TAIL_MESSAGES
     n = len(convo)
     if n < 2:
@@ -1788,7 +1798,7 @@ async def _fork_summary(older: List[Any], context: Optional[List[Any]], *, owner
     """Summary as the chat's last NInfer request + one user row (thinking off); '' = use the transcript path
     (other host, no kept request, would not fit the window, or failed)."""
     from src.constants import MODEL_PURPOSE_COMPACTION, SUMMARY_REASONING_HEADROOM
-    from src.models import ninfer_wire, time_ledger
+    from src.models import conversation, ninfer_wire, time_ledger
     from src.models.generation_budget import context_safety_margin, estimate_request_tokens
     hit = ninfer_wire.last_request(owner, endpoint_url, model)
     if hit is None:
@@ -1814,7 +1824,8 @@ async def _fork_summary(older: List[Any], context: Optional[List[Any]], *, owner
                     thinking_mode="off", **_kw):
         from src.models.llm_core import stream_llm
         chunks = [c async for c in stream_llm(url, mdl, messages, temperature=temperature, max_tokens=max_tokens,
-                                              headers=headers, timeout=timeout, tools=tools, session_id=owner,
+                                              headers=headers, timeout=timeout, tools=tools,
+                                              session_id=conversation.chat_of(owner) or None,
                                               thinking_mode=thinking_mode)]
         return _fork_text(chunks)
 
@@ -1823,7 +1834,8 @@ async def _fork_summary(older: List[Any], context: Optional[List[Any]], *, owner
         with time_ledger.purpose(MODEL_PURPOSE_COMPACTION):
             text = await request_summary(req["url"], req["model"], req["messages"], max_tokens=max_tokens,
                                          headers=headers, timeout=compaction_summary_timeout(), call=_call,
-                                         required=required, budget=budget, source=format_for_summary(older))
+                                         required=required, budget=budget, source=format_for_summary(
+                                             [m for m in older if not is_compaction_summary(m)]))
     except Exception as exc:
         logger.info("Compaction: forked summary failed (%s); transcript instead", exc)
         return ""
@@ -1868,6 +1880,12 @@ async def _summarize(older: List[Any], context: Optional[List[Any]] = None, *, o
         if history is not None:
             request[1]["content"] = history["body"]
         _b, input_tokens = summarizer_input(window, budget, request[0]["content"])
+    if history is not None:
+        fresh = history["body"]
+    else:  # a repeat summary keeps the earlier one's lines: only copied new messages are an echo
+        rows = [m for m in ([*(context or []), *older] if recap_focus is not None else older)
+                if not is_compaction_summary(m)]
+        fresh = format_for_summary(rows)
     max_tokens = budget + 256
     if summary_cooldown_remaining(url, mdl) > 0:
         logger.info("Compaction summarizer %s is cooling down after failures: no summary call", mdl)
@@ -1882,7 +1900,7 @@ async def _summarize(older: List[Any], context: Optional[List[Any]] = None, *, o
     async def _ask(system: str, body: str) -> str:
         return await request_summary(url, mdl, [{"role": "system", "content": system},
                                                 {"role": "user", "content": body}],
-                                     max_tokens=max_tokens, headers=hdrs, budget=budget,
+                                     max_tokens=max_tokens, headers=hdrs, budget=budget, source=fresh,
                                      timeout=compaction_summary_timeout(), call=llm_call_async,
                                      required=_required(body))
     try:
@@ -1980,21 +1998,33 @@ def write_history_file(owner: Optional[str], session_id: str, text: str) -> Opti
     from src.constants import CHAT_HISTORY_FOLDER
     if not session_id:
         return None
+    from core import private_chats, private_files
+    private = private_files.folder(session_id, "output") if private_chats.private_work(session_id) else ""
+    if private is None:
+        return None
     fd = folder_fd = None
     try:
         from src.workspace import files as wf
         if wf._session_row(owner or None, session_id)["trashed"]:
             return None
-        root, rel = wf._chat_sub_location(owner or None, session_id, CHAT_HISTORY_FOLDER)
-        parts = rel.split("/")
-        folder_fd = wf._open_dir(root, parts, create=True)
-        name = f"history-{datetime.now(timezone.utc).strftime('%Y%m%d-%H%M%S')}-{secrets.token_hex(3)}.md"
+        if private:
+            folder_fd = os.open(private, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
+        else:
+            root, rel = wf._chat_sub_location(owner or None, session_id, CHAT_HISTORY_FOLDER)
+            parts = rel.split("/")
+            folder_fd = wf._open_dir(root, parts, create=True)
+        from src.models import conversation
+        who = "helper-" if conversation.current() else ""
+        name = f"history-{who}{datetime.now(timezone.utc).strftime('%Y%m%d-%H%M%S')}-{secrets.token_hex(3)}.md"
         flags = os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW | getattr(os, "O_CLOEXEC", 0)
         fd = os.open(name, flags, 0o644, dir_fd=folder_fd)
-        wf._share_new_file(fd, folder_fd)
+        if not private:
+            wf._share_new_file(fd, folder_fd)
         with os.fdopen(fd, "w", encoding="utf-8") as fh:
             fd = None
             fh.write(text)
+        if private:
+            return os.path.join(private, name), os.path.join(private, name)
         real = os.path.join(root.path, *parts, name)
         return wf.agent_path(real), real
     except Exception as exc:
@@ -2258,9 +2288,11 @@ async def maybe_compact(
 
     # Merge earlier summaries, don't stack.
     earlier_summaries = [m for m in system_msgs if is_compaction_summary(m)]
-    from src.models import kv_admission, time_ledger
+    from src.models import conversation, kv_admission, time_ledger
     sid = str(getattr(session, "id", "") or "") or _turn_session_id()
-    _kv_token = kv_admission.bind_owner(sid) if sid else None
+    # an agent inside the chat forks and books its own prompt, not the chat's
+    own = conversation.resolve(sid) or ""
+    _kv_token = kv_admission.bind_owner(own) if own else None
     kw = dict(owner=owner, endpoint_url=endpoint_url, model=model, headers=headers,
               context_length=context_length, task_steps=plan.task_steps(), task=plan.task)
     out: Dict[str, Any] = {}
@@ -2268,7 +2300,7 @@ async def maybe_compact(
     try:
         with time_ledger.span("compaction", "compaction", chat_id=sid or None) as ledger:
             try:
-                summary = await summarize(older, earlier_summaries, out=out, fork_owner=sid, **kw)
+                summary = await summarize(older, earlier_summaries, out=out, fork_owner=own, **kw)
             except Exception as exc:
                 limit = request_limit(context_length)
                 if not limit or used <= limit:

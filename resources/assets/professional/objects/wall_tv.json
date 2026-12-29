@@ -1,0 +1,304 @@
+{
+ "name": "Wall television",
+ "kind": "object",
+ "colours": {
+  "case": "#50565f",
+  "sky": "#a4cbe8",
+  "sea": "#3f74a8",
+  "sand": "#dcc48c",
+  "sail": "#f6f4ee",
+  "sun": "#e0a040",
+  "glass": "#262b33",
+  "line": "#2b2f36"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0.0,
+    0.0
+   ],
+   "shapes": [
+    {
+     "shape": "rect",
+     "x": -102.0,
+     "y": -120,
+     "w": 204,
+     "h": 120,
+     "r": 2,
+     "fill": "$case"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  },
+  {
+   "id": "screen",
+   "joint": [
+    0.0,
+    -62.0
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -97.0,
+       -115
+      ],
+      [
+       97.0,
+       -115
+      ],
+      [
+       97.0,
+       -9
+      ],
+      [
+       -97.0,
+       -9
+      ]
+     ],
+     "fill": "$sky",
+     "smooth": false
+    },
+    {
+     "shape": "circle",
+     "cx": 54.31999999999999,
+     "cy": -85.32,
+     "r": 13.780000000000001,
+     "fill": "$sun",
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -95.5,
+       -55.63999999999999
+      ],
+      [
+       95.5,
+       -55.63999999999999
+      ],
+      [
+       95.5,
+       -23.839999999999996
+      ],
+      [
+       -95.5,
+       -23.839999999999996
+      ]
+     ],
+     "fill": "$sea",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "path",
+     "d": "M -95.5 -34.44 C -38.800000000000004 -15.36 38.79999999999998 -25.960000000000008 95.5 -36.56 L 95.5 -10.5 L 95.5 -10.5 L -95.5 -10.5 L -95.5 -10.5 Z",
+     "fill": "$sand",
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -21.39999999999999,
+       -51.16
+      ],
+      [
+       -21.39999999999999,
+       -89.16
+      ],
+      [
+       -43.39999999999999,
+       -51.16
+      ]
+     ],
+     "fill": "$sail",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -17.39999999999999,
+       -51.16
+      ],
+      [
+       -17.39999999999999,
+       -81.16
+      ],
+      [
+       -1.3999999999999915,
+       -51.16
+      ]
+     ],
+     "fill": "$sail.shade",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -46.39999999999999,
+       -48.16
+      ],
+      [
+       3.6000000000000085,
+       -48.16
+      ],
+      [
+       -5.3999999999999915,
+       -38.16
+      ],
+      [
+       -37.39999999999999,
+       -38.16
+      ]
+     ],
+     "fill": "$case",
+     "smooth": false,
+     "stroke": "none"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -83.42,
+       -111
+      ],
+      [
+       -64.02,
+       -111
+      ],
+      [
+       -81.48,
+       -67.3
+      ],
+      [
+       -91.18,
+       -67.3
+      ]
+     ],
+     "fill": "#ffffff",
+     "smooth": false,
+     "opacity": 0.5,
+     "stroke": "none"
+    }
+   ],
+   "parent": "body",
+   "std": "screen",
+   "z": 2,
+   "swaps": {
+    "off": {
+     "shapes": [
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -97.0,
+         -115
+        ],
+        [
+         97.0,
+         -115
+        ],
+        [
+         97.0,
+         -9
+        ],
+        [
+         -97.0,
+         -9
+        ]
+       ],
+       "fill": "$glass",
+       "smooth": false,
+       "stroke": "none"
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -83.42,
+         -111
+        ],
+        [
+         -64.02,
+         -111
+        ],
+        [
+         -81.48,
+         -67.3
+        ],
+        [
+         -91.18,
+         -67.3
+        ]
+       ],
+       "fill": "#ffffff",
+       "smooth": false,
+       "opacity": 0.22,
+       "stroke": "none"
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "units": 2,
+ "line": {
+  "colour": "$line",
+  "width": 2
+ },
+ "asset": {
+  "style": "professional",
+  "id": "wall_tv",
+  "name": "wall television",
+  "group": "objects",
+  "subgroup": "household",
+  "tags": [
+   "wall tv",
+   "television",
+   "flat screen",
+   "tv",
+   "screen",
+   "hotel room",
+   "waiting room",
+   "fixture"
+  ],
+  "kind": "object",
+  "template": "object_rigid",
+  "size_cm": {
+   "h": 66,
+   "w": 112,
+   "d": 8
+  },
+  "drawn": "front",
+  "main": "case",
+  "tier": 2,
+  "aliases": [
+   "wall mounted tv",
+   "flat screen on the wall",
+   "wall screen"
+  ]
+ },
+ "views": {
+  "front": {}
+ },
+ "states": {
+  "on": {
+   "screen": 0
+  },
+  "off": {
+   "screen": {
+    "swap": "off"
+   }
+  }
+ },
+ "description": "Professional flat television seen front-on, hung on the wall: a dark frame, on the screen a sailing boat on a blue sea with sun and beach (state on), or dark glass (off). Room fixture: a wall item, back or side wall."
+}

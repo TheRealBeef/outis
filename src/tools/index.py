@@ -47,7 +47,6 @@ ALWAYS_AVAILABLE = frozenset({
     "suggest_persona",
     "ask_lookout",
     "update_goal",
-    "lead_workers",
     "time_calc",
 })
 

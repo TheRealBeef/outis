@@ -36,8 +36,6 @@ def build() -> dict[str, Any]:
         "wiki": {"tool_folders": list(C.VAULT_TOOL_FOLDERS)},
         "email": {"presets": [json.loads(json.dumps(p)) for p in C.EMAIL_PROVIDER_PRESETS],
                   "tags": tags, "filters": filters, "print_max": C.MAIL_PRINT_MAX_MESSAGES},
-        "leads": {"caps": {"hours": C.LEAD_MAX_HOURS_CAP, "turns": C.LEAD_MAX_TURNS_CAP, "chats": C.LEAD_MAX_CHATS_CAP},
-                  "state_words": dict(C.LEAD_STATE_WORDS)},
         "events": {"heartbeat_seconds": C.EVENTS_HEARTBEAT_SECONDS},
         "personas": {
             "caps": {"name": C.PERSONA_NAME_MAX, "intro": C.PERSONA_INTRO_MAX,

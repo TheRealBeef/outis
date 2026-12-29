@@ -4,9 +4,9 @@ import { svgifyEmoji } from '../../ui/widgets/markdown.js';
 import { showAnsweredForm } from '../../agent/askUserForm.js';
 import { fmtTime } from '../../ui/widgets/fmtTime.js';
 import { icon as svgIcon } from '../../ui/widgets/icons.js';
+import { actionFacts, callBody } from '../../ui/widgets/callBody.js';
 import { _historyToolNode } from './toolCards.js';
-import { renderQuestionCard, updateQuestionCard, fetchQuestions, markAnswered } from '../../questions/card.js';
-import questionPopup from '../../questions/popup.js';
+import { renderQuestionCard, updateQuestionCard, fetchQuestions } from '../../questions/card.js';
 import { setPending as setPendingAnswer, cardsChanged as refreshChip } from '../../questions/pending.js';
 import { chatState } from '../chatState.js';
 import { bindWork } from '../../ui/widgets/statusChip.js';
@@ -111,11 +111,9 @@ export function _handleAskUserShortcut(event) {
   if (inSurface(target) || inSurface(active)) return;
   const nothingFocused = !active || active === document.body || active === document.documentElement;
   const inChat = !!active?.closest?.('#chat-container');
-  const inStack = !!active?.closest?.('.qstack');
-  if (!inChat && !inStack && !(nothingFocused && !_askShortcutOverlayOpen())) return;
+  if (!inChat && !(nothingFocused && !_askShortcutOverlayOpen())) return;
 
   const focusedCard = active?.closest?.('.ask-user-card') || null;
-  if (inStack && !focusedCard) return;
   const mainCard = document.querySelector('#chat-history .ask-user-card:not(.ask-user-answered)');
   const card = focusedCard || mainCard;
   if (!card) return;
@@ -245,22 +243,9 @@ function _inChatSend(text, card) {
 
 const _chatCardOpts = {
   surface: 'chat',
-  inChatSend: (text, card) => {
-    const ok = _inChatSend(text, card);
-    if (ok) questionPopup.settled(card.id);
-    return ok;
-  },
+  inChatSend: _inChatSend,
   onSettled: () => refreshChip(),
 };
-
-/** The chat's own card of `id` took an answer sent from the popup. */
-function _markInline(id, text) {
-  const el = document.querySelector(`#chat-history .qcard[data-question-id="${CSS.escape(id)}"]`);
-  if (el && el.dataset.status === 'open') markAnswered(el, text);
-  refreshChip();
-}
-
-const _popupOpts = { surface: 'chat', inChatSend: _inChatSend, onSettled: () => refreshChip(), markInline: _markInline };
 
 function _renderQuestion(aq, chatBox, renderOptions) {
   const card = _cardOfPayload(aq);
@@ -296,9 +281,6 @@ export function refreshChatQuestions() {
       if (el) updateQuestionCard(el, c, _chatCardOpts);
     }
     refreshChip();
-    const byId = new Map(cards.map(c => [c.id, c]));
-    const inChat = [...box.querySelectorAll('.qcard[data-question-id]')].map(n => byId.get(n.dataset.questionId)).filter(Boolean);
-    questionPopup.sync(sid, inChat, _popupOpts);
   }, 150);
 }
 
@@ -442,27 +424,8 @@ export function renderAskUserCard(payload, options) {
         try { window.hljs.highlightElement(code); } catch (_) { /* plain text stays */ }
       }
     }
-    const details = document.createElement('details');
-    details.className = 'ask-user-approval-details';
-    const detailsSummary = document.createElement('summary');
-    detailsSummary.textContent = 'Details';
-    details.appendChild(detailsSummary);
-    const action = document.createElement('div');
-    action.className = 'ask-user-option-desc';
-    const effects = Array.isArray(aq.action.effects) ? aq.action.effects.join(', ') : '';
-    action.textContent = [
-      aq.description ? `Why: ${aq.description}` : '',
-      `Tool: ${aq.action.tool || 'tool'}`,
-      scriptLang ? '' : (aq.action.content || ''),
-      effects ? `Effects: ${effects}` : '',
-      aq.action.workspace ? `Workspace: ${aq.action.workspace}` : '',
-      aq.action.document_id ? `Document: ${aq.action.document_id}` : '',
-      aq.action.document_version != null ? `Document version: ${aq.action.document_version}` : '',
-      aq.action.digest ? `Approval fingerprint: ${aq.action.digest}` : '',
-    ].filter(Boolean).join('\n');
-    action.style.whiteSpace = 'pre-wrap';
-    details.appendChild(action);
-    card.appendChild(details);
+    card.appendChild(callBody({ tool: aq.action.tool, content: scriptLang ? '' : aq.action.content || '' },
+      { more: actionFacts(aq.action, aq.description) }));
   }
 
   if (approvalRecord) {

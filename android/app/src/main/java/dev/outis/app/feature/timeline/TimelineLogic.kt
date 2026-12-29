@@ -74,7 +74,6 @@ object TimelineLogic {
             "history" -> e.linkStr("entity")?.let { "entities" to it }
             "memory" -> e.linkStr("id")?.let { "memory" to it }
             "project" -> e.linkStr("id")?.let { "projects" to "$it/overview" }
-            "lead" -> e.linkStr("project")?.let { "projects" to "$it/overview" }
             "page" -> e.linkStr("path")?.let { "notes" to it }
             else -> null
         }

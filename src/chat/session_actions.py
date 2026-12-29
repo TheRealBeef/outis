@@ -1,6 +1,8 @@
 """Session actions shared by REST routes and scheduler."""
 
 import logging
+
+from core import private_chats
 from datetime import datetime, timedelta, timezone
 
 logger = logging.getLogger(__name__)
@@ -60,8 +62,7 @@ async def run_auto_sort(owner: str, skip_llm: bool = False,
                 continue
             created_at = _as_naive_utc(row.created_at or row.updated_at) or _utcnow_naive()
             is_fresh = (_utcnow_naive() - created_at) < _FRESH_EMPTY_SESSION_GRACE
-            if (row.name or "").strip() == "Incognito":
-                to_trash.append((row.id, row.name, "incognito"))
+            if private_chats.has(row.id):  # the chat list removes those
                 continue
             if is_session_recently_active(row, now=cleanup_now):
                 continue

@@ -1,0 +1,320 @@
+{
+ "name": "Lattice window",
+ "kind": "object",
+ "colours": {
+  "stone": "#fff0d2",
+  "frame": "#ffb26b",
+  "sky": "#6cc8f5",
+  "line": "#5a2a0c"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0.0,
+    0.0
+   ],
+   "shapes": [
+    {
+     "shape": "path",
+     "d": "M -54.0 -11.0 L -54.0 -111.6 C -54.0 -156.24 -21.6 -171.12 0 -186 C 21.6 -171.12 54.0 -156.24 54.0 -111.6 L 54.0 -11.0 Z",
+     "fill": "$frame"
+    },
+    {
+     "shape": "path",
+     "d": "M -43.0 -13.0 L -43.0 -111.6 C -43.0 -146.04 -17.2 -157.52 0 -169 C 17.2 -157.52 43.0 -146.04 43.0 -111.6 L 43.0 -13.0 Z",
+     "fill": "$stone"
+    },
+    {
+     "shape": "circle",
+     "cx": -32,
+     "cy": -24.4,
+     "r": 6.4,
+     "fill": "$sky"
+    },
+    {
+     "shape": "circle",
+     "cx": -16,
+     "cy": -24.4,
+     "r": 6.4,
+     "fill": "$sky"
+    },
+    {
+     "shape": "circle",
+     "cx": 0,
+     "cy": -24.4,
+     "r": 6.4,
+     "fill": "$sky"
+    },
+    {
+     "shape": "circle",
+     "cx": 16,
+     "cy": -24.4,
+     "r": 6.4,
+     "fill": "$sky"
+    },
+    {
+     "shape": "circle",
+     "cx": 32,
+     "cy": -24.4,
+     "r": 6.4,
+     "fill": "$sky"
+    },
+    {
+     "shape": "circle",
+     "cx": -32,
+     "cy": -41.4,
+     "r": 6.4,
+     "fill": "$sky"
+    },
+    {
+     "shape": "circle",
+     "cx": -16,
+     "cy": -41.4,
+     "r": 6.4,
+     "fill": "$sky"
+    },
+    {
+     "shape": "circle",
+     "cx": 0,
+     "cy": -41.4,
+     "r": 6.4,
+     "fill": "$sky"
+    },
+    {
+     "shape": "circle",
+     "cx": 16,
+     "cy": -41.4,
+     "r": 6.4,
+     "fill": "$sky"
+    },
+    {
+     "shape": "circle",
+     "cx": 32,
+     "cy": -41.4,
+     "r": 6.4,
+     "fill": "$sky"
+    },
+    {
+     "shape": "circle",
+     "cx": -32,
+     "cy": -58.4,
+     "r": 6.4,
+     "fill": "$sky"
+    },
+    {
+     "shape": "circle",
+     "cx": -16,
+     "cy": -58.4,
+     "r": 6.4,
+     "fill": "$sky"
+    },
+    {
+     "shape": "circle",
+     "cx": 0,
+     "cy": -58.4,
+     "r": 6.4,
+     "fill": "$sky"
+    },
+    {
+     "shape": "circle",
+     "cx": 16,
+     "cy": -58.4,
+     "r": 6.4,
+     "fill": "$sky"
+    },
+    {
+     "shape": "circle",
+     "cx": 32,
+     "cy": -58.4,
+     "r": 6.4,
+     "fill": "$sky"
+    },
+    {
+     "shape": "circle",
+     "cx": -32,
+     "cy": -75.4,
+     "r": 6.4,
+     "fill": "$sky"
+    },
+    {
+     "shape": "circle",
+     "cx": -16,
+     "cy": -75.4,
+     "r": 6.4,
+     "fill": "$sky"
+    },
+    {
+     "shape": "circle",
+     "cx": 0,
+     "cy": -75.4,
+     "r": 6.4,
+     "fill": "$sky"
+    },
+    {
+     "shape": "circle",
+     "cx": 16,
+     "cy": -75.4,
+     "r": 6.4,
+     "fill": "$sky"
+    },
+    {
+     "shape": "circle",
+     "cx": 32,
+     "cy": -75.4,
+     "r": 6.4,
+     "fill": "$sky"
+    },
+    {
+     "shape": "circle",
+     "cx": -32,
+     "cy": -92.4,
+     "r": 6.4,
+     "fill": "$sky"
+    },
+    {
+     "shape": "circle",
+     "cx": -16,
+     "cy": -92.4,
+     "r": 6.4,
+     "fill": "$sky"
+    },
+    {
+     "shape": "circle",
+     "cx": 0,
+     "cy": -92.4,
+     "r": 6.4,
+     "fill": "$sky"
+    },
+    {
+     "shape": "circle",
+     "cx": 16,
+     "cy": -92.4,
+     "r": 6.4,
+     "fill": "$sky"
+    },
+    {
+     "shape": "circle",
+     "cx": 32,
+     "cy": -92.4,
+     "r": 6.4,
+     "fill": "$sky"
+    },
+    {
+     "shape": "circle",
+     "cx": -32,
+     "cy": -109.4,
+     "r": 6.4,
+     "fill": "$sky"
+    },
+    {
+     "shape": "circle",
+     "cx": -16,
+     "cy": -109.4,
+     "r": 6.4,
+     "fill": "$sky"
+    },
+    {
+     "shape": "circle",
+     "cx": 0,
+     "cy": -109.4,
+     "r": 6.4,
+     "fill": "$sky"
+    },
+    {
+     "shape": "circle",
+     "cx": 16,
+     "cy": -109.4,
+     "r": 6.4,
+     "fill": "$sky"
+    },
+    {
+     "shape": "circle",
+     "cx": 32,
+     "cy": -109.4,
+     "r": 6.4,
+     "fill": "$sky"
+    },
+    {
+     "shape": "circle",
+     "cx": -16,
+     "cy": -126.4,
+     "r": 6.4,
+     "fill": "$sky"
+    },
+    {
+     "shape": "circle",
+     "cx": 0,
+     "cy": -126.4,
+     "r": 6.4,
+     "fill": "$sky"
+    },
+    {
+     "shape": "circle",
+     "cx": 16,
+     "cy": -126.4,
+     "r": 6.4,
+     "fill": "$sky"
+    },
+    {
+     "shape": "circle",
+     "cx": 0,
+     "cy": -143.4,
+     "r": 6.4,
+     "fill": "$sky"
+    },
+    {
+     "shape": "rect",
+     "x": -59.0,
+     "y": -13.0,
+     "w": 118,
+     "h": 13.0,
+     "r": 2.08,
+     "fill": "$frame"
+    }
+   ],
+   "std": "body",
+   "z": 0
+  }
+ ],
+ "units": 2,
+ "line": {
+  "colour": "$line",
+  "width": 3
+ },
+ "asset": {
+  "style": "rounded",
+  "id": "lattice_window",
+  "name": "lattice window",
+  "group": "objects",
+  "subgroup": "household",
+  "tags": [
+   "lattice window",
+   "jali",
+   "arched window",
+   "stone screen",
+   "temple",
+   "palace",
+   "mosque",
+   "fixture"
+  ],
+  "kind": "object",
+  "template": "object_rigid",
+  "size_cm": {
+   "h": 175,
+   "w": 115
+  },
+  "drawn": "front",
+  "main": "frame",
+  "tier": 2,
+  "aliases": [
+   "jali",
+   "stone lattice",
+   "pierced screen"
+  ]
+ },
+ "views": {
+  "front": {}
+ },
+ "description": "Rounded pointed arched window seen front-on: an orange sandstone frame and sill, a pierced cream stone screen (jali) with the blue sky behind its openings. Room fixture: a wall or side slot."
+}

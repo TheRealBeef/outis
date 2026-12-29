@@ -2,7 +2,7 @@ import uiModule from '../ui/widgets/ui.js?v=20261027b9';
 import presetsModule from '../chat/presets.js?v=20261027b9';
 import { documentModule } from '../ui/boot/lazyModules.js';
 import sessionModule from '../chat/sessions.js';
-import { _startFreshChat, _syncResearchIndicator } from './composerModes.js';
+import { _startFreshChat } from './composerModes.js';
 import { _createDirectChatFromPreferredModel } from './defaultChat.js';
 import { el } from './env.js';
 
@@ -27,8 +27,6 @@ export function wireNewChat({ _deactivateIncognito }) {
       );
       _deactivateIncognito();
       if (presetsModule && presetsModule.deactivateOverrides) presetsModule.deactivateOverrides({ save: true });
-      const _resChk = el('research-toggle');
-      if (_resChk && _resChk.checked) _syncResearchIndicator(false);
       if (preferModel && await _createDirectChatFromPreferredModel({ keepDocument: shouldCarryDocument })) {
         if (shouldCarryDocument) {
           try {

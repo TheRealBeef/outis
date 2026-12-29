@@ -1,0 +1,468 @@
+{
+ "name": "Hanging straps",
+ "kind": "object",
+ "colours": {
+  "rail": "#d9ae3e",
+  "strap": "#525d75",
+  "grip": "#e4e8ec",
+  "line": "#282d37"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "joint": [
+    0.0,
+    0.0
+   ],
+   "shapes": [
+    {
+     "shape": "rect",
+     "x": -131.71999999999997,
+     "y": -100,
+     "w": 6.4,
+     "h": 20,
+     "r": 1,
+     "fill": "$rail"
+    },
+    {
+     "shape": "rect",
+     "x": -136.51999999999998,
+     "y": -100,
+     "w": 16,
+     "h": 8,
+     "r": 0,
+     "fill": "$rail"
+    },
+    {
+     "shape": "rect",
+     "x": 125.31999999999998,
+     "y": -100,
+     "w": 6.4,
+     "h": 20,
+     "r": 1,
+     "fill": "$rail"
+    },
+    {
+     "shape": "rect",
+     "x": 120.51999999999998,
+     "y": -100,
+     "w": 16,
+     "h": 8,
+     "r": 0,
+     "fill": "$rail"
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -153.0,
+       -84.0
+      ],
+      [
+       153.0,
+       -84.0
+      ],
+      [
+       153.0,
+       -76.0
+      ],
+      [
+       -153.0,
+       -76.0
+      ]
+     ],
+     "fill": "$rail",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -151.0,
+       -80.6
+      ],
+      [
+       151.0,
+       -80.6
+      ],
+      [
+       151.0,
+       -76.39999999999999
+      ],
+      [
+       -151.0,
+       -76.39999999999999
+      ]
+     ],
+     "fill": "$rail.shade",
+     "smooth": false,
+     "stroke": "none"
+    }
+   ],
+   "std": "body",
+   "z": 1
+  },
+  {
+   "id": "strap_1",
+   "joint": [
+    -91.8,
+    -80
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -110.8,
+       -1
+      ],
+      [
+       -72.8,
+       -1
+      ],
+      [
+       -83.25,
+       -36
+      ],
+      [
+       -100.35,
+       -36
+      ]
+     ],
+     "fill": "$grip",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -103.375,
+       -6.5
+      ],
+      [
+       -80.225,
+       -6.5
+      ],
+      [
+       -87.633,
+       -30.5
+      ],
+      [
+       -95.967,
+       -30.5
+      ]
+     ],
+     "fill": "$strap.light",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -96.3,
+       -86.0
+      ],
+      [
+       -87.3,
+       -86.0
+      ],
+      [
+       -87.3,
+       -32.5
+      ],
+      [
+       -96.3,
+       -32.5
+      ]
+     ],
+     "fill": "$strap",
+     "smooth": false
+    }
+   ],
+   "parent": "body",
+   "z": 2
+  },
+  {
+   "id": "strap_2",
+   "joint": [
+    -30.6,
+    -80
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -49.6,
+       -1
+      ],
+      [
+       -11.600000000000001,
+       -1
+      ],
+      [
+       -22.05,
+       -36
+      ],
+      [
+       -39.150000000000006,
+       -36
+      ]
+     ],
+     "fill": "$grip",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -42.175,
+       -6.5
+      ],
+      [
+       -19.025000000000002,
+       -6.5
+      ],
+      [
+       -26.433,
+       -30.5
+      ],
+      [
+       -34.767,
+       -30.5
+      ]
+     ],
+     "fill": "$strap.light",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -35.1,
+       -86.0
+      ],
+      [
+       -26.1,
+       -86.0
+      ],
+      [
+       -26.1,
+       -32.5
+      ],
+      [
+       -35.1,
+       -32.5
+      ]
+     ],
+     "fill": "$strap",
+     "smooth": false
+    }
+   ],
+   "parent": "body",
+   "z": 2
+  },
+  {
+   "id": "strap_3",
+   "joint": [
+    30.6,
+    -80
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       11.600000000000001,
+       -1
+      ],
+      [
+       49.6,
+       -1
+      ],
+      [
+       39.150000000000006,
+       -36
+      ],
+      [
+       22.05,
+       -36
+      ]
+     ],
+     "fill": "$grip",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       19.025000000000002,
+       -6.5
+      ],
+      [
+       42.175,
+       -6.5
+      ],
+      [
+       34.767,
+       -30.5
+      ],
+      [
+       26.433,
+       -30.5
+      ]
+     ],
+     "fill": "$strap.light",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       26.1,
+       -86.0
+      ],
+      [
+       35.1,
+       -86.0
+      ],
+      [
+       35.1,
+       -32.5
+      ],
+      [
+       26.1,
+       -32.5
+      ]
+     ],
+     "fill": "$strap",
+     "smooth": false
+    }
+   ],
+   "parent": "body",
+   "z": 2
+  },
+  {
+   "id": "strap_4",
+   "joint": [
+    91.8,
+    -80
+   ],
+   "shapes": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       72.8,
+       -1
+      ],
+      [
+       110.8,
+       -1
+      ],
+      [
+       100.35,
+       -36
+      ],
+      [
+       83.25,
+       -36
+      ]
+     ],
+     "fill": "$grip",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       80.225,
+       -6.5
+      ],
+      [
+       103.375,
+       -6.5
+      ],
+      [
+       95.967,
+       -30.5
+      ],
+      [
+       87.633,
+       -30.5
+      ]
+     ],
+     "fill": "$strap.light",
+     "smooth": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       87.3,
+       -86.0
+      ],
+      [
+       96.3,
+       -86.0
+      ],
+      [
+       96.3,
+       -32.5
+      ],
+      [
+       87.3,
+       -32.5
+      ]
+     ],
+     "fill": "$strap",
+     "smooth": false
+    }
+   ],
+   "parent": "body",
+   "z": 2
+  }
+ ],
+ "units": 2,
+ "line": {
+  "colour": "$line",
+  "width": 2
+ },
+ "asset": {
+  "style": "professional",
+  "id": "hanging_straps",
+  "name": "hanging straps",
+  "group": "objects",
+  "subgroup": "transport-ground",
+  "tags": [
+   "hanging straps",
+   "strap handles",
+   "grab handles",
+   "ceiling rail",
+   "bus",
+   "train",
+   "metro",
+   "fixture"
+  ],
+  "kind": "object",
+  "template": "object_rigid",
+  "size_cm": {
+   "h": 36,
+   "w": 110,
+   "d": 8
+  },
+  "drawn": "front",
+  "main": "rail",
+  "tier": 2,
+  "aliases": [
+   "strap hangers",
+   "grab straps",
+   "ceiling handles"
+  ],
+  "shadow": "none"
+ },
+ "views": {
+  "front": {}
+ },
+ "description": "Professional yellow ceiling rail with four dark straps and pale grips for standing passengers. Room fixture: the ceiling slot."
+}

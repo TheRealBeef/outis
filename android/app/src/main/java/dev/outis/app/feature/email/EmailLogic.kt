@@ -299,7 +299,7 @@ object ImagePolicy {
 sealed interface EmailTarget {
     data class MessageRef(val ref: String) : EmailTarget
     data class Location(val accountId: String?, val folder: String, val uid: String) : EmailTarget
-    /** `oauth/<status>`: the Google sign-in came back (src/mail/routes.py `_app_return_page`); status `ok` or an error code. */
+    /** `oauth/<status>`: the Google sign-in came back (src/mail/routes/ `_app_return_page`); status `ok` or an error code. */
     data class OAuthDone(val status: String) : EmailTarget {
         val ok: Boolean get() = status == "ok"
         /** The web's toast wording (static/js/settings/oauthReturn.js:28-29). */
@@ -400,7 +400,7 @@ object EmailTags {
     fun label(tag: String): String = labels[tag] ?: tag.replace('-', ' ').replaceFirstChar { it.uppercase() }
 }
 
-/** The list filters: GET /api/app/spec `email.filters` (server src/mail/routes.py filter handling). */
+/** The list filters: GET /api/app/spec `email.filters` (server src/mail/routes/ filter handling). */
 val EMAIL_FILTERS: List<Pair<String, String>> get() = dev.outis.app.core.network.AppSpecs.current.emailFilters
 
 /** Email automations shown under Rules: event rules plus the email built-ins (manual Email.md "Rules"). */
@@ -478,7 +478,7 @@ fun senderInitial(name: String, address: String): String =
     (name.trim().ifBlank { address.trim() }).firstOrNull { it.isLetterOrDigit() }?.uppercaseChar()?.toString() ?: "?"
 
 /**
- * Auto Reply (mail/settingsPage.js): the config keys of `GET /api/email/config` (src/mail/routes.py:7081-7090),
+ * Auto Reply (mail/settingsPage.js): the config keys of `GET /api/email/config` (src/mail/routes/),
  * "active now" as `_isAutoReplyActiveForCurrentAccount` (settingsPage.js:229-239) and the away-period task
  * (`_autoReplyCalendarPayload`, settingsPage.js:160-171).
  */

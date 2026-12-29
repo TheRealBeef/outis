@@ -7,6 +7,7 @@ from fastapi import APIRouter, Depends, HTTPException, Request
 
 from src.lookout import core as lookout
 from src.vault import history as vault_history
+from core import private_chats
 from core.deps import effective_user, require_user
 from core.request_body import json_object
 
@@ -371,6 +372,8 @@ def setup_lookout_routes(session_manager, memory_manager=None, skills_manager=No
             origin = str(area)
         else:
             raise HTTPException(400, "Unknown source")
+        if private_chats.has(target.id):
+            raise HTTPException(400, lookout.OFF_INCOGNITO)
         note = lookout.send_to_chat(target.id, text, untrusted=untrusted, kind=ckind, origin=origin,
                                     summary=summary, source={"kind": kind, "id": sid},
                                     where="" if kind == "chat" else str(card.get("area") or ""))
@@ -438,7 +441,7 @@ def setup_lookout_routes(session_manager, memory_manager=None, skills_manager=No
         sess = _session(request, session_id)
         data = await json_object(request, required=False)
         if data.get("incognito"):
-            raise HTTPException(400, "Lookout is off in incognito chats")
+            raise HTTPException(400, "Lookout is off in Nobody chats")
         out = await lookout.ask(sess, _owner(request, sess), str(data.get("question") or ""),
                                 asker="user", memory_manager=memory_manager,
                                 skills_manager=skills_manager, preset_manager=preset_manager)

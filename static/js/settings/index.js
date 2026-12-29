@@ -48,6 +48,10 @@ import { ApiError, detailText, apiJson } from '../ui/boot/http.js';
 import { copyText } from '../ui/widgets/clipboard.js';
 import Storage from '../ui/boot/storage.js';
 
+const MCP_USES = [['needed', 'When needed'], ['always', 'In every chat'], ['user', 'Only when I connect it']];
+const MCP_USE_HINT = 'When needed: the agent sees one line about the server and connects it when a task needs it. In every chat: its tools are listed from the start. Only when I connect it: you connect it in the chat (Connections in the tools menu).';
+const mcpUseOptions = (now = 'needed') => MCP_USES.map(([v, t]) => `<option value="${v}"${v === now ? ' selected' : ''}>${t}</option>`).join('');
+
 registerContextMenu('#unified-integrations-list .intg-card',
   el => [{ label: 'Edit', action: () => el.click() }, ...itemsFromButtons(el)], { order: true });
 
@@ -987,7 +991,7 @@ async function initUnifiedIntegrations() {
   const _emailChecksStarted = new Set();
   function _emailCheckDot(check) {
     const base = 'width:8px;height:8px;border-radius:50%;flex-shrink:0;';
-    if (!check) return `<span class="intg-email-check" style="${base}border:1.5px solid var(--fg);opacity:0.45;box-sizing:border-box;" title="Not checked yet"></span>`;
+    if (!check) return `<span class="intg-email-check" style="${base}border:1.5px solid var(--fg);opacity:max(0.45, var(--dim-min));box-sizing:border-box;" title="Not checked yet"></span>`;
     const when = check.at ? fmtTime(check.at) : '';
     if (check.ok) return `<span class="intg-email-check" style="${base}background:var(--color-success);" title="${esc(`Connected (checked ${when})`)}"></span>`;
     return `<span class="intg-email-check" style="${base}background:var(--red);" title="${esc(`Not connected: ${check.error || 'connection failed'} (checked ${when})`)}"></span>`;
@@ -999,16 +1003,16 @@ async function initUnifiedIntegrations() {
       ? _emailCheckDot(item.data?.last_check)
       : item.enabled
       ? '<span style="width:8px;height:8px;border-radius:50%;background:var(--color-success);flex-shrink:0;--notif-glow:var(--color-success);animation:notif-dot-pulse 2s ease-in-out infinite;" title="Active"></span>'
-      : '<span style="width:8px;height:8px;border-radius:50%;background:var(--fg);opacity:0.3;flex-shrink:0" title="Disabled"></span>';
+      : '<span style="width:8px;height:8px;border-radius:50%;background:var(--fg);opacity:max(0.3, var(--dim-min));flex-shrink:0" title="Disabled"></span>';
     return `<div class="intg-card" data-intg-id="${item.id}" data-intg-type="${item.type}" style="display:flex;align-items:center;gap:10px;padding:8px 10px;border:1px solid var(--border);border-radius:8px;background:color-mix(in srgb, var(--fg) 3%, transparent);margin-bottom:6px;cursor:pointer;transition:all 0.15s;" title="Click to edit">
       <span style="color:var(--accent);flex-shrink:0">${t.icon}</span>
       <div style="flex:1;min-width:0">
         <div style="font-size:var(--text-sm);font-weight:600;display:flex;align-items:center;gap:6px">${item.name} <span style="font-size:calc(9px * var(--font-scale));text-transform:uppercase;letter-spacing:0.5px;padding:1px 5px;border:1px solid color-mix(in srgb, var(--accent) 50%, transparent);border-radius:3px;color:var(--accent);background:color-mix(in srgb, var(--accent) 12%, transparent);">${t.label}</span></div>
-        <div style="font-size:var(--text-xs);opacity:0.5;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${item.detail || ''}</div>
+        <div style="font-size:var(--text-xs);opacity:max(0.5, var(--dim-min));overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${item.detail || ''}</div>
         ${item.warn ? `<div class="intg-card-warn" style="font-size:var(--text-xs);color:var(--red);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(item.warn)}</div>` : ''}
       </div>
       ${statusDot}
-      <button class="admin-btn-sm intg-del-btn" data-intg-id="${esc(item.id)}" data-intg-type="${esc(item.type)}" data-intg-name="${esc(item.name)}" title="Remove" style="background:none;border:none;padding:4px;cursor:pointer;color:var(--red);opacity:0.55;display:inline-flex;align-items:center;justify-content:center;">
+      <button class="admin-btn-sm intg-del-btn" data-intg-id="${esc(item.id)}" data-intg-type="${esc(item.type)}" data-intg-name="${esc(item.name)}" title="Remove" style="background:none;border:none;padding:4px;cursor:pointer;color:var(--red);opacity:max(0.55, var(--dim-min));display:inline-flex;align-items:center;justify-content:center;">
         ${svgIcon('trash-2', { size: 13 })}
       </button>
     </div>`;
@@ -1138,7 +1142,7 @@ async function initUnifiedIntegrations() {
               <button type="button" id="uf-api-preset-trigger" class="settings-select" style="display:flex;align-items:center;gap:10px;cursor:pointer;text-align:left;width:100%;padding-right:24px;position:relative;">
                 <span class="ufapi-icon" style="display:inline-flex;align-items:center;">${_apiCustomIco}</span>
                 <span class="ufapi-label" style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Custom (no preset)</span>
-                <span aria-hidden="true" style="position:absolute;right:8px;top:50%;transform:translateY(-50%);opacity:0.5;font-size:calc(10px * var(--font-scale));pointer-events:none;">▾</span>
+                <span aria-hidden="true" style="position:absolute;right:8px;top:50%;transform:translateY(-50%);opacity:max(0.5, var(--dim-min));font-size:calc(10px * var(--font-scale));pointer-events:none;">▾</span>
               </button>
               <div id="uf-api-preset-menu" style="display:none;position:absolute;top:calc(100% + 2px);left:0;right:0;z-index:1000;background:var(--panel);border:1px solid var(--border);border-radius:6px;max-height:340px;overflow-y:auto;box-shadow:0 6px 18px rgba(0,0,0,0.25);">${_apiRows}</div>
             </div>
@@ -1419,7 +1423,7 @@ async function initUnifiedIntegrations() {
               <button type="button" id="uf-email-provider-trigger" class="settings-select" style="display:flex;align-items:center;gap:8px;cursor:pointer;text-align:left;width:100%;padding-right:24px;position:relative;">
                 <span class="ufp-icon" style="display:inline-flex;align-items:center;">${PROV_LOGO['']}</span>
                 <span class="ufp-label" style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Custom…</span>
-                <span aria-hidden="true" style="position:absolute;right:8px;top:50%;transform:translateY(-50%);opacity:0.5;font-size:calc(10px * var(--font-scale));pointer-events:none;">▾</span>
+                <span aria-hidden="true" style="position:absolute;right:8px;top:50%;transform:translateY(-50%);opacity:max(0.5, var(--dim-min));font-size:calc(10px * var(--font-scale));pointer-events:none;">▾</span>
               </button>
               <div id="uf-email-provider-menu" style="display:none;position:absolute;top:calc(100% + 2px);left:0;right:0;z-index:1000;background:var(--panel);border:1px solid var(--border);border-radius:6px;max-height:280px;overflow-y:auto;box-shadow:0 6px 18px rgba(0,0,0,0.25);">${_provOptionRows}</div>
             </div>
@@ -1430,23 +1434,23 @@ async function initUnifiedIntegrations() {
           <div class="settings-row"><label class="settings-label">Display Name${_hint('Your name as it appears in the From: field of emails you send, e.g. Jane Smith. Auto-filled from Google during OAuth.')}</label><input id="uf-display-name" class="settings-input" placeholder="Your Name"></div>
           <div id="uf-oauth-section" style="display:none;margin:8px 0;padding:10px;border:1px solid var(--border);border-radius:6px;background:color-mix(in srgb,var(--accent) 6%,transparent)">
             <div style="font-size:var(--text-xs);font-weight:600;margin-bottom:6px">Google OAuth2 — required for Workspace / .edu accounts</div>
-            <div id="uf-oauth-status" style="font-size:var(--text-xs);opacity:0.7;margin-bottom:6px">${existing && existing.oauth_provider === 'google' ? `${svgIcon(CONCEPT.done, { size: 11, attrs: 'style="vertical-align:-1px"' })} Connected via Google OAuth` : 'Not connected — click below to authorize'}</div>
+            <div id="uf-oauth-status" style="font-size:var(--text-xs);opacity:max(0.7, var(--dim-min));margin-bottom:6px">${existing && existing.oauth_provider === 'google' ? `${svgIcon(CONCEPT.done, { size: 11, attrs: 'style="vertical-align:-1px"' })} Connected via Google OAuth` : 'Not connected — click below to authorize'}</div>
             <button type="button" id="uf-oauth-btn" class="admin-btn-add" style="font-size:var(--text-xs)">${existing && existing.oauth_provider === 'google' ? 'Reconnect with Google' : 'Connect with Google'}</button>
           </div>
-          <div style="font-size:var(--text-xs);font-weight:600;opacity:0.6;margin:4px 0 2px;display:flex;align-items:center;gap:5px;">${svgIcon('inbox', { size: 12, attrs: 'style="color:var(--accent);flex-shrink:0;"' })}IMAP (Receiving)</div>
+          <div style="font-size:var(--text-xs);font-weight:600;opacity:max(0.6, var(--dim-min));margin:4px 0 2px;display:flex;align-items:center;gap:5px;">${svgIcon('inbox', { size: 12, attrs: 'style="color:var(--accent);flex-shrink:0;"' })}IMAP (Receiving)</div>
           <div class="settings-row"><label class="settings-label">Host${_hint('Your IMAP server, e.g. imap.gmail.com, imap.migadu.com, a LAN host, or a Tailscale IP for Dovecot.')}</label><input id="uf-imap-host" class="settings-input" placeholder="imap.example.com"></div>
           <div class="settings-row"><label class="settings-label">Port${_hint('993 for IMAPS (most providers), 143 for plain or STARTTLS. Local servers often use a custom port like 31143.')}</label><input id="uf-imap-port" class="settings-input" type="number" placeholder="993" style="max-width:100px"></div>
           <div class="settings-row"><label class="settings-label">Username${_hint('Yes — your full email address goes here too (e.g. you@gmail.com). Same as the Email field above for almost every provider.')}</label><input id="uf-imap-user" class="settings-input" placeholder="you@example.com"></div>
           <div class="uf-password-section"><div class="settings-row"><label class="settings-label">Password${_hint('For Gmail, iCloud, and Yahoo: paste your App Password (NOT your normal account password). For Migadu and Fastmail, your mailbox password usually works. Outlook / Office 365 generally requires OAuth and will not work with this password form.')}</label><input id="uf-imap-pass" class="settings-input" type="password" placeholder="${placeholderPass}"></div></div>
           <div class="settings-row"><label class="settings-label">STARTTLS${_hint('Turn ON for port 143/587 to upgrade plain to TLS. Turn OFF for port 993 (IMAPS — already encrypted) or a local server with no TLS configured.')}</label><label class="admin-switch" style="margin-left:0"><input type="checkbox" id="uf-imap-starttls"><span class="admin-slider"></span></label></div>
-          <div style="font-size:var(--text-xs);font-weight:600;opacity:0.6;margin:8px 0 2px;display:flex;align-items:center;gap:5px;">${svgIcon('send', { size: 12, attrs: 'style="color:var(--accent);flex-shrink:0;"' })}SMTP (Sending) <span style="font-weight:normal;opacity:0.7">— optional, leave blank for read-only</span></div>
+          <div style="font-size:var(--text-xs);font-weight:600;opacity:max(0.6, var(--dim-min));margin:8px 0 2px;display:flex;align-items:center;gap:5px;">${svgIcon('send', { size: 12, attrs: 'style="color:var(--accent);flex-shrink:0;"' })}SMTP (Sending) <span style="font-weight:normal;opacity:max(0.7, var(--dim-min))">— optional, leave blank for read-only</span></div>
           <div class="settings-row"><label class="settings-label">Host${_hint('Your outgoing-mail server, e.g. smtp.gmail.com. Leave blank to make this account read-only.')}</label><input id="uf-smtp-host" class="settings-input" placeholder="smtp.example.com"></div>
           <div class="settings-row"><label class="settings-label">Port${_hint('465 for SSL/SMTPS, 587 for STARTTLS. 25 is usually blocked by ISPs.')}</label><input id="uf-smtp-port" class="settings-input" type="number" placeholder="465" style="max-width:100px"></div>
           <div class="settings-row"><label class="settings-label">Security${_hint('SSL for port 465, STARTTLS for port 587, or None for local SMTP bridges such as Proton Mail Bridge.')}</label><select id="uf-smtp-security" class="settings-select"><option value="ssl">SSL</option><option value="starttls">STARTTLS</option><option value="none">None</option></select></div>
           <div class="settings-row"><label class="settings-label">Same as IMAP${_hint('Use the IMAP username and password for SMTP too (right for almost every provider). Turn off to enter separate SMTP credentials.')}</label><label class="admin-switch" style="margin-left:0"><input type="checkbox" id="uf-smtp-same" checked><span class="admin-slider"></span></label></div>
           <div class="settings-row uf-smtp-creds"><label class="settings-label">Username${_hint('Usually the same as your IMAP username (your email address).')}</label><input id="uf-smtp-user" class="settings-input"></div>
           <div class="settings-row uf-smtp-creds"><label class="settings-label">Password${_hint('Your SMTP password — often the same as your IMAP password. Outlook / Office 365 generally requires OAuth and will not work with this password form.')}</label><input id="uf-smtp-pass" class="settings-input" type="password" placeholder="${placeholderPass}"></div>
-          <div class="settings-row" style="margin-top:4px"><label class="settings-label">Default${_hint('Use this account whenever no specific account is chosen.')}</label><label class="admin-switch" style="margin-left:0"><input type="checkbox" id="uf-email-default"><span class="admin-slider"></span></label><span style="font-size:calc(10px * var(--font-scale));opacity:0.5;margin-left:6px">Used when nothing else is selected</span></div>
+          <div class="settings-row" style="margin-top:4px"><label class="settings-label">Default${_hint('Use this account whenever no specific account is chosen.')}</label><label class="admin-switch" style="margin-left:0"><input type="checkbox" id="uf-email-default"><span class="admin-slider"></span></label><span style="font-size:calc(10px * var(--font-scale));opacity:max(0.5, var(--dim-min));margin-left:6px">Used when nothing else is selected</span></div>
           <div class="settings-row" style="margin-top:10px;align-items:center;justify-content:flex-end;gap:6px;">
             <span id="uf-email-msg" style="font-size:var(--text-xs);flex:1;margin-right:8px"></span>
             <button class="admin-btn-add" id="uf-email-test" style="display:inline-flex;align-items:center;gap:5px;background:transparent;color:var(--accent);border-color:color-mix(in srgb, var(--accent) 45%, var(--border));">
@@ -1510,7 +1514,7 @@ async function initUnifiedIntegrations() {
             ${svgIcon('external-link', { size: 10 })}
             ${esc(n.linkLabel || 'Generate App Password')}
           </a>
-          <button type="button" class="admin-btn-sm uf-prov-copy" data-url="${esc(n.url)}" style="opacity:0.7;display:inline-flex;align-items:center;gap:5px;">
+          <button type="button" class="admin-btn-sm uf-prov-copy" data-url="${esc(n.url)}" style="opacity:max(0.7, var(--dim-min));display:inline-flex;align-items:center;gap:5px;">
             ${svgIcon('copy', { size: 10 })}
             Copy link
           </button>
@@ -1867,13 +1871,13 @@ async function initUnifiedIntegrations() {
       if (msg) msg.textContent = 'Authorization timed out. Reconnect from the server list to retry.';
     }
     if (editId && editId !== 'new') {
-      formEl.innerHTML = '<div class="admin-card" style="margin-top:8px"><span style="opacity:0.5;font-size:var(--text-xs)">Loading...</span></div>';
+      formEl.innerHTML = '<div class="admin-card" style="margin-top:8px"><span style="opacity:max(0.5, var(--dim-min));font-size:var(--text-xs)">Loading...</span></div>';
       try {
         const res = await fetch('/api/mcp/servers', { credentials: 'same-origin' });
         const servers = await res.json();
         const srv = servers.find(s => (s.id || s.name) === editId);
         if (!srv) { formEl.innerHTML = '<div class="admin-card" style="margin-top:8px">Server not found</div>'; return; }
-        const statusColor = srv.needs_oauth ? '#e5a33a' : srv.status === 'connected' ? 'var(--green)' : srv.status === 'error' ? 'var(--red)' : 'var(--fg)';
+        const statusColor = srv.needs_oauth ? 'color-mix(in srgb, #000 var(--label-shade), #e5a33a)' : srv.status === 'connected' ? 'var(--green)' : srv.status === 'error' ? 'var(--red)' : 'var(--fg)';
         const toolInfo = srv.status === 'connected' ? `${srv.enabled_tool_count}/${srv.tool_count} tools` : '';
         const statusText = srv.needs_oauth ? 'Needs authorization' : srv.status === 'connected' ? `Connected (${toolInfo})` : srv.status === 'error' ? `Error: ${esc(srv.error || 'unknown')}` : 'Disconnected';
         const _isAuth = (n) => n.toLowerCase() === 'authorization';
@@ -1884,7 +1888,7 @@ async function initUnifiedIntegrations() {
             <h2 style="font-size:var(--text-md)">${esc(srv.name)}</h2>
             <div style="display:flex;align-items:center;gap:6px;margin-bottom:8px">
               <span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:${statusColor}"></span>
-              <span style="font-size:var(--text-xs);opacity:0.7">${statusText}</span>
+              <span style="font-size:var(--text-xs);opacity:max(0.7, var(--dim-min))">${statusText}</span>
             </div>
             <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:8px;justify-content:flex-end;">
               <span id="uf-mcp-msg" style="font-size:var(--text-xs);flex:1;margin-right:8px"></span>
@@ -1907,6 +1911,10 @@ async function initUnifiedIntegrations() {
             <div class="settings-row" style="margin-bottom:8px;justify-content:flex-end;">
               <button class="admin-btn-add" id="uf-mcp-headers-save" style="background:transparent;color:var(--accent);border-color:color-mix(in srgb, var(--accent) 45%, var(--border));font-weight:600;">Save and connect</button>
             </div>` : ''}
+            <div class="settings-row" style="margin-bottom:8px;align-items:center;gap:6px;">
+              <label class="settings-label" for="uf-mcp-use">In chats</label>
+              <select id="uf-mcp-use" class="settings-input" title="${esc(MCP_USE_HINT)}" style="flex:1">${mcpUseOptions(srv.chat_use)}</select>
+            </div>
             <div id="uf-mcp-tools-panel"></div>
           </div>`;
         const _saveConnection = async (dropToken) => {
@@ -1944,6 +1952,17 @@ async function initUnifiedIntegrations() {
           await renderList();
           showMcpForm(editId);
         });
+        el('uf-mcp-use').addEventListener('change', async (e) => {
+          const fd = new FormData(); fd.append('chat_use', e.target.value);
+          try {
+            _succeeded(await apiJson(`/api/mcp/servers/${srv.id}`, { method: 'PATCH', form: fd }));
+            srv.chat_use = e.target.value;
+            el('uf-mcp-msg').textContent = 'Saved';
+          } catch (err) {
+            e.target.value = srv.chat_use;
+            uiModule.showError(_failNote('Could not save the choice.', err));
+          }
+        });
         el('uf-mcp-cancel').addEventListener('click', () => { formEl.style.display = 'none'; });
         if (srv.status === 'connected' && srv.tool_count > 0) {
           const panel = el('uf-mcp-tools-panel');
@@ -1952,7 +1971,7 @@ async function initUnifiedIntegrations() {
             const tools = await tr.json();
             if (tools.length) {
               const disabled = new Set(tools.filter(t => t.is_disabled).map(t => t.name));
-              panel.innerHTML = `<div class="mcp-tools-header"><span>Tools</span><span style="display:flex;gap:8px;align-items:center"><span class="mcp-tools-count">${tools.length - disabled.size}/${tools.length} enabled</span><a href="#" id="uf-mcp-all">All</a> <a href="#" id="uf-mcp-none">None</a></span></div><div class="mcp-tools-list">${tools.map(t => `<label title="${esc(t.description)}"><input type="checkbox" data-mcp-tool-name="${esc(t.name)}" ${!t.is_disabled ? 'checked' : ''}><span><strong>${esc(t.name)}</strong> <span style="opacity:0.5">— ${esc((t.description||'').slice(0,80))}</span></span>${_mcpPolicySelect(t)}</label>`).join('')}</div>`;
+              panel.innerHTML = `<div class="mcp-tools-header"><span>Tools</span><span style="display:flex;gap:8px;align-items:center"><span class="mcp-tools-count">${tools.length - disabled.size}/${tools.length} enabled</span><a href="#" id="uf-mcp-all">All</a> <a href="#" id="uf-mcp-none">None</a></span></div><div class="mcp-tools-list">${tools.map(t => `<label title="${esc(t.description)}"><input type="checkbox" data-mcp-tool-name="${esc(t.name)}" ${!t.is_disabled ? 'checked' : ''}><span><strong>${esc(t.name)}</strong> <span style="opacity:max(0.5, var(--dim-min))">— ${esc((t.description||'').slice(0,80))}</span></span>${_mcpPolicySelect(t)}</label>`).join('')}</div>`;
               const saveFn = async () => {
                 const dis = [];
                 panel.querySelectorAll('input[type=checkbox]').forEach(cb => { if (!cb.checked) dis.push(cb.dataset.mcpToolName); });
@@ -2000,6 +2019,7 @@ async function initUnifiedIntegrations() {
               <div class="settings-row"><label class="settings-label" for="uf-mcp-token" title="Sent as Authorization: Bearer. Stored encrypted; never shown again.">Token</label><input id="uf-mcp-token" class="settings-input" type="password" autocomplete="off" placeholder="Paste the token (if the server needs one)"></div>
               <details><summary style="font-size:var(--text-xs);cursor:pointer">Other headers</summary><textarea id="uf-mcp-headers" class="settings-input" rows="2" autocomplete="off" spellcheck="false" placeholder="X-Header: value (one per line)" style="width:100%;margin-top:6px"></textarea></details>
             </div>
+            <div class="settings-row"><label class="settings-label" for="uf-mcp-use">In chats</label><select id="uf-mcp-use" class="settings-input" title="${esc(MCP_USE_HINT)}">${mcpUseOptions()}</select></div>
             <div class="settings-row" style="margin-top:10px;align-items:center;justify-content:flex-end;gap:6px;">
               <span id="uf-mcp-msg" style="font-size:var(--text-xs);flex:1;margin-right:8px"></span>
               <button class="admin-btn-add" id="uf-mcp-save" style="background:transparent;color:var(--accent);border-color:color-mix(in srgb, var(--accent) 45%, var(--border));font-weight:600;">Save</button>
@@ -2037,6 +2057,7 @@ async function initUnifiedIntegrations() {
           const { headers } = parseHeaderLines(el('uf-mcp-headers').value);
           if (Object.keys(headers).length) fd.append('headers', JSON.stringify(headers));
         }
+        fd.append('chat_use', el('uf-mcp-use').value);
         const saveBtn = el('uf-mcp-save'), cancelBtn = el('uf-mcp-cancel');
         const _origLabel = saveBtn.textContent;
         _setBtnLoading(saveBtn, true, 'Saving…'); if (cancelBtn) cancelBtn.disabled = true;

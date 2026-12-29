@@ -96,6 +96,11 @@ def setup_autonomy_routes() -> APIRouter:
         run_id = agent_runs.get_run_id(sid)
         return {"goal": goal, "run": int(bool(run_id and agent_runs.stop(sid, run_id)))}
 
+    @router.post("/chat/{sid}/goal/pause")
+    async def chat_goal_pause(request: Request, sid: str):
+        owner = _chat(request, sid)
+        return _raise(await asyncio.to_thread(autonomy.pause_goal, sid, owner))
+
     @router.post("/chat/{sid}/plan_continue")
     async def chat_plan_continue(request: Request, sid: str):
         owner = _chat(request, sid)
@@ -106,6 +111,20 @@ def setup_autonomy_routes() -> APIRouter:
         _owner_, row = _helper(request, hid)
         _verify(request, row)
         return row
+
+    @router.get("/helpers/{hid}/steps")
+    async def helper_steps(request: Request, hid: str, before: int):
+        """Older transcript steps, a page at a time (oldest first; none left = empty)."""
+        _owner_, row = _helper(request, hid)
+        _verify(request, row)
+        return {"steps": await asyncio.to_thread(subagents.older_steps, hid, before)}
+
+    @router.post("/helpers/{hid}/continue")
+    async def helper_continue(request: Request, hid: str, body: Optional[dict] = None):
+        owner, row = _helper(request, hid)
+        _verify(request, row)
+        return _raise(await asyncio.to_thread(subagents.go_on, hid, owner=owner if owner else None, by="user",
+                                              message=str((body or {}).get("text") or "")))
 
     @router.post("/helpers/{hid}/stop")
     async def helper_stop(request: Request, hid: str):
@@ -123,8 +142,8 @@ def setup_autonomy_routes() -> APIRouter:
     async def helper_steer(request: Request, hid: str, body: Optional[dict] = None):
         owner, row = _helper(request, hid)
         _verify(request, row)
-        return _raise(subagents.steer(hid, str((body or {}).get("text") or ""),
-                                         owner=owner if owner else None, by="user"))
+        return _raise(await asyncio.to_thread(subagents.steer, hid, str((body or {}).get("text") or ""),
+                                              owner=owner if owner else None, by="user"))
 
     @router.post("/helpers/{hid}/approval")
     async def helper_approval(request: Request, hid: str, body: Optional[dict] = None):

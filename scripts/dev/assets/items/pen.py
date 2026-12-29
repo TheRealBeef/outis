@@ -313,9 +313,10 @@ def build(style: str) -> Rig:
     meta = dict(META)
     meta["size_cm"] = {"h": round(h * k, 1), "w": round(w * k, 1), "d": round(2 * R * k * 1.2, 1)}
     r.asset(style=style, **meta)
+    r.wear("hand_r", "centre", spot=F((P["c1"] + P["g1"]) / 2 * L, 0))
     look = {"rounded": "chunky soft", "simple": "crisp cut-card", "professional": "slim clean real-ratio"}[style]
     r.data["description"] = (f"{style.capitalize()} click ballpoint pen, side view, leaning on its point: {look} "
-                             "blue barrel with a darker grip, silver point, clip and push button.")
+                             "blue barrel with a darker grip, silver point, clip and push button. " + r.wear_text())
     return r
 
 

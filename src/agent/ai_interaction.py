@@ -749,12 +749,12 @@ async def _ui_control(content: str, session_id: Optional[str] = None, owner: Opt
             "search": "web",
             "websearch": "web",
             "web_search": "web",
-            "deepresearch": "research",
-            "deep_research": "research",
-            "private": "incognito",
         }
         toggle_name = _toggle_aliases.get(toggle_name, toggle_name)
-        valid_toggles = {"web", "bash", "research", "incognito"}
+        if toggle_name in ("incognito", "private", "nobody"):
+            return {"error": "A chat can't be made private from inside: the user opens a new private chat with the "
+                             "Nobody button on the start page."}
+        valid_toggles = {"web", "bash"}
         if toggle_name not in valid_toggles:
             return {"error": f"Unknown toggle '{toggle_name}'. Valid: {', '.join(sorted(valid_toggles))}"}
         return {
@@ -1056,7 +1056,7 @@ async def _ui_control(content: str, session_id: Optional[str] = None, owner: Opt
         return {
             "results": (
                 "Toggle states are managed client-side in localStorage. "
-                "Available toggles: web, bash, research, incognito. "
+                "Available toggles: web, bash. "
                 "Use 'toggle <name> <on|off>' to change them."
             )
         }

@@ -531,7 +531,7 @@ class EmailViewModel(private val outis: OutisApi, appContext: Context) : ViewMod
 
     // ── per-account preferences ─────────────────────────────────────
 
-    /** Email Preferences > Show Inline Images off is `email_view_inline_images` false (src/mail/routes.py:7090). */
+    /** Email Preferences > Show Inline Images off is `email_view_inline_images` false (src/mail/routes/). */
     fun inlineImagesShown(accountId: String?): Boolean =
         configs[accountId.orEmpty()]?.get("email_view_inline_images")?.let { it != "false" } ?: true
 

@@ -1363,8 +1363,52 @@
      ]
     }
    }
+  },
+  {
+   "id": "glow",
+   "joint": [
+    -6.664999999999992,
+    -64.03999999999999
+   ],
+   "shapes": [],
+   "parent": "body",
+   "z": 3,
+   "swaps": {
+    "on": {
+     "shapes": [
+      {
+       "shape": "circle",
+       "cx": -6.664999999999992,
+       "cy": -64.03999999999999,
+       "r": 11.22,
+       "fill": "#e0453a",
+       "opacity": 0.12,
+       "stroke": "none"
+      },
+      {
+       "shape": "circle",
+       "cx": -6.664999999999992,
+       "cy": -64.03999999999999,
+       "r": 9.24,
+       "fill": "#e0453a",
+       "opacity": 0.18,
+       "stroke": "none"
+      },
+      {
+       "shape": "circle",
+       "cx": -6.664999999999992,
+       "cy": -64.03999999999999,
+       "r": 7.59,
+       "fill": "#e0453a",
+       "opacity": 0.26,
+       "stroke": "none"
+      }
+     ]
+    }
+   }
   }
  ],
+ "units": 2,
  "line": {
   "colour": "$line",
   "width": 2
@@ -1421,9 +1465,11 @@
   "on": {
    "led": {
     "swap": "on"
+   },
+   "glow": {
+    "swap": "on"
    }
   }
  },
- "description": "Professional clean real-ratio handheld microphone leaning 40 degrees, ball up and right: a charcoal tapered handle with a switch plate, a silver collar ring and a silver ball grille with a darker mesh; states off (dark light) and on (red on-air light). Holdable: attach {\"to\": \"<person>\"} puts it in the hand (asset.wear: its drawing-less grip part on the hand_r centre, fit held (its real size against the holder's); attach keys given override it: part hand_l, fit, behind ...); front view on a front-facing person. Standalone it keeps its own drawing.",
- "units": 2
+ "description": "Professional clean real-ratio handheld microphone leaning 40 degrees, ball up and right: a charcoal tapered handle with a switch plate, a silver collar ring and a silver ball grille with a darker mesh; states off (dark light) and on (red on-air light). Holdable: attach {\"to\": \"<person>\"} puts it in the hand (asset.wear: its drawing-less grip part on the hand_r centre, fit held (its real size against the holder's); attach keys given override it: part hand_l, fit, behind ...); front view on a front-facing person. Standalone it keeps its own drawing."
 }

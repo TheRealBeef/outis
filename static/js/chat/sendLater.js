@@ -46,14 +46,13 @@ function _route() {
   };
 }
 
-function _requestFields(sid) {
-  let planState = 'auto';
-  try { planState = window.__outisPlanStateForChat ? window.__outisPlanStateForChat(_sid() || sid) : 'auto'; } catch (_) {}
+function _requestFields() {
+  const type = window.chatType?.get?.() || 'auto';
   const toggles = Storage.loadToggleState ? Storage.loadToggleState() : {};
   const web = !!_el('web-toggle')?.checked && !_el('web-toggle-btn')?.classList.contains('tool-off');
   const req = {
-    plan_state: planState || 'auto',
-    mode: (toggles.mode || 'chat') === 'agent' || (planState && planState !== 'auto') ? 'agent' : 'chat',
+    plan_state: type,
+    mode: (toggles.mode || 'chat') === 'agent' || ['plan', 'goal'].includes(type) ? 'agent' : 'chat',
     allow_web_search: web ? 'true' : 'false',
     allow_bash: _el('bash-toggle')?.checked ? 'true' : 'false',
   };
@@ -79,6 +78,7 @@ async function _newChat(message) {
   if (route.endpoint_id) fd.append('endpoint_id', route.endpoint_id);
   const data = await apiJson('/api/session', { form: fd, fallback: 'The new chat could not be made.' });
   if (!data.id) throw new Error(detailText(data, 'The new chat could not be made.'));
+  await window.chatType?.copyTo?.(data.id);
   return data.id;
 }
 
@@ -89,7 +89,7 @@ async function _queue(kind, start) {
   const here = _sid();
   if (kind === 'followup' && !here) throw new Error('This chat has not started yet; queue it as a new chat.');
   const sid = kind === 'new' ? await _newChat(message) : here;
-  const req = _requestFields(sid);
+  const req = _requestFields();
   if (fileHandlerModule.getPendingCount?.()) {
     const ids = await fileHandlerModule.uploadPending({ sessionId: sid });
     if (!ids.length) throw new Error('The files did not upload; nothing was queued.');
